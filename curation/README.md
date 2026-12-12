@@ -220,6 +220,13 @@ interpretations (a shared term being core-up on one pole and absent or
 down on the other). `series_role` is free text because the meaningful poles
 differ per series; the `series` id need not be separately defined.
 
+Use a series only when its members are distinct positions on one axis and at
+least two of them are curated: UP vs DN, A vs B, or time points whose
+interpretations are expected to differ. Sets that merely share a study or a
+GEO series, or that resolve to the same program (five DN sets of one vaccine
+time course), are not a series; leave the fields blank. A lone pole is not a
+series either: add the partner, or leave the fields blank.
+
 ## Evidence
 Each `evidence` item carries a `reference` (PMID/DOI), a verbatim `snippet`
 (substring-checked against the cited paper by linkml-reference-validator), a
@@ -228,6 +235,11 @@ Each `evidence` item carries a `reference` (PMID/DOI), a verbatim `snippet`
 OTHER — mirrors dismech for interoperability). A schema rule enforces that any
 item with a `snippet` also has a `reference`, so a quote can never bypass
 reference validation.
+
+Cite the study that defines the set (its paper, or the GEO record's paper)
+on at least one association, when a verified PMID exists. An item with a
+verified `reference` and no `snippet` is fine; a snippet is added only when
+retrieved verbatim. Never cite a PMID you have not resolved.
 
 ## Published analyses (prior enrichment results)
 

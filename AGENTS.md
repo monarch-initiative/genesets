@@ -22,6 +22,7 @@ points to. (Applies to any coding agent; Claude Code also auto-loads the skills 
 | Task | Skill | Deep doc |
 |---|---|---|
 | Add/review a curated GO interpretation of a gene set | `.claude/skills/curate-geneset/SKILL.md` | `curation/README.md` + `curation/schema/genesets_interpretation.yaml` |
+| Review a curation PR (or self-review before opening one) | `.claude/skills/review-curation-pr/SKILL.md` | `curation/README.md` |
 | Evaluate an enrichment method / GOA evidence variant vs the gold | `.claude/skills/evaluate-enrichment/SKILL.md` | `evals/iba_vs_benchmark/README.md` |
 
 The skills are runbooks; the READMEs are the authority for the schema, the
@@ -69,7 +70,12 @@ categories, and the findings. Don't duplicate — extend.
 2. `just curate-test` — unit + doctests pass.
 3. Regenerate `curation/genesets/manifest.tsv` if you added/changed sets.
 4. If you added evaluable sets, re-run the **evaluate-enrichment** pipeline and
-   refresh the numbers in the eval README.
+   put the numbers in the PR description. Do not edit
+   `evals/iba_vs_benchmark/README.md` in a curation PR: its numbers move with
+   GO/GOA releases as well as with the gold, and concurrent curation PRs
+   conflict on it. Refresh it in a separate eval PR.
+5. Self-review with `.claude/skills/review-curation-pr/SKILL.md` (the checklist
+   the PR reviewer applies).
 
 ## Schema axes at a glance (full detail in `curation/README.md`)
 

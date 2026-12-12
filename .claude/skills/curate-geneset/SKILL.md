@@ -41,6 +41,16 @@ How to get the membership:
   `<gene_set_name>\tcurated_literature_membership\tGENE1\tGENE2…`). The GMT
   `set_id` MUST equal the YAML `gene_set_name`.
 
+Every gene symbol you write in a note must be in the membership, spelled as it
+is there (`NPC1`, not `NPCA1`; current HGNC, not an old alias), unless the note
+says it is absent. A carrier list names the members GOA actually annotates to
+that term, not every member of the pathway.
+
+**Keep the set's direction as named.** `X_VS_Y_UP` is higher in X; `_DN` is
+higher in Y. Reinterpret the sign only from the GEO sample assignment or the
+paper, cited in the YAML. A few genes, or which terms enrichment returned,
+never settle a direction.
+
 ## Ranked signatures: ground in the leading edge
 
 When the source scores every measured gene, curate the ranking rather than a
@@ -84,6 +94,12 @@ and optional `evidence`. Aim for ~5–7 associations: the cell/state's defining
 core terms (a process + a component), 1–2 supporting, at most one `nonspecific`
 *only if* the membership clearly carries it (don't invent a housekeeping hit).
 
+**Do not seed the gold only from enrichment.** A set whose every association is
+`enrichment_recovered` scores ~100% recall by construction. Read the set's name
+and description: the biology it names (a Hallmark's titular process, the
+transport or sterol-regulation genes its description calls out) goes in as
+`curator_added`, with the `recovery_status` the membership and GOA give it.
+
 **Exception: fully adjudicated sets.** When the set is being made scoreable for
 precision, label *every* pooled hit of the compared variants instead, however
 many there are, give every noise term an `artifact_cause`, and add a
@@ -107,8 +123,9 @@ many there are, give every noise term an `artifact_cause`, and add a
 
 3. **`insight` — interpretive value** (only on core/supporting). The tightened rule:
    - `confirmatory` — entailed by the set's construction/identity (the default for
-     a marker signature; ALL generic hallmarks — proliferation, apoptosis, generic
-     PI3K/MAPK, known disease OXPHOS, expected immune terms).
+     a marker signature; ALL generic hallmarks — proliferation, apoptosis and its
+     regulation, generic PI3K/MAPK, known disease OXPHOS, expected immune terms
+     such as response to cytokine or inflammatory response).
    - `mechanistic` — a SPECIFIC, non-obvious process not entailed by construction;
      a genuine enrichment insight. Use sparingly (~10% of terms corpus-wide). When
      in doubt, it's confirmatory.
@@ -134,6 +151,10 @@ many there are, give every noise term an `artifact_cause`, and add a
   and copied it character-for-character — the reference-validator substring-checks
   it and fails on any mismatch. Otherwise use `curator_note` only. Never fabricate.
   Any item with a `snippet` must also carry a `reference`.
+- **Cite the source study.** Put the set's defining paper (or the GEO
+  record's paper) on at least one association as `evidence` with a verified
+  `reference`; a reference without a snippet is fine. If you cannot resolve a
+  PMID, leave it out and say so in the PR; never guess one.
 - **Cite the right paper.** Verify PMIDs. (The Descartes fetal atlas is
   `PMID:33184181`, not `32848094` — a recurring trap.)
 
@@ -154,7 +175,10 @@ block is a record, not gold: it never sets category or recovery_status. See
 
 Link contrasting poles of one axis with `series` (a shared `SERIES:<NAME>` id) and
 `series_role` (this set's pole, free text). Add the field to *both/all* poles
-(edit the partner files too). The eval checks that opposite poles resolve to
+(edit the partner files too). Only use it when at least two poles are curated
+and they are expected to resolve differently (UP vs DN, A vs B, distinct time
+points). Sets that only share a study, or that all resolve to the same program,
+get no series; nor does a lone pole. The eval checks that opposite poles resolve to
 contrasting GO interpretations — e.g. `SERIES:PANCREATIC_ISLET` alpha/beta/delta,
 `SERIES:MYELINATING_GLIA` central/peripheral.
 
@@ -167,6 +191,8 @@ uv run --project python/genesets-workflows --extra curation \
   genesets-workflows curate validate curation/genesets/<SET>.yaml   # exit 0 = pass
 ```
 Iterate until exit 0. Validate the whole corpus before a PR with `just curate-validate`.
+Then self-review the diff with `.claude/skills/review-curation-pr/SKILL.md`, the
+checklist the PR reviewer applies, and fix what it finds before opening the PR.
 
 Regenerate `curation/genesets/manifest.tsv` after a batch (columns:
 `gene_set_id, collection, context_term, context_type, context_label, series,
@@ -178,6 +204,10 @@ series_role`) by looping every YAML through `model.load_interpretation`. Run
 A set is only evaluable if its membership is in the eval's `queries.gmt`. MSigDB
 sets come from the mygeneset base; `LIT:` sets come from `lit_members.gmt`. After
 adding sets, rebuild `queries.gmt` and re-run the **evaluate-enrichment** skill.
+Put the numbers in the PR description; do not edit
+`evals/iba_vs_benchmark/README.md` in a curation PR (it is refreshed in its own
+eval PR, so GO drift and gold changes are not confounded, and curation PRs do
+not conflict on it).
 Ranked signatures need no membership: `evals/gsea_benchmark` scores every entry
 with a `ranking` block on its real scores.
 
