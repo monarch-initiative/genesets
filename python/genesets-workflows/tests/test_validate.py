@@ -208,3 +208,17 @@ def test_corpus_readers(tmp_path):
     (tmp_path / "lit_members.gmt").write_text("A\tcurated\tNPC1\tAbcg8\n")
     assert validate.series_counts(tmp_path) == Counter({"SERIES:S": 2})
     assert validate.offline_memberships(tmp_path) == {"A": {"NPC1", "ABCG8"}}
+
+
+def test_validate_file_stays_warn_only(tmp_path, monkeypatch, capsys):
+    import subprocess
+
+    monkeypatch.setattr(validate.subprocess, "run", lambda cmd: subprocess.CompletedProcess(cmd, 0))
+    monkeypatch.setattr(validate, "ontology_drift_errors", lambda path, oak: ([], []))
+    path = tmp_path / "X.yaml"
+    model.dump_interpretation(_warn_interp([_warn_assoc(note="NPCA1 carries it")], series="SERIES:LONE"), path)
+    (tmp_path / "lit_members.gmt").write_text("X\tcurated\tNPC1\n")
+    code = validate.validate_file(path, schema=Path("s"), oak_config=Path("o"), cache_dir=Path("c"))
+    out = capsys.readouterr().out
+    assert code == 0
+    assert out.count("WARNING:") == 3
