@@ -178,11 +178,13 @@ def test_lone_series_warning(count, warned):
         ("annotation_gap", "NPC1, LDLR2 present", "LDLR2"),
         ("membership_gap", "SREBF2 is absent from the set", None),
         ("annotation_supported", None, None),
+        (None, "NPCA1 carries it", "NPCA1"),
     ],
 )
 def test_note_symbol_warning(status, note, absent):
     found = validate.curation_warnings(
-        _warn_interp([_warn_assoc(seed="curator_added", status=status, note=note)]),
+        _warn_interp([_warn_assoc(seed="enrichment_recovered" if status is None else "curator_added",
+                                  status=status, note=note)]),
         Counter(),
         {"X": {"NPC1", "ABCG8"}},
     )

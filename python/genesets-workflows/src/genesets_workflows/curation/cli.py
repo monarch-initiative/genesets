@@ -65,7 +65,7 @@ def warnings_cmd(
         for warning in found:
             typer.echo(f"WARNING {f.name}: {warning}")
         total += len(found)
-    typer.echo(f"{total} warnings in {len(files)} files")
+    typer.echo(f"warnings: {total}, files: {len(files)}")
 
 
 @app.command()

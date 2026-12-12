@@ -7,6 +7,8 @@ import subprocess
 from collections import Counter
 from pathlib import Path
 
+from genesets_workflows.curation.metrics import effective_recovery_status
+
 TARGET_CLASS = "GeneSetInterpretation"
 
 
@@ -70,7 +72,7 @@ def noise_label_errors(interp) -> list[str]:
 SERIES_LINE = re.compile(r"^series:\s*(\S+)\s*$", re.MULTILINE)
 # A gene-like token: upper case, containing a digit (NPC1, ATP6V1A). Words
 # without digits (GOA, ER, IFN) are too often not genes to check.
-SYMBOL = re.compile(r"\b[A-Z][A-Z0-9]*[0-9][A-Z0-9]*\b")
+SYMBOL = re.compile(r"(?<![\w-])[A-Z][A-Z0-9-]*[0-9][A-Z0-9-]*(?<!-)(?![\w-])")
 # Statuses whose carriers are, by definition, in the set.
 IN_SET_STATUSES = {"annotation_supported", "annotation_gap"}
 
@@ -78,8 +80,9 @@ IN_SET_STATUSES = {"annotation_supported", "annotation_gap"}
 def series_counts(directory: Path) -> Counter:
     """Count curated sets per `series` id among the YAMLs in a directory.
 
-    Reads the `series:` line directly, so it stays cheap when every file in
-    the corpus is validated.
+    Reads the `series:` line with a regex rather than loading each YAML
+    through the model; each `curate validate` is its own process, so a
+    cache would not carry over between files.
     """
     counts = Counter()
     for f in Path(directory).glob("*.yaml"):
@@ -107,6 +110,8 @@ def cited_symbols_absent(note: str, members: set[str]) -> list[str]:
 
     >>> cited_symbols_absent("NPCA1 and ABCG8 carry it; see GO:0042632", {"NPC1", "ABCG8"})
     ['NPCA1']
+    >>> cited_symbols_absent("HLA-DRB1 and HLA-DQA1-AS1 present", {"HLA-DRB1", "HLA-DQA1-AS1"})
+    []
     """
     return sorted({t for t in SYMBOL.findall(note) if t.upper() not in members})
 
@@ -139,7 +144,7 @@ def curation_warnings(
     members = memberships.get(interp.gene_set_name)
     if members:
         for assoc in interp.associations:
-            if assoc.recovery_status not in IN_SET_STATUSES:
+            if effective_recovery_status(assoc) not in IN_SET_STATUSES:
                 continue
             absent = cited_symbols_absent(assoc.curator_note or "", members)
             if absent:

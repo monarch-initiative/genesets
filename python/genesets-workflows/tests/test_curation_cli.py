@@ -50,4 +50,4 @@ def test_warnings_command(tmp_path):
     assert "every association is enrichment_recovered" in result.output
     assert "series SERIES:LONE has only this set" in result.output
     assert "note cites NPCA1" in result.output
-    assert "3 warnings in 1 files" in result.output
+    assert "warnings: 3, files: 1" in result.output
