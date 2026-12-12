@@ -68,6 +68,8 @@ categories, and the findings. Don't duplicate — extend.
 1. `just curate-validate` — all interpretation YAMLs pass the 5 gates
    (`just curate-drift` must report no unresolved drift).
 2. `just curate-test` — unit + doctests pass.
+   Report the results of 1 and 2 in the PR description (the CI reviewer
+   cannot run them).
 3. Regenerate `curation/genesets/manifest.tsv` if you added/changed sets.
 4. If you added evaluable sets, re-run the **evaluate-enrichment** pipeline and
    put the numbers in the PR description. Do not edit
