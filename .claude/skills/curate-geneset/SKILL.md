@@ -49,7 +49,9 @@ that term, not every member of the pathway.
 **Keep the set's direction as named.** `X_VS_Y_UP` is higher in X; `_DN` is
 higher in Y. Reinterpret the sign only from the GEO sample assignment or the
 paper, cited in the YAML. A few genes, or which terms enrichment returned,
-never settle a direction.
+never settle a direction. When the name has no explicit contrast (a bare
+`_UP`/`_DN`, a time point), take the comparison from the GEO record or paper
+(usually vs baseline or control) and say which it is in the description.
 
 ## Ranked signatures: ground in the leading edge
 

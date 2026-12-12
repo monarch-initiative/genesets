@@ -73,7 +73,8 @@ categories, and the findings. Don't duplicate — extend.
    put the numbers in the PR description. Do not edit
    `evals/iba_vs_benchmark/README.md` in a curation PR: its numbers move with
    GO/GOA releases as well as with the gold, and concurrent curation PRs
-   conflict on it. Refresh it in a separate eval PR.
+   conflict on it. Refresh it in a separate eval PR, with the
+   **evaluate-enrichment** skill.
 5. Self-review with `.claude/skills/review-curation-pr/SKILL.md` (the checklist
    the PR reviewer applies).
 

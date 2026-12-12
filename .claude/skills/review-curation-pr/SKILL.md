@@ -35,8 +35,10 @@ and, where it says so, the set's membership.
 1. **Gold seeded only from enrichment** (🟡). If every association in a set is
    `seed_source: enrichment_recovered`, the set scores ~100% recall by
    construction. Check the set's name and description: the biology it names
-   should be there, as `curator_added` with an honest `recovery_status`. Never
-   ask for terms to be added (or removed) to move a recall number.
+   should be there, as `curator_added` with an honest `recovery_status`. Ask
+   only for terms the set's name or description names and the membership
+   supports; never ask for terms to be added (or removed) to move a recall
+   number.
 2. **Series misuse** (🟡). `series`/`series_role` link distinct poles of one
    axis that are expected to resolve differently, with at least two poles
    curated. Flag a series whose members share a study but resolve to the same
@@ -66,8 +68,8 @@ Also check, as before:
 8. **Ontology ids current.** Every GO/CL/UBERON/MONDO id resolves to its exact
    label and is not obsolete or merged (🔴). The validator's drift gate checks
    this; if you cannot run it, check the ids you know and say which you did not.
-9. **Manifest consistent** (🟡). One `manifest.tsv` row per new set, sorted,
-   with context and `series`/`series_role` matching the YAML.
+9. **Manifest consistent** (🟡). One `manifest.tsv` row per new set, with
+   context and `series`/`series_role` matching the YAML.
 10. **Snippets verbatim or absent** (🔴). Every `snippet` has a `reference`, and
     is the paper's exact text. No snippet is better than a paraphrase.
 11. **Gold not refit** (🟡). `category` is the biology; `recovery_status` comes
