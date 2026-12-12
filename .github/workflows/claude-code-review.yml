@@ -1,0 +1,233 @@
+name: Claude Code Review
+run-name: 'Review PR #${{ github.event.pull_request.number || github.event.issue.number || inputs.pr_number }}'
+
+# Adapted from ai4curation/ai-gene-review's claude-code-review.yml.
+# Triggers: same-repo PRs (fork PRs never see secrets), a `/review` comment from
+# an OWNER/MEMBER/COLLABORATOR, or a manual dispatch with a PR number.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  issue_comment:
+    types: [created]
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: 'PR number to review'
+        required: true
+        type: number
+
+concurrency:
+  # All actual review triggers share a PR lane. An ordinary issue comment must
+  # not cancel that PR's running review before the job-level filter skips it.
+  group: >-
+    claude-review-${{ github.event_name == 'issue_comment' &&
+      !(github.event.issue.pull_request != null && github.event.comment.body == '/review' &&
+        contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association)) &&
+      format('ignored-{0}', github.run_id) ||
+      github.event.pull_request.number || github.event.issue.number || inputs.pr_number }}
+  cancel-in-progress: true
+
+jobs:
+  claude-review:
+    if: >-
+      ${{
+        (
+          github.event_name == 'pull_request' &&
+          github.event.pull_request.head.repo.full_name == github.repository &&
+          !github.event.pull_request.draft &&
+          github.actor != 'dependabot[bot]'
+        ) ||
+        github.event_name == 'workflow_dispatch' ||
+        (
+          github.event_name == 'issue_comment' &&
+          github.event.issue.pull_request != null &&
+          github.event.comment.body == '/review' &&
+          contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association)
+        )
+      }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+      issues: read
+      id-token: write
+
+    env:
+      PR_NUMBER: ${{ github.event.pull_request.number || github.event.issue.number || github.event.inputs.pr_number }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Checkout PR branch (for manual review triggers)
+        if: github.event_name == 'workflow_dispatch' || github.event_name == 'issue_comment'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh pr checkout ${{ env.PR_NUMBER }}
+
+      - name: Run Claude Code Review
+        id: claude-review
+        uses: anthropics/claude-code-action@be7b93b1907a4abad570368f3c74b6fe3807510b # v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          # This repo has no separate reviewer App, so the review is posted as
+          # github-actions[bot]. GitHub does not let that token APPROVE a PR
+          # (and the repo has "Allow GitHub Actions to approve" off), so the
+          # prompt below uses a COMMENT review instead of --approve.
+          github_token: ${{ github.token }}
+          # In v1, providing a prompt runs in automation mode and does not post
+          # a comment by default. Keep tracking on PR events so review runs
+          # show visible progress.
+          track_progress: ${{ github.event_name == 'pull_request' }}
+          allowed_bots: 'claude,github-actions'
+          claude_args: |
+            --model claude-sonnet-5-5
+            --allowedTools "mcp__github_inline_comment__create_inline_comment,Bash(gh pr comment:*),Bash(gh pr diff:*),Bash(gh pr view:*),Bash(gh pr review:*),Bash(gh api:*),Bash(git diff:*),Bash(git log:*),Bash(cat:*),Bash(grep:*),Bash(head:*),Bash(tail:*),Bash(wc:*),Bash(find:*),Bash(ls:*)"
+
+          prompt: |
+            REPO: ${{ github.repository }}
+            PR NUMBER: ${{ env.PR_NUMBER }}
+
+            Review this pull request. Start by reading AGENTS.md, which describes
+            the repo and its conventions. The repo has three parts:
+            - genesets-rs: a Rust Fisher-exact GO enrichment tool (src/, Cargo.toml)
+              with Python bindings (python/genesets-py, abi3 wheels).
+            - python/genesets-workflows: a uv/typer workflow and curation layer.
+            - curation/: a hand-curated GO-interpretation gold standard, one
+              curation/genesets/<SET>.yaml per gene set. For changes here, follow
+              .claude/skills/curate-geneset/SKILL.md, curation/README.md and the
+              schema in curation/schema/genesets_interpretation.yaml.
+
+            For code changes, focus on:
+            - Correctness of the enrichment statistics and set handling
+            - Tests (pytest style, doctests) covering the change
+            - Repo conventions: uv not requirements.txt, just targets, typer CLI,
+              no try/except that swallows errors, no needless duplication
+
+            For curation changes, focus on:
+            - Grounding in the set's real membership, not textbook markers
+            - GO / ontology ids and labels correct, specific, and not obsolete
+            - Evidence: PMIDs real and on-topic; snippets verbatim from the paper,
+              never fabricated
+            - category / recovery_status / insight judgments well reasoned; the
+              gold must never be refit to match a method's output
+            - manifest.tsv and other bookkeeping updated consistently
+
+            Be constructive and specific. For each issue found, indicate severity:
+            - 🔴 CRITICAL: Must fix (wrong results, wrong or obsolete GO terms,
+              fabricated PMIDs or quotes, broken validation)
+            - 🟡 IMPORTANT: Should fix (missing tests or evidence, weak
+              justification, convention violations)
+            - 🔵 SUGGESTION: Nice to have (style, clarity, extra coverage)
+
+            Use inline comments for issues tied to specific lines.
+
+            After reviewing, submit exactly one GitHub PR review:
+
+            **If there are any 🔴 CRITICAL or 🟡 IMPORTANT issues:**
+            ```
+            gh pr review ${{ env.PR_NUMBER }} --request-changes --body "<your review summary>"
+            ```
+
+            **If there are only 🔵 SUGGESTIONs or no issues:**
+            ```
+            gh pr review ${{ env.PR_NUMBER }} --comment --body "<your review summary>"
+            ```
+            Start that summary with "✅ No blocking issues". Do not use --approve:
+            GitHub Actions is not permitted to approve pull requests in this repo.
+
+      # claude-code-action already fails the job when the agent errors. This step
+      # exists to say WHY: a usage limit on CLAUDE_CODE_OAUTH_TOKEN silently
+      # no-ops every agent workflow account-wide and looks identical to a code
+      # problem in the PR.
+      #
+      # `!cancelled()` rather than `always()`: with `cancel-in-progress: true`, every
+      # follow-up push cancels the in-flight review before it writes an execution
+      # log, and `always()` would turn that routine event into a red X.
+      - name: Explain a failed review run
+        if: ${{ !cancelled() && steps.claude-review.conclusion == 'failure' }}
+        env:
+          EXECUTION_FILE: ${{ steps.claude-review.outputs.execution_file }}
+        run: |
+          set -euo pipefail
+          file="${EXECUTION_FILE:-}"
+          if [[ -z "$file" || ! -f "$file" ]]; then
+            file="${RUNNER_TEMP}/claude-execution-output.json"
+          fi
+          if [[ ! -f "$file" ]]; then
+            echo "::warning title=No execution log::The review step failed before writing an execution log, so there is no agent-side reason to report. Check the step log above."
+            exit 0
+          fi
+          python3 - "$file" <<'PY'
+          import json, os, sys
+
+          def summary(md):
+              path = os.environ.get("GITHUB_STEP_SUMMARY")
+              if path:
+                  with open(path, "a", encoding="utf-8") as fh:
+                      fh.write(md + "\n")
+
+          # execution-file.ts always writes a JSON array of events.
+          events = json.loads(open(sys.argv[1], encoding="utf-8").read())
+          results = [e for e in events if isinstance(e, dict) and e.get("type") == "result"]
+          if not results:
+              msg = ("No result event in the execution log — the agent did not complete. "
+                     "A Claude usage limit on CLAUDE_CODE_OAUTH_TOKEN can present this way; "
+                     "check the run log for a quota message before assuming a problem with "
+                     "this PR.")
+              print(f"::error title=Claude review did not complete::{msg}")
+              summary("### Claude review failed\n\n" + msg)
+              sys.exit(0)
+
+          r = results[-1]
+          # Result events carry `errors` (a list), not `error`.
+          errors = " ".join(str(e) for e in (r.get("errors") or []))
+          detail = str(r.get("result") or "").strip()
+          haystack = f"{errors} {detail}".lower()
+
+          if "usage limit" in haystack or "weekly limit" in haystack or "rate_limit" in haystack:
+              msg = ("Claude USAGE LIMIT reached — NO review ran. This is an account-quota "
+                     "issue on CLAUDE_CODE_OAUTH_TOKEN, NOT a problem with this PR. Wait "
+                     "for the limit to reset or rotate the token, then re-run.")
+              print(f"::error title=Claude review skipped: usage limit::{msg}")
+              summary("### Claude review skipped — usage limit reached\n\n" + msg)
+              sys.exit(0)
+
+          stats = (f"num_turns={r.get('num_turns')} cost=${r.get('total_cost_usd')} "
+                   f"subtype={r.get('subtype')}")
+          msg = (f"Review agent errored; no review was posted. errors={errors!r} "
+                 f"detail={detail!r} {stats}. Common causes: an invalid/retired --model, a bad "
+                 "CLAUDE_CODE_OAUTH_TOKEN, or an aborted run.")
+          print(f"::error title=Claude review errored::{msg}")
+          summary("### Claude review errored\n\n" + msg)
+          PY
+
+      # Verify the review agent actually ran: the agent can finish cleanly while
+      # its `gh pr review` is rejected, leaving a green job with no review on the
+      # PR. A warning, not a failure, so a heuristic never blocks a PR.
+      - name: Warn if no review landed on the head commit
+        if: ${{ !cancelled() && steps.claude-review.conclusion == 'success' && env.PR_NUMBER != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        # Deliberately NOT `set -e`: every API failure here degrades to a warning.
+        run: |
+          set -uo pipefail
+          head_sha="$(gh api "repos/${REPO}/pulls/${PR_NUMBER}" --jq .head.sha 2>&1)" || {
+            echo "::warning title=Review check inconclusive::Could not read PR ${PR_NUMBER}: ${head_sha}"
+            exit 0
+          }
+          # `--paginate` applies --jq per page, so project the ids and count lines.
+          reviews="$(gh api "repos/${REPO}/pulls/${PR_NUMBER}/reviews" --paginate \
+            --jq ".[] | select(.commit_id == \"${head_sha}\") | .id" 2>&1)" || {
+            echo "::warning title=Review check inconclusive::Could not list reviews for PR ${PR_NUMBER}: ${reviews}"
+            exit 0
+          }
+          count="$(printf '%s' "$reviews" | grep -c . || true)"
+          if [ "$count" -eq 0 ]; then
+            echo "::warning title=No review posted::The review agent completed successfully but no review is recorded against ${head_sha}. Its \`gh pr review\` may have been rejected."
+          else
+            echo "${count} review(s) recorded against ${head_sha}."
+          fi
