@@ -63,7 +63,7 @@ and, where it says so, the set's membership.
    be described as absent. A carrier list should be the members GOA annotates
    to the term, not the whole pathway's membership.
 
-Also check, as before:
+Also check:
 
 8. **Ontology ids current.** Every GO/CL/UBERON/MONDO id resolves to its exact
    label and is not obsolete or merged (🔴). The validator's drift gate checks
