@@ -1,0 +1,93 @@
+gene_set_id: MSIGDB:HOWARD_NK_CELL_INACT_MONOV_INFLUENZA_A_INDONESIA_05_2005_H5N1_AGE_18_49YO_1DY_UP
+gene_set_name: HOWARD_NK_CELL_INACT_MONOV_INFLUENZA_A_INDONESIA_05_2005_H5N1_AGE_18_49YO_1DY_UP
+collection: C7
+msigdb_release: v2025.1.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+series: SERIES:HOWARD_H5N1_NK_CELL_AGE_18_49YO
+series_role: 1 d
+n_genes: 21
+description: >-
+  MSigDB C7 immunologic signature of genes up-regulated in sorted natural
+  killer cells one day after inactivated monovalent H5N1 vaccination in adults
+  aged 18-49. The exact 21-gene membership is a small cytokine/ISG module with
+  CCR3, CSF1, GBP1, IFI44L, IFIT3, IRF1, OAS3, PARP9, and STAT1, not the
+  day-3 proliferative NK module from the same series.
+contexts:
+  - term:
+      id: CL:0000623
+      label: natural killer cell
+    context_type: cell_type
+associations:
+  - term:
+      id: GO:0071345
+      label: cellular response to cytokine stimulus
+    aspect: biological_process
+    category: core_process
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      This is the only term recovered after Bonferroni correction in the tiny
+      1 d NK-cell membership. CCR3, CSF1, GBP1, IFIT3, IRF1, OAS3, and STAT1
+      carry cellular-response-to-cytokine-stimulus annotations, matching the
+      early cytokine/ISG shape of the list.
+  - term:
+      id: GO:0051607
+      label: defense response to virus
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:28099485
+        reference_title: "Cell-Based Systems Biology Analysis of Human AS03-Adjuvanted H5N1 Avian Influenza Vaccine Responses: A Phase I Randomized Controlled Trial."
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Source study for the Howard H5N1 vaccine immune-cell signatures used
+          by MSigDB; this antiviral tail is grounded in the exact day-1 NK-cell
+          membership.
+    curator_note: >-
+      IFI44L, IFIT3, IRF1, OAS3, and STAT1 support an antiviral tail in the
+      exact membership. The term is biologically coherent for the ISG-rich 1 d
+      set but just misses the standard Bonferroni cutoff in an all-GOA run.
+  - term:
+      id: GO:0034340
+      label: response to type I interferon
+    aspect: biological_process
+    category: supporting_process
+    confidence: low
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_gap
+    insight: confirmatory
+    curator_note: >-
+      OAS3 and STAT1 are directly annotated to response to type I interferon,
+      and the exact set includes additional interferon-stimulated members such
+      as GBP1, IFI44L, IFIT3, IRF1, and PARP9. The term does not recover
+      because this signature is very small and GOA captures only part of its
+      interferon-response biology.
+  - term:
+      id: GO:0007049
+      label: cell cycle
+    aspect: biological_process
+    category: false_association
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    artifact_cause: wrong_biology
+    curator_note: >-
+      The paired 3 d NK-cell set is strongly proliferative, but the exact 1 d
+      set has cytokine and ISG genes instead of the ANLN, AURKB, BUB1, CDK1,
+      KIF-family and MKI67 cell-cycle module. Cell cycle should not be inferred
+      from the study or cell type without checking the actual one-day
+      membership.
