@@ -1,0 +1,341 @@
+gene_set_id: LIT:NSG_FAMILY_PROXIMITY_INTERACTOME
+gene_set_name: NSG_FAMILY_PROXIMITY_INTERACTOME
+collection: LIT:PROXIMITY_INTERACTOME
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: NA
+n_genes: 1141
+description: >-
+  Literature-defined proximity-labeling interactome: the union of proteins
+  preferentially biotinylated by TurboID fused to any of the three
+  Neuron-Specific Gene family members NSG1 (NEEP21), NSG2 (HMP19) and NSG3
+  (CALY, calcyon), relative to a cytoplasmic TurboID control (Cyto-ID), in
+  human iPSC-derived i3Neurons (Serrano Rodriguez et al., bioRxiv 2025,
+  PMID:41415429, https://pmc.ncbi.nlm.nih.gov/articles/PMC12710647/).
+  MEMBERSHIP: rebuilt from the paper's Supplemental Table 1 (PMC supplement
+  media-1.xlsx) with the paper's own rule, normalized abundance ratio
+  NSGX-ID/Cyto-ID greater than 1 with adjusted p below 0.05 in at least one bait
+  (sheet A), plus the proteins detected with the baits but not in Cyto-ID at
+  all (sheet B). This reproduces the paper's count of 1,144 unique proteins
+  (NSG1 947, NSG2 957, NSG3 456). UniProt accessions were mapped to current HGNC
+  symbols with the HGNC complete set (2026-10-06); 1,140 mapped through
+  UniProt and one by approved symbol. Three accessions that HGNC assigns to more
+  than one gene were dropped (P62805 histone H4, P68431 histone H3.1, Q9H3K6
+  BOLA2/BOLA2B), leaving 1,141 members. Renamed symbols include NDUFA4 to
+  COXFA4, NCL to NUCLEOLIN, TMCO3 to SLC9D1, AATK to LMTK1, TMEM30A to CDC50A
+  and H2AFY to MACROH2A1. The baits themselves (NSG1, NSG2, CALY) are members,
+  because each biotinylates the others and itself.
+  BACKGROUND MATTERS: the authors' PANTHER test used the 2,442 proteins detected
+  in any condition as the reference list, not the genome. Against that
+  detected-proteome background the synaptic and endosomal signal is modest
+  (glutamatergic synapse 1.25-fold); against a whole-genome background a
+  neuronal membrane proteome will enrich neuronal terms far more strongly, so a
+  tool's result on this set depends heavily on the universe it is given.
+  INTERPRETATION: the expected biology is endosomal recycling of postsynaptic
+  receptors. All three NSGs labeled the AMPA receptor core subunits and their
+  auxiliary TARP and SHISA proteins, and NSG1/NSG2 labeled retromer. The
+  authors also highlight presynaptic, GABA-ergic and ER-associated translation
+  terms as unexpected. Proximity labeling with an overexpressed membrane bait
+  marks everything the fusion passes on its way through the secretory pathway,
+  so ER-lumen chaperones and ribosomal proteins are the usual background of the
+  method and are curated here as noise, not as NSG function. The strongest
+  adhesion term is carried by clustered protocadherin paralogs that share most
+  of their peptides.
+contexts:
+- term:
+    id: PR:000059767
+    label: neuronal vesicle trafficking-associated protein 1
+  context_type: genetic_perturbation
+  role_note: >-
+    Bait. NSG1 fused to TurboID and expressed by lentivirus in i3Neurons; the
+    members are the proteins it biotinylated beyond the Cyto-ID control. The
+    same design was used for NSG2 and NSG3 (CALY); this set is the union of
+    the three baits.
+- term:
+    id: PR:000060140
+    label: neuronal vesicle trafficking-associated protein 2
+  context_type: genetic_perturbation
+  role_note: Bait (NSG2-TurboID), as for NSG1.
+- term:
+    id: PR:000004987
+    label: neuron-specific vesicular protein calcyon
+  context_type: genetic_perturbation
+  role_note: Bait (NSG3/CALY-TurboID), as for NSG1. NSG3 labeled fewer proteins (456).
+- term:
+    id: CL:0000679
+    label: glutamatergic neuron
+  context_type: cell_type
+  role_note: >-
+    Human iPSC-derived neurons made by doxycycline-induced Neurogenin-2
+    (i3Neurons), which are predominantly glutamatergic.
+associations:
+- term:
+    id: GO:0032281
+    label: AMPA glutamate receptor complex
+  aspect: cellular_component
+  category: core_component
+  confidence: high
+  specificity: cell_type_specific
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: >-
+    The best-known NSG function: NSG1 regulates AMPA receptor
+    endosomal recycling. Ten of the 28 human proteins annotated to the complex
+    are members (GRIA1, GRIA2, GRIA3, GRIA4, CACNG2/5/8, SHISA6, SHISA9, DLG4), and the abstract
+    states that all three NSGs labeled core AMPA receptor subunits and
+    auxiliary proteins. Not in the paper's PANTHER output at FDR 0.05 against
+    the detected-proteome background, so curator_added.
+  evidence:
+  - reference: PMID:41415429
+    reference_title: "The protein interactome of the Neuron Specific Gene family (NSG1-3)."
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    snippet: "All three NSGs biotinylated core AMPA receptor subunits and auxiliary proteins"
+    explanation: The paper's own summary of the AMPA receptor result.
+- term:
+    id: GO:0005769
+    label: early endosome
+  aspect: cellular_component
+  category: core_component
+  confidence: high
+  specificity: broadly_expressed
+  seed_source: enrichment_recovered
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: >-
+    NSG proteins are somatodendritic endosomal proteins, so endosomal neighbors
+    are entailed by the bait. 91 members are annotated here (EEA1, APPL1/2,
+    RAB5B, SNX1/2/17/27, and NSG1 and NSG2 themselves). PANTHER FDR 2.06e-4.
+- term:
+    id: GO:0098978
+    label: glutamatergic synapse
+  aspect: cellular_component
+  category: core_component
+  confidence: medium
+  specificity: cell_type_specific
+  seed_source: enrichment_recovered
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: >-
+    Carried by 150 members (DLG1/2/4/5, DLGAP1, DLGAP2, DLGAP3, DLGAP4, GRIN2A/B/D, GRM5) and
+    reported by PANTHER (FDR 1.31e-3) and by ShinyGO KEGG (glutamatergic
+    synapse). The fold enrichment is low (1.25) only because the background was
+    the neuronal proteome detected in the same experiment.
+- term:
+    id: GO:0030904
+    label: retromer complex
+  aspect: cellular_component
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: mechanistic
+  curator_note: >-
+    The paper reports that NSG1 and NSG2 labeled multiunit tethering complexes
+    including neuron-specific retromer (VPS26B). Eight members carry the term
+    (VPS35, VPS26B, SNX1, SNX2, SNX27, TBC1D5, RAB7A, DCTN1). Retromer-mediated
+    retrieval is a specific, testable route for NSG-dependent receptor and APP
+    recycling, which is why this is tagged mechanistic.
+- term:
+    id: GO:0098982
+    label: GABA-ergic synapse
+  aspect: cellular_component
+  category: marker_driven_plausible
+  confidence: medium
+  specificity: cell_type_specific
+  seed_source: enrichment_recovered
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: >-
+    Highlighted by the authors as unexpected (inhibitory synapses). Carried by
+    39 members, mainly GABA-A receptor subunits (GABRA2/3/5, GABRB1/3,
+    GABRG2/3), gephyrin and neuroligins. Receptor subunits share the
+    biosynthetic and endosomal route the baits travel, so labeling shows
+    proximity in transit as much as residence at inhibitory synapses in these
+    largely glutamatergic cultures.
+  evidence:
+  - reference: PMID:41415429
+    reference_title: "The protein interactome of the Neuron Specific Gene family (NSG1-3)."
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    snippet: "uncovering unexpected links to presynaptic machinery, inhibitory synapses, and endoplasmic reticulum-associated protein translation"
+    explanation: The abstract presents the GABA-ergic, presynaptic and ER-translation terms as unexpected findings.
+- term:
+    id: GO:0042734
+    label: presynaptic membrane
+  aspect: cellular_component
+  category: marker_driven_plausible
+  confidence: low
+  specificity: cell_type_specific
+  seed_source: enrichment_recovered
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: >-
+    Highlighted as unexpected presynaptic machinery (PANTHER FDR 9.97e-6).
+    The 60 carriers mix true presynaptic proteins (SNAP25, VAMP2, STX1B, RIMS1,
+    BSN, PCLO) with receptors that GO also annotates to the presynaptic
+    membrane (GRIA1/3/4, GRIN2A/B/D, GABA-A subunits), so the term partly
+    re-counts the postsynaptic receptor signal.
+- term:
+    id: GO:0005788
+    label: endoplasmic reticulum lumen
+  aspect: cellular_component
+  category: nonspecific
+  confidence: medium
+  specificity: ubiquitous
+  seed_source: enrichment_recovered
+  recovery_status: annotation_supported
+  artifact_cause: screen_or_assay_artifact
+  curator_note: >-
+    The most significant CC term (PANTHER FDR 1.4e-13; 61 members such as
+    HSPA5, CALR, CANX, HSP90B1, PDIA3/4/6). A lentivirally overexpressed
+    TurboID fusion of a membrane protein labels the ER folding machinery it is
+    made in. The cytoplasmic control cannot subtract this, because it never
+    enters the ER, so ER-lumen proteins appear bait-enriched for every
+    membrane bait. The authors read part of it as ER-associated translation.
+- term:
+    id: GO:0022625
+    label: cytosolic large ribosomal subunit
+  aspect: cellular_component
+  category: nonspecific
+  confidence: medium
+  specificity: ubiquitous
+  seed_source: enrichment_recovered
+  recovery_status: annotation_supported
+  artifact_cause: housekeeping_contamination
+  curator_note: >-
+    25 RPL proteins (PANTHER FDR 6.73e-3; KEGG Ribosome is ShinyGO's top
+    pathway). Ribosomal proteins are among the most abundant and most often
+    biotinylated proteins in proximity-labeling experiments; here they are
+    better read as background of the method than as CALY-specific translation
+    machinery.
+- term:
+    id: GO:0007156
+    label: homophilic cell-cell adhesion
+  aspect: biological_process
+  category: nonspecific
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: enrichment_recovered
+  recovery_status: annotation_supported
+  artifact_cause: screen_or_assay_artifact
+  curator_note: >-
+    Reported as "homophilic cell adhesion via plasma membrane adhesion
+    molecules" (PANTHER FDR 4.69e-11, the second-strongest BP term; GO has
+    since renamed it). 22 of the 50 annotated members are clustered
+    protocadherins (PCDHA, PCDHB, PCDHG). These paralogs are highly similar,
+    and the PCDHA and PCDHG isoforms share their whole constant cytoplasmic
+    domain, so label-free mass spectrometry tends to report many of them at
+    once. The adhesion molecules may be real neighbors (many are alpha-secretase
+    substrates, which the paper links to NSG1/2), but the term's strength comes
+    from counting paralogs.
+published_analyses:
+- reference: PMID:41415429
+  reference_title: "The protein interactome of the Neuron Specific Gene family (NSG1-3)."
+  analysis_role: original
+  tool: PANTHER Overrepresentation Test (release 20240807); ShinyGO 0.82 for KEGG
+  method: Fisher's exact over-representation, GO BP, MF and CC complete
+  annotation_source: GO (PANTHER, GO release DOI 10.5281/zenodo.14083199)
+  annotation_date: "2024-11"
+  membership_size: 1157
+  membership_note: >-
+    PANTHER mapped 1,157 identifiers from the authors' NSG-greater-than-Cyto
+    list against a reference list of the 2,442 proteins detected in the
+    experiment (not the genome). This file's 1,141 members are the same 1,144
+    proteins after HGNC normalization, minus three ambiguous histone and BOLA2
+    accessions; PANTHER's count is higher because it maps some accessions to
+    more than one gene.
+  correction: FDR
+  significance_threshold: 0.05
+  data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12710647/
+  summary: >-
+    The authors read the result as confirming glutamatergic-synapse and
+    endosomal associations while adding unexpected presynaptic, inhibitory
+    synapse and ER-associated translation links. Top terms were cell-cell
+    adhesion via plasma-membrane adhesion molecules (BP), ER lumen (CC) and
+    structural constituent of ribosome (MF), and KEGG Ribosome. Because the
+    background was the detected proteome, fold enrichments are capped near 2.1.
+  snippet: "Gene ontology and KEGG pathway analysis confirmed established associations with glutamatergic synapses and endosomal trafficking"
+  reported_terms:
+  - reported_id: GO:0098742
+    reported_label: cell-cell adhesion via plasma-membrane adhesion molecules
+    p_value: 5.22e-17
+    p_adjust: 4.78e-13
+    significant: true
+    authors_stance: reported
+    note: GO:0098742 is now obsolete; no single replacement, so no current term is mapped.
+  - reported_id: GO:0007156
+    reported_label: homophilic cell adhesion via plasma membrane adhesion molecules
+    term:
+      id: GO:0007156
+      label: homophilic cell-cell adhesion
+    p_value: 1.54e-14
+    p_adjust: 4.69e-11
+    significant: true
+    authors_stance: reported
+  - reported_id: GO:0005788
+    reported_label: endoplasmic reticulum lumen
+    term:
+      id: GO:0005788
+      label: endoplasmic reticulum lumen
+    p_value: 8.94e-16
+    p_adjust: 1.4e-13
+    significant: true
+    authors_stance: highlighted
+  - reported_id: GO:0042734
+    reported_label: presynaptic membrane
+    term:
+      id: GO:0042734
+      label: presynaptic membrane
+    p_value: 2.87e-07
+    p_adjust: 9.97e-06
+    significant: true
+    authors_stance: highlighted
+  - reported_id: GO:0098982
+    reported_label: GABA-ergic synapse
+    term:
+      id: GO:0098982
+      label: GABA-ergic synapse
+    p_value: 2.45e-06
+    p_adjust: 7.66e-05
+    significant: true
+    authors_stance: highlighted
+  - reported_id: GO:0005769
+    reported_label: early endosome
+    term:
+      id: GO:0005769
+      label: early endosome
+    p_value: 7.58e-06
+    p_adjust: 0.000206
+    significant: true
+    authors_stance: highlighted
+  - reported_id: GO:0098978
+    reported_label: glutamatergic synapse
+    term:
+      id: GO:0098978
+      label: glutamatergic synapse
+    p_value: 7.88e-05
+    p_adjust: 0.00131
+    significant: true
+    authors_stance: highlighted
+  - reported_id: GO:0022625
+    reported_label: cytosolic large ribosomal subunit
+    term:
+      id: GO:0022625
+      label: cytosolic large ribosomal subunit
+    p_value: 0.000512
+    p_adjust: 0.00673
+    significant: true
+    authors_stance: highlighted
+  - reported_id: GO:0003735
+    reported_label: structural constituent of ribosome
+    term:
+      id: GO:0003735
+      label: structural constituent of ribosome
+    p_value: 0.00121
+    p_adjust: 0.0259
+    significant: true
+    authors_stance: reported

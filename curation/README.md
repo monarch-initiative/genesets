@@ -191,6 +191,19 @@ rather than a shared mechanism, which makes such co-matches at most
 targets that phenocopy covalent PPARG inverse agonists (CDK4/6, RRM1/2, TOP2A,
 …), which resolve to the CDK4/6-Rb G1/S checkpoint and senescence.
 
+A fifth, `LIT:PROXIMITY_INTERACTOME`, holds **proximity-labeling interactomes**
+(TurboID, BioID, APEX): the members are the proteins a bait labeled above a
+control. The bait is the `genetic_perturbation` context (it is overexpressed as
+a fusion) and may itself be a member. These sets have their own background: an
+overexpressed membrane bait labels the ER folding machinery and ribosomes it is
+made on, and a cytoplasmic control cannot subtract that, so ER-lumen and
+ribosomal terms are `nonspecific` (`screen_or_assay_artifact` /
+`housekeeping_contamination`). Papers often test against the detected proteome
+rather than the genome, which a `published_analyses` entry should record. The
+worked example is `LIT:NSG_FAMILY_PROXIMITY_INTERACTOME` (NSG1-3 in human
+iPSC-derived neurons), whose real biology is AMPA receptor and endosomal
+recycling.
+
 ### Model-organism sets
 A set is curated in the species it was defined in (`taxon`), and must be scored
 against that species' GAF, never `goa_human`. Three non-human sources are in use:
