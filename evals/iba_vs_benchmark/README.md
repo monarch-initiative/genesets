@@ -18,7 +18,7 @@ a real evaluation.
 1. **Membership** — fetch the benchmark's MSigDB sets' member symbols into a
    `queries.gmt`. mygeneset.info's `_id` is the MSigDB set name, so each curated
    `MSIGDB:<NAME>` set is fetched by querying `<NAME>` and taking the exact
-   `_id`/`source=msigdb` hit. (13 MSigDB sets — mostly newer C8 single-cell
+   `_id`/`source=msigdb` hit. (11 MSigDB sets — mostly newer C8 single-cell
    clusters — are absent from mygeneset.) Most `LIT:` sets store markers in prose
    rather than full membership, but the 12 `LIT:GENETIC` sets are defined by
    short, explicit gene lists, so their membership was **captured directly from
@@ -31,7 +31,7 @@ a real evaluation.
    proliferation regulators; Manguso 2017 in-vivo melanoma immunotherapy screen),
    plus one short curated mechanism panel (Bersuker/Doll 2019 FSP1-CoQ ferroptosis
    suppressors). All HGNC-normalized into `curation/genesets/lit_members.gmt` and
-   folded into `queries.gmt`. Total evaluable: **154** (133 producing all-GOA
+   folded into `queries.gmt`. Total evaluable: **133** (131 producing
    enrichment) — including 44 MSigDB C8 single-cell cell-type signatures
    (membership fetched from mygeneset.info). The two interferon sets added with
    the gene-set-informed factor-model docs are here too: the MSigDB pathway set
@@ -107,23 +107,14 @@ output (see "Guardrail").
 - **`unique_vs_baseline`** — supported-core terms a variant recovers that `all`
   does not.
 
-## Headline result (2026, 154 evaluable / 133 scored sets, GOA `goa_human` 2026-08-05)
+## Headline result (2026, 133 evaluable / 131 scored sets, GOA `goa_human` current)
 
 | variant | recall_core | gap_recovered (disagreements) |
 |---|---|---|
-| all | 0.518 (220/425) | 5 |
-| no_contributes_to | 0.518 (220/425) | 5 |
-| iba_iea | 0.409 (174/425) | 2 |
-| iba | 0.294 (125/425) | 2 |
-
-Refreshed after adding the HALLMARK_BILE_ACID_METABOLISM,
-HALLMARK_CHOLESTEROL_HOMEOSTASIS, HALLMARK_PEROXISOME and
-HALLMARK_XENOBIOTIC_METABOLISM gold sets. This run used
-`prepare_go_eval.py` defaults with the GO 2026-08-05 dated release
-(`eval GO version: releases/2026-07-26`), a UniProtKB-only human GAF
-background, and direct `protein binding` (`GO:0005515`) annotations dropped.
-Membership was rebuilt as 128 exact MyGeneSet MSigDB queries plus 26 captured
-`LIT:` queries; 13 curated MSigDB sets were absent from MyGeneSet.
+| all | 0.559 (229/410) | 7 |
+| no_contributes_to | 0.556 (228/410) | 7 |
+| iba_iea | 0.437 (179/410) | 4 |
+| iba | 0.334 (137/410) | 3 |
 
 Refreshed as the five RFX6-knockdown sets were added. Each refresh re-scored the
 same enrichment run against the previous gold to separate the new sets from GOA
@@ -135,7 +126,7 @@ new core terms, not drift. Note the direction: recall_core *fell* from 0.565 to
 0.559 because the RFX6 sets are hard — of their 16 core terms, all-GOA recovers
 8.
 
-The older RFX6-era numbers were produced with direct `protein binding` (GO:0005515)
+These numbers were produced with direct `protein binding` (GO:0005515)
 annotations included. Since `prepare_go_eval.py` now drops those by default,
 recovered counts are unchanged (all 221, no_contributes_to 220, iba_iea 172,
 iba 133). Only 125 sets are scored (CORE total 391), because
