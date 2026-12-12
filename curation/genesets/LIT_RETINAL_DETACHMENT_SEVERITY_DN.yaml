@@ -1,0 +1,177 @@
+gene_set_id: LIT:RETINAL_DETACHMENT_SEVERITY_DN
+gene_set_name: RETINAL_DETACHMENT_SEVERITY_DN
+collection: LIT:DISEASE_ACTIVITY
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+series: SERIES:RETINAL_DETACHMENT_SEVERITY
+series_role: severe_down
+n_genes: 38
+description: >-
+  Literature-defined disease-activity signature: genes lower in the retinas of
+  patients with more severe rhegmatogenous retinal detachment, from
+  Molinero-Sicilia et al. (Invest Ophthalmol Vis Sci 2026, PMID:42149028,
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC13193212/). Same design as
+  LIT:RETINAL_DETACHMENT_SEVERITY_UP, its pole: 32 detached retinas, a
+  composite clinical severity score (first principal component of nine
+  clinical and imaging variables) split at the median, DESeq2 with adjusted p
+  below 0.05 and absolute log2 fold change of at least 1. This file is the 38
+  down-regulated genes of Supplementary Table S6 (PMC supplement s001.docx);
+  all are current HGNC symbols.
+  INTERPRETATION: the arm is a hypoxia and stress-adaptation program that is
+  weaker in severe cases. It holds classic HIF targets (ADM, ANGPTL4, ANKRD37,
+  SLC2A3, PGK1, ALDOC, GPI, BSG, ERO1A, NUPR1, DDIT3, IGFBP3, MIF), four
+  metallothioneins (MT1E, MT1G, MT1X, MT2A) and the ER-stress factor DDIT3. The
+  authors read it as metabolic failure; the curation names the hypoxia program
+  because most of these genes are HIF targets, which human GOA largely fails to
+  annotate to response to hypoxia. The metal-ion terms that top the authors'
+  enrichment come from one co-regulated metallothionein gene cluster.
+contexts:
+- term:
+    id: MONDO:0005464
+    label: rhegmatogenous retinal detachment
+  context_type: disease
+  role_note: >-
+    The disease; members fall with a composite clinical severity score within
+    detached retinas (high versus low severity at the median).
+- term:
+    id: UBERON:0000966
+    label: retina
+  context_type: anatomical_structure
+  role_note: Detached neural retina collected at vitrectomy.
+associations:
+- term:
+    id: GO:0001666
+    label: response to hypoxia
+  aspect: biological_process
+  category: core_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_gap
+  insight: mechanistic
+  curator_note: >-
+    About a third of the arm are canonical HIF targets (ADM, ANGPTL4,
+    ANKRD37, SLC2A3, PGK1, ALDOC, GPI, BSG, ERO1A, NUPR1, DDIT3, IGFBP3, MIF),
+    yet human GOA annotates only ANGPTL4, ERO1A, LONP1 and PGK1 to the term or
+    its descendants, hence annotation_gap. Detached retina is hypoxic, so a
+    weaker hypoxia-adaptation program in the most severe cases is a specific,
+    testable reading that the authors did not make (they describe it as
+    metabolic and bioenergetic failure); tagged mechanistic for that reason.
+- term:
+    id: GO:0006096
+    label: glycolytic process
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: enrichment_recovered
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: >-
+    Reported as canonical glycolysis (adjusted p 0.016; PGK1, GPI) and
+    recovered more strongly by the authors' whole-transcriptome GSEA (adjusted
+    p 1.1e-4). ALDOC, GPI and PGK1 carry the parent term. Glycolysis is the
+    main HIF output and the photoreceptor's main energy route, so it supports
+    the hypoxia reading rather than standing alone.
+  evidence:
+  - reference: PMID:42149028
+    reference_title: "Transcriptomic Profiling of the Human Retina Reveals Inflammatory and Metabolic Signatures Associated With Clinical Severity After Retinal Detachment."
+    supports: SUPPORT
+    evidence_source: HUMAN_CLINICAL
+    snippet: "Consistent downregulation of metabolic and photoreceptor associated pathways, reflecting mitochondrial dysfunction and bioenergetic failure, was also observed."
+    explanation: The authors' reading of the down arm and of the GSEA.
+- term:
+    id: GO:0071294
+    label: cellular response to zinc ion
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: enrichment_recovered
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: >-
+    Carried by the four metallothioneins (MT1E, MT1G, MT1X, MT2A). They are
+    induced by zinc, glucocorticoids and oxidative stress, so their fall is a
+    plausible part of a weaker stress response, but it is one gene cluster
+    on chromosome 16 regulated together, not four independent signals.
+- term:
+    id: GO:0010273
+    label: detoxification of copper ion
+  aspect: biological_process
+  category: nonspecific
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: enrichment_recovered
+  recovery_status: annotation_supported
+  artifact_cause: multifunctional_gene_bias
+  curator_note: >-
+    The top term of the authors' down-arm enrichment (fold enrichment 131,
+    adjusted p 1.3e-5), with stress response to copper ion and cellular
+    responses to cadmium and copper close behind. Each metallothionein carries
+    a dozen metal-ion annotations, so the same four genes produce the whole
+    run of copper and cadmium terms. Nothing points to copper or cadmium
+    handling in detached retina.
+- term:
+    id: GO:0034976
+    label: response to endoplasmic reticulum stress
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: >-
+    DDIT3 (CHOP) and ERO1A carry it, with NUPR1 nearby. In this arm they are
+    more likely read as part of the hypoxia and integrated stress response
+    than as a separate unfolded protein response.
+published_analyses:
+- reference: PMID:42149028
+  reference_title: "Transcriptomic Profiling of the Human Retina Reveals Inflammatory and Metabolic Signatures Associated With Clinical Severity After Retinal Detachment."
+  analysis_role: original
+  method: >-
+    Over-representation of GO biological process on the 38 down-regulated DEGs
+    (output columns match clusterProfiler; the tool and universe are not named
+    in the methods)
+  annotation_source: GO biological process
+  membership_size: 38
+  membership_note: Identical to this file's membership (Supplementary Table S6, down arm).
+  correction: adjusted p-value with q-value reported
+  significance_threshold: 0.05
+  n_significant: 138
+  significant_unit: GO terms
+  data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13193212/
+  summary: >-
+    Supplementary Table S8. The authors grouped hits into oxidative stress
+    response, metabolism, cellular organization, inflammation and cell death
+    clusters. The ten strongest terms are metal-ion terms carried by the four
+    metallothioneins; glycolysis and macrophage chemotaxis (RARRES2, MDK, MIF)
+    follow.
+  reported_terms:
+  - reported_id: GO:0010273
+    reported_label: detoxification of copper ion
+    term:
+      id: GO:0010273
+      label: detoxification of copper ion
+    p_adjust: 1.31e-05
+    significant: true
+    authors_stance: reported
+  - reported_id: GO:0071294
+    reported_label: cellular response to zinc ion
+    term:
+      id: GO:0071294
+      label: cellular response to zinc ion
+    p_adjust: 2.66e-05
+    significant: true
+    authors_stance: reported
+  - reported_id: GO:0061621
+    reported_label: canonical glycolysis
+    term:
+      id: GO:0061621
+      label: canonical glycolysis
+    p_adjust: 0.0159
+    significant: true
+    authors_stance: highlighted

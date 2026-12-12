@@ -1,0 +1,264 @@
+gene_set_id: LIT:RETINAL_DETACHMENT_SEVERITY_UP
+gene_set_name: RETINAL_DETACHMENT_SEVERITY_UP
+collection: LIT:DISEASE_ACTIVITY
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+series: SERIES:RETINAL_DETACHMENT_SEVERITY
+series_role: severe_up
+n_genes: 31
+description: >-
+  Literature-defined disease-activity signature: genes higher in the retinas of
+  patients with more severe rhegmatogenous retinal detachment, from
+  Molinero-Sicilia et al. (Invest Ophthalmol Vis Sci 2026, PMID:42149028,
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC13193212/). Full-length RNA-seq was
+  run on detached retina collected at vitrectomy from 32 patients. A clinical
+  severity score was built as the first principal component of baseline
+  visual acuity, macula and fovea status, hyperreflective points, detached
+  quadrants, days to surgery, ellipsoid zone and external limiting membrane
+  alterations and days since symptom onset; patients were split at its median
+  and compared with DESeq2 (age and sex as covariates; adjusted p below 0.05
+  and absolute log2 fold change of at least 1). The published list
+  (Supplementary Table S6, PMC supplement s001.docx) has 31 genes up and 38 down
+  in the high-severity group; this file is the up arm and
+  LIT:RETINAL_DETACHMENT_SEVERITY_DN is its pole. All 31 symbols are current
+  HGNC symbols. The table's description column labels MT-ND5 and MT-ND6 as
+  pseudogenes, but the symbols and their very high base means (215,334 and
+  23,781) identify the mitochondrially encoded genes, which are kept.
+  INTERPRETATION: the arm is an immune and inflammatory infiltrate (FCGR3A,
+  LAPTM5, HCLS1, ARHGDIB, HAVCR2, CASP4, GBP4, SAMHD1, PLSCR1) with
+  immediate-early genes (FOS, BTG2) and three mitochondrially encoded
+  transcripts. The paper's most cited "unexpected" result, olfactory receptor
+  enrichment, does not come from this list: it came from GSEA over the whole
+  transcriptome ranked by unshrunk log2 fold change, where olfactory receptor
+  genes with near-zero counts take extreme fold changes. None of the 31
+  members is an olfactory receptor, so a tool that reports smell terms for this
+  set is wrong.
+contexts:
+- term:
+    id: MONDO:0005464
+    label: rhegmatogenous retinal detachment
+  context_type: disease
+  role_note: >-
+    The disease; members rise with a composite clinical severity score within
+    detached retinas (high versus low severity at the median), not detached
+    versus attached retina.
+- term:
+    id: UBERON:0000966
+    label: retina
+  context_type: anatomical_structure
+  role_note: Detached neural retina collected at vitrectomy.
+associations:
+- term:
+    id: GO:0006954
+    label: inflammatory response
+  aspect: biological_process
+  category: core_process
+  confidence: high
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: >-
+    The paper's headline for severe detachment. Five members carry the term
+    in human GOA (CASP4, FCGR3A, FOS, PLSCR1, TXNIP), and the rest of the immune
+    module (LAPTM5, HCLS1, HAVCR2, GBP4) points the same way. The authors'
+    own enrichment of this list split the signal into narrower terms (TNF
+    production, macrophage activation, interleukin-2 production), so the parent is
+    curator_added.
+  evidence:
+  - reference: PMID:42149028
+    reference_title: "Transcriptomic Profiling of the Human Retina Reveals Inflammatory and Metabolic Signatures Associated With Clinical Severity After Retinal Detachment."
+    supports: SUPPORT
+    evidence_source: HUMAN_CLINICAL
+    snippet: "Severe RD was characterized by strong upregulation of immune and inflammatory genes and pathways"
+    explanation: The abstract's statement of the up-arm biology.
+- term:
+    id: GO:0042116
+    label: macrophage activation
+  aspect: biological_process
+  category: core_process
+  confidence: medium
+  specificity: lineage_shared
+  seed_source: enrichment_recovered
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: >-
+    Reported by the authors (adjusted p 0.034; FCGR3A, HAVCR2, LRRK2). Human
+    GOA gives it to FCGR3A and HAVCR2 only. Infiltrating macrophages and
+    activated microglia are the expected source of the immune transcripts in
+    detached retina, and the authors' MCP-counter estimate also put more
+    immune cells in the poor-acuity group.
+- term:
+    id: GO:0042776
+    label: proton motive force-driven mitochondrial ATP synthesis
+  aspect: biological_process
+  category: nonspecific
+  confidence: medium
+  specificity: ubiquitous
+  seed_source: enrichment_recovered
+  recovery_status: annotation_supported
+  artifact_cause: screen_or_assay_artifact
+  curator_note: >-
+    Reported up (adjusted p 0.027) together with a chain of ATP synthesis,
+    oxidative phosphorylation and complex I assembly terms, all carried by the
+    same three mitochondrially encoded transcripts (MT-ATP8, MT-ND5, MT-ND6).
+    The share of reads from mtDNA moves with tissue state and handling, and the
+    same paper's whole-transcriptome GSEA found mitochondrial components DOWN
+    with severity, so this is not evidence of more oxidative phosphorylation.
+- term:
+    id: GO:0060159
+    label: regulation of dopamine receptor signaling pathway
+  aspect: biological_process
+  category: nonspecific
+  confidence: medium
+  specificity: cell_type_specific
+  seed_source: enrichment_recovered
+  recovery_status: annotation_supported
+  artifact_cause: multifunctional_gene_bias
+  curator_note: >-
+    The top-ranked term of the authors' up-arm enrichment (fold enrichment
+    111, adjusted p 0.027) rests on two genes, LRRK2 and RGS4. LRRK2 is among
+    the most heavily annotated human genes and also carries this list's
+    macrophage activation, nuclear import and ketone-response hits. A two-gene
+    hit with a huge fold enrichment in a 31-gene list is not dopaminergic
+    biology.
+- term:
+    id: GO:1904628
+    label: cellular response to phorbol 13-acetate 12-myristate
+  aspect: biological_process
+  category: nonspecific
+  confidence: low
+  specificity: ubiquitous
+  seed_source: enrichment_recovered
+  recovery_status: annotation_supported
+  artifact_cause: screen_or_assay_artifact
+  curator_note: >-
+    Second-ranked up term (adjusted p 0.027), carried by the immediate-early
+    genes FOS and BTG2. No phorbol ester was involved; immediate-early genes
+    rise with any acute stimulus, including the time between detachment,
+    surgery and freezing, which itself is part of the severity score.
+- term:
+    id: GO:0050911
+    label: detection of chemical stimulus involved in sensory perception of smell
+  aspect: biological_process
+  category: false_association
+  confidence: high
+  specificity: cell_type_specific
+  seed_source: curator_added
+  recovery_status: false_association
+  artifact_cause: screen_or_assay_artifact
+  curator_note: >-
+    The paper's "unexpected" olfactory result (GSEA adjusted p 0.0027 for this
+    term and 0.0002 for olfactory receptor activity, Supplementary Tables S11
+    and S15). It came from GSEA over the whole transcriptome ranked by log2
+    fold change, not from this list: none of the 31 members is annotated to
+    the term. Olfactory receptor genes are essentially unexpressed in neural
+    retina, and unshrunk fold changes of near-zero counts are extreme by
+    chance, which puts gene families of silent genes at the ends of a
+    fold-change ranking. Recorded so that a method that reports smell for this
+    set is scored as wrong; curator_added because it is not in the paper's
+    enrichment of this list.
+  evidence:
+  - reference: PMID:42149028
+    reference_title: "Transcriptomic Profiling of the Human Retina Reveals Inflammatory and Metabolic Signatures Associated With Clinical Severity After Retinal Detachment."
+    supports: REFUTE
+    evidence_source: HUMAN_CLINICAL
+    snippet: "Unexpected enrichment of sensory and olfactory receptor pathways suggested a potential contribution to post-detachment neurodegeneration."
+    explanation: >-
+      The authors' interpretation, which this curation does not accept for the
+      reasons in the note; recorded as REFUTE of the claim as applied to this
+      gene list.
+published_analyses:
+- reference: PMID:42149028
+  reference_title: "Transcriptomic Profiling of the Human Retina Reveals Inflammatory and Metabolic Signatures Associated With Clinical Severity After Retinal Detachment."
+  analysis_role: original
+  method: >-
+    Over-representation of GO biological process on the 31 up-regulated DEGs
+    (output columns match clusterProfiler; the tool and universe are not named
+    in the methods)
+  annotation_source: GO biological process
+  membership_size: 31
+  membership_note: Identical to this file's membership (Supplementary Table S6, up arm).
+  correction: adjusted p-value with q-value reported
+  significance_threshold: 0.05
+  n_significant: 48
+  significant_unit: GO terms
+  data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13193212/
+  summary: >-
+    Supplementary Table S7. The authors grouped the hits into oxidative stress,
+    inflammation, nucleotide metabolism and sensory perception clusters. Most
+    hits rest on two or three genes; the ATP-synthesis terms rest on the three
+    mtDNA transcripts and the "sensory perception" cluster on LRRK2 and RGS4.
+  reported_terms:
+  - reported_id: GO:0060159
+    reported_label: regulation of dopamine receptor signaling pathway
+    term:
+      id: GO:0060159
+      label: regulation of dopamine receptor signaling pathway
+    p_adjust: 0.0273
+    significant: true
+    authors_stance: reported
+  - reported_id: GO:1904628
+    reported_label: cellular response to phorbol 13-acetate 12-myristate
+    term:
+      id: GO:1904628
+      label: cellular response to phorbol 13-acetate 12-myristate
+    p_adjust: 0.0273
+    significant: true
+    authors_stance: reported
+  - reported_id: GO:0042776
+    reported_label: proton motive force-driven mitochondrial ATP synthesis
+    term:
+      id: GO:0042776
+      label: proton motive force-driven mitochondrial ATP synthesis
+    p_adjust: 0.0273
+    significant: true
+    authors_stance: reported
+  - reported_id: GO:0042116
+    reported_label: macrophage activation
+    term:
+      id: GO:0042116
+      label: macrophage activation
+    p_adjust: 0.0337
+    significant: true
+    authors_stance: highlighted
+- reference: PMID:42149028
+  reference_title: "Transcriptomic Profiling of the Human Retina Reveals Inflammatory and Metabolic Signatures Associated With Clinical Severity After Retinal Detachment."
+  analysis_role: original
+  tool: clusterProfiler 4.12.6 (GSEA)
+  method: >-
+    GSEA over all expressed genes ranked by DESeq2 log2 fold change between
+    high- and low-severity groups, GO BP, MF and CC
+  annotation_source: GO gene set collection (clusterProfiler)
+  membership_note: >-
+    Not this list: a ranked whole-transcriptome analysis. Recorded because its
+    olfactory result is the one the shortlist and the abstract highlight, and
+    none of the genes behind it is a member here.
+  correction: p-value below 0.01, FDR q-values reported
+  significance_threshold: 0.01
+  data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13193212/
+  summary: >-
+    Up with severity: olfactory detection terms (BP, Supplementary Table S11)
+    and olfactory receptor activity (MF, Table S15), Fc-gamma receptor
+    signaling. The olfactory core genes (OR1A1, OR14J1, OR10K1 and others) are
+    not expressed in retina; see the GO:0050911 association.
+  snippet: "Unexpected enrichment of sensory and olfactory receptor pathways suggested a potential contribution to post-detachment neurodegeneration."
+  reported_terms:
+  - reported_id: GO:0050911
+    reported_label: detection of chemical stimulus involved in sensory perception of smell
+    term:
+      id: GO:0050911
+      label: detection of chemical stimulus involved in sensory perception of smell
+    p_adjust: 0.00275
+    significant: true
+    authors_stance: highlighted
+  - reported_id: GO:0004984
+    reported_label: olfactory receptor activity
+    term:
+      id: GO:0004984
+      label: olfactory receptor activity
+    p_adjust: 0.000202
+    significant: true
+    authors_stance: highlighted
