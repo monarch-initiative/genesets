@@ -6,14 +6,12 @@ taxon:
   id: NCBITaxon:9606
   label: Homo sapiens
 direction: UP
-series: SERIES:SCHERER_LIVE_VIRAL_VACCINE_PBMC
-series_role: vaccinia_5_7d
 n_genes: 307
 description: >-
   MSigDB C7 immunologic signature of genes up-regulated in peripheral blood
   mononuclear cells from 18-32 year-old adults 5-7 days after APSV Wetvax
   vaccinia vaccination versus day 0. The set is a larger, later vaccinia PBMC
-  program than the 2-4 day pole: it retains the IFIT/OAS/MX/RSAD2 antiviral
+  program than the 2-4 day signature: it retains the IFIT/OAS/MX/RSAD2 antiviral
   module and adds monocyte/innate inflammatory genes (C1QA, C1QB, C3AR1,
   CASP1, CYBB, IL1RN, NLRP3, TLR1, TLR2, TLR8) together with class I and class
   II antigen-presentation genes (CD74, HLA-B, HLA-DPA1, HLA-DPB1, HLA-DQB1,
@@ -35,15 +33,16 @@ associations:
     recovery_status: annotation_supported
     insight: confirmatory
     curator_note: >-
-      Thirty members directly annotated to defense response to virus are
-      present, including AIM2, APOBEC3B, IFI27, IFI44L, IFI6, IFIT2, IFIT3,
-      IFIT5, IFITM1, IFITM2, IFITM3, IRF1, IRF7, ISG15, MX1, MX2, MYD88,
-      OAS1, OAS2, PLSCR1, RSAD2, STAT1, STAT2, TLR2, TLR8, and ZNFX1. The
-      strong enrichment for GO:0051607 captures the dominant antiviral
-      transcriptional program induced in PBMCs by live vaccinia vaccination.
+      Thirty-five members carry defense-response-to-virus annotations in
+      GOA-human: AIM2, APOBEC3B, CASP1, CXCL10, GBP2, HERC5, IFI27, IFI44L,
+      IFI6, IFIT1, IFIT2, IFIT3, IFIT5, IFITM1, IFITM2, IFITM3, IRF1, IRF2,
+      IRF7, ISG15, LILRB1, MX1, MX2, MYD88, OAS1, OAS2, PLSCR1, RSAD2, STAT1,
+      STAT2, TLR2, TLR8, TRIM21, USP18, and ZNFX1. The strong enrichment for
+      GO:0051607 captures the dominant antiviral transcriptional program
+      induced in PBMCs by live vaccinia vaccination.
   - term:
-      id: GO:0034341
-      label: response to type II interferon
+      id: GO:0140374
+      label: antiviral innate immune response
     aspect: biological_process
     category: core_process
     confidence: high
@@ -52,15 +51,14 @@ associations:
     recovery_status: annotation_supported
     insight: confirmatory
     curator_note: >-
-      The day 5-7 vaccinia set contains an IFN-gamma-responsive block that
-      includes CALCOCO2, CD74, GCH1, IFITM1, IFITM2, IFITM3, PSMA4, PSMA6,
-      PSMB2, PSMB3, PSMB9, PSMB10, STAT1, and TRIM21. These carriers recover
-      response to type II interferon and explain the coincident MHC,
-      immunoproteasome, and antiviral-effector membership of this later PBMC
-      signature.
+      CXCL10, GBP2, HERC5, IFIT1, IFIT2, IFIT3, IFIT5, MX1, OAS1, OAS2,
+      TRIM21, and USP18 annotate to the more specific antiviral innate immune
+      response term. This IFN-stimulated effector subset is a core process
+      because the late vaccinia response is still organized around the same
+      antiviral IFIT/MX/OAS program represented by GO:0051607.
   - term:
-      id: GO:0140374
-      label: antiviral innate immune response
+      id: GO:0034340
+      label: response to type I interferon
     aspect: biological_process
     category: supporting_process
     confidence: high
@@ -69,11 +67,30 @@ associations:
     recovery_status: annotation_supported
     insight: confirmatory
     curator_note: >-
-      CXCL10, GBP2, HERC5, IFIT1, IFIT2, IFIT3, IFIT5, MX1, OAS1, OAS2,
-      TRIM21, and USP18 annotate to the more specific antiviral innate immune
-      response term. This IFN-stimulated effector subset is a key arm of the
-      vaccinia response but is scored supporting to avoid duplicating the
-      broader viral-defense core.
+      IFI27, IFIT1, IFITM1, IFITM2, IFITM3, IRF7, ISG15, MX1, MYD88, OAS1,
+      OAS2, PSMA4, PSMA6, PSMB2, PSMB3, PSME1, PSME2, STAT1, and STAT2
+      recover response to type I interferon. The term captures the downstream
+      type-I-IFN/ISG axis of the vaccinia PBMC program, but IFNA/IFNB ligands
+      are absent and the more specific antiviral effector terms above describe
+      the biology more directly.
+  - term:
+      id: GO:0034341
+      label: response to type II interferon
+    aspect: biological_process
+    category: supporting_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      The day 5-7 vaccinia set contains an IFN-gamma-responsive block including
+      AIF1, CALCOCO2, CASP1, CD74, GBP1, GBP2, GCH1, HCK, HLA-DPA1, IFITM1,
+      IFITM2, IFITM3, IFNGR2, IRF1, JAK2, LGALS9, STAT1, and TRIM21. These
+      carriers explain the coincident MHC, immunoproteasome, and inflammatory
+      membership, but IFNG itself is absent and the dominant effector block is
+      the IFIT/OAS/MX antiviral module, so type-II-interferon response is a
+      supporting signal.
   - term:
       id: GO:0045071
       label: negative regulation of viral genome replication
@@ -98,7 +115,7 @@ associations:
     specificity: lineage_shared
     seed_source: enrichment_recovered
     recovery_status: annotation_supported
-    insight: confirmatory
+    insight: mechanistic
     curator_note: >-
       The later vaccinia membership adds a coherent antigen-presentation
       cassette that is absent from the 2-4 day set: CD74, CTSL, CTSS, HLA-B,
