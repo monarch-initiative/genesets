@@ -1,0 +1,86 @@
+---
+name: review-curation-pr
+description: >-
+  Use when reviewing a pull request (or your own diff before opening one) that
+  adds or changes curated gene-set interpretations under curation/genesets/.
+  A checklist of the findings PR reviews keep raising, with the severity to
+  give each. Curation sessions run it as a self-review before opening a PR.
+---
+
+# Reviewing a curation PR
+
+A checklist for a diff that touches `curation/genesets/*.yaml` and
+`manifest.tsv`. The rules behind it are in
+`.claude/skills/curate-geneset/SKILL.md` and `curation/README.md`; this file
+only says what to check and how hard to push.
+
+**Curation sessions:** run this over your own diff (`git diff origin/main`)
+before opening the PR, and fix what it finds. Most review rounds so far were
+spent on the items below.
+
+Get the change with `gh pr diff` / `gh pr view`. For each item, read the YAML
+and, where it says so, the set's membership.
+
+## Severity
+
+- 🔴 **CRITICAL** — wrong results or a broken gate: an obsolete, merged or
+  wrong GO id or label; a fabricated PMID, quote or gene; a snippet that is not
+  verbatim; a validator failure; a direction or category that is plainly wrong.
+- 🟡 **IMPORTANT** — the gold is weaker or less honest than it should be:
+  items 1–7 below, missing manifest rows, a judgment with no reason given.
+- 🔵 **SUGGESTION** — clarity, extra coverage, wording.
+
+## Checklist
+
+1. **Gold seeded only from enrichment** (🟡). If every association in a set is
+   `seed_source: enrichment_recovered`, the set scores ~100% recall by
+   construction. Check the set's name and description: the biology it names
+   should be there, as `curator_added` with an honest `recovery_status`. Ask
+   only for terms the set's name or description names and the membership
+   supports; never ask for terms to be added (or removed) to move a recall
+   number.
+2. **Series misuse** (🟡). `series`/`series_role` link distinct poles of one
+   axis that are expected to resolve differently, with at least two poles
+   curated. Flag a series whose members share a study but resolve to the same
+   program, or a series with only one curated member.
+3. **Direction overridden without a source** (🟡, 🔴 if clearly inverted).
+   `X_VS_Y_UP` is higher in X. A YAML that reads the set as the other arm must
+   cite the GEO sample assignment or the paper. A few genes, or which terms
+   enrichment returned, are not enough.
+4. **`insight: mechanistic` on a generic term** (🟡). Apoptosis and its
+   regulation, proliferation, generic PI3K/MAPK, response to cytokine,
+   inflammatory response and other expected immune terms are `confirmatory`.
+5. **No evidence for the source study** (🔵, 🟡 when the YAML makes a claim,
+   such as a direction, that rests on the paper). A verified PMID without a
+   snippet is fine. Never suggest a PMID you have not resolved; say "if you can
+   confirm the PMID".
+6. **Eval README edited** (🟡). A curation PR must not touch
+   `evals/iba_vs_benchmark/README.md`; eval numbers go in the PR description,
+   and the README is refreshed in its own eval PR. Do not ask a curation PR to
+   update it.
+7. **Symbols not in the membership** (🟡, 🔴 if fabricated). Every gene named
+   in a note should be in the set (spelled as there, current HGNC symbol), or
+   be described as absent. A carrier list should be the members GOA annotates
+   to the term, not the whole pathway's membership.
+
+Also check:
+
+8. **Ontology ids current.** Every GO/CL/UBERON/MONDO id resolves to its exact
+   label and is not obsolete or merged (🔴). The validator's drift gate checks
+   this; if you cannot run it, check the ids you know and say which you did not.
+9. **Manifest consistent** (🟡). One `manifest.tsv` row per new set, with
+   context and `series`/`series_role` matching the YAML.
+10. **Snippets verbatim or absent** (🔴). Every `snippet` has a `reference`, and
+    is the paper's exact text. No snippet is better than a paraphrase.
+11. **Gold not refit** (🟡). `category` is the biology; `recovery_status` comes
+    from the membership and GOA, not from a tool's output. Notes that justify a
+    call by "the enrichment returned X" should be reworded around carrier genes.
+
+## Scope of the review
+
+Say what you could not check. A reviewer that cannot run `uv` or the
+validators (as in the CI review sandbox), or cannot fetch the membership,
+states that once and relies on the PR's reported `just curate-validate` and
+`just curate-test` results; it does not raise their absence as an issue.
+When the PR quotes `WARNING:` lines from `genesets-workflows curate validate`,
+check that each is either fixed or explained.

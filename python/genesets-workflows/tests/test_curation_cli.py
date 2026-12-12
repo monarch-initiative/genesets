@@ -34,3 +34,20 @@ def test_dispatcher_routes_curate(tmp_path):
     rc = dispatch("curate")(["report", "-i", str(EXAMPLE), "-o", str(out)])
     assert rc == 0
     assert out.exists()
+
+
+def test_warnings_command(tmp_path):
+    interp = tmp_path / "X.yaml"
+    interp.write_text(
+        "gene_set_id: LIT:X\ngene_set_name: X\nseries: SERIES:LONE\n"
+        "associations:\n- term: {id: 'GO:0042632', label: cholesterol homeostasis}\n"
+        "  seed_source: enrichment_recovered\n  recovery_status: annotation_supported\n"
+        "  curator_note: NPCA1 carries it\n"
+    )
+    (tmp_path / "lit_members.gmt").write_text("X\tcurated\tNPC1\n")
+    result = runner.invoke(curation_cli.app, ["warnings", str(interp)])
+    assert result.exit_code == 0, result.output
+    assert "every association is enrichment_recovered" in result.output
+    assert "series SERIES:LONE has only this set" in result.output
+    assert "note cites NPCA1" in result.output
+    assert "warnings: 3, files: 1" in result.output

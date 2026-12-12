@@ -49,6 +49,25 @@ def validate(
     raise typer.Exit(code)
 
 
+@app.command("warnings")
+def warnings_cmd(
+    paths: list[Path] = typer.Argument(None, help="Interpretation YAMLs (default: every curation/genesets/*.yaml)."),
+) -> None:
+    """Print the warn-only curation checks (the ones `validate` also prints); always exits 0."""
+    from genesets_workflows.curation import model
+
+    files = list(paths or sorted(Path("curation/genesets").glob("*.yaml")))
+    series = {d: validate_mod.series_counts(d) for d in {f.parent for f in files}}
+    members = {d: validate_mod.offline_memberships(d) for d in series}
+    total = 0
+    for f in files:
+        found = validate_mod.curation_warnings(model.load_interpretation(f), series[f.parent], members[f.parent])
+        for warning in found:
+            typer.echo(f"WARNING {f.name}: {warning}")
+        total += len(found)
+    typer.echo(f"warnings: {total}, files: {len(files)}")
+
+
 @app.command()
 def drift(
     paths: list[Path] = typer.Argument(None, help="Interpretation YAMLs (default: every curation/genesets/*.yaml)."),

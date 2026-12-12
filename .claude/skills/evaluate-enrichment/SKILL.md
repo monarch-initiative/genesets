@@ -82,6 +82,8 @@ When the **curate-geneset** skill adds sets, fold them in before re-scoring:
 append MSigDB memberships to `queries.msigdb` and `LIT:` memberships are already
 in `lit_members.gmt`; rebuild `queries.gmt = queries.msigdb + lit_members.gmt`;
 re-run steps 3–4. The GO+GOA download (step 2) can be reused.
+A curation PR reports the new numbers in its description; refresh the
+headline numbers in `evals/iba_vs_benchmark/README.md` in a separate eval PR.
 
 ## The guardrail — the eval measures, it never refits the gold
 
