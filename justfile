@@ -74,6 +74,17 @@ curate-validate: curate-build-rankings
       printf 'FAILED (%d):\n' "${#failed[@]}"; printf '  %s\n' "${failed[@]}"; exit 1; \
     fi
 
+# Print the warn-only curation checks (enrichment-only seeds, lone series, note symbols) across the corpus.
+curate-warnings:
+    {{gw}} genesets-workflows curate warnings
+
+# Warn when a branch that changes curated sets also edits the eval README (refresh it in its own eval PR).
+curate-check-eval-readme base="origin/main":
+    changed=$(git diff --name-only {{base}}...HEAD); \
+    if grep -q '^curation/genesets/' <<< "$changed" && grep -qx 'evals/iba_vs_benchmark/README.md' <<< "$changed"; then \
+      echo "WARNING: this branch changes curation/genesets/ and evals/iba_vs_benchmark/README.md; refresh the eval README in its own PR"; \
+    fi
+
 # Report ontology drift (obsolete / merged / relabelled terms) across the corpus against the current ontologies.
 curate-drift:
     {{gw}} genesets-workflows curate drift
