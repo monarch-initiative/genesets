@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import re
 import subprocess
+from collections import Counter
 from pathlib import Path
 
 TARGET_CLASS = "GeneSetInterpretation"
@@ -63,6 +65,89 @@ def noise_label_errors(interp) -> list[str]:
                     f"{assoc.term.id}: no category, but hit_adjudication says every hit was labelled"
                 )
     return errors
+
+
+SERIES_LINE = re.compile(r"^series:\s*(\S+)\s*$", re.MULTILINE)
+# A gene-like token: upper case, containing a digit (NPC1, ATP6V1A). Words
+# without digits (GOA, ER, IFN) are too often not genes to check.
+SYMBOL = re.compile(r"\b[A-Z][A-Z0-9]*[0-9][A-Z0-9]*\b")
+# Statuses whose carriers are, by definition, in the set.
+IN_SET_STATUSES = {"annotation_supported", "annotation_gap"}
+
+
+def series_counts(directory: Path) -> Counter:
+    """Count curated sets per `series` id among the YAMLs in a directory.
+
+    Reads the `series:` line directly, so it stays cheap when every file in
+    the corpus is validated.
+    """
+    counts = Counter()
+    for f in Path(directory).glob("*.yaml"):
+        counts.update(SERIES_LINE.findall(f.read_text()))
+    return counts
+
+
+def offline_memberships(directory: Path) -> dict[str, set[str]]:
+    """Memberships committed beside the YAMLs (`*_members.gmt`), by set name.
+
+    Only literature and model-organism sets have their genes in the repo;
+    MSigDB memberships are fetched from mygeneset.info and are absent here.
+    Symbols are upper-cased so mouse and yeast symbols compare too.
+    """
+    members = {}
+    for gmt in Path(directory).glob("*_members.gmt"):
+        for line in gmt.read_text().splitlines():
+            name, _source, *genes = line.split("\t")
+            members[name] = {g.upper() for g in genes}
+    return members
+
+
+def cited_symbols_absent(note: str, members: set[str]) -> list[str]:
+    """Gene-like tokens in a note that are not in the membership.
+
+    >>> cited_symbols_absent("NPCA1 and ABCG8 carry it; see GO:0042632", {"NPC1", "ABCG8"})
+    ['NPCA1']
+    """
+    return sorted({t for t in SYMBOL.findall(note) if t.upper() not in members})
+
+
+def curation_warnings(
+    interp,
+    series_count: Counter,
+    memberships: dict[str, set[str]],
+) -> list[str]:
+    """Warn-only checks for the findings curation reviews keep raising.
+
+    - every association `enrichment_recovered`: the gold restates the tool's
+      output, and the set's named biology is likely missing;
+    - a `series` with only one curated member: a series links two or more poles;
+    - gene symbols in a carrier note (`annotation_supported`/`annotation_gap`)
+      that are not in the membership, when the membership is in the repo.
+    """
+    warnings = []
+    seeds = {a.seed_source for a in interp.associations}
+    if seeds == {"enrichment_recovered"}:
+        warnings.append(
+            "every association is enrichment_recovered: add the set's named biology "
+            "as curator_added with an honest recovery_status"
+        )
+    if interp.series and series_count[interp.series] < 2:
+        warnings.append(
+            f"series {interp.series} has only this set: a series links two or more "
+            "curated poles; add the partner or drop series/series_role"
+        )
+    members = memberships.get(interp.gene_set_name)
+    if members:
+        for assoc in interp.associations:
+            if assoc.recovery_status not in IN_SET_STATUSES:
+                continue
+            absent = cited_symbols_absent(assoc.curator_note or "", members)
+            if absent:
+                warnings.append(
+                    f"{assoc.term.id}: note cites {', '.join(absent)}, not in the "
+                    f"membership; check the spelling, or say they are absent"
+                )
+    return warnings
 
 
 def build_commands(
@@ -144,6 +229,10 @@ def validate_file(
     errors = ranking_errors(interp, Path(path).parent)
     print("$ noise-label check (artifact_cause, hit_adjudication)")
     errors += noise_label_errors(interp)
+    print("$ curation warnings (enrichment-only seeds, lone series, note symbols)")
+    directory = Path(path).parent
+    for warning in curation_warnings(interp, series_counts(directory), offline_memberships(directory)):
+        print(f"  WARNING: {warning}")
     for error in errors:
         print(f"  ERROR: {error}")
     return 1 if errors else 0

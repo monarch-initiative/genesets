@@ -1,4 +1,7 @@
+from collections import Counter
 from pathlib import Path
+
+import pytest
 
 from genesets_workflows.curation import model, validate
 
@@ -126,3 +129,80 @@ def test_hit_adjudication_round_trips(tmp_path):
     back = model.load_interpretation(path)
     assert back.hit_adjudication.pooled_variants == ["all", "iba"]
     assert back.associations[0].artifact_cause == "overly_general_term"
+
+
+def _warn_assoc(seed="enrichment_recovered", status="annotation_supported", note=None):
+    return model.TermAssociation(
+        term=model.Term(id="GO:0042632", label="cholesterol homeostasis"),
+        seed_source=seed,
+        recovery_status=status,
+        curator_note=note,
+    )
+
+
+def _warn_interp(associations, series=None):
+    return model.GeneSetInterpretation(
+        gene_set_id="LIT:X", gene_set_name="X", series=series, associations=associations
+    )
+
+
+@pytest.mark.parametrize(
+    "seeds,warned",
+    [
+        (["enrichment_recovered"], True),
+        (["enrichment_recovered", "enrichment_recovered"], True),
+        (["enrichment_recovered", "curator_added"], False),
+        ([], False),
+    ],
+)
+def test_enrichment_only_warning(seeds, warned):
+    found = validate.curation_warnings(_warn_interp([_warn_assoc(seed=s) for s in seeds]), Counter(), {})
+    assert any("enrichment_recovered" in w for w in found) == warned
+
+
+@pytest.mark.parametrize(
+    "count,warned", [(1, True), (2, False), (5, False)]
+)
+def test_lone_series_warning(count, warned):
+    found = validate.curation_warnings(
+        _warn_interp([_warn_assoc(seed="curator_added")], series="SERIES:S"), Counter({"SERIES:S": count}), {}
+    )
+    assert any("SERIES:S" in w for w in found) == warned
+
+
+@pytest.mark.parametrize(
+    "status,note,absent",
+    [
+        ("annotation_supported", "NPC1 and ABCG8 carry it", None),
+        ("annotation_supported", "NPCA1 and ABCG8 carry it", "NPCA1"),
+        ("annotation_gap", "NPC1, LDLR2 present", "LDLR2"),
+        ("membership_gap", "SREBF2 is absent from the set", None),
+        ("annotation_supported", None, None),
+    ],
+)
+def test_note_symbol_warning(status, note, absent):
+    found = validate.curation_warnings(
+        _warn_interp([_warn_assoc(seed="curator_added", status=status, note=note)]),
+        Counter(),
+        {"X": {"NPC1", "ABCG8"}},
+    )
+    assert [w for w in found if "note cites" in w] == (
+        [f"GO:0042632: note cites {absent}, not in the membership; check the spelling, or say they are absent"]
+        if absent else []
+    )
+
+
+def test_note_symbols_skipped_without_offline_membership():
+    found = validate.curation_warnings(
+        _warn_interp([_warn_assoc(seed="curator_added", note="NPCA1 carries it")]), Counter(), {}
+    )
+    assert found == []
+
+
+def test_corpus_readers(tmp_path):
+    (tmp_path / "a.yaml").write_text("gene_set_id: LIT:A\nseries: SERIES:S\nseries_role: up\n")
+    (tmp_path / "b.yaml").write_text("gene_set_id: LIT:B\nseries: SERIES:S\n")
+    (tmp_path / "c.yaml").write_text("gene_set_id: LIT:C\n")
+    (tmp_path / "lit_members.gmt").write_text("A\tcurated\tNPC1\tAbcg8\n")
+    assert validate.series_counts(tmp_path) == Counter({"SERIES:S": 2})
+    assert validate.offline_memberships(tmp_path) == {"A": {"NPC1", "ABCG8"}}
