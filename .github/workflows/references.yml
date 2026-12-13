@@ -28,17 +28,16 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - uses: astral-sh/setup-uv@v6
-      - name: Install the curation tools and just
-        run: |
-          uv sync --project python/genesets-workflows --extra curation
-          uv tool install rust-just
+      - uses: extractions/setup-just@v3
+      - name: Install the curation tools
+        run: uv sync --project python/genesets-workflows --extra curation
       - name: Validate snippets against the committed cache, offline
         env:
           # Any attempt to fetch a reference fails, so only the committed cache counts.
+          # (Actions env names are case-insensitive, so the lowercase forms can't be set too;
+          # Python's HTTP clients read the uppercase ones.)
           HTTP_PROXY: http://127.0.0.1:9
           HTTPS_PROXY: http://127.0.0.1:9
-          http_proxy: http://127.0.0.1:9
-          https_proxy: http://127.0.0.1:9
           NO_PROXY: ""
           UV_OFFLINE: "1"
         run: just curate-validate-references-offline
