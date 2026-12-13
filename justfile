@@ -88,6 +88,8 @@ curate-validate-references-offline *files:
     set -euo pipefail
     files=({{files}})
     if (( ${#files[@]} == 0 )); then files=(curation/genesets/*.yaml); fi
+    # The validator only opens cache entries for citations with a snippet or title, so check them all first.
+    {{gw}} genesets-workflows curate check-reference-cache "${files[@]}"
     {{gw}} linkml-reference-validator validate data "${files[@]}" \
       --schema {{curation_schema}} --target-class GeneSetInterpretation \
       --cache-dir curation/references_cache --config curation/conf/reference_validator_config.yaml \

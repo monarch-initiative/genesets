@@ -75,6 +75,12 @@ Also check:
 11. **Gold not refit** (🟡). `category` is the biology; `recovery_status` comes
     from the membership and GOA, not from a tool's output. Notes that justify a
     call by "the enrichment returned X" should be reworded around carrier genes.
+12. **Reference cache committed** (🔴). Every reference the diff newly cites has
+    a file in `curation/references_cache/` in the same PR, written by
+    `just curate-fetch-reference`, whose title and abstract match the paper
+    (not a bot-check or landing page). The `references` CI check enforces the
+    file's presence. Check that the cache files are for the cited papers, but do
+    not read the cache diff line by line; it is fetched text, not curation.
 
 ## Scope of the review
 
