@@ -17,7 +17,7 @@ obsolescence, biology-first `category`, orthogonal `recovery_status`, and
 ## Layout
 - `genesets/CGSA_<SET>.yaml` — one interpretation per DEG module.
 - `genesets/cgsa_members.gmt` — the module memberships (from the benchmark).
-- `genesets/manifest.tsv` — index (same columns as the native manifest).
+- `genesets/manifest.tsv` — index (same columns as the native manifest). Derived by `just curate-manifest`; gitignored.
 
 ## Current sets
 

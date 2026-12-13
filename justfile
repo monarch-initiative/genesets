@@ -93,6 +93,11 @@ curate-drift:
 curate-migrate:
     {{gw}} genesets-workflows curate drift --apply
 
+# Write the index of curated sets (manifest.tsv, derived from the YAML; not committed).
+curate-manifest:
+    {{gw}} genesets-workflows curate manifest --dir curation/genesets
+    {{gw}} genesets-workflows curate manifest --dir curation/cgsa/genesets
+
 # Validate the schema's own ontology-term meanings.
 curate-validate-schema:
     {{gw}} linkml-term-validator validate-schema {{curation_schema}} -c {{curation_oak}}

@@ -6,6 +6,7 @@ from pathlib import Path
 
 import typer
 
+from genesets_workflows.curation import manifest as manifest_mod
 from genesets_workflows.curation import report as report_mod
 from genesets_workflows.curation import validate as validate_mod
 
@@ -26,6 +27,18 @@ def report(
         raise typer.BadParameter("provide --input and/or --dir")
     report_mod.write_report(paths, output)
     typer.echo(f"wrote {output}")
+
+
+@app.command()
+def manifest(
+    curation_dir: Path = typer.Option(Path("curation/genesets"), "--dir", help="Directory of interpretation YAMLs."),
+    output: Path = typer.Option(None, "--output", "-o", help="Output TSV path (default: <dir>/manifest.tsv)."),
+) -> None:
+    """Write the index of curated sets (manifest.tsv), sorted by gene_set_id."""
+    out = output or curation_dir / "manifest.tsv"
+    paths = report_mod.discover(curation_dir)
+    manifest_mod.write_manifest(paths, out)
+    typer.echo(f"wrote {out} ({len(paths)} sets)")
 
 
 @app.command()
