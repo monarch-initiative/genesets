@@ -13,8 +13,7 @@ description: >-
   unstimulated controls. In this UNSTIM_VS_2H_R848_DC contrast the DN side is
   the R848-induced pole; the exact membership contains inflammatory and
   cytokine-response genes including CCL4, CCL5, CXCL10, IFIT2, IFIT3, IL12B,
-  IL1A, IL1B, IL6, NFKB1, NFKBIA, NFKBIZ, PTGS2, REL and SOCS3, but lacks the
-  proximal TLR8 signaling genes TLR8, MYD88, IRAK1, IRAK4 and TRAF6.
+  IL1A, IL1B, IL6, NFKB1, NFKBIA, NFKBIZ, PTGS2, REL and SOCS3.
 contexts:
   - term:
       id: CL:0011031
@@ -27,39 +26,23 @@ contexts:
     role_note: 2 h stimulus
 associations:
   - term:
-      id: GO:0034158
-      label: toll-like receptor 8 signaling pathway
-    aspect: biological_process
-    category: core_process
-    confidence: high
-    specificity: lineage_shared
-    seed_source: curator_added
-    recovery_status: membership_gap
-    insight: confirmatory
-    evidence:
-      - reference: PMID:15995707
-        reference_title: Selected Toll-like receptor agonist combinations synergistically trigger a T helper type 1-polarizing program in dendritic cells.
-        supports: NEUTRAL
-        explanation: >-
-          Napolitani et al. used R848 stimulation in the GSE2706 dendritic-cell
-          series as a TLR8 agonist arm; this MSigDB DN set is the induced side
-          of the 2 h R848-versus-unstimulated contrast.
-    curator_note: >-
-      R848 is the named TLR8 agonist perturbation in this contrast, but the
-      exact membership is a downstream transcriptional readout. It contains
-      cytokines and NF-kappaB feedback genes such as IL12B, IL1A, IL1B, IL6,
-      NFKB1, NFKBIA, NFKBIZ, REL and TNFAIP3 but not proximal TLR8 pathway
-      genes such as TLR8, MYD88, IRAK1, IRAK4 or TRAF6.
-  - term:
       id: GO:0001817
       label: regulation of cytokine production
     aspect: biological_process
     category: core_process
     confidence: high
     specificity: lineage_shared
-    seed_source: enrichment_recovered
+    seed_source: curator_added
     recovery_status: annotation_supported
     insight: confirmatory
+    evidence:
+      - reference: PMID:15995707
+        reference_title: Selected Toll-like receptor agonist combinations synergistically trigger a T helper type 1-polarizing program in dendritic cells.
+        supports: NEUTRAL
+        explanation: >-
+          Napolitani et al. used R848 stimulation in the GSE2706
+          dendritic-cell series. This MSigDB DN set is the induced side of the
+          2 h R848-versus-unstimulated contrast.
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
@@ -69,9 +52,11 @@ associations:
       query_size: 185
       target_size: 763
     curator_note: >-
-      The R848-induced side carries cytokine-production regulation through
-      DEFB124, IL12B, IL1A, IL1B, IL6, INHBA, ISG15, LTA, NFKB1, NFKBIA,
-      PTGS2, REL, RSAD2, TICAM1, TNFAIP3, UAP1 and ZC3H12A.
+      R848 is the named immunostimulatory perturbation in this contrast, and
+      the exact downstream transcriptional readout carries
+      cytokine-production regulation through DEFB124, IL12B, IL1A, IL1B, IL6,
+      INHBA, ISG15, LTA, NFKB1, NFKBIA, PTGS2, REL, RSAD2, TICAM1, TNFAIP3,
+      UAP1 and ZC3H12A.
   - term:
       id: GO:0034097
       label: response to cytokine
@@ -114,10 +99,33 @@ associations:
       query_size: 185
       target_size: 336
     curator_note: >-
-      R848 activates a smaller antiviral module than the LPS addition arm in
-      this study. Exact response-to-virus members include APOBEC3A, CCL4, CCL5,
-      CXCL10, HERC6, IFIT2, IFIT3, IL6, ISG15, ISG20, NFKB1, NFKBIZ, PMAIP1,
-      RSAD2, UAP1 and ZC3H12A.
+      R848 induces an interferon-stimulated antiviral module in these
+      dendritic cells. Exact response-to-virus members include APOBEC3A, CCL4,
+      CCL5, CXCL10, HERC6, IFIT2, IFIT3, IL6, ISG15, ISG20, NFKB1, NFKBIZ,
+      PMAIP1, RSAD2, UAP1 and ZC3H12A.
+  - term:
+      id: GO:0006950
+      label: response to stress
+    aspect: biological_process
+    category: nonspecific
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: enrichment_recovered
+    artifact_cause: overly_general_term
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 1.827545e-14
+      p_adjust: 1.150476e-8
+      overlap: 72
+      query_size: 185
+      target_size: 3057
+    curator_note: >-
+      The broad response-to-stress parent is driven by the same inflammatory,
+      cytokine-response and antiviral genes, including CCL4, CCL5, CXCL10,
+      IFIT2, IFIT3, IL12B, IL1A, IL1B, IL6, ISG15, NFKBIA, NFKBIZ, RSAD2 and
+      TNFAIP3; it is too general to identify the R848-induced dendritic-cell
+      program.
   - term:
       id: GO:0032496
       label: response to lipopolysaccharide
