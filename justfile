@@ -74,6 +74,31 @@ curate-validate: curate-build-rankings
       printf 'FAILED (%d):\n' "${#failed[@]}"; printf '  %s\n' "${failed[@]}"; exit 1; \
     fi
 
+# Add --force to rebuild an entry on purpose; validation never rewrites a committed one.
+# Cache one cited reference (e.g. PMID:12345678) into curation/references_cache/; commit the new file.
+curate-fetch-reference id *args:
+    {{gw}} linkml-reference-validator cache reference "{{id}}" \
+      --cache-dir curation/references_cache --config curation/conf/reference_validator_config.yaml {{args}}
+
+# Takes interpretation YAMLs (default: all of curation/genesets). Fails if validation leaves a new or changed
+# file in curation/references_cache/, i.e. a cited reference whose cache entry was not committed.
+# Check every evidence snippet against the committed reference cache, offline (what CI runs).
+curate-validate-references-offline *files:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    files=({{files}})
+    if (( ${#files[@]} == 0 )); then files=(curation/genesets/*.yaml); fi
+    {{gw}} linkml-reference-validator validate data "${files[@]}" \
+      --schema {{curation_schema}} --target-class GeneSetInterpretation \
+      --cache-dir curation/references_cache --config curation/conf/reference_validator_config.yaml \
+      --no-full-text
+    changed=$(git status --porcelain --untracked-files=all -- curation/references_cache)
+    if [[ -n "$changed" ]]; then
+      echo "ERROR: validation wrote to curation/references_cache/; commit the cache file for each newly cited reference:"
+      echo "$changed"
+      exit 1
+    fi
+
 # Print the warn-only curation checks (enrichment-only seeds, lone series, note symbols) across the corpus.
 curate-warnings:
     {{gw}} genesets-workflows curate warnings
