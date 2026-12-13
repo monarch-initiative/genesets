@@ -27,7 +27,9 @@ Each curated interpretation records:
 
 The current corpus includes MSigDB C8 cell-type signatures, KEGG legacy disease
 and pathway sets, Reactome and Hallmark sets, and a C7 perturbation contrast.
-The manifest at `curation/genesets/manifest.tsv` is the index of curated sets.
+`just curate-manifest` writes the index of curated sets to
+`curation/genesets/manifest.tsv`. The index is derived from the YAML files and
+is not committed.
 
 ## Why This Is Separate From Evals
 
