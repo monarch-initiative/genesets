@@ -20,32 +20,6 @@ contexts:
     context_type: cell_type
 associations:
   - term:
-      id: GO:0072539
-      label: T-helper 17 cell differentiation
-    aspect: biological_process
-    category: core_process
-    confidence: medium
-    specificity: cell_type_specific
-    seed_source: curator_added
-    recovery_status: membership_gap
-    insight: confirmatory
-    evidence:
-      - reference: PMID:20962846
-        reference_title: "Generation of pathogenic T(H)17 cells in the absence of TGF-beta signalling."
-        supports: SUPPORT
-        evidence_source: IN_VITRO
-        explanation: >-
-          Ghoreschi et al. generated GSE23505 by culturing mouse CD4+ T cells
-          for 4 days under alternative Th17-polarizing cytokine conditions; the
-          GEO sample titles include duplicate IL6_IL1 and IL6_IL1_IL23 arms,
-          which MSigDB contrasted to make this human-symbol C7 set.
-    curator_note: >-
-      The source experiment is a Th17 cytokine-culture comparison. The exact
-      IL1B/IL6-high top list does not carry T-helper 17 cell differentiation:
-      IL12RB1 is present, but IL17A, IL17F, IL23R, RORC and STAT3 are absent,
-      so the named Th17 biology is a membership_gap rather than a recovered GO
-      signal for this pairwise top list.
-  - term:
       id: GO:0000278
       label: mitotic cell cycle
     aspect: biological_process
@@ -182,3 +156,30 @@ associations:
       The chromosome-segregation hit is a specific arm of the recovered mitotic
       program, carried by kinetochore and segregation genes such as CENPE,
       DLGAP5, KIF14, KIF23, KIF2C, MIS12, NDC80, NSL1, RACGAP1, SPC24 and TTK.
+  - term:
+      id: GO:0072539
+      label: T-helper 17 cell differentiation
+    aspect: biological_process
+    category: false_association
+    confidence: high
+    specificity: cell_type_specific
+    seed_source: curator_added
+    recovery_status: false_association
+    artifact_cause: wrong_biology
+    evidence:
+      - reference: PMID:20962846
+        reference_title: "Generation of pathogenic T(H)17 cells in the absence of TGF-beta signalling."
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          GSE23505 profiles mouse CD4+ T cells cultured under alternative Th17-
+          polarizing cytokine mixtures for 4 days; the GEO sample titles include
+          IL6_IL1 and IL6_IL1_IL23 arms, and this MSigDB C7 set is the UP,
+          IL1B/IL6-high and IL23-free, side of that contrast after
+          mouse-to-human symbol projection.
+    curator_note: >-
+      T-helper 17 cell differentiation belongs to the IL23-containing DN pole,
+      not to this IL1B/IL6-high, IL23-free UP pole. The exact UP membership has
+      no GOA carriers for this term and lacks the IL23-arm genes IL17A, IL17F,
+      IL23R, RORC and STAT3, so this curator-added entry rejects an
+      opposite-pole expectation rather than recording a recovered hit.
