@@ -28,9 +28,10 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - uses: astral-sh/setup-uv@v6
-      - uses: extractions/setup-just@v3
-      - name: Install the curation tools
-        run: uv sync --project python/genesets-workflows --extra curation
+      - name: Install the curation tools and just
+        run: |
+          uv sync --project python/genesets-workflows --extra curation
+          uv tool install rust-just
       - name: Validate snippets against the committed cache, offline
         env:
           # Any attempt to fetch a reference fails, so only the committed cache counts.
