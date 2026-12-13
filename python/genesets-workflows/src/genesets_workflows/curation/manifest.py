@@ -57,11 +57,10 @@ def manifest_rows(paths: Iterable[Path]) -> list[dict[str, str]]:
     return sorted(rows, key=lambda r: r["gene_set_id"])
 
 
-def write_manifest(paths: Iterable[Path], out: Path) -> Path:
+def write_manifest(paths: Iterable[Path], out: Path) -> None:
     """Write the manifest TSV for ``paths`` to ``out``."""
     rows = manifest_rows(paths)
-    with Path(out).open("w", newline="") as handle:
+    with out.open("w", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=COLUMNS, delimiter="\t", lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
-    return Path(out)

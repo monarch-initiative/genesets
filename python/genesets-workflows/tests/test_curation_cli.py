@@ -1,5 +1,7 @@
 from pathlib import Path
 
+import pytest
+
 from typer.testing import CliRunner
 
 from genesets_workflows.curation import cli as curation_cli
@@ -74,9 +76,10 @@ def test_manifest_command_is_sorted_and_derived(tmp_path):
     ]
 
 
-def test_manifest_covers_every_curated_set(tmp_path):
+@pytest.mark.parametrize("subdir", ["genesets", "cgsa/genesets"])
+def test_manifest_covers_every_curated_set(tmp_path, subdir):
     out = tmp_path / "manifest.tsv"
-    curated = ROOT / "curation" / "genesets"
+    curated = ROOT / "curation" / subdir
     result = runner.invoke(curation_cli.app, ["manifest", "--dir", str(curated), "-o", str(out)])
     assert result.exit_code == 0, result.output
     rows = out.read_text().splitlines()[1:]
