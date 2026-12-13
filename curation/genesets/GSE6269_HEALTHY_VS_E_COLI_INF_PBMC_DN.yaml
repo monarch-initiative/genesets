@@ -1,0 +1,113 @@
+gene_set_id: MSIGDB:GSE6269_HEALTHY_VS_E_COLI_INF_PBMC_DN
+gene_set_name: GSE6269_HEALTHY_VS_E_COLI_INF_PBMC_DN
+collection: C7
+msigdb_release: v2025.1.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 183
+description: >-
+  MSigDB C7 immunologic-signature set of genes lower in healthy pediatric
+  peripheral blood mononuclear cell samples than in samples from patients with
+  acute Escherichia coli infection in GSE6269. The `DN` side of the
+  healthy-versus-infected contrast is therefore infection-associated; this exact
+  set contains a weak but real antimicrobial peptide signal, including a few
+  neutrophil-granule genes, embedded in a much noisier 183-gene list.
+contexts:
+  - term:
+      id: CL:2000001
+      label: peripheral blood mononuclear cell
+    context_type: cell_type
+  - term:
+      id: MONDO:0020920
+      label: escherichia coli infection
+    context_type: infection
+associations:
+  - term:
+      id: GO:0042742
+      label: defense response to bacterium
+    aspect: biological_process
+    category: core_process
+    confidence: low
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:17105821
+        reference_title: "Gene expression patterns in blood leukocytes discriminate patients with acute infections."
+        supports: SUPPORT
+        explanation: >-
+          Source study for GSE6269; the GEO record links this study to the
+          pediatric acute-infection blood-leukocyte expression data used by this
+          MSigDB contrast.
+    curator_note: >-
+      This set is explicitly an Escherichia coli infection signature, and the
+      actual members include eight GOA bacterial-defense carriers: ADM, BPI,
+      CALCA, DEFA1, ELANE, MPO, RIPK2, and RNASE3. PRTN3 and CXCL8 are also
+      present but do not carry this GO term in the current GOA background.
+      The exact set has a weaker and more heterogeneous bacterial response than
+      the pneumococcal arm, but its named bacterial biology is directly
+      supported by carriers in the membership.
+  - term:
+      id: GO:0019730
+      label: antimicrobial humoral response
+    aspect: biological_process
+    category: core_process
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      The exact set carries a small antimicrobial humoral block: ADM, BPI,
+      CALCA, CCL22, CXCL2, CXCL8, DEFA1, ELANE, PRSS3, PRTN3, REG1B, and RNASE3
+      are all in the membership. This term is core to the set's
+      bacterial-infection label but weaker than the antiviral and pneumococcal
+      programs curated from the same study.
+  - term:
+      id: GO:0061844
+      label: antimicrobial humoral immune response mediated by antimicrobial peptide
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      A narrower peptide-mediated response is also recovered from ADM, BPI,
+      CALCA, CCL22, CXCL2, CXCL8, DEFA1, ELANE, REG1B, and RNASE3. Scored as
+      supporting because the term captures the peptide effectors but not the
+      broader, very heterogeneous infection-associated list.
+  - term:
+      id: GO:0031982
+      label: vesicle
+    aspect: cellular_component
+    category: nonspecific
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    artifact_cause: overly_general_term
+    curator_note: >-
+      Vesicle is a very broad cellular-component parent recovered across many
+      cargos and membrane proteins in this list. The biologically meaningful
+      compartmental signal is only the small neutrophil-granule subset
+      represented by BPI, DEFA1, ELANE, MPO, PRTN3, and RNASE3.
+  - term:
+      id: GO:0048518
+      label: positive regulation of biological process
+    aspect: biological_process
+    category: false_association
+    confidence: high
+    specificity: ubiquitous
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    artifact_cause: overly_general_term
+    curator_note: >-
+      This broad ancestor spans many signaling, transcriptional, and metabolic
+      regulatory genes in the heterogeneous E. coli list and says nothing
+      specific about acute Escherichia coli infection or the sparse
+      antimicrobial peptide signal in the set.

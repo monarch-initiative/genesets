@@ -9,8 +9,7 @@ description: >-
 
 # Reviewing a curation PR
 
-A checklist for a diff that touches `curation/genesets/*.yaml` and
-`manifest.tsv`. The rules behind it are in
+A checklist for a diff that touches `curation/genesets/*.yaml`. The rules behind it are in
 `.claude/skills/curate-geneset/SKILL.md` and `curation/README.md`; this file
 only says what to check and how hard to push.
 
@@ -27,7 +26,7 @@ and, where it says so, the set's membership.
   wrong GO id or label; a fabricated PMID, quote or gene; a snippet that is not
   verbatim; a validator failure; a direction or category that is plainly wrong.
 - 🟡 **IMPORTANT** — the gold is weaker or less honest than it should be:
-  items 1–7 below, missing manifest rows, a judgment with no reason given.
+  items 1–7 below, a judgment with no reason given.
 - 🔵 **SUGGESTION** — clarity, extra coverage, wording.
 
 ## Checklist
@@ -68,8 +67,9 @@ Also check:
 8. **Ontology ids current.** Every GO/CL/UBERON/MONDO id resolves to its exact
    label and is not obsolete or merged (🔴). The validator's drift gate checks
    this; if you cannot run it, check the ids you know and say which you did not.
-9. **Manifest consistent** (🟡). One `manifest.tsv` row per new set, with
-   context and `series`/`series_role` matching the YAML.
+9. **No manifest edits** (🟡). `curation/genesets/manifest.tsv` is derived from
+   the YAML (`just curate-manifest`) and gitignored; a diff that adds it back
+   should drop it.
 10. **Snippets verbatim or absent** (🔴). Every `snippet` has a `reference`, and
     is the paper's exact text. No snippet is better than a paraphrase.
 11. **Gold not refit** (🟡). `category` is the biology; `recovery_status` comes

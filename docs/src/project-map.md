@@ -24,7 +24,7 @@ python/genesets-workflows/
 evals/
   Small and parameterized eval definitions.
 curation/
-  LinkML schema, validator config, manifest, and curated interpretation YAML.
+  LinkML schema, validator config, and curated interpretation YAML.
 docs/src/
   mdBook documentation.
 notebooks/

@@ -20,7 +20,7 @@ future curated gene set browser.
 - `schema/genesets_interpretation.yaml` - LinkML schema (source of truth).
 - `conf/` - OAK adapters and reference-validator config.
 - `ontology_migrations.tsv` - audit log of every ontology-drift migration (see "Ontology drift").
-- `genesets/manifest.tsv` - index of curated sets (id, collection, biological context term, series, series_role).
+- `genesets/manifest.tsv` - index of curated sets (id, collection, biological context term, series, series_role). Derived from the YAML by `just curate-manifest`; gitignored, never edited by hand.
 - `genesets/<SET>.yaml` - one interpretation per gene set or ranked signature.
 - `rankings/<NAME>.rnk.gz` - scores of ranked signatures (gzipped `gene`/`score` TSV).
 - `cache/` - committed ontology label cache (written by linkml-term-validator).

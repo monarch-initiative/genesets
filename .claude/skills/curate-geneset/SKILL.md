@@ -184,7 +184,7 @@ get no series; nor does a lone pole. The eval checks that opposite poles resolve
 contrasting GO interpretations — e.g. `SERIES:PANCREATIC_ISLET` alpha/beta/delta,
 `SERIES:MYELINATING_GLIA` central/peripheral.
 
-## Validate, then regenerate the manifest
+## Validate
 
 ```bash
 # 5 gates: linkml structural, term id+label, reference snippet, obsolescence,
@@ -196,10 +196,9 @@ Iterate until exit 0. Validate the whole corpus before a PR with `just curate-va
 Then self-review the diff with `.claude/skills/review-curation-pr/SKILL.md`, the
 checklist the PR reviewer applies, and fix what it finds before opening the PR.
 
-Regenerate `curation/genesets/manifest.tsv` after a batch (columns:
-`gene_set_id, collection, context_term, context_type, context_label, series,
-series_role`) by looping every YAML through `model.load_interpretation`. Run
-`just curate-test` (40 unit + 7 doctest).
+Run `just curate-test`. Do not add or edit `curation/genesets/manifest.tsv`: the
+index is derived from the YAML, gitignored, and written on demand by
+`just curate-manifest`. A curation PR touches only the set's own files.
 
 ## Fold the set into the eval (so it becomes scoreable)
 

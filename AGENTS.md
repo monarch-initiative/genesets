@@ -70,7 +70,8 @@ categories, and the findings. Don't duplicate — extend.
 2. `just curate-test` — unit + doctests pass.
    Report the results of 1 and 2 in the PR description (the CI reviewer
    cannot run them).
-3. Regenerate `curation/genesets/manifest.tsv` if you added/changed sets.
+3. Do not edit `curation/genesets/manifest.tsv`: it is derived from the YAML and
+   not committed. Run `just curate-manifest` if you need the index locally.
 4. If you added evaluable sets, re-run the **evaluate-enrichment** pipeline and
    put the numbers in the PR description. Do not edit
    `evals/iba_vs_benchmark/README.md` in a curation PR: its numbers move with
