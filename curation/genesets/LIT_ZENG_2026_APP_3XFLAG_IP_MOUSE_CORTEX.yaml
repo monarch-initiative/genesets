@@ -1,0 +1,311 @@
+gene_set_id: LIT:ZENG_2026_APP_3XFLAG_IP_MOUSE_CORTEX
+gene_set_name: ZENG_2026_APP_3XFLAG_IP_MOUSE_CORTEX
+collection: LIT:AFFINITY_INTERACTOME
+taxon:
+  id: NCBITaxon:10090
+  label: Mus musculus
+direction: NA
+n_genes: 989
+description: >-
+  Candidate proteins recovered by anti-FLAG affinity purification of
+  endogenous APP tagged at its C-terminus with 3xFLAG (knock-in mouse) from
+  adult cortex, relative to an IgG control, from Zeng et al. (Biomedicines
+  2026, PMID:42940100, https://pmc.ncbi.nlm.nih.gov/articles/PMC13701415/).
+  The paper presents the list as a candidate resource for APP trafficking and
+  proteostasis studies. MEMBERSHIP: Table S6, the authors' 990 evidence-filtered
+  non-bait accessions (positive APP-IP Area, at least two unique peptides, not
+  in the predefined background list, and either absent from the control or at
+  least 4-fold higher Area). Accessions were mapped to the symbol mouse GOA uses
+  for that UniProt entry, which renames Ndufa4 to Coxfa4, Atad3 to Atad3a, Ncl
+  to Nucleolin and several histone paralogs to the symbol GOA carries for the
+  identical protein. Q8R3Y5, an unnamed protein with no symbol, was dropped,
+  leaving 989. APP itself is excluded, as in the paper.
+  DESIGN: one purification from cortex pooled from three mice against one IgG
+  control, split from the same knock-in lysate. The control used IgG on
+  protein A/G beads rather than anti-FLAG resin on wild-type lysate, so
+  proteins that stick to the FLAG resin itself are not controlled for. The
+  control run identified 179 protein groups against 1,681 in the
+  APP run, so 869 of the 990 candidates qualify simply because the shallow
+  control did not detect them. In practice the filter selects proteins the APP
+  run detected with two or more peptides, which favours the most abundant
+  proteins of cortex.
+  BACKGROUND: the authors are unusually careful. They tested direct GO
+  annotations (no propagation to parent terms) against three universes: all
+  proteins seen in either run (1,761 annotated), those with positive APP-IP
+  Area, and the 1,003 evidence-eligible proteins. The first two give 21
+  cellular-component terms (postsynaptic density, myelin sheath, glutamatergic
+  synapse) at fold enrichments of 1.2 to 1.8 and no biological-process term;
+  the third gives nothing, because the query is 98 percent of that universe.
+  Neither result is informative: against the observed union the test asks
+  which proteins got two or more peptides, which tracks abundance, and against
+  the eligible set it has no contrast left. Against the genome every abundant
+  brain compartment is very strongly enriched (synapse 4-fold, myelin sheath
+  10-fold).
+  INTERPRETATION: the compartments one expects for APP (endosome, Golgi,
+  lysosome) are not enriched even against the observed union, and the
+  secretases and classic cytoplasmic adaptors are absent. A few known APP
+  partners are present (Lrp1, Aplp2, Apbb2, Itm2b, Spon1, Klc1, Kif5b,
+  Snx27), and the authors confirmed Anxa2 and Rack1 by blot, but they are
+  not separable from the bulk of the cortex proteome by enrichment. A good
+  method should report synaptic and myelin terms against the genome and
+  little or nothing against a detected-proteome universe; myelin sheath
+  and melanosome are recorded as annotation artifacts.
+contexts:
+- term:
+    id: PR:000004168
+    label: amyloid-beta precursor protein
+  context_type: experimental_condition
+  role_note: >-
+    Bait. Endogenous mouse App carrying a C-terminal 3xFLAG tag from a
+    knock-in allele, purified with anti-FLAG resin; an IgG pulldown is the
+    control.
+- term:
+    id: UBERON:0000956
+    label: cerebral cortex
+  context_type: anatomical_structure
+  role_note: Cortex of eight-week-old male homozygous knock-in mice, three pooled.
+associations:
+- term:
+    id: GO:0043209
+    label: myelin sheath
+  seed_source: enrichment_recovered
+  aspect: cellular_component
+  category: nonspecific
+  confidence: high
+  specificity: broadly_expressed
+  recovery_status: annotation_supported
+  artifact_cause: over_annotation
+  curator_note: >-
+    Second-ranked term in the authors' observed-union test (94 of 119,
+    1.43-fold, adjusted p 2e-6). Ninety-eight carriers with propagation in
+    current mouse GOA, 10-fold over the genome. Most mouse annotations to
+    this term are HDA from myelin proteomics, and the carriers here are
+    glycolytic enzymes (Gapdh, Pkm, Aldoa, Eno1), ATP synthase subunits,
+    chaperones (Hspa8, Hspa5, Hsp90aa1), tubulin and neurofilaments next to
+    the true myelin proteins Mbp, Plp1, Mog and Cnp. The term works as a
+    marker of abundant brain proteins.
+  evidence:
+  - reference: PMID:42940100
+    reference_title: Endogenous APP-Associated Proteomics in Mouse Brain Defines a Candidate Resource for APP Trafficking and Proteostasis Studies.
+    supports: NEUTRAL
+    evidence_source: MODEL_ORGANISM
+    snippet: Among the most significant terms were postsynaptic density
+    explanation: >-
+      The authors report myelin sheath with postsynaptic density and
+      glutamatergic synapse as the top observed-union terms.
+- term:
+    id: GO:0014069
+    label: postsynaptic density
+  seed_source: enrichment_recovered
+  aspect: cellular_component
+  category: nonspecific
+  confidence: medium
+  specificity: cell_type_specific
+  recovery_status: annotation_supported
+  artifact_cause: screen_or_assay_artifact
+  curator_note: >-
+    Top term in the authors' observed-union test (113 of 146, 1.40-fold,
+    adjusted p 1e-6). With propagation, 126 carriers in current mouse GOA;
+    5.5-fold over the genome, 1.4-fold over all proteins seen, 1.0-fold
+    over the evidence-eligible proteins (all 126 eligible carriers are in
+    the list). APP does sit at synapses, but the excess here reflects how
+    many peptides abundant synaptic proteins give in a cortex run, not
+    co-purification with the bait.
+  evidence:
+  - reference: PMID:42940100
+    reference_title: Endogenous APP-Associated Proteomics in Mouse Brain Defines a Candidate Resource for APP Trafficking and Proteostasis Studies.
+    supports: REFUTE
+    evidence_source: MODEL_ORGANISM
+    snippet: because the 990-candidate query occupied nearly the entire eligible universe
+    explanation: >-
+      The authors' own explanation of why the synaptic terms vanish under the
+      evidence-eligible background.
+  - reference: PMID:42940100
+    reference_title: Endogenous APP-Associated Proteomics in Mouse Brain Defines a Candidate Resource for APP Trafficking and Proteostasis Studies.
+    supports: NEUTRAL
+    evidence_source: MODEL_ORGANISM
+    snippet: The APP-IP and control datasets contained 1848 and 201 identified accessions, corresponding to 1681 and 179 protein groups, respectively
+    explanation: >-
+      A control nine-fold shallower than the pulldown is why most candidates
+      pass the control filter.
+- term:
+    id: GO:0098978
+    label: glutamatergic synapse
+  seed_source: enrichment_recovered
+  aspect: cellular_component
+  category: nonspecific
+  confidence: medium
+  specificity: cell_type_specific
+  recovery_status: annotation_supported
+  artifact_cause: screen_or_assay_artifact
+  curator_note: >-
+    Third observed-union term (183 of 265, 1.25-fold, adjusted p 3e-5); 183
+    carriers in current mouse GOA, 4.3-fold over the genome and flat (183 of
+    184) against the eligible proteins. Same abundance explanation as
+    postsynaptic density.
+- term:
+    id: GO:0042470
+    label: melanosome
+  seed_source: enrichment_recovered
+  aspect: cellular_component
+  category: false_association
+  confidence: high
+  specificity: cell_type_specific
+  recovery_status: false_association
+  artifact_cause: over_annotation
+  curator_note: >-
+    Significant in the authors' observed-union test (31 of 37, adjusted p
+    0.007) and 6-fold over the genome. Cortex has no melanosomes. The 31
+    carriers are 90 kDa heat shock proteins (Hsp90aa1, Hsp90ab1, Hsp90b1),
+    ER folding enzymes (Pdia3, Pdia4, Pdia6, P4hb, Hspa5), 14-3-3 proteins
+    (Ywhae, Ywhaz) and V-ATPase subunits, annotated almost entirely by ISS, ISO
+    and IEA transferred from melanosome proteomics of pigment cells. A tool reporting it is
+    reading annotation history, not biology.
+- term:
+    id: GO:0005768
+    label: endosome
+  seed_source: curator_added
+  aspect: cellular_component
+  category: core_component
+  confidence: low
+  specificity: ubiquitous
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: >-
+    The compartment the paper's framing points to: APP is processed
+    largely after endocytosis. Eighty-four carriers in current mouse GOA,
+    including the APP partners Lrp1, Itm2b, Apbb2 and Snx27, and Snx1 and
+    Vps29 of retromer. 1.7-fold over the genome but not enriched against
+    all proteins seen (0.98-fold), so the data cannot show that APP pulled
+    down endosomal proteins selectively. Recorded as the expected biology
+    that a fair test will not recover from this list.
+  evidence:
+  - reference: PMID:42940100
+    reference_title: Endogenous APP-Associated Proteomics in Mouse Brain Defines a Candidate Resource for APP Trafficking and Proteostasis Studies.
+    supports: SUPPORT
+    evidence_source: MODEL_ORGANISM
+    snippet: Targeted anti-FLAG co-immunoprecipitation and immunoblotting supported ANXA2 and RACK1 co-recovery
+    explanation: >-
+      The only candidates tested independently; Anxa2 is itself an
+      endosome carrier.
+- term:
+    id: GO:0005604
+    label: basement membrane
+  seed_source: enrichment_recovered
+  aspect: cellular_component
+  category: marker_driven_plausible
+  confidence: low
+  specificity: lineage_shared
+  recovery_status: annotation_supported
+  curator_note: >-
+    In the authors' observed-union results (22 of 27, adjusted p 0.04),
+    with extracellular matrix (adjusted p 0.03). Twenty-three carriers in
+    current mouse GOA: laminin chains (Lama2, Lama5, Lamb1, Lamb2, Lamc1),
+    Nid1, Nid2, Hspg2, Agrn, Fn1 and others from the cortical vascular
+    basement membrane. The APP ectodomain binds heparan sulfate
+    proteoglycans and laminin, and Spon1 is a known ectodomain ligand, so a
+    real extracellular association is plausible. It may equally be
+    insoluble matrix carried through the purification.
+- term:
+    id: GO:0042645
+    label: mitochondrial nucleoid
+  seed_source: enrichment_recovered
+  aspect: cellular_component
+  category: nonspecific
+  confidence: medium
+  specificity: ubiquitous
+  recovery_status: annotation_supported
+  artifact_cause: housekeeping_contamination
+  curator_note: >-
+    Significant in the authors' observed-union test (11 of 11, adjusted p
+    0.02). Carriers are abundant mitochondrial proteins
+    (Atad3a, Atp5f1b, Hadha, Hadhb, Hspa9, Tufm, Vdac1, Vdac2, Slc25a5,
+    Dnaja3, Tfam). A small term saturated by abundant proteins, typical
+    of what a low-depth control lets through.
+published_analyses:
+- reference: PMID:42940100
+  reference_title: Endogenous APP-Associated Proteomics in Mouse Brain Defines a Candidate Resource for APP Trafficking and Proteostasis Studies.
+  analysis_role: original
+  tool: One-sided hypergeometric test, custom
+  method: >-
+    Direct GO BP and CC memberships from UniProt, no ancestor propagation;
+    terms with 10 to 500 background members; three nested backgrounds
+    (observed union, positive APP-IP Area, evidence-eligible).
+  annotation_source: UniProt GO cross-references (direct only)
+  membership_size: 972
+  membership_note: >-
+    972 of the 990 candidates had a direct CC annotation (956 for BP). This
+    file has 989 genes: the same accessions mapped to GOA symbols, minus
+    one unnamed protein.
+  correction: Benjamini-Hochberg
+  significance_threshold: 0.05
+  n_significant: 21
+  significant_unit: GO cellular component terms under the observed-union background
+  data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13701415/
+  summary: >-
+    Tables S11 to S13. Observed union: 21 of 207 CC terms and 0 of 358 BP
+    terms significant, top postsynaptic density, myelin sheath and
+    glutamatergic synapse at fold enrichments near 1.4. Positive-Area
+    background: the same 21 CC terms. Evidence-eligible background: 0 BP
+    and 0 CC terms, because 956 to 972 query proteins sit in a universe of
+    969 to 985. Protein-group analysis reproduced the pattern (11 CC terms,
+    then none). Without propagation, general terms are tested only on their
+    direct annotations.
+  snippet: GO analysis identified 21 significant cellular-component terms under the observed-union background, with none under the evidence-eligible background
+  reported_terms:
+  - reported_id: GO:0014069
+    reported_label: postsynaptic density
+    term:
+      id: GO:0014069
+      label: postsynaptic density
+    p_adjust: 1.11e-06
+    significant: true
+    authors_stance: highlighted
+    note: Observed-union background; 113 of 113 under the evidence-eligible background.
+  - reported_id: GO:0043209
+    reported_label: myelin sheath
+    term:
+      id: GO:0043209
+      label: myelin sheath
+    p_adjust: 1.97e-06
+    significant: true
+    authors_stance: highlighted
+  - reported_id: GO:0098978
+    reported_label: glutamatergic synapse
+    term:
+      id: GO:0098978
+      label: glutamatergic synapse
+    p_adjust: 2.97e-05
+    significant: true
+    authors_stance: highlighted
+  - reported_id: GO:0042470
+    reported_label: melanosome
+    term:
+      id: GO:0042470
+      label: melanosome
+    p_adjust: 0.0072
+    significant: true
+    authors_stance: reported
+  - reported_id: GO:0005604
+    reported_label: basement membrane
+    term:
+      id: GO:0005604
+      label: basement membrane
+    p_adjust: 0.04
+    significant: true
+    authors_stance: reported
+  - reported_id: GO:0042645
+    reported_label: mitochondrial nucleoid
+    term:
+      id: GO:0042645
+      label: mitochondrial nucleoid
+    p_adjust: 0.019
+    significant: true
+    authors_stance: reported
+  - reported_id: GO:0007411
+    reported_label: axon guidance
+    p_value: 0.000457
+    p_adjust: 0.128
+    significant: false
+    authors_stance: reported
+    note: Best BP term; no BP term passed under any background.
