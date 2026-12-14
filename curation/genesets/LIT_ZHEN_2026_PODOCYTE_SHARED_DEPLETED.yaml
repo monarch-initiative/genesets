@@ -1,0 +1,227 @@
+gene_set_id: LIT:ZHEN_2026_PODOCYTE_SHARED_DEPLETED
+gene_set_name: ZHEN_2026_PODOCYTE_SHARED_DEPLETED
+collection: LIT:GENETIC
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+series: SERIES:ZHEN_2026_PODOCYTE_CRISPR
+series_role: shared depleted
+n_genes: 25
+description: >-
+  The 27 genes depleted in both the Adriamycin and the hydrogen peroxide
+  podocyte CRISPR screens of Zhen et al. (Ren Fail 2026, PMID:42865039,
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC13665701/), which the authors
+  present as shared regulators of podocyte resistance to oxidative injury.
+  MEMBERSHIP: the intersection of the two depleted lists, matching the 27
+  genes named in the text; LOC643669 and CYP3A7-CYP3AP1 have no current HGNC
+  symbol, leaving 25, two of them microRNA genes (MIR150, MIR6817).
+  DESIGN: the overlap (27 against 11.9 expected) was tested with a
+  hypergeometric test that assumes the two lists are independent. Both
+  treatments were compared with the same untreated control arm, so a guide
+  that is high in the controls by chance is called depleted in both screens;
+  the shared control alone can produce an excess overlap of this size. Each
+  list is itself about the size nominal p 0.05 gives by chance, and no gene
+  passed FDR correction in either screen.
+  INTERPRETATION: every GO and KEGG theme in the paper's Figure 5C rests on
+  one or two genes (CHRAC1 and NAA50 for chromatin remodeling, HIBCH for
+  branched-chain amino acid catabolism, NDUFB11 for oxidative
+  phosphorylation, BCL3 for apoptosis after DNA damage). With 23 annotated
+  members, none of these can survive correction. Several members (LCE3E,
+  an epidermal cornified envelope gene; GABRQ, a neuronal GABA receptor
+  subunit; CDX4, an intestinal homeobox gene) have no known podocyte
+  expression. This is a small
+  set for testing whether a tool reports single-gene terms.
+contexts:
+- term:
+    id: CL:0000653
+    label: podocyte
+  context_type: cell_type
+  role_note: Conditionally immortalized human podocytes, differentiated 10 days at 37 degrees before treatment.
+- term:
+    id: CHEBI:28748
+    label: doxorubicin
+  context_type: chemical_perturbagen
+  role_note: Adriamycin 0.4 uM for 48 h.
+- term:
+    id: CHEBI:16240
+    label: hydrogen peroxide
+  context_type: chemical_perturbagen
+  role_note: 200 uM for 48 h.
+associations:
+- term:
+    id: GO:0006338
+    label: chromatin remodeling
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: false_association
+  confidence: high
+  specificity: ubiquitous
+  recovery_status: false_association
+  artifact_cause: screen_or_assay_artifact
+  curator_note: >-
+    The authors' ATP-dependent chromatin remodeling. Two carriers in current
+    GOA, CHRAC1 and NAA50, against 0.8 expected (p about 0.17).
+  evidence:
+  - reference: PMID:42865039
+    reference_title: Genome-wide CRISPR screens identify shared and context-specific regulators of podocyte resistance to oxidative injury
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    snippet: Functional enrichment analysis also revealed that these 27 genes are overrepresented in ATP-dependent chromatin remodeling, DNA replication
+    explanation: The authors' claim.
+- term:
+    id: GO:0009083
+    label: branched-chain amino acid catabolic process
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: false_association
+  confidence: high
+  specificity: ubiquitous
+  recovery_status: false_association
+  artifact_cause: screen_or_assay_artifact
+  curator_note: >-
+    The authors' KEGG valine, leucine and isoleucine degradation, propanoate
+    and beta-alanine metabolism. All rest on HIBCH, the only carrier (p
+    about 0.03 for one gene before correction).
+  evidence:
+  - reference: PMID:42865039
+    reference_title: Genome-wide CRISPR screens identify shared and context-specific regulators of podocyte resistance to oxidative injury
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    snippet: branched-chain amino acid degradation (valine, leucine, isoleucine), propanoate metabolism, and beta-alanine metabolism
+    explanation: The authors' claim.
+- term:
+    id: GO:0006119
+    label: oxidative phosphorylation
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: false_association
+  confidence: high
+  specificity: ubiquitous
+  recovery_status: false_association
+  artifact_cause: screen_or_assay_artifact
+  curator_note: >-
+    One carrier, NDUFB11, by a non-traceable author statement (NAS). The
+    same gene carries the authors' ribose phosphate and ribonucleotide
+    metabolic process terms.
+  evidence:
+  - reference: PMID:42865039
+    reference_title: Genome-wide CRISPR screens identify shared and context-specific regulators of podocyte resistance to oxidative injury
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    snippet: as well as biological processes including oxidative phosphorylation, ribose phosphate and ribonucleotide metabolic processes
+    explanation: The authors' claim.
+- term:
+    id: GO:0008630
+    label: intrinsic apoptotic signaling pathway in response to DNA damage
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: false_association
+  confidence: high
+  specificity: ubiquitous
+  recovery_status: false_association
+  artifact_cause: screen_or_assay_artifact
+  curator_note: One carrier, BCL3 (IMP).
+  evidence:
+  - reference: PMID:42865039
+    reference_title: Genome-wide CRISPR screens identify shared and context-specific regulators of podocyte resistance to oxidative injury
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    snippet: acute inflammatory response, and intrinsic apoptotic signaling in response to DNA damage
+    explanation: The authors' claim.
+- term:
+    id: GO:0002526
+    label: acute inflammatory response
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: false_association
+  confidence: high
+  specificity: ubiquitous
+  recovery_status: false_association
+  artifact_cause: screen_or_assay_artifact
+  curator_note: >-
+    Reported by the authors, but no member carries the term in current
+    human GOA, so the result came from an annotation that has since been
+    removed or from a different annotation release.
+  evidence:
+  - reference: PMID:42865039
+    reference_title: Genome-wide CRISPR screens identify shared and context-specific regulators of podocyte resistance to oxidative injury
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    snippet: acute inflammatory response, and intrinsic apoptotic signaling in response to DNA damage
+    explanation: The authors' claim.
+- term:
+    id: GO:0006979
+    label: response to oxidative stress
+  seed_source: curator_added
+  aspect: biological_process
+  category: supporting_process
+  confidence: low
+  specificity: ubiquitous
+  recovery_status: membership_gap
+  curator_note: >-
+    Not reported. The biology the authors name for these genes, shared
+    regulators of resistance to oxidative injury, but no member carries
+    response to oxidative stress or its cellular child in current GOA.
+  evidence:
+  - reference: PMID:42865039
+    reference_title: Genome-wide CRISPR screens identify shared and context-specific regulators of podocyte resistance to oxidative injury
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    snippet: Enrichment of the overlap between the two depleted gene sets was assessed using a one-sided hypergeometric test
+    explanation: The overlap was tested for size, not for oxidative stress biology.
+published_analyses:
+- reference: PMID:42865039
+  reference_title: Genome-wide CRISPR screens identify shared and context-specific regulators of podocyte resistance to oxidative injury
+  analysis_role: original
+  tool: clusterProfiler 4.10.1
+  method: >-
+    GO (BP, CC, MF) and KEGG over-representation on the 27 shared genes;
+    the overlap itself was tested with a one-sided hypergeometric test
+    against the 19,050 library genes.
+  annotation_source: GO and KEGG via clusterProfiler
+  membership_size: 27
+  membership_note: Same genes as this file plus two with no current HGNC symbol.
+  correction: Benjamini-Hochberg
+  significance_threshold: 0.05
+  data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13665701/
+  summary: >-
+    Figure 5C; no enrichment table was supplied. The overlap test treats
+    the two screens as independent although they share the control arm.
+  snippet: This overlap was significantly greater than expected by chance (27 observed versus 11.9 expected
+  reported_terms:
+  - reported_label: ATP-dependent chromatin remodeling
+    term:
+      id: GO:0006338
+      label: chromatin remodeling
+    significant: true
+    authors_stance: highlighted
+  - reported_label: DNA replication
+    term:
+      id: GO:0006260
+      label: DNA replication
+    significant: true
+    authors_stance: highlighted
+    note: One carrier, CHRAC1.
+  - reported_label: Valine, leucine and isoleucine degradation
+    significant: true
+    authors_stance: highlighted
+    note: KEGG; HIBCH only.
+  - reported_label: oxidative phosphorylation
+    term:
+      id: GO:0006119
+      label: oxidative phosphorylation
+    significant: true
+    authors_stance: highlighted
+  - reported_label: acute inflammatory response
+    term:
+      id: GO:0002526
+      label: acute inflammatory response
+    significant: true
+    authors_stance: highlighted
+  - reported_label: intrinsic apoptotic signaling in response to DNA damage
+    term:
+      id: GO:0008630
+      label: intrinsic apoptotic signaling pathway in response to DNA damage
+    significant: true
+    authors_stance: highlighted

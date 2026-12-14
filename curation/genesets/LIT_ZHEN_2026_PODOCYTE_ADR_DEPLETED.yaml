@@ -1,0 +1,123 @@
+gene_set_id: LIT:ZHEN_2026_PODOCYTE_ADR_DEPLETED
+gene_set_name: ZHEN_2026_PODOCYTE_ADR_DEPLETED
+collection: LIT:GENETIC
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+series: SERIES:ZHEN_2026_PODOCYTE_CRISPR
+series_role: ADR depleted
+n_genes: 809
+description: >-
+  Genes whose knockout was depleted from surviving human podocytes after
+  Adriamycin (doxorubicin), from the genome-wide CRISPR-Cas9 knockout screen
+  of Zhen et al. (Ren Fail 2026, PMID:42865039,
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC13665701/). Companion of
+  LIT:ZHEN_2026_PODOCYTE_H2O2_DEPLETED, with the same 19,050-gene library,
+  10-day differentiation and untreated control arm; here 0.4 uM ADR for 48 h,
+  MAGeCK, n of 5 per arm. MEMBERSHIP: Table S1 rows called depleted (819
+  genes, nominal p below 0.05 and log2 fold change at most -1), moved to
+  current HGNC symbols; ten with no current symbol are dropped, leaving 809,
+  of which 60 are microRNA genes.
+  DESIGN AND POWER: no gene passes FDR 0.05 (the lowest is about 0.15), and
+  819 depleted genes is about what nominal p 0.05 gives by chance over
+  19,050 genes. Olfactory receptor, keratin-associated and late cornified
+  envelope genes, none expressed in podocytes, are 24 of 809 members (2.9
+  percent), exactly their share of all protein-coding genes. The top hits
+  shown in the paper's volcano plot (CYP1A2, ABT1, SYTL3, BOC, SLC25A25,
+  ABHD16B, DDX41, CCDC8 and MIR6817) include a liver cytochrome P450 with
+  no podocyte expression.
+  INTERPRETATION: the paper's acetylation and membrane-complex themes do not
+  reproduce in a current GOA re-test against the genome; nothing in this list
+  is enriched, including response to oxidative stress (13 members, exactly
+  the 13 expected) and mitochondrion (1.15-fold). A tool should report
+  nothing for this set.
+contexts:
+- term:
+    id: CL:0000653
+    label: podocyte
+  context_type: cell_type
+  role_note: Conditionally immortalized human podocytes, differentiated 10 days at 37 degrees before treatment.
+- term:
+    id: CHEBI:28748
+    label: doxorubicin
+  context_type: chemical_perturbagen
+  role_note: Adriamycin 0.4 uM for 48 h, about 50 percent viability; compared with untreated cells.
+associations:
+- term:
+    id: GO:0006473
+    label: protein acetylation
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: false_association
+  confidence: medium
+  specificity: ubiquitous
+  recovery_status: false_association
+  artifact_cause: screen_or_assay_artifact
+  curator_note: >-
+    The authors' acetylation-related processes; the exact terms in Figure 3C
+    are not given in the text. Three members carry protein acetylation in
+    current GOA, against one expected (p about 0.07). The list is the size
+    chance gives at nominal p 0.05, so a few-gene excess is expected for
+    some term.
+  evidence:
+  - reference: PMID:42865039
+    reference_title: Genome-wide CRISPR screens identify shared and context-specific regulators of podocyte resistance to oxidative injury
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    snippet: Functional enrichment analysis highlighted pathways including acetylation-related processes and membrane-associated complexes
+    explanation: The authors' claim.
+  - reference: PMID:42865039
+    reference_title: Genome-wide CRISPR screens identify shared and context-specific regulators of podocyte resistance to oxidative injury
+    supports: REFUTE
+    evidence_source: IN_VITRO
+    snippet: After correction for multiple testing, no genes met an FDR threshold of <0.05 in either screen
+    explanation: No member of the list has gene-level support after correction.
+- term:
+    id: GO:0006979
+    label: response to oxidative stress
+  seed_source: curator_added
+  aspect: biological_process
+  category: supporting_process
+  confidence: low
+  specificity: ubiquitous
+  recovery_status: membership_gap
+  curator_note: >-
+    Not reported. Thirteen members carry the term in current GOA, against
+    13 expected (fold 0.99). The expected biology of an oxidative injury
+    screen is absent, as it would be from a random list of this size.
+  evidence:
+  - reference: PMID:42865039
+    reference_title: Genome-wide CRISPR screens identify shared and context-specific regulators of podocyte resistance to oxidative injury
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    snippet: Candidate genes were defined using a nominal P value <0.05 and an absolute log2 fold change (log2FC) ≥1
+    explanation: The hit definition.
+published_analyses:
+- reference: PMID:42865039
+  reference_title: Genome-wide CRISPR screens identify shared and context-specific regulators of podocyte resistance to oxidative injury
+  analysis_role: original
+  tool: clusterProfiler 4.10.1
+  method: >-
+    GO (BP, CC, MF) and KEGG over-representation on the depleted genes;
+    the background for GO is not stated.
+  annotation_source: GO and KEGG via clusterProfiler
+  membership_size: 819
+  membership_note: Table S1 depleted rows; this file drops ten symbols with no current HGNC match.
+  correction: Benjamini-Hochberg
+  significance_threshold: 0.05
+  data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13665701/
+  summary: >-
+    Figure 3C plots enriched BP, CC, MF and KEGG terms; no enrichment table
+    was supplied. The text names acetylation-related processes and
+    membrane-associated complexes.
+  snippet: terms with an adjusted P value <0.05 were considered significantly enriched
+  reported_terms:
+  - reported_label: acetylation-related processes
+    significant: true
+    authors_stance: highlighted
+    note: Named only in general terms in the text.
+  - reported_label: membrane-associated complexes
+    significant: true
+    authors_stance: highlighted
+    note: Named only in general terms in the text.

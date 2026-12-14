@@ -1,0 +1,212 @@
+gene_set_id: LIT:KIM_2026_XBP1_SPLICING_CRASPSEQ_POSITIVE
+gene_set_name: KIM_2026_XBP1_SPLICING_CRASPSEQ_POSITIVE
+collection: LIT:GENETIC
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: NA
+series: SERIES:KIM_2026_XBP1_CRASPSEQ
+series_role: knockout reduces XBP1 splicing
+n_genes: 126
+description: >-
+  Genes whose knockout reduced splicing of an XBP1 intron reporter (raised
+  percent intron retention, PIR) in genome-wide CRASP-seq screens, from Kim
+  et al. (Genes Dev 2026, PMID:42567675,
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC13532665/). CRASP-seq reads the
+  splicing state of a reporter transcript and the knockout guide from the
+  same cell. A dual Cas9 and Cas12a library of 18,302 genes was screened in
+  HAP1, HepG2 and RPE1 cells, each with and without tunicamycin (6 screens).
+  XBP1 intron removal is done by IRE1 (ERN1) in the cytoplasm, so positive
+  regulators are expected to be IRE1 and what it needs; ERN1 is the
+  strongest hit with tunicamycin. MEMBERSHIP: Supplemental Table S2 hits
+  (PIR change at FDR 0.05, most guides agreeing, a hit in at least 2 of 6
+  screens) of the single-gene knockout and overlapping-gene classes whose
+  PIR change was positive in every screen where they scored; 126 genes,
+  current HGNC symbols. Excluded: 133 genetic-interaction pairs and 42
+  paralog pairs (no single gene can be named), and 26 genes that went up in
+  one cell line and down in another (mostly proteasome and COPI subunits).
+  The companion set LIT:KIM_2026_XBP1_SPLICING_CRASPSEQ_NEGATIVE holds the
+  knockouts that increased splicing.
+  INTERPRETATION: the screen's surprise, and the paper's driving finding, is
+  the U2 snRNP. The XBP1 intron is not removed by the spliceosome, so the
+  authors hypothesized an indirect route and showed that RBM39 and U2
+  components keep ERN1 exon 18 in, so their loss makes an unstable ERN1
+  transcript and a dominant-negative IRE1 isoform. Spliceosome terms are
+  among the strongest enrichments in this corpus (41 of 107 U2-type
+  spliceosomal complex genes, about 56-fold over the library). The set also
+  carries Mediator, RNA polymerase II, mRNA export, exosome and 3' end
+  processing genes, the general machinery that makes and exports an mRNA.
+  These were not followed up; a reporter that is never made or never leaves
+  the nucleus cannot be spliced by IRE1, so they are more likely reporter
+  biogenesis than UPR regulation. The authors ran GO on positive and
+  negative hits pooled, which mixes these splicing terms with the ER stress
+  terms that come from the negative set.
+contexts:
+- term:
+    id: CHEBI:29699
+    label: tunicamycin
+  context_type: chemical_perturbagen
+  role_note: Four hours of tunicamycin before harvest in half of the screens; the others were DMSO.
+- term:
+    id: GO:0036498
+    label: IRE1-mediated unfolded protein response
+  context_type: experimental_condition
+  role_note: The readout is IRE1 cleavage of the XBP1 intron in a reporter transcript.
+associations:
+- term:
+    id: GO:0005686
+    label: U2 snRNP
+  seed_source: curator_added
+  aspect: cellular_component
+  category: core_component
+  confidence: high
+  specificity: ubiquitous
+  recovery_status: annotation_supported
+  insight: mechanistic
+  curator_note: >-
+    The component the authors followed up. Fifteen carriers in current GOA:
+    PHF5A, SF3A1, SF3A2, SF3B1 to SF3B6, SNRPA1, SNRPB, SNRPD1, SNRPD2,
+    SNRPE and SNRPF (15 of 25 library genes, p about 4e-27 against the
+    library). U2-type spliceosomal complex, the parent, has 41 of 107.
+    Validated by siRNA against RBM39, SF3B1 and SF3B3, by pladienolide B and
+    indisulam, and by ERN1 exon 18 skipping.
+  evidence:
+  - reference: PMID:42567675
+    reference_title: RBM39 modulates UPR signaling through alternative splicing of IRE1α/ERN1
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    snippet: Perturbation of RBM39 or U2 snRNP components induces alternative splicing of ERN1, leading to exon-18 skipping
+    explanation: The mechanism that explains the enrichment.
+- term:
+    id: GO:0000375
+    label: RNA splicing, via transesterification reactions
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: core_process
+  confidence: high
+  specificity: ubiquitous
+  recovery_status: annotation_supported
+  insight: mechanistic
+  curator_note: >-
+    The authors' top GO term. Forty-eight members carry it in current GOA
+    (27-fold over the library, p about 9e-57). Its strength here is not a
+    sign that the reporter intron is removed by the spliceosome; it reflects
+    the indirect route through exon 18 of ERN1, a member.
+  evidence:
+  - reference: PMID:42567675
+    reference_title: RBM39 modulates UPR signaling through alternative splicing of IRE1α/ERN1
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    snippet: However, the most significantly enriched GO terms were unexpectedly associated with
+    explanation: The authors' surprise result, which drove the follow-up.
+- term:
+    id: GO:0016592
+    label: mediator complex
+  seed_source: curator_added
+  aspect: cellular_component
+  category: nonspecific
+  confidence: medium
+  specificity: ubiquitous
+  recovery_status: annotation_supported
+  artifact_cause: screen_or_assay_artifact
+  curator_note: >-
+    Not discussed by the authors. Ten Mediator subunits (MED4, MED7, MED8,
+    MED9, MED10, MED14, MED17, MED21, MED30, MED31), 10 of 36 in the
+    library, p about 3e-14. With RNA polymerase II subunits (POLR2B, POLR2C,
+    POLR2D, POLR2H, POLR2I) and GTF2B, this is the machinery that
+    transcribes the reporter from its inducible promoter. Real enrichment,
+    but most likely a property of the reporter assay rather than of ER
+    stress signaling.
+  evidence:
+  - reference: PMID:42567675
+    reference_title: RBM39 modulates UPR signaling through alternative splicing of IRE1α/ERN1
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    snippet: Additionally, a gene was also required to be a hit in at least two screens from a total of six screens
+    explanation: >-
+      The hit rule rewards genes that change PIR in any cell line, which
+      general transcription machinery does in all of them.
+- term:
+    id: GO:0006406
+    label: mRNA export from nucleus
+  seed_source: curator_added
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: ubiquitous
+  recovery_status: annotation_supported
+  curator_note: >-
+    Not discussed by the authors. Ten carriers: NCBP2, NUP160, NUP85,
+    NUP88, NXF1, NXT1, RAE1, THOC1, THOC5 and THOC7 (p about 2e-11 against
+    the library). ERN1 cuts the reporter intron in the cytoplasm, so a
+    reporter held in the nucleus stays unspliced. A true requirement of the readout, not
+    evidence that export factors regulate the UPR.
+  evidence:
+  - reference: PMID:42567675
+    reference_title: RBM39 modulates UPR signaling through alternative splicing of IRE1α/ERN1
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    snippet: Perturbation of RBM39 or U2 snRNP components induces alternative splicing of ERN1, leading to exon-18 skipping
+    explanation: Only the U2 branch of the nuclear hits was tested mechanistically.
+- term:
+    id: GO:0030968
+    label: endoplasmic reticulum unfolded protein response
+  seed_source: curator_added
+  aspect: biological_process
+  category: core_process
+  confidence: medium
+  specificity: ubiquitous
+  recovery_status: membership_gap
+  insight: confirmatory
+  curator_note: >-
+    Only ERN1 and RPAP2 carry the term (p about 0.06). ERN1 is the
+    positive control; few other genes are needed for IRE1 to cut XBP1.
+    The authors' ER stress terms come from the negative set and appear
+    here only because the analysis pooled both directions.
+  evidence:
+  - reference: PMID:42567675
+    reference_title: RBM39 modulates UPR signaling through alternative splicing of IRE1α/ERN1
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    snippet: Gene ontology (GO) analysis of high-confidence hits revealed strong enrichment for expected terms such as
+    explanation: The authors' expected terms, from the pooled hit list.
+published_analyses:
+- reference: PMID:42567675
+  reference_title: RBM39 modulates UPR signaling through alternative splicing of IRE1α/ERN1
+  analysis_role: original
+  tool: g:Profiler
+  method: >-
+    Over-representation (called GSEA in the methods) on all high-confidence
+    hits with library protein-coding genes as the background, which is the
+    right universe for a screen.
+  annotation_source: GO via g:Profiler
+  membership_size: 369
+  membership_note: >-
+    All high-confidence hits, positive and negative together and including
+    genetic-interaction and paralog pairs; this file is the 126 single-gene
+    hits with a consistently positive PIR change.
+  data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13532665/
+  summary: >-
+    Figure 1E and Supplemental Figure S2A; values not in the text. Expected
+    ER stress terms are present, but the top terms are RNA splicing.
+  snippet: g:Profiler (Kolberg et al. 2023) was used to perform gene set enrichment analysis (GSEA) with XBP1 CRASP-seq hits with CRASP-seq library protein coding genes serving as background gene set.
+  reported_terms:
+  - reported_label: RNA splicing, via transesterification reactions
+    term:
+      id: GO:0000375
+      label: RNA splicing, via transesterification reactions
+    significant: true
+    authors_stance: highlighted
+  - reported_label: response to ER stress
+    term:
+      id: GO:0034976
+      label: response to endoplasmic reticulum stress
+    significant: true
+    authors_stance: reported
+    note: Driven by negative regulators; see the companion set.
+  - reported_label: ER unfolded protein response
+    term:
+      id: GO:0030968
+      label: endoplasmic reticulum unfolded protein response
+    significant: true
+    authors_stance: reported

@@ -1,0 +1,184 @@
+gene_set_id: LIT:KIM_2026_XBP1_SPLICING_CRASPSEQ_NEGATIVE
+gene_set_name: KIM_2026_XBP1_SPLICING_CRASPSEQ_NEGATIVE
+collection: LIT:GENETIC
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: NA
+series: SERIES:KIM_2026_XBP1_CRASPSEQ
+series_role: knockout increases XBP1 splicing
+n_genes: 42
+description: >-
+  Genes whose knockout increased splicing of an XBP1 intron reporter
+  (lowered percent intron retention) in the genome-wide CRASP-seq screens of
+  Kim et al. (Genes Dev 2026, PMID:42567675,
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC13532665/); see
+  LIT:KIM_2026_XBP1_SPLICING_CRASPSEQ_POSITIVE for the design. Losing these
+  genes activates IRE1 without added stress, mostly by letting misfolded
+  proteins build up in the ER. MEMBERSHIP: Supplemental Table S2
+  single-gene and overlapping-gene hits whose PIR change was negative in
+  every screen where they scored; 42 genes, current HGNC symbols.
+  INTERPRETATION: a clean ER homeostasis set. HSPA5 (BiP), which holds
+  IRE1 inactive, is the strongest hit, with its cochaperone DNAJB9, the
+  HRD1 ERAD complex (SYVN1, SEL1L, DERL2, UBE2J1, UBE2J2, UFD1, VCP), the
+  Sec61 translocon (SEC61A1, SEC61B, SEC61G, SEC63), the TRAP complex (SSR1,
+  SSR2, SSR3) and nonsense-mediated decay (UPF1, UPF2, SMG1, SMG5, SMG7),
+  which degrades ERN1 mRNA. These give the ER stress terms the authors list
+  as expected. Splicing terms are absent. One trap: the five NMD genes
+  carry mRNA export from nucleus by traceable author statements only, so
+  that term looks enriched here (5 genes, p about 3e-7) without any export
+  biology.
+contexts:
+- term:
+    id: CHEBI:29699
+    label: tunicamycin
+  context_type: chemical_perturbagen
+  role_note: Four hours of tunicamycin before harvest in half of the screens; HSPA5 scored most strongly without it.
+- term:
+    id: GO:0036498
+    label: IRE1-mediated unfolded protein response
+  context_type: experimental_condition
+  role_note: The readout is IRE1 cleavage of the XBP1 intron in a reporter transcript.
+associations:
+- term:
+    id: GO:0036503
+    label: ERAD pathway
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: core_process
+  confidence: high
+  specificity: ubiquitous
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: >-
+    Ten carriers: DERL2, DNAJB9, HSPA5, SEC61B, SEL1L, SYVN1, UBE2J1,
+    UBE2J2, UFD1 and VCP (about 47-fold over the library, p about 8e-15).
+    Losing ER-associated degradation lets misfolded proteins accumulate and
+    activates the ER stress sensor that splices the reporter. The authors' protein catabolic processes term.
+  evidence:
+  - reference: PMID:42567675
+    reference_title: RBM39 modulates UPR signaling through alternative splicing of IRE1α/ERN1
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    snippet: Gene ontology (GO) analysis of high-confidence hits revealed strong enrichment for expected terms such as
+    explanation: The authors' expected terms.
+- term:
+    id: GO:0034976
+    label: response to endoplasmic reticulum stress
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: core_process
+  confidence: high
+  specificity: ubiquitous
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: >-
+    Eight members carry it (about 24-fold, p about 1e-9); ER unfolded
+    protein response itself has five (DERL2, HSPA5, MANF, MBTPS1, VCP).
+    Entailed by how the screen was built.
+  evidence:
+  - reference: PMID:42567675
+    reference_title: RBM39 modulates UPR signaling through alternative splicing of IRE1α/ERN1
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    snippet: emerged as the strongest negative regulator under basal conditions
+    explanation: HSPA5 (BiP), the IRE1 repressor, heads the negative hits.
+- term:
+    id: GO:0005784
+    label: Sec61 translocon complex
+  seed_source: curator_added
+  aspect: cellular_component
+  category: core_component
+  confidence: high
+  specificity: ubiquitous
+  recovery_status: annotation_supported
+  insight: mechanistic
+  curator_note: >-
+    Three of the six library genes: SEC61A1, SEC61B and SEC61G (p about
+    2e-7), with SEC63 also a member. The Sec61 complex binds the ER stress
+    sensor and restrains its activation, a known regulatory link rather than only a source of
+    misfolded protein.
+  evidence:
+  - reference: PMID:42567675
+    reference_title: RBM39 modulates UPR signaling through alternative splicing of IRE1α/ERN1
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    snippet: which has been shown to associate with IRE1α
+    explanation: The authors cite the Sec61 and IRE1 association.
+- term:
+    id: GO:0000184
+    label: nuclear-transcribed mRNA catabolic process, nonsense-mediated decay
+  seed_source: curator_added
+  aspect: biological_process
+  category: core_process
+  confidence: high
+  specificity: ubiquitous
+  recovery_status: annotation_supported
+  insight: mechanistic
+  curator_note: >-
+    Five carriers: SMG1, SMG5, SMG7, UPF1 and UPF2 (about 85-fold, p about
+    3e-9). The sensor's own mRNA is an NMD target, so losing NMD raises
+    sensor levels; the paper also shows that the exon-18-skipped form of
+    that transcript is degraded by NMD.
+  evidence:
+  - reference: PMID:42567675
+    reference_title: RBM39 modulates UPR signaling through alternative splicing of IRE1α/ERN1
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    snippet: Additional prominent hits include core components of the nonsense-mediated decay (NMD) pathway
+    explanation: The authors note the NMD hits and their known link to ER stress.
+- term:
+    id: GO:0006406
+    label: mRNA export from nucleus
+  seed_source: curator_added
+  aspect: biological_process
+  category: false_association
+  confidence: high
+  specificity: ubiquitous
+  recovery_status: false_association
+  artifact_cause: over_annotation
+  curator_note: >-
+    Five carriers, all NMD factors (SMG1, SMG5, SMG7, UPF1, UPF2), each by
+    TAS only. A tool will report it (about 34-fold, p about 3e-7), but no
+    export factor is in the set; it is a second reading of the NMD signal.
+  evidence:
+  - reference: PMID:42567675
+    reference_title: RBM39 modulates UPR signaling through alternative splicing of IRE1α/ERN1
+    supports: REFUTE
+    evidence_source: IN_VITRO
+    snippet: Additional prominent hits include core components of the nonsense-mediated decay (NMD) pathway
+    explanation: The genes behind the term are NMD factors, as the authors describe them.
+published_analyses:
+- reference: PMID:42567675
+  reference_title: RBM39 modulates UPR signaling through alternative splicing of IRE1α/ERN1
+  analysis_role: original
+  tool: g:Profiler
+  method: >-
+    Over-representation (called GSEA in the methods) on all high-confidence
+    hits with library protein-coding genes as the background.
+  annotation_source: GO via g:Profiler
+  membership_size: 369
+  membership_note: >-
+    All high-confidence hits, both directions, pairs included; this file is
+    the 42 single-gene hits with a consistently negative PIR change.
+  data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13532665/
+  summary: >-
+    Figure 1E and Supplemental Figure S2A. The expected ER stress and
+    protein catabolic terms come from these genes.
+  snippet: g:Profiler (Kolberg et al. 2023) was used to perform gene set enrichment analysis (GSEA) with XBP1 CRASP-seq hits with CRASP-seq library protein coding genes serving as background gene set.
+  reported_terms:
+  - reported_label: response to ER stress
+    term:
+      id: GO:0034976
+      label: response to endoplasmic reticulum stress
+    significant: true
+    authors_stance: reported
+  - reported_label: ER unfolded protein response
+    term:
+      id: GO:0030968
+      label: endoplasmic reticulum unfolded protein response
+    significant: true
+    authors_stance: reported
+  - reported_label: protein catabolic processes
+    significant: true
+    authors_stance: reported
