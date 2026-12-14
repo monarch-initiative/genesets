@@ -1,0 +1,124 @@
+gene_set_id: MSIGDB:GHANDHI_DIRECT_IRRADIATION_DN
+gene_set_name: GHANDHI_DIRECT_IRRADIATION_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+series: SERIES:GHANDHI_DIRECT_IRRADIATION
+series_role: down
+n_genes: 36
+description: >-
+  Transcripts with decreased expression in IMR-90 lung fibroblasts four hours
+  after direct alpha-particle exposure versus sham controls. Four independent
+  experiments contributed to the arrays. MSigDB selects probes at false
+  discovery rate below 10% and assigns the sign from the mean ratio in
+  Additional File 1. The Broad release maps to 35 symbols. MyGeneSet maps to 36,
+  including 34 in the GOA background. Single-query statistics use Bonferroni
+  correction across 20,984 targets.
+contexts:
+  - term:
+      id: CL:0000057
+      label: fibroblast
+    context_type: cell_type
+    role_note: Primary human lung fibroblasts in the four-hour irradiation experiment.
+published_analyses:
+  - reference: PMID:19108712
+    reference_title: 'Global gene expression analyses of bystander and alpha particle irradiated normal human lung fibroblasts: synchronous
+      and differential responses.'
+    analysis_role: original
+    tool: PANTHER
+    method: Binomial overrepresentation relative to the NCBI human genome
+    annotation_source: PANTHER pathways, biological processes and molecular functions
+    membership_size: 191
+    membership_note: Both expression directions were pooled at FDR below 10%. The reported counts precede release identifier mapping.
+    correction: Bonferroni
+    significance_threshold: 0.05
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC2627914/#T3
+    summary: Table 3 reports both conditions. Direct exposure included p53 pathway enrichment. Bystanders showed particularly strong
+      inflammatory signaling. Both showed an NF-kappaB response.
+    reported_terms:
+      - reported_label: NF-kappaB cascade
+        p_adjust: 4.05e-05
+        authors_stance: highlighted
+      - reported_label: Apoptosis signaling pathway
+        p_adjust: 0.000346
+        authors_stance: highlighted
+      - reported_label: p53 pathway
+        p_adjust: 0.00387
+        authors_stance: highlighted
+associations:
+  - term:
+      id: GO:0010212
+      label: response to ionizing radiation
+    aspect: biological_process
+    category: core_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_gap
+    insight: confirmatory
+    evidence:
+      - reference: PMID:19108712
+        reference_title: 'Global gene expression analyses of bystander and alpha particle irradiated normal human lung fibroblasts:
+          synchronous and differential responses.'
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          Additional File 1 gives direct exposure relative to sham. The authors verified
+          a stronger p53-associated transcriptional response in directly irradiated
+          cells.
+        snippet: >-
+          we have measured global gene expression four hours after bystander and direct
+          alpha particle exposure of primary human lung fibroblasts.
+    curator_note: >-
+      IRF1, PER1 and S1PR1 are measured examples in the repressed contrast. The
+      signed source probes directly document radiation responsiveness, although no
+      mapped member carries the exact radiation annotation. CDKN1A is absent from
+      this arm and present in UP.
+  - term:
+      id: GO:0003700
+      label: DNA-binding transcription factor activity
+    aspect: molecular_function
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.03802996
+      p_adjust: 1.0
+      overlap: 6
+      query_size: 34
+      target_size: 1450
+      overlap_genes: [BCL11A, HOXB3, IRF1, NFE2, NR3C2, PBX2]
+    curator_note: >-
+      BCL11A, HOXB3, IRF1 and NFE2 encode sequence-specific transcription factors.
+      Their repression identifies a regulatory component distinct from induction of
+      the p53 targets.
+  - term:
+      id: GO:0007155
+      label: cell adhesion
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.1665212
+      p_adjust: 1.0
+      overlap: 3
+      query_size: 34
+      target_size: 807
+      overlap_genes: [PTK7, S1PR1, SEMA4D]
+    curator_note: >-
+      PTK7, S1PR1 and SEMA4D are the three adhesion carriers in this arm. They
+      connect a subset of the repressed genes to cell interactions in the irradiated
+      culture.
