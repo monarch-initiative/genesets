@@ -12,7 +12,7 @@ n_genes: 61
 description: >-
   Transcripts with decreased abundance after dimethyloxalylglycine exposure
   relative to untreated normoxic MCF7 cells at 16 hours. The starting probes in
-  supplementary Tables 3 and 4 were responsive to low oxygen. MSigDB also
+  supplementary Tables S3 and S4 were responsive to low oxygen. MSigDB also
   requires a treatment q value below 0.01. The Broad release maps to 58 symbols.
   MyGeneSet maps to 61, including 61 in the GOA background. Single-query
   statistics use Bonferroni correction across 20,984 targets.
@@ -27,8 +27,32 @@ associations:
       id: GO:0009410
       label: response to xenobiotic stimulus
     aspect: biological_process
-    category: core_process
-    confidence: high
+    category: marker_driven_plausible
+    confidence: low
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.29779
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 61
+      target_size: 347
+      overlap_genes: [AOX1, CTPS1]
+    curator_note: >-
+      AOX1 and CTPS1 are the only annotated members. AOX1 is a
+      xenobiotic-metabolizing enzyme, while CTPS1 participates in nucleotide
+      synthesis. These two transcripts provide limited evidence for a coordinated
+      response to xenobiotics.
+  - term:
+      id: GO:0001666
+      label: response to hypoxia
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
     specificity: broadly_expressed
     seed_source: curator_added
     recovery_status: annotation_supported
@@ -40,32 +64,10 @@ associations:
         supports: SUPPORT
         evidence_source: IN_VITRO
         explanation: >-
-          The authors profiled normoxic cells with and without the dioxygenase inhibitor
-          and compared those changes with the response to low oxygen in parallel
-          cultures.
-    enrichment_stats:
-      method: fisher
-      p_adjust_method: bonferroni
-      p_value: 0.29779
-      p_adjust: 1.0
-      overlap: 2
-      query_size: 61
-      target_size: 347
-      overlap_genes: [AOX1, CTPS1]
-    curator_note: >-
-      AOX1 and CTPS1 carry xenobiotic-response annotations. The signed list was
-      selected for lower expression under chemical treatment. CA9 is absent from
-      this arm and present in UP.
-  - term:
-      id: GO:0001666
-      label: response to hypoxia
-    aspect: biological_process
-    category: supporting_process
-    confidence: medium
-    specificity: broadly_expressed
-    seed_source: curator_added
-    recovery_status: annotation_supported
-    insight: confirmatory
+          Elvidge et al. compared treated and untreated normoxic cultures and
+          identified concordant expression changes under low oxygen. Supplementary
+          Tables S3 and S4 select probes by their response to low oxygen before
+          the signed chemical-treatment contrast is applied.
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
@@ -76,9 +78,9 @@ associations:
       target_size: 249
       overlap_genes: [ADORA1, CXCL12, TIGAR]
     curator_note: >-
-      ADORA1, CXCL12 and TIGAR carry hypoxia-response annotations. The same study
-      measured repression under low oxygen and restricted its supplementary tables
-      to oxygen-responsive transcripts.
+      ADORA1, CXCL12 and TIGAR carry hypoxia-response annotations within the
+      repressed arm. The supplementary tables draw from oxygen-responsive probes.
+      CA9 is absent from this arm and present in UP.
   - term:
       id: GO:0008295
       label: spermidine biosynthetic process
@@ -101,26 +103,3 @@ associations:
     curator_note: >-
       ODC1 and SRM encode enzymes supplying putrescine and converting it to
       spermidine. The decrease is measured at the transcript level.
-  - term:
-      id: GO:0042254
-      label: ribosome biogenesis
-    aspect: biological_process
-    category: marker_driven_plausible
-    confidence: medium
-    specificity: broadly_expressed
-    seed_source: curator_added
-    recovery_status: annotation_supported
-    insight: confirmatory
-    enrichment_stats:
-      method: fisher
-      p_adjust_method: bonferroni
-      p_value: 0.2313384
-      p_adjust: 1.0
-      overlap: 2
-      query_size: 61
-      target_size: 290
-      overlap_genes: [RPP40, URB2]
-    curator_note: >-
-      RPP40 and URB2 represent ribosome biogenesis in the repressed arm. The
-      evidence concerns two maturation factors within a larger drug-response
-      signature.
