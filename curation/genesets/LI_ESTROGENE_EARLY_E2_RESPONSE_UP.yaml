@@ -12,7 +12,9 @@ description: >-
   expression comparisons in human breast cancer cell lines. Figure 6B of Li et
   al. identifies 88 induced genes in the early group of Table S10, matching
   MSigDB M48213 after symbol mapping. The MyGeneSet query contains 90 genes, of
-  which 89 are in the human GOA background.
+  which 89 are in the human GOA background. Association statistics use
+  Bonferroni correction across 20,984 GO targets for this query. The benchmark
+  also corrects across its 464 queries at a family-wise threshold of 0.05.
 contexts:
   - term:
       id: CHEBI:16469
@@ -35,7 +37,8 @@ published_analyses:
     data_url: https://doi.org/10.1158/0008-5472.23907926.v1
     summary: >-
       The authors highlighted estrogen receptor signaling and RNA polymerase
-      II transcription in the pooled early response.
+      II transcription in the pooled early response. The GO mappings identify
+      corresponding processes. The published analysis used Reactome membership.
     reported_terms:
       - reported_label: ESR-mediated signaling
         term:
@@ -66,8 +69,10 @@ associations:
         supports: SUPPORT
         evidence_source: COMPUTATIONAL
         explanation: >-
-          Figure 6B identifies HEY2, SIAH2, CA12, MYBL1 and PGR among the early
-          induced genes. Table S10 lists the members.
+          Figure 6B defines the early estradiol-versus-control contrast and
+          labels HEY2, SIAH2, CA12, MYBL1 and PGR among the induced genes.
+          Table S10 gives the membership. GOA separately annotates CCND1,
+          NRIP1, RARA and ZNF703 to this response.
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
@@ -108,7 +113,7 @@ associations:
       id: GO:0001228
       label: DNA-binding transcription activator activity, RNA polymerase II-specific
     aspect: molecular_function
-    category: core_process
+    category: supporting_process
     confidence: high
     specificity: broadly_expressed
     seed_source: curator_added
@@ -124,10 +129,8 @@ associations:
       target_size: 454
       overlap_genes: [EGR3, FOS, FOXC1, MYB, MYBL1, MYC, PGR]
     curator_note: >-
-      FOS, EGR3, MYB and MYBL1 encode transcriptional activators induced in the
-      early window. PGR also contributes this function. Their induction
-      identifies a second group of transcription factors through which the
-      initial hormone response could propagate.
+      FOS, EGR3, MYB, MYBL1, MYC, FOXC1 and PGR encode transcriptional
+      activators whose RNA abundance increased in the early window.
   - term:
       id: GO:0003712
       label: transcription coregulator activity
@@ -137,15 +140,7 @@ associations:
     specificity: broadly_expressed
     seed_source: curator_added
     recovery_status: annotation_supported
-    insight: mechanistic
-    evidence:
-      - reference: PMID:23403292
-        reference_title: "Endogenous purification reveals GREB1 as a key estrogen receptor regulatory factor."
-        supports: SUPPORT
-        evidence_source: IN_VITRO
-        explanation: >-
-          The authors identified GREB1 in endogenous estrogen receptor complexes
-          and found that it stabilizes cofactor interactions on chromatin.
+    insight: confirmatory
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
@@ -156,9 +151,8 @@ associations:
       target_size: 554
       overlap_genes: [CCND1, FHL2, NRIP1, SIAH2, WWC1]
     curator_note: >-
-      NRIP1, FHL2, CCND1, SIAH2 and WWC1 carry coregulator annotations. GREB1
-      is itself hormone-induced and stabilizes cofactor interactions with the
-      receptor on chromatin, providing a route for feedback.
+      NRIP1, FHL2, CCND1, SIAH2 and WWC1 carry coregulator annotations.
+      Their increased RNA abundance supports this shared molecular function.
   - term:
       id: GO:0008284
       label: positive regulation of cell population proliferation
@@ -179,9 +173,9 @@ associations:
       target_size: 787
       overlap_genes: [CCND1, CXCL12, EGR3, HCK, JAK2, MYB, MYC, NR5A2, RARA, SLC7A5, THBS1, ZNF703]
     curator_note: >-
-      CCND1 and MYC support early induction of growth regulators. The authors
-      found enrichment of cell-cycle pathways in the mid-response group.
-      The early RNA measurements alone do not establish that cells divided.
+      CCND1 and MYC are among twelve annotated growth regulators whose
+      transcripts rose in the early window. The experiment measured RNA
+      abundance. It did not measure cell division in this comparison.
   - term:
       id: GO:0042981
       label: regulation of apoptotic process
