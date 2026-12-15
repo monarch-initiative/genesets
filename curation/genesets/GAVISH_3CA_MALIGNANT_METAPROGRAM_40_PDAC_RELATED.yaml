@@ -1,0 +1,107 @@
+gene_set_id: MSIGDB:GAVISH_3CA_MALIGNANT_METAPROGRAM_40_PDAC_RELATED
+gene_set_name: GAVISH_3CA_MALIGNANT_METAPROGRAM_40_PDAC_RELATED
+collection: C4:3CA
+msigdb_release: v2025.1.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 50
+description: >-
+  The authors left MP40 outside the named hallmark families. They tentatively related it to mucous
+  cell and classical pancreatic cancer signatures. MUC5AC is the single mucin gene in MP40. Several
+  additional members encode epithelial adhesion proteins. The Cancer MPs worksheet of Supplementary
+  Table 2 lists 50 source genes. UP denotes coordinated higher expression in a subset of malignant
+  cells relative to other malignant cells in the same tumour sample.
+contexts:
+- term:
+    id: MONDO:0004992
+    label: cancer
+  context_type: disease
+  role_note: The cancer metaprograms capture variation among malignant cells within samples.
+- term:
+    id: MONDO:0005184
+    label: pancreatic ductal adenocarcinoma
+  context_type: disease
+  role_note: MP40 was identified in pancreatic ductal adenocarcinoma and colorectal cancer in
+    the source study.
+associations:
+- term:
+    id: GO:0070701
+    label: mucus layer
+  aspect: cellular_component
+  category: marker_driven_plausible
+  confidence: low
+  specificity: lineage_shared
+  seed_source: curator_added
+  recovery_status: annotation_gap
+  evidence:
+  - reference: PMID:37258682
+    reference_title: Hallmarks of transcriptional intratumour heterogeneity across a thousand
+      tumours.
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: >-
+      The MP40 column of Supplementary Table 2 lists MUC5AC and TFF2. Their presence motivates
+      the marker-based interpretation.
+  - reference: url:https://static-content.springer.com/esm/art%3A10.1038%2Fs41586-023-06130-4/MediaObjects/41586_2023_6130_MOESM3_ESM.pdf#page=44
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    snippet: linked to mucous and the PDAC classical program, possibly reflecting a variant of
+      MP30
+    explanation: >-
+      On page 44 the authors describe a tentative mucous and PDAC-classical relationship. The
+      mucus-layer localization comes from the annotation of MUC5AC.
+  curator_note: >-
+    MUC5AC is the sole member annotated to the mucus layer in the 2026-08-05 human GOA closure.
+    TFF2 adds a mucosal marker but lacks the compartment annotation. Coverage of the possible
+    mucus-layer component is therefore sparse.
+- term:
+    id: GO:0098609
+    label: cell-cell adhesion
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: lineage_shared
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: >-
+    Five members carry cell-cell adhesion annotations: ANXA1, CEACAM1, CEACAM5, CEACAM6 and CLDN23.
+    Together they support an epithelial adhesion component in MP40.
+- term:
+    id: GO:0045095
+    label: keratin filament
+  aspect: cellular_component
+  category: supporting_process
+  confidence: medium
+  specificity: lineage_shared
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: >-
+    Three members encode keratin filament components: KRT16, KRT17 and KRT23. These structural
+    markers support an epithelial phenotype. The authors left the defining function of the program
+    open.
+published_analyses:
+- reference: PMID:37258682
+  reference_title: Hallmarks of transcriptional intratumour heterogeneity across a thousand tumours.
+  analysis_role: original
+  method: Hypergeometric over-representation test
+  annotation_source: MSigDB GO, Hallmark and Cell Type collections plus selected literature signatures
+  membership_size: 50
+  membership_note: >-
+    The original analysis uses the 50 genes in the MP40 column. The pinned Broad membership contains
+    50 mapped symbols. MyGeneSet returns 53 symbols, of which 49 are shared with the Broad release.
+  correction: False discovery rate
+  significance_threshold: 0.05
+  n_significant: 130
+  significant_unit: distinct enriched signatures in the Sigs_for_MPs worksheet
+  data_url: https://static-content.springer.com/esm/art%3A10.1038%2Fs41586-023-06130-4/MediaObjects/41586_2023_6130_MOESM7_ESM.xlsx
+  summary: >-
+    The deposited MP40 column includes a classical PDAC signature. The authors describe the overall
+    enrichment as limited and propose a possible relationship to MP30.
+  reported_terms:
+  - reported_label: PDAC.Moffit_PDAC_Classical
+    significant: true
+    authors_stance: highlighted
