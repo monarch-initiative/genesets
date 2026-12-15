@@ -1,0 +1,154 @@
+gene_set_id: MSIGDB:HP_DECREASED_CIRCULATING_COMPLEMENT_C3_CONCENTRATION
+gene_set_name: HP_DECREASED_CIRCULATING_COMPLEMENT_C3_CONCENTRATION
+collection: C5:HPO
+msigdb_release: v2025.1.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: NA
+n_genes: 49
+description: >-
+  MSigDB C5:HPO gene set for decreased circulating complement C3 concentration
+  (HP:0005421). Its exact MyGeneSet membership mixes direct C3 and C4
+  complement genes, complement regulators or receptors (CD46, CFH, CFHR1,
+  CFHR3, CFI, CR2), genes in atypical hemolytic uremic syndrome or complement
+  renal disease (DGKE, THBD), and a lupus/autoimmunity tail (BANK1, BLK,
+  DNASE1, DNASE1L3, FCGR2B, IRAK1, IRF5, ITGAM, PTPN22, STAT4, TLR7, TREX1,
+  TNFAIP3, ...). The curated interpretation highlights complement activation
+  and regulation as the direct mechanism of C3 consumption and treats generic
+  immune-response parents as nonspecific.
+contexts:
+  - term:
+      id: HP:0005421
+      label: Decreased circulating complement C3 concentration
+    context_type: phenotype
+associations:
+  - term:
+      id: GO:0006956
+      label: complement activation
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:39294906
+        reference_title: "Immunodeficiency: Complement disorders."
+        supports: SUPPORT
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          This review describes C3 as central to all complement activation
+          pathways and factor H/factor I dysregulation as a cause of
+          complement-mediated renal disease. The HPO set carries C3 itself plus
+          the CFH/CFI/CD46 regulatory branch.
+    curator_note: >-
+      Complement activation is recovered from C3, C4A, C4B, CFH, CFHR1,
+      CFHR3, CFI, CR2 and IGHG1 in this exact panel. The term is the specific
+      parent connecting direct C3/C4 genes with the complement regulators whose
+      dysfunction lowers circulating C3.
+  - term:
+      id: GO:0030449
+      label: regulation of complement activation
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: lineage_shared
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    insight: mechanistic
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 3.665872e-11
+      p_adjust: 4.615480e-6
+      overlap: 6
+      query_size: 48
+      target_size: 26
+      overlap_genes:
+        - C3
+        - CD46
+        - CFH
+        - CFHR1
+        - CFI
+        - CR2
+    curator_note: >-
+      Low C3 is mechanistically driven by abnormal complement consumption and
+      alternative-pathway control. CD46, CFH, CFHR1 and CFI are present with C3
+      and CR2 and are annotated to regulation of complement activation, making
+      this the specific regulatory branch behind the phenotype rather than a
+      broad immune-parent hit.
+  - term:
+      id: GO:0005601
+      label: classical-complement-pathway C3/C5 convertase complex
+    aspect: cellular_component
+    category: supporting_process
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    insight: confirmatory
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 5.665749e-8
+      p_adjust: 7.133405e-3
+      overlap: 3
+      query_size: 48
+      target_size: 4
+      overlap_genes:
+        - C3
+        - C4A
+        - C4B
+    curator_note: >-
+      C3, C4A and C4B are the HPO members annotated to the classical-pathway
+      C3/C5 convertase complex. C2 is absent, so this recovered compartment is
+      a supporting signal for the C3/C4 arm rather than a complete convertase
+      panel.
+  - term:
+      id: GO:0002697
+      label: regulation of immune effector process
+    aspect: biological_process
+    category: nonspecific
+    confidence: high
+    specificity: lineage_shared
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    artifact_cause: overly_general_term
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 7.347579e-20
+      p_adjust: 9.250895e-15
+      overlap: 18
+      query_size: 48
+      target_size: 341
+    curator_note: >-
+      Regulation of immune effector process is a broad parent recovered from
+      complement regulators as well as lupus and immune-regulatory genes
+      DNASE1, DNASE1L3, FCGR2B, HLA-DRB1, IL10, IRF5, ITGAM, PDCD1, SPINK5 and
+      TNFSF4. It is real but much less informative than regulation of
+      complement activation.
+  - term:
+      id: GO:0006955
+      label: immune response
+    aspect: biological_process
+    category: nonspecific
+    confidence: high
+    specificity: lineage_shared
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    artifact_cause: overly_general_term
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 1.357579e-15
+      p_adjust: 1.709246e-10
+      overlap: 24
+      query_size: 48
+      target_size: 1378
+    curator_note: >-
+      Immune response is recovered from 24 of the 48 scored members, but it
+      collapses direct complement genes with the autoimmune tail of the set and
+      is too broad to identify why circulating C3 is low.
