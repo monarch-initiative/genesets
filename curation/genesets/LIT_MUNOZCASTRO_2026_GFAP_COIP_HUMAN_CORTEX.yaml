@@ -1,0 +1,384 @@
+gene_set_id: LIT:MUNOZCASTRO_2026_GFAP_COIP_HUMAN_CORTEX
+gene_set_name: MUNOZCASTRO_2026_GFAP_COIP_HUMAN_CORTEX
+collection: LIT:AFFINITY_INTERACTOME
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: NA
+n_genes: 99
+description: >-
+  Proteins co-immunoprecipitated with GFAP from the soluble (TBS) fraction
+  of post-mortem human temporal association cortex, three control and three
+  Alzheimer disease donors, relative to an isotype IgG control, from
+  Munoz-Castro et al. (Mol Neurodegener 2026, PMID:43058821,
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC13783826/). The paper's driving
+  hypothesis is that GFAP, beyond its structural role in the astrocyte
+  intermediate filament network, has a proteostasis function that limits tau
+  pathology; the human interactome is the first piece of evidence offered
+  for it. MEMBERSHIP: rebuilt from Supplemental Table 2 (TMT limma, GFAP
+  versus IgG) as the union of proteins with more than 1.5-fold enrichment in
+  the control or the AD comparison. This reproduces the paper's 99 proteins
+  (69 in both, 11 AD only, 19 CTRL only) and the 99 symbols that appear in
+  the overlap columns of the paper's pathway table. The methods also ask for
+  adjusted p below 0.10, but applying it gives 91 proteins (51, 9 and 31),
+  so the published list is in practice a fold-change cut. Symbols are
+  current HGNC. The bait (GFAP) is a member, as it is in the authors'
+  enrichment input.
+  DESIGN AND BACKGROUND: n is 3 per group, and the whole TMT run quantified
+  only 219 proteins, so 45 percent of everything detected was called an
+  interactor. The authors tested the list against the whole MSigDB Reactome
+  collection, which treats the genome as the universe. Under that background
+  the abundant proteins of any brain IP (HSP70 and HSP90 chaperones, the CCT
+  chaperonin, seven tubulins, ribosomal proteins, neurofilaments) give very
+  strong results. Against the 219 detected proteins, protein folding (10 of
+  17 detected, p about 0.18), folding chaperone activity and ribosome terms
+  are not enriched at all; only intermediate filament (all 7 detected
+  intermediate filament proteins, p about 0.003), microtubule and the PP2A
+  complex (all 4 detected subunits) remain.
+  INTERPRETATION: the defensible biology is the intermediate filament
+  network itself (GFAP with vimentin and plectin) and the long-known small
+  heat shock protein partner CRYAB, which the authors validated by co-IP
+  and western blot in ten further brains. The headline that the interactome
+  is "unexpectedly enriched in proteostasis effectors" rests on Reactome
+  clusters that mostly depend on the seven tubulins, the PP2A subunits and
+  ribosomal proteins, with HSP70, HSP90 and CCT proteins on top; tubulins and
+  chaperones are typical affinity-purification background, and the folding
+  result does not survive a detected-proteome universe.
+  Neurofilament, synaptic and translation proteins in an astrocyte-protein
+  pulldown from whole-tissue lysate point to post-lysis co-aggregation of
+  insoluble filament networks rather than astrocyte biology. A tool given
+  the genome as universe should report folding, translation and mitosis
+  terms; this file records which of those are method background.
+contexts:
+- term:
+    id: PR:000007939
+    label: glial fibrillary acidic protein
+  context_type: experimental_condition
+  role_note: >-
+    Immunoprecipitation bait, endogenous GFAP pulled down with a mouse IgG1
+    anti-GFAP antibody; the isotype IgG pulldown is the control.
+- term:
+    id: UBERON:0035013
+    label: temporal cortex association area
+  context_type: anatomical_structure
+  role_note: Post-mortem TBS-soluble cortical homogenate.
+- term:
+    id: MONDO:0004975
+    label: Alzheimer disease
+  context_type: disease
+  role_note: >-
+    Three AD and three control donors; the set is the union of the two
+    comparisons against IgG.
+- term:
+    id: CL:0000127
+    label: astrocyte
+  context_type: cell_type
+  role_note: >-
+    GFAP is astrocyte-restricted, but the IP was from whole-tissue lysate,
+    so co-purifying proteins come from every cell type in cortex.
+associations:
+- term:
+    id: GO:0005882
+    label: intermediate filament
+  seed_source: curator_added
+  aspect: cellular_component
+  category: core_component
+  confidence: high
+  specificity: lineage_shared
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: >-
+    Not among the authors' enrichment results. Seven carriers in current human GOA: GFAP,
+    VIM, PLEC, NEFL, NEFM, NEFH and INA, which are all seven intermediate
+    filament proteins detected in the run (about 8-fold over genome,
+    p about 2e-5; 2.2-fold over the 219 detected proteins, p about 0.003).
+    GFAP with VIM and the cytolinker PLEC is the astrocyte filament network
+    the bait belongs to, the one result that holds under both universes.
+    The four neuronal filament proteins (NEFL, NEFM, NEFH, INA) are not in
+    astrocytes and most likely co-aggregated with GFAP filaments after
+    lysis.
+  evidence:
+  - reference: PMID:43058821
+    reference_title: GFAP upregulation by astrocytes attenuates tau neurofibrillary tangle pathology in a mouse model of tauopathy.
+    supports: SUPPORT
+    evidence_source: MODEL_ORGANISM
+    snippet: In the mouse hippocampus, where astrocytes normally exhibit an IF network made of endogenous GFAP and Vimentin
+    explanation: >-
+      The paper treats GFAP and vimentin as one astrocyte intermediate
+      filament network and shows human GFAP co-assembling with vimentin in
+      mouse astrocytes; GFAP with VIM is the filament signal in this list.
+- term:
+    id: GO:0006457
+    label: protein folding
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: nonspecific
+  confidence: medium
+  specificity: ubiquitous
+  recovery_status: annotation_supported
+  artifact_cause: housekeeping_contamination
+  curator_note: >-
+    The authors' headline. Reactome Protein folding (9 genes, FDR 5e-11)
+    and the Protein folding and anchoring to membrane cluster. Ten carriers
+    in current human GOA: HSPA8, HSPA1B, HSPA5, HSPA9, HSPH1, HSP90AB1,
+    PTGES3, CCT4, TCP1 and CRYAB. About 9-fold over genome (p about 2e-7),
+    but only 1.3-fold over the 219 detected proteins (p about 0.18), because
+    17 of the detected proteins carry the term and the list took 10. Chaperones
+    and tubulins are typical affinity-purification background (see the
+    CRAPome evidence), and the study had only an isotype control at n of 3. CRYAB is the exception: a known GFAP partner, validated here by
+    co-IP and western blot.
+  evidence:
+  - reference: PMID:43058821
+    reference_title: GFAP upregulation by astrocytes attenuates tau neurofibrillary tangle pathology in a mouse model of tauopathy.
+    supports: SUPPORT
+    evidence_source: HUMAN_CLINICAL
+    snippet: We show that the interactome of GFAP immunoprecipitated from human control and AD brains is unexpectedly enriched in proteostasis effectors
+    explanation: The authors' claim, made against a genome-wide background.
+  - reference: PMID:43058821
+    reference_title: GFAP upregulation by astrocytes attenuates tau neurofibrillary tangle pathology in a mouse model of tauopathy.
+    supports: SUPPORT
+    evidence_source: HUMAN_CLINICAL
+    snippet: validated the GFAP-CRYAB interaction in a separate sample of ten CTRL and AD brains
+    explanation: Only CRYAB among the folding carriers was tested independently.
+  - reference: PMID:23921808
+    reference_title: "The CRAPome: a contaminant repository for affinity purification-mass spectrometry data."
+    supports: NEUTRAL
+    evidence_source: COMPUTATIONAL
+    snippet: many small-scale AP-MS studies do not capture a complete, accurate background protein set when available controls are limited
+    explanation: >-
+      A single isotype control at n of 3 is the situation described.
+  - reference: PMID:23921808
+    reference_title: "The CRAPome: a contaminant repository for affinity purification-mass spectrometry data."
+    supports: NEUTRAL
+    evidence_source: COMPUTATIONAL
+    snippet: these include keratins, cytoskeletal proteins such as tubulins and actins, and high abundance proteins including translation elongation factors and histones
+    explanation: >-
+      The CRAPome's most frequent background classes include the tubulins
+      that carry most of the authors' folding pathways here.
+  - reference: PMID:23921808
+    reference_title: "The CRAPome: a contaminant repository for affinity purification-mass spectrometry data."
+    supports: NEUTRAL
+    evidence_source: COMPUTATIONAL
+    snippet: polypeptides with contaminant-like behavior (chaperones, cytoskeletal proteins, RNA binding proteins
+    explanation: >-
+      Chaperones are named as contaminant-like, which is why the heat shock
+      and chaperonin carriers need more than enrichment to count as
+      interactors.
+- term:
+    id: GO:0061684
+    label: chaperone-mediated autophagy
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: nonspecific
+  confidence: medium
+  specificity: ubiquitous
+  recovery_status: annotation_gap
+  artifact_cause: screen_or_assay_artifact
+  curator_note: >-
+    The authors list Chaperone Mediated Autophagy first among their
+    proteostasis results (Reactome, 5 of 22 genes: GFAP, VIM, HSPA8,
+    HSP90AB1, EEF1A1; FDR 3e-8). The bait itself is one of the five and VIM
+    is its filament partner, so the result is partly circular. Current
+    human GOA gives the GO term to HSPA8 only, so a GO-based tool cannot
+    recover it. The lysosomal receptor of the pathway was not detected,
+    as the authors note.
+  evidence:
+  - reference: PMID:43058821
+    reference_title: GFAP upregulation by astrocytes attenuates tau neurofibrillary tangle pathology in a mouse model of tauopathy.
+    supports: NEUTRAL
+    evidence_source: HUMAN_CLINICAL
+    snippet: but we did not detect the previously reported interaction between GFAP and LAMP2A
+    explanation: The core receptor of the pathway is absent from the pulldown.
+- term:
+    id: GO:0000159
+    label: protein phosphatase type 2A complex
+  seed_source: curator_added
+  aspect: cellular_component
+  category: marker_driven_plausible
+  confidence: low
+  specificity: ubiquitous
+  recovery_status: annotation_supported
+  curator_note: >-
+    Not discussed by the authors, though these phosphatase subunits carry
+    many of their mitotic Reactome hits. Four carriers in current human GOA: PPP2CA,
+    PPP2R1A, PPP2R2A and PPP2R2D, the catalytic, scaffold and two B-family
+    regulatory subunits, which are all four subunits detected in the run
+    (44-fold over genome; p about 0.04 over the detected proteins). The
+    phosphatase built from these subunits is the main tau phosphatase in brain, so this is the
+    complex most relevant to the paper's tau hypothesis. It is untested and
+    could be another abundant-protein co-purification, hence low
+    confidence.
+- term:
+    id: GO:0005874
+    label: microtubule
+  seed_source: curator_added
+  aspect: cellular_component
+  category: nonspecific
+  confidence: medium
+  specificity: ubiquitous
+  recovery_status: annotation_supported
+  artifact_cause: screen_or_assay_artifact
+  curator_note: >-
+    Nineteen carriers, driven by eight tubulins (TUBA1B, TUBA4A, TUBA8,
+    TUBB, TUBB2A, TUBB3, TUBB4A, TUBB4B), plus DYNC1H1, MAP1B, MAP6,
+    DPYSL2, TPPP and others. Strong against both the genome and the detected
+    proteins, so a background-aware tool will still report it. Tubulins
+    are common affinity-purification background and filament networks
+    co-sediment after lysis; there is no evidence in the paper for a
+    specific GFAP-microtubule link.
+- term:
+    id: GO:0000278
+    label: mitotic cell cycle
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: false_association
+  confidence: high
+  specificity: ubiquitous
+  recovery_status: false_association
+  artifact_cause: wrong_biology
+  curator_note: >-
+    The authors' top-ranked Reactome cluster is Mitotic cell cycle (44
+    genes over its member pathways), with Recruitment of mitotic
+    centrosomes, PLK1 regulation and nuclear envelope reassembly besides.
+    Fifteen carriers in current human GOA: the tubulins, DYNC1H1, DCTN2,
+    MYH10, ARL3, CAMK2A and the PP2A subunits. Adult cortex is
+    post-mitotic and nothing here is cell-cycle biology; the same seven
+    tubulins also generate the Reactome hits for interferon signaling,
+    HCMV infection, MHC class II antigen presentation and cilium assembly.
+- term:
+    id: GO:0022626
+    label: cytosolic ribosome
+  seed_source: curator_added
+  aspect: cellular_component
+  category: nonspecific
+  confidence: high
+  specificity: ubiquitous
+  recovery_status: annotation_supported
+  artifact_cause: housekeeping_contamination
+  curator_note: >-
+    Eight carriers (RPL9, RPL10L, RPL23, RPL27A, RPL28, RPS2, RPS16 and
+    EEF1A1), which drive the authors' translation, nonsense-mediated decay
+    and amino acid starvation Reactome hits. Thirteen-fold over genome but
+    depleted against the detected proteins (8 of 24 detected, 0.74-fold),
+    so the IP did not concentrate ribosomes; they are present because they
+    are abundant.
+- term:
+    id: GO:0043005
+    label: neuron projection
+  seed_source: curator_added
+  aspect: cellular_component
+  category: nonspecific
+  confidence: medium
+  specificity: cell_type_specific
+  recovery_status: annotation_supported
+  artifact_cause: screen_or_assay_artifact
+  curator_note: >-
+    Twenty-six carriers including NEFL, NEFM, NEFH, CAMK2A, STXBP1, MAP1B
+    and NCDN, matching the authors' Neuronal System and Transmission across
+    chemical synapses Reactome hits. About 4-fold over genome, 1.2-fold
+    (p about 0.08) over detected proteins. GFAP is not in neurons, so in a
+    whole-tissue IP these reflect the composition of cortex, not GFAP
+    partners.
+- term:
+    id: GO:0097450
+    label: astrocyte end-foot
+  seed_source: curator_added
+  aspect: cellular_component
+  category: core_component
+  confidence: low
+  specificity: cell_type_specific
+  recovery_status: annotation_gap
+  curator_note: >-
+    Two carriers in current human GOA (AQP4 and GFAP). The astrocyte
+    membrane proteins ATP1A2 and ATP1B1 are also members but not annotated
+    to the term. This is the only astrocyte-specific compartment in the
+    list; too few carriers for a tool to report it, recorded as the
+    expected cell-type context.
+published_analyses:
+- reference: PMID:43058821
+  reference_title: GFAP upregulation by astrocytes attenuates tau neurofibrillary tangle pathology in a mouse model of tauopathy.
+  analysis_role: original
+  tool: Hypergeometric test against MSigDB Reactome canonical pathways
+  method: >-
+    Over-representation against the Reactome gene sets of MSigDB with the
+    genome as implicit universe; the top 100 pathways by FDR were merged
+    into 20 clusters by Jaccard similarity.
+  annotation_source: Reactome via MSigDB (human canonical pathways)
+  membership_size: 99
+  membership_note: >-
+    Same 99 proteins as this file, bait included. The gene overlap columns
+    of Supplemental Table 3 contain exactly these symbols.
+  correction: FDR
+  n_significant: 100
+  significant_unit: Reactome pathways (top 100 by FDR, shown as 20 clusters)
+  data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13783826/
+  summary: >-
+    Supplemental Table 3. Cluster 1 is Mitotic cell cycle; the
+    proteostasis results the authors highlight are Protein folding and
+    anchoring to membrane (cluster 2), Chaperone-mediated autophagy
+    (cluster 5) and HSF1-dependent activation (cluster 10). Every cluster
+    except the HSF1 one depends on the seven tubulins, the PP2A subunits or
+    the ribosomal proteins. No background of detected proteins was used.
+  snippet: Pathway enrichment analysis demonstrated a significant enrichment of proteostasis pathways
+  reported_terms:
+  - reported_id: REACTOME_CELLULAR_RESPONSES_TO_STIMULI
+    reported_label: Cellular responses to stimuli
+    p_value: 1.39e-34
+    p_adjust: 2.42e-31
+    significant: true
+    authors_stance: reported
+  - reported_id: REACTOME_HSP90_CHAPERONE_CYCLE_FOR_STEROID_HORMONE_RECEPTORS_SHR_IN_THE_PRESENCE_OF_LIGAND
+    reported_label: HSP90 chaperone cycle for steroid hormone receptors (SHR) in the presence of ligand
+    p_value: 1.09e-29
+    p_adjust: 9.48e-27
+    significant: true
+    authors_stance: highlighted
+    note: Sixteen genes, twelve of them tubulins, dynein-dynactin or capping protein.
+  - reported_id: REACTOME_PROTEIN_FOLDING
+    reported_label: Protein folding
+    term:
+      id: GO:0006457
+      label: protein folding
+    p_value: 1.82e-12
+    p_adjust: 5.34e-11
+    significant: true
+    authors_stance: highlighted
+    note: Nine genes; seven are tubulins, with CCT4 and TCP1.
+  - reported_id: REACTOME_CHAPERONE_MEDIATED_AUTOPHAGY
+    reported_label: Chaperone Mediated Autophagy
+    term:
+      id: GO:0061684
+      label: chaperone-mediated autophagy
+    p_value: 1.57e-09
+    p_adjust: 3.4e-08
+    significant: true
+    authors_stance: highlighted
+    note: Five genes including the bait GFAP and its partner VIM.
+  - reported_id: REACTOME_CELLULAR_RESPONSE_TO_HEAT_STRESS
+    reported_label: Cellular response to heat stress
+    p_value: 1.26e-17
+    p_adjust: 1.15e-15
+    significant: true
+    authors_stance: highlighted
+  - reported_id: REACTOME_M_PHASE
+    reported_label: M Phase
+    term:
+      id: GO:0000278
+      label: mitotic cell cycle
+    p_value: 1.34e-16
+    p_adjust: 8.69e-15
+    significant: true
+    authors_stance: reported
+  - reported_id: REACTOME_EUKARYOTIC_TRANSLATION_ELONGATION
+    reported_label: Eukaryotic Translation Elongation
+    p_value: 6.05e-11
+    p_adjust: 1.52e-09
+    significant: true
+    authors_stance: reported
+  - reported_id: REACTOME_NEUTROPHIL_DEGRANULATION
+    reported_label: Neutrophil degranulation
+    p_value: 9.86e-11
+    p_adjust: 2.41e-09
+    significant: true
+    authors_stance: reported
+    note: Driven by chaperones, tubulins and other abundant proteins; no neutrophil biology in cortex.
