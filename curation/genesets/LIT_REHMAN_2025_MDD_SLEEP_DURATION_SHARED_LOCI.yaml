@@ -1,0 +1,189 @@
+gene_set_id: LIT:REHMAN_2025_MDD_SLEEP_DURATION_SHARED_LOCI
+gene_set_name: REHMAN_2025_MDD_SLEEP_DURATION_SHARED_LOCI
+collection: LIT:GENETIC
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: NA
+n_genes: 113
+description: >-
+  Protein-coding genes mapped by FUMA (positional, eQTL and chromatin
+  interaction mapping) to loci shared between major depressive disorder and
+  sleep duration at conjunctional FDR below 0.05, from Rehman et al.
+  (Biomedicines 2025, PMID:41463110,
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC12730563/). Source: Supplementary
+  File S2, Table S56 (165 mapped genes); this entry keeps the 113
+  protein-coding ones, with symbols updated to current HGNC (for example the
+  HIST1 genes to the H1, H2A, H2B, H3 and H4 cluster symbols). The authors'
+  pathway table for this pair (Table S65) used a slightly different input:
+  112 of its 137 genes are in this list.
+  INTERPRETATION: a linkage artifact. 61 of the 113 genes come from one
+  genomic locus and 23 from a second, both on 6p22, and 83 of the 113 lie
+  inside the extended MHC coordinates the paper says it excluded. The list
+  carries 40 replication-dependent histone genes from the 6p22 histone
+  cluster and the butyrophilin and ZSCAN gene clusters next to it. Gene
+  mapping pulls in every gene near a single associated SNP, so the histone
+  cluster arrives as a block. The authors' top results for this list
+  (Reactome PRC2 methylates histones and DNA, adjusted p 3e-20; DNA
+  methylation; HDACs deacetylate histones; systemic lupus erythematosus;
+  senescence pathways) all rest on the same histone genes. Nucleosome and
+  chromatin terms will be strongly significant for any tool, and they say
+  nothing about depression or sleep. A locus-aware method (one gene per
+  locus, or MAGMA-style gene-set analysis on SNP data) would not report them.
+contexts:
+- term:
+    id: MONDO:0002009
+    label: major depressive disorder
+  context_type: disease
+  role_note: >-
+    One of the two traits; loci are those associated with both major
+    depressive disorder and self-reported sleep duration in GWAS summary data.
+associations:
+- term:
+    id: GO:0000786
+    label: nucleosome
+  seed_source: curator_added
+  aspect: cellular_component
+  category: false_association
+  confidence: high
+  specificity: ubiquitous
+  recovery_status: false_association
+  artifact_cause: screen_or_assay_artifact
+  curator_note: >-
+    17 carriers in current human GOA (H1-3, H1-5, H2AC4, H2AC7, H2AC11,
+    H2AC12, H2AC14, H2BC9, H2BC11, H2BC12, H2BC13, H2BC14, H2BC15, H2BC17,
+    H3C1, H4C1, PHF1) out of 212 annotated genes, so it is highly significant.
+    The other histone members (H3C2, H4C2 and the rest) are identical
+    proteins without the annotation, so a tool would score even higher with
+    complete annotation. All come from the 6p22 histone cluster mapped from
+    one SNP. Added as the GO form of the authors' histone and PRC2 pathway
+    hits so any tool reporting it is penalised.
+  evidence:
+  - reference: PMID:41463110
+    reference_title: Unraveling the Shared Genetic Architecture and Polygenic Overlap Between Loneliness, Major Depressive Disorder, and Sleep-Related Traits.
+    supports: REFUTE
+    evidence_source: COMPUTATIONAL
+    snippet: Gene set pathway analysis revealed several overrepresented pathways
+      associated with LON, MDD, and sleep traits after excluding MHC regions
+    explanation: The analysis was meant to exclude the MHC region, yet 83 of
+      the 113 genes in this list lie inside the excluded coordinates; the
+      histone signal is the MHC-adjacent cluster that the exclusion was meant
+      to remove.
+- term:
+    id: GO:0030527
+    label: structural constituent of chromatin
+  seed_source: curator_added
+  aspect: molecular_function
+  category: false_association
+  confidence: high
+  specificity: ubiquitous
+  recovery_status: false_association
+  artifact_cause: screen_or_assay_artifact
+  curator_note: >-
+    17 carriers (the histone members), out of only 65 annotated human genes,
+    so this is the strongest term any GO tool will report. The authors name
+    it among their 51 significant GO terms pooled across loneliness, MDD and
+    the sleep traits, but the published analysis for this MDD and sleep
+    duration list (Table S65) reports no GO terms, so the association is
+    curator_added. Same locus artifact as nucleosome.
+  evidence:
+  - reference: PMID:41463110
+    reference_title: Unraveling the Shared Genetic Architecture and Polygenic Overlap Between Loneliness, Major Depressive Disorder, and Sleep-Related Traits.
+    supports: NEUTRAL
+    evidence_source: COMPUTATIONAL
+    snippet: 51 significant Gene Ontology (GO) terms for LON, MDD, and sleep
+      traits associated with several biological, molecular and cellular components
+    explanation: The sentence goes on to name structural constituent of
+      chromatin first among the GO terms, pooled across all the trait pairs
+      rather than for this pair.
+- term:
+    id: GO:0031507
+    label: heterochromatin formation
+  seed_source: curator_added
+  aspect: biological_process
+  category: false_association
+  confidence: high
+  specificity: ubiquitous
+  recovery_status: false_association
+  artifact_cause: screen_or_assay_artifact
+  curator_note: >-
+    The GO process closest to the authors' top Reactome hit (PRC2 methylates
+    histones and DNA). Eight carriers: five H2A genes plus DAXX, PHF1 and
+    RING1, all from the 6p22 and 6p21 loci. The PRC2 pathway's hits in this
+    list are mostly the histones themselves; PHF1, a PRC2.1 accessory subunit,
+    is the only PRC2-associated protein, and RING1 belongs to PRC1.
+- term:
+    id: GO:0002376
+    label: immune system process
+  seed_source: curator_added
+  aspect: biological_process
+  category: nonspecific
+  confidence: medium
+  specificity: broadly_expressed
+  recovery_status: annotation_supported
+  artifact_cause: screen_or_assay_artifact
+  curator_note: >-
+    16 carriers, mostly the butyrophilin cluster (BTN2A1, BTN2A2, BTN3A1,
+    BTN3A2, BTN3A3), TAPBP and seven histone genes with immune annotations.
+    These are the MHC-adjacent genes again; the authors' systemic lupus
+    erythematosus pathway hit is the histone genes. Recorded as nonspecific.
+- term:
+    id: GO:0045202
+    label: synapse
+  seed_source: curator_added
+  aspect: cellular_component
+  category: supporting_process
+  confidence: low
+  specificity: lineage_shared
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: >-
+    The genes outside the 6p22 block include neuronal genes from separate
+    loci (TCF4, RBFOX1, SGCZ, PCDH8, SYNGAP1, GABBR1, TMEM106B). Nine members
+    carry synapse in current GOA (DAAM1, GABBR1, NUDT3, PCDH8, RPS18, RTN1,
+    SGCZ, SYNGAP1, VPS52), which is not an enrichment for a term of 1,675
+    genes. This is the biology a locus-aware analysis might point to, but the
+    list is too small to show it. Low confidence.
+published_analyses:
+  - reference: PMID:41463110
+    reference_title: Unraveling the Shared Genetic Architecture and Polygenic Overlap Between Loneliness, Major Depressive Disorder, and Sleep-Related Traits.
+    analysis_role: original
+    tool: FUMA GENE2FUNC
+    method: Hypergeometric over-representation of mapped genes against MSigDB collections and the GWAS Catalog
+    annotation_source: MSigDB (Reactome, KEGG, curated, positional and other collections), GWAS Catalog
+    membership_size: 137
+    membership_note: >-
+      Table S65's gene column lists 137 genes, 112 of them in this entry; the
+      rest include histone genes outside 6p22 (HIST2H4A, HIST2H4B, HIST4H4)
+      and non-coding genes.
+    correction: Benjamini-Hochberg within category
+    significance_threshold: 0.05
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12730563/
+    summary: >-
+      Table S65. The top hits are all histone-driven Reactome pathways (PRC2
+      methylates histones and DNA, DNA methylation, SIRT1 regulates rRNA
+      expression, HDACs deacetylate histones, cellular senescence) and KEGG
+      systemic lupus erythematosus. The positional gene set chr6p22 has
+      adjusted p 6e-75, with 46 of its 140 genes in the input.
+    reported_terms:
+      - reported_label: REACTOME_PRC2_METHYLATES_HISTONES_AND_DNA
+        p_value: 9.73e-24
+        p_adjust: 3.01e-20
+        significant: true
+        authors_stance: reported
+      - reported_label: REACTOME_HDACS_DEACETYLATE_HISTONES
+        p_value: 3.45e-21
+        p_adjust: 9.69e-19
+        significant: true
+        authors_stance: reported
+      - reported_label: KEGG_SYSTEMIC_LUPUS_ERYTHEMATOSUS
+        p_value: 5.99e-21
+        p_adjust: 1.32e-18
+        significant: true
+        authors_stance: highlighted
+      - reported_label: chr6p22
+        p_value: 2.01e-77
+        p_adjust: 6.02e-75
+        significant: true
+        authors_stance: reported
+        note: Positional gene set; the signal behind every other hit.
