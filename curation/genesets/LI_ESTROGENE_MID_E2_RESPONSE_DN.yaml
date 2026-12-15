@@ -1,0 +1,164 @@
+gene_set_id: MSIGDB:LI_ESTROGENE_MID_E2_RESPONSE_DN
+gene_set_name: LI_ESTROGENE_MID_E2_RESPONSE_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+series: SERIES:LI_ESTROGENE_MID_E2_RESPONSE
+series_role: down
+n_genes: 49
+description: >-
+  Transcripts repressed by estradiol relative to controls in the middle-duration
+  group of 44 comparisons in human breast cancer cell lines. Figure 6B
+  identifies 45 repressed genes among the 59 in the middle column of Table S10.
+  MyGeneSet adds H2BC10, H2BC6, H2BC8 and MMP12 to the 45 release symbols. Of
+  these, 46 enter the human GOA background. Single-query statistics use
+  Bonferroni correction across 20,984 targets.
+contexts:
+  - term:
+      id: CHEBI:16469
+      label: 17beta-estradiol
+    context_type: chemical_perturbagen
+    role_note: Exposure compared with the matched control.
+published_analyses:
+  - reference: PMID:37272757
+    reference_title: The EstroGene Database Reveals Diverse Temporal, Context-Dependent, and Bidirectional Estrogen Receptor Regulomes
+      in Breast Cancer.
+    analysis_role: original
+    tool: MSigDB Investigate
+    method: Pathway overlap analysis
+    annotation_source: Reactome gene sets in MSigDB
+    membership_size: 59
+    membership_note: Figure 6C uses the pooled 14 induced and 45 repressed genes.
+    correction: FDR
+    significance_threshold: 0.05
+    data_url: https://doi.org/10.1158/0008-5472.23907926.v1
+    summary: The authors highlighted cell cycle progression in their middle-duration signature.
+    reported_terms:
+      - reported_label: G2/M Checkpoints
+        authors_stance: highlighted
+        significant: true
+      - reported_label: G1/S-Specific Transcription
+        authors_stance: highlighted
+        significant: true
+      - reported_label: Activation of the pre-replicative complex
+        authors_stance: highlighted
+        significant: true
+  - reference: PMID:37272757
+    reference_title: The EstroGene Database Reveals Diverse Temporal, Context-Dependent, and Bidirectional Estrogen Receptor Regulomes
+      in Breast Cancer.
+    analysis_role: original
+    tool: Lisa
+    method: Prediction of transcriptional regulators from chromatin data
+    membership_size: 59
+    membership_note: Table S11 ranks regulators for the combined middle-duration list.
+    data_url: https://doi.org/10.1158/0008-5472.23907923.v1
+    summary: FOXP1 ranked first for the mid group. The authors highlighted ESR1, FOXA1 and GATA3 across durations.
+    reported_terms:
+      - reported_label: FOXP1
+        authors_stance: highlighted
+        p_value: 6.54e-13
+      - reported_label: ESR1
+        authors_stance: highlighted
+        p_value: 3.34e-11
+      - reported_label: GATA3
+        authors_stance: highlighted
+        p_value: 4.29e-11
+      - reported_label: FOXA1
+        authors_stance: highlighted
+        p_value: 3.7e-10
+associations:
+  - term:
+      id: GO:0032355
+      label: response to estradiol
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_gap
+    insight: confirmatory
+    evidence:
+      - reference: PMID:37272757
+        reference_title: The EstroGene Database Reveals Diverse Temporal, Context-Dependent, and Bidirectional Estrogen Receptor Regulomes
+          in Breast Cancer.
+        supports: SUPPORT
+        evidence_source: COMPUTATIONAL
+        explanation: >-
+          Figure 6B gives the repressed count and representative genes. Table S10
+          provides the middle-duration membership pool. The paper defines temporal
+          signatures using a 50 percent consistency threshold.
+    curator_note: >-
+      BCAS1, ERBB2, NANOS1, NDRG1 and ZNF750 are among the repressed transcripts
+      labeled in Figure 6B. CD24 and MME carry the broader estrogen-response
+      annotation. No member carries the specific estradiol-response annotation.
+  - term:
+      id: GO:0007155
+      label: cell adhesion
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.04125467
+      p_adjust: 1.0
+      overlap: 5
+      query_size: 46
+      target_size: 807
+      overlap_genes: [CD24, CEACAM6, CYFIP2, NECTIN4, NPNT]
+    curator_note: >-
+      CD24, CEACAM6, NECTIN4 and NPNT are adhesion-annotated genes in the repressed
+      arm. Their expression supports a cell-adhesion component alongside the hormone
+      response.
+  - term:
+      id: GO:0022804
+      label: active transmembrane transporter activity
+    aspect: molecular_function
+    category: supporting_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.003384508
+      p_adjust: 1.0
+      overlap: 5
+      query_size: 46
+      target_size: 430
+      overlap_genes: [ABCG1, ATP2C2, ATP6V0A4, ATP8A1, SLC12A2]
+    curator_note: >-
+      ATP2C2, ATP6V0A4 and SLC12A2 contribute ion transporters. ABCG1 and ATP8A1
+      contribute lipid transporters to the same activity term.
+  - term:
+      id: GO:0007169
+      label: cell surface receptor protein tyrosine kinase signaling pathway
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.06091651
+      p_adjust: 1.0
+      overlap: 3
+      query_size: 46
+      target_size: 380
+      overlap_genes: [EFEMP1, ERBB2, SOX9]
+    curator_note: >-
+      ERBB2, EFEMP1 and SOX9 carry receptor tyrosine kinase signaling annotations.
+      These profiles measure transcript levels. Receptor activation was not assayed
+      by this contrast.
