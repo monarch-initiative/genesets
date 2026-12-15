@@ -1,0 +1,283 @@
+gene_set_id: LIT:PEREZRICO_2026_L1MDTF_ACTIVATION_MESC_UP
+gene_set_name: PEREZRICO_2026_L1MDTF_ACTIVATION_MESC_UP
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:10090
+  label: Mus musculus
+direction: UP
+series: SERIES:PEREZRICO_2026_L1MDTF_ACTIVATION_MESC
+series_role: up
+n_genes: 921
+description: >-
+  Protein-coding and other annotated genes up-regulated in female mouse
+  embryonic stem cells after doxycycline-induced dCas9-VPR activation of
+  full-length elements of the young LINE-1 subfamily L1MdTf, from
+  Perez-Rico et al. (EMBO Rep 2026, PMID:42420667,
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC13503937/). The list was rebuilt
+  from Dataset EV6d: genes with adjusted p below 0.01 in both activator
+  clones (VPR-B4 and VPR-D4) with a positive log2 fold change in both, and
+  no repeat family assigned. This gives 922 rows and 921 unique symbols;
+  the paper reports 923 up-regulated genes. Retired symbols were mapped to
+  current ones where the mouse GOA file lists the old symbol as a synonym
+  of exactly one gene (for example Acpp to Acp3, Car8 to Ca8, Fam155a to
+  Nalf1, and Zfp to Znf renames). Predicted and unnamed genes (Gm, Rik)
+  are kept as published.
+  INTERPRETATION: this is a cis-regulatory perturbation, not a
+  differentiation program. Most up-regulated genes carry an intronic
+  full-length LINE-1 or lie near one, most are silent or barely expressed in
+  ES cells, and the paper's own length-adjusted analysis (GOseq, GOglm)
+  removed the neuronal and adhesion enrichments that a standard test
+  reports. Long neuronal genes (Lrp1b, Ptprd, Rbfox1, Pcdh15, Dscam,
+  Reln, Ctnna2, Pcdh9, Robo2, Nlgn1) are more likely to hold a LINE-1
+  insertion and are over-called by count-based differential expression.
+  A tool that reports nervous system development, cell adhesion or
+  synapse terms without length correction is reporting gene length and
+  LINE-1 content, not a neural program in ES cells.
+contexts:
+- term:
+    id: CL:0002322
+    label: embryonic stem cell
+  context_type: cell_type
+  role_note: Female PGK12.1-derived mouse ES cells in serum with LIF.
+- term:
+    id: SO:0000194
+    label: LINE_element
+  context_type: genetic_perturbation
+  role_note: >-
+    Doxycycline-induced dCas9-VPR with two guide RNAs against the L1MdTf
+    5' UTR monomer, which activates full-length L1MdTf elements genome-wide.
+associations:
+- term:
+    id: GO:0007155
+    label: cell adhesion
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: nonspecific
+  confidence: high
+  specificity: broadly_expressed
+  recovery_status: annotation_supported
+  artifact_cause: screen_or_assay_artifact
+  curator_note: >-
+    Top DAVID term for the authors' up list (64 of 717 mapped genes,
+    Benjamini 1.5e-13). In current mouse GOA, 90 members are carriers,
+    led by cadherins and protocadherins (Cdh2, Cdh5, Cdh6, Cdh8, Cdh11,
+    Cdh18, Pcdh9, Pcdh10, Pcdh15), Dscam, Ctnna2 and integrins. Many of
+    these are long genes that hold intronic retrotransposon copies and are not
+    expressed in ES cells. The authors' length-adjusted analysis removed
+    this enrichment.
+  evidence:
+  - reference: PMID:42420667
+    reference_title: Transcriptional perturbation of LINE-1 elements reveals their cis-regulatory potential.
+    supports: REFUTE
+    evidence_source: IN_VITRO
+    snippet: However, length-adjusted GO analyses eliminated the initially
+      observed GO enrichments, likely due to neuronal-related genes being
+      more strongly penalized given their larger average length
+    explanation: The authors' own GOseq and GOglm reanalysis removes the
+      enrichments seen with the standard test.
+  - reference: PMID:20132535
+    reference_title: 'Gene ontology analysis for RNA-seq: accounting for selection bias.'
+    supports: REFUTE
+    evidence_source: COMPUTATIONAL
+    snippet: standard methods give biased results on RNA-seq data due to
+      over-detection of differential expression for long and highly
+      expressed transcripts
+    explanation: Long transcripts are over-detected as differentially
+      expressed, which inflates categories rich in long genes.
+- term:
+    id: GO:0007399
+    label: nervous system development
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: nonspecific
+  confidence: high
+  specificity: lineage_shared
+  recovery_status: annotation_supported
+  artifact_cause: screen_or_assay_artifact
+  curator_note: >-
+    The paper's headline finding (46 of 717 mapped genes, Benjamini 6e-8).
+    In current mouse GOA, 196 members are carriers, including Ascl1,
+    Astn1, Astn2, Reln, Dclk1, Cntn1 and Alcam. The authors report that
+    these genes are mostly silent in ES cells and that the enrichment does
+    not survive length adjustment. They still argue for a retrotransposon-specific
+    vulnerability of neuronal genes, because neuronal GO terms hold more
+    genes with full-length L1MdTf copies. That is a statement about where
+    the retrotransposons sit in the genome, not about a neural program being switched on,
+    so the term is recorded as nonspecific.
+  evidence:
+  - reference: PMID:42420667
+    reference_title: Transcriptional perturbation of LINE-1 elements reveals their cis-regulatory potential.
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    snippet: These findings indicate that longer neuronal genes are more
+      likely to harbor L1 elements and may therefore be more vulnerable to
+      L1 misregulation
+    explanation: The authors tie the neuronal enrichment to gene length and
+      intronic retrotransposon content.
+  - reference: PMID:25905808
+    reference_title: Gene length matters in neurons.
+    supports: REFUTE
+    evidence_source: OTHER
+    snippet: represses long (> 100 kb) genes associated with neuronal
+      physiology and connectivity
+    explanation: Neuronal genes are on average long, so any perturbation
+      that acts preferentially on long genes enriches neuronal terms.
+- term:
+    id: GO:0007156
+    label: homophilic cell-cell adhesion
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: nonspecific
+  confidence: medium
+  specificity: lineage_shared
+  recovery_status: annotation_supported
+  artifact_cause: screen_or_assay_artifact
+  curator_note: >-
+    28 of 717 mapped genes in the authors' DAVID output (Benjamini 2e-7);
+    32 carriers in current mouse GOA, nearly all cadherins and
+    protocadherins (Cdh2, Cdh18, Pcdh7, Pcdh9, Pcdh10, Pcdh15, Fat3, Fat4,
+    Dchs1, Dchs2) plus Dscam and Sdk2. Large genes with long introns, and
+    the same length artifact as cell adhesion.
+- term:
+    id: GO:0051965
+    label: positive regulation of synapse assembly
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: nonspecific
+  confidence: medium
+  specificity: cell_type_specific
+  recovery_status: annotation_supported
+  artifact_cause: screen_or_assay_artifact
+  curator_note: >-
+    16 of 717 mapped genes in the authors' DAVID output (Benjamini 3.8e-5).
+    Current mouse GOA carriers include Nlgn1, Ptprd, Slitrk2, Slitrk4,
+    Slitrk5, Cbln1, Cbln2, Efna5 and Lrrn1. ES cells form no synapses;
+    these genes are induced from near silence by nearby activated retrotransposons.
+- term:
+    id: GO:0050808
+    label: synapse organization
+  seed_source: curator_added
+  aspect: biological_process
+  category: nonspecific
+  confidence: medium
+  specificity: cell_type_specific
+  recovery_status: annotation_supported
+  artifact_cause: screen_or_assay_artifact
+  curator_note: >-
+    Not in the authors' DAVID output, which used direct annotations only,
+    but 62 members carry it in current mouse GOA with propagation
+    (Nlgn1, Ptprd, Cdh2, Cdh6, Adgrl2, Adgrl3, C1ql2, Cbln1, Cbln2), so a
+    propagating tool is likely to rank it high. Same length and retrotransposon
+    artifact as the other neuronal terms.
+- term:
+    id: GO:0045202
+    label: synapse
+  seed_source: curator_added
+  aspect: cellular_component
+  category: nonspecific
+  confidence: medium
+  specificity: lineage_shared
+  recovery_status: annotation_supported
+  artifact_cause: screen_or_assay_artifact
+  curator_note: >-
+    168 members carry synapse in current mouse GOA. The authors' cluster
+    analysis reported cell-surface and synaptic components for the
+    strongest up-regulated clusters. A component term that reflects which
+    long genes were reached by retrotransposon activation, not synapses in ES cells.
+published_analyses:
+- reference: PMID:42420667
+  reference_title: Transcriptional perturbation of LINE-1 elements reveals their cis-regulatory potential.
+  analysis_role: original
+  tool: DAVID v6.8
+  method: Modified Fisher exact test (EASE) on GOTERM_BP_DIRECT, KEGG and UniProt tissue, against the whole mouse genome
+  annotation_source: DAVID 6.8 knowledgebase (GO direct annotations)
+  membership_size: 717
+  membership_note: >-
+    DAVID mapped 717 of the authors' 923 up-regulated genes for GO
+    biological process; this file has 921 symbols from the same table.
+  correction: Benjamini-Hochberg
+  significance_threshold: 0.05
+  n_significant: 13
+  significant_unit: GO biological process terms in Dataset EV8b
+  data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13503937/
+  summary: >-
+    Dataset EV8b. Top GO biological process terms are cell adhesion,
+    nervous system development, multicellular organism development,
+    homophilic cell adhesion and axon guidance; KEGG adds neuroactive
+    ligand-receptor interaction and axon guidance, and UniProt tissue
+    adds hypothalamus and brain. The authors report that GOseq and GOglm
+    length-corrected analyses remove these enrichments.
+  snippet: Biological process and KEGG pathway analysis revealed a
+    predominance of neuronal function and development-related terms
+  reported_terms:
+  - reported_id: GO:0007155
+    reported_label: cell adhesion
+    term:
+      id: GO:0007155
+      label: cell adhesion
+    p_value: 5.1e-17
+    p_adjust: 1.54e-13
+    significant: true
+    authors_stance: discounted
+    note: 64 genes; removed by length-adjusted analysis.
+  - reported_id: GO:0007399
+    reported_label: nervous system development
+    term:
+      id: GO:0007399
+      label: nervous system development
+    p_value: 3.98e-11
+    p_adjust: 6.01e-08
+    significant: true
+    authors_stance: highlighted
+    note: 46 genes; the abstract's headline, though the authors say length adjustment removes it.
+  - reported_id: GO:0007275
+    reported_label: multicellular organism development
+    term:
+      id: GO:0007275
+      label: multicellular organism development
+    p_value: 7.87e-11
+    p_adjust: 7.93e-08
+    significant: true
+    authors_stance: reported
+  - reported_id: GO:0007156
+    reported_label: homophilic cell adhesion via plasma membrane adhesion molecules
+    term:
+      id: GO:0007156
+      label: homophilic cell-cell adhesion
+    p_value: 2.61e-10
+    p_adjust: 1.98e-07
+    significant: true
+    authors_stance: reported
+  - reported_id: GO:0007411
+    reported_label: axon guidance
+    term:
+      id: GO:0007411
+      label: axon guidance
+    p_value: 4.59e-09
+    p_adjust: 2.78e-06
+    significant: true
+    authors_stance: highlighted
+  - reported_id: GO:0051965
+    reported_label: positive regulation of synapse assembly
+    term:
+      id: GO:0051965
+      label: positive regulation of synapse assembly
+    p_value: 7.57e-08
+    p_adjust: 3.81e-05
+    significant: true
+    authors_stance: highlighted
+- reference: PMID:42420667
+  reference_title: Transcriptional perturbation of LINE-1 elements reveals their cis-regulatory potential.
+  analysis_role: original
+  tool: GOseq and GOglm
+  method: Gene-length-corrected GO over-representation with default settings
+  annotation_source: GOseq and GOglm default GO annotations
+  membership_size: 923
+  membership_note: The authors' up-regulated list; exact input not given.
+  n_significant: 0
+  significant_unit: GO terms from the standard analysis that remained
+  data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13503937/
+  summary: >-
+    The authors state that length-adjusted analyses eliminated the
+    enrichments seen with DAVID. Tables for this analysis are not given.
+  snippet: To correct for gene length bias in GO enrichment analysis
