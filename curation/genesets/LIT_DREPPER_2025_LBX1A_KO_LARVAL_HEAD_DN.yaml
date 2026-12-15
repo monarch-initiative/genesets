@@ -1,0 +1,212 @@
+gene_set_id: LIT:DREPPER_2025_LBX1A_KO_LARVAL_HEAD_DN
+gene_set_name: DREPPER_2025_LBX1A_KO_LARVAL_HEAD_DN
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:7955
+  label: Danio rerio
+direction: DN
+series: SERIES:DREPPER_2025_LBX1A_KO_LARVAL_HEAD
+series_role: down
+n_genes: 135
+description: >-
+  Genes down-regulated in the head region of 5 dpf lbx1a null mutant
+  zebrafish larvae compared with wild-type siblings, from Drepper et al.
+  (Cells 2025, PMID:41440000,
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC12731876/). The list is
+  Supplementary Table S2 as published: DESeq2 adjusted p below 0.05 with
+  a negative log2 fold change, three pools of ten larvae per genotype.
+  Symbols are the ZFIN names in the table; unnamed clones (si:, zgc:,
+  CABZ) are kept as published. Fold changes are small (log2 fold change
+  -1.51 to -0.20).
+  INTERPRETATION: the study had a stated driving hypothesis, that loss of
+  the homeobox gene lbx1a would shift neuronal genes at the inhibitory and
+  excitatory cell fate boundary, and the enrichment refutes it as tested:
+  no neuronal term is enriched. What is enriched (chromosome organization,
+  RNA splicing, histone methyltransferase complex) is carried by 4 to 12
+  housekeeping nuclear genes each and is a weak, broad signal. Three
+  features of the list point to sample composition rather than Lbx1
+  biology: the head was cut by hand, so jaw and some internal organs were
+  included, the top genes include the liver and blood genes cfd and a
+  pentraxin, and eight mitochondrially encoded respiratory chain genes
+  (mt-nd1, mt-nd2, mt-nd4, mt-nd4l, mt-nd5, mt-nd6, mt-atp6, mt-cyb) fall
+  together, a pattern that usually reflects RNA preparation or
+  mitochondrial content rather than regulation. The authors do not
+  discuss the mitochondrial genes. A tool should recover the splicing and
+  chromatin terms only weakly and should not report neuronal terms.
+contexts:
+- term:
+    id: UBERON:0000033
+    label: head
+  context_type: anatomical_structure
+  role_note: >-
+    Head region of 5 dpf larvae, cut by hand; the tail was used for
+    genotyping. Includes brain, eyes, jaw and some anterior organs.
+- term:
+    id: PR:000009693
+    label: transcription factor LBX1
+  context_type: genetic_perturbation
+  role_note: CRISPR/Cas9 null allele of lbx1a, one of the two zebrafish LBX1 orthologs.
+associations:
+- term:
+    id: GO:0008380
+    label: RNA splicing
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: supporting_process
+  confidence: low
+  specificity: ubiquitous
+  recovery_status: annotation_supported
+  insight: exploratory
+  curator_note: >-
+    9 of 105 mapped genes against 292 of 18,042 (clusterProfiler adjusted
+    p 0.015), carried by ptbp1a, ptbp1b, snrpf, snrpd2, prpf8, prpf19,
+    snrnp200, hmga1a and cirbpa. The authors suggest Lbx1 might act on
+    neuronal differentiation through alternative splicing, which is a post
+    hoc reading; nothing in the study tests it. Fold changes for these
+    genes are small, and core spliceosome genes are broadly expressed, so
+    a change in tissue mix in the hand-cut head can move them together.
+  evidence:
+  - reference: PMID:41440000
+    reference_title: Hyperactivity and Differential Gene Expression in lbx1a(-/-) Zebrafish Larvae.
+    supports: SUPPORT
+    evidence_source: MODEL_ORGANISM
+    snippet: a potential chromosome organization phenotype and an altered
+      RNA processing, splicing, or stability phenotype
+    explanation: The authors' reading of the down-regulated enrichment.
+- term:
+    id: GO:0005681
+    label: spliceosomal complex
+  seed_source: enrichment_recovered
+  aspect: cellular_component
+  category: supporting_process
+  confidence: low
+  specificity: ubiquitous
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: >-
+    6 of 111 mapped genes against 133 of 18,361 (adjusted p 0.009), the
+    same splicing genes (snrpf, snrpd2, prpf8, prpf19, snrnp200, cirbpa).
+    Component view of the splicing result, not an independent signal.
+- term:
+    id: GO:0051276
+    label: chromosome organization
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: nonspecific
+  confidence: medium
+  specificity: ubiquitous
+  recovery_status: annotation_supported
+  artifact_cause: overly_general_term
+  curator_note: >-
+    Top biological process term (12 of 105 against 494 of 18,042,
+    adjusted p 0.014). Carried by chromatin regulators and nuclear
+    housekeeping genes (ezh2, trrap, ncaph, srcap, smc2, kmt2a, rbbp4,
+    banf1, kmt2bb, hmgn2, npm1a, ptges3b). The term is broad and the four
+    histone methyltransferase genes are its only coherent part.
+- term:
+    id: GO:0009636
+    label: response to toxic substance
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: false_association
+  confidence: medium
+  specificity: broadly_expressed
+  recovery_status: false_association
+  artifact_cause: multifunctional_gene_bias
+  curator_note: >-
+    4 of 105 against 32 of 18,042 (adjusted p 0.014): gstp2, prdx1, abcc1
+    and adh8b. These are detoxification enzymes and a transporter with no
+    toxic exposure in the experiment; the term reflects small changes in
+    metabolic tissue in the head sample. Recorded so that a tool that
+    reports it as biology is not rewarded.
+- term:
+    id: GO:0007399
+    label: nervous system development
+  seed_source: curator_added
+  aspect: biological_process
+  category: core_process
+  confidence: medium
+  specificity: lineage_shared
+  recovery_status: membership_gap
+  curator_note: >-
+    The term the driving hypothesis predicts. Not enriched in the authors'
+    analysis, and the list lacks interneuron fate genes. Recorded as a
+    membership gap: the expected signal is absent from the data, possibly
+    because neural transcripts are diluted by jaw and other head tissue,
+    as the authors suggest. A tool should not report it.
+  evidence:
+  - reference: PMID:41440000
+    reference_title: Hyperactivity and Differential Gene Expression in lbx1a(-/-) Zebrafish Larvae.
+    supports: REFUTE
+    evidence_source: MODEL_ORGANISM
+    snippet: Unexpectedly, no neuronal GO terms were enriched at all in this analysis.
+    explanation: The predicted neuronal signal is not found in this list.
+  - reference: PMID:41440000
+    reference_title: Hyperactivity and Differential Gene Expression in lbx1a(-/-) Zebrafish Larvae.
+    supports: NEUTRAL
+    evidence_source: MODEL_ORGANISM
+    snippet: which might lead to a dilution of neuronal transcripts among
+      other non-neuronal transcripts coming from other tissues
+    explanation: The authors' explanation for the missing neuronal signal.
+published_analyses:
+- reference: PMID:41440000
+  reference_title: Hyperactivity and Differential Gene Expression in lbx1a(-/-) Zebrafish Larvae.
+  analysis_role: original
+  tool: clusterProfiler (through the SRplot web server)
+  method: Over-representation test of GO terms against all annotated zebrafish genes
+  annotation_source: Zebrafish GO annotations as packaged for clusterProfiler
+  membership_size: 105
+  membership_note: >-
+    105 of the 135 genes mapped for biological process (106 for molecular
+    function, 111 for cellular component); this file has all 135.
+  correction: Benjamini-Hochberg
+  significance_threshold: 0.05
+  n_significant: 13
+  significant_unit: GO biological process terms
+  data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12731876/
+  summary: >-
+    Supplementary Tables S4 to S6. Thirteen biological process terms pass
+    adjusted p 0.05, led by chromosome organization, response to toxic
+    substance and RNA splicing. The background is every annotated
+    zebrafish gene, not the genes detected in larval head RNA.
+  snippet: Among the downregulated genes, a significant enrichment of GO
+    terms was detected for biological processes related to chromosome
+    organization (GO:0051276), response to toxic substance (GO:0009636)
+    and RNA splicing (GO:0008380)
+  reported_terms:
+  - reported_id: GO:0051276
+    reported_label: chromosome organization
+    term:
+      id: GO:0051276
+      label: chromosome organization
+    p_value: 3.01e-05
+    p_adjust: 0.0144
+    significant: true
+    authors_stance: highlighted
+  - reported_id: GO:0009636
+    reported_label: response to toxic substance
+    term:
+      id: GO:0009636
+      label: response to toxic substance
+    p_value: 3.44e-05
+    p_adjust: 0.0144
+    significant: true
+    authors_stance: highlighted
+  - reported_id: GO:0008380
+    reported_label: RNA splicing
+    term:
+      id: GO:0008380
+      label: RNA splicing
+    p_value: 5.21e-05
+    p_adjust: 0.0145
+    significant: true
+    authors_stance: highlighted
+  - reported_id: GO:0005681
+    reported_label: spliceosomal complex
+    term:
+      id: GO:0005681
+      label: spliceosomal complex
+    p_value: 0.000157
+    p_adjust: 0.00884
+    significant: true
+    authors_stance: highlighted
