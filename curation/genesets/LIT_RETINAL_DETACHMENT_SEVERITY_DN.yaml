@@ -46,19 +46,25 @@ associations:
     label: response to hypoxia
   aspect: biological_process
   category: core_process
-  confidence: medium
+  confidence: low
   specificity: broadly_expressed
   seed_source: curator_added
   recovery_status: annotation_gap
   insight: mechanistic
   curator_note: >-
-    About a third of the arm are canonical HIF targets (ADM, ANGPTL4,
-    ANKRD37, SLC2A3, PGK1, ALDOC, GPI, BSG, ERO1A, NUPR1, DDIT3, IGFBP3, MIF),
-    yet human GOA annotates only ANGPTL4, ERO1A, LONP1 and PGK1 to the term or
-    its descendants, hence annotation_gap. Detached retina is hypoxic, so a
-    weaker hypoxia-adaptation program in the most severe cases is a specific,
-    testable reading that the authors did not make (they describe it as
-    metabolic and bioenergetic failure); tagged mechanistic for that reason.
+    A curator hypothesis, not a reported result, and held at low confidence
+    because no source here states it. Several members are well-known
+    hypoxia-inducible genes (ADM, ANGPTL4, ANKRD37, SLC2A3, PGK1, ALDOC,
+    ERO1A); others sometimes listed as hypoxia-responsive (GPI, BSG, MIF,
+    IGFBP3, NUPR1, DDIT3) are weaker or indirect HIF targets and are not
+    counted. Human GOA annotates only ANGPTL4, ERO1A, LONP1 and PGK1 to the
+    term or its descendants, hence annotation_gap. Detached retina is hypoxic,
+    so a weaker hypoxia-adaptation program in the most severe cases is a
+    specific, testable reading that the authors did not make (they describe it
+    as metabolic and bioenergetic failure). It is tagged mechanistic because it
+    would explain the glycolysis loss rather than restate it; the tag is the
+    curator's judgment and needs a dedicated hypoxia signature or HIF ChIP data
+    to confirm.
 - term:
     id: GO:0006096
     label: glycolytic process
@@ -70,9 +76,13 @@ associations:
   recovery_status: annotation_supported
   insight: confirmatory
   curator_note: >-
-    Reported as canonical glycolysis (adjusted p 0.016; PGK1, GPI) and
-    recovered more strongly by the authors' whole-transcriptome GSEA (adjusted
-    p 1.1e-4). ALDOC, GPI and PGK1 carry the parent term. Glycolysis is the
+    Reported by the authors for this list both as glycolytic process itself
+    (adjusted p 0.0028; PGK1, ALDOC, GPI, NUPR1) and as its child
+    canonical glycolysis (adjusted p 0.016; PGK1, GPI), which they highlight.
+    Their whole-transcriptome GSEA recovers both at the low pole:
+    glycolytic process adjusted p 1.3e-4, canonical glycolysis 1.1e-4. In human
+    GOA ALDOC, GPI and PGK1 carry glycolytic process; NUPR1 does not (it
+    regulates glycolysis). Glycolysis is the
     main HIF output and the photoreceptor's main energy route, so it supports
     the hypoxia reading rather than standing alone.
   evidence:
@@ -165,6 +175,14 @@ published_analyses:
       id: GO:0071294
       label: cellular response to zinc ion
     p_adjust: 2.66e-05
+    significant: true
+    authors_stance: reported
+  - reported_id: GO:0006096
+    reported_label: glycolytic process
+    term:
+      id: GO:0006096
+      label: glycolytic process
+    p_adjust: 0.0028
     significant: true
     authors_stance: reported
   - reported_id: GO:0061621
