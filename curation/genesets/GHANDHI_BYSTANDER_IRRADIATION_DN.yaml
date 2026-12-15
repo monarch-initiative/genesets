@@ -33,12 +33,16 @@ published_analyses:
     method: Binomial overrepresentation relative to the NCBI human genome
     annotation_source: PANTHER pathways, biological processes and molecular functions
     membership_size: 135
-    membership_note: Both expression directions were pooled at FDR below 10%. The reported counts precede release identifier mapping.
+    membership_note: >-
+      The shielded bystander column of Table 3 pools induced and repressed genes at
+      FDR below 10%. The reported p-values apply to this pooled condition.
     correction: Bonferroni
     significance_threshold: 0.05
     data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC2627914/#T3
-    summary: Table 3 reports both conditions. Direct exposure included p53 pathway enrichment. Bystanders showed particularly strong
-      inflammatory signaling. Both showed an NF-kappaB response.
+    summary: >-
+      The bystander column reports enrichment of the NF-kappaB cascade, apoptosis
+      signaling and inflammatory signaling by chemokines and cytokines. These
+      results do not assign a pathway to either signed arm individually.
     reported_terms:
       - reported_label: NF-kappaB cascade
         p_adjust: 2.89e-06
@@ -51,32 +55,6 @@ published_analyses:
         authors_stance: highlighted
 associations:
   - term:
-      id: GO:0010212
-      label: response to ionizing radiation
-    aspect: biological_process
-    category: marker_driven_plausible
-    confidence: low
-    specificity: broadly_expressed
-    seed_source: curator_added
-    recovery_status: annotation_gap
-    evidence:
-      - reference: PMID:19108712
-        reference_title: 'Global gene expression analyses of bystander and alpha particle irradiated normal human lung fibroblasts:
-          synchronous and differential responses.'
-        supports: SUPPORT
-        evidence_source: IN_VITRO
-        explanation: >-
-          Additional File 2 gives the shielded bystander contrast. Figure 4 compares
-          cytokine and p53 target responses between bystander and irradiated cells.
-        snippet: >-
-          we have measured global gene expression four hours after bystander and direct
-          alpha particle exposure of primary human lung fibroblasts.
-    curator_note: >-
-      EPHA4, EPHB3 and SMAD6 are measured examples of repression in shielded cells.
-      No mapped member carries the exact ionizing-radiation response term. The
-      experiment measures an indirect bystander response. CXCL8 is absent from this
-      arm and present in UP.
-  - term:
       id: GO:0048013
       label: ephrin receptor signaling pathway
     aspect: biological_process
@@ -85,7 +63,17 @@ associations:
     specificity: broadly_expressed
     seed_source: curator_added
     recovery_status: annotation_supported
-    insight: confirmatory
+    insight: mechanistic
+    evidence:
+      - reference: PMID:19108712
+        reference_title: 'Global gene expression analyses of bystander and alpha particle irradiated normal human lung fibroblasts:
+          synchronous and differential responses.'
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          Additional File 2 gives mean bystander-to-sham ratios of 0.468 for EPHA4 and
+          0.282 for EPHB3. The ephrin-signaling interpretation comes from those
+          receptors.
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
@@ -96,8 +84,10 @@ associations:
       target_size: 48
       overlap_genes: [EPHA4, EPHB3]
     curator_note: >-
-      EPHA4 and EPHB3 encode two ephrin receptors among twelve repressed genes. They
-      identify a specific receptor signaling component in the bystander arm.
+      EPHA4 and EPHB3 are repressed in the shielded cultures. This implicates
+      ephrin-receptor expression in an indirect response that the bystander design
+      did not predict. Receptor activity was not measured. CXCL8 is absent from this
+      arm.
   - term:
       id: GO:0042981
       label: regulation of apoptotic process

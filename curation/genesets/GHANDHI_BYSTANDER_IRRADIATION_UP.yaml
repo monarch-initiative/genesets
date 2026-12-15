@@ -33,12 +33,16 @@ published_analyses:
     method: Binomial overrepresentation relative to the NCBI human genome
     annotation_source: PANTHER pathways, biological processes and molecular functions
     membership_size: 135
-    membership_note: Both expression directions were pooled at FDR below 10%. The reported counts precede release identifier mapping.
+    membership_note: >-
+      The shielded bystander column of Table 3 pools induced and repressed genes at
+      FDR below 10%. The reported p-values apply to this pooled condition.
     correction: Bonferroni
     significance_threshold: 0.05
     data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC2627914/#T3
-    summary: Table 3 reports both conditions. Direct exposure included p53 pathway enrichment. Bystanders showed particularly strong
-      inflammatory signaling. Both showed an NF-kappaB response.
+    summary: >-
+      The bystander column reports enrichment of the NF-kappaB cascade, apoptosis
+      signaling and inflammatory signaling by chemokines and cytokines. These
+      results do not assign a pathway to either signed arm individually.
     reported_terms:
       - reported_label: NF-kappaB cascade
         p_adjust: 2.89e-06
@@ -67,11 +71,10 @@ associations:
         supports: SUPPORT
         evidence_source: IN_VITRO
         explanation: >-
-          Additional File 2 gives the shielded bystander contrast. Figure 4 compares
-          cytokine and p53 target responses between bystander and irradiated cells.
+          Figure 4 follows IL8 (CXCL8), PTGS2 and BCL2A1 in shielded cells. The authors
+          found two peaks of induction in both exposure groups.
         snippet: >-
-          we have measured global gene expression four hours after bystander and direct
-          alpha particle exposure of primary human lung fibroblasts.
+          PTGS2, IL8 and BCL2A1 responded with two waves of expression
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
@@ -90,7 +93,7 @@ associations:
       label: canonical NF-kappaB signal transduction
     aspect: biological_process
     category: supporting_process
-    confidence: high
+    confidence: medium
     specificity: broadly_expressed
     seed_source: curator_added
     recovery_status: annotation_supported
@@ -105,9 +108,9 @@ associations:
       target_size: 44
       overlap_genes: [BIRC3, RELB]
     curator_note: >-
-      BIRC3 and RELB are the two annotated members. The authors also followed
-      downstream inflammatory transcripts and reported a nuclear factor kappa B
-      response in the bystanders.
+      BIRC3 and RELB carry the canonical signaling annotation in this closure. RELB
+      also participates in noncanonical signaling. Their RNA levels and the
+      historical pooled analysis leave the active branch unresolved.
   - term:
       id: GO:0010212
       label: response to ionizing radiation
@@ -117,6 +120,16 @@ associations:
     specificity: broadly_expressed
     seed_source: curator_added
     recovery_status: annotation_supported
+    evidence:
+      - reference: PMID:19108712
+        reference_title: 'Global gene expression analyses of bystander and alpha particle irradiated normal human lung fibroblasts:
+          synchronous and differential responses.'
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          Additional File 2 records induction of CXCL10 in shielded cells. CXCL10
+          carries the GO annotation. The comparison tests signaling from irradiated
+          neighbors and does not establish direct exposure of these cells.
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
@@ -152,3 +165,35 @@ associations:
     curator_note: >-
       MMP1, MMP3 and MMP10 are induced matrix metalloproteases. These transcripts
       suggest a remodeling response to signals from irradiated neighbors.
+  - term:
+      id: GO:0008009
+      label: chemokine activity
+    aspect: molecular_function
+    category: supporting_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:19108712
+        reference_title: 'Global gene expression analyses of bystander and alpha particle irradiated normal human lung fibroblasts:
+          synchronous and differential responses.'
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          Table 3 reports chemokine enrichment for the pooled bystander list. The six
+          induced ligand transcripts give this arm its own support.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 7.853488e-08
+      p_adjust: 0.001647976
+      overlap: 6
+      query_size: 83
+      target_size: 51
+      overlap_genes: [CXCL1, CXCL10, CXCL2, CXCL3, CXCL5, CXCL8]
+    curator_note: >-
+      CXCL1, CXCL2, CXCL3, CXCL5, CXCL8 and CXCL10 encode co-induced chemokine
+      ligands. The array measures expression of the ligands. Chemotaxis and
+      secretion were outside this assay.
