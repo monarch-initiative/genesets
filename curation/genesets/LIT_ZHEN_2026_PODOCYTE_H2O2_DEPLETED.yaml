@@ -5,8 +5,6 @@ taxon:
   id: NCBITaxon:9606
   label: Homo sapiens
 direction: DN
-series: SERIES:ZHEN_2026_PODOCYTE_CRISPR
-series_role: H2O2 depleted
 n_genes: 275
 description: >-
   Genes whose knockout was depleted from surviving human podocytes after
@@ -23,8 +21,9 @@ description: >-
   CYP3A7-CYP3AP1 readthrough have no current symbol, leaving 275, including
   17 microRNA genes. The text calls these "280" genes.
   DESIGN AND POWER: the paper states that no gene passed FDR 0.05 in either
-  screen. Table S2 agrees: one gene (H2AB3, scored on a single good guide)
-  has FDR 0.005 and every other gene has FDR above 0.13. A nominal p of 0.05
+  screen. Table S2 disagrees for one gene: H2AB3 (listed as H2AFB3) has
+  MAGeCK FDR 0.005, but it is represented by a single sgRNA in the library
+  and ranks only 39th by score; every other gene has FDR above 0.13. A nominal p of 0.05
   across 19,050 genes yields about 950 genes per direction by chance before
   the fold-change cut, so the list is not distinguishable from chance by
   count. Genes podocytes do not express (olfactory receptors, late cornified
@@ -132,17 +131,17 @@ associations:
     label: response to oxidative stress
   seed_source: curator_added
   aspect: biological_process
-  category: supporting_process
-  confidence: low
+  category: false_association
+  confidence: medium
   specificity: ubiquitous
-  recovery_status: membership_gap
+  recovery_status: false_association
   curator_note: >-
     Not reported. The biology the screen was built to find. Seven members
     carry the term in current GOA (BTK, CA3, FXN, MEAK7, PPIF, PSIP1 and
     PSMD4), against 4.5 expected (1.6-fold, p about 0.16). The lack of
-    signal is what a chance-level hit list predicts, so a tool should not
-    report this term either; it is recorded as the expected biology the
-    membership fails to capture.
+    signal is what a chance-level hit list predicts, so the screen's
+    expected biology is recorded as false for this list: a tool that
+    reports it is wrong for this set.
   evidence:
   - reference: PMID:42865039
     reference_title: Genome-wide CRISPR screens identify shared and context-specific regulators of podocyte resistance to oxidative injury

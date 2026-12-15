@@ -75,8 +75,14 @@ associations:
     reference_title: RBM39 modulates UPR signaling through alternative splicing of IRE1α/ERN1
     supports: SUPPORT
     evidence_source: IN_VITRO
-    snippet: Perturbation of RBM39 or U2 snRNP components induces alternative splicing of ERN1, leading to exon-18 skipping
+    snippet: Perturbation of RBM39 or U2 snRNP components induces alternative splicing of ERN1, leading to exon-18 skipping and the production of an unstable transcript subject to nonsense-mediated decay, as well as a truncated IRE1α isoform that acts in a dominant-negative manner to suppress XBP1 splicing.
     explanation: The mechanism that explains the enrichment.
+  - reference: PMID:42567675
+    reference_title: RBM39 modulates UPR signaling through alternative splicing of IRE1α/ERN1
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    snippet: RT-PCR analysis in HAP1 cells revealed that depletion of RBM39, SF3B1, or SF3B3 markedly reduces splicing of XBP1 intron-4 following ER stress induction (Fig. 2A).
+    explanation: The siRNA validation named in the note.
 - term:
     id: GO:0000375
     label: RNA splicing, via transesterification reactions
@@ -97,7 +103,7 @@ associations:
     reference_title: RBM39 modulates UPR signaling through alternative splicing of IRE1α/ERN1
     supports: SUPPORT
     evidence_source: IN_VITRO
-    snippet: However, the most significantly enriched GO terms were unexpectedly associated with
+    snippet: 'However, the most significantly enriched GO terms were unexpectedly associated with “RNA splicing, via transesterification reactions”'
     explanation: The authors' surprise result, which drove the follow-up.
 - term:
     id: GO:0016592
@@ -115,39 +121,49 @@ associations:
     library, p about 3e-14. With RNA polymerase II subunits (POLR2B, POLR2C,
     POLR2D, POLR2H, POLR2I) and GTF2B, this is the machinery that
     transcribes the reporter from its inducible promoter. Real enrichment,
-    but most likely a property of the reporter assay rather than of ER
-    stress signaling.
+    but in the curator's reading most likely a property of the reporter
+    assay rather than of ER stress signaling. Treated the same way as mRNA
+    export: nonspecific, with a screen or assay artifact cause, because
+    neither was tested and both are general requirements for making the
+    reporter.
   evidence:
   - reference: PMID:42567675
     reference_title: RBM39 modulates UPR signaling through alternative splicing of IRE1α/ERN1
     supports: NEUTRAL
     evidence_source: IN_VITRO
-    snippet: Additionally, a gene was also required to be a hit in at least two screens from a total of six screens
+    snippet: Additionally, a gene was also required to be a hit in at least two screens from a total of six screens (three cell lines × two treatment conditions) for greater confidence in the splicing regulation.
     explanation: >-
-      The hit rule rewards genes that change PIR in any cell line, which
-      general transcription machinery does in all of them.
+      The snippet gives only the hit rule. The rest is the curator's
+      inference, not tested by the authors: a rule that asks for a change in
+      any two of six screens would admit general transcription machinery,
+      which every cell line needs to make the reporter.
 - term:
     id: GO:0006406
     label: mRNA export from nucleus
   seed_source: curator_added
   aspect: biological_process
-  category: supporting_process
+  category: nonspecific
   confidence: medium
   specificity: ubiquitous
   recovery_status: annotation_supported
+  artifact_cause: screen_or_assay_artifact
   curator_note: >-
     Not discussed by the authors. Ten carriers: NCBP2, NUP160, NUP85,
     NUP88, NXF1, NXT1, RAE1, THOC1, THOC5 and THOC7 (p about 2e-11 against
     the library). ERN1 cuts the reporter intron in the cytoplasm, so a
-    reporter held in the nucleus stays unspliced. A true requirement of the readout, not
-    evidence that export factors regulate the UPR.
+    reporter held in the nucleus stays unspliced. In the curator's reading
+    this is a requirement of the readout, not evidence that export factors
+    regulate the UPR; the authors did not test it. Same treatment as
+    Mediator and RNA polymerase II.
   evidence:
   - reference: PMID:42567675
     reference_title: RBM39 modulates UPR signaling through alternative splicing of IRE1α/ERN1
     supports: NEUTRAL
     evidence_source: IN_VITRO
-    snippet: Perturbation of RBM39 or U2 snRNP components induces alternative splicing of ERN1, leading to exon-18 skipping
-    explanation: Only the U2 branch of the nuclear hits was tested mechanistically.
+    snippet: Perturbation of RBM39 or U2 snRNP components induces alternative splicing of ERN1, leading to exon-18 skipping and the production of an unstable transcript subject to nonsense-mediated decay, as well as a truncated IRE1α isoform that acts in a dominant-negative manner to suppress XBP1 splicing.
+    explanation: >-
+      Only the U2 branch of the nuclear hits was tested mechanistically;
+      the paper says nothing about mRNA export.
 - term:
     id: GO:0030968
     label: endoplasmic reticulum unfolded protein response
@@ -159,17 +175,22 @@ associations:
   recovery_status: membership_gap
   insight: confirmatory
   curator_note: >-
-    Only ERN1 and RPAP2 carry the term (p about 0.06). ERN1 is the
-    positive control; few other genes are needed for IRE1 to cut XBP1.
-    The authors' ER stress terms come from the negative set and appear
-    here only because the analysis pooled both directions.
+    Only ERN1 and RPAP2 carry the term (p about 0.06), so a tool run on
+    this set alone will not report it. The biology is still central: ERN1,
+    the IRE1 sensor that cuts the reporter intron, is the strongest hit,
+    and few other genes are needed for IRE1 to cut XBP1, so the pathway is
+    real but too small to enrich. The authors' significant ER stress terms
+    come from the negative set (see its GO:0030968 entry) and reached this
+    direction only because the analysis pooled both.
   evidence:
   - reference: PMID:42567675
     reference_title: RBM39 modulates UPR signaling through alternative splicing of IRE1α/ERN1
     supports: SUPPORT
     evidence_source: IN_VITRO
-    snippet: Gene ontology (GO) analysis of high-confidence hits revealed strong enrichment for expected terms such as
-    explanation: The authors' expected terms, from the pooled hit list.
+    snippet: As expected, ERN1 emerged as the strongest positive regulator of XBP1 splicing in the presence of tunicamycin, consistent with its role in noncanonical intron cleavage
+    explanation: >-
+      The sensor itself is the top positive hit, which is why this term is
+      kept as core biology despite weak enrichment.
 published_analyses:
 - reference: PMID:42567675
   reference_title: RBM39 modulates UPR signaling through alternative splicing of IRE1α/ERN1
