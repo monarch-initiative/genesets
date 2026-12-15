@@ -1,0 +1,191 @@
+gene_set_id: LIT:ZHEN_2026_PODOCYTE_H2O2_DEPLETED
+gene_set_name: ZHEN_2026_PODOCYTE_H2O2_DEPLETED
+collection: LIT:GENETIC
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 275
+description: >-
+  Genes whose knockout was depleted from surviving human podocytes after
+  hydrogen peroxide, from a genome-wide CRISPR-Cas9 knockout screen in Zhen
+  et al. (Ren Fail 2026, PMID:42865039,
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC13665701/). The driving question
+  is which genes protect podocytes from oxidative injury; the authors read
+  depleted knockouts as protective genes. Conditionally immortalized human
+  podocytes were transduced with a 19,050-gene library, differentiated for
+  10 days and treated with 200 uM H2O2 for 48 h; treated and untreated
+  cells were compared with MAGeCK, n of 5 per arm. MEMBERSHIP: Table S2
+  rows called depleted (277 genes, nominal p below 0.05 and log2 fold change
+  at most -1), with symbols moved to current HGNC; LOC643669 and the
+  CYP3A7-CYP3AP1 readthrough have no current symbol, leaving 275, including
+  17 microRNA genes. The text calls these "280" genes.
+  DESIGN AND POWER: the paper states that no gene passed FDR 0.05 in either
+  screen. Table S2 disagrees for one gene: H2AB3 (listed as H2AFB3) has
+  MAGeCK FDR 0.005, but it is represented by a single sgRNA in the library
+  and ranks only 39th by score; every other gene has FDR above 0.13. A nominal p of 0.05
+  across 19,050 genes yields about 950 genes per direction by chance before
+  the fold-change cut, so the list is not distinguishable from chance by
+  count. Genes podocytes do not express (olfactory receptors, late cornified
+  envelope genes, a bitter taste receptor) make up 8 of 275 members, 2.9
+  percent, the same as their share of all protein-coding genes, which is
+  what a list drawn at random would show.
+  INTERPRETATION: the published GO themes (cellular response to heat,
+  carbohydrate derivative catabolic process, chromatin) each rest on a few
+  genes and do not survive correction in a current GOA re-test against the
+  genome (best p about 0.005 before correction). Response to oxidative
+  stress, the biology the screen was designed to find, is not enriched (7
+  genes, 1.6-fold, p about 0.16). A tool given this list should report
+  nothing; this file records the paper's themes as false associations from
+  an underpowered screen.
+contexts:
+- term:
+    id: CL:0000653
+    label: podocyte
+  context_type: cell_type
+  role_note: Conditionally immortalized human podocytes, differentiated 10 days at 37 degrees before treatment.
+- term:
+    id: CHEBI:16240
+    label: hydrogen peroxide
+  context_type: chemical_perturbagen
+  role_note: 200 uM for 48 h, about 50 percent viability; compared with untreated cells.
+associations:
+- term:
+    id: GO:0034605
+    label: cellular response to heat
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: false_association
+  confidence: medium
+  specificity: ubiquitous
+  recovery_status: false_association
+  artifact_cause: screen_or_assay_artifact
+  curator_note: >-
+    The authors' lead H2O2 result. Three carriers in current human GOA:
+    HIKESHI, HSP90AB1 and PRKACA (about 5-fold over genome, p about 0.02
+    before correction). Three genes from a list that is chance-sized at
+    nominal p 0.05 cannot carry a term, and the authors' link to heat is a
+    post hoc reading of oxidative stress, not a prediction.
+  evidence:
+  - reference: PMID:42865039
+    reference_title: Genome-wide CRISPR screens identify shared and context-specific regulators of podocyte resistance to oxidative injury
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    snippet: Functional enrichment analysis revealed that the 280 candidate protective genes are closely associated with cellular responses to heat
+    explanation: The authors' claim.
+  - reference: PMID:42865039
+    reference_title: Genome-wide CRISPR screens identify shared and context-specific regulators of podocyte resistance to oxidative injury
+    supports: REFUTE
+    evidence_source: IN_VITRO
+    snippet: After correction for multiple testing, no genes met an FDR threshold of <0.05 in either screen
+    explanation: >-
+      The paper's statement. Table S2 has one exception, H2AB3 at FDR
+      0.005 from a single sgRNA (see the description); every other member
+      rests on nominal p, so term enrichment on the list inherits the noise.
+- term:
+    id: GO:1901136
+    label: carbohydrate derivative catabolic process
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: false_association
+  confidence: medium
+  specificity: ubiquitous
+  recovery_status: false_association
+  artifact_cause: screen_or_assay_artifact
+  curator_note: >-
+    Seven carriers in current human GOA: BTK, CHI3L2, ENTPD7, GNPDA2, PDE4A,
+    PGLYRP4 and UPP2 (3.4-fold, p about 0.005 before correction, not
+    significant after correction over the thousands of terms tested). BTK
+    and PGLYRP4 are immune genes with no known podocyte role, and three of
+    the seven carry the term only by electronic annotation.
+  evidence:
+  - reference: PMID:42865039
+    reference_title: Genome-wide CRISPR screens identify shared and context-specific regulators of podocyte resistance to oxidative injury
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    snippet: These genes are also closely associated with carbohydrate derivative catabolic processes and chromatin-related functions
+    explanation: The authors' claim.
+- term:
+    id: GO:0006338
+    label: chromatin remodeling
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: false_association
+  confidence: medium
+  specificity: ubiquitous
+  recovery_status: false_association
+  artifact_cause: screen_or_assay_artifact
+  curator_note: >-
+    The authors' chromatin-related functions. Fourteen members carry the term
+    in current GOA, against 8 expected (1.7-fold, p about 0.04 before
+    correction), the kind of excess a large general term shows by chance.
+    CHRAC1 is the member most often cited for it.
+  evidence:
+  - reference: PMID:42865039
+    reference_title: Genome-wide CRISPR screens identify shared and context-specific regulators of podocyte resistance to oxidative injury
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    snippet: the H2O2 screen nominates metabolic and chromatin-associated pathways as candidate regulators of podocyte oxidative stress tolerance
+    explanation: The authors' conclusion.
+- term:
+    id: GO:0006979
+    label: response to oxidative stress
+  seed_source: curator_added
+  aspect: biological_process
+  category: false_association
+  confidence: medium
+  specificity: ubiquitous
+  recovery_status: false_association
+  curator_note: >-
+    Not reported. The biology the screen was built to find. Seven members
+    carry the term in current GOA (BTK, CA3, FXN, MEAK7, PPIF, PSIP1 and
+    PSMD4), against 4.5 expected (1.6-fold, p about 0.16). The lack of
+    signal is what a chance-level hit list predicts, so the screen's
+    expected biology is recorded as false for this list: a tool that
+    reports it is wrong for this set.
+  evidence:
+  - reference: PMID:42865039
+    reference_title: Genome-wide CRISPR screens identify shared and context-specific regulators of podocyte resistance to oxidative injury
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    snippet: Candidate genes were defined using a nominal P value <0.05 and an absolute log2 fold change (log2FC) ≥1
+    explanation: The hit definition that gives a list near the size expected by chance.
+published_analyses:
+- reference: PMID:42865039
+  reference_title: Genome-wide CRISPR screens identify shared and context-specific regulators of podocyte resistance to oxidative injury
+  analysis_role: original
+  tool: clusterProfiler 4.10.1
+  method: >-
+    GO (BP, CC, MF) and KEGG over-representation on the depleted genes;
+    the background for GO is not stated.
+  annotation_source: GO and KEGG via clusterProfiler
+  membership_size: 277
+  membership_note: >-
+    Table S2 depleted rows; this file drops two symbols with no current HGNC
+    match. The text says 280.
+  correction: Benjamini-Hochberg
+  significance_threshold: 0.05
+  data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13665701/
+  summary: >-
+    Figure 4C plots enriched BP, CC, MF and KEGG terms; no enrichment table
+    was supplied, so p-values cannot be checked. The text names cellular
+    response to heat, carbohydrate derivative catabolic processes and
+    chromatin-related functions.
+  snippet: terms with an adjusted P value <0.05 were considered significantly enriched
+  reported_terms:
+  - reported_label: cellular response to heat
+    term:
+      id: GO:0034605
+      label: cellular response to heat
+    significant: true
+    authors_stance: highlighted
+  - reported_label: carbohydrate derivative catabolic process
+    term:
+      id: GO:1901136
+      label: carbohydrate derivative catabolic process
+    significant: true
+    authors_stance: highlighted
+  - reported_label: chromatin-related functions
+    significant: true
+    authors_stance: highlighted
+    note: Named only in general terms in the text.
