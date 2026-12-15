@@ -1,0 +1,201 @@
+gene_set_id: MSIGDB:LI_ESTROGENE_EARLY_E2_RESPONSE_DN
+gene_set_name: LI_ESTROGENE_EARLY_E2_RESPONSE_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 80
+description: >-
+  Early repression after estradiol treatment relative to controls across 58
+  expression comparisons in human breast cancer cell lines. Figure 6B of Li et
+  al. identifies 77 repressed genes in the early group of Table S10, matching
+  MSigDB M48214 after symbol mapping. The MyGeneSet query contains 80 genes, of
+  which 76 are in the human GOA background.
+contexts:
+  - term:
+      id: CHEBI:16469
+      label: 17beta-estradiol
+    context_type: chemical_perturbagen
+    role_note: Hormone treatment compared with the corresponding control in each experiment.
+published_analyses:
+  - reference: PMID:37272757
+    reference_title: "The EstroGene Database Reveals Diverse Temporal, Context-Dependent, and Bidirectional Estrogen Receptor Regulomes in Breast Cancer."
+    analysis_role: original
+    tool: MSigDB Investigate
+    method: Pathway overlap analysis
+    annotation_source: Reactome gene sets in MSigDB
+    membership_size: 165
+    membership_note: >-
+      Figure 6C uses the pooled early set of 88 induced and 77 repressed
+      genes. Individual pathway results cannot be assigned to either arm.
+    correction: FDR
+    significance_threshold: 0.05
+    data_url: https://doi.org/10.1158/0008-5472.23907926.v1
+    summary: >-
+      The authors highlighted estrogen receptor signaling and RNA polymerase
+      II transcription in the pooled early response.
+    reported_terms:
+      - reported_label: ESR-mediated signaling
+        term:
+          id: GO:0030520
+          label: estrogen receptor signaling pathway
+        significant: true
+        authors_stance: highlighted
+      - reported_label: RNA Polymerase II Transcription
+        term:
+          id: GO:0006366
+          label: transcription by RNA polymerase II
+        significant: true
+        authors_stance: highlighted
+associations:
+  - term:
+      id: GO:0032355
+      label: response to estradiol
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:37272757
+        reference_title: "The EstroGene Database Reveals Diverse Temporal, Context-Dependent, and Bidirectional Estrogen Receptor Regulomes in Breast Cancer."
+        supports: SUPPORT
+        evidence_source: COMPUTATIONAL
+        explanation: >-
+          Figure 6B identifies EFNA1, ENC1, BTG2, PLK2 and DDIT4 among the early
+          repressed genes. Table S10 lists the members.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 3.512612e-1
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 76
+      target_size: 110
+      overlap_genes: [SOCS2]
+    curator_note: >-
+      SOCS2 is the only annotated carrier in this arm. BTG2, PLK2 and DDIT4 are
+      among the authors’ most consistently repressed transcripts. The decrease
+      in RNA after estradiol treatment is the defining observation.
+  - term:
+      id: GO:0030520
+      label: estrogen receptor signaling pathway
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: membership_gap
+    insight: confirmatory
+    evidence:
+      - reference: PMID:19117054
+        reference_title: "Estradiol downregulation of the tumor suppressor gene BTG2 requires estrogen receptor-alpha and the REA corepressor."
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          Estrogen receptor alpha depletion prevented estradiol-dependent
+          repression of BTG2 in breast cancer cells.
+    curator_note: >-
+      Repression of BTG2 in breast cancer cells has been shown to require
+      estrogen receptor alpha. BTG2 is a downstream readout. ESR1, ESR2 and the
+      coactivator NCOA1 are absent from the set, as are the other annotated
+      pathway carriers in this GOA release.
+  - term:
+      id: GO:0140416
+      label: transcription regulator inhibitor activity
+    aspect: molecular_function
+    category: supporting_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 3.704119e-5
+      p_adjust: 7.772723e-1
+      overlap: 4
+      query_size: 76
+      target_size: 48
+      overlap_genes: [ID1, ID2, ID3, SMAD6]
+    curator_note: >-
+      ID1, ID2 and ID3 inhibit transcriptional regulators through protein
+      interactions. Their coordinated repression distinguishes this arm from the
+      early induction of transcriptional activators. SMAD6 also carries the
+      inhibitor annotation.
+  - term:
+      id: GO:0045596
+      label: negative regulation of cell differentiation
+    aspect: biological_process
+    category: supporting_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    insight: confirmatory
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 1.413085e-6
+      p_adjust: 2.965217e-2
+      overlap: 12
+      query_size: 76
+      target_size: 550
+      overlap_genes: [BAMBI, EFNA1, ID2, ID3, RGS2, S1PR3, SMAD6, SOX2, SPRY1, TGFB2, TP53INP1, VEGFC]
+    curator_note: >-
+      ID2, ID3, SOX2 and SMAD6 are among the differentiation inhibitors whose
+      transcripts fall. The annotations describe functions of the encoded
+      proteins. The experiment does not establish a change in cell fate.
+  - term:
+      id: GO:0007179
+      label: transforming growth factor beta receptor signaling pathway
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 3.553979e-3
+      p_adjust: 1.0
+      overlap: 3
+      query_size: 76
+      target_size: 78
+      overlap_genes: [ID1, TGFB2, TGFB3]
+    curator_note: >-
+      TGFB2 and TGFB3 encode two repressed ligands, and ID1 is the third carrier
+      of the signaling term. BAMBI and SMAD6, which can antagonize related
+      signals, are also repressed. These changes leave the net pathway activity
+      unresolved.
+  - term:
+      id: GO:0008285
+      label: negative regulation of cell population proliferation
+    aspect: biological_process
+    category: supporting_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 6.652924e-3
+      p_adjust: 1.0
+      overlap: 7
+      query_size: 76
+      target_size: 566
+      overlap_genes: [BTG2, SH3BP4, SMAD6, TENT5B, TGFB2, TGFB3, TP53INP1]
+    curator_note: >-
+      BTG2 is a growth-inhibitory gene whose RNA falls after estradiol,
+      alongside TGFB2, TGFB3 and TP53INP1. Repression of such genes can remove
+      restraints on proliferation. The early expression measurements do not
+      establish that cells have divided.
