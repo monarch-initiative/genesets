@@ -6,8 +6,6 @@ taxon:
   id: NCBITaxon:9606
   label: Homo sapiens
 direction: DN
-series: SERIES:SENESE_HDAC1_TARGETS
-series_role: down
 n_genes: 277
 description: >-
   Transcripts with decreased expression in U2OS osteosarcoma cells after
@@ -17,7 +15,7 @@ description: >-
   measures downstream and potentially direct transcriptional changes. The Broad
   release maps to 266 symbols. MyGeneSet maps to 277, including 257 in the GOA
   background. Single-query statistics use Bonferroni correction across 20,984
-  targets.
+  targets. The decrease in HDAC1 serves as a positive control for the knockdown.
 contexts:
   - term:
       id: MONDO:0009807
@@ -31,8 +29,7 @@ published_analyses:
     method: Functional classification by Gene Ontology biological process
     annotation_source: Gene Ontology biological process
     membership_note: The authors considered HDAC1 and combined HDAC1/HDAC2 knockdown lists across both directions.
-    summary: Figure 7 groups 28 nonredundant apoptosis genes and 72 proliferation genes for focused interpretation. The paper describes
-      counts by functional class.
+    summary: Figure 7 groups 28 nonredundant apoptosis genes and 72 nonredundant proliferation genes. Three genes occur in both classes.
     reported_terms:
       - reported_label: apoptosis
         authors_stance: highlighted
@@ -43,23 +40,11 @@ associations:
       id: GO:0004407
       label: histone deacetylase activity
     aspect: molecular_function
-    category: core_process
-    confidence: high
+    category: marker_driven_plausible
+    confidence: medium
     specificity: broadly_expressed
     seed_source: curator_added
     recovery_status: annotation_supported
-    insight: confirmatory
-    evidence:
-      - reference: PMID:17470557
-        reference_title: Role for histone deacetylase 1 in human tumor cell proliferation.
-        supports: SUPPORT
-        evidence_source: IN_VITRO
-        explanation: >-
-          Figure 6 compares the HDAC1 depletion with control cells. Figure 7 compares
-          apoptosis and proliferation genes and validates selected expression changes.
-        snippet: >-
-          The role of individual class I HDACs in tumor cell proliferation was
-          investigated using RNA interference-mediated protein knockdown.
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
@@ -70,19 +55,32 @@ associations:
       target_size: 22
       overlap_genes: [HDAC1]
     curator_note: >-
-      HDAC1 is the depleted enzyme and the sole member carrying histone deacetylase
-      activity in the repressed arm. HDAC9 is absent from this arm and present in
-      UP.
+      HDAC1 is the silenced gene and the only repressed carrier of this activity.
+      Its lower transcript level is a positive control for target depletion. The
+      array measured transcript abundance. HDAC9 is absent from this arm and present
+      in UP.
   - term:
       id: GO:0051726
       label: regulation of cell cycle
     aspect: biological_process
-    category: core_process
-    confidence: high
+    category: supporting_process
+    confidence: medium
     specificity: broadly_expressed
     seed_source: curator_added
     recovery_status: annotation_supported
     insight: confirmatory
+    evidence:
+      - reference: PMID:17470557
+        reference_title: Role for histone deacetylase 1 in human tumor cell proliferation.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          The authors report CDC25C repression in the array and impaired mitotic entry
+          in Figure 4. CDC25C gives this term specific support in the DN arm. The
+          cell-level phenotype alone does not assign a function to every repressed
+          transcript.
+        snippet: >-
+          the loss of mitotic cells
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
@@ -105,7 +103,7 @@ associations:
     specificity: broadly_expressed
     seed_source: curator_added
     recovery_status: annotation_supported
-    insight: confirmatory
+    insight: mechanistic
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
@@ -116,9 +114,9 @@ associations:
       target_size: 218
       overlap_genes: [APLP1, COL11A1, COL12A1, COL16A1, COL1A1, COL3A1, COL5A1, EFEMP2, FBLN1, LAMC1, LOXL4, MATN3, PHLDB2, TGFB2, TGFBI]
     curator_note: >-
-      COL1A1, COL3A1 and COL5A1 encode fibrillar collagens. Their repression
-      alongside LAMC1 and LOXL4 identifies a matrix-assembly program in these
-      osteosarcoma cells.
+      COL1A1, COL3A1 and COL5A1 encode fibrillar collagens. Their transcripts
+      decreased alongside LAMC1 and LOXL4. The array identifies repressed collagen
+      and matrix genes, with matrix deposition unmeasured.
   - term:
       id: GO:0006325
       label: chromatin organization
@@ -139,6 +137,6 @@ associations:
       target_size: 779
       overlap_genes: [ARID5B, BAZ2B, CBX5, CHAF1B, HDAC1, HR, LMNB2, NAP1L3, PRKCA, SET, SMARCA1, SOX2, ZNF827]
     curator_note: >-
-      CHAF1B and CBX5 accompany HDAC1 among repressed chromatin factors. They
-      implicate nucleosome assembly and heterochromatin organization in the
-      downstream RNA response.
+      HDAC1 itself contributes to the overlap because it was depleted. CHAF1B and
+      CBX5 independently represent nucleosome assembly and heterochromatin
+      organization among the repressed transcripts.
