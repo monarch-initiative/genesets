@@ -1,0 +1,404 @@
+gene_set_id: LIT:COFFMAN_2026_ARVCF_COIP_MOUSE_LENS
+gene_set_name: COFFMAN_2026_ARVCF_COIP_MOUSE_LENS
+collection: LIT:AFFINITY_INTERACTOME
+taxon:
+  id: NCBITaxon:10090
+  label: Mus musculus
+direction: NA
+n_genes: 400
+description: >-
+  Proteins co-immunoprecipitated with the p120-catenin family member Arvcf
+  from postnatal day 30 mouse lens, relative to an IgG control, from Coffman,
+  Martin and Plageman (Invest Ophthalmol Vis Sci 2026, PMID:42969569,
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC13743831/). Arvcf loss causes
+  age-dependent cortical cataract, and the paper asks how Arvcf holds lens
+  fiber cell membranes together. MEMBERSHIP: Supplementary Datafile S1, the
+  400 proteins the authors call at a 10 percent false discovery rate (the
+  list they gave to DAVID), mapped from the GN= gene names to mouse GOA
+  symbols; all 400 map. A stricter 5 percent list has 108 proteins.
+  DESIGN: four Arvcf and four IgG pulldowns from lens lysate, quantified by
+  spectral counts. Proteins less abundant in the Arvcf pulldown than in IgG
+  (fold change below 1) were dropped before testing, which leaves 1,240 of
+  about 1,460 detected proteins; each was then tested with a two-sided t-test
+  and Benjamini-Hochberg correction. Removing every protein that goes the
+  wrong way before testing makes the test one-sided without saying so, and
+  466 of the 1,240 reach nominal p below 0.05. Of the 400 called proteins,
+  147 have no spectral counts at all in IgG and 87 have a mean of two counts
+  or fewer in the Arvcf pulldown, so many calls rest on a handful of spectra.
+  The IgG control is not clean: it recovers Arvcf itself at about a third of
+  the level of the specific antibody.
+  BACKGROUND: DAVID was run against the whole mouse genome. Any lens
+  pulldown recovers the abundant lens proteome, so against the genome every
+  well-annotated abundant compartment is enriched (postsynapse 3.8-fold,
+  myelin sheath 6.8-fold, cytoplasmic translation 6-fold in current GOA).
+  Against the 1,436 detected proteins, the fair universe for a pulldown,
+  only the junctional and actin terms keep a modest excess (catenin complex
+  2.6-fold, cadherin binding 1.9-fold, cell-cell junction 1.35-fold) and the
+  synaptic, myelin and translation terms disappear.
+  INTERPRETATION: the experiment does recover the cadherin-catenin complex
+  that Arvcf is known to join (Cdh2, Ctnna1, Ctnnb1, Ctnnd1), which is the
+  real signal in the list. The paper's new claim, an Arvcf link to the
+  spectrin-ankyrin membrane skeleton (Ank2, Ank3, Sptb, Epb41l3), is not an
+  enrichment result: spectrin-associated cytoskeleton has two carriers and
+  is not significant in DAVID or against the detected proteins, and the
+  authors chose these proteins by hand and confirmed them by co-IP western
+  blots. A good method should find adherens junction and catenin complex
+  against a detected-proteome universe and report synapse, myelin and
+  translation terms only against the genome.
+contexts:
+- term:
+    id: PR:P98203
+    label: splicing regulator ARVCF (mouse)
+  context_type: experimental_condition
+  role_note: >-
+    Bait. Endogenous Arvcf immunoprecipitated with a commercial antibody;
+    rabbit or mouse IgG on the same protein A/G beads is the control.
+- term:
+    id: UBERON:0000965
+    label: lens of camera-type eye
+  context_type: anatomical_structure
+  role_note: Whole lenses from postnatal day 30 wild-type mice.
+associations:
+- term:
+    id: GO:0016342
+    label: catenin complex
+  seed_source: enrichment_recovered
+  aspect: cellular_component
+  category: core_component
+  confidence: high
+  specificity: broadly_expressed
+  recovery_status: annotation_supported
+  curator_note: >-
+    Five carriers in current mouse GOA (Cdh2, Ctnna1, Ctnna2, Ctnnb1,
+    Ctnnd1), 8.7-fold over the genome (p 2.5e-4) and 2.6-fold over the
+    detected proteins (p 0.02), the strongest term that survives the fair
+    universe. Arvcf binds cadherin juxtamembrane domains as p120-catenin
+    does, so this is the expected and best supported result. DAVID reports
+    it (Benjamini 0.008) but the paper does not build on it.
+  evidence:
+  - reference: PMID:42969569
+    reference_title: Adherens Junctions and Spectrin-Associated Proteins Function Interdependently to Stabilize Fiber Cell Membranes and Preserve Lens Transparency.
+    supports: SUPPORT
+    evidence_source: MODEL_ORGANISM
+    snippet: Gene ontology analysis (GO) through the DAVID Bioinformatics algorithm on the set of proteins that passed the 10% FDR also identified proteins in actin cytoskeletal, junctional, synaptic, and vesicle component categories
+    explanation: >-
+      The authors summarise the DAVID output as junctional, actin,
+      synaptic and vesicle categories.
+- term:
+    id: GO:0005912
+    label: adherens junction
+  seed_source: enrichment_recovered
+  aspect: cellular_component
+  category: core_component
+  confidence: medium
+  specificity: broadly_expressed
+  recovery_status: annotation_supported
+  curator_note: >-
+    DAVID Benjamini 5e-7. Seventeen carriers in current mouse GOA, the
+    catenins plus focal adhesion and actin proteins (Tln1, Fermt2, Myh9,
+    Flot1, Flot2, Sorbs1, Tjp1). 4.9-fold over the genome but only
+    1.4-fold over the detected proteins (p 0.06), so most of the excess
+    comes from the lens membrane proteome rather than from selective
+    co-purification.
+- term:
+    id: GO:0045296
+    label: cadherin binding
+  seed_source: enrichment_recovered
+  aspect: molecular_function
+  category: core_process
+  confidence: medium
+  specificity: broadly_expressed
+  recovery_status: annotation_supported
+  curator_note: >-
+    DAVID Benjamini 0.004 (8 genes). Nine carriers in current mouse GOA
+    (Arvcf, Cdh2, the catenins, Ank3, Ppp1ca, Ptpn11), 6.9-fold over the
+    genome and 1.9-fold over the detected proteins (p 0.025). Holds up
+    under the fair universe, carried by the same core complex.
+- term:
+    id: GO:0014731
+    label: spectrin-associated cytoskeleton
+  seed_source: curator_added
+  aspect: cellular_component
+  category: core_component
+  confidence: low
+  specificity: broadly_expressed
+  recovery_status: annotation_gap
+  insight: exploratory
+  curator_note: >-
+    The paper's driving claim. The spectrin-ankyrin proteins it highlights
+    (Ank2, Ank3, Sptb, Epb41l3) are in the list, but only Ank3 and Sptb
+    carry this term in current mouse GOA, so enrichment cannot see the group
+    (DAVID p 0.09, not significant; 2 of 4 detected carriers, p 0.31
+    against the detected proteins). They are also among the most abundant lens membrane proteins
+    and are well recovered by IgG (Ank2 and Sptb average 62 and 86 spectra
+    in IgG against 97 and 130 with the Arvcf antibody). The association
+    rests on the authors' targeted western blots, not on the screen.
+  evidence:
+  - reference: PMID:42969569
+    reference_title: Adherens Junctions and Spectrin-Associated Proteins Function Interdependently to Stabilize Fiber Cell Membranes and Preserve Lens Transparency.
+    supports: SUPPORT
+    evidence_source: MODEL_ORGANISM
+    snippet: our analysis unexpectedly revealed spectrins and several proteins that commonly associate with the spectrin-cytoskeleton
+    explanation: >-
+      The authors present the spectrin-ankyrin proteins as an unexpected
+      finding picked from the list, then validate them by co-IP western.
+  - reference: PMID:42969569
+    reference_title: Adherens Junctions and Spectrin-Associated Proteins Function Interdependently to Stabilize Fiber Cell Membranes and Preserve Lens Transparency.
+    supports: NEUTRAL
+    evidence_source: MODEL_ORGANISM
+    snippet: This exploratory, hypothesis-generating experiment identified 108 proteins that passed the 5% FDR threshold and 400 proteins that passed the 10% FDR
+    explanation: >-
+      The authors frame the screen as hypothesis generating, which fits a
+      hand-picked follow-up rather than an enrichment result.
+- term:
+    id: GO:0098794
+    label: postsynapse
+  seed_source: enrichment_recovered
+  aspect: cellular_component
+  category: false_association
+  confidence: high
+  specificity: cell_type_specific
+  recovery_status: false_association
+  artifact_cause: over_annotation
+  curator_note: >-
+    DAVID's most significant cellular component (51 genes, Benjamini 5e-26)
+    and the source of the paper's synaptic category. Lens fiber cells have
+    no synapses. Eighty carriers in current mouse GOA, mostly broadly
+    expressed actin, clathrin adaptor and motor proteins annotated at
+    synapses from neuronal studies (Ap2b1, Ap2m1, Dbn1, Myh10, Kif5b,
+    Iqgap1) plus ribosomal and translation factors (Eif3a, Rpl4, Rpl14).
+    3.8-fold over the genome, 1.09-fold over the detected proteins (p 0.17).
+- term:
+    id: GO:0098978
+    label: glutamatergic synapse
+  seed_source: enrichment_recovered
+  aspect: cellular_component
+  category: false_association
+  confidence: high
+  specificity: cell_type_specific
+  recovery_status: false_association
+  artifact_cause: over_annotation
+  curator_note: >-
+    DAVID Benjamini 3e-22 (65 genes). Same carriers and same cause as
+    postsynapse: 3.8-fold over the genome, 1.3-fold over the detected
+    proteins.
+- term:
+    id: GO:0043209
+    label: myelin sheath
+  seed_source: enrichment_recovered
+  aspect: cellular_component
+  category: false_association
+  confidence: high
+  specificity: cell_type_specific
+  recovery_status: false_association
+  artifact_cause: over_annotation
+  curator_note: >-
+    DAVID Benjamini 1.7e-16 (28 genes). The lens has no myelin. Twenty-seven
+    carriers in current mouse GOA, all but two by HDA from myelin
+    proteomics: glycolytic enzymes (Aldoa, Eno1, Pgam1, Tkt), Hspa5, Hspa8,
+    Vcp, Vdac1, Atp1a1 and septins. 6.8-fold over the genome, 1.04-fold over
+    the detected proteins.
+- term:
+    id: GO:0002181
+    label: cytoplasmic translation
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: nonspecific
+  confidence: high
+  specificity: ubiquitous
+  recovery_status: annotation_supported
+  artifact_cause: housekeeping_contamination
+  curator_note: >-
+    DAVID Benjamini 2.8e-10 (21 genes), with maintenance of translational
+    fidelity the top biological process. Twenty-three carriers in current
+    mouse GOA (ribosomal proteins Rpl4, Rpl14, Rpl17, Rps12; Eif3a, Eif3b,
+    Rack1, Gcn1, Abce1, Pelo). 6-fold over the genome but depleted against
+    the detected proteins (0.67-fold, p 0.995): ribosomes and translation
+    factors stick to any pulldown, and this list has fewer of them than the
+    detected background. A classic pulldown contaminant term.
+- term:
+    id: GO:1990145
+    label: maintenance of translational fidelity
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: false_association
+  confidence: medium
+  specificity: ubiquitous
+  recovery_status: false_association
+  artifact_cause: housekeeping_contamination
+  curator_note: >-
+    DAVID's top biological process (11 of 13 population genes, fold 54,
+    Benjamini 5e-13). In current mouse GOA only Rps12 in the list carries
+    it (p 0.055 against the genome), and the supplement lists only that one
+    accession for the term, so the DAVID count looks inflated by its own
+    knowledgebase. Either way it is a ribosome term in a junctional
+    pulldown.
+- term:
+    id: GO:0030127
+    label: COPII vesicle coat
+  seed_source: enrichment_recovered
+  aspect: cellular_component
+  category: nonspecific
+  confidence: medium
+  specificity: ubiquitous
+  recovery_status: annotation_supported
+  artifact_cause: housekeeping_contamination
+  curator_note: >-
+    Named in the paper's summary of DAVID results with the kinesin complex,
+    though DAVID itself gives it Benjamini 0.08. Three carriers (Sec13,
+    Sec23a, Sec31a), p 0.0025 against the genome and 0.22 against the
+    detected proteins. Abundant secretory machinery, not an Arvcf
+    association.
+- term:
+    id: GO:0005871
+    label: kinesin complex
+  seed_source: enrichment_recovered
+  aspect: cellular_component
+  category: nonspecific
+  confidence: medium
+  specificity: broadly_expressed
+  recovery_status: annotation_supported
+  curator_note: >-
+    DAVID Benjamini 0.03. Five kinesins (Kif1a, Kif1c, Kif5b, Kif5c,
+    Kif21a), p 0.002 against the genome and 0.07 against the detected
+    proteins. Kinesin-1 can carry cadherin-catenin cargo, so a real link is
+    possible, but the screen cannot separate it from abundance.
+- term:
+    id: GO:0005212
+    label: structural constituent of eye lens
+  seed_source: curator_added
+  aspect: molecular_function
+  category: nonspecific
+  confidence: high
+  specificity: cell_type_specific
+  recovery_status: annotation_supported
+  insight: exploratory
+  curator_note: >-
+    Control for tissue identity. Three beta-crystallins (Cryba1, Cryba4,
+    Crybb1) are in the list (DAVID p 0.07, Benjamini 0.38). Crystallins are
+    most of the lens protein mass and are detected in every pulldown, so
+    they are depleted against the detected proteins (0.5-fold). The term
+    tells a reader that the lens was sampled, not that Arvcf binds
+    crystallins, and shows why the genome is the wrong universe for a
+    tissue pulldown.
+published_analyses:
+- reference: PMID:42969569
+  reference_title: Adherens Junctions and Spectrin-Associated Proteins Function Interdependently to Stabilize Fiber Cell Membranes and Preserve Lens Transparency.
+  analysis_role: original
+  tool: DAVID Knowledgebase v2026_1
+  method: >-
+    DAVID functional annotation chart for GO biological process, cellular
+    component and molecular function and KEGG, default whole-genome mouse
+    population (26,481 genes).
+  annotation_source: DAVID Knowledgebase v2026_1
+  membership_size: 411
+  membership_note: >-
+    DAVID counts 411 identifiers in the biological process list (406 to 414
+    across categories) for the 400 proteins. This file has the 400 genes.
+  correction: Benjamini-Hochberg
+  significance_threshold: 0.05
+  significant_unit: GO terms
+  data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13743831/
+  summary: >-
+    Supplementary Datafile S2. Top biological processes: maintenance of
+    translational fidelity, cytoplasmic translation, actin cytoskeleton
+    organization, translation at presynapse. Top cellular components:
+    postsynapse, glutamatergic synapse, myelin sheath, cell-cell junction,
+    adherens junction. The text names actin, junctional, synaptic and
+    vesicle categories and the COPII and kinesin complexes. No background
+    other than the genome was tried.
+  snippet: Gene ontology analysis (GO) through the DAVID Bioinformatics algorithm on the set of proteins that passed the 10% FDR also identified proteins in actin cytoskeletal, junctional, synaptic, and vesicle component categories including the COPII and kinesin complex
+  reported_terms:
+  - reported_id: GO:1990145
+    reported_label: maintenance of translational fidelity
+    term:
+      id: GO:1990145
+      label: maintenance of translational fidelity
+    p_adjust: 5.35e-13
+    significant: true
+    authors_stance: reported
+  - reported_id: GO:0002181
+    reported_label: cytoplasmic translation
+    term:
+      id: GO:0002181
+      label: cytoplasmic translation
+    p_adjust: 2.76e-10
+    significant: true
+    authors_stance: reported
+  - reported_id: GO:0030036
+    reported_label: actin cytoskeleton organization
+    term:
+      id: GO:0030036
+      label: actin cytoskeleton organization
+    p_adjust: 3.79e-10
+    significant: true
+    authors_stance: highlighted
+  - reported_id: GO:0098794
+    reported_label: postsynapse
+    term:
+      id: GO:0098794
+      label: postsynapse
+    p_adjust: 4.6e-26
+    significant: true
+    authors_stance: highlighted
+  - reported_id: GO:0098978
+    reported_label: glutamatergic synapse
+    term:
+      id: GO:0098978
+      label: glutamatergic synapse
+    p_adjust: 3.27e-22
+    significant: true
+    authors_stance: reported
+  - reported_id: GO:0043209
+    reported_label: myelin sheath
+    term:
+      id: GO:0043209
+      label: myelin sheath
+    p_adjust: 1.68e-16
+    significant: true
+    authors_stance: reported
+  - reported_id: GO:0005912
+    reported_label: adherens junction
+    term:
+      id: GO:0005912
+      label: adherens junction
+    p_adjust: 5.0e-07
+    significant: true
+    authors_stance: highlighted
+  - reported_id: GO:0016342
+    reported_label: catenin complex
+    term:
+      id: GO:0016342
+      label: catenin complex
+    p_adjust: 0.008
+    significant: true
+    authors_stance: reported
+  - reported_id: GO:0005871
+    reported_label: kinesin complex
+    term:
+      id: GO:0005871
+      label: kinesin complex
+    p_value: 0.00602
+    p_adjust: 0.0291
+    significant: true
+    authors_stance: highlighted
+  - reported_id: GO:0030127
+    reported_label: COPII vesicle coat
+    term:
+      id: GO:0030127
+      label: COPII vesicle coat
+    p_value: 0.0212
+    p_adjust: 0.0817
+    significant: false
+    authors_stance: highlighted
+    note: Named in the text although DAVID's adjusted p is above 0.05.
+  - reported_id: GO:0014731
+    reported_label: spectrin-associated cytoskeleton
+    term:
+      id: GO:0014731
+      label: spectrin-associated cytoskeleton
+    p_value: 0.0877
+    p_adjust: 0.282
+    significant: false
+    authors_stance: reported
+    note: The term matching the paper's main claim is not significant.
