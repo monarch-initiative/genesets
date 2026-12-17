@@ -13,7 +13,9 @@ description: >-
   Transcripts with lower expression after 48 hours of carmustine exposure relative to the A172 control.
   Bandres et al. profiled 3,800 genes in human glioma lines. MSigDB assigns this arm to Table 2: 48 h down-regulated
   in MGMT-deficient A172 cells. MGMT status identifies the cell line. The 32 source identifiers map to 32
-  distinct MSigDB release symbols. MyGeneSet adds MMDK for benchmark scoring.
+  distinct MSigDB release symbols. MyGeneSet adds MMDK for benchmark scoring. The MyGeneSet record maps
+  MDK to both MDK and MMDK. The MMDK record (NCBI Gene 10305) is outside the GOA background. The MSigDB
+  release maps the source symbol NEGF2 to MDK.
 contexts:
   - term:
       id: CHEBI:3423
@@ -26,7 +28,7 @@ associations:
       label: response to antineoplastic agent
     aspect: biological_process
     category: core_process
-    confidence: high
+    confidence: medium
     specificity: broadly_expressed
     seed_source: curator_added
     recovery_status: annotation_gap
@@ -45,7 +47,8 @@ associations:
       EPHX1 and WIPF1 are repressed members. EPHX1 carries the broader cellular xenobiotic-response annotation.
       No gene in the scoring membership carries response to antineoplastic agent under propagation. The
       exposure and direction of the measured transcript changes establish this response despite the sparse
-      GO coverage.
+      GO coverage. The gap describes the signature as a whole. Expression changes alone give no gene-specific
+      evidence of a carmustine response function.
   - term:
       id: GO:0007015
       label: actin filament organization
@@ -110,6 +113,7 @@ associations:
         explanation: >-
           The paper describes chromatin regulators across both cell lines. The signed A172 release supplies
           the 48-hour direction for HMGN2.
+        snippet: actin-dependent regulators of chromatin
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
@@ -121,14 +125,14 @@ associations:
       overlap_genes: [HMGN2]
     curator_note: >-
       HMGN2 is the sole carrier of chromatin organization in this arm. Its nucleosome-associated product
-      gives a specific link to chromatin. SNAPC1 is absent from this arm. One transcript offers limited
-      evidence for a global change in chromatin structure.
+      gives a specific link to chromatin. One transcript offers limited evidence for a global change in
+      chromatin structure.
   - term:
       id: GO:0007049
       label: cell cycle
     aspect: biological_process
     category: supporting_process
-    confidence: medium
+    confidence: low
     specificity: broadly_expressed
     seed_source: curator_added
     recovery_status: annotation_supported
@@ -142,6 +146,7 @@ associations:
         explanation: >-
           The authors describe a cell-cycle-related expression response across the experiment. These three
           members are specifically in the 48-hour decreased list.
+        snippet: cell cycle and survival-related genes
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni

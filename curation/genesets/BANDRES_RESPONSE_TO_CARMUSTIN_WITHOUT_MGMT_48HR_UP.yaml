@@ -13,7 +13,8 @@ description: >-
   Transcripts with higher expression after 48 hours of carmustine exposure relative to the A172 control.
   Bandres et al. profiled 3,800 genes in human glioma lines. MSigDB assigns this arm to Table 2: 48 h up-regulated
   in MGMT-deficient A172 cells. MGMT status identifies the cell line. The 18 source identifiers map to 18
-  distinct MSigDB release symbols. MyGeneSet adds ANG for benchmark scoring.
+  distinct MSigDB release symbols. MyGeneSet adds ANG for benchmark scoring. The MyGeneSet record maps RNASE4
+  to both RNASE4 and ANG. Only RNASE4 has a released MSigDB mapping.
 contexts:
   - term:
       id: CHEBI:3423
@@ -26,7 +27,7 @@ associations:
       label: response to antineoplastic agent
     aspect: biological_process
     category: core_process
-    confidence: high
+    confidence: medium
     specificity: broadly_expressed
     seed_source: curator_added
     recovery_status: annotation_gap
@@ -45,7 +46,8 @@ associations:
       SNAPC1 and SNAPC3 are induced members in the signed release. SLC10A1 has the broader cellular xenobiotic-response
       annotation. No gene in the scoring membership carries response to antineoplastic agent under propagation.
       The exposure and direction of the measured transcript changes establish this response despite the
-      sparse GO coverage.
+      sparse GO coverage. The gap describes the signature as a whole. Expression changes alone give no gene-specific
+      evidence of a carmustine response function.
   - term:
       id: GO:0019185
       label: snRNA-activating protein complex
@@ -76,8 +78,8 @@ associations:
       overlap_genes: [SNAPC1, SNAPC3]
     curator_note: >-
       SNAPC1 and SNAPC3 are two distinct subunits of the small nuclear RNA-activating protein complex. Both
-      transcripts increase in the released arm. GTF2F1 is absent from this arm. Small nuclear RNA production
-      and complex assembly were not measured.
+      transcripts increase in the released arm. Small nuclear RNA production and complex assembly were not
+      measured.
   - term:
       id: GO:0009301
       label: snRNA transcription
@@ -117,8 +119,9 @@ associations:
         supports: NEUTRAL
         evidence_source: IN_VITRO
         explanation: >-
-          The authors discuss expression of actin-dependent chromatin regulators across the experiment.
-          The assignment of SMARCD1 to this 48-hour arm comes from the signed release.
+          The abstract describes chromatin regulators across the experiment. MSigDB supplies the 48-hour
+          direction for SMARCD1.
+        snippet: actin-dependent regulators of chromatin
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
