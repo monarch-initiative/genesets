@@ -1,0 +1,129 @@
+gene_set_id: MSIGDB:ZWANG_EGF_INTERVAL_UP
+gene_set_name: ZWANG_EGF_INTERVAL_UP
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 116
+description: >-
+  Transcripts in the interval induced profile from 184A1 human mammary epithelial cells
+  exposed to epidermal growth factor. The first one-hour pulse was followed by seven
+  hours in growth-factor-free medium before a second pulse. The interval profile captures
+  expression between the pulses. All 144 MSigDB source probe sets match this column in
+  Supplementary Table 2. MSigDB maps 144 source identifiers to 115 release symbols. The
+  benchmark contains 116 symbols, of which 90 enter the human GOA analysis. Fisher
+  statistics use single-query Bonferroni correction over 20,984 terms.
+contexts:
+  - term:
+      id: CL:0002327
+      label: mammary gland epithelial cell
+    context_type: cell_type
+    role_note: Zwang et al. profiled the 184A1 human mammary epithelial line.
+published_analyses:
+  - reference: PMID:21596316
+    reference_title: Two phases of mitogenic signaling unveil roles for p53 and EGR1 in elimination of inconsistent growth
+      signals.
+    analysis_role: original
+    tool: DAVID
+    method: Hypergeometric enrichment of GO biological process annotations by expression profile.
+    annotation_source: GO biological process
+    membership_size: 144
+    membership_note: Original interval induced profile comprised 144 array probe sets. Their current MSigDB mappings give
+      115 distinct symbols.
+    correction: Benjamini-Hochberg FDR
+    significance_threshold: 0.01
+    n_significant: 0
+    significant_unit: GO biological process terms
+    data_url: https://www.ebi.ac.uk/biostudies/files/S-EPMC3100487/NIHMS293797-supplement-04.xls
+    summary: >-
+      The authors tested each profile. The Table S3 legend specifies that profiles without a
+      term below the q-value cutoff are omitted. The interval induced profile has no column
+      in that table.
+associations:
+  - term:
+      id: GO:0071364
+      label: cellular response to epidermal growth factor stimulus
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_gap
+    insight: confirmatory
+    evidence:
+      - reference: PMID:21596316
+        reference_title: Two phases of mitogenic signaling unveil roles for p53 and EGR1 in elimination of inconsistent
+          growth signals.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          Supplementary Table 2 assigns probe sets 8053842 (GPAT2) and 8152946 (KCNQ3) to the
+          interval-induced profile in the EGF time course.
+    curator_note: >-
+      GPAT2 and KCNQ3 are measured interval respondents after the first growth-factor pulse.
+      Neither they nor any other member carry this cellular response annotation. EGFR is
+      absent from both interval arms.
+  - term:
+      id: GO:0004366
+      label: glycerol-3-phosphate O-acyltransferase activity
+    aspect: molecular_function
+    category: marker_driven_plausible
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    evidence:
+      - reference: PMID:21596316
+        reference_title: Two phases of mitogenic signaling unveil roles for p53 and EGR1 in elimination of inconsistent
+          growth signals.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          The interval-induced column of Supplementary Table 2 includes 8053842 (GPAT2) and
+          8096116 (GPAT3).
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.0001267759
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 90
+      target_size: 4
+      overlap_genes: [GPAT2, GPAT3]
+    curator_note: >-
+      GPAT2 and GPAT3 encode glycerol-3-phosphate acyltransferases. Their shared time profile
+      provides a specific lipid-synthesis clue, while enzyme activity and lipid flux in this
+      cohort were not measured.
+  - term:
+      id: GO:0005249
+      label: voltage-gated potassium channel activity
+    aspect: molecular_function
+    category: marker_driven_plausible
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    evidence:
+      - reference: PMID:21596316
+        reference_title: Two phases of mitogenic signaling unveil roles for p53 and EGR1 in elimination of inconsistent
+          growth signals.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          The interval-induced column of Supplementary Table 2 contains probe sets 7918444,
+          8172493 and 8152946 for these three channel genes.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.01097301
+      p_adjust: 1.0
+      overlap: 3
+      query_size: 90
+      target_size: 99
+      overlap_genes: [KCNA2, KCND1, KCNQ3]
+    curator_note: >-
+      KCNA2, KCND1 and KCNQ3 encode voltage-gated potassium channels. Three independently
+      mapped transcripts support this component of the interval response. The study did not
+      measure membrane currents for the profile.
