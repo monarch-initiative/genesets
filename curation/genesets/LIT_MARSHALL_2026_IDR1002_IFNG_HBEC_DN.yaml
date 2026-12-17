@@ -1,0 +1,243 @@
+gene_set_id: LIT:MARSHALL_2026_IDR1002_IFNG_HBEC_DN
+gene_set_name: MARSHALL_2026_IDR1002_IFNG_HBEC_DN
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+series: SERIES:MARSHALL_2026_IDR1002_IFNG_HBEC
+series_role: down
+n_genes: 36
+description: >-
+  Genes lowered by the innate defence regulator peptide IDR-1002 in human
+  bronchial epithelial cells (HBEC3-KT) stimulated with interferon gamma,
+  compared with interferon gamma alone, from Marshall et al. (Front
+  Immunol 2026, PMID:43178225,
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC13856235/). The group had
+  shown that IDR-1002 damps airway inflammation and the IFNγ induced
+  alarmin IL-33, and asked how the peptide reshapes the IFNγ response of
+  the epithelium. MEMBERSHIP: Supplementary Table 4 (Data Sheet 1), the 71
+  genes changed by IFNγ plus IDR-1002 against IFNγ alone at adjusted p
+  below 0.05, restricted to the 36 with a negative log2 fold change. The
+  paper reports GO for 35 of them (one symbol presumably failed to map).
+  DESIGN: three independent replicates, 4 hour stimulation, NanoString
+  nCounter Host Response Panel, limma. A control peptide, IDR-1002.2, that
+  lacks immunomodulatory activity was run in parallel, and the authors
+  state the GO result holds with or without removing its 14 responsive
+  genes. Western blots confirm lower MHC class II and CD40 protein at 24
+  hours with IDR-1002 but not IDR-1002.2, so the driving hypothesis has
+  protein level support.
+  BACKGROUND: the flaw. Expression was measured on a 785-probe immune
+  panel (759 endogenous genes after the
+  26 control probes), but GO enrichment used clusterProfiler
+  with org.Hs.eg.db and no universe is described, so the default (every
+  annotated human gene) was used. The panel is built from immune and
+  inflammatory genes, so every immune term is inflated before any
+  biology is considered; the 200-fold enrichment for MHC class II protein
+  complex assembly reproduces against the genome (6 of 16 annotated
+  genes, 205-fold here) but would be far smaller against the panel,
+  which includes these HLA genes by design. The HLA result is still real
+  (six class II genes falling together, confirmed by blot), but the fold
+  changes and the long tail of leukocyte terms are not interpretable.
+  INTERPRETATION: a clean benchmark for MHC class II and antigen
+  presentation, with interferon stimulated antiviral genes (IFIT1, ISG15,
+  OAS2, IFI6, BST2, RNASEL) as a second strand. CIITA is not in the list;
+  the authors infer reduced RFX5 activity instead. A good method should
+  find MHC class II protein complex assembly and antigen processing via
+  MHC class II, and ideally warn that the universe is a targeted panel.
+contexts:
+- term:
+    id: CL:0002328
+    label: bronchial epithelial cell
+  context_type: cell_type
+  role_note: >-
+    HBEC3-KT, an immortalized human bronchial epithelial line from one
+    donor.
+- term:
+    id: PR:000000017
+    label: interferon gamma
+  context_type: experimental_condition
+  role_note: >-
+    30 ng/mL IFNγ for 4 hours in both arms; the contrast is IFNγ plus 10 uM
+    IDR-1002 against IFNγ alone, so the set is the peptide's effect on the
+    interferon response.
+associations:
+- term:
+    id: GO:0002399
+    label: MHC class II protein complex assembly
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: core_process
+  confidence: high
+  specificity: lineage_shared
+  recovery_status: annotation_supported
+  insight: expected
+  curator_note: >-
+    The paper's top term in the down list. Six carriers (HLA-DRA, HLA-DMA,
+    HLA-DMB, HLA-DPA1, HLA-DQB1, HLA-DOB) of 16 annotated human genes,
+    205-fold over the genome, p 2e-13. Every carrier was raised by IFNγ
+    and pulled back by the peptide. The fold change is inflated by the
+    immune-panel universe, but the gene group is coherent and the protein
+    drop was confirmed.
+  evidence:
+  - reference: PMID:43178225
+    reference_title: An innate defence regulator (IDR) peptide suppresses IFNγ-induced MHC class II and CD40 expression in human bronchial epithelial cells.
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    snippet: Eight out of the top 10 pathways predicted to be downregulated by the GO analysis were related to MHC class II function and antigen-presentation
+    explanation: The authors' GO result for the down genes.
+- term:
+    id: GO:0042613
+    label: MHC class II protein complex
+  seed_source: curator_added
+  aspect: cellular_component
+  category: core_component
+  confidence: high
+  specificity: lineage_shared
+  recovery_status: annotation_supported
+  curator_note: >-
+    Not reported (the authors ran biological process only). The same six
+    HLA genes, 193-fold, p 3e-13. Western blots with a pan class II
+    antibody confirm the complex is reduced at the protein level.
+  evidence:
+  - reference: PMID:43178225
+    reference_title: An innate defence regulator (IDR) peptide suppresses IFNγ-induced MHC class II and CD40 expression in human bronchial epithelial cells.
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    snippet: Independent confirmation at the protein level confirmed that the abundance of IFNγ-induced MHC class II, CD40 and the TF RFX5 (a key regulator of MHC class II expression) were decreased by IDR-1002.
+    explanation: Protein level confirmation of the class II drop.
+- term:
+    id: GO:0019886
+    label: antigen processing and presentation of exogenous peptide antigen via MHC class II
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: core_process
+  confidence: high
+  specificity: lineage_shared
+  recovery_status: annotation_supported
+  curator_note: >-
+    In the authors' top ten with the assembly terms; the same six HLA
+    carriers, 121-fold over the genome. Bronchial epithelium is a
+    non-professional antigen presenting cell that expresses class II
+    after IFNγ, so the term fits the biology.
+- term:
+    id: GO:0051607
+    label: defense response to virus
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  recovery_status: annotation_supported
+  curator_note: >-
+    In the authors' down list results. Nine carriers (IFIT1, ISG15, OAS2,
+    IFI6, BST2, RNASEL, APOBEC3G, DHX58, TLR3), 22-fold, p 2e-10. No virus
+    is present; these are interferon stimulated genes, and the antiviral
+    label is how GO names that programme. The peptide therefore dampens
+    part of the general interferon response, not only class II.
+- term:
+    id: GO:0050863
+    label: regulation of T cell activation
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: medium
+  specificity: lineage_shared
+  recovery_status: annotation_supported
+  curator_note: >-
+    In the authors' down list results with positive regulation of T cell
+    activation. Nine carriers, 14.5-fold, mostly the HLA genes plus SOCS1,
+    TGFBR2 and PSMB9. True only in the sense that epithelial class II and
+    CD40 would act on T cells; nothing in the experiment involves T
+    cells.
+- term:
+    id: GO:0070661
+    label: leukocyte proliferation
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: false_association
+  confidence: high
+  specificity: lineage_shared
+  recovery_status: false_association
+  artifact_cause: over_annotation
+  curator_note: >-
+    In the authors' top 30 for the pooled 71 genes (16 of 70, with
+    positive regulation of leukocyte proliferation 14 of 70). Against
+    current human GOA propagated over is_a and part_of only, one down gene
+    and one up gene carry it. The count comes from propagating over the
+    regulates relations in GO.db, so every gene that regulates T cell
+    proliferation (HLA genes, CD274, CD40, IL1B) is counted as doing it.
+    No leukocyte in the dish proliferates; a benchmark method should not
+    report this term for an epithelial line.
+- term:
+    id: GO:0034341
+    label: response to type II interferon
+  seed_source: curator_added
+  aspect: biological_process
+  category: core_process
+  confidence: medium
+  specificity: broadly_expressed
+  recovery_status: annotation_gap
+  insight: exploratory
+  curator_note: >-
+    Every member was chosen as IFNγ responsive (Supplementary Table 4
+    lists the IFNγ against unstimulated contrast), yet only three carry
+    the term or its children in current human GOA (BST2, HLA-DPA1,
+    PSMB9), 17-fold, p 7e-4. HLA-DRA, HLA-DMB and the other class II
+    genes are classic IFNγ targets through CIITA but are not annotated
+    to the response, so annotation lags the experiment here.
+published_analyses:
+- reference: PMID:43178225
+  reference_title: An innate defence regulator (IDR) peptide suppresses IFNγ-induced MHC class II and CD40 expression in human bronchial epithelial cells.
+  analysis_role: original
+  tool: clusterProfiler with org.Hs.eg.db (Bioconductor 3.22)
+  method: >-
+    Over-representation of GO biological process terms in the 36 genes
+    lowered by IDR-1002 under IFNγ; top 10 shown in Figure 4A and 30 in
+    Supplementary Table 7. No universe is stated, so the default of all
+    annotated human genes applies, although only 759 genes were
+    measured.
+  annotation_source: org.Hs.eg.db
+  membership_size: 35
+  membership_note: >-
+    The tables give 35 genes as the list size; Supplementary Table 4 has
+    36 with negative fold change. This file has all 36.
+  correction: Benjamini-Hochberg
+  significant_unit: GO terms
+  data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13856235/
+  summary: >-
+    MHC class II protein complex assembly, peptide antigen assembly with
+    MHC class II protein complex, antigen processing and presentation via
+    MHC class II (several levels), response to virus, defense response to
+    virus, positive regulation of lymphocyte and T cell activation,
+    negative regulation of viral genome replication.
+  snippet: GO analysis of the most downregulated genes, based on magnitude of change compared to IFNγ, revealed that the peptide significantly suppressed the expression of genes related to the MHC class II complex assembly, with enrichment of HLA genes and CD40.
+  reported_terms:
+  - reported_id: GO:0002399
+    reported_label: MHC class II protein complex assembly
+    term:
+      id: GO:0002399
+      label: MHC class II protein complex assembly
+    significant: true
+    authors_stance: highlighted
+  - reported_id: GO:0019886
+    reported_label: antigen processing and presentation of exogenous peptide antigen via MHC class II
+    term:
+      id: GO:0019886
+      label: antigen processing and presentation of exogenous peptide antigen via MHC class II
+    significant: true
+    authors_stance: highlighted
+  - reported_id: GO:0051607
+    reported_label: defense response to virus
+    term:
+      id: GO:0051607
+      label: defense response to virus
+    significant: true
+    authors_stance: reported
+  - reported_id: GO:0050863
+    reported_label: regulation of T cell activation
+    term:
+      id: GO:0050863
+      label: regulation of T cell activation
+    significant: true
+    authors_stance: reported
