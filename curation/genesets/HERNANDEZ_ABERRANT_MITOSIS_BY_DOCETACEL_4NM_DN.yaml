@@ -1,0 +1,112 @@
+gene_set_id: MSIGDB:HERNANDEZ_ABERRANT_MITOSIS_BY_DOCETACEL_4NM_DN
+gene_set_name: HERNANDEZ_ABERRANT_MITOSIS_BY_DOCETACEL_4NM_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 7
+description: >-
+  Transcripts with negative signed fold changes in MCF7 human breast cancer cells
+  treated with 4 nM docetaxel. GSE5149 profiled 8, 24 and 48 hours with duplicate
+  arrays normalized to untreated cells. The authors' MCF7 4 nM worksheet gives one
+  fold change per accession for this contrast. The authors observed aberrant mitoses
+  and subsequent necrosis at low concentrations. The expression list contains 7 signed
+  accessions mapping to 7 release symbols. MyGeneSet supplies 7 symbols, with 7 in the
+  human GOA background. Fisher statistics use single-query Bonferroni correction
+  across 20,984 terms.
+contexts:
+  - term:
+      id: CHEBI:755540
+      label: docetaxel
+    context_type: chemical_perturbagen
+    role_note: 4 nM exposure in MCF7 cells.
+associations:
+  - term:
+      id: GO:0097327
+      label: response to antineoplastic agent
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_gap
+    insight: confirmatory
+    evidence:
+      - reference: PMID:17099726
+        reference_title: 'Molecular profiling of docetaxel cytotoxicity in breast cancer cells: uncoupling of aberrant mitosis
+          and apoptosis.'
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          In the MCF7 4 nM worksheet, HIF1A and TFRC have negative signed fold changes of
+          -4.20 and -1.37. The study reports abnormal mitoses at low docetaxel concentrations.
+    curator_note: >-
+      HIF1A and TFRC are repressed during the low-dose exposure. The seven genes span
+      several functions. TUBB is absent from both arms at this dose. No member carries a
+      propagated annotation to response to antineoplastic agent in the human GOA
+      background. The treatment comparison establishes the exposure response.
+  - term:
+      id: GO:0000278
+      label: mitotic cell cycle
+    aspect: biological_process
+    category: supporting_process
+    confidence: low
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:17099726
+        reference_title: 'Molecular profiling of docetaxel cytotoxicity in breast cancer cells: uncoupling of aberrant mitosis
+          and apoptosis.'
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          The MCF7 4 nM worksheet gives a signed fold change of -1.87 for GNAI1. The
+          microscopy observations apply to treated cells.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.184395
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 7
+      target_size: 557
+      overlap_genes: [GNAI1]
+    curator_note: >-
+      GNAI1 is the only mitotic cell cycle carrier in the seven-gene repressed list. Its
+      heterotrimeric G protein function leaves the link between this expression change and
+      the observed mitotic abnormality uncertain.
+  - term:
+      id: GO:0001666
+      label: response to hypoxia
+    aspect: biological_process
+    category: supporting_process
+    confidence: low
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:17099726
+        reference_title: 'Molecular profiling of docetaxel cytotoxicity in breast cancer cells: uncoupling of aberrant mitosis
+          and apoptosis.'
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          The MCF7 worksheet gives signed fold changes of -4.20 for HIF1A and -1.37 for TFRC.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.003298299
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 7
+      target_size: 249
+      overlap_genes: [HIF1A, TFRC]
+    curator_note: >-
+      HIF1A and TFRC carry hypoxia-response annotations. Their repression points to
+      oxygen-responsive transcription and iron uptake in this mixed list. Oxygen
+      availability was not the experimental variable.
