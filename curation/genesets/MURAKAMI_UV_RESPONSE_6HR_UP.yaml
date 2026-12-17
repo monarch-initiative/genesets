@@ -39,6 +39,7 @@ associations:
         explanation: >-
           Murakami et al. report altered p21 expression at six hours. The signed MSigDB list maps
           U09579 to CDKN1A and X56654 to DSG1.
+        snippet: growth regulation (e.g. p21(WAF1)
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
@@ -71,6 +72,7 @@ associations:
         explanation: >-
           The authors identify ERCC1 and XRCC1 as altered repair genes at six hours. Their
           accessions M13194 and M36089 are both in the induced release.
+        snippet: DNA repair (ERCC1, XRCC1)
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
@@ -105,6 +107,7 @@ associations:
           Murakami et al. report changes in apoptosis-related transcripts, including caspase 10,
           at six hours. The released induced list includes U60519 (CASP10), U20536 (CASP6) and
           L08246 (MCL1).
+        snippet: apoptosis (e.g. caspase 10
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
@@ -115,6 +118,41 @@ associations:
       target_size: 545
       overlap_genes: [CASP10, CASP4, CASP6, CDKN1A, DAPK1, GADD45A, MCL1, NME1, PRODH, TNFRSF10A, TRAF3, TRAIP]
     curator_note: >-
-      CASP10, CASP6 and TNFRSF10A are induced alongside the survival regulator MCL1. Multiple
-      apoptosis-associated transcripts change together, while their functional signs differ.
-      The array cannot assign a net direction to apoptosis or demonstrate caspase cleavage.
+      CASP10, CASP6 and TNFRSF10A are induced alongside the survival regulator MCL1. The
+      executioner caspase CASP6 and initiator CASP10 are direct participants in apoptosis.
+      This supports the process term even though other annotated members have opposing
+      regulatory effects. The array cannot assign a net direction to apoptosis or demonstrate
+      caspase cleavage.
+  - term:
+      id: GO:0006974
+      label: DNA damage response
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:11532376
+        reference_title: Expression profiling of cancer-related genes in human keratinocytes following non-lethal ultraviolet
+          B irradiation.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          The authors describe six-hour changes in p21 and two repair factors. The signed release
+          adds M60974 (GADD45A) to the same induced arm.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.0003761335
+      p_adjust: 1.0
+      overlap: 7
+      query_size: 36
+      target_size: 745
+      overlap_genes: [CDKN1A, ERCC1, GADD45A, MCL1, NME1, TRAIP, XRCC1]
+    curator_note: >-
+      CDKN1A and GADD45A carry the DNA damage response annotation alongside the repair
+      factors ERCC1 and XRCC1. This supports a damage-response component extending beyond the
+      repair enzymes. The expression assay does not establish that cell-cycle arrest occurred
+      at six hours.
