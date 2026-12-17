@@ -1,0 +1,109 @@
+gene_set_id: MSIGDB:MURAKAMI_UV_RESPONSE_1HR_DN
+gene_set_name: MURAKAMI_UV_RESPONSE_1HR_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 11
+description: >-
+  Transcripts lower 1 hour after UVB exposure in primary human keratinocytes. Murakami et
+  al. used a targeted cDNA array of 588 cancer-related genes. MSigDB identifies this arm
+  by the 1-hour expression ratio below 0.8 in Table 1. Its 10 source accessions map to 10
+  release symbols. MyGeneSet adds SMOX. The GOA background used for the reported Fisher
+  statistics extends beyond the assayed panel.
+contexts:
+  - term:
+      id: CL:0000312
+      label: keratinocyte
+    context_type: cell_type
+    role_note: Murakami et al. measured the UVB response in human keratinocytes.
+associations:
+  - term:
+      id: GO:0071493
+      label: cellular response to UV-B
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_gap
+    insight: confirmatory
+    evidence:
+      - reference: PMID:11532376
+        reference_title: Expression profiling of cancer-related genes in human keratinocytes following non-lethal ultraviolet
+          B irradiation.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          Murakami et al. measured expression one hour after UVB exposure. The MSigDB record
+          assigns M62880 (ITGB7) and X03168 (VTN) to the group with ratios below 0.8.
+    curator_note: >-
+      ITGB7 and VTN are measured one-hour respondents in the released repressed arm. None of
+      the benchmark members carries the cellular UVB-response annotation. DSG1 is absent from
+      the released list. The exposure supplies the biological basis for this annotation gap.
+  - term:
+      id: GO:0007155
+      label: cell adhesion
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:11532376
+        reference_title: Expression profiling of cancer-related genes in human keratinocytes following non-lethal ultraviolet
+          B irradiation.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          The study used a targeted cancer-gene array. The one-hour repressed release contains
+          accessions M62880, U72661, X03168 and X98085 for these members. The authors discuss
+          adhesion-related changes at six hours separately.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 1.957062e-06
+      p_adjust: 0.04106698
+      overlap: 6
+      query_size: 11
+      target_size: 807
+      overlap_genes: [ACAN, ITGB7, NINJ1, ROCK1, TNR, VTN]
+    curator_note: >-
+      ITGB7, NINJ1, VTN and TNR carry cell-adhesion annotations. Their lower transcript
+      levels identify both cell-surface and extracellular components in this small arm. An
+      adhesion phenotype was not measured by the expression array.
+  - term:
+      id: GO:0005201
+      label: extracellular matrix structural constituent
+    aspect: molecular_function
+    category: marker_driven_plausible
+    confidence: low
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    evidence:
+      - reference: PMID:11532376
+        reference_title: Expression profiling of cancer-related genes in human keratinocytes following non-lethal ultraviolet
+          B irradiation.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          The one-hour repressed MSigDB record for the Murakami experiment maps M55172 to ACAN
+          and X03168 to VTN.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.0045969
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 11
+      target_size: 183
+      overlap_genes: [ACAN, VTN]
+    curator_note: >-
+      ACAN and VTN carry the extracellular matrix structural constituent annotation.
+      Repression of these two transcripts gives limited evidence for an extracellular
+      structural component, without establishing a change in deposited matrix.
