@@ -1,0 +1,110 @@
+gene_set_id: MSIGDB:GENTILE_UV_HIGH_DOSE_UP
+gene_set_name: GENTILE_UV_HIGH_DOSE_UP
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 27
+description: >-
+  WS1 human skin fibroblast transcripts selected after 50 J/m² UVC. Gentile et al.
+  compared expression at 6, 12, 18 and 24 hours with mock-treated controls and selected
+  transcripts changing more than threefold at any sampled time. All 27 source identifiers
+  match the induced rows in Table 2. MSigDB maps the list to 23 symbols. MyGeneSet adds
+  H2BC4, H2BC8, SLC26A1, SLC38A1. Fisher statistics use 24 of 27 benchmark members in the
+  GOA background and single-query Bonferroni correction over 20,984 terms.
+contexts:
+  - term:
+      id: CL:0000057
+      label: fibroblast
+    context_type: cell_type
+    role_note: The expression study used human WS1 skin fibroblasts.
+associations:
+  - term:
+      id: GO:0071494
+      label: cellular response to UV-C
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_gap
+    insight: confirmatory
+    evidence:
+      - reference: PMID:12907719
+        reference_title: Cell cycle arrest and apoptosis provoked by UV radiation-induced DNA damage are transcriptionally
+          highly divergent responses.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          Table 2 gives a 3.3-fold increase of MMP3 at 24 hours and a 4.1-fold increase of
+          GADD45A at 18 hours. Figure 6 compares these array profiles with northern measurements.
+    curator_note: >-
+      MMP3 and GADD45A are induced after high-dose irradiation and were followed by northern
+      blot. MMP3 carries the broader cellular UV response term. The benchmark has zero
+      carriers for the wavelength-specific term. CDKN1A is absent from the released list.
+  - term:
+      id: GO:2001235
+      label: positive regulation of apoptotic signaling pathway
+    aspect: biological_process
+    category: supporting_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:12907719
+        reference_title: Cell cycle arrest and apoptosis provoked by UV radiation-induced DNA damage are transcriptionally
+          highly divergent responses.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          The authors identify NOXA (PMAIP1) and p8 (NUPR1) in high-dose induction cluster b2.
+          Table 2 reports PMAIP1 12-fold higher at 18 hours.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.0002555611
+      p_adjust: 1.0
+      overlap: 3
+      query_size: 24
+      target_size: 101
+      overlap_genes: [ATF3, NUPR1, PMAIP1]
+    curator_note: >-
+      PMAIP1, NUPR1 and ATF3 carry positive regulation of apoptotic signaling. PMAIP1 shows a
+      large late increase, consistent with the apoptotic response to this dose. The
+      experiment did not test whether any single induced member was required for cell death.
+  - term:
+      id: GO:0006974
+      label: DNA damage response
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:12907719
+        reference_title: Cell cycle arrest and apoptosis provoked by UV radiation-induced DNA damage are transcriptionally
+          highly divergent responses.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          Table 2 reports GADD45A and PMAIP1 at 3.6-fold and 8.6-fold above control at 24 hours.
+          Figure 6 independently follows GADD45A.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.2345894
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 24
+      target_size: 745
+      overlap_genes: [GADD45A, PMAIP1]
+    curator_note: >-
+      GADD45A and PMAIP1 carry the DNA damage response annotation. Both transcripts show
+      sustained induction after high-dose irradiation. Their different functions link the
+      signature to damage signaling and apoptosis.
