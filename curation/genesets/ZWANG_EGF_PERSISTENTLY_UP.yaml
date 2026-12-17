@@ -1,0 +1,147 @@
+gene_set_id: MSIGDB:ZWANG_EGF_PERSISTENTLY_UP
+gene_set_name: ZWANG_EGF_PERSISTENTLY_UP
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 35
+description: >-
+  Transcripts in the persistently induced profile from 184A1 human mammary epithelial
+  cells exposed to epidermal growth factor. The first one-hour pulse was followed by
+  seven hours in growth-factor-free medium before a second pulse. The profile follows
+  sustained expression changes across the pulse time course. All 35 MSigDB source probe
+  sets match this column in Supplementary Table 2. MSigDB maps 35 source identifiers to
+  34 release symbols. The benchmark contains 35 symbols, of which 31 enter the human GOA
+  analysis. Fisher statistics use single-query Bonferroni correction over 20,984 terms.
+contexts:
+  - term:
+      id: CL:0002327
+      label: mammary gland epithelial cell
+    context_type: cell_type
+    role_note: Zwang et al. profiled the 184A1 human mammary epithelial line.
+published_analyses:
+  - reference: PMID:21596316
+    reference_title: Two phases of mitogenic signaling unveil roles for p53 and EGR1 in elimination of inconsistent growth
+      signals.
+    analysis_role: original
+    tool: DAVID
+    method: Hypergeometric enrichment of GO biological process annotations by expression profile.
+    annotation_source: GO biological process
+    membership_size: 35
+    membership_note: Original persistently induced profile comprised 35 array probe sets. Their current MSigDB mappings
+      give 34 distinct symbols.
+    correction: Benjamini-Hochberg FDR
+    significance_threshold: 0.01
+    n_significant: 7
+    significant_unit: GO biological process terms
+    data_url: https://www.ebi.ac.uk/biostudies/files/S-EPMC3100487/NIHMS293797-supplement-04.xls
+    summary: >-
+      Table 3 lists seven terms for this profile. Sterol and cholesterol synthesis underpin
+      the metabolic interpretation in Figure 3. Adjusted values below are back-transformed
+      from the log10 q values in the worksheet.
+    reported_terms:
+      - reported_label: cholesterol biosynthetic process
+        term:
+          id: GO:0006695
+          label: cholesterol biosynthetic process
+        p_adjust: 0.0006708146
+        significant: true
+        authors_stance: highlighted
+      - reported_label: sterol biosynthetic process
+        term:
+          id: GO:0016126
+          label: sterol biosynthetic process
+        p_adjust: 5.685105e-05
+        significant: true
+        authors_stance: highlighted
+associations:
+  - term:
+      id: GO:0071364
+      label: cellular response to epidermal growth factor stimulus
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_gap
+    insight: confirmatory
+    evidence:
+      - reference: PMID:21596316
+        reference_title: Two phases of mitogenic signaling unveil roles for p53 and EGR1 in elimination of inconsistent
+          growth signals.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          Figure 3 and Supplementary Figure S3L connect the persistent expression profile and
+          targeted PCR measurements to the first EGF pulse.
+    curator_note: >-
+      HMGCR and IDI1 increase after the first growth-factor pulse and remain elevated. The
+      authors confirmed both by quantitative PCR. No benchmark member carries the cellular
+      response term. EGFR is absent from both persistent arms.
+  - term:
+      id: GO:0006695
+      label: cholesterol biosynthetic process
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: mechanistic
+    evidence:
+      - reference: PMID:21596316
+        reference_title: Two phases of mitogenic signaling unveil roles for p53 and EGR1 in elimination of inconsistent
+          growth signals.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          Figure 3B follows cholesterol-pathway transcripts. Figure 3C shows that inhibiting
+          HMG-CoA reductase during the interval prevented subsequent EGF-induced proliferation.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 1.228808e-07
+      p_adjust: 0.002578531
+      overlap: 4
+      query_size: 31
+      target_size: 29
+      overlap_genes: [CYP51A1, HMGCR, IDI1, NSDHL]
+    curator_note: >-
+      HMGCR, IDI1, CYP51A1 and NSDHL carry cholesterol biosynthetic annotations. Persistent
+      induction of the synthetic machinery and the independent mevastatin result support a
+      sterol requirement for later cell-cycle entry. The assay did not directly measure
+      cholesterol production.
+  - term:
+      id: GO:0008299
+      label: isoprenoid biosynthetic process
+    aspect: biological_process
+    category: supporting_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:21596316
+        reference_title: Two phases of mitogenic signaling unveil roles for p53 and EGR1 in elimination of inconsistent
+          growth signals.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          Supplementary Figure S3L validates the induction of IDI1 and HMGCR identified by the
+          persistent-profile microarray.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.0009754802
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 31
+      target_size: 29
+      overlap_genes: [HMGCR, IDI1]
+    curator_note: >-
+      HMGCR and IDI1 link the induced transcripts to mevalonate-derived isoprenoid precursors
+      upstream of sterol synthesis. Both transcripts were followed independently by
+      quantitative PCR. The data do not resolve how precursor flux was partitioned.
