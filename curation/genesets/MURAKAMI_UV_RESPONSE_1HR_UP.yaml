@@ -12,7 +12,8 @@ description: >-
   et al. used a targeted cDNA array of 588 cancer-related genes. MSigDB identifies this
   arm by the 1-hour expression ratio above 1.2 in Table 1. Its 17 source accessions map
   to 15 release symbols. MyGeneSet adds RMRP. The GOA background used for the reported
-  Fisher statistics extends beyond the assayed panel.
+  Fisher statistics extends beyond the assayed panel. RMRP is outside the human GOA
+  background, leaving 15 genes in the Fisher query.
 contexts:
   - term:
       id: CL:0000312
@@ -25,7 +26,7 @@ associations:
       label: cellular response to UV-B
     aspect: biological_process
     category: core_process
-    confidence: high
+    confidence: medium
     specificity: broadly_expressed
     seed_source: curator_added
     recovery_status: annotation_supported
@@ -37,9 +38,8 @@ associations:
         supports: SUPPORT
         evidence_source: IN_VITRO
         explanation: >-
-          Murakami et al. report cytokeratin induction within one hour after UVB irradiation.
-          MSigDB assigns DSG1 accession X56654 and the keratin accessions to the one-hour induced
-          arm.
+          The study exposed keratinocytes to UVB and sampled expression at one hour. MSigDB
+          assigns DSG1 accession X56654 to the induced list for that time point.
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
@@ -51,9 +51,9 @@ associations:
       overlap_genes: [DSG1]
     curator_note: >-
       DSG1 carries the wavelength-specific response annotation. The exposure and one-hour
-      sampling define the response independently of that single carrier. KRT1 and KRT10 are
-      additional induced transcripts in the released arm. CDKN1A is absent from the released
-      list.
+      sampling define the response. The single annotated carrier gives a Bonferroni-adjusted
+      p value of 1. KRT1 and KRT10 are additional induced transcripts in the released arm.
+      CDKN1A is absent from the released list.
   - term:
       id: GO:0030280
       label: structural constituent of skin epidermis
@@ -73,6 +73,7 @@ associations:
         explanation: >-
           The study highlights cytokeratins among the early induced genes. The one-hour UP
           release maps M98776, M19156, X52426 and J00124 to these four keratins.
+        snippet: Various cytokeratins and transcription factors were up-regulated within 1 h post-irradiation.
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
@@ -83,8 +84,10 @@ associations:
       target_size: 63
       overlap_genes: [KRT1, KRT10, KRT13, KRT14]
     curator_note: >-
-      KRT1, KRT10, KRT13 and KRT14 encode epithelial structural keratins. Their concordant
-      induction accounts for the early cytokeratin response described by the authors.
+      KRT1, KRT10, KRT13 and KRT14 encode epithelial structural keratins. The release assigns
+      all four to induction, consistent with the abstract’s observation of an early
+      cytokeratin response. The abstract does not identify individual keratins. KRT13
+      contributes a protein annotation here without establishing skin-specific activity.
       Transcript levels do not measure epidermal barrier function.
   - term:
       id: GO:0001533
