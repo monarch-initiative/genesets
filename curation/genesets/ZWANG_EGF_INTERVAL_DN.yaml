@@ -1,0 +1,143 @@
+gene_set_id: MSIGDB:ZWANG_EGF_INTERVAL_DN
+gene_set_name: ZWANG_EGF_INTERVAL_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 251
+description: >-
+  Transcripts in the interval repressed profile from 184A1 human mammary epithelial cells
+  exposed to epidermal growth factor. The first one-hour pulse was followed by seven
+  hours in growth-factor-free medium before a second pulse. The interval profile captures
+  expression between the pulses. All 246 MSigDB source probe sets match this column in
+  Supplementary Table 2. MSigDB maps 246 source identifiers to 237 release symbols. The
+  benchmark contains 251 symbols, of which 218 enter the human GOA analysis. Fisher
+  statistics use single-query Bonferroni correction over 20,984 terms.
+contexts:
+  - term:
+      id: CL:0002327
+      label: mammary gland epithelial cell
+    context_type: cell_type
+    role_note: Zwang et al. profiled the 184A1 human mammary epithelial line.
+published_analyses:
+  - reference: PMID:21596316
+    reference_title: Two phases of mitogenic signaling unveil roles for p53 and EGR1 in elimination of inconsistent growth
+      signals.
+    analysis_role: original
+    tool: DAVID
+    method: Hypergeometric enrichment of GO biological process annotations by expression profile.
+    annotation_source: GO biological process
+    membership_size: 246
+    membership_note: Original interval repressed profile comprised 246 array probe sets. Their current MSigDB mappings give
+      237 distinct symbols.
+    correction: Benjamini-Hochberg FDR
+    significance_threshold: 0.01
+    n_significant: 0
+    significant_unit: GO biological process terms
+    data_url: https://www.ebi.ac.uk/biostudies/files/S-EPMC3100487/NIHMS293797-supplement-04.xls
+    summary: >-
+      The authors tested each profile. The Table S3 legend specifies that profiles without a
+      term below the q-value cutoff are omitted. The interval repressed profile has no column
+      in that table.
+associations:
+  - term:
+      id: GO:0071364
+      label: cellular response to epidermal growth factor stimulus
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:21596316
+        reference_title: Two phases of mitogenic signaling unveil roles for p53 and EGR1 in elimination of inconsistent
+          growth signals.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          Supplementary Table 2 assigns probe sets 8157610 (DAB2IP), 8150698 (SNAI2) and 8028652
+          (ZFP36) to interval repression.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.01401856
+      p_adjust: 1.0
+      overlap: 3
+      query_size: 218
+      target_size: 45
+      overlap_genes: [DAB2IP, SNAI2, ZFP36]
+    curator_note: >-
+      DAB2IP, SNAI2 and ZFP36 carry the cellular growth-factor response annotation and fall
+      in the interval-repressed cohort. EGFR is absent from both interval arms. The profile
+      concerns the washout period after the first pulse.
+  - term:
+      id: GO:0045944
+      label: positive regulation of transcription by RNA polymerase II
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:21596316
+        reference_title: Two phases of mitogenic signaling unveil roles for p53 and EGR1 in elimination of inconsistent
+          growth signals.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          Supplementary Table 2 places the mapped JUNB, ELF3 and CDK9 probe sets in the
+          interval-repressed column.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 2.510934e-07
+      p_adjust: 0.005268943
+      overlap: 34
+      query_size: 218
+      target_size: 1158
+      overlap_genes: [AR, ATOH7, BCL9, BMP4, CASZ1, CDK9, CEBPB, DAB2IP, EHF, ELF3, HES1, HOXA1, HOXA5, IRF1, IRF2BPL, IRX3,
+        JUNB, KAT6B, KLF10, MED28, METTL23, MRTFA, OSR1, OVOL2, PIK3R1, RPS6KA5, SOX4, SOX7, SREBF1, TFAP2C, TFCP2L1, TRERF1,
+        ZC3H12A, ZC4H2]
+    curator_note: >-
+      JUNB, ELF3 and CDK9 carry positive regulation of transcription by RNA polymerase II.
+      Declining levels of several transcriptional regulators give the profile a transcription
+      component. The data leave net polymerase activity unresolved.
+  - term:
+      id: GO:0008285
+      label: negative regulation of cell population proliferation
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:21596316
+        reference_title: Two phases of mitogenic signaling unveil roles for p53 and EGR1 in elimination of inconsistent
+          growth signals.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          The interval-repressed column in Supplementary Table 2 includes all three genes. Figure
+          5 analyzes a separately enumerated second-pulse profile.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.0006904072
+      p_adjust: 1.0
+      overlap: 16
+      query_size: 218
+      target_size: 566
+      overlap_genes: [AR, BMP4, BTG1, CEBPB, DAB2IP, DUSP10, GABBR1, HES1, ING4, IRF1, KLF10, KLF9, OVOL2, PLAAT4, SNAI2,
+        WNT9A]
+    curator_note: >-
+      BTG1, ING4 and DUSP10 carry negative regulation of proliferation. Their expression
+      declines between pulses. The separate profile selected for repression by the second
+      pulse provided the paper’s functional tests of growth restraints.
