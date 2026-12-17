@@ -1,0 +1,129 @@
+gene_set_id: MSIGDB:ZWANG_EGF_PERSISTENTLY_DN
+gene_set_name: ZWANG_EGF_PERSISTENTLY_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 63
+description: >-
+  Transcripts in the persistently repressed profile from 184A1 human mammary epithelial
+  cells exposed to epidermal growth factor. The first one-hour pulse was followed by
+  seven hours in growth-factor-free medium before a second pulse. The profile follows
+  sustained expression changes across the pulse time course. All 70 MSigDB source probe
+  sets match this column in Supplementary Table 2. MSigDB maps 70 source identifiers to
+  61 release symbols. The benchmark contains 63 symbols, of which 58 enter the human GOA
+  analysis. Fisher statistics use single-query Bonferroni correction over 20,984 terms.
+contexts:
+  - term:
+      id: CL:0002327
+      label: mammary gland epithelial cell
+    context_type: cell_type
+    role_note: Zwang et al. profiled the 184A1 human mammary epithelial line.
+published_analyses:
+  - reference: PMID:21596316
+    reference_title: Two phases of mitogenic signaling unveil roles for p53 and EGR1 in elimination of inconsistent growth
+      signals.
+    analysis_role: original
+    tool: DAVID
+    method: Hypergeometric enrichment of GO biological process annotations by expression profile.
+    annotation_source: GO biological process
+    membership_size: 70
+    membership_note: Original persistently repressed profile comprised 70 array probe sets. Their current MSigDB mappings
+      give 61 distinct symbols.
+    correction: Benjamini-Hochberg FDR
+    significance_threshold: 0.01
+    n_significant: 0
+    significant_unit: GO biological process terms
+    data_url: https://www.ebi.ac.uk/biostudies/files/S-EPMC3100487/NIHMS293797-supplement-04.xls
+    summary: >-
+      The authors tested each profile. The Table S3 legend specifies that profiles without a
+      term below the q-value cutoff are omitted. The persistently repressed profile has no
+      column in that table.
+associations:
+  - term:
+      id: GO:0071364
+      label: cellular response to epidermal growth factor stimulus
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_gap
+    insight: confirmatory
+    evidence:
+      - reference: PMID:21596316
+        reference_title: Two phases of mitogenic signaling unveil roles for p53 and EGR1 in elimination of inconsistent
+          growth signals.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          Supplementary Table 2 assigns probe sets 7949746 (POLD4) and 7952436 (ESAM) to the
+          persistently repressed profile in EGF-pulsed cells.
+    curator_note: >-
+      POLD4 and ESAM are sustained transcript-level respondents in the growth-factor
+      experiment. Neither carries the cellular response annotation, and there are no other
+      annotated carriers in this profile. EGFR is absent from both persistent arms.
+  - term:
+      id: GO:0006260
+      label: DNA replication
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    evidence:
+      - reference: PMID:21596316
+        reference_title: Two phases of mitogenic signaling unveil roles for p53 and EGR1 in elimination of inconsistent
+          growth signals.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          Supplementary Table 2 places probe sets 7949746 and 8099860 in persistent repression.
+          Figure 1 measures DNA synthesis in the two-pulse condition.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.1311446
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 58
+      target_size: 211
+      overlap_genes: [POLD4, RFC1]
+    curator_note: >-
+      POLD4 and RFC1 encode components of the replication machinery. Their simultaneous
+      repression is limited evidence for a replication-related transcript component. The
+      source experiment detected subsequent entry into S phase.
+  - term:
+      id: GO:0008033
+      label: tRNA processing
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    evidence:
+      - reference: PMID:21596316
+        reference_title: Two phases of mitogenic signaling unveil roles for p53 and EGR1 in elimination of inconsistent
+          growth signals.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          The persistently repressed profile in Supplementary Table 2 contains the probe sets
+          mapped to all four members.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.0006338861
+      p_adjust: 1.0
+      overlap: 4
+      query_size: 58
+      target_size: 131
+      overlap_genes: [DALRD3, FARS2, RPP25L, TRPT1]
+    curator_note: >-
+      DALRD3, FARS2, RPP25L and TRPT1 carry the tRNA processing annotation. Their persistent
+      repression identifies a small RNA-processing component. The array did not assay
+      substrate modification or maturation.
