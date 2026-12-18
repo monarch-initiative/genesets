@@ -30,7 +30,7 @@ associations:
       label: response to glucocorticoid
     aspect: biological_process
     category: core_process
-    confidence: high
+    confidence: medium
     specificity: broadly_expressed
     seed_source: curator_added
     recovery_status: annotation_supported
@@ -40,10 +40,12 @@ associations:
         reference_title: Gene expression shift towards normal B cells, decreased proliferative capacity and
           distinct surface receptors characterize leukemic blasts persisting during induction therapy in
           childhood acute lymphoblastic leukemia.
-        supports: SUPPORT
-        evidence_source: IN_VITRO
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
         explanation: >-
-          The authors compared paired diagnostic and residual blast samples during prednisone-based induction.
+          Table S3 gives the two KLF9 ratios and Figure S1 addresses TXNIP. The study establishes the clinical
+          exposure and measured expression changes. It cannot attribute either transcript change specifically
+          to prednisone.
         snippet: persisting after 1 week of induction glucocorticoid therapy
     enrichment_stats:
       method: fisher
@@ -56,9 +58,9 @@ associations:
       overlap_genes: [AREG, KLF9]
     curator_note: >-
       KLF9 and AREG carry this response annotation. Two KLF9 probes rose 1.88- and 1.55-fold on day 8. TXNIP
-      also increased on the array and by quantitative PCR. NR3C1 is absent from the induced list. The measurements
-      describe blasts that persisted through induction and cannot distinguish drug-induced changes from selection
-      of a pre-existing state.
+      is a released member and also increased by quantitative PCR. It lacks the glucocorticoid-response annotation.
+      NR3C1 is absent from the induced list. The measurements describe blasts that persisted through induction
+      and cannot distinguish drug-induced changes from selection of a pre-existing state.
   - term:
       id: GO:0030183
       label: B cell differentiation
@@ -75,7 +77,7 @@ associations:
           distinct surface receptors characterize leukemic blasts persisting during induction therapy in
           childhood acute lymphoblastic leukemia.
         supports: SUPPORT
-        evidence_source: IN_VITRO
+        evidence_source: HUMAN_CLINICAL
         explanation: >-
           The authors compared the residual blasts with normal B cells and validated the phenotypic shift
           by flow cytometry.
@@ -103,6 +105,16 @@ associations:
     seed_source: curator_added
     recovery_status: annotation_supported
     insight: confirmatory
+    evidence:
+      - reference: PMID:17330098
+        reference_title: Gene expression shift towards normal B cells, decreased proliferative capacity and
+          distinct surface receptors characterize leukemic blasts persisting during induction therapy in
+          childhood acute lymphoblastic leukemia.
+        supports: SUPPORT
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Table S3 gives the ITGAM probe ratio. Independent flow cytometry confirmed increased surface expression
+          of its protein.
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
@@ -125,6 +137,16 @@ associations:
     seed_source: curator_added
     recovery_status: annotation_supported
     insight: confirmatory
+    evidence:
+      - reference: PMID:17330098
+        reference_title: Gene expression shift towards normal B cells, decreased proliferative capacity and
+          distinct surface receptors characterize leukemic blasts persisting during induction therapy in
+          childhood acute lymphoblastic leukemia.
+        supports: SUPPORT
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Table S3 gives the IFNGR1 probe ratio, and the authors confirmed the receptor increase at the protein
+          level in a separate cohort.
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
@@ -158,8 +180,9 @@ associations:
       target_size: 53
       overlap_genes: [MNDA, MS4A1, PTPRC]
     curator_note: >-
-      MS4A1, PTPRC and MNDA carry the receptor signaling annotation. They provide a signaling component of
-      the more mature expression pattern. Transcript abundance alone cannot establish B cell receptor activation.
+      MS4A1, PTPRC and MNDA carry the receptor signaling annotation. MNDA has a direct annotation to this
+      term in the pinned GOA. These transcripts accompany the more mature expression pattern. Transcript
+      abundance alone cannot establish B cell receptor activation.
 published_analyses:
   - reference: PMID:17330098
     reference_title: Gene expression shift towards normal B cells, decreased proliferative capacity and distinct
@@ -169,8 +192,8 @@ published_analyses:
     method: Assign GO groups to differentially expressed probes from the paired day-8 and diagnostic comparison.
     data_url: https://static-content.springer.com/esm/art%3A10.1038%2Fsj.leu.2404613/MediaObjects/41375_2007_BF2404613_MOESM30_ESM.doc
     summary: Table S3 marks 50 of the 523 probes as cell cycle, including 6 increased and 44 decreased probes.
-      The FDR below 0.05 in the table refers to differential expression of probes. It does not give a pathway
-      P value.
+      Most of the cell-cycle signal thus belongs to the decreased arm. The FDR below 0.05 in the table refers
+      to differential expression of probes. It does not give a pathway P value.
     annotation_source: GO group codes in the Table S3 footnote.
     membership_note: The authors classified both arms of the 523-probe signature together. Multiple probes
       can represent one gene.
@@ -190,8 +213,9 @@ published_analyses:
     summary: Table SIII reports ES .480765, NES 1.598618, nominal P .05697446, FDR .14726898 and family-wise
       P .99.
     tool: GSEA
-    membership_note: The historical result tested 75 genes. The current release maps to 77 symbols and the
-      benchmark query has 80. The published row omits individual gene identifiers.
+    membership_note: The reported GSEA SIZE is 75 after restriction to genes represented in that dataset.
+      The current release maps to 77 symbols and the benchmark query has 80. The published row omits individual
+      gene identifiers.
     membership_size: 75
   - reference: PMID:31432181
     reference_title: Clinical significance and prospective molecular mechanism of C‑C motif chemokine receptors
@@ -201,8 +225,9 @@ published_analyses:
     data_url: https://www.spandidos-publications.com/358/downloadSupplementary
     summary: Table SV reports ES .510146, NES 1.655613, nominal P .02994, FDR .130559 and family-wise P .975.
     tool: GSEA
-    membership_note: The historical result tested 75 genes. The current release maps to 77 symbols and the
-      benchmark query has 80. The published row omits individual gene identifiers.
+    membership_note: The reported GSEA SIZE is 75 after restriction to genes represented in that dataset.
+      The current release maps to 77 symbols and the benchmark query has 80. The published row omits individual
+      gene identifiers.
     membership_size: 75
   - reference: PMID:31432181
     reference_title: Clinical significance and prospective molecular mechanism of C‑C motif chemokine receptors
@@ -213,8 +238,9 @@ published_analyses:
     summary: Table SVII reports ES .452968, NES 1.464793, nominal P .108481, FDR .351484 and family-wise
       P 1.
     tool: GSEA
-    membership_note: The historical result tested 75 genes. The current release maps to 77 symbols and the
-      benchmark query has 80. The published row omits individual gene identifiers.
+    membership_note: The reported GSEA SIZE is 75 after restriction to genes represented in that dataset.
+      The current release maps to 77 symbols and the benchmark query has 80. The published row omits individual
+      gene identifiers.
     membership_size: 75
   - reference: PMID:31115549
     reference_title: Investigation of the clinical significance and prospective molecular mechanisms of cystatin
@@ -225,6 +251,7 @@ published_analyses:
     summary: Table SII reports ES .5765492, NES 1.5711837, nominal P .009578544, FDR .08425171 and family-wise
       P 1.
     tool: GSEA
-    membership_note: The historical result tested 70 genes. The current release maps to 77 symbols and the
-      benchmark query has 80. The published row omits individual gene identifiers.
+    membership_note: The reported GSEA SIZE is 70 after restriction to genes represented in that dataset.
+      The current release maps to 77 symbols and the benchmark query has 80. The published row omits individual
+      gene identifiers.
     membership_size: 70
