@@ -29,8 +29,8 @@ associations:
       id: GO:0051384
       label: response to glucocorticoid
     aspect: biological_process
-    category: core_process
-    confidence: high
+    category: supporting_process
+    confidence: medium
     specificity: broadly_expressed
     seed_source: curator_added
     recovery_status: annotation_supported
@@ -40,10 +40,11 @@ associations:
         reference_title: Gene expression shift towards normal B cells, decreased proliferative capacity and
           distinct surface receptors characterize leukemic blasts persisting during induction therapy in
           childhood acute lymphoblastic leukemia.
-        supports: SUPPORT
-        evidence_source: IN_VITRO
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
         explanation: >-
-          The study compared paired diagnostic and residual blasts after the prednisone-based induction prephase.
+          The study establishes the treatment exposure and the paired expression contrast. It did not isolate
+          a glucocorticoid-specific mechanism in these four transcripts.
         snippet: persisting after 1 week of induction glucocorticoid therapy
     enrichment_stats:
       method: fisher
@@ -56,7 +57,9 @@ associations:
       overlap_genes: [FOS, FOSB, IGFBP7, PCNA]
     curator_note: >-
       FOS, FOSB, IGFBP7 and PCNA carry the glucocorticoid response annotation. PCNA fell to 0.57 of diagnostic
-      expression. KLF9 is absent from this arm and appears among the increased transcripts. These are changes
+      expression. These four annotated members support a limited glucocorticoid-response component within
+      a broader decrease in cycling. They have other roles and do not establish a coordinated steroid-specific
+      program. KLF9 is absent from this arm and appears among the increased transcripts. These are changes
       in the blasts persisting after treatment. Direct receptor regulation of these genes was not tested.
   - term:
       id: GO:0000278
@@ -74,7 +77,7 @@ associations:
           distinct surface receptors characterize leukemic blasts persisting during induction therapy in
           childhood acute lymphoblastic leukemia.
         supports: SUPPORT
-        evidence_source: IN_VITRO
+        evidence_source: HUMAN_CLINICAL
         explanation: >-
           Independent patient samples supported the reduction in cycling inferred from the paired transcript
           profiles.
@@ -124,7 +127,7 @@ associations:
       label: pre-B cell receptor complex
     aspect: cellular_component
     category: core_component
-    confidence: high
+    confidence: medium
     specificity: cell_type_specific
     seed_source: curator_added
     recovery_status: annotation_gap
@@ -135,7 +138,7 @@ associations:
           distinct surface receptors characterize leukemic blasts persisting during induction therapy in
           childhood acute lymphoblastic leukemia.
         supports: NEUTRAL
-        evidence_source: IN_VITRO
+        evidence_source: HUMAN_CLINICAL
         explanation: >-
           The study linked the residual blast expression profile to B cell maturation. The two surrogate
           light-chain probe sets in Table S3 ground the more specific receptor-complex interpretation.
@@ -154,6 +157,16 @@ associations:
     seed_source: curator_added
     recovery_status: annotation_supported
     insight: confirmatory
+    evidence:
+      - reference: PMID:17330098
+        reference_title: Gene expression shift towards normal B cells, decreased proliferative capacity and
+          distinct surface receptors characterize leukemic blasts persisting during induction therapy in
+          childhood acute lymphoblastic leukemia.
+        supports: SUPPORT
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          The authors compared residual blasts with normal B cells and reported a shift toward a more mature
+          phenotype. Table S3 documents the decreases in the precursor markers.
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
@@ -164,9 +177,9 @@ associations:
       target_size: 93
       overlap_genes: [BLNK, SMC2]
     curator_note: >-
-      BLNK and SMC2 carry this broad differentiation annotation. DNTT, IGLL1, VPREB1 and CD34 also decrease
-      and mark loss of precursor features. The down arm captures declining expression of precursor proteins
-      during the shift toward mature B cells.
+      BLNK and SMC2 both have direct annotations to B cell differentiation. BLNK is a signaling adaptor in
+      developing B cells. SMC2 also participates in mitosis and gives little lineage specificity. Lower IGLL1,
+      VPREB1, DNTT and CD34 expression independently supports loss of precursor features.
 published_analyses:
   - reference: PMID:17330098
     reference_title: Gene expression shift towards normal B cells, decreased proliferative capacity and distinct
@@ -176,8 +189,8 @@ published_analyses:
     method: Assign GO groups to differentially expressed probes from the paired day-8 and diagnostic comparison.
     data_url: https://static-content.springer.com/esm/art%3A10.1038%2Fsj.leu.2404613/MediaObjects/41375_2007_BF2404613_MOESM30_ESM.doc
     summary: Table S3 marks 50 of the 523 probes as cell cycle, including 6 increased and 44 decreased probes.
-      The FDR below 0.05 in the table refers to differential expression of probes. It does not give a pathway
-      P value.
+      Most of the cell-cycle signal thus belongs to the decreased arm. The FDR below 0.05 in the table refers
+      to differential expression of probes. It does not give a pathway P value.
     annotation_source: GO group codes in the Table S3 footnote.
     membership_note: The authors classified both arms of the 523-probe signature together. Multiple probes
       can represent one gene.
@@ -193,10 +206,12 @@ published_analyses:
     analysis_role: reanalysis
     method: Compare EZH2-overexpressing RPMI8226 myeloma cells with empty-vector controls by RNA sequencing.
     data_url: https://doi.org/10.1158/1078-0432.22462328.v1
-    summary: Supplementary Table S5 reports NES 2.30. Nominal P and FDR are both printed as zero.
+    summary: Supplementary Table S5 reports enrichment in the EZH2-overexpressing group, NES 2.30. Nominal
+      P and FDR are both printed as zero.
     tool: GSEA
-    membership_note: The historical result tested 350 genes. The current release maps to 362 symbols and
-      the benchmark query has 394. The published row omits individual gene identifiers.
+    membership_note: The reported GSEA SIZE is 350 after restriction to genes represented in that dataset.
+      The current release maps to 362 symbols and the benchmark query has 394. The published row omits individual
+      gene identifiers.
     significance_threshold: 0.01
     membership_size: 350
   - reference: PMID:27899802
@@ -255,9 +270,11 @@ published_analyses:
     method: Analyze C2 signatures in wild-type mouse dorsolateral prostate after global Ghr deletion versus
       control.
     data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9974633/#T2
-    summary: Table 2 reports log2 fold change 1.375625626 and corrected P 0.0002692.
+    summary: Table 2 reports a higher signature score in Ghr-deleted prostate relative to controls (log2
+      fold change 1.375625626, corrected P 0.0002692).
     tool: Gene set enrichment analysis
-    membership_note: The published result identifies the signature without listing every tested gene.
+    membership_note: The authors applied the human C2 set to mouse expression. The publication does not specify
+      the ortholog mapping or the tested mouse genes for this row.
   - reference: PMID:36289552
     reference_title: Altered acetyl-CoA metabolism presents a new potential immunotherapy target in the obese
       lung microenvironment.
