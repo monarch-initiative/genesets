@@ -26,7 +26,7 @@ associations:
       label: cellular response to amino acid starvation
     aspect: biological_process
     category: core_process
-    confidence: high
+    confidence: medium
     specificity: broadly_expressed
     seed_source: curator_added
     recovery_status: annotation_supported
@@ -35,11 +35,11 @@ associations:
       - reference: PMID:16908595
         reference_title: Mitotic arrest, apoptosis, and sensitization to chemotherapy of melanomas by methionine
           deprivation stress.
-        supports: SUPPORT
+        supports: NEUTRAL
         evidence_source: IN_VITRO
         explanation: >-
-          Table S1 gives the culture conditions, control and signed array measurements. The abstract identifies
-          methionine deprivation as the stress.
+          The abstract names the exposure. Table S1 gives the transcript measurements. The study does not
+          test whether these two genes mediate the response.
         snippet: Methionine deprivation stress (MDS)
     enrichment_stats:
       method: fisher
@@ -52,7 +52,9 @@ associations:
       overlap_genes: [CDKN1A, FAS]
     curator_note: >-
       CDKN1A and FAS are the two annotated carriers. Their treated/control expression ratios at 96 hours
-      were 14.88 and 11.10 in Table S1. Methionine withdrawal defines the response.
+      were 14.88 and 11.10 in Table S1. Methionine withdrawal defines the response. The core judgment follows
+      from the experimental comparison. The two carriers provide limited evidence for a broader amino acid
+      starvation program. ATF4 is absent from the query. ASNS is absent as well.
   - term:
       id: GO:0071265
       label: L-methionine biosynthetic process
@@ -67,10 +69,11 @@ associations:
       - reference: PMID:16908595
         reference_title: Mitotic arrest, apoptosis, and sensitization to chemotherapy of melanomas by methionine
           deprivation stress.
-        supports: SUPPORT
+        supports: NEUTRAL
         evidence_source: IN_VITRO
         explanation: >-
-          Table S1 identifies the homocysteine-supplemented medium and includes probes for both enzymes.
+          Table S1 records increased BHMT and MTR transcripts in medium supplemented with homocysteine thiolactone.
+          The authors did not measure remethylation flux.
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
@@ -149,7 +152,9 @@ associations:
     curator_note: >-
       LUM and MMP2 encode a matrix proteoglycan and a matrix-remodeling enzyme. Both increased strongly
       by 96 hours. TGFB2 is the third annotated carrier. DCN and BGN also increased in the release. The
-      surviving cells express matrix-associated genes, although matrix deposition was not measured.
+      surviving cells express matrix-associated genes, although matrix deposition was not measured. BGN
+      and DCN lack the propagated annotation in this GOA release. The judgment rests on the members even
+      though the adjusted P is 1.
   - term:
       id: GO:0008285
       label: negative regulation of cell population proliferation
@@ -181,8 +186,41 @@ associations:
         IGFBP6, IGFBP7, IL1A, IL6, IL6ST, IRF6, PTEN, SMAD7, TGFB2, TP53, WNT5A]
     curator_note: >-
       CDKN1A and CDKN1B increased, with ratios of 14.88 and 2.98. BTG2 and BTG3 also carry the annotation.
-      These changes support the reported arrest even though individual cyclins do not all move together.
-      AURKB is absent from this induced arm.
+      These changes support the reported arrest. AURKB is absent from this induced arm. CDKN1C is absent
+      from this arm. The quotation summarizes the study across melanoma models.
+  - term:
+      id: GO:0045930
+      label: negative regulation of mitotic cell cycle
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:16908595
+        reference_title: Mitotic arrest, apoptosis, and sensitization to chemotherapy of melanomas by methionine
+          deprivation stress.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          The source connects the increase in cell-cycle inhibitors to loss of mitosis. Table S1 quantifies
+          the early changes in MeWo cells.
+        snippet: up-regulation of CDKN1A, CDKN1B, and CDKN1C
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.0001874404
+      p_adjust: 1.0
+      overlap: 7
+      query_size: 122
+      target_size: 188
+      overlap_genes: [BRCA1, BTG3, CDKN1A, CDKN1B, PTEN, TP53, WEE1]
+    curator_note: >-
+      CDKN1A and CDKN1B increased by 14.88 and 2.98 fold. Both encode cell-cycle inhibitors. BTG3 and WEE1
+      are also present and annotated. The source reports loss of mitotic activity alongside increased inhibitor
+      expression. These observations support a mitotic arrest response.
 published_analyses:
   - reference: PMID:38302417
     reference_title: Salmonella-mediated methionine deprivation drives immune activation and enhances immune
