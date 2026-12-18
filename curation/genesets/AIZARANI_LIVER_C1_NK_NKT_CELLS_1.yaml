@@ -12,17 +12,27 @@ description: >-
   cells in the combined NK and NKT compartment in the GEO partition. Supplementary Table
   1 reports genes with unadjusted P below 0.01. MSigDB retains markers with mean expression
   more than twice that of cells outside the cluster. Of 165 distributed symbols, 153 literally
-  match source genes above that cutoff and 163 distributed symbols map to human GOA. The
-  largest sample prefix accounts for 213 of 1037 cells. The authors identify C1 as a CD8A-positive
-  NKT population. CCL5 leads the marker list, alongside TRGC1, NKG7 and GNLY. The Results
-  and Extended Data Fig. 6 differ on CD56 expression in C1. NCAM1 is absent from the distributed
-  list, so the CD56 assignment remains open. Receptor transcripts do not establish clonality
-  or an invariant NKT subtype.
+  match source genes above that cutoff and 163 distributed symbols map to human GOA. Of
+  the 1,037 cells, 213 have the Mixed315 prefix and 132 have CD45pos315. These prefixes
+  identify donor and preparation groups. Pooled marker ranks leave donor-level reproducibility
+  unresolved. The authors identify C1 as a CD8A-positive NKT population. CCL5 leads the
+  marker list, alongside TRGC1, NKG7 and GNLY. The Results describe C1 as CD56-positive,
+  whereas the Extended Data Fig. 6 legend describes it as CD56-negative. NCAM1 is absent
+  from the distributed list, so the CD56 assignment remains open. Receptor transcripts
+  do not establish clonality or an invariant NKT subtype.
 contexts:
   - term:
       id: CL:0000084
       label: T cell
     context_type: cell_type
+    role_note: The authors identify C1 as CD8A-positive NKT cells. The study did not establish
+      receptor ligand specificity.
+  - term:
+      id: CL:0000623
+      label: natural killer cell
+    context_type: cell_type
+    role_note: The authors grouped NK and NKT cells in one liver atlas compartment. C1
+      is the NKT population within it.
   - term:
       id: UBERON:0002107
       label: liver
@@ -42,12 +52,13 @@ associations:
       - reference: PMID:31292543
         reference_title: A Human Liver Cell Atlas reveals Heterogeneity and Epithelial
           Progenitors
-        supports: NEUTRAL
+        supports: SUPPORT
         evidence_source: HUMAN_CLINICAL
+        snippet: receptor components exemplified by CD3D
         explanation: >-
-          The Results and Extended Data Fig. 6 agree on the CD8A-positive NKT assignment.
-          The figure shows receptor-component expression and associates CCL5 with C1. It
-          gives a different CD56 assignment from the Results.
+          Extended Data Fig. 6 identifies CD3D as a T cell receptor component expressed
+          by C1 and C3. CD3D is a positive marker on the C1 worksheet and a GOA carrier
+          for this complex.
     curator_note: >-
       TRGC1, TRBC2 and CD3E are positive source markers with this annotation. Human GOA
       assigns 10 of 163 mapped members to this term or a descendant (26 background genes).
@@ -83,7 +94,23 @@ associations:
       NKG7, KLRK1 and PRF1 are positive source markers with this annotation. Human GOA
       assigns 11 of 163 mapped members to this term or a descendant (63 background genes).
       The granule and activating-receptor genes support a cytotoxic lymphocyte program
-      shared by several lineages.
+      shared by several lineages. NKG7 and KLRK1 carry GO:0042267 directly, which propagates
+      to this term. PRF1 carries GO:0001909 directly.
+  - term:
+      id: GO:0042267
+      label: natural killer cell mediated cytotoxicity
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      NKG7, KLRK1 and GZMB are positive source markers with this annotation. Human GOA
+      assigns 9 of 163 mapped members to this term or a descendant (35 background genes).
+      These genes support a cytotoxic program shared with NK cells in the atlas. The study
+      did not assay killing by C1 cells.
   - term:
       id: GO:0008009
       label: chemokine activity
@@ -99,3 +126,24 @@ associations:
       mapped members to this term or a descendant (51 background genes). The authors highlight
       this chemokine in C1. One annotated member supports the molecular function despite
       the small carrier count.
+    evidence:
+      - reference: PMID:31292543
+        reference_title: A Human Liver Cell Atlas reveals Heterogeneity and Epithelial
+          Progenitors
+        supports: SUPPORT
+        evidence_source: HUMAN_CLINICAL
+        snippet: CD56- CD8A+ NKT cells, which upregulate CCL5
+        explanation: >-
+          The Extended Data Fig. 6 legend identifies CCL5 expression in C1 and describes
+          those cells as CD56-negative.
+      - reference: PMID:31292543
+        reference_title: A Human Liver Cell Atlas reveals Heterogeneity and Epithelial
+          Progenitors
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        snippet: CD56+ (cluster 1) CD8A+ NKT cells, expressing different combinations of
+          chemokine ligands
+        explanation: >-
+          The Results describe variation in chemokine expression across the compartment
+          and call C1 CD56-positive. They do not identify a ligand specific to C1 in this
+          passage.
