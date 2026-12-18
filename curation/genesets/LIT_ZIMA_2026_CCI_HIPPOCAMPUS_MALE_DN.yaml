@@ -1,0 +1,172 @@
+gene_set_id: LIT:ZIMA_2026_CCI_HIPPOCAMPUS_MALE_DN
+gene_set_name: ZIMA_2026_CCI_HIPPOCAMPUS_MALE_DN
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:10090
+  label: Mus musculus
+direction: DN
+series: SERIES:ZIMA_2026_CCI_HIPPOCAMPUS
+series_role: male_down
+n_genes: 3238
+description: >-
+  Genes lower in the ipsilateral hippocampus of male mice 5 days after
+  controlled cortical impact than in male sham mice, from Zima et al.
+  (Neurotrauma Rep 2026, PMID:43048324,
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC13775236/), a study of sex
+  differences in the hippocampal response to brain injury.
+  MEMBERSHIP: Supplemental Table 2, the male injured versus sham DESeq2
+  contrast, adjusted p below 0.05 and log2 fold change below -0.5
+  (3,238 genes after dropping two blank rows; symbols as published).
+  DESIGN: three mice per group. The authors' headline sex difference is
+  this list: 3,238 genes down in males against 114 in females.
+  FLAWS: three. First, the size of the change is implausible for a
+  regulated response in bulk tissue: the median fall is 5.6-fold, with
+  Snap25 12-fold, Map2 9-fold and Syt1 5-fold lower, so the list is
+  mostly loss of neuronal transcripts, from neuron death near the
+  contusion or from how much hippocampus each dissection captured.
+  Second, the sex difference is not tested: the authors' own direct
+  comparison of injured males with injured females finds 68 genes and
+  none of these neuronal genes, and Snap25 is also 4-fold lower in
+  injured females, so the male-only list reflects thresholding and
+  variance rather than a different biology. Third, GO used every
+  annotated mouse gene as the universe; against that background any
+  sample of brain-expressed genes enriches for synapse and dendrite
+  terms, so the fold enrichments here overstate the specificity.
+  INTERPRETATION: a useful benchmark for neuronal-content loss. A method
+  should report synapse terms, but the authors' reading of synaptic
+  reorganization and dendrite development as a male-specific injury
+  programme is not supported.
+contexts:
+- term:
+    id: UBERON:0002421
+    label: hippocampal formation
+  context_type: anatomical_structure
+  role_note: >-
+    Ipsilateral hippocampus dissected 5 days after injury, bulk RNA-seq,
+    adult C57BL/6 mice.
+- term:
+    id: MONDO:0858950
+    label: traumatic brain injury
+  context_type: disease
+  role_note: >-
+    Moderate to severe controlled cortical impact over the parietal
+    cortex, compared with sham craniotomy.
+associations:
+- term:
+    id: GO:0045202
+    label: synapse
+  seed_source: curator_added
+  aspect: cellular_component
+  category: core_component
+  confidence: medium
+  specificity: cell_type_specific
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: >-
+    The plainest summary of the list: 596 carriers, 2.0-fold over all
+    annotated mouse genes, p 3e-74. Snap25, Syt1, Grin2b, Nrxn1, Ank3
+    and Map2 are among them. Against an expressed-in-hippocampus
+    universe the fold would be smaller; the authors did not use one.
+- term:
+    id: GO:0050807
+    label: regulation of synapse organization
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: supporting_process
+  confidence: low
+  specificity: cell_type_specific
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: >-
+    The authors' second male down term (152 of 2,957). 157 carriers,
+    2.7-fold, p 1e-33. The genes are neuronal, but their 5 to 10-fold
+    fall points to fewer neurons in the sample rather than regulated
+    synaptic reorganization.
+  evidence:
+  - reference: PMID:43048324
+    reference_title: Hippocampal transcriptomic response to experimental traumatic brain injury in male and female mice.
+    supports: SUPPORT
+    evidence_source: MODEL_ORGANISM
+    snippet: Genes exhibiting downregulated expression in male mice were associated with dendritic development and synaptic reorganization GO terms
+    explanation: The abstract's reading of this list.
+- term:
+    id: GO:0016358
+    label: dendrite development
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  specificity: cell_type_specific
+  recovery_status: annotation_supported
+  curator_note: >-
+    The authors' top male down term with 135 genes. Counting only is_a
+    and part_of children, 64 carriers remain (Map2, Dcx, Bdnf, Reln,
+    Dab1, Mecp2 and others), 2.8-fold, p 2e-15. These are neuronal
+    markers; a developmental process in adult hippocampus 5 days after
+    injury is a reading of the term name, not of the data.
+- term:
+    id: GO:0016887
+    label: ATP hydrolysis activity
+  seed_source: enrichment_recovered
+  aspect: molecular_function
+  category: nonspecific
+  confidence: medium
+  specificity: ubiquitous
+  recovery_status: annotation_supported
+  artifact_cause: multifunctional_gene_bias
+  curator_note: >-
+    The authors' top male down molecular function (133 of 2,946). 143
+    carriers, 2.3-fold, p 1e-23: ABC transporters, P-type ATPases,
+    chromatin remodellers (Chd1, Chd2, Chd4, Chd6 to Chd9, Atrx) and helicases. A grab bag
+    of large multi-domain proteins with no shared biology; long
+    transcripts like these are also the first to fall when RNA quality
+    or neuronal content drops.
+published_analyses:
+- reference: PMID:43048324
+  reference_title: Hippocampal transcriptomic response to experimental traumatic brain injury in male and female mice.
+  analysis_role: original
+  tool: clusterProfiler enrichGO
+  method: >-
+    Over-representation of GO biological process and molecular function
+    terms in the male down genes, with the package default universe of
+    all annotated mouse genes; top 10 terms in figures, top 20 in
+    Supplemental Tables 5 and 6.
+  annotation_source: org.Mm.eg.db
+  membership_size: 2957
+  membership_note: >-
+    2,957 of the 3,238 down genes mapped for biological process (2,946
+    for molecular function); the universe was 25,730 genes for
+    biological process and 23,909 for molecular function.
+  correction: Benjamini-Hochberg
+  significance_threshold: 0.05
+  data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13775236/
+  summary: >-
+    Dendrite development, regulation of synapse organization, regulation
+    of synapse structure or activity, postsynapse organization; ATP
+    hydrolysis activity, protein serine kinase activity, GTPase binding.
+  snippet: Differentially expressed genes were selected using an adjusted p value < 0.05 and absolute log2(fold change) > 0.5 as the inputs for GO analysis.
+  reported_terms:
+  - reported_id: GO:0016358
+    reported_label: dendrite development
+    term:
+      id: GO:0016358
+      label: dendrite development
+    p_adjust: 1.6e-38
+    significant: true
+    authors_stance: highlighted
+  - reported_id: GO:0050807
+    reported_label: regulation of synapse organization
+    term:
+      id: GO:0050807
+      label: regulation of synapse organization
+    p_adjust: 8.3e-38
+    significant: true
+    authors_stance: highlighted
+  - reported_id: GO:0016887
+    reported_label: ATP hydrolysis activity
+    term:
+      id: GO:0016887
+      label: ATP hydrolysis activity
+    p_adjust: 3.4e-26
+    significant: true
+    authors_stance: reported

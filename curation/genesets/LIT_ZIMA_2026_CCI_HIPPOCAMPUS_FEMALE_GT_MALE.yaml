@@ -1,0 +1,178 @@
+gene_set_id: LIT:ZIMA_2026_CCI_HIPPOCAMPUS_FEMALE_GT_MALE
+gene_set_name: ZIMA_2026_CCI_HIPPOCAMPUS_FEMALE_GT_MALE
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:10090
+  label: Mus musculus
+direction: UP
+series: SERIES:ZIMA_2026_CCI_HIPPOCAMPUS
+series_role: female_higher_after_injury
+n_genes: 63
+description: >-
+  Genes higher in the injured hippocampus of female mice than in the
+  injured hippocampus of male mice, 5 days after controlled cortical
+  impact, from Zima et al. (Neurotrauma Rep 2026, PMID:43048324,
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC13775236/), a study testing
+  whether the hippocampal response to brain injury differs by sex.
+  MEMBERSHIP: Supplemental Table 7, the injured male versus injured
+  female DESeq2 contrast (68 genes); the 63 with higher expression in
+  females (negative log2 fold change in the table, where Xist is
+  negative and Ddx3y positive). The five higher in males (Ddx3y, Fosb,
+  Nr4a1, Kcnf1 and an unannotated gene model) are left out.
+  DESIGN: three mice per group. This is the one analysis in the paper
+  that compares the sexes directly, and the authors call it
+  exploratory.
+  FLAWS: it compares injured animals only, so baseline sex differences
+  are not subtracted; the factorial model's interaction test, which
+  would do that, found three genes. The list carries trivial sex
+  chromosome genes (Xist) and two unannotated gene models (Gm21586,
+  Gm21541) with log2 fold changes of 23 and 27, which come from zero
+  counts in one sex. GO used every annotated mouse gene as the
+  universe.
+  INTERPRETATION: the clearest sex difference in the study, and not the
+  one in its abstract. Injured females show a stronger type I
+  interferon response (Irf7, Isg15, Oas1a, Oas3, Cxcl10, Usp18), more
+  MHC class I antigen presentation, and more cell proliferation (Cdk1,
+  Plk1, Aurka, Foxm1, Cdc20). Neither the neuronal genes of the large
+  male down list nor any matrix gene appears here.
+contexts:
+- term:
+    id: UBERON:0002421
+    label: hippocampal formation
+  context_type: anatomical_structure
+  role_note: >-
+    Ipsilateral hippocampus dissected 5 days after injury, bulk RNA-seq,
+    adult C57BL/6 mice.
+- term:
+    id: MONDO:0858950
+    label: traumatic brain injury
+  context_type: disease
+  role_note: >-
+    Moderate to severe controlled cortical impact over the parietal
+    cortex, compared with sham craniotomy.
+associations:
+- term:
+    id: GO:0034340
+    label: response to type I interferon
+  seed_source: curator_added
+  aspect: biological_process
+  category: core_process
+  confidence: high
+  specificity: broadly_expressed
+  recovery_status: annotation_supported
+  insight: mechanistic
+  curator_note: >-
+    Not named by the authors, who report only the broad response to
+    biotic stimulus. Six carriers (Irf7, Isg15, Oas1a, Oas3, Oasl1,
+    Ifitm3), 28-fold over all annotated mouse genes, p 7e-8, with Usp18,
+    Rtp4, Zbp1 and Cxcl10 also in the list. In the per-sex lists Irf7
+    rises about 9-fold in females and 2-fold in males. A stronger
+    interferon response in females fits what is known of sex differences
+    in innate immunity.
+- term:
+    id: GO:0019882
+    label: antigen processing and presentation
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: core_process
+  confidence: high
+  specificity: lineage_shared
+  recovery_status: annotation_supported
+  insight: mechanistic
+  curator_note: >-
+    Reported by the authors. Eleven carriers (H2-D1, H2-K1, H2-Q7, Tap1,
+    Psmb8, Psmb9, Fcgr1, Fcer1g, Ifi30, Slc11a1, Unc93b1), 34-fold, p
+    2e-14. Mostly the MHC class I pathway, which interferon induces, so
+    this and the term above are one programme.
+  evidence:
+  - reference: PMID:43048324
+    reference_title: Hippocampal transcriptomic response to experimental traumatic brain injury in male and female mice.
+    supports: SUPPORT
+    evidence_source: MODEL_ORGANISM
+    snippet: These genes were primarily more upregulated (or less downregulated) after injury in females than in males and showed enrichment for BP terms including response to biotic stimulus (GO:0009607) and antigen processing and presentation (GO:0019882)
+    explanation: The authors' summary of the direct comparison.
+- term:
+    id: GO:0000278
+    label: mitotic cell cycle
+  seed_source: curator_added
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  recovery_status: annotation_supported
+  insight: mechanistic
+  curator_note: >-
+    Not mentioned by the authors. Nine carriers (Cdk1, Plk1, Aurka,
+    Cdc20, Foxm1, Ube2c, Tk1, Nes, Tubb6), 5.8-fold, p 2e-5. Matches the
+    proliferation signal that is in the female up list and absent from
+    the male one; most likely microglia and glial progenitors dividing
+    more in females at day 5.
+- term:
+    id: GO:0046977
+    label: TAP binding
+  seed_source: enrichment_recovered
+  aspect: molecular_function
+  category: supporting_process
+  confidence: medium
+  specificity: lineage_shared
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: >-
+    Reported by the authors. Four carriers (H2-D1, H2-K1, H2-Q7, Tap1),
+    77-fold, p 2e-7. The MHC class I heavy chains annotated to bind TAP;
+    a small term that restates the antigen presentation result.
+- term:
+    id: GO:0009607
+    label: response to biotic stimulus
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: nonspecific
+  confidence: medium
+  specificity: broadly_expressed
+  recovery_status: annotation_supported
+  artifact_cause: overly_general_term
+  curator_note: >-
+    The authors' lead term for this list. Twenty-five carriers, 6-fold,
+    p 3e-14, but the term spans immunity to every kind of organism; the
+    interferon and antigen presentation terms above say what it is.
+published_analyses:
+- reference: PMID:43048324
+  reference_title: Hippocampal transcriptomic response to experimental traumatic brain injury in male and female mice.
+  analysis_role: original
+  tool: clusterProfiler enrichGO
+  method: >-
+    Over-representation of GO biological process and molecular function
+    terms in the 68 genes that differ between injured males and injured
+    females, with the package default universe of all annotated mouse
+    genes. Terms are named in the text without statistics.
+  annotation_source: org.Mm.eg.db
+  membership_note: >-
+    The authors tested all 68 genes together; this set keeps the 63
+    higher in females.
+  data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13775236/
+  summary: >-
+    Response to biotic stimulus and antigen processing and presentation;
+    TAP binding and signaling receptor binding.
+  snippet: This comparison identified sixty-eight candidate genes with significant differences in their magnitude of response (Supplemental Table 7).
+  reported_terms:
+  - reported_id: GO:0009607
+    reported_label: response to biotic stimulus
+    term:
+      id: GO:0009607
+      label: response to biotic stimulus
+    significant: true
+    authors_stance: reported
+  - reported_id: GO:0019882
+    reported_label: antigen processing and presentation
+    term:
+      id: GO:0019882
+      label: antigen processing and presentation
+    significant: true
+    authors_stance: reported
+  - reported_id: GO:0046977
+    reported_label: TAP binding
+    term:
+      id: GO:0046977
+      label: TAP binding
+    significant: true
+    authors_stance: reported
