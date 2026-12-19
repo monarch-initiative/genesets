@@ -1,0 +1,163 @@
+gene_set_id: MSIGDB:KIM_PTEN_TARGETS_UP
+gene_set_name: KIM_PTEN_TARGETS_UP
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 18
+description: >-
+  Transcripts higher in three independent PTEN-null HCT116 colorectal carcinoma clones compared with two wild-type
+  controls (GSE6263). The authors report U133A probe sets passing their P < 0.001 threshold. Table 1 has 20
+  rows. Three EDG2 probes map to LPAR1, leaving 18 released genes. The benchmark query adds CDPF1 and PRKCSH.
+  CDPF1 is outside the pinned GOA background, leaving 19 of the 20 query symbols in the enrichment test.
+associations:
+  - term:
+      id: GO:0072331
+      label: signal transduction by p53 class mediator
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:17060456
+        reference_title: Activation of p53-dependent growth suppression in human cells by mutations in PTEN
+          or PIK3CA.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          The authors tested p53 dependence in the matched human cell lines and identified induction of its
+          downstream effectors.
+        snippet: Numerous p53 effectors were upregulated following PTEN deletion, including p21, GDF15
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.06819872
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 19
+      target_size: 72
+      overlap_genes: [CDKN1A]
+    curator_note: >-
+      CDKN1A is the sole GOA carrier for this term. Both CDKN1A and GDF15 are increased in Table 1, and Figure
+      1B shows that their induction depends on p53. TP53 is absent from the released UP set. Its stabilization
+      was measured at the protein level. Figure 1B tested five selected genes. Only CDKN1A and GDF15 belong
+      to the released UP set, so the dependence result applies here to these two transcripts.
+  - term:
+      id: GO:0045786
+      label: negative regulation of cell cycle
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:17060456
+        reference_title: Activation of p53-dependent growth suppression in human cells by mutations in PTEN
+          or PIK3CA.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          Table 1 supplies the two expression changes. The growth-arrest and rescue experiments in untransformed
+          cells used a separate comparison.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.03917309
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 19
+      target_size: 323
+      overlap_genes: [APBB2, CDKN1A]
+    curator_note: >-
+      APBB2 and CDKN1A carry negative regulation of cell cycle. The source reports 2.4-fold and 2.7-fold increases,
+      respectively. Functional work in other cell backgrounds supports a growth-suppressive response. The
+      array comparison alone does not establish arrest in these clones.
+  - term:
+      id: GO:0004861
+      label: cyclin-dependent protein serine/threonine kinase inhibitor activity
+    aspect: molecular_function
+    category: supporting_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: mechanistic
+    evidence:
+      - reference: PMID:17060456
+        reference_title: Activation of p53-dependent growth suppression in human cells by mutations in PTEN
+          or PIK3CA.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          Table 1 and Figure 1 identify induction of p21, a cyclin-dependent kinase inhibitor, after the deletion.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.01265352
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 19
+      target_size: 13
+      overlap_genes: [CDKN1A]
+    curator_note: >-
+      CDKN1A encodes p21 and is the sole carrier of kinase inhibitor activity here. The authors verified increased
+      expression and its dependence on p53. This connects a specific inhibitor to the transcriptional response.
+      They did not measure its kinase-inhibitory activity in the array experiment.
+series: SERIES:KIM_PTEN_TARGETS
+series_role: higher in PTEN-null cells
+published_analyses:
+  - reference: PMID:17060456
+    reference_title: Activation of p53-dependent growth suppression in human cells by mutations in PTEN or
+      PIK3CA.
+    analysis_role: original
+    tool: BRB-ArrayTools
+    method: >-
+      Compare the wild-type and knockout groups using the randomized-variance t test. The paper reports probe-level
+      results from U133A with P < 0.001.
+    summary: >-
+      Table 1 reports array signals in both groups and fold changes. These are expression statistics for probes.
+      No gene-set enrichment P value was reported.
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC1800819/
+    reported_terms:
+      - reported_label: p53-regulated genes
+        authors_stance: highlighted
+    membership_size: 20
+    membership_note: 20 probe rows map to 18 distinct released genes.
+  - reference: PMID:30742119
+    reference_title: Immune and genomic correlates of response to anti-PD-1 immunotherapy in glioblastoma.
+    analysis_role: reanalysis
+    tool: ssGSEA
+    method: >-
+      Calculate single-sample signature scores and compare the response groups by t test in 12 glioblastoma
+      patients treated with anti-PD-1.
+    summary: >-
+      Extended Data Figure 3A shows higher scores in nonresponsive tumors. The paper reports P = 0.049 and
+      interprets this as higher PI3K-Akt activity in PTEN-mutant nonresponsive tumors.
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6810613/#F7
+    reported_terms:
+      - reported_label: KIM_PTEN_TARGETS_UP
+        authors_stance: highlighted
+        p_value: 0.049
+        significant: true
+  - reference: PMID:34880206
+    reference_title: Comprehensive transcriptomic characterization reveals core genes and module associated
+      with immunological changes via 1619 samples of brain glioma.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: >-
+      Compare the PTEN signature scores between high- and low-risk glioma groups.
+    summary: >-
+      Figure 7G reports higher scores in high-risk patients with P < 0.0001. The paper interprets the signature
+      as a readout of PI3K-Akt activity.
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8654825/#Fig7
+    reported_terms:
+      - reported_label: KIM_PTEN_TARGETS_UP
+        authors_stance: highlighted
+        significant: true
