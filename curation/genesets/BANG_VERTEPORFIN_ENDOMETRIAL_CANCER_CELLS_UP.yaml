@@ -20,36 +20,6 @@ contexts:
     role_note: Verteporfin treatment in the RNA sequencing experiment.
 associations:
   - term:
-      id: GO:0009410
-      label: response to xenobiotic stimulus
-    aspect: biological_process
-    category: core_process
-    confidence: high
-    specificity: broadly_expressed
-    seed_source: curator_added
-    recovery_status: annotation_supported
-    insight: confirmatory
-    evidence:
-      - reference: PMID:30846786
-        reference_title: Differential gene expression induced by Verteporfin in endometrial cancer cells.
-        supports: SUPPORT
-        evidence_source: IN_VITRO
-        explanation: >-
-          Table 1 reports positive log fold changes for all three genes after verteporfin treatment. The comparison
-          combines the two cancer cell lines.
-    enrichment_stats:
-      method: fisher
-      p_adjust_method: bonferroni
-      p_value: 0.005930656
-      p_adjust: 1.0
-      overlap: 3
-      query_size: 21
-      target_size: 347
-      overlap_genes: [ANKRD1, SEMA3C, THBS1]
-    curator_note: >-
-      ANKRD1, SEMA3C and THBS1 are induced members annotated to a xenobiotic response. The experiment measures
-      the early transcriptional response to the administered drug. YAP1 is absent from this list.
-  - term:
       id: GO:0030198
       label: extracellular matrix organization
     aspect: biological_process
@@ -67,7 +37,6 @@ associations:
         explanation: >-
           Table 3 reports eight hits for matrix organization among the 20 upregulated genes using the authors’
           annotation set. Table 1 places both collagen transcripts among the induced genes.
-        snippet: extracellular matrix organization Gene Ontology as the most significant
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
@@ -79,8 +48,39 @@ associations:
       overlap_genes: [APP, COL12A1, COL4A2]
     curator_note: >-
       COL12A1 and COL4A2 encode collagen chains and APP supplies a third current matrix-organization annotation.
-      VCAN and THBS1 provide additional extracellular matrix context. The induced transcripts support altered
-      matrix production and remodeling.
+      The historical analysis counted eight genes with its annotations. The current GOA overlap comprises
+      the three listed here. VCAN and THBS1 are additional released matrix constituents. The induced transcripts
+      support altered matrix production and remodeling.
+  - term:
+      id: GO:0009410
+      label: response to xenobiotic stimulus
+    aspect: biological_process
+    category: supporting_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:30846786
+        reference_title: Differential gene expression induced by Verteporfin in endometrial cancer cells.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          Table 1 reports positive log fold changes for all three genes after verteporfin treatment. The drug-versus-control
+          design establishes the exposure response, while the matrix genes specify its biological character.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.005930656
+      p_adjust: 1.0
+      overlap: 3
+      query_size: 21
+      target_size: 347
+      overlap_genes: [ANKRD1, SEMA3C, THBS1]
+    curator_note: >-
+      ANKRD1, SEMA3C and THBS1 are induced members annotated to a xenobiotic response. The experiment measures
+      the early transcriptional response to the administered drug.
   - term:
       id: GO:0007160
       label: cell-matrix adhesion
@@ -139,9 +139,9 @@ associations:
       target_size: 4
       overlap_genes: [ATP6AP2, THBS1]
     curator_note: >-
-      ATP6AP2 and THBS1 are annotated upstream regulators of growth factor production. Their induction identifies
-      a specific signaling hypothesis within the matrix response. TGFB1 is absent and ligand production was
-      not assayed.
+      ATP6AP2 and THBS1 are annotated upstream regulators of transforming growth factor beta1 production.
+      Their induction identifies a specific signaling hypothesis within the matrix response. Only two of four
+      genes annotated in the background carry the overlap. TGFB1 is absent and ligand production was not assayed.
 published_analyses:
   - reference: PMID:30846786
     reference_title: Differential gene expression induced by Verteporfin in endometrial cancer cells.
@@ -157,13 +157,14 @@ published_analyses:
     data_url: https://www.nature.com/articles/s41598-019-40495-9/tables/3
     summary: >-
       The exact-set results support extracellular matrix organization and adhesion. Table 3 gives FDR 5.72e-6
-      for matrix organization. The prose gives a different value for the broader differential-expression analysis.
+      for matrix organization. The abstract and results discuss matrix organization more broadly. The text
+      also gives a different FDR, whose input list is unclear.
     reported_terms:
       - reported_label: Extracellular matrix organization
         term:
           id: GO:0030198
           label: extracellular matrix organization
-        authors_stance: highlighted
+        authors_stance: reported
         p_value: 3.66e-10
         p_adjust: 5.72e-06
         significant: true
