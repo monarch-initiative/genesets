@@ -49,7 +49,8 @@ curate-validate-references-offline *files:
     files=({{files}})
     if (( ${#files[@]} == 0 )); then files=(curation/genesets/*.yaml); fi
     # Every reference quoted by a snippet must have a committed cache entry; check that first.
-    {{gc}} check-reference-cache "${files[@]}"
+    {{gc}} check-reference-cache "${files[@]}" \
+      --cache-dir curation/references_cache --ref-config curation/conf/reference_validator_config.yaml
     uv run linkml-reference-validator validate data "${files[@]}" \
       --schema {{curation_schema}} --target-class GeneSetInterpretation \
       --cache-dir curation/references_cache --config curation/conf/reference_validator_config.yaml \
