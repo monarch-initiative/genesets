@@ -11,11 +11,12 @@ description: >-
   Genes with concordantly lower transcript abundance in human H1299 lung cancer cells after two independent
   SMAD6 knockdowns relative to mock control. The authors profiled three independent experiments on HG-U133A
   arrays. All 19 Table S4 accessions match the release. The benchmark adds FZR1 and VSIG2, giving 21 query
-  symbols.
+  symbols. The TGF-beta receptor pathway reported for pooled genes has no annotated carrier in the decreased
+  release or its benchmark query. TGFB2 and SERPINE1 occur in the increased arm.
 associations:
   - term:
-      id: GO:0140014
-      label: mitotic nuclear division
+      id: GO:0007049
+      label: cell cycle
     aspect: biological_process
     category: core_process
     confidence: high
@@ -30,9 +31,41 @@ associations:
         supports: SUPPORT
         evidence_source: IN_VITRO
         explanation: >-
+          Table S4 documents lower cyclin, centromere, kinesin and topoisomerase transcripts. Flow cytometry
+          independently establishes growth arrest after knockdown.
+        snippet: increased G0-G1 cell arrest and apoptosis in the lung cancer cell line H1299
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 2.75588e-06
+      p_adjust: 0.05782938
+      overlap: 8
+      query_size: 21
+      target_size: 914
+      overlap_genes: [CCNB2, CENPA, FZR1, KIF11, KIF23, TOP2A, UBE2S, USH1C]
+    curator_note: >-
+      CCNB2, CENPA, KIF11, KIF23 and TOP2A decreased with both knockdowns. Together they support a loss of
+      cell-cycle transcripts. The authors measured accumulation in G0/G1. RB1 is absent from the decreased
+      list.
+  - term:
+      id: GO:0140014
+      label: mitotic nuclear division
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:19047146
+        reference_title: SMAD6 contributes to patient survival in non-small cell lung cancer and its knockdown
+          reestablishes TGF-beta homeostasis in lung cancer cells.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
           Table S4 shows concordant decreases for the kinesins and centromere protein. The cell-cycle assay
           and Figure 5C place the measured arrest earlier, with reduced retinoblastoma protein phosphorylation.
-        snippet: increased G0-G1 cell arrest and apoptosis in the lung cancer cell line H1299
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
@@ -43,14 +76,15 @@ associations:
       target_size: 163
       overlap_genes: [CENPA, KIF11, KIF23, UBE2S]
     curator_note: >-
-      KIF11, KIF23, CENPA and UBE2S are decreased mitotic nuclear division genes. Their lower transcript abundance
-      is consistent with fewer cells entering mitosis after growth arrest. RB1 is absent from this arm.
+      KIF11, KIF23, CENPA and UBE2S are decreased mitotic nuclear division genes. I interpret their lower
+      RNA abundance as a mitotic component of the broader cell-cycle response. The study measured growth arrest
+      in G0/G1 and did not measure entry into mitosis.
   - term:
       id: GO:0072686
       label: mitotic spindle
     aspect: cellular_component
     category: supporting_process
-    confidence: medium
+    confidence: low
     specificity: broadly_expressed
     seed_source: curator_added
     recovery_status: annotation_supported
@@ -124,10 +158,10 @@ published_analyses:
         authors_stance: highlighted
     tool: Ingenuity Pathways Analysis
     membership_size: 274
-    membership_note: The authors analyzed 274 concordantly changing genes across both directions. Table S4
-      reports 19 selected genes from the DN arm.
+    membership_note: The pooled analysis used 274 genes. Supplementary Tables S3 and S4 give selected increased
+      and decreased transcripts, respectively. All 19 Table S4 genes belong to this release.
     annotation_source: Ingenuity knowledge base
-    data_url: https://doi.org/10.1158/0008-5472.CAN-08-1083
+    data_url: https://doi.org/10.1158/0008-5472.22376795.v1
   - reference: PMID:19047146
     reference_title: SMAD6 contributes to patient survival in non-small cell lung cancer and its knockdown
       reestablishes TGF-beta homeostasis in lung cancer cells.
@@ -145,10 +179,10 @@ published_analyses:
         authors_stance: highlighted
     tool: Ingenuity Pathways Analysis
     membership_size: 274
-    membership_note: The authors analyzed 274 concordantly changing genes across both directions. Table S4
-      reports 19 selected genes from the DN arm.
+    membership_note: The pooled analysis used 274 genes. Supplementary Tables S3 and S4 give selected increased
+      and decreased transcripts, respectively. All 19 Table S4 genes belong to this release.
     annotation_source: Ingenuity knowledge base
-    data_url: https://doi.org/10.1158/0008-5472.CAN-08-1083
+    data_url: https://doi.org/10.1158/0008-5472.22376795.v1
   - reference: PMID:34404849
     reference_title: Combined genetic and chemical screens indicate protective potential for EGFR inhibition
       to cardiomyocytes under hypoxia.
