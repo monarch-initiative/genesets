@@ -1,0 +1,411 @@
+gene_set_id: MSIGDB:COLLER_MYC_TARGETS_UP
+gene_set_name: COLLER_MYC_TARGETS_UP
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 30
+description: >-
+  Transcripts induced in three experiments nine hours after conditional MYC activation in quiescent primary
+  human fibroblasts, relative to ligand-treated controls. Table 1 reports these fibroblast arrays. The MSigDB
+  brief descriptions name 293T cells. All 27 induced accessions are on the card, mapping to 24 released symbols.
+  The query adds six symbols. The released NUCLEOLIN and query-only FABP5P1 are outside the pinned GOA background,
+  leaving 28 of 30 query genes.
+associations:
+  - term:
+      id: GO:0000082
+      label: G1/S transition of mitotic cell cycle
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:10737792
+        reference_title: Expression analysis with oligonucleotide microarrays reveals that MYC regulates genes
+          involved in growth, cell cycle, signaling, and adhesion.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          Table 1 reports the increases of the cyclin and kinase partner. A larger fraction of the activated
+          fibroblasts subsequently entered the cell cycle.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.09626716
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 28
+      target_size: 70
+      overlap_genes: [CCND2]
+    curator_note: >-
+      CCND2 increased in all three arrays and is the sole exact carrier for mitotic G1/S transition. CKS2
+      also increased and the paper identifies it as a cyclin-dependent kinase binding protein. The cyclin
+      response persisted during inhibition of protein synthesis.
+  - term:
+      id: GO:0006364
+      label: rRNA processing
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:10737792
+        reference_title: Expression analysis with oligonucleotide microarrays reveals that MYC regulates genes
+          involved in growth, cell cycle, signaling, and adhesion.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          The paper highlights these two induced nucleolar genes in its interpretation of cell growth. The
+          transcript measurements support changes to the processing machinery without measuring rRNA processing
+          rates.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.255138
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 28
+      target_size: 203
+      overlap_genes: [FBL]
+    curator_note: >-
+      FBL is the sole annotated carrier in the benchmark. NUCLEOLIN is a released member but falls outside
+      the benchmark background under that spelling. Both transcripts increased across the three experiments
+      and during translation blockade. The authors identify nucleolar functions as a component of the growth
+      response.
+  - term:
+      id: GO:0006412
+      label: translation
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:10737792
+        reference_title: Expression analysis with oligonucleotide microarrays reveals that MYC regulates genes
+          involved in growth, cell cycle, signaling, and adhesion.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          Table 1 reports the translation factor and isoleucine-tRNA synthetase among induced genes. The abstract
+          specifically relates the former to growth.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.1067889
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 28
+      target_size: 387
+      overlap_genes: [EIF5A, IARS1]
+    curator_note: >-
+      EIF5A and IARS1 are the released translation carriers. The translation factor rose at least 2.3-fold
+      in each experiment and the synthetase at least 2.1-fold. Protein synthesis rates were not determined
+      by these array measurements.
+series: SERIES:COLLER_MYC_TARGETS
+series_role: induced after MYC activation in fibroblasts
+published_analyses:
+  - reference: PMID:10737792
+    reference_title: Expression analysis with oligonucleotide microarrays reveals that MYC regulates genes
+      involved in growth, cell cycle, signaling, and adhesion.
+    analysis_role: original
+    tool: Oligonucleotide microarray and expression pattern matching
+    method: >-
+      Select transcripts changing at least twofold in the same direction in each of three fibroblast experiments.
+      Compare responsive genes with a separate myeloid differentiation time course.
+    summary: >-
+      Table 1 lists induced and repressed accessions, a protein synthesis inhibition experiment and the differentiation
+      comparison. The abstract reports enrichment of MYC targets among genes whose profiles resembled endogenous
+      MYC.
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC16226/
+    reported_terms:
+      - reported_label: MYC target genes
+        authors_stance: highlighted
+    membership_size: 27
+    membership_note: All 27 induced accessions are on the card, mapping to 24 released symbols. The query
+      adds six symbols. The released NUCLEOLIN and query-only FABP5P1 are outside the pinned GOA background,
+      leaving 28 of 30 query genes.
+  - reference: PMID:34404849
+    reference_title: Combined genetic and chemical screens indicate protective potential for EGFR inhibition
+      to cardiomyocytes under hypoxia.
+    analysis_role: reanalysis
+    tool: Dimensionality reduction-based pathway analysis
+    method: >-
+      Analyze a cardiomyocyte hypoxia-reoxygenation screen.
+    summary: >-
+      Table 1 reports three genes found in a pathway of length 25. Its pathway P value is 0.018 and the separate
+      category-fitness P value is 0.057. The caption identifies the pathway P values as adjusted.
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8371130/
+    reported_terms:
+      - reported_label: COLLER_MYC_TARGETS_UP
+        authors_stance: reported
+        p_adjust: 0.018
+        significant: true
+    membership_size: 25
+    membership_note: The historical analysis mapped 25 genes. The current MSigDB release contains 24 symbols.
+  - reference: PMID:25449221
+    reference_title: Integrated genomic analyses in bronchopulmonary dysplasia.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: >-
+      Compare bronchopulmonary dysplasia or death with survival without bronchopulmonary dysplasia.
+    summary: >-
+      Table 3 lists this signature among pathways ordered by FDR.
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4344889/
+    reported_terms:
+      - reported_label: COLLER_MYC_TARGETS_UP
+        authors_stance: reported
+        p_value: 0.000116
+        p_adjust: 0.034047
+        significant: true
+    correction: False discovery rate
+  - reference: PMID:21346144
+    reference_title: A gene expression signature from human breast cancer cells with acquired hormone independence
+      identifies MYC as a mediator of antiestrogen resistance.
+    analysis_role: reanalysis
+    tool: Gene Set Analysis
+    method: >-
+      Compare long-term estrogen-deprived breast cancer lines with their paired parental controls.
+    summary: >-
+      Table S7 lists COLLER_MYC_UP with a score of 1.1084 among positively regulated signatures passing P
+      < 0.001 and FDR < 1%. The spreadsheet does not give a set-specific P value.
+    data_url: https://ndownloader.figshare.com/files/39893153
+    reported_terms:
+      - reported_label: COLLER_MYC_UP
+        authors_stance: highlighted
+        significant: true
+    correction: False discovery rate
+    significance_threshold: 0.01
+  - reference: PMID:28441455
+    reference_title: Gene expression study and pathway analysis of histological subtypes of intestinal metaplasia
+      that progress to gastric cancer.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: >-
+      Compare gastric intestinal metaplasia expression profiles using the C2 and C3 collections from MSigDB
+      v5.
+    summary: >-
+      The authors name this set as an example of their oncogene classification of signatures. The cited passage
+      does not report a set-level P value.
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5404762/
+    reported_terms:
+      - reported_label: COLLER_MYC_TARGETS_UP
+        authors_stance: reported
+  - reference: PMID:32539715
+    reference_title: Clinical significance and biological mechanisms of glutathione S-transferase mu gene
+      family in colon adenocarcinoma.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: >-
+      Compare colon adenocarcinomas stratified by GSTM2 expression.
+    summary: >-
+      Table S2 reports ES 0.7095 and NES 1.8654.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC7296959.1/12881_2020_1066_MOESM5_ESM.pdf
+    reported_terms:
+      - reported_label: COLLER_MYC_TARGETS_UP
+        authors_stance: reported
+        p_value: 0.0062
+        p_adjust: 0.0242
+        significant: true
+    membership_size: 25
+    membership_note: The historical analysis mapped 25 genes. The current MSigDB release contains 24 symbols.
+    correction: False discovery rate
+    significance_threshold: 0.25
+  - reference: PMID:25645722
+    reference_title: DNA methylation-based prognosis and epidrivers in hepatocellular carcinoma.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: >-
+      Compare hepatocellular carcinomas by DNA methylation mortality index.
+    summary: >-
+      The high-index group has NES 1.51. The nominal P value exceeds 0.05.
+    data_url: https://diposit.ub.edu/server/api/core/bitstreams/03c4c891-e639-4419-aed5-cf2cdb8f1422/content
+    reported_terms:
+      - reported_label: COLLER_MYC_TARGETS_UP
+        authors_stance: reported
+        p_value: 0.057
+        p_adjust: 0.225
+        significant: false
+    membership_size: 25
+    membership_note: The historical analysis mapped 25 genes. The current MSigDB release contains 24 symbols.
+    correction: False discovery rate
+    significance_threshold: 0.25
+  - reference: PMID:23365551
+    reference_title: Significance analysis of prognostic signatures.
+    analysis_role: reanalysis
+    tool: SAPS
+    method: >-
+      Assess prognostic associations in breast cancer (all subtypes).
+    summary: >-
+      Worksheet Global in Table S3 reports SAPS score -0.24 and direction "Good". The nominal P is the enrichment
+      component. The adjusted value is the composite SAPS q-value. P-pure is 0.35 and P-random is 0.54. The
+      significant flag requires all three nominal components and the composite q-value to pass 0.05.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC3554539.1/pcbi.1002875.s004.xls
+    reported_terms:
+      - reported_label: COLLER_MYC_TARGETS_UP
+        authors_stance: reported
+        p_value: 0.58
+        p_adjust: 0.81
+        significant: false
+    membership_size: 12
+    membership_note: The historical analysis mapped 12 genes. The current MSigDB release contains 24 symbols.
+    correction: SAPS q-value
+    significance_threshold: 0.05
+  - reference: PMID:23365551
+    reference_title: Significance analysis of prognostic signatures.
+    analysis_role: reanalysis
+    tool: SAPS
+    method: >-
+      Assess prognostic associations in breast cancer (estrogen receptor-positive, HER2-negative, high proliferation).
+    summary: >-
+      Worksheet ER_H in Table S3 reports SAPS score -0.58 and direction "Good". The nominal P is the enrichment
+      component. The adjusted value is the composite SAPS q-value. P-pure is 0.13 and P-random is 0.26. The
+      significant flag requires all three nominal components and the composite q-value to pass 0.05.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC3554539.1/pcbi.1002875.s004.xls
+    reported_terms:
+      - reported_label: COLLER_MYC_TARGETS_UP
+        authors_stance: reported
+        p_value: 0.16
+        p_adjust: 0.25
+        significant: false
+    membership_size: 12
+    membership_note: The historical analysis mapped 12 genes. The current MSigDB release contains 24 symbols.
+    correction: SAPS q-value
+    significance_threshold: 0.05
+  - reference: PMID:23365551
+    reference_title: Significance analysis of prognostic signatures.
+    analysis_role: reanalysis
+    tool: SAPS
+    method: >-
+      Assess prognostic associations in breast cancer (estrogen receptor-positive, HER2-negative, low proliferation).
+    summary: >-
+      Worksheet ER_L in Table S3 reports SAPS score 0.24 and direction "Poor". The nominal P is the enrichment
+      component. The adjusted value is the composite SAPS q-value. P-pure is 0.47 and P-random is 0.4. The
+      significant flag requires all three nominal components and the composite q-value to pass 0.05.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC3554539.1/pcbi.1002875.s004.xls
+    reported_terms:
+      - reported_label: COLLER_MYC_TARGETS_UP
+        authors_stance: reported
+        p_value: 0.58
+        p_adjust: 0.65
+        significant: false
+    membership_size: 12
+    membership_note: The historical analysis mapped 12 genes. The current MSigDB release contains 24 symbols.
+    correction: SAPS q-value
+    significance_threshold: 0.05
+  - reference: PMID:23365551
+    reference_title: Significance analysis of prognostic signatures.
+    analysis_role: reanalysis
+    tool: SAPS
+    method: >-
+      Assess prognostic associations in breast cancer (HER2-positive).
+    summary: >-
+      Worksheet H2 in Table S3 reports SAPS score -0.0075 and direction "Good". The nominal P is the enrichment
+      component. The adjusted value is the composite SAPS q-value. P-pure is 0.98 and P-random is 0.98. The
+      significant flag requires all three nominal components and the composite q-value to pass 0.05.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC3554539.1/pcbi.1002875.s004.xls
+    reported_terms:
+      - reported_label: COLLER_MYC_TARGETS_UP
+        authors_stance: reported
+        p_value: 0.67
+        p_adjust: 1.0
+        significant: false
+    membership_size: 12
+    membership_note: The historical analysis mapped 12 genes. The current MSigDB release contains 24 symbols.
+    correction: SAPS q-value
+    significance_threshold: 0.05
+  - reference: PMID:23365551
+    reference_title: Significance analysis of prognostic signatures.
+    analysis_role: reanalysis
+    tool: SAPS
+    method: >-
+      Assess prognostic associations in breast cancer (triple-negative).
+    summary: >-
+      Worksheet TN in Table S3 reports SAPS score -0.01 and direction "Good". The nominal P is the enrichment
+      component. The adjusted value is the composite SAPS q-value. P-pure is 0.97 and P-random is 0.98. The
+      significant flag requires all three nominal components and the composite q-value to pass 0.05.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC3554539.1/pcbi.1002875.s004.xls
+    reported_terms:
+      - reported_label: COLLER_MYC_TARGETS_UP
+        authors_stance: reported
+        p_value: 0.91
+        p_adjust: 1.0
+        significant: false
+    membership_size: 12
+    membership_note: The historical analysis mapped 12 genes. The current MSigDB release contains 24 symbols.
+    correction: SAPS q-value
+    significance_threshold: 0.05
+  - reference: PMID:23365551
+    reference_title: Significance analysis of prognostic signatures.
+    analysis_role: reanalysis
+    tool: SAPS
+    method: >-
+      Assess prognostic associations in ovarian cancer (all subtypes).
+    summary: >-
+      Worksheet Global in Table S4 reports SAPS score 0.009 and direction "Poor". The nominal P is the enrichment
+      component. The adjusted value is the composite SAPS q-value. P-pure is 0.67 and P-random is 0.77. The
+      significant flag requires all three nominal components and the composite q-value to pass 0.05.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC3554539.1/pcbi.1002875.s005.xls
+    reported_terms:
+      - reported_label: COLLER_MYC_TARGETS_UP
+        authors_stance: reported
+        p_value: 0.98
+        p_adjust: 0.99
+        significant: false
+    membership_size: 10
+    membership_note: The historical analysis mapped 10 genes. The current MSigDB release contains 24 symbols.
+    correction: SAPS q-value
+    significance_threshold: 0.05
+  - reference: PMID:23365551
+    reference_title: Significance analysis of prognostic signatures.
+    analysis_role: reanalysis
+    tool: SAPS
+    method: >-
+      Assess prognostic associations in ovarian cancer (angiogenic).
+    summary: >-
+      Worksheet Angio in Table S4 reports SAPS score 0.018 and direction "Poor". The nominal P is the enrichment
+      component. The adjusted value is the composite SAPS q-value. P-pure is 0.9 and P-random is 0.92. The
+      significant flag requires all three nominal components and the composite q-value to pass 0.05.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC3554539.1/pcbi.1002875.s005.xls
+    reported_terms:
+      - reported_label: COLLER_MYC_TARGETS_UP
+        authors_stance: reported
+        p_value: 0.96
+        p_adjust: 0.97
+        significant: false
+    membership_size: 10
+    membership_note: The historical analysis mapped 10 genes. The current MSigDB release contains 24 symbols.
+    correction: SAPS q-value
+    significance_threshold: 0.05
+  - reference: PMID:23365551
+    reference_title: Significance analysis of prognostic signatures.
+    analysis_role: reanalysis
+    tool: SAPS
+    method: >-
+      Assess prognostic associations in ovarian cancer (non-angiogenic).
+    summary: >-
+      Worksheet Non-angio in Table S4 reports SAPS score -0.17 and direction "Good". The nominal P is the
+      enrichment component. The adjusted value is the composite SAPS q-value. P-pure is 0.56 and P-random
+      is 0.64. The significant flag requires all three nominal components and the composite q-value to pass
+      0.05.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC3554539.1/pcbi.1002875.s005.xls
+    reported_terms:
+      - reported_label: COLLER_MYC_TARGETS_UP
+        authors_stance: reported
+        p_value: 0.67
+        p_adjust: 0.8
+        significant: false
+    membership_size: 10
+    membership_note: The historical analysis mapped 10 genes. The current MSigDB release contains 24 symbols.
+    correction: SAPS q-value
+    significance_threshold: 0.05
