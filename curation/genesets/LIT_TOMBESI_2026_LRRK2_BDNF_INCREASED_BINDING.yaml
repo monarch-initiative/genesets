@@ -24,14 +24,20 @@ description: >-
   because it is depleted, not enriched, against the GFP control, leaving
   the 19 the paper reports. Current HGNC symbols.
   DESIGN AND BACKGROUND: three biological replicates, each run twice on
-  the mass spectrometer, and only 269 proteins in the final table. Eight
+  the mass spectrometer, and only 269 rows in the final table. Those rows
+  hold 263 detected proteins once the GFP tag is removed and repeated
+  isoform rows are merged (ACTG1, MPRIP and TPM3 appear twice, TPM1 three
+  times); the 263 are the background used below. Eight
   of the 19 members pass the authors' rule on fold change alone, with p
   above 0.05 (DBN1, the protein the authors chose to validate, has p about
   0.12), and three of them (CALD1, CFL1, ARPC2) were not significant
   LRRK2 interactors over GFP in the first place. The authors say the rule
-  was loosened to increase discovery power for gene ontology analysis,
-  and the enrichment was run on the 19 hits without a background of
-  detected proteins. After GFP itself, keratin and actin (ACTG1) are the
+  was loosened to increase discovery power for gene ontology analysis.
+  The gene ontology enrichment was then run only on the 10 of the 19 hits
+  that SynGO annotates as synaptic, without a background of detected
+  proteins, so the published actin result rests on 10 proteins; the text
+  names eight of them (DBN1, ARPC2, ACTR2, ACTR3, CFL1, CALD1, ACTN1,
+  FLNA). After GFP itself, keratin and actin (ACTG1) are the
   most intense proteins in four of the six GFP control lanes, and MYH9 is
   present in all six; nonmuscle myosin, filamin and alpha actinin are among the most
   common affinity purification background proteins.
@@ -67,7 +73,7 @@ associations:
 - term:
     id: GO:0015629
     label: actin cytoskeleton
-  seed_source: enrichment_recovered
+  seed_source: curator_added
   aspect: cellular_component
   category: core_component
   confidence: medium
@@ -75,7 +81,8 @@ associations:
   recovery_status: annotation_supported
   insight: confirmatory
   curator_note: >-
-    The authors' headline. Fifteen of 19 members carry the term in current
+    The component term for the authors' headline; the paper reports
+    biological process categories, not this term. Fifteen of 19 members carry the term in current
     human GOA: ACTN1, ACTR2, ACTR3, ARPC2, CALD1, CFL1, CORO1C, DBN1, FLNA,
     LIMCH1, MYH11, MYH9, SPECC1L, SVIL and TMOD1. About 23-fold over the
     genome (p about 3e-19) and still 3.9-fold over the 263 detected
@@ -175,29 +182,64 @@ associations:
     as well as the bait lanes; nonmuscle myosin is a textbook bead
     contaminant. A tool will report this term; it should not
     be read as bait-specific biology without other evidence.
+- term:
+    id: GO:0045202
+    label: synapse
+  seed_source: curator_added
+  aspect: cellular_component
+  category: false_association
+  confidence: medium
+  specificity: cell_type_specific
+  recovery_status: false_association
+  artifact_cause: overly_general_term
+  curator_note: >-
+    The authors' SynGO framing (10 of 19 SynGO annotated). Seven carriers
+    in current human GOA (ACTN1, ARPC2, CFL1, CORO1C, FLNA, MYH9, VGF),
+    mostly by electronic annotation; about 4-fold over the genome but
+    1.3-fold over the 263 detected proteins (p about 0.3), the same rate
+    as the rest of the pulldown. Recorded as for the decreased binders;
+    the postsynaptic claim is under postsynaptic actin cytoskeleton.
+  evidence:
+  - reference: PMID:42559947
+    reference_title: LRRK2 regulates synaptic function through modulation of actin cytoskeletal dynamics.
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    snippet: SynGO gene ontology revealed that 10 out of 19 hits with increased binding after BDNF
+    explanation: The synaptic subset is defined by SynGO membership, not by enrichment over the detected proteins.
 published_analyses:
 - reference: PMID:42559947
   reference_title: LRRK2 regulates synaptic function through modulation of actin cytoskeletal dynamics.
   analysis_role: original
   tool: SynGO and g:Profiler
   method: >-
-    SynGO annotation of the BDNF increased and decreased binders, then gene
-    ontology biological process enrichment of the synaptic subset, against
-    the tools' default genome backgrounds.
+    SynGO annotation of the 19 increased binders, then g:Profiler g:GOSt
+    biological process enrichment of the 10 SynGO annotated (synaptic)
+    ones, g:SCS correction, terms under 500 genes, against the default
+    genome background.
   annotation_source: SynGO; GO
-  membership_size: 19
-  membership_note: Same 19 proteins as this file; 10 are SynGO annotated.
+  membership_size: 10
+  membership_note: >-
+    A subset of this file: the 10 of its 19 proteins that SynGO annotates.
+    The text names eight (DBN1, ARPC2, ACTR2, ACTR3, CFL1, CALD1, ACTN1,
+    FLNA); the other two are not named. The analysis is recorded here
+    rather than on a separate set because the 10 cannot be fully rebuilt.
   significant_unit: GO biological process terms
   data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13446905/
   summary: >-
-    Figure 2D. Actin cytoskeleton related categories for the increased
-    binders and protein translation categories for the decreased binders.
-    No background of the detected proteins was used.
+    Figure 2D, top five biological process categories. Actin cytoskeleton
+    related categories for the synaptic increased binders; the decreased
+    binders have their own entry in the sibling set. No background of the
+    detected proteins was used.
   snippet: the BDNF(+) binders are enriched in actin-cytoskeleton-related GO:BP categories while the BDNF(-) binders are enriched in protein translation GO:BP categories
   reported_terms:
-  - reported_label: actin cytoskeleton related biological processes
+  - reported_label: actin-cytoskeleton-related GO:BP categories
     term:
       id: GO:0007015
       label: actin filament organization
     significant: true
     authors_stance: highlighted
+    note: >-
+      The text reports a family of actin categories (the top five in
+      Figure 2D) without naming them; actin filament organization stands
+      for the family. The individual terms are not recorded because the
+      figure was not read.
