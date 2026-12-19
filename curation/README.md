@@ -31,7 +31,8 @@ future curated gene set browser.
   with `just curate-fetch-reference PMID:<id>` and commit it with the set that
   cites it; never create or hand-edit one.
   A fetch from a PDF also writes the PDF to `references_cache/files/`; that
-  directory is gitignored, because validation reads only the Markdown entry.
+  directory is gitignored, because validation reads only the Markdown entry,
+  so an entry's `local_pdf_path` may name a file that is not in the repository.
   Papers outside PMC are often cached abstract-only; a snippet quoted from the
   body of one fails until the entry is rebuilt with
   `just curate-fetch-reference PMID:<id> --force` from a machine that can
