@@ -82,4 +82,4 @@ just curate-validate-plants
 just curate-report-plants
 ```
 
-See [`evals/plants/README.md`](../../evals/plants/README.md) for the comprehensive multi-species evaluation of GOA evidence variants (`all`, `no_contributes_to`, `iba_iea`, `iba`) and the taxonomy of nine plant-specific GO enrichment failure modes.
+See [`evals/plants/README.md`](https://github.com/monarch-initiative/genesets-rs/tree/main/evals/plants/README.md) in genesets-rs for the comprehensive multi-species evaluation of GOA evidence variants (`all`, `no_contributes_to`, `iba_iea`, `iba`) and the taxonomy of nine plant-specific GO enrichment failure modes.

@@ -53,10 +53,9 @@ and, where it says so, the set's membership.
    such as a direction, that rests on the paper). A verified PMID without a
    snippet is fine. Never suggest a PMID you have not resolved; say "if you can
    confirm the PMID".
-6. **Eval README edited** (🟡). A curation PR must not touch
-   `evals/iba_vs_benchmark/README.md`; eval numbers go in the PR description,
-   and the README is refreshed in its own eval PR. Do not ask a curation PR to
-   update it.
+6. **Eval numbers** (no finding). The evals live in
+   monarch-initiative/genesets-rs; eval numbers in a curation PR are optional.
+   Do not ask for them, and do not ask for an eval README update.
 7. **Symbols not in the membership** (🟡, 🔴 if fabricated). Every gene named
    in a note should be in the set (spelled as there, current HGNC symbol), or
    be described as absent. A carrier list should be the members GOA annotates
@@ -82,5 +81,5 @@ Say what you could not check. A reviewer that cannot run `uv` or the
 validators (as in the CI review sandbox), or cannot fetch the membership,
 states that once and relies on the PR's reported `just curate-validate` and
 `just curate-test` results; it does not raise their absence as an issue.
-When the PR quotes `WARNING:` lines from `genesets-workflows curate validate`,
+When the PR quotes `WARNING:` lines from `genesets-curate validate`,
 check that each is either fixed or explained.

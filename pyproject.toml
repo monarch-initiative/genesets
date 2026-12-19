@@ -1,0 +1,59 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "genesets-curation"
+version = "0.1.0"
+description = "Validation, ontology-drift migration, reports and drafting for the curated genesets GO-interpretation corpus."
+readme = "README.md"
+# oaklib eagerly imports eutils; only eutils >= 0.6.1 dropped pkg_resources
+# (removed in setuptools 81), and that release requires Python >= 3.12.
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [
+  { name = "genesets contributors" },
+]
+dependencies = [
+  "PyYAML>=6.0",
+  "typer>=0.12",
+  "linkml>=1.8",
+  "linkml-term-validator>=0.4.5",
+  "linkml-reference-validator>=0.5.1",
+  "oaklib>=0.7.4",
+  "openpyxl>=3.1",
+]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Science/Research",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Scientific/Engineering :: Bio-Informatics",
+]
+
+[project.optional-dependencies]
+# Enrichment-seeded drafting (`genesets-curate draft`, `draft-ranked`,
+# scripts/cgsa_draft/). The enrichment runs themselves use the genesets-rs CLI
+# from monarch-initiative/genesets-rs, installed separately with cargo.
+draft = [
+  "genesets>=0.1.1,<0.2",
+]
+
+[project.scripts]
+genesets-curate = "genesets_curation.cli:app"
+
+[dependency-groups]
+dev = [
+  "pytest>=8",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/genesets_curation"]
+
+[tool.uv]
+package = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
