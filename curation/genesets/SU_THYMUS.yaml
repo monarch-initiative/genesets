@@ -1,0 +1,190 @@
+gene_set_id: MSIGDB:SU_THYMUS
+gene_set_name: SU_THYMUS
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 22
+description: >-
+  Su et al. profiled human tissues with Affymetrix U95A arrays and selected probes with an average difference above
+  200 in one tissue and below 100 in the other tissues of the comparison. All 21 source probes match the thymus
+  rows of human Supplementary Table 1. The release maps the probes to 21 genes. MyGeneSet adds ACKR2, giving 22
+  symbols, all in the human GOA background.
+contexts:
+  - term:
+      id: UBERON:0002370
+      label: thymus
+    context_type: anatomical_structure
+    role_note: Thymus had the highest bulk tissue expression for every selected probe in the human comparison.
+associations:
+  - term:
+      id: GO:0030217
+      label: T cell differentiation
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:11904358
+        reference_title: Large-scale analysis of the human and mouse transcriptomes.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Supplementary Table 1 establishes the membership and the thymus-high direction. The atlas profiled whole
+          tissue.
+      - reference: PMID:32079746
+        reference_title: A cell atlas of human thymic development defines T cell repertoire formation.
+        supports: SUPPORT
+        evidence_source: HUMAN_CLINICAL
+        snippet: to reconstruct T cell differentiation trajectories
+        explanation: >-
+          Park et al. resolved T cell developmental trajectories in human thymus across the life span. This locates
+          the process in the organ independently of the five GOA carrier assignments.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 3.890566e-07
+      p_adjust: 0.008163965
+      overlap: 5
+      query_size: 22
+      target_size: 137
+      overlap_genes: [IRF4, ITK, MYB, PIK3CD, RHOH]
+    curator_note: >-
+      IRF4, ITK, MYB, PIK3CD and RHOH are the five released genes with T cell differentiation annotations. Human
+      single-cell data independently resolve differentiating thymocytes in this organ. The Su samples combine thymocytes
+      and stromal cells.
+  - term:
+      id: GO:0048538
+      label: thymus development
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_gap
+    insight: confirmatory
+    evidence:
+      - reference: PMID:32111619
+        reference_title: PAX1 is essential for development and function of the human thymus.
+        supports: SUPPORT
+        evidence_source: HUMAN_CLINICAL
+        snippet: due to altered thymus development
+        explanation: >-
+          The study linked inherited PAX1 variants to impaired human thymus development and examined epithelial
+          progenitors derived from patients.
+    curator_note: >-
+      PAX1 is present in the released set and human genetics links it to development of the thymic epithelial compartment.
+      No query gene reaches thymus development through the pinned human GO annotations and closure. Tissue enrichment
+      alone does not date these samples to a developmental stage.
+  - term:
+      id: GO:0050852
+      label: T cell receptor signaling pathway
+    aspect: biological_process
+    category: supporting_process
+    confidence: high
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.006123478
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 22
+      target_size: 104
+      overlap_genes: [ITK, PIK3CD]
+    curator_note: >-
+      ITK and PIK3CD are the two released genes annotated to T cell receptor signaling. They support a lymphocyte
+      signaling component in the developing T cell compartment. The tissue atlas did not assay receptor activation.
+  - term:
+      id: GO:0048003
+      label: antigen processing and presentation of lipid antigen via MHC class Ib
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 1.223569e-05
+      p_adjust: 0.2567538
+      overlap: 2
+      query_size: 22
+      target_size: 5
+      overlap_genes: [CD1B, CD1E]
+    curator_note: >-
+      CD1B and CD1E carry this annotation. CD1B encodes a lipid-presenting surface molecule and CD1E contributes
+      to lipid processing in the presenting cell. The bulk transcript measurements cannot identify which lipids
+      were presented.
+published_analyses:
+  - reference: PMID:33101276
+    reference_title: Triggering Receptor Expressed on Myeloid Cell 2 R47H Exacerbates Immune Response in Alzheimer's
+      Disease Brain.
+    analysis_role: reanalysis
+    tool: Gene set analysis (GSA)
+    method: >-
+      The authors calculated a gene-set score for hippocampal RNA-seq in two TREM2 R47H carriers versus three age-matched
+      controls. Table 2 reports the score for this MSigDB tissue signature.
+    annotation_source: MSigDB v4.0
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7546799/#T2
+    summary: >-
+      The SU_THYMUS GSA score was 1.13. The signature appeared among the top one percent in the discovery analysis.
+      The listed GO term classifies the signature.
+    correction: Permutation-based FDR estimates from 1,000 permutations
+    reported_terms:
+      - reported_label: Immune system process
+        reported_id: GO:0002376
+        term:
+          id: GO:0002376
+          label: immune system process
+        authors_stance: reported
+        note: Table 2 labels the gene set with this GO term. The reported GSA score belongs to SU_THYMUS.
+  - reference: PMID:33101276
+    reference_title: Triggering Receptor Expressed on Myeloid Cell 2 R47H Exacerbates Immune Response in Alzheimer's
+      Disease Brain.
+    analysis_role: reanalysis
+    tool: Gene set analysis (GSA)
+    method: >-
+      The authors calculated a gene-set score for the Blalock severe sporadic Alzheimer disease group. Table 2 reports
+      the score for this MSigDB tissue signature.
+    annotation_source: MSigDB v4.0
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7546799/#T2
+    summary: >-
+      The SU_THYMUS GSA score was 0.19. The authors presented this sporadic disease score for comparison with the
+      discovery result.
+  - reference: PMID:33101276
+    reference_title: Triggering Receptor Expressed on Myeloid Cell 2 R47H Exacerbates Immune Response in Alzheimer's
+      Disease Brain.
+    analysis_role: reanalysis
+    tool: Gene set analysis (GSA)
+    method: >-
+      The authors calculated a gene-set score for the Blalock moderate sporadic Alzheimer disease group. Table 2
+      reports the score for this MSigDB tissue signature.
+    annotation_source: MSigDB v4.0
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7546799/#T2
+    summary: >-
+      The SU_THYMUS GSA score was -0.21. The authors presented this sporadic disease score for comparison with the
+      discovery result.
+  - reference: PMID:33101276
+    reference_title: Triggering Receptor Expressed on Myeloid Cell 2 R47H Exacerbates Immune Response in Alzheimer's
+      Disease Brain.
+    analysis_role: reanalysis
+    tool: Gene set analysis (GSA)
+    method: >-
+      The authors calculated a gene-set score for the Blalock incipient sporadic Alzheimer disease group. Table
+      2 reports the score for this MSigDB tissue signature.
+    annotation_source: MSigDB v4.0
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7546799/#T2
+    summary: >-
+      The SU_THYMUS GSA score was -0.06. The authors presented this sporadic disease score for comparison with the
+      discovery result.
