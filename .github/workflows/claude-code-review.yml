@@ -97,17 +97,17 @@ jobs:
 
             Review this pull request. Get the change with `gh pr diff` and
             `gh pr view` (the checkout is shallow). Start by reading AGENTS.md, which describes
-            the repo and its conventions. The repo has three parts:
-            - genesets-rs: a Rust Fisher-exact GO enrichment tool (src/, Cargo.toml)
-              with Python bindings (python/genesets-py, abi3 wheels).
-            - python/genesets-workflows: a uv/typer workflow and curation layer.
+            the repo and its conventions. The repo has two parts:
             - curation/: a hand-curated GO-interpretation gold standard, one
               curation/genesets/<SET>.yaml per gene set. For changes here, follow
               .claude/skills/curate-geneset/SKILL.md, curation/README.md and the
               schema in curation/schema/genesets_interpretation.yaml.
+            - src/genesets_curation: the curation tooling (`genesets-curate`, a
+              uv/typer package) with its tests in tests/.
+            The enrichment engine and evals are in monarch-initiative/genesets-rs.
 
-            For code changes, focus on:
-            - Correctness of the enrichment statistics and set handling
+            For tooling changes, focus on:
+            - Correctness of the validators, drift migration and reports
             - Tests (pytest style, doctests) covering the change
             - Repo conventions: uv not requirements.txt, just targets, typer CLI,
               no try/except that swallows errors, no needless duplication

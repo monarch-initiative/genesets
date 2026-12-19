@@ -29,7 +29,7 @@ future curated gene set browser.
 ## Workflow
 1. `just curate-validate-schema` - sanity-check the schema's enum meanings.
 2. Draft from enrichment output:
-   `genesets-workflows curate draft MSIGDB:<SET> --enrichment-tsv <tsv> -o genesets/<SET>.yaml`
+   `genesets-curate draft MSIGDB:<SET> --enrichment-tsv <tsv> -o genesets/<SET>.yaml`
 3. Adjudicate: set each association's `category`, `confidence`, `specificity`;
    add `curator_added` core terms the tool missed; add `evidence`.
 4. `just curate-validate` - structural + term + reference + ontology-drift +
@@ -220,7 +220,7 @@ paper to quote. Membership for every non-human set is snapshotted in
 `genesets/model_organism_members.gmt`. Ground and adjudicate `recovery_status`
 on the species' GOA (MGI, WormBase, FlyBase, ZFIN, SGD), which often has different
 gaps from human GOA. For example, mouse Saa1, Saa2 and Hp are not annotated to
-acute-phase response. Eval: `evals/model_organism_benchmark/`.
+acute-phase response. Eval: `evals/model_organism_benchmark/` in genesets-rs.
 
 ## Pairs and series
 Related signatures are linked with two optional fields: `series` (a shared id,
@@ -314,7 +314,7 @@ same: per-GO-term judgments on the same axes. Four things differ.
   the source URL and its SHA-256, the table format, the gene and score columns,
   the id type, a transform (`identity`, `neg_log10`, `negate`), and a pinned
   HGNC release for mapping ids to approved symbols (previous and alias symbols
-  are used only when unambiguous). `genesets-workflows curate build-ranking
+  are used only when unambiguous). `genesets-curate build-ranking
   rankings/<NAME>.recipe.yaml` rebuilds the file byte for byte and reports how
   many source rows lacked a score or a symbol. Built files are committed only
   when the recipe sets `store: true`, because the source has no stable URL to
@@ -370,7 +370,7 @@ CRISPR screens have their own traps, all visible in the curated screens:
 genesets-rs gsea --annotations gene_terms.tsv --terms terms.tsv --closure closure.tsv \
   --ranks rankings/<NAME>.rnk.gz --statistic wilcoxon --leading-edge-genes \
   --max-p-adjust 0.05 -o run.tsv
-genesets-workflows curate draft-ranked LIT:<NAME> --gsea-tsv run.tsv \
+genesets-curate draft-ranked LIT:<NAME> --gsea-tsv run.tsv \
   --ranks rankings/<NAME>.rnk.gz --source PMID:<id> --score-type <type> \
   --unsigned --method wilcoxon -o genesets/LIT_<NAME>.yaml
 ```
@@ -407,7 +407,7 @@ maintenance with an audit trail, not as surprise build failures:
   is held back as `needs_review` so associations are never silently duplicated.
 - **Curator decisions.** An obsoletion with only `consider` suggestions or no
   replacement needs a curator:
-  `genesets-workflows curate drift FILE --map OLD=NEW --note "why"`. Choose
+  `genesets-curate drift FILE --map OLD=NEW --note "why"`. Choose
   from the members' actual annotations, then update the `curator_note`.
 - **Audit log.** Every applied change is appended to
   `curation/ontology_migrations.tsv` (old/new id and label, kind, ontology
@@ -419,7 +419,7 @@ replacement is narrower or broader, re-check `recovery_status` against GOA as
 part of the review. For example, on 2026-11-14 no CAD member was still annotated
 to obsolete `GO:0007263`, while four carry its replacement `GO:0038060`.
 
-The eval side pins and records its GO version: `prepare_go_eval.py
+The eval side (in genesets-rs) pins and records its GO version: `prepare_go_eval.py
 --go-release YYYY-MM-DD` uses a dated release, resolving that release's archive
 layout, and every run records the OBO `data-version` in `metadata.json`.
 `score_method_vs_benchmark.py` prints that version and warns, or fails with
@@ -428,5 +428,5 @@ so version skew between the gold and the eval is never mistaken for a recall
 change.
 
 ## Domain & Multi-Species Sub-Corpora
-- [`curation/cgsa/`](cgsa/README.md) — Curated GO interpretations for the Hu et al. 2024 Nature Methods LLM gene set evaluation panel (`evals/cgsa/`).
-- [`curation/plants/`](plants/README.md) — Multi-species plant GO-interpretation gold standard (30 gene sets across 6 vascular plant species) spanning *Arabidopsis thaliana* (`NCBITaxon:3702`) and five DOE/BER bioenergy & oilseed species (*Populus trichocarpa* `NCBITaxon:3694`, *Panicum virgatum* `NCBITaxon:38727`, *Sorghum bicolor* `NCBITaxon:4558`, *Thlaspi arvense* `NCBITaxon:13288`, and *Brachypodium distachyon* `NCBITaxon:15368`), paired with the multi-species GOA evidence variant benchmark in [`evals/plants/`](../evals/plants/README.md).
+- [`curation/cgsa/`](cgsa/README.md) — Curated GO interpretations for the Hu et al. 2024 Nature Methods LLM gene set evaluation panel (`evals/cgsa/` in genesets-rs).
+- [`curation/plants/`](plants/README.md) — Multi-species plant GO-interpretation gold standard (30 gene sets across 6 vascular plant species) spanning *Arabidopsis thaliana* (`NCBITaxon:3702`) and five DOE/BER bioenergy & oilseed species (*Populus trichocarpa* `NCBITaxon:3694`, *Panicum virgatum* `NCBITaxon:38727`, *Sorghum bicolor* `NCBITaxon:4558`, *Thlaspi arvense* `NCBITaxon:13288`, and *Brachypodium distachyon* `NCBITaxon:15368`), paired with the multi-species GOA evidence variant benchmark in [`evals/plants/`](https://github.com/monarch-initiative/genesets-rs/tree/main/evals/plants/README.md).
