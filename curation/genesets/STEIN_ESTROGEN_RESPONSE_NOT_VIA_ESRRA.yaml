@@ -1,0 +1,193 @@
+gene_set_id: MSIGDB:STEIN_ESTROGEN_RESPONSE_NOT_VIA_ESRRA
+gene_set_name: STEIN_ESTROGEN_RESPONSE_NOT_VIA_ESRRA
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 18
+description: >-
+  Stein et al. identified class IV by expression profiling in human MCF-7 breast cancer cells. All 21 class IV probes
+  in Supplementary Table S2 rose with estradiol. All 21 occur in the 99-probe estrogen-regulated list and none occurs
+  in the 620-probe ESRRA-regulated list. This class records the comparison in that experiment and does not establish
+  general independence from ESRRA. The 21 probes map to the same 18 genes in MSigDB and MyGeneSet.
+contexts:
+  - term:
+      id: CHEBI:16469
+      label: 17beta-estradiol
+    context_type: chemical_perturbagen
+    role_note: Estradiol was compared with vehicle in MCF-7 cells.
+associations:
+  - term:
+      id: GO:0032355
+      label: response to estradiol
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_gap
+    insight: confirmatory
+    evidence:
+      - reference: PMID:18974123
+        reference_title: Estrogen-related receptor alpha is critical for the growth of estrogen receptor-negative
+          breast cancer.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          The source study verified the estradiol-responsive class IV expression pattern for RET by PCR.
+      - reference: PMID:15986123
+        reference_title: GREB 1 is a critical regulator of hormone dependent breast cancer growth.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        snippet: GREB 1 induction by E2 was rapid
+        explanation: >-
+          The authors measured increased GREB1 expression after estradiol exposure in MCF-7 cells.
+    curator_note: >-
+      RET and GREB1 provide direct examples of estradiol-responsive transcripts. Figure 1C validates RET as the
+      class IV example. Independent MCF-7 data show induction of GREB1. None of the 18 query genes reaches this
+      exact response term in the pinned human GOA.
+  - term:
+      id: GO:0004714
+      label: transmembrane receptor protein tyrosine kinase activity
+    aspect: molecular_function
+    category: supporting_process
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.05422095
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 18
+      target_size: 60
+      overlap_genes: [RET]
+    curator_note: >-
+      RET encodes the receptor tyrosine kinase validated by the source study and is the only annotated carrier.
+      The increase in RET RNA does not measure catalytic activity.
+  - term:
+      id: GO:0007189
+      label: adenylate cyclase-activating G protein-coupled receptor signaling pathway
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.01149197
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 18
+      target_size: 177
+      overlap_genes: [ADCY9, CALCR]
+    curator_note: >-
+      CALCR and ADCY9 contribute a receptor and an adenylyl cyclase to the class IV RNA pattern. Both carry the
+      pathway annotation. The experiment did not test whether they were coupled in these cells or whether cyclic
+      AMP changed.
+  - term:
+      id: GO:0005520
+      label: insulin-like growth factor binding
+    aspect: molecular_function
+    category: marker_driven_plausible
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.01747975
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 18
+      target_size: 19
+      overlap_genes: [IGFBP4]
+    curator_note: >-
+      IGFBP4 is the sole released gene annotated to insulin-like growth factor binding. Its induction supports a
+      binding-protein component but does not establish the amount of free growth factor in the culture.
+published_analyses:
+  - reference: PMID:18974123
+    reference_title: Estrogen-related receptor alpha is critical for the growth of estrogen receptor-negative breast
+      cancer.
+    analysis_role: original
+    tool: Onto-Express
+    method: Hypergeometric GO overrepresentation on the full estradiol-regulated input, using the workbook’s collapse
+      setting.
+    annotation_source: GO with the Affymetrix HG-U133A reference
+    membership_size: 99
+    membership_note: The input comprised 99 ER-regulated probe sets, including all 21 class IV source probes. The
+      comparison also included probes from other classes.
+    correction: FDR
+    data_url: https://doi.org/10.1158/0008-5472.22375811.v1
+    summary: The full ER-regulated input yielded DNA replication and replication initiation among the five terms
+      displayed on the significant-terms sheet. The authors did not report a class IV-only test.
+    reported_terms:
+      - reported_label: DNA replication
+        reported_id: GO:0006260
+        term:
+          id: GO:0006260
+          label: DNA replication
+        p_value: 1.85944071251498e-09
+        p_adjust: 8.42326642769286e-07
+        authors_stance: highlighted
+      - reported_label: DNA replication initiation
+        reported_id: GO:0006270
+        term:
+          id: GO:0006270
+          label: DNA replication initiation
+        p_value: 3.10905727274324e-07
+        p_adjust: 4.69467648184229e-05
+        authors_stance: highlighted
+  - reference: PMID:18974123
+    reference_title: Estrogen-related receptor alpha is critical for the growth of estrogen receptor-negative breast
+      cancer.
+    analysis_role: original
+    tool: Onto-Express
+    method: Hypergeometric GO overrepresentation on the full estradiol-regulated input, using the workbook’s expand
+      setting.
+    annotation_source: GO with the Affymetrix HG-U133A reference
+    membership_size: 99
+    membership_note: The input comprised 99 ER-regulated probe sets, including all 21 class IV source probes. The
+      comparison also included probes from other classes.
+    correction: FDR
+    data_url: https://doi.org/10.1158/0008-5472.22375811.v1
+    summary: The full ER-regulated input yielded DNA replication and replication initiation among the five terms
+      displayed on the significant-terms sheet. The authors did not report a class IV-only test.
+    reported_terms:
+      - reported_label: DNA replication
+        reported_id: GO:0006260
+        term:
+          id: GO:0006260
+          label: DNA replication
+        p_value: 1.83553172661277e-12
+        p_adjust: 8.31495872155585e-10
+        authors_stance: highlighted
+      - reported_label: DNA replication initiation
+        reported_id: GO:0006270
+        term:
+          id: GO:0006270
+          label: DNA replication initiation
+        p_value: 1.09634338940622e-07
+        p_adjust: 2.4832177770051e-05
+        authors_stance: highlighted
+  - reference: PMID:34404849
+    reference_title: Combined genetic and chemical screens indicate protective potential for EGFR inhibition to
+      cardiomyocytes under hypoxia.
+    analysis_role: reanalysis
+    tool: Dimensionality reduction-based pathway analysis
+    method: The authors analyzed a cardiomyocyte hypoxia-reoxygenation screen using pathway membership.
+    membership_size: 18
+    membership_note: Table 1 gives pathway length 18 and two genes found. The row does not name the two genes.
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8371130/#Tab1
+    summary: Table 1 reports P = 0.023 for the pathway and P = 0.070 for category fitness. These are distinct reported
+      statistics.
