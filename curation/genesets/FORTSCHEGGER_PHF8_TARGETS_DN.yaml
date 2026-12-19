@@ -12,14 +12,16 @@ description: >-
   hairpin. Fortschegger et al. used a greater than twofold mean change and reported 780 annotated transcripts.
   MSigDB maps 785 source Gene IDs to 783 released symbols. The benchmark query has 819 symbols. Of 769 source
   IDs matched to an array probe, 766 had a probe with the named direction in all three replicates after averaging
-  each dye swap in the deposited knockdown/control log2 ratios.
+  each dye swap in the deposited knockdown/control log2 ratios. CCDC6, SCD and CNOT6 also occur in the UP
+  release. The authors excluded them from their downstream analysis because their probes changed in opposite
+  directions.
 associations:
   - term:
       id: GO:0006357
       label: regulation of transcription by RNA polymerase II
     aspect: biological_process
-    category: core_process
-    confidence: high
+    category: supporting_process
+    confidence: medium
     specificity: broadly_expressed
     seed_source: curator_added
     recovery_status: annotation_supported
@@ -27,13 +29,12 @@ associations:
     evidence:
       - reference: PMID:20421419
         reference_title: PHF8 targets histone methylation and RNA polymerase II to activate transcription.
-        supports: SUPPORT
+        supports: NEUTRAL
         evidence_source: IN_VITRO
         explanation: >-
-          The paper reports selective transcriptional changes after depletion of the coactivator. Promoter
-          occupancy alone did not distinguish increasing from decreasing genes, and the authors saw no consistent
-          change in polymerase occupancy at the candidate promoters.
-        snippet: PHF8 can act as a transcriptional coactivator
+          Figure 6 distinguishes the selective transcriptional response from promoter occupancy. The general
+          coactivator assay characterizes the perturbation. Evidence for a regulator subset among the reduced
+          transcripts comes from their membership and annotation.
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
@@ -49,9 +50,9 @@ associations:
         RPS14, RTF1, SDCBP, SIN3B, STING1, SUDS3, SUPT4H1, TAF7, TBL1XR1, TLR4, TNIP1, UBE2D1, USF3, USP22,
         VDR, ZBTB4, ZBTB47, ZHX3, ZMIZ2, ZNF655]
     curator_note: >-
-      PHF8 is the intended knockdown and its transcript is present in the released down arm, although the
-      authors excluded it from downstream functional analysis. ELL2 and TAF7 connect the remaining response
-      to transcription by RNA polymerase II. All three TAF7 replicate means decreased.
+      ELL2 and TAF7 are downstream polymerase II regulators with reduced transcripts. PHF8 itself verifies
+      the perturbation. Although the arm includes 78 annotated query genes, this broad term is underrepresented
+      relative to the background and describes only a supporting subset.
   - term:
       id: GO:0005925
       label: focal adhesion
@@ -61,16 +62,16 @@ associations:
     specificity: broadly_expressed
     seed_source: curator_added
     recovery_status: annotation_supported
-    insight: mechanistic
+    insight: confirmatory
     evidence:
       - reference: PMID:20421419
         reference_title: PHF8 targets histone methylation and RNA polymerase II to activate transcription.
         supports: SUPPORT
         evidence_source: IN_VITRO
         explanation: >-
-          The authors highlight an adhesion pathway among the downregulated transcripts. The current component
-          annotation identifies specific adhesion proteins in the released list. The arrays do not measure
-          adhesion strength.
+          In the Results accompanying Figure 6, the authors report a focal-adhesion pathway among downregulated
+          genes in their DAVID analysis. Annotated structural members support the corresponding cellular component.
+          The arrays did not measure adhesion strength.
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
@@ -89,20 +90,20 @@ associations:
       id: GO:0140683
       label: histone H3K9me/H3K9me2 demethylase activity
     aspect: molecular_function
-    category: supporting_process
+    category: marker_driven_plausible
     confidence: medium
     specificity: broadly_expressed
     seed_source: curator_added
     recovery_status: annotation_supported
-    insight: confirmatory
     evidence:
       - reference: PMID:20421419
         reference_title: PHF8 targets histone methylation and RNA polymerase II to activate transcription.
         supports: SUPPORT
         evidence_source: IN_VITRO
         explanation: >-
-          Separate biochemical assays established the activity of the targeted enzyme. Reduced transcript
-          abundance does not demonstrate a genome-wide increase in the corresponding histone marks.
+          Biochemical assays in the source study characterize the depleted enzyme. A change in demethylase
+          activity across the reduced signature was not measured.
+        snippet: a histone demethylase that removes repressive histone H3 dimethyl lysine 9 marks
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
@@ -113,8 +114,9 @@ associations:
       target_size: 6
       overlap_genes: [HR, PHF8]
     curator_note: >-
-      PHF8 and HR carry the demethylase annotation. All three PHF8 probes decreased, as did the HR probe.
-      The first decrease verifies the perturbation. The second contributes a distinct annotated member.
+      PHF8 is the deliberately depleted enzyme. HR is the sole independent annotated carrier. Each had a reduced
+      transcript in the deposited arrays. These observations provide limited evidence for a change in the
+      expression of other demethylases.
   - term:
       id: GO:0016192
       label: vesicle-mediated transport
@@ -131,8 +133,9 @@ associations:
         supports: SUPPORT
         evidence_source: IN_VITRO
         explanation: >-
-          Supplementary Figure S7 follows selected transcripts with a second hairpin. The reported decreases
-          support a vesicle-trafficking component. Transport rates were not measured.
+          The Results paragraph following Figure 6 lists the eleven transcripts examined by quantitative PCR
+          in supplementary Figure S7A, including AP1S2, OPHN1 and CLN5. The relationship to vesicle transport
+          comes from their annotations.
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
@@ -148,27 +151,26 @@ associations:
         RAB8B, RANGRF, REPS2, RILP, RP2, SAMD9, SCARA3, SCRN1, SNX12, SSC4D, STX16, STXBP6, SYT17, TEX261,
         TINAGL1, TMED8, TMEM50B, TVP23B, TVP23C, VAMP8, VAPA, VPS13A, VPS35, VPS37A, WIPI1, YIF1B]
     curator_note: >-
-      AP1S2, OPHN1 and CLN5 are released transport genes whose downregulation the authors also confirmed by
-      quantitative PCR. CCDC6, SCD and CNOT6 had opposing probe directions and are uninformative about the
-      direction of transport.
+      AP1S2, OPHN1 and CLN5 carry the vesicle-transport annotation. The authors independently confirmed their
+      lower transcript abundance by quantitative PCR. Movement of vesicles was not assayed.
   - term:
       id: GO:0005764
       label: lysosome
     aspect: cellular_component
-    category: supporting_process
+    category: marker_driven_plausible
     confidence: medium
     specificity: broadly_expressed
     seed_source: curator_added
     recovery_status: annotation_supported
-    insight: confirmatory
     evidence:
       - reference: PMID:20421419
         reference_title: PHF8 targets histone methylation and RNA polymerase II to activate transcription.
-        supports: SUPPORT
+        supports: NEUTRAL
         evidence_source: IN_VITRO
         explanation: >-
-          The authors validated selected transcripts linked to neurodevelopmental disorders. Their lysosomal
-          annotation provides a specific interpretation of that subset.
+          The Results paragraph following Figure 6 names CLN5, IDS and OCRL among the candidate transcripts
+          checked by quantitative PCR in supplementary Figure S7A. Their lysosomal annotation is a curator
+          interpretation. The study did not test lysosome function.
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
