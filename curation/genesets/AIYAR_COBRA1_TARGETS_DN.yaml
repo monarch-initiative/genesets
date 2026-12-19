@@ -17,39 +17,6 @@ associations:
       id: GO:0160239
       label: transcription pausing by RNA polymerase II
     aspect: biological_process
-    category: core_process
-    confidence: high
-    specificity: broadly_expressed
-    seed_source: curator_added
-    recovery_status: annotation_supported
-    insight: confirmatory
-    evidence:
-      - reference: PMID:17043641
-        reference_title: Regulation of clustered gene expression by cofactor of BRCA1 (COBRA1) in breast cancer
-          cells.
-        supports: SUPPORT
-        evidence_source: IN_VITRO
-        explanation: >-
-          The authors identify polymerase stalling as a function of the depleted factor. MSigDB maps decreased-arm
-          probe 202757_at to that factor.
-        snippet: by stalling RNA polymerase II
-    enrichment_stats:
-      method: fisher
-      p_adjust_method: bonferroni
-      p_value: 0.01015793
-      p_adjust: 1.0
-      overlap: 1
-      query_size: 33
-      target_size: 6
-      overlap_genes: [NELFB]
-    curator_note: >-
-      NELFB, the targeted pausing factor, is the sole annotated carrier. Its reduced transcript accounts for
-      the direct link to polymerase pausing. The abundance of the other transcripts does not measure polymerase
-      occupancy.
-  - term:
-      id: GO:0070160
-      label: tight junction
-    aspect: cellular_component
     category: marker_driven_plausible
     confidence: medium
     specificity: broadly_expressed
@@ -62,9 +29,44 @@ associations:
         supports: SUPPORT
         evidence_source: IN_VITRO
         explanation: >-
+          The primary study describes the pausing function of the depleted protein. The released probe 202757_at
+          maps to NELFB. This supports the identity of the perturbation and its marker in the decreased arm.
+        snippet: repress estrogen-stimulated transcription of trefoil factor 1 (TFF1 or pS2) by stalling RNA
+          polymerase II
+    enrichment_stats:
+      method: >-
+        fisher
+      p_adjust_method: bonferroni
+      p_value: 0.01015793
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 33
+      target_size: 6
+      overlap_genes: [NELFB]
+    curator_note: >-
+      NELFB is the sole pausing carrier and is itself the target of the hairpin. Its lower transcript level
+      marks the perturbation. The expression contrast provides no independent readout of polymerase pausing
+      among the downstream genes.
+  - term:
+      id: GO:0070160
+      label: tight junction
+    aspect: cellular_component
+    category: marker_driven_plausible
+    confidence: low
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    evidence:
+      - reference: PMID:17043641
+        reference_title: Regulation of clustered gene expression by cofactor of BRCA1 (COBRA1) in breast cancer
+          cells.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
           Supplemental Table 1 gives a signed fold change of -2.45 for claudin 4 relative to the control.
     enrichment_stats:
-      method: fisher
+      method: >-
+        fisher
       p_adjust_method: bonferroni
       p_value: 0.2126302
       p_adjust: 1.0
@@ -91,9 +93,11 @@ associations:
         supports: SUPPORT
         evidence_source: IN_VITRO
         explanation: >-
-          Supplemental Table 1 gives a signed fold change of -1.53 for the replication licensing factor MCM2.
+          Supplemental Table 1 gives a signed fold change of -1.53 for MCM2, the released carrier. MCM7 contributes
+          only to the benchmark-query overlap.
     enrichment_stats:
-      method: fisher
+      method: >-
+        fisher
       p_adjust_method: bonferroni
       p_value: 0.04980907
       p_adjust: 1.0
@@ -121,10 +125,12 @@ associations:
         supports: SUPPORT
         evidence_source: IN_VITRO
         explanation: >-
-          Supplemental Table 1 reports a signed fold change of -1.59 for the serine/arginine-rich splicing
-          factor encoded by SRSF2.
+          Supplemental Table 1 gives a signed fold change of -1.59 for the splicing factor encoded by SRSF2.
+          For DCPS, MSigDB maps probe 218774_at to the gene and the pinned human GOA includes it under RNA
+          splicing.
     enrichment_stats:
-      method: fisher
+      method: >-
+        fisher
       p_adjust_method: bonferroni
       p_value: 0.1019496
       p_adjust: 1.0
