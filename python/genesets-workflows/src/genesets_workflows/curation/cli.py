@@ -81,6 +81,25 @@ def warnings_cmd(
     typer.echo(f"warnings: {total}, files: {len(files)}")
 
 
+@app.command("check-reference-cache")
+def check_reference_cache(
+    paths: list[Path] = typer.Argument(None, help="Interpretation YAMLs (default: every curation/genesets/*.yaml)."),
+    cache_dir: Path = typer.Option(Path("curation/references_cache"), "--cache-dir"),
+    ref_config: Path = typer.Option(Path("curation/conf/reference_validator_config.yaml"), "--ref-config"),
+) -> None:
+    """Fail if any cited reference, with or without a snippet, has no committed cache entry."""
+    from genesets_workflows.curation import reference_cache
+
+    files = list(paths or sorted(Path("curation/genesets").glob("*.yaml")))
+    missing = reference_cache.missing_entries(files, cache_dir, ref_config)
+    for path, ref, cache_path in missing:
+        typer.echo(f"ERROR {path.name}: {ref} has no committed cache file ({cache_path})")
+    if missing:
+        typer.echo("Add each with `just curate-fetch-reference <id>` and commit the file.")
+        raise typer.Exit(1)
+    typer.echo(f"every reference cited in {len(files)} file(s) has a committed cache entry")
+
+
 @app.command()
 def drift(
     paths: list[Path] = typer.Argument(None, help="Interpretation YAMLs (default: every curation/genesets/*.yaml)."),

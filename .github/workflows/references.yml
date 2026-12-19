@@ -1,0 +1,42 @@
+name: references
+
+# Checks every evidence snippet in curation/genesets/ against the committed
+# reference cache (curation/references_cache/), with the network cut off for
+# the check itself. A snippet that is not verbatim, or a cited reference with
+# no committed cache file, fails the PR. See curation/README.md.
+on:
+  pull_request:
+    paths:
+      - "curation/genesets/**"
+      - "curation/references_cache/**"
+      - "curation/conf/reference_validator_config.yaml"
+      - "curation/schema/**"
+      - "python/genesets-workflows/**"
+      - "justfile"
+      - ".github/workflows/references.yml"
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-references:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v6
+      - uses: extractions/setup-just@v3
+      - name: Install the curation tools
+        run: uv sync --project python/genesets-workflows --extra curation
+      - name: Validate snippets against the committed cache, offline
+        env:
+          # Any attempt to fetch a reference fails, so only the committed cache counts.
+          # (Actions env names are case-insensitive, so the lowercase forms can't be set too;
+          # Python's HTTP clients read the uppercase ones.)
+          HTTP_PROXY: http://127.0.0.1:9
+          HTTPS_PROXY: http://127.0.0.1:9
+          NO_PROXY: ""
+          UV_OFFLINE: "1"
+        run: just curate-validate-references-offline
