@@ -1,0 +1,302 @@
+gene_set_id: MSIGDB:SU_LIVER
+gene_set_name: SU_LIVER
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 72
+description: >-
+  Su et al. compared expression across normal human tissues. They selected probes with average difference above
+  200 in one tissue and below 100 in the other tissues of their comparison. All 58 MSigDB source probes match
+  the liver rows in human Supplementary Table 1. The 57 released genes map to 72 query symbols in the benchmark,
+  of which 70 are in the human GOA background. The additional query symbols include CYP11B1, CYP11B2 and CYP21A2.
+  The biological interpretation uses the released liver genes.
+contexts:
+  - term:
+      id: UBERON:0002107
+      label: liver
+    context_type: anatomical_structure
+    role_note: Each source probe has its highest expression in human liver among the tissues compared.
+associations:
+  - term:
+      id: GO:0000050
+      label: urea cycle
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:11904358
+        reference_title: Large-scale analysis of the human and mouse transcriptomes.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        snippet: we profiled gene expression from 91 human and mouse samples
+        explanation: >-
+          Supplementary Table 1 defines the liver panel from tissue-level RNA measurements. The rows establish
+          membership and the direction of the expression contrast.
+      - reference: PMID:23403242
+        reference_title: Histopathological findings in livers of patients with urea cycle disorders.
+        supports: SUPPORT
+        evidence_source: HUMAN_CLINICAL
+        snippet: enzymes that constitute the hepatic ammonia detoxification pathway
+        explanation: >-
+          The investigators examined human liver specimens from patients with urea cycle disorders, including
+          CPS1 deficiency.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.0009744671
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 70
+      target_size: 13
+      overlap_genes: [ARG1, CPS1]
+    curator_note: >-
+      CPS1 initiates carbamoyl phosphate production, and ARG1 releases urea at the end of the cycle. These two
+      released enzymes ground the hepatic nitrogen-disposal interpretation. The tissue array measured transcript
+      abundance.
+  - term:
+      id: GO:0034358
+      label: plasma lipoprotein particle
+    aspect: cellular_component
+    category: core_component
+    confidence: high
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:8187207
+        reference_title: Oleate stimulates the formation of triglyceride-rich particles containing apoB100-apo(a)
+          in long-term primary cultures of human hepatocytes.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        snippet: both unbound and bound to apo B100
+        explanation: >-
+          In normal human hepatocyte cultures the authors detected apo(a) bound to apo B100 in the medium.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.003360909
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 70
+      target_size: 24
+      overlap_genes: [APOB, LPA]
+    curator_note: >-
+      APOB and LPA encode the two particle constituents represented by the released genes. In primary human hepatocyte
+      cultures, secreted particles contained apo(a) together with apo B100. LIPC is also present in the panel
+      and acts on circulating lipoproteins.
+  - term:
+      id: GO:0007596
+      label: blood coagulation
+    aspect: biological_process
+    category: supporting_process
+    confidence: high
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 9.954092e-07
+      p_adjust: 0.02088767
+      overlap: 7
+      query_size: 70
+      target_size: 147
+      overlap_genes: [C4BPB, CSRP1, CYP4F11, F12, F9, SERPINC1, SERPIND1]
+    curator_note: >-
+      F9, F12, SERPINC1 and SERPIND1 show that the liver-high set includes both clotting factors and coagulation
+      inhibitors. The experiment profiled liver RNA. It did not assay clot formation. CSRP1 is present only in
+      the expanded query.
+  - term:
+      id: GO:0006805
+      label: xenobiotic metabolic process
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.001399296
+      p_adjust: 1.0
+      overlap: 4
+      query_size: 70
+      target_size: 134
+      overlap_genes: [CYP1A2, CYP3A7, SLC22A1, UGT2B4]
+    curator_note: >-
+      CYP1A2, CYP3A7, UGT2B4 and SLC22A1 are released members with this annotation. They connect oxidative metabolism,
+      conjugation and transport in the liver panel. The interpretation does not depend on the additional CYP genes
+      contributed by query mapping.
+published_analyses:
+  - reference: PMID:32517019
+    reference_title: Computational Analysis of Transcriptomic and Proteomic Data for Deciphering Molecular Heterogeneity
+      and Drug Responsiveness in Model Human Hepatocellular Carcinoma Cell Lines.
+    analysis_role: reanalysis
+    tool: ssGSEA
+    method: >-
+      The authors used MSigDB sets to interpret principal-component loadings and to score individual hepatocellular
+      carcinoma cell lines.
+    summary: >-
+      SU_LIVER was among the positively enriched sets at the liver-like end of the first component. The paper
+      also used per-line scores to compare differentiation and drug sensitivity.
+  - reference: PMID:34150665
+    reference_title: Identification of NAA40 as a Potential Prognostic Marker for Aggressive Liver Cancer Subtypes.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: >-
+      The authors compared high and low NAA40 expression quartiles in human liver cancer cohorts.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC8208081.1/DataSheet_1.docx
+    summary: >-
+      Supplementary Table 4 reports enrichment in the low quartile of GSE112790. The historical set size was 57,
+      NES was -1.55 and FDR q was 0.038.
+    correction: GSEA false discovery rate
+  - reference: PMID:26473164
+    reference_title: Pigment Epithelium-Derived Factor (PEDF) Inhibits Wnt/ β -catenin Signaling in the Liver.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: >-
+      The authors compared liver expression in pigment epithelium-derived factor knockout and control mice.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC4604042.1/NIHMS710632-supplement-01.pdf
+    summary: >-
+      Supplementary Table 3 lists SU_LIVER among the downregulated signatures with NES -2.408 and FDR q 0.011.
+    correction: GSEA false discovery rate
+  - reference: PMID:26343385
+    reference_title: Virtual microdissection identifies distinct tumor- and stroma-specific subtypes of pancreatic
+      ductal adenocarcinoma.
+    analysis_role: reanalysis
+    tool: Kolmogorov–Smirnov test
+    method: >-
+      The study decomposed expression profiles from pancreatic tumors and tested the highest-weighted genes from
+      the inferred liver factor for enrichment.
+    summary: >-
+      SU_LIVER was enriched at P < 1e-10. The authors interpreted the factor as a contribution from normal tissue.
+  - reference: PMID:39497418
+    reference_title: Chronic overlapping pain conditions and nociplastic pain.
+    analysis_role: reanalysis
+    tool: FUMA
+    method: >-
+      The authors tested the full list of significant nociplastic pain genes from the multivariate
+      transcriptome-wide association study against MSigDB sets.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11617767.1/mmc1.pdf
+    summary: >-
+      Supplementary Table S4 reports enrichment of SU_LIVER in the full list of significant nociplastic pain genes.
+    reported_terms:
+      - reported_label: SU_LIVER
+        p_value: 3.73e-06
+        p_adjust: 0.0123
+        significant: true
+        authors_stance: reported
+  - reference: PMID:39497418
+    reference_title: Chronic overlapping pain conditions and nociplastic pain.
+    analysis_role: reanalysis
+    tool: FUMA
+    method: >-
+      The authors tested the pain-specific gene list from the multivariate
+      transcriptome-wide association study against MSigDB sets.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11617767.1/mmc1.pdf
+    summary: >-
+      Supplementary Table S5 reports enrichment of SU_LIVER in the pain-specific gene list.
+    reported_terms:
+      - reported_label: SU_LIVER
+        p_value: 1.35e-06
+        p_adjust: 0.00445
+        significant: true
+        authors_stance: reported
+  - reference: PMID:40239619
+    reference_title: Evolution of the tumor immune landscape during treatment with tebentafusp, a T cell receptor-CD3
+      bispecific.
+    analysis_role: reanalysis
+    tool: fgsea
+    method: >-
+      The authors used SU_LIVER to examine whether biopsy site contributed to the expression differences in a
+      tebentafusp study.
+    summary: >-
+      The liver-versus-other-site comparison showed elevated hepatocyte-specific expression in liver biopsies,
+      supporting the authors’ tissue-composition interpretation.
+  - reference: PMID:41285838
+    reference_title: Evaluation of in vitro liver models and non-human primates for predicting ADAR RNA editing
+      efficiency in human liver.
+    analysis_role: reanalysis
+    tool: GSEA preranked
+    method: >-
+      The authors ranked differential expression against HeLa cells by the Wald statistic and tested the v2023.2.Hs
+      SU_LIVER set.
+    summary: >-
+      Primary hepatocyte models had liver-specific enrichment similar to human liver samples. The authors used
+      the scores as measures of liver identity.
+  - reference: PMID:41231825
+    reference_title: 'Unveiling complex patterns: An information-theoretic approach to high-order behaviors in
+      microarray data.'
+    analysis_role: reanalysis
+    tool: Gene set enrichment analysis
+    method: >-
+      The authors examined gene communities identified in hepatocellular carcinoma microarray data.
+    summary: >-
+      SU_LIVER was among the named signatures in the hepatic cancer analysis. The reported set name identifies
+      liver-associated transcription in those data.
+  - reference: PMID:42062606
+    reference_title: Integration of 117 machine learning algorithms and single-cell transcriptomics identifies
+      macrophage polarization and ER stress signatures for cancer prognosis and precision therapy.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: >-
+      The authors examined MSigDB enrichment for CASP3 in their individual-gene analyses.
+    summary: >-
+      Figure 1G identifies the CASP3 comparison. Table 2 reports a positive NES of 2.861535.
+    membership_note: The tested SU_LIVER set contained 44 genes, compared with 57 in the current release.
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13275951/#Tab2
+    reported_terms:
+      - reported_label: SU LIVER
+        p_value: 1.00e-10
+        p_adjust: 1.21e-09
+        significant: true
+        authors_stance: reported
+  - reference: PMID:42062606
+    reference_title: Integration of 117 machine learning algorithms and single-cell transcriptomics identifies
+      macrophage polarization and ER stress signatures for cancer prognosis and precision therapy.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: >-
+      The authors examined MSigDB enrichment for NOD2 in their individual-gene analyses.
+    summary: >-
+      Figure 1I identifies the NOD2 comparison. Table 2 reports a positive NES of 2.819568.
+    membership_note: The tested SU_LIVER set contained 44 genes, compared with 57 in the current release.
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13275951/#Tab2
+    reported_terms:
+      - reported_label: SU LIVER
+        p_value: 2.70e-10
+        p_adjust: 3.19e-09
+        significant: true
+        authors_stance: reported
+  - reference: PMID:42997913
+    reference_title: >-
+      Molecular subtyping, prognostic evaluation, and tumor immune microenvironment heterogeneity in
+      intrahepatic cholangiocarcinoma based on epithelial-mesenchymal transition and mitophagy-related genes.
+    analysis_role: reanalysis
+    tool: clusterProfiler
+    method: >-
+      The authors compared the expression profiles of two molecular subtypes of intrahepatic
+      cholangiocarcinoma from TCGA. They tested sets of 10 to 500 genes with 1,000 permutations.
+    annotation_source: MSigDB C2 v2024.1.Hs
+    membership_note: Table 4 gives a tested SU_LIVER size of 55 genes, compared with 57 in the current release.
+    correction: Benjamini-Hochberg
+    summary: >-
+      Table 4 reports SU_LIVER with NES 2.706943 and q value 9.20e-09 in the subtype comparison.
+      The authors used adjusted P below 0.05 and q below 0.25.
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13743237/#t4
+    reported_terms:
+      - reported_label: SU_LIVER
+        p_adjust: 1.12e-08
+        significant: true
+        authors_stance: reported
