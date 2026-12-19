@@ -8,12 +8,10 @@ taxon:
 direction: NA
 n_genes: 421
 description: >-
-  The Naive T-cell cluster retains CD3D, CD3E, CD3G, CD28, CCR7 and LEF1 despite many abundant
-  ribosomal transcripts. The signature supports T cell identity and receptor machinery. It
-  does not establish antigen-driven activation in the donor samples. The 416 original MSigDB
-  Ensembl identifiers match the Naive T-cell marker rows of Supplementary Table E5 with Pearson
-  correlation above 0.1 and P below 0.05. MyGeneSet releases 421 distinct symbols, of which
-  383 match the worksheet symbols literally and 384 map to the pinned human GOA background.
+  The naive T cell markers in healthy human bone marrow include CD3D, CD3E, CD3G and CD28
+  alongside CCR7 and LEF1. Ribosomal protein transcripts have the strongest correlations
+  with the cluster. The receptor transcripts support T cell identity and signaling capacity.
+  The atlas did not measure antigen-driven activation.
 contexts:
   - term:
       id: CL:0000898
@@ -54,17 +52,19 @@ associations:
       id: GO:0030217
       label: T cell differentiation
     aspect: biological_process
-    category: core_process
+    category: supporting_process
     confidence: medium
     specificity: lineage_shared
     seed_source: curator_added
     recovery_status: annotation_supported
     insight: confirmatory
     curator_note: >-
-      Annotated source markers include CCR7, CD28, CD3D, FOXP1 and GATA3. Human GOA assigns
-      20 of 384 mapped members to this term or a descendant (137 background genes). The collection
-      of developmental and lineage markers supports a T-lineage differentiation signature.
-      A cross-sectional marker set does not show that these cells are differentiating in marrow.
+      Human GOA assigns 20 of 384 mapped members to this term or a descendant (137 background
+      genes). GATA3 is annotated directly to T cell differentiation. CCR7 and CD3D carry
+      annotations to thymic selection, CD28 to regulatory T cell differentiation, and FOXP1
+      to T follicular helper cell differentiation. These annotations support the developmental
+      history of the T cell lineage. The atlas sampled naive T cells at one time point and
+      provides no measure of ongoing differentiation in marrow.
     evidence:
       - reference: PMID:30243574
         reference_title: The Human Cell Atlas bone marrow single-cell interactive web portal.
@@ -77,7 +77,7 @@ associations:
       label: T cell homeostasis
     aspect: biological_process
     category: supporting_process
-    confidence: medium
+    confidence: low
     specificity: lineage_shared
     seed_source: curator_added
     recovery_status: annotation_supported
@@ -94,3 +94,27 @@ associations:
         evidence_source: HUMAN_CLINICAL
         explanation: >-
           SIT1 is a positive Naive T-cell marker in Table E5.
+  - term:
+      id: GO:0006412
+      label: translation
+    aspect: biological_process
+    category: nonspecific
+    confidence: high
+    specificity: ubiquitous
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    artifact_cause: overly_general_term
+    curator_note: >-
+      Human GOA assigns 82 of 384 mapped members to translation or a descendant (387 background
+      genes). They include the small-subunit proteins RPS27, RPS29 and RPS25 and the large-subunit
+      proteins RPL30 and RPL21. Translation accounts for a substantial part of the marker list
+      but is shared across cell types. Transcript abundance alone does not establish an increased
+      rate of protein synthesis in naive T cells.
+    evidence:
+      - reference: PMID:30243574
+        reference_title: The Human Cell Atlas bone marrow single-cell interactive web portal.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          RPS27, RPL30, RPS29, RPS25 and RPL21 are the five highest-correlating markers of the
+          Naive T-cell cluster in supplementary Table E5.
