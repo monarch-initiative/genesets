@@ -1,0 +1,193 @@
+gene_set_id: LIT:ZIMA_2026_CCI_HIPPOCAMPUS_MALE_UP
+gene_set_name: ZIMA_2026_CCI_HIPPOCAMPUS_MALE_UP
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:10090
+  label: Mus musculus
+direction: UP
+series: SERIES:ZIMA_2026_CCI_HIPPOCAMPUS
+series_role: male_up
+n_genes: 664
+description: >-
+  Genes higher in the ipsilateral hippocampus of male mice 5 days after
+  controlled cortical impact than in male sham mice, from Zima et al.
+  (Neurotrauma Rep 2026, PMID:43048324,
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC13775236/), a study of sex
+  differences in the hippocampal response to brain injury.
+  MEMBERSHIP: Supplemental Table 1, the male injured versus sham DESeq2
+  contrast from a factorial sex by injury model, adjusted p below 0.05
+  and absolute log2 fold change above 0.5 (664 genes, symbols as
+  published).
+  DESIGN AND FLAWS: as for the female up set (three mice per group, a
+  whole-genome GO universe, sex differences read from separate lists
+  rather than tested). Here the authors single out extracellular matrix
+  terms as male, but the female list is enriched for the same terms.
+  INTERPRETATION: astrocyte and microglial activation with glial scar
+  formation (Gfap, Vim, Cd68, collagens, Timp1); 363 of these genes are
+  also in the female list. Unlike the female list it carries no cell
+  proliferation signal (mitotic cell cycle 0.8-fold).
+contexts:
+- term:
+    id: UBERON:0002421
+    label: hippocampal formation
+  context_type: anatomical_structure
+  role_note: >-
+    Ipsilateral hippocampus dissected 5 days after injury, bulk RNA-seq,
+    adult C57BL/6 mice.
+- term:
+    id: MONDO:0858950
+    label: traumatic brain injury
+  context_type: disease
+  role_note: >-
+    Moderate to severe controlled cortical impact over the parietal
+    cortex, compared with sham craniotomy.
+associations:
+- term:
+    id: GO:0002697
+    label: regulation of immune effector process
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: core_process
+  confidence: high
+  specificity: lineage_shared
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: >-
+    The authors' top male term (52 of 594). With is_a and part_of only,
+    48 carriers, 3.6-fold over all annotated mouse genes, p 2e-14
+    (Trem2, Tyrobp, Cd74, H2-D1, H2-K1, Fcgr1, Fcgr3, Spi1 and others).
+    Microglial and immune activation, shared with females.
+  evidence:
+  - reference: PMID:43048324
+    reference_title: Hippocampal transcriptomic response to experimental traumatic brain injury in male and female mice.
+    supports: SUPPORT
+    evidence_source: MODEL_ORGANISM
+    snippet: Gene ontology (GO) analysis of DEGs showed a prominent enrichment for upregulated immune and inflammatory-related biological process terms in both females and males.
+    explanation: The abstract's summary of the up lists.
+- term:
+    id: GO:0001774
+    label: microglial cell activation
+  seed_source: curator_added
+  aspect: biological_process
+  category: core_process
+  confidence: high
+  specificity: cell_type_specific
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: >-
+    The specific term behind the immune signal. Nine carriers (Trem2,
+    Tyrobp, Csf1r, C1qa, C5ar1, Tlr2, Grn, Ager, Il10ra), 8-fold, p 1e-6;
+    the female list also has nine carriers, 6.7-fold. A good
+    method should rank this above general leukocyte terms for brain
+    tissue.
+- term:
+    id: GO:0030198
+    label: extracellular matrix organization
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: lineage_shared
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: >-
+    In the authors' male top 20 (35 of 594) and presented, with the
+    molecular function terms below, as a male feature. Thirty-four
+    carriers (Col1a1, Col1a2, Col3a1, Eln, Fbln1, Fbln5, Loxl1, Serpinh1,
+    Tgfb1, Gfap and others), 3.9-fold, p 1e-11. The female list gives
+    3.2-fold with 34 carriers, so this is shared scar formation; the
+    difference between the sexes is in rank, not in enrichment.
+  evidence:
+  - reference: PMID:43048324
+    reference_title: Hippocampal transcriptomic response to experimental traumatic brain injury in male and female mice.
+    supports: REFUTE
+    evidence_source: MODEL_ORGANISM
+    snippet: multiple terms for extracellular matrix were highly ranked in male mice
+    explanation: The authors' framing, which the female list does not bear out.
+- term:
+    id: GO:0005201
+    label: extracellular matrix structural constituent
+  seed_source: enrichment_recovered
+  aspect: molecular_function
+  category: supporting_process
+  confidence: medium
+  specificity: lineage_shared
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: >-
+    Highlighted by the authors for males. Nineteen carriers, 4.3-fold,
+    p 8e-8: collagens, fibulins, elastin and biglycan, most likely from
+    the fibroblasts of the injury scar.
+- term:
+    id: GO:0042060
+    label: wound healing
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: >-
+    In the authors' male top 20 (40 of 594). Thirty-one carriers with is_a
+    and part_of only, 3.6-fold, p 1e-9: matrix, integrin and vascular
+    genes (Col3a1, Itga5, Itgb5, Timp1, Vwf, Thbd, Eng). Female list
+    2.6-fold.
+published_analyses:
+- reference: PMID:43048324
+  reference_title: Hippocampal transcriptomic response to experimental traumatic brain injury in male and female mice.
+  analysis_role: original
+  tool: clusterProfiler enrichGO
+  method: >-
+    Over-representation of GO biological process and molecular function
+    terms in the male up genes, with the package default universe of all
+    annotated mouse genes; top 10 terms in figures, top 20 in
+    Supplemental Tables 5 and 6.
+  annotation_source: org.Mm.eg.db
+  membership_size: 594
+  membership_note: >-
+    594 of the 664 up genes mapped for biological process (592 for
+    molecular function); the universe was 25,730 genes for biological
+    process and 23,909 for molecular function.
+  correction: Benjamini-Hochberg
+  significance_threshold: 0.05
+  data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13775236/
+  summary: >-
+    Regulation of immune effector process, negative regulation of cell
+    activation, leukocyte migration, leukocyte cell-cell adhesion,
+    negative regulation of cell adhesion; integrin binding, cytokine
+    binding, extracellular matrix structural constituent.
+  snippet: Differentially expressed genes were selected using an adjusted p value < 0.05 and absolute log2(fold change) > 0.5 as the inputs for GO analysis.
+  reported_terms:
+  - reported_id: GO:0002697
+    reported_label: regulation of immune effector process
+    term:
+      id: GO:0002697
+      label: regulation of immune effector process
+    p_adjust: 3.3e-16
+    significant: true
+    authors_stance: highlighted
+  - reported_id: GO:0030198
+    reported_label: extracellular matrix organization
+    term:
+      id: GO:0030198
+      label: extracellular matrix organization
+    p_adjust: 1.2e-11
+    significant: true
+    authors_stance: reported
+  - reported_id: GO:0042060
+    reported_label: wound healing
+    term:
+      id: GO:0042060
+      label: wound healing
+    p_adjust: 1.2e-11
+    significant: true
+    authors_stance: reported
+  - reported_id: GO:0005201
+    reported_label: extracellular matrix structural constituent
+    term:
+      id: GO:0005201
+      label: extracellular matrix structural constituent
+    p_adjust: 1.4e-06
+    significant: true
+    authors_stance: highlighted
