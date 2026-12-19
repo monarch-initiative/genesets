@@ -8,38 +8,37 @@ taxon:
 direction: DN
 n_genes: 147
 description: >-
-  Transcripts with lower expression in human DAOY medulloblastoma cells after combined BMI1 and
-  MEL18 knockdown compared with control DAOY cells. The released arm contains one targeted subunit
-  and genes involved in proliferation control and neural guidance.
+  Transcripts lower in human DAOY medulloblastoma cells with combined BMI1 and MEL18 knockdown
+  than in wild-type controls. BMI1 is present in the lower arm. PCGF2, which encodes Mel-18,
+  is absent from the released list. This comparison cannot distinguish the effects of the two targets.
 associations:
 - term:
     id: GO:0035102
     label: PRC1 complex
   aspect: cellular_component
-  category: core_component
-  confidence: medium
+  category: marker_driven_plausible
+  confidence: low
   specificity: broadly_expressed
   seed_source: curator_added
   recovery_status: annotation_supported
-  insight: confirmatory
   curator_note: >-
-    BMI1 encodes one of the two depleted Polycomb subunits and is the only complex member in the
-    released lower arm. That targeted subunit anchors the molecular interpretation. The comparison
-    does not measure complex assembly.
+    Of 143 mapped genes, BMI1 alone is annotated to Polycomb repressive complex 1. Its lower expression is
+    expected from the knockdown design. It identifies a perturbed subunit and gives no
+    independent evidence of a coordinated change in the complex.
   evidence:
   - reference: PMID:17452456
     reference_title: Contribution of polycomb homologues Bmi-1 and Mel-18 to medulloblastoma pathogenesis.
     evidence_source: IN_VITRO
     supports: NEUTRAL
     explanation: >-
-      The study measured expression in human DAOY medulloblastoma cells after stable knockdown of
-      Polycomb regulators. The authors also assayed proliferation and clonogenic growth after the
-      individual knockdowns.
+      The study compared DAOY cells after knockdown of Polycomb regulators. The growth measurements concern the individual perturbations.
   - reference: url:https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE7578
     evidence_source: IN_VITRO
     supports: NEUTRAL
     explanation: >-
-      The deposited series gives the source samples and treatments for the expression comparison.
+      Broad points to GSE7578. The sample records list three combined Bmi1 Mel18 shRNA
+      replicates and three Wild Type controls. Broad selected the bottom 150 entries by
+      difference of means.
   - reference: url:https://www.gsea-msigdb.org/gsea/msigdb/human/geneset/BMI1_DN_MEL18_DN.V1_DN.html
     evidence_source: COMPUTATIONAL
     supports: NEUTRAL
@@ -62,14 +61,17 @@ associations:
   recovery_status: annotation_supported
   insight: confirmatory
   curator_note: >-
-    BMI1, ID2, EDN3 and PDCD4 are annotated regulators of cell proliferation. Growth control was
-    a focus of the individual perturbations in the source study. These combined-depletion expression
-    data do not establish a synergistic effect.
+    Of 143 mapped genes, 16 have proliferation-regulation annotations. ID2 and EDN3 carry
+    positive regulation annotations, whereas PDCD4 and CNMD carry negative regulation
+    annotations. These opposing roles preclude assigning a net growth effect from the lower
+    transcripts. The phenotype established for individual knockdowns motivates retaining growth
+    control as core.
   evidence:
   - reference: PMID:17452456
     reference_title: Contribution of polycomb homologues Bmi-1 and Mel-18 to medulloblastoma pathogenesis.
     evidence_source: IN_VITRO
     supports: NEUTRAL
+    snippet: results in the inhibition of proliferation, loss of clonogenic survival
     explanation: >-
       The paper reports growth inhibition for the individual knockdowns and overlapping gene expression
       targets. The combined-versus-control list alone cannot quantify interaction between the knockdowns.
@@ -82,16 +84,16 @@ associations:
     id: GO:0007411
     label: axon guidance
   aspect: biological_process
-  category: supporting_process
-  confidence: medium
+  category: marker_driven_plausible
+  confidence: low
   specificity: lineage_shared
   seed_source: curator_added
   recovery_status: annotation_supported
-  insight: confirmatory
   curator_note: >-
-    EPHA4, SEMA3E and UNC5C carry axon guidance annotations alongside EDN3. Their lower expression
-    links the combined perturbation to a neural guidance program, without implying axon outgrowth
-    in these cultures.
+    Four of 143 mapped genes carry axon guidance annotations, against 177 of 19,412 background
+    genes. EDN3 is directly annotated to axon guidance in the dated human GOA. EPHA4, SEMA3E and
+    UNC5C are the other three carriers. This small, nonsignificant group provides marker-level
+    evidence only.
   evidence:
   - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
     evidence_source: COMPUTATIONAL
