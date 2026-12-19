@@ -10,8 +10,9 @@ n_genes: 143
 description: >-
   Broad assigns this lower expression arm to the lung epithelial model of oncogenic KRAS. Its exact-source
   field names AALE, a lung epithelial line. Broad describes the internal signature as similar to
-  GSE17643. The agreement with deposited AALE arrays varies by series and arm. Membership counts
-  refer to Broad v2025.1.Hs (143 symbols), of which 138 map to the benchmark background.
+  GSE17643. In AALE cells expressing oncogenic KRAS versus vector, 93 of 130 platform-mapped members
+  were lower in GSE17643 and 135 of 135 were lower in GSE17671. Membership counts refer to Broad
+  v2025.1.Hs (143 symbols), of which 138 map to the benchmark background.
 series: SERIES:C6_KRAS_LUNG_UP_V1
 series_role: down
 contexts:
@@ -20,6 +21,12 @@ contexts:
     label: GTPase KRas
   context_type: genetic_perturbation
   role_note: The Broad signature contrasts expression of oncogenic KRAS with vector control.
+- term:
+    id: CL:0002328
+    label: bronchial epithelial cell
+  context_type: cell_type
+  role_note: AALE is the bronchial epithelial model named in the Broad source field and the comparison
+    arrays.
 associations:
 - term:
     id: GO:0007155
@@ -87,14 +94,15 @@ associations:
     id: GO:0042981
     label: regulation of apoptotic process
   aspect: biological_process
-  category: marker_driven_plausible
+  category: nonspecific
   confidence: low
   specificity: broadly_expressed
   seed_source: curator_added
   recovery_status: annotation_supported
   curator_note: >-
-    BBC3 and TNFSF10 carry annotations for regulating apoptosis. Their occurrence alongside other
-    regulators with different roles does not establish whether apoptosis increased. Propagated GOA
+    BBC3 and TNFSF10 encode pro-apoptotic products among the lower transcripts. The broad regulation
+    term also includes CRYAB, which can protect against apoptosis. These mixed regulators do not
+    provide a coherent readout of apoptotic activity in this expression comparison. Propagated GOA
     assigns 14 of 138 mapped genes to this term (9.0 expected). The carrier assignments support the
     annotation, but the term falls short of corrected enrichment in both memberships.
   evidence:
@@ -103,3 +111,25 @@ associations:
     supports: SUPPORT
     explanation: >-
       14 released members carry the term or a descendant in the dated annotation.
+  artifact_cause: overly_general_term
+- term:
+    id: GO:0030216
+    label: keratinocyte differentiation
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: >-
+    IVL, KRT1, KRT4, KRT16, SPRR3 and TGM1 identify a squamous differentiation component among the
+    lower transcripts. Ten of 138 background-mapped members carry this term or a descendant, against
+    0.65 expected. The AALE comparison measures epithelial RNA and does not establish a cell-fate
+    change.
+  evidence:
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: >-
+      The dated GOA and ontology closure associate ten released DN members with this term.
