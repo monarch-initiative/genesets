@@ -10,15 +10,16 @@ n_genes: 284
 description: >-
   Transcripts classified as higher three days after PHF8 knockdown in human HeLa S3 cells relative to a nontargeting
   hairpin. Fortschegger et al. used a greater than twofold mean change and reported 270 annotated transcripts.
-  MSigDB maps 280 source Gene IDs to 279 released symbols. The benchmark query has 284 symbols. Of 270 source
-  IDs matched to an array probe, 270 had a probe with the named direction in all three replicates after averaging
-  each dye swap in the deposited knockdown/control log2 ratios.
+  MSigDB maps 280 source Gene IDs to 279 released symbols. The benchmark query has 284 symbols. The platform
+  linked 270 of the 280 source Gene IDs to probes with usable measurements. Every one of those 270 IDs had
+  a probe that increased in each of the three biological replicates after averaging its two dye-swap log2
+  ratios.
 associations:
   - term:
       id: GO:0006357
       label: regulation of transcription by RNA polymerase II
     aspect: biological_process
-    category: core_process
+    category: supporting_process
     confidence: medium
     specificity: broadly_expressed
     seed_source: curator_added
@@ -27,13 +28,12 @@ associations:
     evidence:
       - reference: PMID:20421419
         reference_title: PHF8 targets histone methylation and RNA polymerase II to activate transcription.
-        supports: SUPPORT
+        supports: NEUTRAL
         evidence_source: IN_VITRO
         explanation: >-
-          The authors established a coactivator function in reporter experiments. Promoter occupancy was comparable
-          between the two expression arms. The increase in these transcripts does not establish direct repression
-          by the depleted factor.
-        snippet: PHF8 can act as a transcriptional coactivator
+          The source study tested the coactivator in reporter assays. Curator reanalysis of the deposited
+          GSE20563 expression ratios found increased regulator transcripts, but the source study did not establish
+          their direct repression.
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
@@ -65,8 +65,9 @@ associations:
         supports: NEUTRAL
         evidence_source: IN_VITRO
         explanation: >-
-          The paper established the substrate specificity of the depleted enzyme. The increased transcript
-          for a related enzyme comes from the expression data and its substrate annotation comes from GOA.
+          The probe-level measurements are from curator reanalysis of GSE20563. The paper established the
+          substrate specificity of the depleted enzyme. The increased transcript for a related enzyme comes
+          from the expression data and its substrate annotation comes from GOA.
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
@@ -96,8 +97,9 @@ associations:
         supports: NEUTRAL
         evidence_source: IN_VITRO
         explanation: >-
-          In GSE20563 the HERPUD1 probe rose by 1.68 to 2.33 on the log2 scale. The expression assay does
-          not establish the cause of that stress response.
+          The probe-level measurements are from curator reanalysis of GSE20563. In GSE20563 the HERPUD1 probe
+          rose by 1.68 to 2.33 on the log2 scale. The expression assay does not establish the cause of that
+          stress response.
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
@@ -109,7 +111,8 @@ associations:
       overlap_genes: [ATF4, BCL2L11, CHAC1, DDX3X, GSK3B, HERPUD1, ITPR1, MAN1A1, PIAS2, SERP1, SESN2, TMTC4]
     curator_note: >-
       HERPUD1, ATF4 and CHAC1 are released stress-response genes. The HERPUD1 probe increased in every hybridization.
-      This supports a component of endoplasmic reticulum stress in the transcript profile.
+      This supports a component of endoplasmic reticulum stress in the transcript profile. The induced genes
+      include both a stress-responsive transcription factor and downstream stress-response effectors.
   - term:
       id: GO:0032869
       label: cellular response to insulin stimulus
@@ -125,8 +128,9 @@ associations:
         supports: NEUTRAL
         evidence_source: IN_VITRO
         explanation: >-
-          In the deposited expression series the receptor probe rose by 1.21 to 1.42 on the log2 scale. The
-          connection to insulin response rests on the functions of the released members.
+          The probe-level measurements are from curator reanalysis of GSE20563. In the deposited expression
+          series the receptor probe rose by 1.21 to 1.42 on the log2 scale. The connection to insulin response
+          rests on the functions of the released members.
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
@@ -139,7 +143,8 @@ associations:
     curator_note: >-
       INSR, GRB10 and TBC1D4 carry the insulin-response annotation. The receptor probe increased in all six
       arrays. The measured perturbation concerns chromatin regulation, and the experiment did not test cellular
-      insulin sensitivity.
+      insulin sensitivity. Increased expression of a receptor and its signaling machinery alone does not show
+      that the cells responded to an insulin stimulus.
 contexts:
   - term:
       id: CLO:0003696
