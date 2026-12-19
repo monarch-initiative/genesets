@@ -1,0 +1,168 @@
+gene_set_id: MSIGDB:URS_ADIPOCYTE_DIFFERENTIATION_DN
+gene_set_name: URS_ADIPOCYTE_DIFFERENTIATION_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 32
+description: >-
+  Urs et al. compared primary adipocytes with preadipocytes cultured from adipose stromal vascular fractions
+  from six women. The authors tabulated fold differences across donors, including rows with variable expression
+  and nonsignificant mixed-model P values. Table 2 lists transcripts higher in the cultured preadipocytes,
+  placing them in the adipocyte DN arm. The 33 source identifiers map to 31 MSigDB genes. MyGeneSet adds MBD4.
+series: SERIES:URS_ADIPOCYTE_DIFFERENTIATION
+series_role: preadipocyte_higher
+contexts:
+  - term:
+      id: CL:0000136
+      label: adipocyte
+    context_type: cell_type
+    role_note: Mature adipocyte fraction, the numerator of the comparison.
+  - term:
+      id: CL:0002334
+      label: preadipocyte
+    context_type: cell_type
+    role_note: Cultured preadipocytes from the stromal vascular fraction, the comparator.
+associations:
+  - term:
+      id: GO:0030198
+      label: extracellular matrix organization
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:15051823
+        reference_title: Gene expression profiling in human preadipocytes and adipocytes by microarray analysis.
+        supports: SUPPORT
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Table 2 reports higher matrix gene expression in the preadipocyte fraction. FN1 and LOX are among
+          the rows that passed the authors’ significance test.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 1.329571e-06
+      p_adjust: 0.02789972
+      overlap: 6
+      query_size: 32
+      target_size: 218
+      overlap_genes: [COL3A1, COL4A2, LOX, LOXL1, LUM, MMP9]
+    curator_note: >-
+      LOX, LOXL1, LUM and MMP9 support assembly and remodeling of the precursor matrix. FN1 and LOX were significantly
+      higher in preadipocytes in Table 2. Several collagen rows show substantial between-donor variation.
+  - term:
+      id: GO:0031012
+      label: extracellular matrix
+    aspect: cellular_component
+    category: core_component
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 4.838929e-11
+      p_adjust: 1.015401e-06
+      overlap: 12
+      query_size: 32
+      target_size: 570
+      overlap_genes: [COL3A1, COL4A2, COL6A1, COL6A3, DCN, FN1, LOX, LOXL1, LUM, MMP9, SPARC, THBS2]
+    curator_note: >-
+      COL3A1, COL4A2, COL6A1, COL6A3, DCN and FN1 identify a collagen- and proteoglycan-rich extracellular
+      compartment on the preadipocyte side.
+  - term:
+      id: GO:0030199
+      label: collagen fibril organization
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    insight: mechanistic
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 4.124511e-08
+      p_adjust: 0.0008654874
+      overlap: 5
+      query_size: 32
+      target_size: 59
+      overlap_genes: [COL3A1, COL4A2, LOX, LOXL1, LUM]
+    curator_note: >-
+      LOX and LOXL1 supply collagen cross-linking enzymes, while LUM and COL3A1 represent fibril organization
+      and a fibrillar collagen substrate. These genes specify a matrix maturation process beyond the abundance
+      of structural matrix transcripts.
+  - term:
+      id: GO:0045444
+      label: fat cell differentiation
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.008053299
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 32
+      target_size: 82
+      overlap_genes: [CEBPA, MED1]
+    curator_note: >-
+      CEBPA and MED1 carry fat cell differentiation annotations in the precursor-high list. Their assignment
+      follows the measured direction for these source accessions. It does not establish inhibition of adipocyte
+      differentiation.
+published_analyses:
+  - reference: PMID:21408226
+    reference_title: Assessing the biological significance of gene expression signatures and co-expression
+      modules by studying their network properties.
+    analysis_role: reanalysis
+    tool: SNOW
+    method: >-
+      The authors compared the topology of each historical L2L expression signature in a protein interaction
+      network with random gene lists.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC3049771.1/pone.0017474.s001.xls
+    summary: >-
+      The deposited results for adip_human_dn give empirical P values for connections, betweenness and clustering.
+      None passes 0.05.
+    reported_terms:
+      - reported_label: Connections
+        authors_stance: reported
+        p_value: 0.7279
+        significant: false
+      - reported_label: Betweenness
+        authors_stance: reported
+        p_value: 0.8894
+        significant: false
+      - reported_label: Clustering coefficient
+        authors_stance: reported
+        p_value: 0.9998
+        significant: false
+  - reference: PMID:26473164
+    reference_title: Pigment Epithelium-Derived Factor (PEDF) Inhibits Wnt/&lt;i&gt;β&lt;/i&gt;-catenin Signaling
+      in the Liver.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: >-
+      GSEA of liver expression in pigment epithelium-derived factor knockout mice. Supplementary Table 3 lists
+      the enriched chemical and genetic perturbation sets.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC4604042.1/NIHMS710632-supplement-01.pdf
+    summary: >-
+      The human preadipocyte-high panel was positively enriched in the knockout liver comparison (NES 2.006).
+    correction: GSEA false discovery rate
+    reported_terms:
+      - reported_label: URS_ADIPOCYTE_DIFFERENTIATION_DN
+        authors_stance: reported
+        p_adjust: 0.004
