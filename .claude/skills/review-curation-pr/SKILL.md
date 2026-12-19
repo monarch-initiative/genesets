@@ -71,6 +71,8 @@ Also check:
    should drop it.
 10. **Snippets verbatim or absent** (🔴). Every `snippet` has a `reference`, and
     is the paper's exact text. No snippet is better than a paraphrase.
+    CI checks only the offline gates, not snippets, so confirm the PR
+    description reports a passing full `genesets-curate validate` (🟡 if absent).
 11. **Gold not refit** (🟡). `category` is the biology; `recovery_status` comes
     from the membership and GOA, not from a tool's output. Notes that justify a
     call by "the enrichment returned X" should be reworded around carrier genes.

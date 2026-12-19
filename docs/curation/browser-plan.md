@@ -15,12 +15,12 @@ curation/genesets/*.yaml
   -> generate collection, context, category, and recovery-status index pages
 ```
 
-The generator should live in the Python workflow package, for example as:
+The generator should live in the curation package, for example as:
 
 ```bash
 genesets-curate build-pages \
   --dir curation/genesets \
-  --out-dir docs/src/generated/curation
+  --out-dir docs/generated/curation
 ```
 
 Those generated pages can be committed while the corpus is small, or built in
