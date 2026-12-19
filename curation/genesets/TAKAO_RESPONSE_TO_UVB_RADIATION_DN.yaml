@@ -10,7 +10,8 @@ n_genes: 104
 description: >-
   Takao et al. compared primary cultured human keratinocytes six hours after a single 100 J/m² broad-band UVB
   exposure with sham-irradiated cells. The study reports 99 transcripts decreasing more than twofold. MSigDB
-  maps 99 source probe identifiers from Table 2 to 97 released genes. The MyGeneSet query has 104 symbols.
+  maps 99 source probe identifiers from Table 2 to 97 released genes. The MyGeneSet query has 104 symbols. RIEG2, a MyGeneSet addition, falls outside the
+  pinned human GOA background, leaving 103 symbols for enrichment.
 contexts:
   - term:
       id: CL:0000312
@@ -37,7 +38,7 @@ associations:
         explanation: >-
           The authors identified 99 transcripts lower than in sham-irradiated keratinocytes six hours after
           exposure. The direction describes the RNA contrast.
-        snippet: sham-irradiated primary cultured human keratinocytes
+        snippet: 99 downregulated genes
     curator_note: >-
       RAD23B and GTF2H1 participate in excision repair and occur in the decreased expression arm. Neither they
       nor any other released member carries the specific cellular UVB-response term in the pinned human GOA.
@@ -46,8 +47,8 @@ associations:
       id: GO:0006355
       label: regulation of DNA-templated transcription
     aspect: biological_process
-    category: core_process
-    confidence: high
+    category: supporting_process
+    confidence: medium
     specificity: broadly_expressed
     seed_source: curator_added
     recovery_status: annotation_supported
@@ -59,8 +60,9 @@ associations:
         supports: SUPPORT
         evidence_source: IN_VITRO
         explanation: >-
-          The authors identified transcription as one of the main functional groups in the lower arm. The corresponding
-          MSigDB mappings include several sequence-specific factors.
+          The authors grouped decreased transcripts by function. The released members include several
+          sequence-specific transcriptional regulators.
+        snippet: downregulated genes are involved in transcription
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
@@ -94,6 +96,7 @@ associations:
         explanation: >-
           Takao et al. describe differentiation-related genes among the decreased transcripts. The release
           includes both annotated carriers.
+        snippet: transcription, differentiation and transport
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
@@ -124,8 +127,9 @@ associations:
         supports: SUPPORT
         evidence_source: IN_VITRO
         explanation: >-
-          Transport was a prominent functional group among the downregulated genes. The released members include
-          proteins involved in recycling endosomes, nuclear pores and mitochondrial import.
+          The authors included transport in their functional grouping. The released genes include carriers
+          involved in recycling endosomes, nuclear pores and mitochondrial import.
+        snippet: differentiation and transport
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
@@ -142,12 +146,11 @@ associations:
       id: GO:0006289
       label: nucleotide-excision repair
     aspect: biological_process
-    category: supporting_process
+    category: marker_driven_plausible
     confidence: medium
     specificity: broadly_expressed
     seed_source: curator_added
     recovery_status: annotation_supported
-    insight: confirmatory
     evidence:
       - reference: PMID:11982916
         reference_title: Genomic scale analysis of the human keratinocyte response to broad-band ultraviolet-B
@@ -261,10 +264,10 @@ published_analyses:
     tool: GSA
     method: >-
       Gene Set Analysis in the Friedreich ataxia study, children versus controls.
-    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC2799513.1/pgen.1000812.s014.xls
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC2799513/#pgen-1000812-t001
     summary: >-
-      The deposited results give a signed gene-set score of -0.3615. Table 1 highlights this set among genotoxic-stress
-      signatures on nominal evidence. The reported FDR is 0.5726.
+      Children with Friedreich ataxia showed lower expression of the signature than controls (score
+      -0.3615). The UVB_NHEK2_DN row of Table 1 reports nominal P = 0.012 and FDR = 0.5726.
     correction: False discovery rate as reported by the authors
     reported_terms:
       - reported_label: UVB_NHEK2_DN
@@ -280,7 +283,8 @@ published_analyses:
       Gene Set Analysis in the Friedreich ataxia study, adults versus controls.
     data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC2799513.1/pgen.1000812.s017.xls
     summary: >-
-      The deposited results give a signed gene-set score of -0.2824. The result describes this secondary dataset.
+      The negative score (-0.2824) indicates lower expression in adults with Friedreich ataxia than in
+      adult controls. The reported FDR was 0.9763.
     correction: False discovery rate as reported by the authors
     reported_terms:
       - reported_label: UVB_NHEK2_DN
@@ -296,7 +300,8 @@ published_analyses:
       Gene Set Analysis in the Friedreich ataxia study, association with DNA damage.
     data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC2799513.1/pgen.1000812.s018.xls
     summary: >-
-      The deposited results give a signed gene-set score of -0.0342. The result describes this secondary dataset.
+      The negative score (-0.0342) favors expression in the low-lesion group compared with the
+      high-lesion group. The study reports nominal P = 0.382 and FDR = 1.
     correction: False discovery rate as reported by the authors
     reported_terms:
       - reported_label: UVB_NHEK2_DN
@@ -312,7 +317,8 @@ published_analyses:
       Gene Set Analysis in the Friedreich ataxia study, lymphoblastoid cell lines.
     data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC2799513.1/pgen.1000812.s019.xls
     summary: >-
-      The deposited results give a signed gene-set score of 0.1683. The result describes this secondary dataset.
+      The positive score (0.1683) indicates higher expression in patient-derived lymphoblastoid lines
+      than in control lines. The deposited table reports nominal P = 0.062.
     reported_terms:
       - reported_label: UVB_NHEK2_DN
         authors_stance: reported
