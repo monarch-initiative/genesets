@@ -11,8 +11,8 @@ description: >-
   Su et al. compared expression across normal human tissues. They selected probes with average difference above
   200 in one tissue and below 100 in the other tissues of their comparison. All 31 MSigDB source probes match
   the placenta rows in human Supplementary Table 1. The 31 released genes map to 32 query symbols in the benchmark,
-  of which 29 are in the human GOA background. CHKB-CPT1B is the single query-only symbol. The sample is bulk
-  placenta.
+  of which 29 are in the human GOA background. CHKB-CPT1B is the single query-only symbol. It falls outside the background,
+  as do the released GPC1-AS1 and HMGB3P30. The sample is bulk placenta.
 contexts:
   - term:
       id: UBERON:0001987
@@ -103,6 +103,16 @@ associations:
     seed_source: curator_added
     recovery_status: annotation_supported
     insight: confirmatory
+    evidence:
+      - reference: PMID:19219068
+        reference_title: Glial cell missing-1 transcription factor is required for the differentiation of the
+          human trophoblast.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        snippet: prevented de novo syncytiotrophoblast formation
+        explanation: >-
+          The authors examined first-trimester human placental explants and found that loss of GCM1 activity impaired
+          syncytiotrophoblast formation.
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
@@ -139,3 +149,41 @@ associations:
       FLT1 encodes vascular endothelial growth factor receptor 1 and is the sole annotated carrier of this activity.
       The parent tissue contains multiple cell types, and the array result alone does not resolve membrane and
       soluble receptor isoforms.
+  - term:
+      id: GO:0005179
+      label: hormone activity
+    aspect: molecular_function
+    category: supporting_process
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:9284764
+        reference_title: 'Identification of pro-EPIL and EPIL peptides translated from insulin-like 4 (INSL4) mRNA in human placenta.'
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        snippet: the EPIL peptide is expressed by both the cytotrophoblast and the syncytiotrophoblast
+        explanation: >-
+          Immunohistochemistry detected the INSL4 peptide product in two trophoblast compartments in early human placenta.
+      - reference: PMID:15958731
+        reference_title: 'Early placental insulin-like protein (INSL4 or EPIL) in placental and fetal membrane growth.'
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        snippet: INSL4 caused apoptosis, which was dose-related
+        explanation: >-
+          The authors examined a growth-regulatory effect of the peptide on primary human amniotic epithelial cells.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 1.821081e-1
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 29
+      target_size: 134
+      overlap_genes: [INSL4]
+    curator_note: >-
+      INSL4 is the sole released member with this GOA annotation. The primary studies identified the peptide
+      in placental trophoblast and demonstrated a response to it in primary cells. This supports a peptide
+      hormone contribution alongside CYP19A1-dependent steroid synthesis. The bulk array measured RNA.
