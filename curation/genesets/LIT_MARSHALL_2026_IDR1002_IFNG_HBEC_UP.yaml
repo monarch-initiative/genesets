@@ -1,0 +1,181 @@
+gene_set_id: LIT:MARSHALL_2026_IDR1002_IFNG_HBEC_UP
+gene_set_name: MARSHALL_2026_IDR1002_IFNG_HBEC_UP
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+series: SERIES:MARSHALL_2026_IDR1002_IFNG_HBEC
+series_role: up
+n_genes: 35
+description: >-
+  Genes raised by the innate defence regulator peptide IDR-1002 in human
+  bronchial epithelial cells (HBEC3-KT) stimulated with interferon gamma,
+  compared with interferon gamma alone, from Marshall et al. (Front
+  Immunol 2026, PMID:43178225,
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC13856235/). Companion to
+  LIT:MARSHALL_2026_IDR1002_IFNG_HBEC_DN; design, panel and controls are
+  described there. MEMBERSHIP: the 35 genes with positive log2 fold change
+  among the 71 in Supplementary Table 4 (adjusted p below 0.05).
+  BACKGROUND: as for the down list, a 759-gene immune panel analysed
+  against a whole-genome default universe, so immune terms are inflated.
+  INTERPRETATION: the authors never analysed this half on its own. They
+  ran GO on the pooled 71 genes, where the top terms (response to virus,
+  leukocyte activation and proliferation) mix both directions, and then
+  only on the down genes. Split out, the up genes are a clear NF-kappaB
+  driven inflammatory programme: IL1B, CXCL8, CXCL2, CXCL3, PTGS2,
+  PLAUR, NFKB1, RELA, MYD88, RIPK2, with inflammatory response 17-fold and
+  canonical NF-kappaB signal transduction 54-fold over the genome. For a
+  peptide described as anti-inflammatory this is the result a reader most
+  needs, though it fits the earlier report that IDR-1002 works by
+  inducing chemokines. A good method should recover inflammatory
+  response and NF-kappaB signalling here and not MHC class II.
+contexts:
+- term:
+    id: CL:0002328
+    label: bronchial epithelial cell
+  context_type: cell_type
+  role_note: >-
+    HBEC3-KT, an immortalized human bronchial epithelial line from one
+    donor.
+- term:
+    id: PR:000000017
+    label: interferon gamma
+  context_type: experimental_condition
+  role_note: >-
+    30 ng/mL IFNγ for 4 hours in both arms; the contrast is IFNγ plus 10 uM
+    IDR-1002 against IFNγ alone.
+associations:
+- term:
+    id: GO:0006954
+    label: inflammatory response
+  seed_source: curator_added
+  aspect: biological_process
+  category: core_process
+  confidence: high
+  specificity: broadly_expressed
+  recovery_status: annotation_supported
+  insight: surprising
+  curator_note: >-
+    Not reported. Twelve carriers (IL1B, CXCL8, CXCL2, CASP4, NAMPT, LYN,
+    MYD88, NFKB1, RELA, RIPK2, PSEN1, THBS1), 17-fold over the genome,
+    p 2e-12; PTGS2, CXCL3 and PLAUR are up as well. The peptide raises
+    these genes in the presence of IFNγ while lowering class II, so
+    calling it simply anti-inflammatory hides half the result.
+  evidence:
+  - reference: PMID:43178225
+    reference_title: An innate defence regulator (IDR) peptide suppresses IFNγ-induced MHC class II and CD40 expression in human bronchial epithelial cells.
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    snippet: Of these, the mRNA abundance of 35 genes was enhanced and 36 decreased by IDR-1002, in the presence of IFNγ.
+    explanation: The paper counts the enhanced genes but gives them no separate analysis.
+- term:
+    id: GO:0007249
+    label: canonical NF-kappaB signal transduction
+  seed_source: curator_added
+  aspect: biological_process
+  category: core_process
+  confidence: high
+  specificity: broadly_expressed
+  recovery_status: annotation_supported
+  curator_note: >-
+    Four core carriers (NFKB1, RELA, MYD88, RIPK2), 54-fold, p 9e-7, and
+    positive regulation of the pathway adds six more (15-fold). The
+    pooled 71-gene analysis lists the term among its top 30 with 14
+    carriers, eight from this list and six from the companion down list,
+    so pooling the directions overstates how coherent the signal is.
+- term:
+    id: GO:0071222
+    label: cellular response to lipopolysaccharide
+  seed_source: curator_added
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: medium
+  specificity: broadly_expressed
+  recovery_status: annotation_supported
+  curator_note: >-
+    Seven carriers (CXCL8, IL1B, MYD88, NFKB1, RELA, GSK3B, LYN), 23-fold.
+    No LPS was used; the term is GO's usual label for a TLR and NF-kappaB
+    inflammatory programme, so a method that reports it is naming the
+    genes rather than the stimulus.
+- term:
+    id: GO:0009615
+    label: response to virus
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: nonspecific
+  confidence: medium
+  specificity: broadly_expressed
+  recovery_status: annotation_supported
+  artifact_cause: overly_general_term
+  curator_note: >-
+    The top term of the authors' pooled analysis (19 of 70). Split by
+    direction it is significant in both halves: ten interferon stimulated
+    genes in the down list (16-fold) and seven innate signalling genes in
+    the up list (IRF7, MYD88, NFKB1, RELA, TANK, IFNK, IL1B; 12-fold). It
+    therefore says nothing about what the peptide does and is mostly a
+    product of pooling opposite changes.
+- term:
+    id: GO:0002399
+    label: MHC class II protein complex assembly
+  seed_source: curator_added
+  aspect: biological_process
+  category: false_association
+  confidence: high
+  specificity: lineage_shared
+  recovery_status: false_association
+  artifact_cause: wrong_biology
+  curator_note: >-
+    A negative control. No up gene carries it; all six HLA genes are in
+    the down list. A method fed the pooled 71 genes will report it for
+    both halves, which is why pooling is a poor design for this
+    experiment.
+published_analyses:
+- reference: PMID:43178225
+  reference_title: An innate defence regulator (IDR) peptide suppresses IFNγ-induced MHC class II and CD40 expression in human bronchial epithelial cells.
+  analysis_role: original
+  tool: clusterProfiler with org.Hs.eg.db (Bioconductor 3.22)
+  method: >-
+    Over-representation of GO biological process terms in all 71 genes
+    changed by IDR-1002 under IFNγ, up and down together (Supplementary
+    Figure 2, Supplementary Table 6). The up genes were not analysed on
+    their own. No universe is stated, so the whole annotated genome is
+    the default, although only 759 genes were measured.
+  annotation_source: org.Hs.eg.db
+  membership_size: 70
+  membership_note: >-
+    The pooled list of 71 genes (70 mapped); this file holds its 35 up
+    genes.
+  correction: Benjamini-Hochberg
+  significant_unit: GO terms
+  data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13856235/
+  summary: >-
+    Pooled top terms: response to virus, positive regulation of leukocyte
+    activation, positive regulation of leukocyte proliferation, defense
+    response to virus, regulation of T cell activation, leukocyte
+    proliferation, antigen processing and presentation via MHC class II,
+    positive regulation of type I interferon production, canonical
+    NF-kappaB signal transduction.
+  snippet: We performed a Gene Ontology (GO) analysis using the 71 genes that were significantly changed (up- and down-regulated) by IDR-1002, compared to IFNγ-stimulated cells
+  reported_terms:
+  - reported_id: GO:0009615
+    reported_label: response to virus
+    term:
+      id: GO:0009615
+      label: response to virus
+    significant: true
+    authors_stance: reported
+  - reported_id: GO:0070661
+    reported_label: leukocyte proliferation
+    term:
+      id: GO:0070661
+      label: leukocyte proliferation
+    significant: true
+    authors_stance: reported
+  - reported_id: GO:0007249
+    reported_label: canonical NF-kappaB signal transduction
+    term:
+      id: GO:0007249
+      label: canonical NF-kappaB signal transduction
+    significant: true
+    authors_stance: reported
