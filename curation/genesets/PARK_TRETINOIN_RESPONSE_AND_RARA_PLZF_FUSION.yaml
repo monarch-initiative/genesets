@@ -12,7 +12,8 @@ description: >-
   although the MSigDB name lists RARA first. All 26 Table 2 accessions increased after six hours of tretinoin
   relative to untreated cultures of the same zinc-induced line. Resistance describes the differentiation phenotype
   and is compatible with this early RNA response. The source rows for NFIL6, ID1 and PLTP lack released symbols.
-  MyGeneSet adds LONP1 to the 23 released genes.
+  MyGeneSet adds LONP1 to the 23 released genes. The parental U937 response is recorded in PARK_TRETINOIN_RESPONSE,
+  a separate block of the same table.
 contexts:
   - term:
       id: CHEBI:15367
@@ -46,12 +47,15 @@ associations:
         supports: SUPPORT
         evidence_source: IN_VITRO
         explanation: >-
-          The authors observed CEBPE induction after retinoic acid treatment in human HL60 cells.
-        snippet: induced C/EBPepsilon mRNA levels by 4-fold
+          Retinoic acid induced CEBPE mRNA fourfold after 24 hours in HL60 cells, a separate human promyelocytic
+          leukemia line.
+        snippet: Retinoic acid treatment of HL60 promyelocytic leukemia cells
     curator_note: >-
       IER3, SPI1 and CEBPE increased 567.8-fold, 224.7-fold and 262-fold respectively. The drug comparison establishes
       a retinoic acid response even though none of the 24 query genes carries this term in the pinned human GOA
-      closure. Independent retinoid induction of CEBPE in HL60 cells supports the annotation gap.
+      closure. Independent retinoid induction of CEBPE in HL60 cells supports the annotation gap. The same response
+      term is used for both fusion models because both lists were selected by drug-induced expression. The annotation
+      gap refers to that term.
   - term:
       id: GO:0030851
       label: granulocyte differentiation
@@ -112,12 +116,20 @@ associations:
           The B412 block records an increase for L25931, the LBR probe.
       - reference: PMID:21326950
         reference_title: Dosage effect of zero to three functional LBR-genes in vivo and in vitro.
-        supports: SUPPORT
+        supports: NEUTRAL
         evidence_source: HUMAN_CLINICAL
         explanation: >-
-          Human neutrophil segmentation varied with functional LBR copy number, and LBR protein staining was
-          measured at the nuclear membrane.
+          Human neutrophil nuclear segmentation varied with LBR dosage. This result concerns nuclear shape.
         snippet: nuclear segmentation index of neutrophils
+      - reference: PMID:8157662
+        reference_title: Primary structure analysis and lamin B and DNA binding of human LBR, an integral protein
+          of the nuclear envelope inner membrane.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          The authors identify human LBR as an inner nuclear membrane protein and show that antibodies recognizing
+          its amino-terminal domain label the nuclear envelope.
+        snippet: human LBR, an integral protein of the nuclear envelope inner membrane
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
@@ -128,9 +140,9 @@ associations:
       target_size: 56
       overlap_genes: [LBR]
     curator_note: >-
-      LBR is the only annotated inner nuclear membrane member. Its transcript increased 2.6-fold. Independent
-      human data connect LBR dosage to granulocyte nuclear segmentation. Park et al. did not measure nuclear
-      morphology in this contrast.
+      LBR is the sole inner nuclear membrane carrier. Its RNA increased 2.6-fold in U937B412. The human LBR protein
+      study establishes the compartment assignment. The separate human dosage study relates LBR to neutrophil
+      nuclear shape. Park et al. did not measure LBR localization or nuclear morphology in this drug comparison.
   - term:
       id: GO:0043020
       label: NADPH oxidase complex
@@ -148,7 +160,8 @@ associations:
         supports: NEUTRAL
         evidence_source: IN_VITRO
         explanation: >-
-          Table 2 reports a fourfold increase in the NCF1 accession M55067 in U937B412.
+          The B412 block in Table 2 reports a fourfold increase for M55067 (NCF1), with nominal P = 0.02. The
+          separate parental U937 block reports 3.5-fold and P = 0.3.
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
@@ -177,7 +190,9 @@ published_analyses:
     summary: >-
       Figure 6B identifies a leading APL signature of the drug response. The accompanying workbook places the
       perturbation rows on the tab labeled Supp Table S6. The signed NES is -2.52348 in that ranking, with nominal
-      P and FDR both reported as zero. These zeros are empirical values at the study’s resolution.
+      P and FDR both reported as zero. These zeros are empirical values at the study’s resolution. The negative
+      end is the induced side in this ranking. The authors describe increased protein secretion (NES -2.2044)
+      and reduced MYC targets V2 (NES +2.5160) in the same experiment.
     membership_size: 22
     membership_note: >-
       The workbook tested 22 genes. The current release contains 23. The workbook lists no individual members
