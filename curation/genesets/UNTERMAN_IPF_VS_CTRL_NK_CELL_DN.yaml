@@ -1,0 +1,136 @@
+gene_set_id: MSIGDB:UNTERMAN_IPF_VS_CTRL_NK_CELL_DN
+gene_set_name: UNTERMAN_IPF_VS_CTRL_NK_CELL_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 10
+description: >-
+  Peripheral blood natural killer cell transcripts lower in 25 patients with idiopathic pulmonary fibrosis (12
+  progressive and 13 stable) relative to 13 matched controls. The authors compared expression within the NK-cell
+  population. The MSigDB source identifiers match the signed rows with adjusted P < 0.05 in preprint Table E2.
+  The published Table E4 link returned an empty file. Figure 3 confirms the comparator. Ten negative source rows
+  map to ten genes, including HIST1H1E under its current release symbol H1-4.
+series: SERIES:UNTERMAN_IPF_VS_CTRL_NK_CELL
+series_role: lower_in_IPF
+contexts:
+  - term:
+      id: MONDO:0800504
+      label: idiopathic pulmonary fibrosis
+    context_type: disease
+    role_note: The patient group includes stable and progressive disease.
+  - term:
+      id: CL:0000623
+      label: natural killer cell
+    context_type: cell_type
+    role_note: Differential expression was computed within the NK-cell population.
+  - term:
+      id: UBERON:0000178
+      label: blood
+    context_type: anatomical_structure
+    role_note: The authors profiled peripheral blood mononuclear cells.
+associations:
+  - term:
+      id: GO:0002767
+      label: immune response-inhibiting cell surface receptor signaling pathway
+    aspect: biological_process
+    category: core_process
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      KIR2DL1 and KIR3DL1 were both lower in the pooled patient group. Detection fractions fell from 20.2% to
+      10.0% and from 34.5% to 18.9%, respectively, comparing controls with patients. The higher KLRC1 in the other
+      arm points to a change in receptor representation. These data cannot distinguish subset abundance from altered
+      expression within individual NK cells.
+    evidence:
+      - reference: PMID:38717443
+        reference_title: Single-Cell Profiling Reveals Immune Aberrations in Progressive Idiopathic Pulmonary
+          Fibrosis.
+        supports: SUPPORT
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Preprint Table E2 places both inhibitory KIR transcripts on the control-high side and KLRC1 on the patient-high
+          side.
+      - reference: PMID:34178429
+        reference_title: Low number of KIR ligands in lymphoma patients favors a good rituximab-dependent NK cell
+          response.
+        supports: SUPPORT
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          The human NK-cell study assessed inhibitory KIR2DL1 and KIR3DL1 on defined NK-cell populations. It supplies
+          receptor context for the RNA changes.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.0002442378
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 10
+      target_size: 46
+      overlap_genes: [KIR2DL1, KIR3DL1]
+  - term:
+      id: GO:0033256
+      label: I-kappaB/NF-kappaB complex
+    aspect: cellular_component
+    category: marker_driven_plausible
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      NFKBIA encodes IκBα and is the only annotated member of this complex in the set. Its lower transcript in
+      patient NK cells gives no direct measure of NF-κB nuclear localization or signaling activity.
+    evidence:
+      - reference: PMID:38717443
+        reference_title: Single-Cell Profiling Reveals Immune Aberrations in Progressive Idiopathic Pulmonary
+          Fibrosis.
+        supports: SUPPORT
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          NFKBIA had an average log fold change of -0.301 and was detected in 54.0% of patient NK cells versus
+          66.8% of control NK cells.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.002059148
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 10
+      target_size: 4
+      overlap_genes: [NFKBIA]
+  - term:
+      id: GO:0004667
+      label: prostaglandin-D synthase activity
+    aspect: molecular_function
+    category: marker_driven_plausible
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      PTGDS is the sole prostaglandin-D synthase carrier and is higher in controls. The transcript provides a
+      limited lipid-mediator marker without a prostaglandin or enzyme-activity measurement.
+    evidence:
+      - reference: PMID:38717443
+        reference_title: Single-Cell Profiling Reveals Immune Aberrations in Progressive Idiopathic Pulmonary
+          Fibrosis.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          The PTGDS NK-cell row has a negative average log fold change for patients versus controls.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.001544719
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 10
+      target_size: 3
+      overlap_genes: [PTGDS]
