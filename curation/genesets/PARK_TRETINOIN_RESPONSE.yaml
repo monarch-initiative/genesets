@@ -1,0 +1,148 @@
+gene_set_id: MSIGDB:PARK_TRETINOIN_RESPONSE
+gene_set_name: PARK_TRETINOIN_RESPONSE
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 14
+description: >-
+  Park et al. exposed parental U937 cultures to the same zinc pretreatment and then profiled them after six hours
+  with or without all-trans-retinoic acid. All 15 source probe accessions match the parental U937 block of Table
+  2 and have positive fold changes after treatment. NCF1 is retained from the table despite its nominal P value
+  of 0.3. ID1, NFIL6 and PIK3CG are source rows without a current MSigDB symbol assignment. The release contains
+  12 genes. MyGeneSet adds LONP1 and SEPSECS, giving 14 symbols in the GOA background. The fusion-expressing derivatives
+  occupy separate blocks of the table.
+contexts:
+  - term:
+      id: CHEBI:15367
+      label: all-trans-retinoic acid
+    context_type: chemical_perturbagen
+    role_note: Parental U937 cultures received tretinoin for six hours in the comparison with untreated cells.
+associations:
+  - term:
+      id: GO:0071300
+      label: cellular response to retinoic acid
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_gap
+    insight: confirmatory
+    evidence:
+      - reference: PMID:12893766
+        reference_title: Comparative analysis of genes regulated by PML/RAR alpha and PLZF/RAR alpha in response
+          to retinoic acid using oligonucleotide arrays.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          The parental U937 block in Table 2 reports higher expression after treatment for each of the 15 source
+          accessions. CEBPE and THBD have the two largest fold changes in that block.
+      - reference: PMID:9177240
+        reference_title: CCAAT/enhancer binding protein epsilon is preferentially up-regulated during granulocytic
+          differentiation and its functional versatility is determined by alternative use of promoters and differential
+          splicing.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        snippet: induced C/EBPepsilon mRNA levels by 4-fold
+        explanation: >-
+          An independent retinoid experiment confirmed inducible CEBPE expression in another human myeloid leukemia
+          cell line.
+    curator_note: >-
+      The treatment contrast directly measures a cellular retinoid response. CEBPE and THBD are two of the strongly
+      induced released transcripts. No query member carries cellular response to retinoic acid in the pinned human
+      GOA with ancestor closure. The response label describes the experimental result and makes no claim of direct
+      receptor binding.
+  - term:
+      id: GO:0030851
+      label: granulocyte differentiation
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:9177240
+        reference_title: CCAAT/enhancer binding protein epsilon is preferentially up-regulated during granulocytic
+          differentiation and its functional versatility is determined by alternative use of promoters and differential
+          splicing.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        snippet: greatly induced during in vitro granulocytic differentiation of human primary
+        explanation: >-
+          The authors followed CEBPE expression during granulocytic differentiation of human primary CD34-positive
+          cells.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.01148146
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 14
+      target_size: 16
+      overlap_genes: [CEBPE]
+    curator_note: >-
+      CEBPE is the sole annotated carrier and increases in the parental U937 comparison. Its role in granulocytic
+      differentiation supplies a lineage interpretation of the early transcript response. The six-hour expression
+      panel does not establish terminal granulocyte differentiation.
+  - term:
+      id: GO:0004672
+      label: protein kinase activity
+    aspect: molecular_function
+    category: nonspecific
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    artifact_cause: overly_general_term
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.007025535
+      p_adjust: 1.0
+      overlap: 3
+      query_size: 14
+      target_size: 565
+      overlap_genes: [FGR, MERTK, PIM1]
+    curator_note: >-
+      FGR, MERTK and PIM1 encode protein kinases. Their shared molecular activity is too broad to identify a particular
+      retinoid-responsive signaling pathway. The array measured their transcripts.
+  - term:
+      id: GO:0010543
+      label: regulation of platelet activation
+    aspect: biological_process
+    category: false_association
+    confidence: high
+    specificity: lineage_shared
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    artifact_cause: wrong_biology
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.0006517403
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 14
+      target_size: 53
+      overlap_genes: [PLEK, THBD]
+    curator_note: >-
+      THBD and PLEK both carry platelet-regulation annotations. Their expression in a parental U937 cell culture
+      gives no evidence of a platelet activation phenotype in this experiment.
+published_analyses:
+  - reference: PMID:31119048
+    reference_title: p53 mutation regulates PKD genes and results in co-occurrence of PKD and tumorigenesis.
+    analysis_role: reanalysis
+    tool: ssGSEA
+    method: >-
+      The authors compared single-sample enrichment profiles across mouse cystic kidney models using the Hallmark,
+      C2 and C5 collections.
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6528458/#TableS2
+    summary: >-
+      Supplementary Table S2 lists PARK_TRETINOIN_RESPONSE among the sets downregulated in both G3TM cystic kidneys
+      and Pkd1-deficient cystic kidneys. The table gives the direction without a set-specific score or adjusted
+      P value.

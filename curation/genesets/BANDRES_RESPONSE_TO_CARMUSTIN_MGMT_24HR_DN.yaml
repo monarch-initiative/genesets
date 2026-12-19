@@ -1,0 +1,159 @@
+gene_set_id: MSIGDB:BANDRES_RESPONSE_TO_CARMUSTIN_MGMT_24HR_DN
+gene_set_name: BANDRES_RESPONSE_TO_CARMUSTIN_MGMT_24HR_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 37
+description: >-
+  Bandres et al. measured expression of 3,800 genes in glioma cells exposed to carmustine. This list contains
+  transcripts with lower expression at 24 hours relative to the control for MGMT-expressing T98G cells.
+  MSigDB assigns 33 symbols to the Table 3 24-hour down-regulated list. MyGeneSet additionally maps TNFRSF11B
+  to BTF3P11, MED1 to MBD4, MDK to MMDK, and RGR to RGL4. The benchmark uses all 37 symbols. The biological
+  interpretation uses the 33 released mappings.
+contexts:
+  - term:
+      id: CHEBI:3423
+      label: carmustine
+    context_type: chemical_perturbagen
+    role_note: Carmustine was the alkylating agent applied to T98G glioma cells.
+associations:
+  - term:
+      id: GO:0097327
+      label: response to antineoplastic agent
+    aspect: biological_process
+    category: core_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_gap
+    insight: confirmatory
+    evidence:
+      - reference: PMID:15980968
+        reference_title: Gene expression profile induced by BCNU in human glioma cell lines with differential
+          MGMT expression.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          The primary study measured the effect of carmustine on glioma gene expression. MSigDB identifies
+          this 24-hour subset and its direction.
+        snippet: gene expression profiles altered by BCNU treatment
+    curator_note: >-
+      RAD51 is a repressed DNA repair gene with a broader xenobiotic-response annotation. No scoring member
+      carries the propagated antineoplastic-agent response annotation. The treated-versus-control expression
+      comparison establishes the drug response at signature level. It provides limited evidence for assigning
+      that function to an individual responder.
+  - term:
+      id: GO:0006352
+      label: DNA-templated transcription initiation
+    aspect: biological_process
+    category: supporting_process
+    confidence: low
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:15980968
+        reference_title: Gene expression profile induced by BCNU in human glioma cell lines with differential
+          MGMT expression.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          The abstract reports induction of initiation factors at 24 hours across the experiment. The signed
+          T98G list supplies the direction for GTF2F1 and MED1.
+        snippet: up-regulation of transcription factors involved in the nucleation of both RNA polymerase
+          II and III transcription initiation complexes
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.06198763
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 35
+      target_size: 225
+      overlap_genes: [GTF2F1, MED1]
+    curator_note: >-
+      GTF2F1 and MED1 encode components of the transcription-initiation machinery. Their transcripts decreased
+      in this arm. SNAPC1 is absent from this arm. These two decreases alone give limited evidence for a
+      change in initiation overall.
+  - term:
+      id: GO:0006974
+      label: DNA damage response
+    aspect: biological_process
+    category: supporting_process
+    confidence: low
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:15980968
+        reference_title: Gene expression profile induced by BCNU in human glioma cell lines with differential
+          MGMT expression.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          The authors identify carmustine as an alkylating agent. The release supplies the signed membership
+          for this time point.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.1497146
+      p_adjust: 1.0
+      overlap: 3
+      query_size: 35
+      target_size: 745
+      overlap_genes: [IKBKG, MBD4, RAD51]
+    curator_note: >-
+      The damage-response interpretation rests on RAD51 and IKBKG in the release membership. RAD51 links
+      the exposure to a repair factor, but the small number of released carriers gives limited support for
+      a coordinated response. Decreased transcript levels provide no measure of repair activity. The benchmark
+      mapping adds MBD4 to the overlap beyond the released symbol mappings.
+  - term:
+      id: GO:0007015
+      label: actin filament organization
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.08770058
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 35
+      target_size: 275
+      overlap_genes: [ACTN1, ARPC2]
+    curator_note: >-
+      ACTN1 and ARPC2 carry the filament-organization annotation. PFN1 is another actin-associated transcript
+      in the released set. These members support a cytoskeletal component among the decreased transcripts.
+      Their expression gives no direct measure of filament architecture.
+  - term:
+      id: GO:1904399
+      label: heparan sulfate binding
+    aspect: molecular_function
+    category: marker_driven_plausible
+    confidence: low
+    specificity: broadly_expressed
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 2.988262e-07
+      p_adjust: 0.006270569
+      overlap: 3
+      query_size: 35
+      target_size: 8
+      overlap_genes: [MDK, NRTN, TNFRSF11B]
+    curator_note: >-
+      MDK, NRTN and TNFRSF11B are extracellular proteins that carry this binding annotation. This shared
+      molecular function characterizes three released members. The study provides no specific evidence that
+      heparan sulfate binding mediates the carmustine response.
