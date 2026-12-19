@@ -6,10 +6,10 @@ __pycache__/
 dist/
 *.egg-info/
 
-# Reference-validator paper cache (rebuilt on demand). The validator's `lookup`
-# command defaults to ./references_cache, so ignore it at any level.
-curation/references_cache/
-references_cache/
+# Reference-validator paper cache. curation/references_cache/ is committed and
+# reviewed (see curation/README.md); a stray cache at the repo root, which the
+# validator's `lookup` command writes by default, is not.
+/references_cache/
 
 # Stray OAK ontology cache written at the repo root during validation (the
 # committed label cache lives at curation/cache/, not here).
@@ -33,3 +33,7 @@ curation/rankings/*.rnk.gz
 # Not committed: every curation PR would edit it and conflict with every other.
 curation/genesets/manifest.tsv
 curation/cgsa/genesets/manifest.tsv
+
+# PDFs the reference fetcher downloads alongside an entry. Validation reads only
+# the Markdown entry, so the binaries are not committed.
+curation/references_cache/files/

@@ -194,6 +194,12 @@ contrasting GO interpretations — e.g. `SERIES:PANCREATIC_ISLET` alpha/beta/del
 uv run genesets-curate validate curation/genesets/<SET>.yaml   # exit 0 = pass
 ```
 Iterate until exit 0. Validate the whole corpus before a PR with `just curate-validate`.
+
+Validation writes a file to `curation/references_cache/` for each newly cited
+reference. Commit the files for references you quote with a `snippet` (others
+need none) with the set (check each holds the paper, not a
+bot-check page); never hand-edit or regenerate a committed one. CI re-runs the
+reference check offline against the committed cache (`just curate-validate-references-offline`).
 Then self-review the diff with `.claude/skills/review-curation-pr/SKILL.md`, the
 checklist the PR reviewer applies, and fix what it finds before opening the PR.
 

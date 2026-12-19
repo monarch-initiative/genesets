@@ -1,0 +1,13 @@
+---
+reference_id: GEO:GSE7562
+extractor_version: 1
+title: Identification of the JNK Signaling Pathway as a Functional Target of the Tumor Suppressor PTEN
+content_type: summary
+full_text_attempted: true
+---
+
+# Identification of the JNK Signaling Pathway as a Functional Target of the Tumor Suppressor PTEN
+
+## Content
+
+Although most of the oncogenic phenotypes of PTEN loss have been attributed to AKT activation, AKT alone is not sufficient to induce all of the biological activities associated with PTEN inactivation. We searched for additional PTEN-regulated pathways through gene set enrichment analysis (GSEA) and found that PTEN inactivation causes an enrichment of genes associated with JNK activation. Biochemically, PTEN-null cells exhibit higher JNK activity, and genetic studies demonstrate that JNK functions parallel to and independently of AKT. Furthermore, PTEN deficiency sensitizes cells to JNK inhibition. We also found that negative feedback regulation of PI3K was impaired in PTEN-null cells. These findings implicate JNK in PI3K-driven cancers and demonstrate the utility of GSEA to identify functional pathways using genetically defined systems. Keywords: Genetic modification: PTEN RNAi
