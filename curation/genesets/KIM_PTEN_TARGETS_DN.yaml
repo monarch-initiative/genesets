@@ -1,0 +1,163 @@
+gene_set_id: MSIGDB:KIM_PTEN_TARGETS_DN
+gene_set_name: KIM_PTEN_TARGETS_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 5
+description: >-
+  Transcripts lower in three independent PTEN-null HCT116 colorectal carcinoma clones compared with two wild-type
+  controls (GSE6263). The authors report U133A probe sets passing their P < 0.001 threshold. Table 2 has eight
+  rows. Three PTEN probes represent the deleted gene. The IMAGE clone 4873024 has no released mapping, and
+  the ZFP574 row maps to ZNF574. Five released genes remain. The benchmark adds MGAM, distinct from the released
+  MGA.
+associations:
+  - term:
+      id: GO:0016314
+      label: phosphatidylinositol-3,4,5-trisphosphate 3-phosphatase activity
+    aspect: molecular_function
+    category: core_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:17060456
+        reference_title: Activation of p53-dependent growth suppression in human cells by mutations in PTEN
+          or PIK3CA.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          Table 2 documents loss of the targeted phosphatase transcript, and the paper identifies its lipid
+          substrate. The arrays measure gene expression.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.001853329
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 6
+      target_size: 6
+      overlap_genes: [PTEN]
+    curator_note: >-
+      PTEN is the sole carrier of this lipid phosphatase activity. Table 2 contains three probes for the deleted
+      gene, with reported decreases of 2.8-, 2.4- and 2.0-fold. The authors use this as an internal control.
+      These rows identify the perturbation itself and do not establish a downstream phosphatase program.
+  - term:
+      id: GO:0000381
+      label: regulation of alternative mRNA splicing, via spliceosome
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:17060456
+        reference_title: Activation of p53-dependent growth suppression in human cells by mutations in PTEN
+          or PIK3CA.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          Table 2 identifies reduced expression of the RNA-binding protein. The assignment to splicing regulation
+          comes from its GO annotation.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.02114109
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 6
+      target_size: 69
+      overlap_genes: [RBM4]
+    curator_note: >-
+      RBM4 is the sole splicing regulator. Its mean signal fell from 311 to 61. No splice isoforms were quantified
+      in the published comparison.
+  - term:
+      id: GO:0003924
+      label: GTPase activity
+    aspect: molecular_function
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:17060456
+        reference_title: Activation of p53-dependent growth suppression in human cells by mutations in PTEN
+          or PIK3CA.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          Table 2 describes this member as a Ras-like small GTPase. The observed change is in expression.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.107939
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 6
+      target_size: 366
+      overlap_genes: [RIT2]
+    curator_note: >-
+      RIT2 is the only GTPase carrier. Its signal fell from 185 to 30, the largest reported fold decrease
+      in Table 2. The experiment did not assay nucleotide turnover.
+series: SERIES:KIM_PTEN_TARGETS
+series_role: lower in PTEN-null cells
+published_analyses:
+  - reference: PMID:17060456
+    reference_title: Activation of p53-dependent growth suppression in human cells by mutations in PTEN or
+      PIK3CA.
+    analysis_role: original
+    tool: BRB-ArrayTools
+    method: >-
+      Compare the wild-type and knockout groups using the randomized-variance t test. The paper reports probe-level
+      results from U133A with P < 0.001.
+    summary: >-
+      Table 2 reports array signals in both groups and fold changes. These are expression statistics for probes.
+      No gene-set enrichment P value was reported.
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC1800819/
+    reported_terms:
+      - reported_label: PTEN
+        authors_stance: highlighted
+    membership_size: 8
+    membership_note: 8 probe rows map to 5 distinct released genes.
+  - reference: PMID:40114170
+    reference_title: Identification and validation of autophagy-related genes in sepsis based on bioinformatics
+      studies.
+    analysis_role: reanalysis
+    tool: GSVA
+    method: >-
+      Compare scores from the C2 v7.5.1 collection between 205 sepsis and 110 healthy samples.
+    summary: >-
+      Table 5 reports a log fold change of -0.43807 for the DN signature. The adjusted P value is printed
+      in the table.
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11924728/#Tab5
+    reported_terms:
+      - reported_label: KIM_PTEN_TARGETS_DN
+        authors_stance: reported
+        p_adjust: 5.57e-13
+        significant: true
+  - reference: PMID:31701892
+    reference_title: 'Identification of novel risk loci, causal insights, and heritable risk for Parkinson''s
+      disease: a meta-analysis of genome-wide association studies.'
+    analysis_role: reanalysis
+    tool: FUMA
+    method: >-
+      Test candidate genes from Parkinson disease risk loci against 10,651 gene sets.
+    summary: >-
+      The authors list the DN signature among ten significant results and discuss it in relation to kinase
+      signaling. This historical interpretation refers to GWAS loci.
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8422160/
+    reported_terms:
+      - reported_label: kim_pten_targets_dn
+        authors_stance: highlighted
+        significant: true
+    n_significant: 10
+    correction: FDR
+    significance_threshold: 0.05
