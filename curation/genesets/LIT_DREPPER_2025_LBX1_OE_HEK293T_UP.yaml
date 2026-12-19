@@ -1,0 +1,166 @@
+gene_set_id: LIT:DREPPER_2025_LBX1_OE_HEK293T_UP
+gene_set_name: DREPPER_2025_LBX1_OE_HEK293T_UP
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+series: SERIES:DREPPER_2025_LBX1_OE_HEK293T
+series_role: up
+n_genes: 762
+description: >-
+  Genes up-regulated in HEK293T cells transiently overexpressing
+  HA-tagged human LBX1 (three transfections), from Drepper et al. (Cells
+  2025, PMID:41440000, https://pmc.ncbi.nlm.nih.gov/articles/PMC12731876/).
+  Rebuilt from Supplementary Table S12 with the authors' stated cutoff:
+  adjusted p below 0.05 and log2 fold change of at least 0.58. That gives
+  890 genes besides LBX1 itself (the paper reports 872). Symbols were
+  mapped to approved HGNC symbols; 128 LOC entries, readthrough and
+  antisense transcripts with no approved symbol were dropped, leaving
+  762.
+  INTERPRETATION: the clearest result in the paper, and one the authors
+  pass over quickly. Cilium organization and assembly and microtubule
+  based movement are strongly enriched, and the list contains FOXJ1 (log2
+  fold change 1.56), the master regulator of motile cilia, together with
+  RFX3 and MYB and many FOXJ1 targets (DNAI1, DNAH7, HYDIN, RSPH4A,
+  SPAG17). A homeobox factor switching on part of the FOXJ1 program in a
+  kidney cell line is a testable hypothesis rather than an established
+  LBX1 function. Two cautions: the background is the whole genome, while
+  HEK293T cells make few cilia genes, so low-expressed tissue genes can
+  only move up and are favoured; and the methods do not say what the
+  control cells received. A tool should recover the cilium and
+  microtubule motility terms.
+contexts:
+- term:
+    id: CLO:0037372
+    label: HEK293T cell
+  context_type: cell_line
+  role_note: Transient transfection with Lipofectamine 2000, three replicates.
+- term:
+    id: PR:P52954
+    label: transcription factor LBX1 (human)
+  context_type: genetic_perturbation
+  role_note: >-
+    CMV-driven HA-tagged human LBX1 open reading frame in pTarget; LBX1
+    rises about 140-fold (log2 fold change 7.2).
+associations:
+- term:
+    id: GO:0044782
+    label: cilium organization
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: core_process
+  confidence: medium
+  specificity: cell_type_specific
+  recovery_status: annotation_supported
+  insight: exploratory
+  curator_note: >-
+    Top term in the authors' analysis (38 of 528 mapped genes against 368
+    of 18,723, adjusted p 2e-8). Rechecked against current human GOA with
+    the whole genome as background: 45 of 620 annotated list genes, 3.8
+    fold, p 2e-14. FOXJ1, RFX3 and MYB, regulators of multiciliogenesis,
+    are in the list, so the signal looks like induction of a ciliogenesis
+    program rather than a scatter of unrelated genes. Medium confidence:
+    the background favours tissue-restricted genes, and the result rests
+    on one transient transfection experiment.
+  evidence:
+  - reference: PMID:41440000
+    reference_title: Hyperactivity and Differential Gene Expression in lbx1a(-/-) Zebrafish Larvae.
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    snippet: GO term enrichment analysis for the upregulated genes
+      identified an enrichment of genes involved in cilium biology
+      (GO:0044782) and microtubule-based movements (GO:0007018)
+    explanation: The authors' report of the cilium result for this list.
+- term:
+    id: GO:0060271
+    label: cilium assembly
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: core_process
+  confidence: medium
+  specificity: cell_type_specific
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: >-
+    Second term in the authors' table (35 genes, adjusted p 6e-8); 42 of
+    620 in current GOA, 3.9 fold, p 5e-14. Child of cilium organization
+    with nearly the same carriers.
+- term:
+    id: GO:0007018
+    label: microtubule-based movement
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: core_process
+  confidence: medium
+  specificity: cell_type_specific
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: >-
+    Highlighted by the authors; 51 of 620 in current GOA, 3.4 fold, p
+    2e-14. Carried by axonemal dyneins and radial spoke genes, the motile
+    part of the same cilia program.
+- term:
+    id: GO:0007399
+    label: nervous system development
+  seed_source: curator_added
+  aspect: biological_process
+  category: core_process
+  confidence: medium
+  specificity: lineage_shared
+  recovery_status: membership_gap
+  curator_note: >-
+    The paper's motivation is a neuronal role for LBX1, but this list is
+    not enriched for nervous system development (40 of 620 in current
+    GOA, 0.74 fold, p 0.99). Recorded so that a tool reporting neuronal
+    terms for this list is not rewarded.
+published_analyses:
+- reference: PMID:41440000
+  reference_title: Hyperactivity and Differential Gene Expression in lbx1a(-/-) Zebrafish Larvae.
+  analysis_role: original
+  tool: clusterProfiler (through the SRplot web server)
+  method: Over-representation test of GO biological process terms against all annotated human genes
+  annotation_source: Human GO annotations as packaged for clusterProfiler
+  membership_size: 528
+  membership_note: >-
+    528 genes mapped in the authors' analysis; this file has 762 genes
+    after HGNC mapping of the 890 rebuilt from Supplementary Table S12.
+  correction: Benjamini-Hochberg
+  significance_threshold: 0.05
+  significant_unit: GO biological process terms
+  data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12731876/
+  summary: >-
+    Supplementary Table S14. Cilium organization, cilium assembly and
+    microtubule bundle formation lead the table, all with adjusted p below
+    1e-6.
+  snippet: GO term enrichment analysis for the upregulated genes
+    identified an enrichment of genes involved in cilium biology
+    (GO:0044782) and microtubule-based movements (GO:0007018)
+  reported_terms:
+  - reported_id: GO:0044782
+    reported_label: cilium organization
+    term:
+      id: GO:0044782
+      label: cilium organization
+    p_value: 5.35e-12
+    p_adjust: 2.02e-08
+    significant: true
+    authors_stance: highlighted
+  - reported_id: GO:0060271
+    reported_label: cilium assembly
+    term:
+      id: GO:0060271
+      label: cilium assembly
+    p_value: 3.22e-11
+    p_adjust: 6.09e-08
+    significant: true
+    authors_stance: reported
+  - reported_id: GO:0007018
+    reported_label: microtubule-based movement
+    term:
+      id: GO:0007018
+      label: microtubule-based movement
+    p_value: 3.66e-09
+    p_adjust: 2.77e-06
+    significant: true
+    authors_stance: highlighted

@@ -1,0 +1,244 @@
+gene_set_id: LIT:KORCZYNSKA_2026_ENDOMETRIAL_POLYP_VS_ADJACENT_UP
+gene_set_name: KORCZYNSKA_2026_ENDOMETRIAL_POLYP_VS_ADJACENT_UP
+collection: LIT:DISEASE_ACTIVITY
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 2700
+description: >-
+  Genes higher in endometrial polyp tissue than in macroscopically normal
+  endometrium from the same uteri, from Korczynska et al. (Sci Rep 2026,
+  PMID:42259941, https://pmc.ncbi.nlm.nih.gov/articles/PMC13490603/).
+  Ion AmpliSeq Transcriptome panel, DESeq2 without patient as a blocking
+  factor, 12 patients. The list is the 2,932 genes with adjusted p below
+  0.05 and a positive log2 fold change in Supplementary Table 3 (EPs: PET
+  vs. NET), mapped from hg19-era symbols to approved HGNC symbols; 225
+  LOC and other entries with no approved symbol were dropped, leaving
+  2,700.
+  INTERPRETATION: a striking assay artifact reported as biology. The list
+  holds most of the human genes that have no introns and are not
+  expressed in endometrium: 318 of the 419 protein-coding olfactory
+  receptor genes, 74 of 94 keratin-associated protein genes, 14 of the 17 type I
+  interferon genes and 17 of 28 bitter taste receptor genes, together
+  with replication-dependent histone genes. AmpliSeq amplicons in
+  single-exon genes are copied from genomic DNA as readily as from mRNA,
+  so a little genomic DNA carried into the polyp RNA preparations makes
+  every intronless gene look induced. This is the curator's explanation;
+  the paper does not test it, and it does not mention genomic DNA. The
+  authors read the resulting terms (olfactory receptor activity,
+  keratinization, natural killer cell activation, type I interferon) as an
+  engaged immune microenvironment. A good tool will report the olfactory
+  and keratin terms at extreme significance; a careful benchmark should
+  score them as false associations, and should also flag the immune
+  terms, which are carried by the interferon genes alone.
+contexts:
+- term:
+    id: UBERON:0001295
+    label: endometrium
+  context_type: anatomical_structure
+  role_note: >-
+    Polyp tissue and adjacent macroscopically normal endometrium sampled
+    at hysteroscopy from premenopausal and perimenopausal women.
+- term:
+    id: MONDO:0006195
+    label: endometrial polyp
+  context_type: disease
+  role_note: Twelve patients with endometrial polyps; pairing was incomplete.
+associations:
+- term:
+    id: GO:0004984
+    label: olfactory receptor activity
+  seed_source: enrichment_recovered
+  aspect: molecular_function
+  category: false_association
+  confidence: high
+  specificity: cell_type_specific
+  recovery_status: false_association
+  artifact_cause: screen_or_assay_artifact
+  curator_note: >-
+    The top term in the authors' ClueGO analysis (321 genes, 75 percent of
+    the term, corrected p 8e-193). Rechecked against current human GOA
+    with the whole genome as background: 322 of 2,339 annotated list
+    genes, 6.2 fold, p 2e-205. Olfactory receptors are single-exon genes
+    not expressed in endometrium, and every one in the list goes up with a
+    median log2 fold change near 4. The pattern fits genomic DNA
+    amplified by the AmpliSeq panel in the polyp samples, not olfactory
+    signaling. The authors list the term without comment.
+  evidence:
+  - reference: PMID:42259941
+    reference_title: Comparative transcriptomic analysis of endometrial tissue associated with uterine fibroids and endometrial polyps.
+    supports: NEUTRAL
+    evidence_source: HUMAN_CLINICAL
+    snippet: "The most significantly enriched terms (padj < 0.05) included
+      the following GO pathways: olfactory receptor activity"
+    explanation: The authors report the olfactory term first and do not
+      discuss it.
+- term:
+    id: GO:0007608
+    label: sensory perception of smell
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: false_association
+  confidence: high
+  specificity: cell_type_specific
+  recovery_status: false_association
+  artifact_cause: screen_or_assay_artifact
+  curator_note: >-
+    Same olfactory receptor carriers (325 in the authors' table, 326 of
+    2,339 in current GOA, 6.0 fold, p 1e-200). Process view of the same
+    artifact.
+- term:
+    id: GO:0031424
+    label: keratinization
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: false_association
+  confidence: medium
+  specificity: cell_type_specific
+  recovery_status: false_association
+  artifact_cause: screen_or_assay_artifact
+  curator_note: >-
+    94 genes in the authors' table (corrected p 3e-23), carried mostly by
+    keratin-associated protein genes: 74 of the 94 KRTAP genes are in the
+    list. These hair-shaft genes are intronless and not made by
+    endometrium. In current GOA, where few KRTAP genes carry the term,
+    keratinization is weak (8 of 43, p 0.13), while intermediate
+    filament (58 of 168, p 1e-14) picks up the KRTAP genes. The authors
+    read the term as epithelial differentiation in polyps.
+- term:
+    id: GO:0002323
+    label: natural killer cell activation involved in immune response
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: false_association
+  confidence: high
+  specificity: cell_type_specific
+  recovery_status: false_association
+  artifact_cause: screen_or_assay_artifact
+  curator_note: >-
+    14 genes in the authors' table (corrected p 5e-5); 14 of 2,339 in
+    current GOA (5.4 fold, p 1e-8). Every carrier is a type I interferon
+    gene (IFNA2, IFNA4 to IFNA8, IFNA10, IFNA14, IFNA16, IFNA17, IFNA21,
+    IFNB1, IFNE, IFNW1), all intronless, and no NK cell gene. The term
+    says nothing about NK cells in polyps.
+  evidence:
+  - reference: PMID:42259941
+    reference_title: Comparative transcriptomic analysis of endometrial tissue associated with uterine fibroids and endometrial polyps.
+    supports: NEUTRAL
+    evidence_source: HUMAN_CLINICAL
+    snippet: Immune-related processes were particularly prominent,
+      including natural killer cell activation, type I interferon
+      signaling, B cell and lymphocyte differentiation, and response to
+      interferon, indicating a complex and engaged immune
+      microenvironment.
+    explanation: The authors' immune reading of terms carried by the
+      interferon genes.
+- term:
+    id: GO:0034340
+    label: response to type I interferon
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: false_association
+  confidence: medium
+  specificity: broadly_expressed
+  recovery_status: false_association
+  artifact_cause: screen_or_assay_artifact
+  curator_note: >-
+    20 genes in the authors' immune table (corrected p 0.025); 20 of 2,339
+    in current GOA, 1.9 fold, p 0.004. Fourteen of the 20 are the
+    interferon genes themselves, not genes that respond to interferon, so
+    without them the term has no support.
+- term:
+    id: GO:0005132
+    label: type I interferon receptor binding
+  seed_source: curator_added
+  aspect: molecular_function
+  category: false_association
+  confidence: high
+  specificity: cell_type_specific
+  recovery_status: false_association
+  artifact_cause: screen_or_assay_artifact
+  curator_note: >-
+    Not in the authors' output. 14 of the 15 GOA carriers are in the
+    list (7.9 fold, p 1e-12). The cleanest single view of the intronless
+    interferon cluster rising together; recorded so that a tool reporting
+    it as interferon production is not rewarded.
+- term:
+    id: GO:0008527
+    label: taste receptor activity
+  seed_source: curator_added
+  aspect: molecular_function
+  category: false_association
+  confidence: high
+  specificity: cell_type_specific
+  recovery_status: false_association
+  artifact_cause: screen_or_assay_artifact
+  curator_note: >-
+    Not named by the authors but inside their GPCR terms. 16 of 29 GOA
+    carriers in the list (4.6 fold, p 2e-8), mostly bitter taste
+    receptor genes, which are intronless. Another face of the same
+    artifact.
+published_analyses:
+- reference: PMID:42259941
+  reference_title: Comparative transcriptomic analysis of endometrial tissue associated with uterine fibroids and endometrial polyps.
+  analysis_role: original
+  tool: ClueGO (Cytoscape)
+  method: Over-representation test of GO terms with ClueGO term grouping
+  annotation_source: GO and Reactome as packaged in ClueGO
+  membership_size: 3134
+  membership_note: >-
+    The authors tested the 3,134 genes differentially expressed between
+    polyp and adjacent tissue in polyp patients but not in fibroid
+    patients, up and down together. This file has the 2,932 up-regulated
+    genes (2,700 after HGNC mapping), which contain all the olfactory,
+    KRTAP and interferon genes.
+  correction: Benjamini-Hochberg
+  significance_threshold: 0.05
+  n_significant: 194
+  significant_unit: GO terms
+  data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13490603/
+  summary: >-
+    Supplementary Table 4. Olfactory receptor activity and related
+    sensory and GPCR terms lead (corrected p down to 8e-193), followed by
+    intermediate filament and keratinization; the immune sheet adds NK
+    cell activation and type I interferon terms.
+  snippet: "The most significantly enriched terms (padj < 0.05) included
+    the following GO pathways: olfactory receptor activity"
+  reported_terms:
+  - reported_id: GO:0004984
+    reported_label: olfactory receptor activity
+    term:
+      id: GO:0004984
+      label: olfactory receptor activity
+    p_value: 6.08e-196
+    p_adjust: 8.47e-193
+    significant: true
+    authors_stance: reported
+  - reported_id: GO:0031424
+    reported_label: keratinization
+    term:
+      id: GO:0031424
+      label: keratinization
+    p_value: 3.16e-25
+    p_adjust: 2.75e-23
+    significant: true
+    authors_stance: reported
+  - reported_id: GO:0002323
+    reported_label: natural killer cell activation involved in immune response
+    term:
+      id: GO:0002323
+      label: natural killer cell activation involved in immune response
+    p_value: 4.96e-06
+    p_adjust: 5.32e-05
+    significant: true
+    authors_stance: highlighted
+  - reported_id: GO:0034340
+    reported_label: response to type I interferon
+    term:
+      id: GO:0034340
+      label: response to type I interferon
+    p_value: 0.000726
+    p_adjust: 0.0247
+    significant: true
+    authors_stance: highlighted
