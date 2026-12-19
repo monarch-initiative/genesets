@@ -1,0 +1,205 @@
+gene_set_id: MSIGDB:UNTERMAN_PROGRESSIVE_VS_STABLE_IPF_NK_CELL_DN
+gene_set_name: UNTERMAN_PROGRESSIVE_VS_STABLE_IPF_NK_CELL_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 12
+description: >-
+  Peripheral blood natural killer cell transcripts lower in 12 patients with progressive idiopathic pulmonary
+  fibrosis (IPF) relative to 13 patients with stable IPF. These are cell-type-specific differential expression
+  results. The MSigDB source identifiers match the signed NK-cell rows with adjusted P < 0.05 in the authors’
+  preprint Table E3, corresponding to published Table E5. All 12 negative source rows map to distinct released
+  and benchmark genes. The stable group had the higher class II expression score, particularly in CD56-bright
+  NK cells.
+series: SERIES:UNTERMAN_PROGRESSIVE_VS_STABLE_IPF_NK_CELL
+series_role: lower_in_progressive_IPF
+contexts:
+  - term:
+      id: MONDO:0800504
+      label: idiopathic pulmonary fibrosis
+    context_type: disease
+    role_note: Stable IPF is the reference within the patient cohort.
+  - term:
+      id: CL:0000623
+      label: natural killer cell
+    context_type: cell_type
+    role_note: Differential expression was computed within the NK-cell population.
+  - term:
+      id: UBERON:0000178
+      label: blood
+    context_type: anatomical_structure
+    role_note: The authors profiled peripheral blood mononuclear cells.
+associations:
+  - term:
+      id: GO:0042613
+      label: MHC class II protein complex
+    aspect: cellular_component
+    category: core_component
+    confidence: high
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      CD74 accompanies four class II chains in the stable-high arm. The authors also found higher class II module
+      expression in stable IPF, especially among CD56-bright NK cells. The coordinated expression is stronger
+      evidence for a class II component than any one HLA gene alone.
+    evidence:
+      - reference: PMID:38717443
+        reference_title: Single-Cell Profiling Reveals Immune Aberrations in Progressive Idiopathic Pulmonary
+          Fibrosis.
+        supports: SUPPORT
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          The Results and Figure E6D report the stable-high HLA2 score. All five annotated carriers have negative
+          fold changes in the progressive-minus-stable table.
+      - reference: PMID:18640163
+        reference_title: Circulating HLA-DR(+) natural killer cells have potent lytic ability and weak antigen-presenting
+          cell function.
+        supports: SUPPORT
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Human blood contains an HLA-DR-expressing NK population. Its antigen-presenting function was weak in
+          an independent functional study.
+        snippet: endowed with weak APC function
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 2.126973e-13
+      p_adjust: 4.463241e-09
+      overlap: 5
+      query_size: 12
+      target_size: 17
+      overlap_genes: [CD74, HLA-DPA1, HLA-DPB1, HLA-DRB1, HLA-DRB5]
+  - term:
+      id: GO:0002495
+      label: antigen processing and presentation of peptide antigen via MHC class II
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      Four HLA chains carry the peptide presentation term. CD74 supports the accompanying class II component but
+      is outside this more specific overlap. RNA and the authors’ pathway result support an antigen-presentation
+      signature. Peptide display to T cells was not assayed in the IPF samples.
+    evidence:
+      - reference: PMID:38717443
+        reference_title: Single-Cell Profiling Reveals Immune Aberrations in Progressive Idiopathic Pulmonary
+          Fibrosis.
+        supports: SUPPORT
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Figure E6C reports stable-side enrichment for antigen processing and presentation.
+      - reference: PMID:18640163
+        reference_title: Circulating HLA-DR(+) natural killer cells have potent lytic ability and weak antigen-presenting
+          cell function.
+        supports: SUPPORT
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Ex vivo experiments distinguished HLA-DR-positive NK cells from dendritic cells and found limited antigen-presenting
+          function in the former.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 2.273913e-09
+      p_adjust: 4.771579e-05
+      overlap: 4
+      query_size: 12
+      target_size: 30
+      overlap_genes: [HLA-DPA1, HLA-DPB1, HLA-DRB1, HLA-DRB5]
+  - term:
+      id: GO:0045953
+      label: negative regulation of natural killer cell mediated cytotoxicity
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      KLRC1 encodes the inhibitory receptor subunit NKG2A. It was lower in progressive IPF, alongside the class
+      II genes. Its abundance alone does not identify the net inhibitory tone of the cells.
+    evidence:
+      - reference: PMID:38717443
+        reference_title: Single-Cell Profiling Reveals Immune Aberrations in Progressive Idiopathic Pulmonary
+          Fibrosis.
+        supports: SUPPORT
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          The KLRC1 average log fold change is -0.338 for progressive versus stable disease.
+      - reference: PMID:9486650
+        reference_title: HLA-E binds to natural killer cell receptors CD94/NKG2A, B and C.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          A separate functional study identified HLA-E as a ligand for CD94/NKG2A. The relevant carrier in this
+          signature is KLRC1.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.01534968
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 12
+      target_size: 25
+      overlap_genes: [KLRC1]
+  - term:
+      id: GO:0004252
+      label: serine-type endopeptidase activity
+    aspect: molecular_function
+    category: marker_driven_plausible
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      GZMK is the only serine-type endopeptidase carrier. It was detected in 6.1% of NK cells from progressive
+      patients and 10.1% from stable patients. The small expressing fraction limits the interpretation to a granzyme
+      transcript within this mixed NK population.
+    evidence:
+      - reference: PMID:38717443
+        reference_title: Single-Cell Profiling Reveals Immune Aberrations in Progressive Idiopathic Pulmonary
+          Fibrosis.
+        supports: SUPPORT
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          GZMK appears among the stable-high rows of the NK-cell differential expression table.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.1052386
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 12
+      target_size: 179
+      overlap_genes: [GZMK]
+published_analyses:
+  - reference: PMID:38717443
+    reference_title: Single-Cell Profiling Reveals Immune Aberrations in Progressive Idiopathic Pulmonary Fibrosis.
+    analysis_role: original
+    tool: Enrichr
+    method: >-
+      Figure E6C reports pathway enrichment of stable-high blood NK-cell transcripts. Figure E6D shows the class
+      II expression score by disease course and NK subset.
+    membership_note: >-
+      The released DN arm contains 12 genes. The figure does not enumerate the exact list submitted to Enrichr.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC10168511.1/media-6.pdf
+    summary: >-
+      The authors highlighted antigen presentation and linked it to the higher HLA2 score in stable disease. The
+      panel shows pathway names without term-specific P values.
+    reported_terms:
+      - reported_label: Antigen processing and presentation
+        term:
+          id: GO:0019882
+          label: antigen processing and presentation
+        authors_stance: highlighted
+      - reported_label: MHC class II antigen presentation
+        authors_stance: reported
