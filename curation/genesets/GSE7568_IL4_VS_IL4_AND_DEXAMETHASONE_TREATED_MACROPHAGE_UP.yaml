@@ -15,7 +15,9 @@ description: >-
   divided. Of 184 released symbols, 171 could be linked to a unique Entrez gene and unambiguous
   GPL570 probes. For 169 of these genes the median probe difference in mean log expression
   was positive for IL-4 alone versus IL-4 plus dexamethasone. The two groups have different
-  GEO sample codes, so the treatment effect cannot be separated from all donor effects.
+  GEO sample codes, so the treatment effect cannot be separated from all donor effects. The
+  separate GOA count of 178 includes every released symbol mapped to the human annotation
+  background, irrespective of probe linkage.
 contexts:
   - term:
       id: CL:0000235
@@ -50,9 +52,9 @@ associations:
         supports: NEUTRAL
         evidence_source: IN_VITRO
         explanation: >-
-          The GEO arrays compare macrophages differentiated with IL-4 alone and with IL-4
-          plus dexamethasone. The series matrix places the named replication genes higher
-          in the first group.
+          Gratchev et al. distinguish IL-4 from IL-4 plus dexamethasone during differentiation.
+          The positive expression differences for the replication genes come from a separate
+          check of the deposited GSE7568 matrix.
   - term:
       id: GO:0007059
       label: chromosome segregation
@@ -77,23 +79,24 @@ associations:
         supports: NEUTRAL
         evidence_source: IN_VITRO
         explanation: >-
-          The measured marker genes have higher mean log expression in the IL-4-only group
-          of GSE7568.
+          The study supplies the macrophage culture context. The named segregation genes have
+          higher mean log expression in the IL-4-only samples in the deposited GSE7568 matrix.
   - term:
       id: GO:0071385
       label: cellular response to glucocorticoid stimulus
     aspect: biological_process
-    category: marker_driven_plausible
-    confidence: low
+    category: false_association
+    confidence: high
     specificity: broadly_expressed
     seed_source: curator_added
     recovery_status: annotation_supported
     curator_note: >-
-      ATP5F1A is a source marker with this annotation. Human GOA assigns 1 of 178 mapped members
-      to this term or a descendant (51 background genes). Dexamethasone distinguishes the
-      culture conditions. Only this broadly expressed member carries the cellular glucocorticoid
-      response annotation. It cannot establish receptor activation in the higher-expression
-      group.
+      ATP5F1A is the sole carrier. Human GOA assigns 1 of 178 mapped members to this term
+      or a descendant (51 background genes). This mitochondrial subunit carries an electronic
+      annotation to cellular response to dexamethasone stimulus. Its higher expression in
+      the group without dexamethasone does not identify an induced glucocorticoid response.
+      The term describes the comparison condition and would be misleading as a characterization
+      of the higher-expression arm.
     evidence:
       - reference: PMID:18453574
         reference_title: Activation of a TGF-beta-specific multistep gene expression program
@@ -102,5 +105,6 @@ associations:
         supports: NEUTRAL
         evidence_source: IN_VITRO
         explanation: >-
-          The paper identifies the glucocorticoid as a differentiation condition. This arm
-          describes transcripts higher in the group cultured without dexamethasone.
+          The study describes dexamethasone as a macrophage differentiation condition. GEO
+          assigns the higher-expression arm in this comparison to cells cultured without dexamethasone.
+    artifact_cause: wrong_biology
