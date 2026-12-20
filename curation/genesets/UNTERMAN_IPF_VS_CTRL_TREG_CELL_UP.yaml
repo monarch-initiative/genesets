@@ -1,0 +1,165 @@
+gene_set_id: MSIGDB:UNTERMAN_IPF_VS_CTRL_TREG_CELL_UP
+gene_set_name: UNTERMAN_IPF_VS_CTRL_TREG_CELL_UP
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 15
+description: >-
+  Peripheral blood regulatory T cells from 25 patients with idiopathic pulmonary fibrosis (IPF) and 13 matched
+  controls were profiled by single-cell RNA sequencing. These 15 transcripts have higher expression in the
+  combined IPF group. The MSigDB standard name and signed Table E4 source field identify this patient/control
+  contrast. The short MSigDB description names the separate progressive/stable comparison, which the published
+  study assigns to Table E5. All 15 positive source symbols map to released genes. The article reports 33
+  differentially expressed Treg genes overall. The two MSigDB lists contain 37 distinct source identifiers
+  before mapping.
+series: SERIES:UNTERMAN_IPF_VS_CTRL_TREG_CELL
+series_role: higher_in_IPF
+contexts:
+  - term:
+      id: MONDO:0800504
+      label: idiopathic pulmonary fibrosis
+    context_type: disease
+    role_note: The IPF group pools the stable and progressive cases.
+  - term:
+      id: CL:0000815
+      label: regulatory T cell
+    context_type: cell_type
+    role_note: The expression comparison is within blood regulatory T cells.
+  - term:
+      id: UBERON:0000178
+      label: blood
+    context_type: anatomical_structure
+    role_note: Peripheral blood supplied the mononuclear cells.
+associations:
+  - term:
+      id: GO:0043066
+      label: negative regulation of apoptotic process
+    aspect: biological_process
+    category: core_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      PIM1 and PIM2 encode kinases with antiapoptotic annotations. Both occur in the patient-high arm. The
+      authors discuss cell survival in their interpretation of Treg expression. This supports a survival-related
+      transcriptional change. Apoptosis was not measured in these cells.
+    evidence:
+      - reference: PMID:38717443
+        reference_title: Single-Cell Profiling Reveals Immune Aberrations in Progressive Idiopathic Pulmonary
+          Fibrosis.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          The published Results discuss two increased survival-related transcripts alongside decreased PMAIP1
+          in the IPF/control comparison. The deposited MSigDB source symbols for the two kinases are PIM1
+          and PIM2.
+      - reference: PMID:21048108
+        reference_title: The Pim kinase pathway contributes to survival signaling in primed CD8+ T cells
+          upon CD27 costimulation.
+        supports: SUPPORT
+        evidence_source: MODEL_ORGANISM
+        explanation: >-
+          In mouse CD8 T cells, priming and CD27 costimulation linked Pim-1 to cell survival. This supports
+          a function of the kinase in another T-cell population.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.1113653
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 15
+      target_size: 746
+      overlap_genes: [PIM1, PIM2]
+  - term:
+      id: GO:0019221
+      label: cytokine-mediated signaling pathway
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      CISH and TNFRSF1B are the two annotated cytokine signaling genes. One encodes a feedback regulator
+      and the other a TNF receptor. Their higher RNA levels do not establish the direction of downstream
+      signaling.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.03640995
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 15
+      target_size: 395
+      overlap_genes: [CISH, TNFRSF1B]
+  - term:
+      id: GO:0003924
+      label: GTPase activity
+    aspect: molecular_function
+    category: supporting_process
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      GIMAP4 and GIMAP7 account for the GTPase annotation. The recurrence of two members of the same family
+      supports a GIMAP component in the signature. Their expression alone gives no measure of GTP hydrolysis
+      or Treg survival.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.03165803
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 15
+      target_size: 366
+      overlap_genes: [GIMAP4, GIMAP7]
+  - term:
+      id: GO:0050868
+      label: negative regulation of T cell activation
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: low
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      TIGIT alone carries this annotation in the released arm. Its expression gives a marker of inhibitory
+      signaling. The study did not assay suppression of responder T-cell activation by the sampled cells.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.08743145
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 15
+      target_size: 118
+      overlap_genes: [TIGIT]
+published_analyses:
+  - reference: DOI:10.1101/2025.10.07.680707
+    reference_title: 'Functional Group Composition: The Blueprint for Protein Interactions'
+    analysis_role: reanalysis
+    tool: ToppGene
+    method: >-
+      Test a cluster defined by protein composition for overlap with the MSigDB reference signature.
+    annotation_source: ToppGene Coexpression category, MSigDB M48289
+    membership_size: 46
+    membership_note: >-
+      The cluster 1862 row lists 46 query genes and 15 reference genes. The two overlapping genes are GIMAP4
+      and GIMAP7.
+    data_url: https://comproteome.katonalab.eu/htm/clust/cluster_1862.htm
+    summary: >-
+      The table gives a nominal P value for the cluster overlap. It provides no independent estimate of
+      the patient/control expression difference.
+    reported_terms:
+      - reported_id: M48289
+        reported_label: UNTERMAN_IPF_VS_CTRL_TREG_CELL_UP
+        p_value: 0.000312
+        authors_stance: reported
