@@ -1,0 +1,338 @@
+gene_set_id: LIT:NIKFARJAM_2026_BRCA2_KD_HUVEC
+gene_set_name: NIKFARJAM_2026_BRCA2_KD_HUVEC
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: NA
+n_genes: 2705
+description: >-
+  Genes changed in human umbilical vein endothelial cells (HUVECs) after
+  siRNA knockdown of BRCA2, up and down together, from Nikfarjam et al.
+  (Microcirculation 2026, PMID:43124252,
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC13828073/). The group earlier
+  found that endothelial BRCA2 loss worsens angiotensin II induced
+  endothelial dysfunction and diet induced atherosclerosis, and asks here
+  which endothelial genes depend on BRCA2. MEMBERSHIP: Supplementary Table
+  S3, the authors' differentially expressed genes (fold change at least
+  1.5), as the combined list the paper gave to its GO, KEGG and Metascape
+  analyses. The table has 3,151 rows (1,824 up, 1,327 down; the text says
+  3,196); 440 rows have no gene name and were dropped, and the rest were
+  mapped to approved HGNC symbols, leaving 2,705 (1,625 up, 1,080 down).
+  DESIGN: three siBRCA2 and three scrambled siRNA wells, total RNA-seq,
+  Partek Flow mixed model. BRCA2 itself falls only 2.4-fold (about 58
+  percent knockdown). The text says the list was cut at FDR 0.05, but 281
+  rows of the table have FDR between 0.05 and 0.10, so the cut was made at
+  nominal p. The methods state a depth of about 60,000 reads per sample,
+  which cannot be right for 3,000 called genes and is probably a typo.
+  BACKGROUND: the enrichment tool is not named for GO (Enrichr is cited for
+  Reactome, and Metascape was also run); the methods say upregulated genes
+  were analysed but the figure legends say all 3,196 genes, and the methods
+  give p below 0.05 as the threshold while the legends give FDR below 0.05.
+  No expressed-gene background is described, so the whole genome is the
+  implied universe.
+  INTERPRETATION: pooling the two directions hides the clearest structure.
+  Against current human GOA and the genome, the up genes carry axon
+  guidance, semaphorin receptors (six plexins) and positive regulation of
+  angiogenesis, while the down genes carry sterol and cholesterol
+  synthesis (14 of 30 annotated genes, 11-fold, including HMGCR, HMGCS1,
+  SQLE, INSIG1). The canonical BRCA2 programmes, DNA repair and cell cycle,
+  are not enriched at all, so the experiment says little about the
+  knockdown's mechanism; the sterol drop could reflect BRCA2's reported
+  role in lipid metabolism or simply culture density differences after
+  transfection. A good method should split up and down genes and find
+  axon guidance and angiogenesis terms in the up list and cholesterol
+  biosynthesis in the down list.
+contexts:
+- term:
+    id: CL:0002618
+    label: endothelial cell of umbilical vein
+  context_type: cell_type
+  role_note: Primary HUVECs, three wells per condition.
+- term:
+    id: PR:P51587
+    label: breast cancer type 2 susceptibility protein (human)
+  context_type: genetic_perturbation
+  role_note: >-
+    siRNA knockdown against a scrambled siRNA control; BRCA2 mRNA falls
+    2.4-fold in the sequencing data. A second siRNA was used only for
+    selected qPCR validation.
+associations:
+- term:
+    id: GO:0006695
+    label: cholesterol biosynthetic process
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: core_process
+  confidence: medium
+  specificity: ubiquitous
+  recovery_status: annotation_supported
+  insight: exploratory
+  curator_note: >-
+    In the paper's top biological processes with its parent secondary
+    alcohol biosynthetic process. Fifteen carriers in current human GOA,
+    4.4-fold over the genome in the pooled list (p 2e-7), and fourteen of
+    them are in the down list (HMGCR, HMGCS1, SQLE, INSIG1, LSS, MVK, MVD,
+    IDI1, FDFT1, DHCR24, TM7SF2, LBR), 11-fold, p 4e-12. A coherent sterol-responsive
+    programme going down. The paper discusses it as membrane disruption
+    without saying it is down. Whether it is a BRCA2 effect or a culture
+    effect (sterol genes respond to cell density and serum) is untested.
+  evidence:
+  - reference: PMID:43124252
+    reference_title: BRCA2-Deficiency Causes Transcriptomic Alterations in Endothelial Cells.
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    snippet: The most enriched BP terms include axon guidance, secondary alcohol biosynthetic process, cholesterol biosynthetic process
+    explanation: The authors' top three biological process terms.
+- term:
+    id: GO:0007411
+    label: axon guidance
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: medium
+  specificity: lineage_shared
+  recovery_status: annotation_supported
+  curator_note: >-
+    The paper's top biological process. Forty-five carriers in the pooled
+    list (2.25-fold, p 1e-7), 37 of them up (2.95-fold, p 2e-9): semaphorins
+    (SEMA3F, SEMA4B, SEMA4F, SEMA4G, SEMA6D), PLXNA4, ROBO1, EPHB2, EPHA5,
+    VEGFA, NOTCH3. In endothelium these are vascular patterning cues, so
+    the term is the neuronal label for an angiogenic guidance programme.
+    Found only in the up genes.
+- term:
+    id: GO:0017154
+    label: semaphorin receptor activity
+  seed_source: enrichment_recovered
+  aspect: molecular_function
+  category: core_process
+  confidence: medium
+  specificity: broadly_expressed
+  recovery_status: annotation_supported
+  curator_note: >-
+    In the paper's molecular function list. Six plexins (PLXNA1, PLXNA2,
+    PLXNA4, PLXNB1, PLXNB2, PLXNB3) of 13 annotated genes, all up, p 0.002.
+    Small but clean, and consistent with the axon guidance result.
+- term:
+    id: GO:1904018
+    label: positive regulation of vasculature development
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: core_process
+  confidence: medium
+  specificity: lineage_shared
+  recovery_status: annotation_supported
+  curator_note: >-
+    In the paper's top biological processes with angiogenesis and
+    endothelial proliferation terms. Thirty-seven carriers in the pooled
+    list (2.1-fold, p 1e-5), 28 of them up (2.5-fold). Fits the cell type;
+    whether knockdown raises angiogenic genes or the controls were
+    quieter cannot be told from one time point.
+- term:
+    id: GO:0005901
+    label: caveola
+  seed_source: enrichment_recovered
+  aspect: cellular_component
+  category: marker_driven_plausible
+  confidence: low
+  specificity: lineage_shared
+  recovery_status: annotation_supported
+  curator_note: >-
+    In the paper's top cellular components with plasma membrane raft.
+    Twenty carriers in current human GOA (2.15-fold, p 7e-4), mostly up,
+    including SELE, PTGIS, INSR, CD36 and SRC. Caveolae are abundant in
+    endothelium, so this is plausible but driven by membrane signalling
+    genes rather than caveolar structural proteins.
+- term:
+    id: GO:0048788
+    label: cytoskeleton of presynaptic active zone
+  seed_source: enrichment_recovered
+  aspect: cellular_component
+  category: false_association
+  confidence: high
+  specificity: cell_type_specific
+  recovery_status: false_association
+  artifact_cause: wrong_biology
+  curator_note: >-
+    In the paper's top ten cellular components. Endothelial cells have no
+    presynaptic active zone. Current human GOA annotates only two genes to
+    the term and its parts, neither in the list, so a current tool cannot
+    reproduce it; the hit must come from an older or differently built
+    library where a couple of list genes (likely ERC1 or RIMS1) carried it.
+    Two-gene terms give large fold changes from one or two hits and should
+    be filtered by a minimum size.
+- term:
+    id: GO:0031094
+    label: platelet dense tubular network
+  seed_source: enrichment_recovered
+  aspect: cellular_component
+  category: false_association
+  confidence: medium
+  specificity: cell_type_specific
+  recovery_status: false_association
+  artifact_cause: over_annotation
+  curator_note: >-
+    In the paper's top ten cellular components with platelet alpha granule.
+    Five carriers of 11 (ATP2A1, ATP2A3, ITPR3, F2R, SERPINA5), p 0.005.
+    These are ER calcium pumps and channels and secreted proteins whose
+    platelet annotations come from platelet studies; endothelium has no
+    dense tubular network. The alpha granule term (20 carriers, p 0.003) is
+    the same kind of cross-cell-type annotation.
+- term:
+    id: GO:0008376
+    label: acetylgalactosaminyltransferase activity
+  seed_source: enrichment_recovered
+  aspect: molecular_function
+  category: nonspecific
+  confidence: low
+  specificity: broadly_expressed
+  recovery_status: annotation_supported
+  curator_note: >-
+    The paper's top molecular function. Ten carriers of 33 (p 0.003):
+    GALNT15, GALNT16, GALNT18, CSGALNACT1, CSGALNACT2, CHSY3, CHPF,
+    B4GALNT1, B4GALNT2, GBGT1, a mix of mucin, chondroitin and glycolipid
+    enzymes with no shared pathway. A family term reached by a few
+    paralogues in a 2,700-gene list.
+- term:
+    id: GO:0006281
+    label: DNA repair
+  seed_source: curator_added
+  aspect: biological_process
+  category: core_process
+  confidence: low
+  specificity: ubiquitous
+  recovery_status: membership_gap
+  insight: exploratory
+  curator_note: >-
+    The expected biology of BRCA2 loss and the negative control the paper
+    does not discuss. Twenty-eight carriers in the pooled list, 0.56-fold
+    against the genome (p 1); double-strand break repair via homologous
+    recombination 0.72-fold, cell cycle 0.82-fold. A partial knockdown in
+    unstressed, slowly cycling primary cells gives no DNA damage signature,
+    so the list cannot speak to BRCA2's canonical role, and the gene
+    changes seen may be indirect.
+  evidence:
+  - reference: PMID:43124252
+    reference_title: BRCA2-Deficiency Causes Transcriptomic Alterations in Endothelial Cells.
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    snippet: the RNA sequencing analysis was performed using a limited number of biological replicates
+    explanation: >-
+      The authors acknowledge the small design, which limits power for
+      subtler programmes.
+- term:
+    id: GO:0006954
+    label: inflammatory response
+  seed_source: curator_added
+  aspect: biological_process
+  category: supporting_process
+  confidence: low
+  specificity: broadly_expressed
+  recovery_status: annotation_supported
+  insight: exploratory
+  curator_note: >-
+    Matches the abstract's cytokine-cytokine receptor interaction pathway.
+    Sixty-six carriers in the pooled list (1.47-fold, p 9e-4), relatively
+    more in the down genes (1.7-fold, p 0.003). A weak, mixed signal; not a
+    clear inflammatory activation.
+published_analyses:
+- reference: PMID:43124252
+  reference_title: BRCA2-Deficiency Causes Transcriptomic Alterations in Endothelial Cells.
+  analysis_role: original
+  tool: Not stated for GO (Enrichr cited for Reactome); Metascape also used
+  method: >-
+    Over-representation of GO BP, CC and MF, KEGG and Reactome terms in the
+    differentially expressed gene list; top ten terms per aspect shown as
+    bar charts. No background gene list is described.
+  annotation_source: Not stated
+  membership_size: 3196
+  membership_note: >-
+    The legends say all 3,196 genes were submitted, the methods say
+    upregulated genes. This file has the 2,705 named and HGNC-mapped
+    genes of the 3,151-row table, both directions.
+  correction: Not stated (legends give FDR, methods give p)
+  significance_threshold: 0.05
+  significant_unit: GO terms
+  data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13828073/
+  summary: >-
+    Figure 5. Top biological processes: axon guidance, secondary alcohol
+    biosynthetic process, cholesterol biosynthetic process, regulation of
+    cell migration, positive regulation of vasculature development.
+    Top cellular components: external side of apical plasma membrane,
+    caveola, plasma membrane raft, collagen-containing extracellular matrix,
+    cytoskeleton of presynaptic active zone, platelet dense tubular network,
+    platelet alpha granule. Top molecular functions: acetylgalactosaminyl
+    transferase activity, platelet-derived growth factor binding, semaphorin
+    receptor activity. No p-values are given in the text.
+  snippet: The list of 3196 differentially expressed genes was submitted to the GO database, and significantly enriched terms with false discovery rate (FDR) < 0.05 were screened out.
+  reported_terms:
+  - reported_id: GO:0007411
+    reported_label: axon guidance
+    term:
+      id: GO:0007411
+      label: axon guidance
+    significant: true
+    authors_stance: highlighted
+  - reported_id: GO:1902653
+    reported_label: secondary alcohol biosynthetic process
+    term:
+      id: GO:1902653
+      label: secondary alcohol biosynthetic process
+    significant: true
+    authors_stance: highlighted
+  - reported_id: GO:0006695
+    reported_label: cholesterol biosynthetic process
+    term:
+      id: GO:0006695
+      label: cholesterol biosynthetic process
+    significant: true
+    authors_stance: highlighted
+  - reported_id: GO:1904018
+    reported_label: positive regulation of vasculature development
+    term:
+      id: GO:1904018
+      label: positive regulation of vasculature development
+    significant: true
+    authors_stance: highlighted
+  - reported_id: GO:0005901
+    reported_label: caveola
+    term:
+      id: GO:0005901
+      label: caveola
+    significant: true
+    authors_stance: highlighted
+  - reported_id: GO:0048788
+    reported_label: cytoskeleton of presynaptic active zone
+    term:
+      id: GO:0048788
+      label: cytoskeleton of presynaptic active zone
+    significant: true
+    authors_stance: reported
+  - reported_id: GO:0031094
+    reported_label: platelet dense tubular network
+    term:
+      id: GO:0031094
+      label: platelet dense tubular network
+    significant: true
+    authors_stance: reported
+  - reported_id: GO:0031091
+    reported_label: platelet alpha granule
+    term:
+      id: GO:0031091
+      label: platelet alpha granule
+    significant: true
+    authors_stance: reported
+  - reported_id: GO:0008376
+    reported_label: acetylgalactosaminyltransferase activity
+    term:
+      id: GO:0008376
+      label: acetylgalactosaminyltransferase activity
+    significant: true
+    authors_stance: reported
+  - reported_id: GO:0017154
+    reported_label: semaphorin receptor activity
+    term:
+      id: GO:0017154
+      label: semaphorin receptor activity
+    significant: true
+    authors_stance: highlighted
