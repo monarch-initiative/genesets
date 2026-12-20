@@ -8,11 +8,12 @@ taxon:
 direction: DN
 n_genes: 37
 description: >-
-  Sesto et al. compared UVB-exposed primary human epidermal keratinocytes with unexposed controls. At the
-  highest dose, cluster 6 shows induction at 4 hours and repression at 24 hours. DN describes the late phase.
-  MSigDB’s exact-source field names cluster 5, but the 42 source probes and the published cluster 6 examples
-  JUND and GADD45A agree with the standard name and Figure 2. None of the probes occurs in the released
-  cluster 5 list. Five have no released symbol, leaving 37 distinct genes.
+  Sesto et al. compared UVB-exposed primary human epidermal keratinocytes with unexposed controls. Figure
+  2 shows early induction at 4 hours followed by repression at 24 hours at the highest dose (40 mJ/cm²).
+  DN denotes the late contrast against unexposed controls. This is a profile of RNA abundance. MSigDB’s
+  exact-source field names cluster 5, but the 42 source probes and the authors’ cluster 6 examples JUND
+  and GADD45A agree with the set name. The C5 and C6 probe lists are disjoint. Five C6 probes lack a released
+  symbol, leaving 37 distinct genes.
 contexts:
   - term:
       id: CL:0000312
@@ -36,9 +37,10 @@ associations:
     recovery_status: annotation_gap
     insight: confirmatory
     curator_note: >-
-      The exposure and the two sampling times establish the biphasic RNA response to UVB. JUND and GADD45A
-      are the named cluster examples. No released member carries this UV-B-specific GO term in the pinned
-      human annotations. ATF4 and MMP9 carry the broader GO:0034644 cellular response to UV annotation.
+      The induced 4-hour and repressed 24-hour phases at 40 mJ/cm² both belong to the cellular response
+      to UV-B. DN captures the late phase. JUND and GADD45A are the authors’ examples. No released member
+      has the UV-B-specific annotation in the pinned human GOA. ATF4 and MMP9 carry the broader GO:0034644
+      cellular response to UV annotation.
     evidence:
       - reference: PMID:11867738
         reference_title: Analysis of the ultraviolet B response in primary human keratinocytes using oligonucleotide
@@ -59,9 +61,10 @@ associations:
     recovery_status: annotation_supported
     insight: confirmatory
     curator_note: >-
-      GADD45A is the DNA damage-responsive gene the authors name in this cluster. XRCC6 and COMMD1 are additional
-      annotated carriers. The arrays measure the RNA response and do not establish the rate or success of
-      DNA repair.
+      The authors identify GADD45A as an early genotoxic stress transcript. It belongs to the group that
+      falls below control at 24 hours after the highest dose. COMMD1 and XRCC6 also carry DNA damage response
+      annotations. The signed expression comparison describes the member RNAs, without measuring DNA repair
+      or damage-response activity at either time.
     evidence:
       - reference: PMID:11867738
         reference_title: Analysis of the ultraviolet B response in primary human keratinocytes using oligonucleotide
@@ -88,11 +91,12 @@ associations:
     specificity: lineage_shared
     seed_source: curator_added
     recovery_status: annotation_supported
-    insight: mechanistic
+    insight: confirmatory
     curator_note: >-
-      ITGB5 is the cluster 6 integrin cited in the paper. TGFBI, TNC and three other released members also
-      carry adhesion annotations. Their RNA levels support an adhesion component. The study did not measure
-      cell attachment directly.
+      The Discussion identifies integrin beta5 among repressed adhesion transcripts. MSigDB probe X53002_s_at
+      places ITGB5 in cluster 6, which rises at 4 hours and falls at 24 hours at the highest dose. The six
+      listed genes carry the current GO adhesion annotation. Table 1 reports six cluster 6 adhesion transcripts
+      as an aggregate and does not identify them individually. Adhesion strength was not assayed.
     evidence:
       - reference: PMID:11867738
         reference_title: Analysis of the ultraviolet B response in primary human keratinocytes using oligonucleotide
@@ -100,8 +104,10 @@ associations:
         supports: SUPPORT
         evidence_source: IN_VITRO
         explanation: >-
-          Table 1 assigns six cluster 6 transcripts to adhesion, and the Discussion locates integrin beta5
-          in this cluster. The historical functional bins and present GO annotations were assigned separately.
+          The abstract summarizes the broader response across all clusters. Table 1 gives the cluster 6
+          count, and the Discussion names integrin beta5 among adhesion genes. The other five current GO
+          carriers cannot be individually assigned to the authors’ historical bin from that table.
+        snippet: metabolism and adhesion categories were strongly downregulated
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
@@ -115,16 +121,16 @@ associations:
       id: GO:0006695
       label: cholesterol biosynthetic process
     aspect: biological_process
-    category: supporting_process
-    confidence: medium
+    category: marker_driven_plausible
+    confidence: low
     specificity: lineage_shared
     seed_source: curator_added
     recovery_status: annotation_supported
-    insight: mechanistic
     curator_note: >-
-      FDPS supplies an isoprenoid precursor and DHCR24 participates in late sterol synthesis. These two
-      annotated members identify a cholesterol-biosynthetic component among the metabolic transcripts. Cholesterol
-      levels and synthesis rates were not measured.
+      Cluster 6 includes probes D13643_at (DHCR24) and Z47055_s_at (FDPS). The late DN label describes their
+      cluster assignment at 24 hours after the highest dose. Both genes have cholesterol biosynthesis annotations.
+      The array measured RNA, and the source did not establish pathway flux or assign these two probes to
+      a cholesterol-specific bin.
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
@@ -144,8 +150,9 @@ associations:
     seed_source: curator_added
     recovery_status: annotation_supported
     curator_note: >-
-      JUND is the only released member annotated to the AP-1 complex. Its RNA profile identifies an AP-1
-      constituent, without establishing complex assembly or the direction of AP-1 transcriptional activity.
+      JUND is a published example of early induction at 4 hours followed by repression at 24 hours after
+      the highest dose. It is the sole released AP-1 complex carrier. The JunD RNA time course identifies
+      a constituent without measuring AP-1 assembly or activity in either phase.
     evidence:
       - reference: PMID:11867738
         reference_title: Analysis of the ultraviolet B response in primary human keratinocytes using oligonucleotide
@@ -261,9 +268,9 @@ published_analyses:
     correction: GSEA FDR q value
     data_url: https://patents.google.com/patent/US20150218556A1/en#p-0368
     summary: >-
-      The paper identifies online Table II as its list of upregulated pathways. The authors’ separately
-      published copy of Supplemental Table 2 gives UVB_NHEK3_C6 an FDR q value of 0.07080033 on the ischemic
-      side.
+      Hazarika et al. identify online Table II as the list enriched on the ischemic side at FDR below 0.25.
+      Supplemental Table 2 of patent publication US20150218556A1 gives FDR q = 0.07080033 for UVB_NHEK3_C6.
+      This meets the reported 0.25 threshold and exceeds 0.05.
     reported_terms:
       - reported_label: UVB_NHEK3_C6
         p_adjust: 0.07080033
