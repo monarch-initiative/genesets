@@ -1,0 +1,196 @@
+gene_set_id: LIT:LEITNER_2026_AD_PLAQUE_DEPLETED
+gene_set_name: LEITNER_2026_AD_PLAQUE_DEPLETED
+collection: LIT:DISEASE_ACTIVITY
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+series: SERIES:LEITNER_2026_PLAQUE_PROTEOME
+series_role: AD plaque over neighboring non-plaque tissue, decreased
+n_genes: 21
+description: >-
+  Proteins less abundant in amyloid plaques than in neighboring non-plaque
+  gray matter of the inferior temporal cortex in 53 Alzheimer disease cases,
+  from Leitner et al. (Alzheimers Res Ther 2026, PMID:43194166,
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC13871843/); see
+  LIT:LEITNER_2026_AD_PLAQUE_ENRICHED for the design.
+  MEMBERSHIP: Supplementary Table 2, FDR below 5% and fold change above 1.5
+  with a negative difference: 22 rows, two of them MBP isoforms, so 21
+  genes. Fourteen are oligodendrocyte or myelin proteins (MBP, PLP1, MOG,
+  MAG, MOBP, CNP, CLDN11, PLLP, OPALIN, BCAS1, ENPP6, ANLN, SIRT2, CD9).
+  DESIGN AND BACKGROUND: the myelin loss is not a dilution artifact; the
+  myelin proteins fall 1.5 to 2-fold, while synaptic, dendritic and
+  neurofilament proteins fall by 5 to 25% and the median protein barely
+  moves.
+  The authors' second claim, that the loss is particular to AD, is weaker:
+  11 of the 14 myelin proteins are also lower in MCI plaques at FDR below
+  5%, just under the 1.5-fold cut (PLP1 down 1.5-fold, MOG 1.4-fold, MBP
+  1.3 to 1.4-fold in MCI), and only MOBP and PLLP clear it. AD and MCI
+  plaques were never compared directly, so the AD-specific framing comes
+  from applying the same fold-change threshold to two effects of
+  different size, not from a test of the difference.
+  INTERPRETATION: a clean, specific myelin and oligodendrocyte set that
+  a tool should recover against either universe; a good positive control
+  with a small list.
+contexts:
+- term:
+    id: UBERON:0002751
+    label: inferior temporal gyrus
+  context_type: anatomical_structure
+  role_note: Gray matter of the inferior temporal cortex, all cortical layers.
+- term:
+    id: HP:0100256
+    label: Senile plaques
+  context_type: phenotype
+  role_note: Laser-captured 4G8-stained plaques against neighboring non-plaque tissue.
+- term:
+    id: MONDO:0004975
+    label: Alzheimer disease
+  context_type: disease
+  role_note: 53 AD cases.
+associations:
+- term:
+    id: GO:0042552
+    label: myelination
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: core_process
+  confidence: high
+  specificity: cell_type_specific
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: >-
+    Eight carriers (BCAS1, CD9, CNP, MAG, MBP, PLLP, PLP1, SIRT2), about
+    90-fold over the genome and 32-fold over the 3,143 detected genes (p
+    about 3e-11). The authors' top process term is its parent,
+    ensheathment of neurons (9 proteins in their annotation).
+  evidence:
+  - reference: PMID:43194166
+    reference_title: The amyloid plaque proteomes of Alzheimer's disease and mild cognitive impairment.
+    supports: SUPPORT
+    evidence_source: HUMAN_CLINICAL
+    snippet: and with decreased proteins in AD was ensheathment of neurons
+    explanation: The authors' top process term for this list.
+- term:
+    id: GO:0043209
+    label: myelin sheath
+  seed_source: enrichment_recovered
+  aspect: cellular_component
+  category: core_component
+  confidence: high
+  specificity: cell_type_specific
+  recovery_status: annotation_supported
+  curator_note: >-
+    Seven carriers (CNP, MAG, MBP, MOBP, PLLP, PLP1, SIRT2), about
+    39-fold over the detected genes. MOG, CLDN11 and OPALIN are myelin
+    proteins too but carry other terms.
+- term:
+    id: GO:0019911
+    label: structural constituent of myelin sheath
+  seed_source: enrichment_recovered
+  aspect: molecular_function
+  category: core_process
+  confidence: high
+  specificity: cell_type_specific
+  recovery_status: annotation_supported
+  curator_note: >-
+    Three carriers (MBP, MOBP, PLP1) of four detected; the most specific
+    term the list supports. The authors also report it for MCI, from two
+    proteins.
+- term:
+    id: GO:0048709
+    label: oligodendrocyte differentiation
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: supporting_process
+  confidence: low
+  specificity: cell_type_specific
+  recovery_status: annotation_supported
+  curator_note: >-
+    Four carriers (CD9, CNP, MAG, PLP1), about 32-fold over the detected
+    genes. These are mature myelin proteins in adult cortex; the term
+    reads the loss as a differentiation change, which the list cannot
+    show.
+- term:
+    id: GO:0021762
+    label: substantia nigra development
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: false_association
+  confidence: high
+  specificity: cell_type_specific
+  recovery_status: false_association
+  artifact_cause: over_annotation
+  curator_note: >-
+    Significant in the authors' table (4 proteins), with its parent
+    midbrain development, for a cortical list from adult brains. Three
+    carriers in current GOA (CNP, PLP1, SIRT2), all from a single
+    high-throughput expression study (HEP), about 15-fold over the detected
+    genes. Myelin proteins are abundant in any brain region, so expression
+    profiling tags them with whichever region was profiled. A tool that
+    reports this term is reading a bulk annotation, not biology.
+- term:
+    id: GO:0043217
+    label: myelin maintenance
+  seed_source: curator_added
+  aspect: biological_process
+  category: core_process
+  confidence: medium
+  specificity: cell_type_specific
+  recovery_status: annotation_gap
+  insight: mechanistic
+  curator_note: >-
+    The process the list points to in adult cortex: myelin is lost around
+    plaques, rather than formed or differentiated. Only CNP carries the
+    term among the 14 myelin and oligodendrocyte members, so no tool can
+    recover it. The list cannot separate myelin breakdown from loss of
+    oligodendrocytes.
+published_analyses:
+- reference: PMID:43194166
+  reference_title: The amyloid plaque proteomes of Alzheimer's disease and mild cognitive impairment.
+  analysis_role: original
+  tool: clusterProfiler 4.12.0 with org.Hs.eg.db 3.19.1
+  method: >-
+    Over-representation of GO biological process, cellular component and
+    molecular function terms for the decreased proteins, canonical
+    isoforms, against the 3,145 detected proteins.
+  annotation_source: org.Hs.eg.db 3.19.1
+  membership_size: 22
+  membership_note: The 22 decreased rows, which collapse to the 21 genes of this file (two MBP isoforms).
+  correction: Benjamini-Hochberg
+  significance_threshold: 0.05
+  n_significant: 24
+  significant_unit: GO terms
+  data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13871843/
+  summary: >-
+    Supplementary Table 4: 15 process, 6 component and 3 function terms,
+    all about myelin and oligodendrocytes.
+  snippet: In plaque tissue, oligodendrocyte and myelin proteins were particularly depleted in AD cases in comparison to MCI cases.
+  reported_terms:
+  - reported_id: GO:0007272
+    reported_label: ensheathment of neurons
+    term:
+      id: GO:0007272
+      label: ensheathment of neurons
+    p_value: 4.93e-11
+    p_adjust: 1.81e-08
+    significant: true
+    authors_stance: highlighted
+  - reported_id: GO:0043209
+    reported_label: myelin sheath
+    term:
+      id: GO:0043209
+      label: myelin sheath
+    p_value: 5.89e-09
+    p_adjust: 7.59e-07
+    significant: true
+    authors_stance: highlighted
+  - reported_id: GO:0019911
+    reported_label: structural constituent of myelin sheath
+    term:
+      id: GO:0019911
+      label: structural constituent of myelin sheath
+    p_value: 1.29e-08
+    p_adjust: 1.26e-06
+    significant: true
+    authors_stance: highlighted
