@@ -1,0 +1,191 @@
+gene_set_id: LIT:DREPPER_2025_LBX1_OE_HEK293T_DN
+gene_set_name: DREPPER_2025_LBX1_OE_HEK293T_DN
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+series: SERIES:DREPPER_2025_LBX1_OE_HEK293T
+series_role: down
+n_genes: 316
+description: >-
+  Genes down-regulated in HEK293T cells transiently overexpressing
+  HA-tagged human LBX1 (three transfections), from Drepper et al. (Cells
+  2025, PMID:41440000, https://pmc.ncbi.nlm.nih.gov/articles/PMC12731876/).
+  Rebuilt from Supplementary Table S12 with the authors' stated cutoff:
+  adjusted p below 0.05 and log2 fold change of -0.58 or lower. That
+  gives 378 genes (the paper reports 357). Symbols were mapped to
+  approved HGNC symbols; 62 entries with no approved symbol were dropped,
+  leaving 316.
+  INTERPRETATION: a teaching example of an enrichment run on a different
+  list from the one described. The text says the 357 strongly
+  down-regulated genes were tested and names proteasomal protein
+  catabolic process as the top result, but the authors' Supplementary
+  Table S13 has 3,244 mapped genes, which matches every down-regulated
+  gene at adjusted p below 0.05 with no fold change cutoff (3,809 in
+  Table S12). On the 1.5-fold list the proteasome signal is gone: two
+  annotated genes where seven are expected. Wnt signaling and
+  axonogenesis survive on the small list but rest on 6 and 10 genes
+  (WNT7B, FZD8, FZD10 and the semaphorin and SLIT guidance cues), a
+  modest result. A tool should not report proteasomal catabolism for this
+  set and may report Wnt signaling and axon guidance weakly.
+contexts:
+- term:
+    id: CLO:0037372
+    label: HEK293T cell
+  context_type: cell_line
+  role_note: Transient transfection with Lipofectamine 2000, three replicates.
+- term:
+    id: PR:P52954
+    label: transcription factor LBX1 (human)
+  context_type: genetic_perturbation
+  role_note: CMV-driven HA-tagged human LBX1 open reading frame in pTarget.
+associations:
+- term:
+    id: GO:0010498
+    label: proteasomal protein catabolic process
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: false_association
+  confidence: high
+  specificity: ubiquitous
+  recovery_status: false_association
+  artifact_cause: housekeeping_contamination
+  curator_note: >-
+    Reported as the top term (150 of 3,244 against 490 of 18,723,
+    adjusted p 1e-9), but on a list ten times larger than the stated
+    one. Rechecked against current human GOA with the whole genome as
+    background: on all 3,809 down-regulated genes the term holds (138 of
+    3,246 annotated, 1.6 fold, p 9e-9), on the 1.5-fold list it does not
+    (2 of 276 annotated, CALR3 and FBXO2; 0.27 fold, p 0.99). The weak
+    tail of a strong overexpression experiment is rich in abundant
+    housekeeping genes, which is where the proteasome signal comes from.
+  evidence:
+  - reference: PMID:41440000
+    reference_title: Hyperactivity and Differential Gene Expression in lbx1a(-/-) Zebrafish Larvae.
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    snippet: With these settings, we identified 872 upregulated and 357
+      downregulated genes
+    explanation: The list the text says was tested; the table behind the
+      proteasome result has 3,244 genes.
+- term:
+    id: GO:0016055
+    label: Wnt signaling pathway
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: supporting_process
+  confidence: low
+  specificity: broadly_expressed
+  recovery_status: annotation_supported
+  insight: exploratory
+  curator_note: >-
+    Highlighted by the authors as relevant to the transcription factor in neurodevelopment.
+    On the 1.5-fold list, 6 of 276 annotated genes (CAV1, CCN3, FZD10,
+    FZD8, LRRK2, WNT7B), 3.5 fold, p 0.007 in current GOA. Real but small,
+    and two receptors and a ligand falling together in a kidney cell line
+    says little about neurons.
+  evidence:
+  - reference: PMID:41440000
+    reference_title: Hyperactivity and Differential Gene Expression in lbx1a(-/-) Zebrafish Larvae.
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    snippet: The WNT signaling pathway especially could be important to
+      assess LBX1 function in neurodevelopment
+    explanation: The authors' interpretation of the Wnt term.
+- term:
+    id: GO:0007409
+    label: axonogenesis
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: supporting_process
+  confidence: low
+  specificity: lineage_shared
+  recovery_status: annotation_supported
+  insight: exploratory
+  curator_note: >-
+    On the 1.5-fold list, 10 of 276 annotated genes, 2.6 fold, p 0.006 in
+    current GOA. Carried by secreted guidance cues and receptors (SLIT2,
+    SLIT3, SEMA3C, SEMA3D, PLXNA4, EPHA7, CXCL12, NRXN3, WNT7B) that
+    these kidney cells make; the cells do not form axons, so the term
+    labels the genes rather than a process in this experiment.
+- term:
+    id: GO:0007399
+    label: nervous system development
+  seed_source: curator_added
+  aspect: biological_process
+  category: supporting_process
+  confidence: low
+  specificity: lineage_shared
+  recovery_status: annotation_supported
+  insight: exploratory
+  curator_note: >-
+    The neuronal role that motivates the paper. Not in the authors' text
+    for this list, but in current GOA the 1.5-fold down list is modestly
+    enriched (41 of 276 annotated genes, 1.7 fold, p 6e-4), carried by
+    the same guidance cues and transcription factors such as NR2F1, HES5
+    and ID4. Broad and weak; acceptable at low confidence only.
+published_analyses:
+- reference: PMID:41440000
+  reference_title: Hyperactivity and Differential Gene Expression in lbx1a(-/-) Zebrafish Larvae.
+  analysis_role: original
+  tool: clusterProfiler (through the SRplot web server)
+  method: Over-representation test of GO biological process terms against all annotated human genes
+  annotation_source: Human GO annotations as packaged for clusterProfiler
+  membership_size: 3244
+  membership_note: >-
+    The authors' table counts 3,244 mapped genes, which fits all 3,809
+    down-regulated genes at adjusted p below 0.05, not the 357 the text
+    names. This file has the 1.5-fold list (316 genes after HGNC
+    mapping), so the published terms do not describe this membership.
+  correction: Benjamini-Hochberg
+  significance_threshold: 0.05
+  significant_unit: GO biological process terms
+  data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12731876/
+  summary: >-
+    Supplementary Table S13, over 1,500 rows. Proteasomal protein
+    catabolic process, cellular component disassembly and
+    proteasome-mediated ubiquitin-dependent protein catabolic process lead
+    the table.
+  snippet: Based on the downregulated genes, GO term enrichment analysis
+    identified proteasomal catabolic processes (GO:0010498), the WNT
+    signaling pathway (GO:0016055), and axonogenesis (GO:0007409)
+  reported_terms:
+  - reported_id: GO:0010498
+    reported_label: proteasomal protein catabolic process
+    term:
+      id: GO:0010498
+      label: proteasomal protein catabolic process
+    p_value: 2.0e-13
+    p_adjust: 1.25e-09
+    significant: true
+    authors_stance: highlighted
+  - reported_id: GO:0043161
+    reported_label: proteasome-mediated ubiquitin-dependent protein catabolic process
+    term:
+      id: GO:0043161
+      label: proteasome-mediated ubiquitin-dependent protein catabolic process
+    p_value: 7.62e-13
+    p_adjust: 1.58e-09
+    significant: true
+    authors_stance: reported
+  - reported_id: GO:0016055
+    reported_label: Wnt signaling pathway
+    term:
+      id: GO:0016055
+      label: Wnt signaling pathway
+    p_value: 1.18e-12
+    p_adjust: 1.83e-09
+    significant: true
+    authors_stance: highlighted
+    note: 137 of 3,244 genes in the authors' table.
+  - reported_id: GO:0007409
+    reported_label: axonogenesis
+    term:
+      id: GO:0007409
+      label: axonogenesis
+    p_value: 2.52e-11
+    p_adjust: 1.77e-08
+    significant: true
+    authors_stance: highlighted
+    note: 127 of 3,244 genes in the authors' table.

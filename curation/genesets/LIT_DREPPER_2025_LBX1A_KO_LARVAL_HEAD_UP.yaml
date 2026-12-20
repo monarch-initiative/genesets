@@ -1,0 +1,227 @@
+gene_set_id: LIT:DREPPER_2025_LBX1A_KO_LARVAL_HEAD_UP
+gene_set_name: DREPPER_2025_LBX1A_KO_LARVAL_HEAD_UP
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:7955
+  label: Danio rerio
+direction: UP
+series: SERIES:DREPPER_2025_LBX1A_KO_LARVAL_HEAD
+series_role: up
+n_genes: 66
+description: >-
+  Genes up-regulated in the head region of 5 dpf lbx1a null mutant
+  zebrafish larvae compared with wild-type siblings, from Drepper et al.
+  (Cells 2025, PMID:41440000,
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC12731876/). The list is
+  Supplementary Table S3 as published: DESeq2 adjusted p below 0.05 with
+  a positive log2 fold change (0.17 to 0.99), three pools of ten larvae
+  per genotype. Unnamed clones are kept as published.
+  INTERPRETATION: like the down list, this side refutes the driving
+  hypothesis of a neuronal fate shift; the authors find no neuronal,
+  glial or synaptic term. The terms that do pass are carried by two or
+  three genes each and mostly point to skeletal muscle: creatine kinases
+  (ckma, ckmb, ckmt2b), sarcomere genes (tcap, myoz3a, smyd1a) and muscle
+  actins (acta1a, actc1b). Muscle genes rising together in a hand-cut
+  head sample are the expected sign of slightly more jaw or anterior
+  trunk muscle in the mutant pools, not of an Lbx1 program, although
+  Lbx1 does guide limb muscle precursor migration in mammals, so a real
+  muscle effect is not excluded. Two further reporting problems: the
+  "dynactin complex" hit is carried only by the two muscle actins, and the
+  molecular function term the text calls enriched did not pass the
+  authors' own cutoff. A tool should report at most a weak muscle
+  signal.
+contexts:
+- term:
+    id: UBERON:0000033
+    label: head
+  context_type: anatomical_structure
+  role_note: >-
+    Head region of 5 dpf larvae, cut by hand; includes jaw muscle and
+    some anterior organs as well as brain.
+- term:
+    id: PR:000009693
+    label: transcription factor LBX1
+  context_type: genetic_perturbation
+  role_note: CRISPR/Cas9 null allele of lbx1a, one of the two zebrafish LBX1 orthologs.
+associations:
+- term:
+    id: GO:0030016
+    label: myofibril
+  seed_source: enrichment_recovered
+  aspect: cellular_component
+  category: marker_driven_plausible
+  confidence: low
+  specificity: cell_type_specific
+  recovery_status: annotation_supported
+  insight: exploratory
+  curator_note: >-
+    3 of 53 mapped genes against 127 of 18,361 (adjusted p 0.035): tcap,
+    myoz3a and smyd1a. The list also holds acta1a, actc1b, ckma, ckmb and
+    the parvalbumins, so a muscle signal is the most coherent thing here.
+    Most likely a difference in how much muscle the hand-cut head pools
+    contained; recorded at low confidence because the experiment cannot
+    tell this from a real effect of lbx1a loss on muscle.
+- term:
+    id: GO:0042398
+    label: modified amino acid biosynthetic process
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  specificity: cell_type_specific
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: >-
+    Top biological process term (3 of 48 against 29 of 18,042, adjusted p
+    0.02), reported under its older name "cellular modified amino acid
+    biosynthetic process". Carried only by the muscle creatine kinases
+    ckma, ckmb and ckmt2b, so it restates the muscle signal through
+    phosphocreatine synthesis.
+- term:
+    id: GO:0031033
+    label: myosin filament organization
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  specificity: cell_type_specific
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: >-
+    2 of 48 against 10 of 18,042 (adjusted p 0.02): tcap and smyd1a.
+    Same muscle signal; two genes is too few to stand alone.
+- term:
+    id: GO:0005869
+    label: dynactin complex
+  seed_source: enrichment_recovered
+  aspect: cellular_component
+  category: false_association
+  confidence: high
+  specificity: broadly_expressed
+  recovery_status: false_association
+  artifact_cause: over_annotation
+  curator_note: >-
+    Top cellular component term (2 of 53 against 11 of 18,361, adjusted p
+    0.011), carried only by the skeletal and cardiac muscle actins acta1a
+    and actc1b. Sarcomeric actins are not dynactin subunits; the hit comes
+    from actin annotations to the complex, not from any dynactin gene in
+    the list. Recorded so that a tool reporting it is not rewarded.
+- term:
+    id: GO:0008135
+    label: translation factor activity, RNA binding
+  seed_source: enrichment_recovered
+  aspect: molecular_function
+  category: false_association
+  confidence: high
+  specificity: ubiquitous
+  recovery_status: false_association
+  artifact_cause: housekeeping_contamination
+  curator_note: >-
+    The text says this term was enriched and builds a discussion point on
+    it (increased translation in neurons), but Supplementary Table S8
+    gives 3 of 51 genes (eef1a1a, eef1da, eif3s6ip) with adjusted p 0.17;
+    no molecular function term passes for the up list. A reported term
+    that failed the authors' own cutoff, carried by abundant translation
+    housekeeping genes.
+  evidence:
+  - reference: PMID:41440000
+    reference_title: Hyperactivity and Differential Gene Expression in lbx1a(-/-) Zebrafish Larvae.
+    supports: NEUTRAL
+    evidence_source: MODEL_ORGANISM
+    snippet: In the molecular function category translation factor binding,
+      RNA binding was enriched (GO:0008135)
+    explanation: The text calls the term enriched; the supplementary table
+      shows adjusted p 0.17.
+- term:
+    id: GO:0007399
+    label: nervous system development
+  seed_source: curator_added
+  aspect: biological_process
+  category: core_process
+  confidence: medium
+  specificity: lineage_shared
+  recovery_status: membership_gap
+  curator_note: >-
+    The term the driving hypothesis predicts. The authors find no
+    neuronal, glial or synaptic term for the up list; the few neuronal
+    genes here (inaa, pvalb1, pvalb2) do not make a program. Recorded as
+    a membership gap so that a tool reporting neuronal terms is not
+    rewarded.
+  evidence:
+  - reference: PMID:41440000
+    reference_title: Hyperactivity and Differential Gene Expression in lbx1a(-/-) Zebrafish Larvae.
+    supports: REFUTE
+    evidence_source: MODEL_ORGANISM
+    snippet: No significant enrichment for GO terms related to neuronal,
+      glial, synaptic function, or bone formation were detected.
+    explanation: The predicted neuronal signal is not found in this list.
+published_analyses:
+- reference: PMID:41440000
+  reference_title: Hyperactivity and Differential Gene Expression in lbx1a(-/-) Zebrafish Larvae.
+  analysis_role: original
+  tool: clusterProfiler (through the SRplot web server)
+  method: Over-representation test of GO terms against all annotated zebrafish genes
+  annotation_source: Zebrafish GO annotations as packaged for clusterProfiler
+  membership_size: 48
+  membership_note: >-
+    48 of the 66 genes mapped for biological process (51 for molecular
+    function, 53 for cellular component); this file has all 66.
+  correction: Benjamini-Hochberg
+  significance_threshold: 0.05
+  n_significant: 7
+  significant_unit: GO biological process terms
+  data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12731876/
+  summary: >-
+    Supplementary Tables S7 to S9. Seven biological process terms pass,
+    all carried by two or three genes (creatine kinases, pah and hpda,
+    tcap and smyd1a). No molecular function term passes, although the
+    text reports one. Nine cellular component terms pass, led by dynactin
+    complex.
+  snippet: No significant enrichment for GO terms related to neuronal,
+    glial, synaptic function, or bone formation were detected.
+  reported_terms:
+  - reported_id: GO:0042398
+    reported_label: cellular modified amino acid biosynthetic process
+    term:
+      id: GO:0042398
+      label: modified amino acid biosynthetic process
+    p_value: 6.15e-05
+    p_adjust: 0.0205
+    significant: true
+    authors_stance: highlighted
+  - reported_id: GO:0031033
+    reported_label: myosin filament organization
+    term:
+      id: GO:0031033
+      label: myosin filament organization
+    p_value: 0.000308
+    p_adjust: 0.0205
+    significant: true
+    authors_stance: highlighted
+  - reported_id: GO:0005869
+    reported_label: dynactin complex
+    term:
+      id: GO:0005869
+      label: dynactin complex
+    p_value: 0.000442
+    p_adjust: 0.0109
+    significant: true
+    authors_stance: highlighted
+  - reported_id: GO:0030016
+    reported_label: myofibril
+    term:
+      id: GO:0030016
+      label: myofibril
+    p_value: 0.00589
+    p_adjust: 0.0349
+    significant: true
+    authors_stance: highlighted
+  - reported_id: GO:0008135
+    reported_label: translation factor activity, RNA binding
+    term:
+      id: GO:0008135
+      label: translation factor activity, RNA binding
+    p_value: 0.00314
+    p_adjust: 0.168
+    significant: false
+    authors_stance: highlighted
