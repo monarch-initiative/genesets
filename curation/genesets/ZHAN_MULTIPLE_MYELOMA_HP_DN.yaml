@@ -1,0 +1,188 @@
+gene_set_id: MSIGDB:ZHAN_MULTIPLE_MYELOMA_HP_DN
+gene_set_name: ZHAN_MULTIPLE_MYELOMA_HP_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 46
+description: >-
+  Zhan et al. profiled CD138-enriched bone marrow plasma cells from newly diagnosed patients with multiple
+  myeloma (256 training and 158 validation cases). Table S3 lists 50 classifier probes with lower expression
+  in the hyperdiploidy-associated (HP) class relative to other myeloma classes. The supplemental tables
+  and MSigDB call this group HP. The main text calls it HY. Expression-class assignment and measured DNA
+  ploidy were highly concordant, with exceptions. The 50 source probes map to 46 distinct released human
+  genes.
+series: SERIES:ZHAN_MULTIPLE_MYELOMA_HP
+series_role: HP_lower
+contexts:
+  - term:
+      id: CL:0000786
+      label: plasma cell
+    context_type: cell_type
+    role_note: CD138-enriched plasma cells from patients at diagnosis.
+  - term:
+      id: UBERON:0002371
+      label: bone marrow
+    context_type: anatomical_structure
+    role_note: Bone marrow aspirates supplied the expression samples.
+associations:
+  - term:
+      id: GO:0042113
+      label: B cell activation
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      CD86, DOCK11, IRF2BP2 and ST3GAL1 carry B-cell activation annotations. Lower expression in this
+      subgroup marks an immune-regulatory component in the CD138-enriched material. The array does not
+      test activation or distinguish contributions from admixed cells.
+    evidence:
+      - reference: PMID:16728703
+        reference_title: The molecular classification of multiple myeloma.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          The authors highlight CD52, TAGLN2, CKS1B and OPN3 among lower transcripts in group HY. Table
+          S3 supplies the remaining classifier members and the direction of the comparison.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.0004299453
+      p_adjust: 1.0
+      overlap: 4
+      query_size: 45
+      target_size: 153
+      overlap_genes: [CD86, DOCK11, IRF2BP2, ST3GAL1]
+  - term:
+      id: GO:0030036
+      label: actin cytoskeleton organization
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      MYO1B and TAGLN2 encode actin-associated proteins on the lower side. Their expression supports a
+      cytoskeletal component without demonstrating altered cell shape or motility.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.3438106
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 45
+      target_size: 524
+      overlap_genes: [MYO1B, TAGLN2]
+  - term:
+      id: GO:0043086
+      label: negative regulation of catalytic activity
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      DEPTOR, PKIA and TIMP1 regulate different targets, including mTOR complexes, protein kinase A and
+      metalloproteinases. Their lower RNA levels do not define a common downstream change in enzyme activity.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.0003416633
+      p_adjust: 1.0
+      overlap: 4
+      query_size: 45
+      target_size: 144
+      overlap_genes: [DEPTOR, NES, PKIA, TIMP1]
+published_analyses:
+  - reference: PMID:36853944
+    reference_title: Mouse models of human multiple myeloma subgroups.
+    analysis_role: reanalysis
+    tool: tmod
+    method: >-
+      Winkler et al. tested ortholog-mapped human myeloma signatures against ranked expression in mouse
+      marrow plasma cells using tmod.
+    annotation_source: Mouse Ensembl-mapped Zhan subgroup signatures
+    membership_size: 34
+    membership_note: >-
+      Table S6 counts 34 mouse Ensembl-annotated genes for this arm of Zhan Table S3. This historical
+      mouse count is distinct from the 46 human symbols in the present release.
+    data_url: https://edoc.mdc-berlin.de/id/eprint/23174/7/23174suppl.pdf#page=25
+    summary: >-
+      Table S6 lists this signed set among the GSEA inputs and gives the number of genes with mouse Ensembl
+      annotation. The table does not report a set-specific enrichment score or P value.
+    reported_terms:
+      - reported_label: Zhan_HP_DOWN
+        authors_stance: reported
+  - reference: PMID:31432181
+    reference_title: Clinical significance and prospective molecular mechanism of C‑C motif chemokine
+      receptors in patients with early‑stage pancreatic ductal adenocarcinoma after pancreaticoduodenectomy.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: >-
+      Zhou et al. compared the CCR5-high and CCR5-low halves of an early-stage pancreatic ductal adenocarcinoma
+      cohort after pancreaticoduodenectomy.
+    annotation_source: MSigDB C2
+    membership_size: 43
+    membership_note: >-
+      The historical table reports 43 mapped genes. MSigDB v2026.2.Hs has 46 distinct human symbols.
+    correction: GSEA FDR q value
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6775805.1/Supplementary_Data4.pdf#page=37
+    summary: >-
+      Table SIII reports positive enrichment on the CCR5-high side (NES 1.083845, FDR q 0.47295794).
+    reported_terms:
+      - reported_label: ZHAN_MULTIPLE_MYELOMA_HP_DN
+        authors_stance: reported
+        p_value: 0.35077518
+        p_adjust: 0.47295794
+  - reference: PMID:31432181
+    reference_title: Clinical significance and prospective molecular mechanism of C‑C motif chemokine
+      receptors in patients with early‑stage pancreatic ductal adenocarcinoma after pancreaticoduodenectomy.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: >-
+      Zhou et al. compared the CCR6-high and CCR6-low halves of an early-stage pancreatic ductal adenocarcinoma
+      cohort after pancreaticoduodenectomy.
+    annotation_source: MSigDB C2
+    membership_size: 43
+    membership_note: >-
+      The historical table reports 43 mapped genes. MSigDB v2026.2.Hs has 46 distinct human symbols.
+    correction: GSEA FDR q value
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6775805.1/Supplementary_Data6.pdf#page=42
+    summary: >-
+      Table SV reports positive enrichment on the CCR6-high side (NES 1.050743, FDR q 0.482639).
+    reported_terms:
+      - reported_label: ZHAN_MULTIPLE_MYELOMA_HP_DN
+        authors_stance: reported
+        p_value: 0.372047
+        p_adjust: 0.482639
+  - reference: PMID:32381579
+    reference_title: The clinical and biological characteristics of NUP98-KDM5A in pediatric acute myeloid
+      leukemia.
+    analysis_role: reanalysis
+    tool: GAGE 2.30.0
+    method: >-
+      Noort et al. compared pediatric acute myeloid leukemia expression profiles. Supplemental Table 7
+      reports sets downregulated in NUP98-KDM5A.
+    annotation_source: MSigDB
+    membership_size: 43
+    membership_note: >-
+      The historical table reports 43 mapped genes. MSigDB v2026.2.Hs has 46 distinct human symbols.
+    correction: GAGE q value
+    data_url: https://haematologica.org/article/download/9743/72887#page=115
+    summary: >-
+      The set has a mean statistic of -0.742924304, nominal P 0.001694095 and q 0.027676651 in this leukemia
+      comparison.
+    reported_terms:
+      - reported_label: ZHAN_MULTIPLE_MYELOMA_HP_DN
+        authors_stance: reported
+        p_value: 0.001694095
+        p_adjust: 0.027676651
