@@ -34,6 +34,34 @@ curate-validate: curate-build-rankings
       printf 'FAILED (%d):\n' "${#failed[@]}"; printf '  %s\n' "${failed[@]}"; exit 1; \
     fi
 
+# Add --force to rebuild an entry on purpose; validation never rewrites a committed one.
+# Cache one cited reference (e.g. PMID:12345678) into curation/references_cache/; commit the new file.
+curate-fetch-reference id *args:
+    uv run linkml-reference-validator cache reference "{{id}}" \
+      --cache-dir curation/references_cache --config curation/conf/reference_validator_config.yaml {{args}}
+
+# Takes interpretation YAMLs (default: all of curation/genesets). Fails if validation leaves a new or changed
+# file in curation/references_cache/, i.e. a cited reference whose cache entry was not committed.
+# Check every evidence snippet against the committed reference cache, offline (what CI runs).
+curate-validate-references-offline *files:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    files=({{files}})
+    if (( ${#files[@]} == 0 )); then files=(curation/genesets/*.yaml); fi
+    # Every reference quoted by a snippet must have a committed cache entry; check that first.
+    {{gc}} check-reference-cache "${files[@]}" \
+      --cache-dir curation/references_cache --ref-config curation/conf/reference_validator_config.yaml
+    uv run linkml-reference-validator validate data "${files[@]}" \
+      --schema {{curation_schema}} --target-class GeneSetInterpretation \
+      --cache-dir curation/references_cache --config curation/conf/reference_validator_config.yaml \
+      --no-full-text
+    changed=$(git status --porcelain --untracked-files=all -- curation/references_cache)
+    if [[ -n "$changed" ]]; then
+      echo "ERROR: validation wrote to curation/references_cache/; commit the cache file for each newly cited reference:"
+      echo "$changed"
+      exit 1
+    fi
+
 # Offline gates (schema, ranking, noise labels, warnings) on the interpretation YAMLs changed since base; what CI runs.
 curate-validate-changed base="origin/main":
     #!/usr/bin/env bash

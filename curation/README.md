@@ -24,7 +24,20 @@ future curated gene set browser.
 - `genesets/<SET>.yaml` - one interpretation per gene set or ranked signature.
 - `rankings/<NAME>.rnk.gz` - scores of ranked signatures (gzipped `gene`/`score` TSV).
 - `cache/` - committed ontology label cache (written by linkml-term-validator).
-- `references_cache/` - cited-paper cache (gitignored; rebuilt on demand).
+- `references_cache/` - committed cache of the papers quoted by snippets, one markdown file
+  per reference (title, abstract and PMC full text where open access). The
+  reference validator checks snippets against these files and never re-fetches
+  a committed one, so validation works offline and CI can run it. Add an entry
+  with `just curate-fetch-reference PMID:<id>` and commit it with the set that
+  cites it; never create or hand-edit one.
+  A fetch from a PDF also writes the PDF to `references_cache/files/`; that
+  directory is gitignored, because validation reads only the Markdown entry,
+  so an entry's `local_pdf_path` may name a file that is not in the repository.
+  Papers outside PMC are often cached abstract-only; a snippet quoted from the
+  body of one fails until the entry is rebuilt with
+  `just curate-fetch-reference PMID:<id> --force` from a machine that can
+  reach a full-text source. If two PRs add the same paper's file, a merge
+  conflict between the two copies can be resolved by taking either one.
 
 ## Workflow
 1. `just curate-validate-schema` - sanity-check the schema's enum meanings.
