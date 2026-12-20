@@ -40,6 +40,39 @@ def ontology_drift_errors(path: Path, oak_config: Path) -> tuple[list[str], list
     return errors, warnings
 
 
+GO_RELEASE_HOSTS = ("geneontology.org",)
+GAF_SUFFIXES = (".gaf", ".gaf.gz", ".gpad", ".gpad.gz")
+
+
+def is_go_annotation_release(reference: str | None) -> bool:
+    """True when a reference points at a GO annotation file (a GAF or GPAD release).
+
+    Whether a member carries a term is computed from the annotation release;
+    `recovery_status` already records it, so it needs no evidence item.
+    """
+    if not reference:
+        return False
+    url = reference.removeprefix("url:").split("#")[0].split("?")[0].lower()
+    return any(host in url for host in GO_RELEASE_HOSTS) and url.endswith(GAF_SUFFIXES)
+
+
+def evidence_reference_errors(interp) -> list[str]:
+    """Evidence must cite a source for a claim, not the GO annotation release.
+
+    Annotation counts are computed from GOA and recorded by `recovery_status`
+    and the curator note; a GAF cited as evidence restates them.
+    """
+    errors = []
+    for assoc in interp.associations:
+        for item in assoc.evidence or []:
+            if is_go_annotation_release(item.reference):
+                errors.append(
+                    f"{assoc.term.id}: evidence cites a GO annotation release ({item.reference}); "
+                    "annotation status is computed and needs no evidence item"
+                )
+    return errors
+
+
 NOISE_CATEGORIES = {"nonspecific", "false_association"}
 
 
@@ -253,6 +286,8 @@ def validate_file(
     errors = ranking_errors(interp, Path(path).parent)
     print("$ noise-label check (artifact_cause, hit_adjudication)")
     errors += noise_label_errors(interp)
+    print("$ evidence reference check (no GO annotation releases)")
+    errors += evidence_reference_errors(interp)
     print("$ curation warnings (enrichment-only seeds, lone series, note symbols)")
     directory = Path(path).parent
     for warning in curation_warnings(interp, series_counts(directory), offline_memberships(directory)):

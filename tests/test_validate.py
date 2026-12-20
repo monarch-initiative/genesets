@@ -252,3 +252,27 @@ def test_validate_file_offline_skips_drift(tmp_path, monkeypatch, capsys):
     assert code == 0
     assert [c[0] for c in calls] == ["linkml-validate"]
     assert "offline: skipped" in capsys.readouterr().out
+
+
+def test_evidence_reference_errors_reject_go_annotation_releases():
+    gaf = "url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz"
+    interp = model.GeneSetInterpretation(
+        gene_set_id="LIT:X",
+        gene_set_name="X",
+        associations=[
+            model.TermAssociation(
+                term=model.Term(id="GO:0005764", label="lysosome"),
+                seed_source="enrichment_recovered",
+                evidence=[model.EvidenceItem(reference=gaf), model.EvidenceItem(reference="PMID:1")],
+            ),
+            model.TermAssociation(
+                term=model.Term(id="GO:0006954", label="inflammatory response"),
+                seed_source="enrichment_recovered",
+                evidence=[model.EvidenceItem(reference="url:https://geneontology.org/docs/go-annotations/")],
+            ),
+        ],
+    )
+    errors = validate.evidence_reference_errors(interp)
+    assert len(errors) == 1 and errors[0].startswith("GO:0005764")
+    assert validate.is_go_annotation_release("https://current.geneontology.org/annotations/goa_human.gaf.gz")
+    assert not validate.is_go_annotation_release("PMID:43194166")
