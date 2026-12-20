@@ -50,21 +50,20 @@ associations:
       id: GO:0042113
       label: B cell activation
     aspect: biological_process
-    category: core_process
-    confidence: medium
+    category: marker_driven_plausible
+    confidence: low
     specificity: broadly_expressed
     seed_source: curator_added
     recovery_status: annotation_supported
-    insight: confirmatory
     evidence:
       - reference: PMID:12411303
         reference_title: CD44-stimulated human B cells express transcripts specifically involved in immunomodulation
           and inflammation as analyzed by DNA microarrays.
-        supports: SUPPORT
+        supports: NEUTRAL
         evidence_source: IN_VITRO
         explanation: >-
-          The study tests how ligation changes the expression profile of activated human B cells and identifies
-          the induced cytokine.
+          The source identifies an induced interleukin transcript. B cell activation is inferred from that
+          member.
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
@@ -75,9 +74,9 @@ associations:
       target_size: 153
       overlap_genes: [IL6]
     curator_note: >-
-      IL6 carries B cell activation. This comparison isolates the additional receptor stimulus in cells that
-      already received activation signals. CD44 is absent from the released list and defines the experimental
-      contrast.
+      IL6 is the only annotated B cell activation carrier in the released arm. Its induction gives a possible
+      link to activation, although the stimulation experiment did not assign that effect to interleukin-6.
+      CD44 is absent.
   - term:
       id: GO:0004935
       label: adrenergic receptor activity
@@ -106,8 +105,39 @@ associations:
       target_size: 11
       overlap_genes: [ADRB2]
     curator_note: >-
-      ADRB2 encodes the beta-2 adrenergic receptor. The study highlights its transcript as a link to adrenergic
-      regulation. It did not test a functional response to an adrenergic agonist.
+      ADRB2 is the only adrenergic receptor carrier. The authors specifically discuss its induction in relation
+      to adrenergic regulation, giving this supporting function a basis beyond a single annotated probe. An
+      agonist response was not tested.
+  - term:
+      id: GO:0006954
+      label: inflammatory response
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:12411303
+        reference_title: CD44-stimulated human B cells express transcripts specifically involved in immunomodulation
+          and inflammation as analyzed by DNA microarrays.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          The study examined immunomodulation and inflammation and followed interleukin-6 induction and secretion.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.4052038
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 25
+      target_size: 399
+      overlap_genes: [IL6]
+    curator_note: >-
+      IL6 is the only inflammatory response carrier in the directly induced set. The authors also measured
+      release of its protein. This establishes an inflammatory mediator response in culture.
 series: SERIES:HOEGERKORP_CD44_TARGETS_DIRECT
 series_role: induced with added CD44 ligation
 contexts:
