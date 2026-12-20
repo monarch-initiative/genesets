@@ -1,0 +1,209 @@
+gene_set_id: MSIGDB:ZHAN_MULTIPLE_MYELOMA_PR_DN
+gene_set_name: ZHAN_MULTIPLE_MYELOMA_PR_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 49
+description: >-
+  Zhan et al. profiled CD138-enriched bone marrow plasma cells from newly diagnosed patients with multiple
+  myeloma (256 training and 158 validation cases). Table S3 lists 50 classifier probes with lower expression
+  in the proliferation (PR) class relative to other myeloma classes. Increased cell-cycle gene expression
+  distinguishes the PR class. The authors also analyze relapse separately. The 50 source probes map to
+  49 distinct released human genes.
+series: SERIES:ZHAN_MULTIPLE_MYELOMA_PR
+series_role: PR_lower
+contexts:
+  - term:
+      id: CL:0000786
+      label: plasma cell
+    context_type: cell_type
+    role_note: CD138-enriched plasma cells from patients at diagnosis.
+  - term:
+      id: UBERON:0002371
+      label: bone marrow
+    context_type: anatomical_structure
+    role_note: Bone marrow aspirates supplied the expression samples.
+associations:
+  - term:
+      id: GO:0006325
+      label: chromatin organization
+    aspect: biological_process
+    category: core_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    insight: mechanistic
+    curator_note: >-
+      Chromatin regulators form a coherent group among the transcripts lower in proliferation-class tumors.
+      These include the Polycomb-associated proteins CBX7 and PHF1, the acetyltransferase KAT2B and the
+      chromatin organizer SATB1. The array does not measure chromatin state.
+    evidence:
+      - reference: PMID:16728703
+        reference_title: The molecular classification of multiple myeloma.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Table S3 ranks CBX7 first in the PR group. The chromatin interpretation rests on that probe
+          and other mapped lower members.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 1.879559e-06
+      p_adjust: 0.03944067
+      overlap: 11
+      query_size: 47
+      target_size: 779
+      overlap_genes: [ARID5B, BAZ2B, CBX7, FGF2, JMJD1C, KAT2B, PHF1, PRDM2, PWWP2B, RSBN1, SATB1]
+  - term:
+      id: GO:0050853
+      label: B cell receptor signaling pathway
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      BLNK is the sole annotated carrier of this term. Lower expression of this B-cell adaptor supports
+      a lineage marker interpretation without demonstrating a loss of receptor signaling in proliferation-class
+      plasma cells.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.1207191
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 47
+      target_size: 53
+      overlap_genes: [BLNK]
+  - term:
+      id: GO:0007155
+      label: cell adhesion
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      ALCAM, CNTN1 and PCDHGC3 encode adhesion molecules on the lower side. Their RNA levels identify
+      an adhesion-related subset but do not measure attachment to the marrow niche.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.3105076
+      p_adjust: 1.0
+      overlap: 3
+      query_size: 47
+      target_size: 807
+      overlap_genes: [ALCAM, CNTN1, PCDHGC3]
+published_analyses:
+  - reference: PMID:36853944
+    reference_title: Mouse models of human multiple myeloma subgroups.
+    analysis_role: reanalysis
+    tool: tmod
+    method: >-
+      Winkler et al. tested ortholog-mapped human myeloma signatures against ranked expression in mouse
+      marrow plasma cells using tmod.
+    annotation_source: Mouse Ensembl-mapped Zhan subgroup signatures
+    membership_size: 59
+    membership_note: >-
+      Table S6 counts 59 mouse Ensembl-annotated genes for this arm of Zhan Table S3. This historical
+      mouse count is distinct from the 49 human symbols in the present release.
+    data_url: https://edoc.mdc-berlin.de/id/eprint/23174/7/23174suppl.pdf#page=25
+    summary: >-
+      Table S6 lists this signed set among the GSEA inputs and gives the number of genes with mouse Ensembl
+      annotation. The table does not report a set-specific enrichment score or P value.
+    reported_terms:
+      - reported_label: Zhan_PR_DOWN
+        authors_stance: reported
+  - reference: PMID:31432181
+    reference_title: Clinical significance and prospective molecular mechanism of C‑C motif chemokine
+      receptors in patients with early‑stage pancreatic ductal adenocarcinoma after pancreaticoduodenectomy.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: >-
+      Zhou et al. compared the CCR5-high and CCR5-low halves of an early-stage pancreatic ductal adenocarcinoma
+      cohort after pancreaticoduodenectomy.
+    annotation_source: MSigDB C2
+    membership_size: 42
+    membership_note: >-
+      The historical table reports 42 mapped genes. MSigDB v2026.2.Hs has 49 distinct human symbols.
+    correction: GSEA FDR q value
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6775805.1/Supplementary_Data4.pdf#page=5
+    summary: >-
+      Table SIII reports positive enrichment on the CCR5-high side (NES 1.852944, FDR q 0.05859369).
+    reported_terms:
+      - reported_label: ZHAN_MULTIPLE_MYELOMA_PR_DN
+        authors_stance: reported
+        p_value: 0.005905512
+        p_adjust: 0.05859369
+  - reference: PMID:31432181
+    reference_title: Clinical significance and prospective molecular mechanism of C‑C motif chemokine
+      receptors in patients with early‑stage pancreatic ductal adenocarcinoma after pancreaticoduodenectomy.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: >-
+      Zhou et al. compared the CCR6-high and CCR6-low halves of an early-stage pancreatic ductal adenocarcinoma
+      cohort after pancreaticoduodenectomy.
+    annotation_source: MSigDB C2
+    membership_size: 42
+    membership_note: >-
+      The historical table reports 42 mapped genes. MSigDB v2026.2.Hs has 49 distinct human symbols.
+    correction: GSEA FDR q value
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6775805.1/Supplementary_Data6.pdf#page=4
+    summary: >-
+      Table SV reports positive enrichment on the CCR6-high side (NES 1.820731, FDR q 0.084996).
+    reported_terms:
+      - reported_label: ZHAN_MULTIPLE_MYELOMA_PR_DN
+        authors_stance: reported
+        p_value: 0.007843
+        p_adjust: 0.084996
+  - reference: PMID:31432181
+    reference_title: Clinical significance and prospective molecular mechanism of C‑C motif chemokine
+      receptors in patients with early‑stage pancreatic ductal adenocarcinoma after pancreaticoduodenectomy.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: >-
+      Zhou et al. compared the CCR9-high and CCR9-low halves of an early-stage pancreatic ductal adenocarcinoma
+      cohort after pancreaticoduodenectomy.
+    annotation_source: MSigDB C2
+    membership_size: 42
+    membership_note: >-
+      The historical table reports 42 mapped genes. MSigDB v2026.2.Hs has 49 distinct human symbols.
+    correction: GSEA FDR q value
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6775805.1/Supplementary_Data8.pdf#page=2
+    summary: >-
+      Table SVII reports positive enrichment on the CCR9-high side (NES 1.992722, FDR q 0.089934).
+    reported_terms:
+      - reported_label: ZHAN_MULTIPLE_MYELOMA_PR_DN
+        authors_stance: reported
+        p_value: 0.001972
+        p_adjust: 0.089934
+  - reference: PMID:31115549
+    reference_title: Investigation of the clinical significance and prospective molecular mechanisms of
+      cystatin genes in patients with hepatitis B virus‑related hepatocellular carcinoma.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: >-
+      Zhou et al. compared tumors with high and low CST7 expression in the GSE14520 hepatocellular carcinoma
+      cohort.
+    annotation_source: MSigDB C2
+    membership_size: 32
+    membership_note: >-
+      The historical table reports 32 mapped genes. MSigDB v2026.2.Hs has 49 distinct human symbols.
+    correction: GSEA FDR q value
+    data_url: https://www.spandidos-publications.com/126/downloadSupplementary#page=43
+    summary: >-
+      Table SII reports enrichment on the CST7-high side (NES 1.6499485, nominal P 0.012345679, FDR q
+      0.05561188).
+    reported_terms:
+      - reported_label: ZHAN_MULTIPLE_MYELOMA_PR_DN
+        authors_stance: reported
+        p_value: 0.012345679
+        p_adjust: 0.05561188
