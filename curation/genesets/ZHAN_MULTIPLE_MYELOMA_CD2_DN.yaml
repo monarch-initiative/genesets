@@ -1,0 +1,124 @@
+gene_set_id: MSIGDB:ZHAN_MULTIPLE_MYELOMA_CD2_DN
+gene_set_name: ZHAN_MULTIPLE_MYELOMA_CD2_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 47
+description: >-
+  Zhan et al. profiled CD138-enriched bone marrow plasma cells from newly diagnosed patients with multiple
+  myeloma (256 training and 158 validation cases). Table S3 lists 50 classifier probes with lower expression
+  in the cyclin D subgroup 2 (CD-2) class relative to other myeloma classes. The CD-2 group shares cyclin
+  D expression spikes with CD-1 and retains B-cell markers. Either CCND1 or CCND3 can be elevated. Table
+  S6 separately compares the two cyclin D groups directly. The 50 source probes map to 47 distinct released
+  human genes.
+series: SERIES:ZHAN_MULTIPLE_MYELOMA_CD2
+series_role: CD2_lower
+contexts:
+  - term:
+      id: CL:0000786
+      label: plasma cell
+    context_type: cell_type
+    role_note: CD138-enriched plasma cells from patients at diagnosis.
+  - term:
+      id: UBERON:0002371
+      label: bone marrow
+    context_type: anatomical_structure
+    role_note: Bone marrow aspirates supplied the expression samples.
+associations:
+  - term:
+      id: GO:0006096
+      label: glycolytic process
+    aspect: biological_process
+    category: core_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: mechanistic
+    curator_note: >-
+      HK2, PFKFB2 and LDHA are lower in CD-2 than in the other myeloma classes. They span glucose phosphorylation,
+      regulation of glycolysis and pyruvate-to-lactate metabolism. The classifier measures transcript
+      abundance rather than glycolytic flux.
+    evidence:
+      - reference: PMID:16728703
+        reference_title: The molecular classification of multiple myeloma.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          The CD-2 rows of Table S3 include probes mapping to HK2, LDHA and PFKFB2. The authors measured
+          gene expression in enriched plasma cells.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 9.75548e-05
+      p_adjust: 1.0
+      overlap: 3
+      query_size: 47
+      target_size: 37
+      overlap_genes: [HK2, LDHA, PFKFB2]
+  - term:
+      id: GO:0006629
+      label: lipid metabolic process
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      Lower transcripts include the fatty acid synthase FASN, the lipid-binding protein FABP5 and the
+      lipid transfer protein OSBPL3. These genes support a second metabolic component of the CD-2 classifier.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.1116216
+      p_adjust: 1.0
+      overlap: 5
+      query_size: 47
+      target_size: 1059
+      overlap_genes: [FABP5, FASN, OSBPL3, PLAAT3, THEM4]
+  - term:
+      id: GO:0006164
+      label: purine nucleotide biosynthetic process
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      GART is the sole annotated carrier of de novo purine nucleotide synthesis here. Its lower expression
+      supplies a specific metabolic marker without establishing a coordinated reduction of the pathway.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.3405521
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 47
+      target_size: 171
+      overlap_genes: [GART]
+published_analyses:
+  - reference: PMID:36853944
+    reference_title: Mouse models of human multiple myeloma subgroups.
+    analysis_role: reanalysis
+    tool: tmod
+    method: >-
+      Winkler et al. tested ortholog-mapped human myeloma signatures against ranked expression in mouse
+      marrow plasma cells using tmod.
+    annotation_source: Mouse Ensembl-mapped Zhan subgroup signatures
+    membership_size: 33
+    membership_note: >-
+      Table S6 counts 33 mouse Ensembl-annotated genes for this arm of Zhan Table S3. This historical
+      mouse count is distinct from the 47 human symbols in the present release.
+    data_url: https://edoc.mdc-berlin.de/id/eprint/23174/7/23174suppl.pdf#page=25
+    summary: >-
+      Table S6 lists this signed set among the GSEA inputs and gives the number of genes with mouse Ensembl
+      annotation. The table does not report a set-specific enrichment score or P value.
+    reported_terms:
+      - reported_label: Zhan_CD-2_DOWN
+        authors_stance: reported
