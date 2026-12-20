@@ -1,0 +1,244 @@
+gene_set_id: LIT:WANG_2026_HFD_4WK_IWAT_DN
+gene_set_name: WANG_2026_HFD_4WK_IWAT_DN
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:10090
+  label: Mus musculus
+direction: DN
+series: SERIES:WANG_2026_HFD_4WK_IWAT
+series_role: down
+n_genes: 217
+description: >-
+  Genes lower in inguinal white adipose tissue of male C57BL/6J mice after
+  4 weeks of a 60 percent fat diet than in time-matched controls, from
+  Wang et al. (Int J Mol Sci 2026, PMID:43176090,
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC13859409/). The study asks when
+  extracellular matrix changes start relative to metabolic and immune
+  responses in the first month of high fat feeding.
+  MEMBERSHIP: rows of the HFD4vsND4 edgeR table (Supplementary S1) with
+  adjusted p below 0.05 and log2 fold change at or below -1, the paper's
+  own cut (219 rows). Duplicate gene-model suffixes such as _1 were
+  stripped and merged, leaving 217 MGI symbols.
+  DESIGN: four high fat and three control mice at week 4, one cage per
+  group, bulk RNA-seq. The analysis is careful: edgeR with filterByExpr,
+  direction-specific GO with clusterProfiler, and the tested genes as
+  the universe (15,876 GO-annotated genes), which is the right
+  background. The authors also flag that cage and group cannot be
+  separated.
+  FLAWS: two problems in the controls, neither discussed. First, the
+  control diet is irradiated breeding chow while the high fat diet is
+  the purified D12492; the matched low fat purified diet was not used.
+  Chow carries plant compounds that induce Cyp1a1 through the aryl
+  hydrocarbon receptor and more carbohydrate that drives lipogenesis,
+  so part of every high fat contrast is chow against purified diet.
+  Cyp1a1 is among the two most significant down genes at all three
+  weeks (26, 52 and 240-fold lower) in every mouse. Second, two of the three week 4 control
+  samples carry liver and intestinal transcripts that appear in no high
+  fat sample and in no week 1 or 2 sample: fibrinogens (Fga, Fgb, Fgg),
+  Ttr, Cps1, Apoa1, Apob, Ahsg, Crp, Cyp3a11, Hnf4a, Fabp1 in one, and
+  Reg3b, Reg3g, Fabp2, Alpi, Sis, Krt20, Muc13 in the other. These most
+  likely come from tissue carried over at dissection. Ninety-one of the
+  217 genes are on in those two controls and below a tenth of that level
+  in every high fat sample and in the third control, the pattern of
+  contamination rather than regulation.
+  INTERPRETATION: the lipogenesis signal is real and survives removing
+  those 91 genes (fatty acid biosynthetic process 13-fold on the
+  remaining 126), though it may be partly a chow effect. The authors'
+  xenobiotic metabolism result is mostly contaminating liver genes plus
+  Cyp1a1, and humoral immune response and steroid metabolism lose most
+  of their strength without the contaminants. A good method should report fatty acid
+  biosynthesis; one that also reports xenobiotic metabolism or humoral
+  immunity for adipose tissue should be read as a red flag about the
+  samples, not about the biology.
+contexts:
+- term:
+    id: UBERON:0010410
+    label: inguinal fat pad
+  context_type: anatomical_structure
+  role_note: >-
+    Inguinal white adipose tissue, bulk RNA-seq, male C57BL/6J mice
+    starting the diet at 8 weeks of age.
+associations:
+- term:
+    id: GO:0006633
+    label: fatty acid biosynthetic process
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: core_process
+  confidence: high
+  specificity: broadly_expressed
+  recovery_status: annotation_supported
+  insight: expected
+  curator_note: >-
+    Eleven carriers (Fasn, Acly, Acaca, Acacb, Elovl6, Acss2, Fads1,
+    Acsm3, Ptges, Ptgds, Fabp1), 8.3-fold over the tested genes, p 9e-8,
+    and 13-fold (p 5e-9) after removing the 91 contamination genes. Dietary
+    fat suppressing de novo lipogenesis in adipose tissue is expected;
+    some of the size of the effect may be the carbohydrate-rich chow
+    control. Me1, Thrsp and Mlxipl (ChREBP), also down, fit the same
+    programme.
+  evidence:
+  - reference: PMID:43176090
+    reference_title: Time-Resolved Transcriptomics of Inguinal White Adipose Tissue Reveals Sustained Lipid-Synthesis Gene Downregulation and Time-Dependent Remodeling Responses to Early High-Fat Diet.
+    supports: SUPPORT
+    evidence_source: MODEL_ORGANISM
+    snippet: Downregulated genes were enriched for fatty acid and triglyceride metabolism, xenobiotic metabolism, and humoral immune response
+    explanation: The authors' week 4 down-list GO summary.
+- term:
+    id: GO:0008610
+    label: lipid biosynthetic process
+  seed_source: curator_added
+  aspect: biological_process
+  category: core_process
+  confidence: high
+  specificity: broadly_expressed
+  recovery_status: annotation_supported
+  insight: expected
+  curator_note: >-
+    The paper's title claim, sustained lipid-synthesis gene
+    downregulation, as one term. Twenty carriers, 3.3-fold, p 4e-6, and
+    stronger without the contamination genes (16 carriers, 4.5-fold,
+    p 5e-7), so this is the part of the down list that holds up. Mlxipl
+    (ChREBP), the transcription factor behind adipose lipogenesis, is
+    in the list.
+  evidence:
+  - reference: PMID:43176090
+    reference_title: Time-Resolved Transcriptomics of Inguinal White Adipose Tissue Reveals Sustained Lipid-Synthesis Gene Downregulation and Time-Dependent Remodeling Responses to Early High-Fat Diet.
+    supports: SUPPORT
+    evidence_source: MODEL_ORGANISM
+    snippet: Lipid-synthesis genes, including Fasn, Acly, and Elovl6, were consistently downregulated across the sampled time points.
+    explanation: The abstract's main metabolic finding.
+- term:
+    id: GO:0006805
+    label: xenobiotic metabolic process
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: false_association
+  confidence: medium
+  specificity: lineage_shared
+  recovery_status: false_association
+  artifact_cause: screen_or_assay_artifact
+  curator_note: >-
+    Highlighted by the authors. Thirteen carriers, 9.6-fold, p 1e-9, but
+    nine of them (Cyp3a11, Cyp2c50, Cyp2d9, Cyp2j5, Hnf4a, Slco1b2,
+    Sult1b1, Sult2a8, Ugt2b34) are liver genes that appear only in the
+    two affected control samples. The remaining four (Cyp1a1, Cyp2e1,
+    Cyp26b1, Cyp2f2) give p 0.008, and Cyp1a1, the strongest, is the chow
+    aryl hydrocarbon receptor effect. Neither part is adipose biology of
+    a high fat diet.
+  evidence:
+  - reference: PMID:43176090
+    reference_title: Time-Resolved Transcriptomics of Inguinal White Adipose Tissue Reveals Sustained Lipid-Synthesis Gene Downregulation and Time-Dependent Remodeling Responses to Early High-Fat Diet.
+    supports: NEUTRAL
+    evidence_source: MODEL_ORGANISM
+    snippet: Mice in the ND group received irradiated rodent breeding chow
+    explanation: The control is chow, not a matched purified low fat diet.
+- term:
+    id: GO:0006959
+    label: humoral immune response
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: false_association
+  confidence: medium
+  specificity: lineage_shared
+  recovery_status: false_association
+  artifact_cause: screen_or_assay_artifact
+  curator_note: >-
+    Reported by the authors. Twelve carriers, 5.9-fold, p 1e-6, but seven
+    are hepatocyte, gut epithelial or platelet products (Fga, Fgb, C8a,
+    Reg3b, Reg3g, Pf4, Cfb) that are on only in the two affected
+    controls. The remaining five (C3, Cfd, Crp, Cxcl13, Ccl12) give p
+    0.007; C3 and adipsin (Cfd) are genuine adipocyte genes, so a weak
+    complement signal may be real, but not the humoral immunity the term
+    implies.
+- term:
+    id: GO:0008202
+    label: steroid metabolic process
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  specificity: broadly_expressed
+  recovery_status: annotation_supported
+  curator_note: >-
+    Among the authors' top down terms (22 of 186). Twenty-one carriers,
+    7.5-fold, p 8e-13, of which twelve are contaminating apolipoproteins
+    and liver enzymes (Apoa1, Apoa4, Apoa5, Apob, Cyp3a11, Cyp3a25, Gc,
+    Fabp1, Akr1c6, Rdh7, Sult2a8, Ugt2b34). Without them nine remain
+    (Fdft1, Sqle, Hsd11b1, Sult1e1, Cyp1a1, Cyp2e1, Apoc3, Mttp, Pon1),
+    5.5-fold, p 4e-5. Fdft1, Sqle and Hsd11b1 are adipose genes, so a
+    smaller sterol signal is plausible, but the reported strength is not.
+- term:
+    id: GO:0006641
+    label: triglyceride metabolic process
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  recovery_status: annotation_supported
+  curator_note: >-
+    In the authors' summary. Nine carriers, 9-fold, p 7e-7; five
+    (Apoa5, Apob, Cps1, Fabp1, Fabp2) are from the contaminating samples.
+    Without them four remain (Gpam, Apoc3, Cyp2e1, Mttp), p 0.003.
+    Plausible in part.
+published_analyses:
+- reference: PMID:43176090
+  reference_title: Time-Resolved Transcriptomics of Inguinal White Adipose Tissue Reveals Sustained Lipid-Synthesis Gene Downregulation and Time-Dependent Remodeling Responses to Early High-Fat Diet.
+  analysis_role: original
+  tool: clusterProfiler enrichGO 4.18.4 with org.Mm.eg.db 3.22.0
+  method: >-
+    Over-representation of GO biological process terms in the week 4 down
+    genes, with GO-annotated genes tested in the differential expression
+    analysis as the universe and term sizes of 10 to 500.
+  annotation_source: org.Mm.eg.db 3.22.0
+  membership_size: 186
+  membership_note: >-
+    186 of the 219 down rows mapped to Entrez genes with GO annotation;
+    this file has 217 symbols after merging duplicate gene models.
+  correction: Benjamini-Hochberg
+  significance_threshold: 0.05
+  n_significant: 275
+  significant_unit: GO terms
+  data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13859409/
+  summary: >-
+    Fatty acid metabolic process (31 of 186), triglyceride metabolic
+    process, fatty acid biosynthetic process, steroid metabolic process,
+    xenobiotic metabolic process, humoral immune response, lipid storage.
+  snippet: GO-annotated genes with finite log2 fold changes and adjusted p values in the corresponding differential expression analysis were used as the background.
+  reported_terms:
+  - reported_id: GO:0006633
+    reported_label: fatty acid biosynthetic process
+    term:
+      id: GO:0006633
+      label: fatty acid biosynthetic process
+    significant: true
+    authors_stance: highlighted
+  - reported_id: GO:0006641
+    reported_label: triglyceride metabolic process
+    term:
+      id: GO:0006641
+      label: triglyceride metabolic process
+    significant: true
+    authors_stance: highlighted
+  - reported_id: GO:0006805
+    reported_label: xenobiotic metabolic process
+    term:
+      id: GO:0006805
+      label: xenobiotic metabolic process
+    significant: true
+    authors_stance: highlighted
+  - reported_id: GO:0006959
+    reported_label: humoral immune response
+    term:
+      id: GO:0006959
+      label: humoral immune response
+    significant: true
+    authors_stance: highlighted
+  - reported_id: GO:0008202
+    reported_label: steroid metabolic process
+    term:
+      id: GO:0008202
+      label: steroid metabolic process
+    significant: true
+    authors_stance: reported
