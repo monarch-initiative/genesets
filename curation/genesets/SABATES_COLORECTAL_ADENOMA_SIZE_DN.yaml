@@ -1,0 +1,165 @@
+gene_set_id: MSIGDB:SABATES_COLORECTAL_ADENOMA_SIZE_DN
+gene_set_name: SABATES_COLORECTAL_ADENOMA_SIZE_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 14
+series: SERIES:SABATES_COLORECTAL_ADENOMA_SIZE
+series_role: decreasing_adenoma_to_mucosa_ratio_with_diameter
+description: >-
+  Sabates-Bellver et al. collected 32 adenomas with matched normal mucosa from 28 patients. Supplementary Table
+  S3 selects probes from the 500 highest loadings along the first canonical correspondence axis. The negative
+  arm contains probes whose log expression ratio (adenoma to its matched normal mucosa) decreased with lesion
+  diameter. These are cross-sectional comparisons of differently sized lesions. The table prints 15 negative rows
+  for 14 distinct probes. It lists 230360_at under both GLDN and TMEM61. The release maps that probe once, to
+  GLDN. MSigDB and MyGeneSet agree on 14 genes; 13 are in the human GOA background.
+contexts:
+  - term:
+      id: MONDO:0005484
+      label: colorectal adenoma
+    context_type: disease
+    role_note: Adenoma diameter is the clinical variable used for selection.
+  - term:
+      id: UBERON:0000317
+      label: colonic mucosa
+    context_type: anatomical_structure
+    role_note: Matched normal mucosa supplies the denominator for each expression ratio.
+associations:
+  - term:
+      id: GO:0004175
+      label: endopeptidase activity
+    aspect: molecular_function
+    category: marker_driven_plausible
+    confidence: low
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      CAPN13 and MMP28 encode different classes of peptidases. Both probe ratios are in the negative source list,
+      but their descriptive rank correlations across all 32 deposited pairs are only −0.04 and −0.02. The pair
+      provides limited evidence about proteolysis and none about enzyme activity in tissue.
+    evidence:
+      - reference: PMID:18171984
+        reference_title: Transcriptome profile of human colorectal adenomas.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Table S3 assigns the CAPN13 and MMP28 probes to the negative arm. It gives the direction without individual
+          correlation coefficients.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.02976186
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 13
+      target_size: 410
+      overlap_genes: [CAPN13, MMP28]
+  - term:
+      id: GO:0007186
+      label: G protein-coupled receptor signaling pathway
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: low
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      CYSLTR1 encodes a receptor and PDE4D contributes to cyclic nucleotide turnover. Both have lower lesion-to-mucosa
+      expression ratios with increasing size. Their co-membership does not establish direct coupling between the
+      two gene products.
+    evidence:
+      - reference: PMID:18171984
+        reference_title: Transcriptome profile of human colorectal adenomas.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          The negative section of Table S3 includes 216288_at for CYSLTR1 and 228962_at for PDE4D.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.2029152
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 13
+      target_size: 1252
+      overlap_genes: [CYSLTR1, PDE4D]
+  - term:
+      id: GO:0097621
+      label: monoamine oxidase activity
+    aspect: molecular_function
+    category: marker_driven_plausible
+    confidence: low
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      MAOA is the sole annotated carrier. Its probe ratio has a descriptive Spearman correlation of −0.47 with
+      lesion diameter across the 32 deposited pairs. A single transcript cannot establish the rate of monoamine
+      turnover.
+    evidence:
+      - reference: PMID:18171984
+        reference_title: Transcriptome profile of human colorectal adenomas.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          The authors place the MAOA probe, 212741_at, in the negative size-correlation group of Table S3.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.006678286
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 13
+      target_size: 10
+      overlap_genes: [MAOA]
+published_analyses:
+  - reference: PMID:34381057
+    reference_title: A merged microarray meta-dataset for transcriptionally profiling colorectal neoplasm formation
+      and progression
+    analysis_role: reanalysis
+    tool: GSVA 1.38.2 and limma
+    method: >-
+      Compare pathway scores for adenoma versus normal mucosa in a merged human colorectal tissue dataset. The
+      study used the top quartile of variable genes and an absolute score difference of at least 0.25.
+    annotation_source: MSigDB C2 v7.4
+    membership_note: >-
+      The deposited results do not give the number of genes remaining in this set after filtering. The meta-dataset
+      includes GSE8671.
+    correction: False discovery rate
+    significance_threshold: 0.01
+    data_url: https://static-content.springer.com/esm/art%3A10.1038%2Fs41597-021-00998-5/MediaObjects/41597_2021_998_MOESM1_ESM.xlsx
+    summary: >-
+      The GSVA_AvN worksheet gives a score difference of -0.469. This later comparison groups samples by tissue
+      diagnosis and does not test the original diameter trend.
+    reported_terms:
+      - reported_label: SABATES_COLORECTAL_ADENOMA_SIZE_DN
+        p_value: 1.40228332185072e-35
+        p_adjust: 5.51946946912941e-35
+        authors_stance: reported
+  - reference: PMID:34381057
+    reference_title: A merged microarray meta-dataset for transcriptionally profiling colorectal neoplasm formation
+      and progression
+    analysis_role: reanalysis
+    tool: GSVA 1.38.2 and limma
+    method: >-
+      Compare pathway scores for carcinoma versus normal mucosa in a merged human colorectal tissue dataset. The
+      study used the top quartile of variable genes and an absolute score difference of at least 0.25.
+    annotation_source: MSigDB C2 v7.4
+    membership_note: >-
+      The deposited results do not give the number of genes remaining in this set after filtering. The meta-dataset
+      includes GSE8671.
+    correction: False discovery rate
+    significance_threshold: 0.01
+    data_url: https://static-content.springer.com/esm/art%3A10.1038%2Fs41597-021-00998-5/MediaObjects/41597_2021_998_MOESM1_ESM.xlsx
+    summary: >-
+      The GSVA_CvN worksheet gives a score difference of -0.807. This later comparison groups samples by tissue
+      diagnosis and does not test the original diameter trend.
+    reported_terms:
+      - reported_label: SABATES_COLORECTAL_ADENOMA_SIZE_DN
+        p_value: 5.60354329467697e-133
+        p_adjust: 1.59932709372885e-131
+        authors_stance: reported
