@@ -1,0 +1,221 @@
+gene_set_id: MSIGDB:SESTO_RESPONSE_TO_UV_C3
+gene_set_name: SESTO_RESPONSE_TO_UV_C3
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 22
+description: >-
+  Sesto et al. compared RNA expression in UVB-exposed and unexposed primary human epidermal keratinocytes
+  at 4 and 24 hours. They grouped 539 regulated transcripts by the time and dose dependence of their expression.
+  Cluster 3 was already induced at 4 hours and remained induced at 24 hours, with a dose-dependent expression
+  profile. Of 24 array probes, two each map to CXCL8 and PTGS2, giving 22 distinct released genes.
+contexts:
+  - term:
+      id: CL:0000312
+      label: keratinocyte
+    context_type: cell_type
+    role_note: The authors profiled primary human keratinocytes in culture.
+  - term:
+      id: UBERON:0001003
+      label: skin epidermis
+    context_type: anatomical_structure
+    role_note: The keratinocytes were isolated from human foreskin epidermis.
+associations:
+  - term:
+      id: GO:0071493
+      label: cellular response to UV-B
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_gap
+    insight: confirmatory
+    curator_note: >-
+      Induction after UVB exposure defines this temporal group. CXCL8, IER3 and PTGS2 are examples the authors
+      assign explicitly to cluster 3. The pinned human GOA has no released carrier for the UV-B-specific
+      cellular response term. EIF2S1 carries an annotation to the broader response to UV.
+    evidence:
+      - reference: PMID:11867738
+        reference_title: Analysis of the ultraviolet B response in primary human keratinocytes using oligonucleotide
+          microarrays.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          Figure 2 and the accompanying Results identify cluster 3 as the sustained dose-dependent induction
+          group at both measured times. The authors name IL-8, IEX1 and COX2 as members.
+  - term:
+      id: GO:0006954
+      label: inflammatory response
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      CXCL8 and IL1B encode inflammatory mediators and MYD88 encodes a signaling adaptor. PTGS2 provides
+      a further inducible inflammatory transcript discussed by the authors. The keratinocyte RNA measurements
+      establish neither cytokine secretion nor leukocyte recruitment.
+    evidence:
+      - reference: PMID:11867738
+        reference_title: Analysis of the ultraviolet B response in primary human keratinocytes using oligonucleotide
+          microarrays.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          Table 1 assigns five cluster 3 transcripts to the authors’ inflammatory response group. The Results
+          identify IL-8, COX2 and MyD88 in cluster 3.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.009930081
+      p_adjust: 1.0
+      overlap: 3
+      query_size: 22
+      target_size: 399
+      overlap_genes: [CXCL8, IL1B, MYD88]
+  - term:
+      id: GO:0097193
+      label: intrinsic apoptotic signaling pathway
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      CYCS, IER3 and PMAIP1 carry intrinsic apoptotic signaling annotations. The RNA changes support a stress-associated
+      signaling component. Execution of apoptosis cannot be inferred from their transcript levels.
+    evidence:
+      - reference: PMID:11867738
+        reference_title: Analysis of the ultraviolet B response in primary human keratinocytes using oligonucleotide
+          microarrays.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          The authors report that apoptosis was undetectable at 24 hours at the highest exposure used for
+          expression profiling.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.000613198
+      p_adjust: 1.0
+      overlap: 3
+      query_size: 22
+      target_size: 149
+      overlap_genes: [CYCS, IER3, PMAIP1]
+published_analyses:
+  - reference: PMID:27109510
+    reference_title: Massive parallel RNA sequencing of highly purified mesenchymal elements in low-risk
+      MDS reveals tissue-context-dependent activation of inflammatory programs.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: >-
+      Chen et al. compared RNA expression in primary bone marrow mesenchymal cells from low-risk myelodysplastic
+      syndrome and control donors. They tested FPKM expression values against the MSigDB C2 collection.
+    annotation_source: MSigDB C2
+    membership_size: 20
+    membership_note: >-
+      The GSEA row reports 20 mapped genes. The present MSigDB release contains 22 genes. Supplemental Table
+      2 does not identify the historical leading edge.
+    correction: GSEA FDR q value
+    data_url: https://repub.eur.nl/pub/99997/170609_Chen-Si.pdf#page=58
+    summary: >-
+      Supplemental Table 2 reports enrichment on the myelodysplastic syndrome side under the DNA damage
+      and stress response heading. The normalized enrichment score is 2.13, the nominal P value is below
+      0.001, and the FDR q value is 0.004.
+    reported_terms:
+      - reported_label: SESTO_RESPONSE_TO_UV_C3
+        p_adjust: 0.004
+        authors_stance: reported
+  - reference: PMID:18818771
+    reference_title: 'SLEPR: a sample-level enrichment-based pathway ranking method -- seeking biological
+      themes through pathway-level consistency.'
+    analysis_role: reanalysis
+    tool: GSEA
+    method: >-
+      Yi and Stephens tested normal glucose tolerance versus the combined impaired glucose tolerance and
+      type 2 diabetes group.
+    annotation_source: Historical MSigDB gene sets
+    membership_note: >-
+      Table S1 reports 17 mapped genes under the historical signature name. The current release has 22 genes.
+    correction: FDR q value as reported
+    data_url: https://doi.org/10.1371/journal.pone.0003288.s005
+    summary: >-
+      The row appears on the normal glucose tolerance side and reports NES 0.6944366 and FDR q = 1.0.
+    reported_terms:
+      - reported_label: UVB_NHEK3_C3
+        p_value: 0.8501946
+        p_adjust: 1.0
+        authors_stance: reported
+    membership_size: 17
+  - reference: PMID:18818771
+    reference_title: 'SLEPR: a sample-level enrichment-based pathway ranking method -- seeking biological
+      themes through pathway-level consistency.'
+    analysis_role: reanalysis
+    tool: SLEPR
+    method: >-
+      Yi and Stephens tested genes with high expression in normal glucose tolerance against the combined
+      impaired glucose tolerance and type 2 diabetes group, using their one-sided median absolute deviation
+      criterion.
+    annotation_source: Historical MSigDB gene sets
+    membership_note: >-
+      Table S2 uses the historical signature name and gives no mapped gene count.
+    correction: FDR q value as reported
+    data_url: https://doi.org/10.1371/journal.pone.0003288.s006
+    summary: >-
+      The row reports a permutation P value of 0.3204 and FDR q = 1.
+    reported_terms:
+      - reported_label: UVB_NHEK3_C3
+        p_value: 0.3204165329052969
+        p_adjust: 1.0
+        authors_stance: reported
+  - reference: PMID:18818771
+    reference_title: 'SLEPR: a sample-level enrichment-based pathway ranking method -- seeking biological
+      themes through pathway-level consistency.'
+    analysis_role: reanalysis
+    tool: SLEPR
+    method: >-
+      Yi and Stephens compared normal glucose tolerance with type 2 diabetes using their two-sided median
+      absolute deviation criterion, which includes genes with either high or low expression.
+    annotation_source: Historical MSigDB gene sets
+    membership_note: >-
+      Table S4 uses the historical signature name and gives no mapped gene count.
+    correction: FDR q value as reported
+    data_url: https://doi.org/10.1371/journal.pone.0003288.s008
+    summary: >-
+      The row reports a permutation P value of 0.2924 and FDR q = 0.6855.
+    reported_terms:
+      - reported_label: UVB_NHEK3_C3
+        p_value: 0.29239982190561
+        p_adjust: 0.6855219206680585
+        authors_stance: reported
+  - reference: PMID:31115549
+    reference_title: Investigation of the clinical significance and prospective molecular mechanisms of
+      cystatin genes in patients with hepatitis B virus‑related hepatocellular carcinoma.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: >-
+      Zhou et al. compared hepatocellular carcinoma samples with high and low CST7 expression in GSE14520.
+      Table SII lists the C2 gene sets enriched in the high-expression group.
+    annotation_source: MSigDB C2
+    membership_size: 20
+    membership_note: >-
+      The row reports 20 mapped genes, compared with 22 in the present release. The table summarizes the
+      leading edge without naming its genes.
+    correction: GSEA FDR q value
+    data_url: https://www.spandidos-publications.com/126/downloadSupplementary#page=62
+    summary: >-
+      The row reports a positive normalized enrichment score of 1.5371425. Its FDR q value is 0.09943197
+      and its family-wise error P value is 1.
+    reported_terms:
+      - reported_label: SESTO_RESPONSE_TO_UV_C3
+        p_value: 0.039697543
+        p_adjust: 0.09943197
+        authors_stance: reported
