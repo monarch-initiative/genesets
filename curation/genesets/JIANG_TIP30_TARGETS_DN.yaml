@@ -1,0 +1,153 @@
+gene_set_id: MSIGDB:JIANG_TIP30_TARGETS_DN
+gene_set_name: JIANG_TIP30_TARGETS_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 24
+description: >-
+  Jiang et al. compared HepG2 cells expressing the R106H variant of TIP30 (HTATIP2) with cells expressing
+  wild-type TIP30. Supplementary Table 1 reports signed expression differences for this mutant in a line lacking
+  endogenous TIP30. The supplement lists 25 lower rows. MSigDB maps 24 source identifiers to 24 released genes.
+  The benchmark query contains the same 24 symbols. The list includes TP53 and omits CDH1 despite the separate
+  E-cadherin result.
+associations:
+  - term:
+      id: GO:0043065
+      label: positive regulation of apoptotic process
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:17440068
+        reference_title: TIP30 mutant derived from hepatocellular carcinoma specimens promotes growth of HepG2
+          cells through up-regulation of N-cadherin.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          The study reports lower p53 in mutant-expressing cells and measured apoptosis after cisplatin exposure.
+          The expression signature itself compares mutant with wild type.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.01724405
+      p_adjust: 1.0
+      overlap: 3
+      query_size: 24
+      target_size: 448
+      overlap_genes: [CIDEB, CTSD, TP53]
+    curator_note: >-
+      TP53, CIDEB and CTSD carry positive regulation of apoptotic process. The mutant cells showed less cisplatin-induced
+      apoptosis. Among these three, the paper specifically followed p53 expression.
+  - term:
+      id: GO:0008285
+      label: negative regulation of cell population proliferation
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:17440068
+        reference_title: TIP30 mutant derived from hepatocellular carcinoma specimens promotes growth of HepG2
+          cells through up-regulation of N-cadherin.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          The authors report growth promotion by the mutants and lower p53 expression. These observations
+          alone cannot assign the entire growth effect to that decrease.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.5086532
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 24
+      target_size: 566
+      overlap_genes: [TP53]
+    curator_note: >-
+      TP53 is the sole released carrier of negative regulation of cell population proliferation. Its lower
+      expression is consistent with faster growth. The study tested other contributors to viability separately.
+  - term:
+      id: GO:0005925
+      label: focal adhesion
+    aspect: cellular_component
+    category: marker_driven_plausible
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    evidence:
+      - reference: PMID:17440068
+        reference_title: TIP30 mutant derived from hepatocellular carcinoma specimens promotes growth of HepG2
+          cells through up-regulation of N-cadherin.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          Supplementary Table 1 reports lower talin and zyxin. Their localization follows their annotations.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.01300611
+      p_adjust: 1.0
+      overlap: 3
+      query_size: 24
+      target_size: 403
+      overlap_genes: [CALR, TLN1, ZYX]
+    curator_note: >-
+      TLN1 and ZYX encode focal adhesion components. CALR also carries the annotation. Their lower transcripts
+      do not show that focal adhesions were lost.
+  - term:
+      id: GO:0007155
+      label: cell adhesion
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:17440068
+        reference_title: TIP30 mutant derived from hepatocellular carcinoma specimens promotes growth of HepG2
+          cells through up-regulation of N-cadherin.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          The paper reports reduced E-cadherin and separately lists lower adhesion-associated transcripts
+          in the supplement.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.01622587
+      p_adjust: 1.0
+      overlap: 4
+      query_size: 24
+      target_size: 807
+      overlap_genes: [CLDN6, SIRPA, TLN1, ZYX]
+    curator_note: >-
+      CLDN6, SIRPA, TLN1 and ZYX carry cell adhesion. CDH1 is absent from the signature. The separate E-cadherin
+      measurement supports the study interpretation but cannot serve as a released carrier.
+published_analyses:
+  - reference: PMID:17440068
+    reference_title: TIP30 mutant derived from hepatocellular carcinoma specimens promotes growth of HepG2
+      cells through up-regulation of N-cadherin.
+    analysis_role: original
+    method: Classify expression differences between R106H and wild-type TIP30 cells by reported gene function
+      and tabulate their fold changes.
+    membership_note: The supplement lists 25 lower rows. MSigDB maps 24 source identifiers to 24 released
+      genes. The benchmark query contains the same 24 symbols. The list includes TP53 and omits CDH1 despite
+      the separate E-cadherin result.
+    data_url: https://doi.org/10.1158/0008-5472.22367555.v1
+    summary: Supplementary Table 1 lists lower transcripts with functions including apoptosis, transcription
+      and adhesion. Its fold changes are signed decreases.
+series: SERIES:JIANG_TIP30_TARGETS
+series_role: lower in R106H TIP30 cells versus wild-type TIP30 cells
