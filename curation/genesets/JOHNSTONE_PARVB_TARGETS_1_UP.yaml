@@ -14,37 +14,6 @@ description: >-
   map to six released symbols, including the introduced PARVB. MyGeneSet adds CSTB.
 associations:
   - term:
-      id: GO:0005925
-      label: focal adhesion
-    aspect: cellular_component
-    category: core_component
-    confidence: high
-    specificity: broadly_expressed
-    seed_source: curator_added
-    recovery_status: annotation_supported
-    insight: confirmatory
-    evidence:
-      - reference: PMID:17998334
-        reference_title: Parvin-beta inhibits breast cancer tumorigenicity and promotes CDK9-mediated peroxisome
-          proliferator-activated receptor gamma 1 phosphorylation.
-        supports: SUPPORT
-        evidence_source: IN_VITRO
-        explanation: >-
-          The study identifies beta-parvin as a focal adhesion protein and compares its reexpression with
-          vector controls.
-    enrichment_stats:
-      method: fisher
-      p_adjust_method: bonferroni
-      p_value: 0.1365982
-      p_adjust: 1.0
-      overlap: 1
-      query_size: 7
-      target_size: 403
-      overlap_genes: [PARVB]
-    curator_note: >-
-      PARVB is the only focal adhesion carrier. The gene was introduced experimentally. Its presence confirms
-      the identity of the perturbation and does not establish a downstream focal adhesion program.
-  - term:
       id: GO:0030855
       label: epithelial cell differentiation
     aspect: biological_process
@@ -93,8 +62,9 @@ associations:
         supports: NEUTRAL
         evidence_source: IN_VITRO
         explanation: >-
-          The set was selected by expression in all three culture conditions. The inference about inhibitor
-          activity follows the two encoded proteins.
+          The set was selected by expression in all three culture conditions. The released inhibitors are
+          CST6 and SERPINE1. The small overlap supports a shared expression feature, with no assay of protease
+          activity.
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
@@ -107,6 +77,36 @@ associations:
     curator_note: >-
       CST6 and SERPINE1 encode endopeptidase inhibitors. CSTB occurs only in the benchmark query. The two
       released transcripts support a protease-inhibitory component across culture conditions.
+  - term:
+      id: GO:0005925
+      label: focal adhesion
+    aspect: cellular_component
+    category: marker_driven_plausible
+    confidence: low
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    evidence:
+      - reference: PMID:17998334
+        reference_title: Parvin-beta inhibits breast cancer tumorigenicity and promotes CDK9-mediated peroxisome
+          proliferator-activated receptor gamma 1 phosphorylation.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          The paper identifies beta-parvin as a focal adhesion protein. Its reexpression accounts for this
+          one annotated member.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.1365982
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 7
+      target_size: 403
+      overlap_genes: [PARVB]
+    curator_note: >-
+      PARVB is the only focal adhesion carrier. The gene was introduced experimentally. Its presence confirms
+      the identity of the perturbation and does not establish a downstream focal adhesion program.
 published_analyses:
   - reference: PMID:17998334
     reference_title: Parvin-beta inhibits breast cancer tumorigenicity and promotes CDK9-mediated peroxisome
@@ -117,7 +117,7 @@ published_analyses:
     membership_note: The MSigDB set retains only transcripts changing in the same direction in all three settings.
       The paper also analyzes condition-specific transcripts.
     data_url: https://www.ebi.ac.uk/biostudies/files/S-EPMC2223422/molcellb_28_2_687__Supplementary_Table_2.xls
-    summary: The study describes differentiation and lipid or steroid metabolism particularly in three-dimensional
-      cultures. Those study-wide findings do not constitute a separate enrichment test of the common arm.
+    summary: The common higher worksheet includes the introduced beta-parvin and two protease inhibitors.
+      The differentiation phenotype was most evident in three-dimensional culture.
 series: SERIES:JOHNSTONE_PARVB_TARGETS_1
 series_role: higher after beta-parvin reexpression in all three culture conditions
