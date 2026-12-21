@@ -1,0 +1,136 @@
+gene_set_id: LIT:IZUMIZAKI_2026_HYPOXIA_4WK_KIDNEY_DN
+gene_set_name: IZUMIZAKI_2026_HYPOXIA_4WK_KIDNEY_DN
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:10090
+  label: Mus musculus
+direction: DN
+series: SERIES:IZUMIZAKI_2026_HYPOXIA_4WK_KIDNEY
+series_role: down
+n_genes: 216
+description: >-
+  Genes lower in the kidneys of male C57BL/6J mice kept at 10% oxygen for
+  four weeks than in normoxic controls (n = 5 per group), from Izumizaki
+  et al. (J Physiol Sci 2026, PMID:43166125,
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC13887679/; GEO GSE316446). The
+  study asks what the kidney transcriptome shows after chronic hypoxia but
+  before tissue damage, and the histology found none.
+  MEMBERSHIP: the downregulated column of Supplemental Table 1, 216 genes,
+  as published.
+  DESIGN AND BACKGROUND: the list is exploratory by the authors' own
+  account. Genes were first filtered to the 4,870 whose group means
+  differed by at least 0.15 log2 units, then called at fold change below
+  0.67 and an unadjusted t-test p below 0.1, with no multiple testing
+  correction; 52 of the 216 have p between 0.05 and 0.1. Across 4,870
+  tested genes about 490 pass p below 0.1 by chance, so a large share of
+  any such list is noise. GO was run in Metascape with no stated
+  background, which defaults to the genome.
+  INTERPRETATION: the one strong signal is proliferation. Mitotic cell
+  cycle has 35 carriers, about 6-fold over the genome (p about 3e-18),
+  with Top2a, Cenpf, Mki67, Cdk1 and Aurka. But the hypoxic mice gained
+  less weight than the controls over the four weeks, starting at eight
+  weeks old while still growing, so less proliferation can reflect slower
+  body growth rather than a renal response to hypoxia. The title's
+  mitochondrial suppression comes from IPA pathway z-scores and is not in
+  this list at all: no oxidative phosphorylation, citric acid cycle or
+  fatty acid oxidation genes, and mitochondrion at 0.94-fold.
+contexts:
+- term:
+    id: UBERON:0002113
+    label: kidney
+  context_type: anatomical_structure
+  role_note: Right kidney, whole tissue, not perfused.
+- term:
+    id: GO:0001666
+    label: response to hypoxia
+  context_type: experimental_condition
+  role_note: Normobaric 10% oxygen for four weeks against room air, from eight weeks of age.
+associations:
+- term:
+    id: GO:0000278
+    label: mitotic cell cycle
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: core_process
+  confidence: medium
+  specificity: broadly_expressed
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: >-
+    The authors' top term for this list and the only signal that holds up.
+    Thirty-five carriers in current mouse GOA (among them Aurka, Bub1b,
+    Ccna2, Ccnb1, Cdc20, Cdk1, Cenpf, Kif20a, Kif23, Prc1, Racgap1, Spc25,
+    Tpx2), about 6-fold over the genome; chromosome segregation (26) and
+    cell division (10) follow. Medium confidence on what it means: it is
+    a fall in proliferation, which can come from the slower growth of the
+    hypoxic mice as much as from the kidney.
+  evidence:
+  - reference: PMID:43166125
+    reference_title: Four-week hypoxic exposure induces renal transcriptomic changes associated with mitochondrial metabolic suppression and inflammatory activation, with distal convoluted tubule-associated alterations in the absence of overt histopathological changes in the mouse kidney.
+    supports: SUPPORT
+    evidence_source: MODEL_ORGANISM
+    snippet: downregulated genes were primarily enriched in cell cycle-related processes
+    explanation: The authors' reading of this list.
+  - reference: PMID:43166125
+    reference_title: Four-week hypoxic exposure induces renal transcriptomic changes associated with mitochondrial metabolic suppression and inflammatory activation, with distal convoluted tubule-associated alterations in the absence of overt histopathological changes in the mouse kidney.
+    supports: NEUTRAL
+    evidence_source: MODEL_ORGANISM
+    snippet: At week 4, body weight was lower in the HYPOXIA group than in the CONTROL group
+    explanation: The hypoxic mice grew less, which by itself lowers proliferation genes in a young animal's organs.
+- term:
+    id: GO:0006119
+    label: oxidative phosphorylation
+  seed_source: curator_added
+  aspect: biological_process
+  category: false_association
+  confidence: high
+  specificity: broadly_expressed
+  recovery_status: false_association
+  artifact_cause: wrong_biology
+  curator_note: >-
+    The title's mitochondrial metabolic suppression, from IPA canonical
+    pathways. No member carries oxidative phosphorylation, the citric acid
+    cycle or fatty acid beta-oxidation, and mitochondrion is at 0.94-fold
+    (18 carriers). A GO tool run on this list cannot report the claim,
+    and the list does not support it.
+- term:
+    id: GO:0007059
+    label: chromosome segregation
+  seed_source: curator_added
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  recovery_status: annotation_supported
+  curator_note: >-
+    Twenty-six carriers, about 8-fold over the genome (p about 7e-16);
+    the more specific face of the same proliferation signal, kept to show
+    that it is not one term's artifact.
+published_analyses:
+- reference: PMID:43166125
+  reference_title: Four-week hypoxic exposure induces renal transcriptomic changes associated with mitochondrial metabolic suppression and inflammatory activation, with distal convoluted tubule-associated alterations in the absence of overt histopathological changes in the mouse kidney.
+  analysis_role: original
+  tool: Metascape
+  method: >-
+    Hypergeometric over-representation of GO biological process terms,
+    Benjamini-Hochberg corrected, terms clustered by shared genes with one
+    representative per cluster; no background stated.
+  annotation_source: Metascape
+  membership_size: 216
+  membership_note: Same 216 genes as this file.
+  correction: Benjamini-Hochberg
+  significant_unit: GO biological process clusters
+  data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13887679/
+  summary: >-
+    Figure 3B, top 20 clusters: mitotic cell cycle first, then kinetochore
+    attachment, sister chromatid segregation and cytokinesis, with
+    organic anion transport, response to glucose and response to metal
+    ions further down.
+  snippet: No multiple testing correction (e.g., false discovery rate) was applied because the primary aim of this study was exploratory pathway-level interpretation rather than confirmatory identification of individual genes.
+  reported_terms:
+  - reported_label: mitotic cell cycle
+    term:
+      id: GO:0000278
+      label: mitotic cell cycle
+    significant: true
+    authors_stance: highlighted
