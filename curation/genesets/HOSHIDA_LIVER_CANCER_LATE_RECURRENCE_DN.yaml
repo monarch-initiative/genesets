@@ -1,0 +1,184 @@
+gene_set_id: MSIGDB:HOSHIDA_LIVER_CANCER_LATE_RECURRENCE_DN
+gene_set_name: HOSHIDA_LIVER_CANCER_LATE_RECURRENCE_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 70
+description: >-
+  Hoshida et al. profiled nontumor liver adjacent to resected hepatocellular carcinomas. Higher expression
+  of these 70 genes was associated with lower risk of recurrence more than two years after surgery. Each
+  released gene maps to a GPL5474 probe with the corresponding Cox score sign in the 82 GSE10140 training
+  samples. Figure 3D tested the combined 132-gene signature in an independent cohort.
+series: SERIES:HOSHIDA_LIVER_CANCER_LATE_RECURRENCE
+series_role: lower_late_recurrence_risk
+contexts:
+  - term:
+      id: MONDO:0007256
+      label: hepatocellular carcinoma
+    context_type: disease
+    role_note: Patients underwent resection for primary hepatocellular carcinoma.
+  - term:
+      id: UBERON:0002107
+      label: liver
+    context_type: anatomical_structure
+    role_note: Bulk nontumor liver sampled next to the primary tumor at surgery.
+associations:
+  - term:
+      id: GO:0006650
+      label: glycerophospholipid metabolic process
+    aspect: biological_process
+    category: core_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      PCYT2 supplies CDP-ethanolamine for phosphatidylethanolamine synthesis, PEMT uses phosphatidylethanolamine
+      to make phosphatidylcholine, and LCAT uses phosphatidylcholine to esterify cholesterol. These complementary
+      reactions give the lower-risk liver signature a specific lipid-metabolism component. Transcript
+      abundance alone leaves lipid flux unresolved.
+    evidence:
+      - reference: PMID:18923165
+        reference_title: Gene Expression in Fixed Tissues and Outcome in Hepatocellular Carcinoma
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          The GSE10140 probes for PCYT2 and PEMT have negative Cox scores for late recurrence in adjacent
+          liver. The authors validated the combined recurrence signature (Figure 3D, log-rank P = 0.003).
+          Its prognostic association supplies context for this term. The authors did not assay this process
+          directly.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.08718114
+      p_adjust: 1.0
+      overlap: 3
+      query_size: 70
+      target_size: 290
+      overlap_genes: [LCAT, PCYT2, PEMT]
+  - term:
+      id: GO:0006783
+      label: heme biosynthetic process
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      ALAD acts early in heme synthesis and PPOX oxidizes protoporphyrinogen near the end of the pathway.
+      Both transcripts track lower recurrence risk. The pair supports a biosynthetic component in surrounding
+      liver, although the study did not measure heme abundance.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.003644678
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 70
+      target_size: 25
+      overlap_genes: [ALAD, PPOX]
+  - term:
+      id: GO:0071875
+      label: adrenergic receptor signaling pathway
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      ADRA1A and ADRA2B encode distinct alpha-adrenergic receptors. Their expression identifies a receptor
+      component in the lower-risk arm. The tissue profiles do not identify the responding cells or establish
+      sympathetic activity.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.002826051
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 70
+      target_size: 22
+      overlap_genes: [ADRA1A, ADRA2B]
+  - term:
+      id: GO:0016126
+      label: sterol biosynthetic process
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: low
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      SC5D is the only annotated carrier of sterol biosynthesis. It adds one cholesterol-biosynthetic
+      enzyme to the metabolic signature. Its expression gives limited evidence about coordinated regulation
+      of the rest of the pathway.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.109252
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 70
+      target_size: 32
+      overlap_genes: [SC5D]
+published_analyses:
+  - reference: PMID:18923165
+    reference_title: Gene Expression in Fixed Tissues and Outcome in Hepatocellular Carcinoma
+    analysis_role: original
+    method: Nonparametric enrichment test comparing the late-recurrence and overall-survival signatures.
+    membership_size: 132
+    membership_note: >-
+      The comparison used the combined recurrence signature, including both directions.
+    summary: >-
+      The authors report an association between the 132-gene recurrence signature and the 186-gene survival
+      signature (P < 0.001, Supplementary Figure 6C). The comparison is reported for the signatures together.
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 67
+    membership_note: >-
+      The worksheet reports 67 tested genes for this 70-gene MSigDB arm. The supplement does not identify
+      all tested members.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: >-
+      Supplemental Table ST2, worksheet GSE_curated_Up, tests the higher expression direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: HOSHIDA_LIVER_CANCER_LATE_RECURRENCE_DN
+        authors_stance: reported
+        p_value: 0.33983
+        p_adjust: 0.65144
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 67
+    membership_note: >-
+      The worksheet reports 67 tested genes for this 70-gene MSigDB arm. The supplement does not identify
+      all tested members.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: >-
+      Supplemental Table ST2, worksheet GSE_curated_Dn, tests the lower expression direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: HOSHIDA_LIVER_CANCER_LATE_RECURRENCE_DN
+        authors_stance: reported
+        p_value: 0.66018
+        p_adjust: 1
