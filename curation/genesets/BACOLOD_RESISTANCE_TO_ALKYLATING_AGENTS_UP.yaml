@@ -13,14 +13,14 @@ description: >-
   This comparison describes the resistant cell state. The separate rhabdomyosarcoma experiment used a different
   line. MSigDB maps 27 higher source identifiers to 25 released symbols. MyGeneSet adds CCNA2 and MMDK. MMDK
   falls outside the GOA background. The accession AA224832 appears as MT1L in the source and maps to MT1X
-  in the release.
+  in the release. MSigDB maps H68340 to MT1F, which the paper describes as below its threshold.
 associations:
   - term:
-      id: GO:0009410
-      label: response to xenobiotic stimulus
+      id: GO:0006882
+      label: intracellular zinc ion homeostasis
     aspect: biological_process
-    category: core_process
-    confidence: high
+    category: supporting_process
+    confidence: medium
     specificity: broadly_expressed
     seed_source: curator_added
     recovery_status: annotation_supported
@@ -29,11 +29,44 @@ associations:
       - reference: PMID:12479369
         reference_title: Mechanisms of resistance to 1,3-bis(2-chloroethyl)-1-nitrosourea in human medulloblastoma
           and rhabdomyosarcoma.
-        supports: SUPPORT
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          The expression study reports metallothionein induction. The assignment to zinc homeostasis follows
+          the four released isoforms and does not establish that the cells were exposed to added zinc.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 1.140716e-07
+      p_adjust: 0.002393678
+      overlap: 4
+      query_size: 26
+      target_size: 34
+      overlap_genes: [MT1A, MT1F, MT1X, MT2A]
+    curator_note: >-
+      MT1A, MT1F, MT1X and MT2A are the four released carriers of intracellular zinc ion homeostasis. Their
+      higher expression identifies a metal-buffering component of the resistant cells. The experiment did
+      not measure intracellular zinc balance.
+  - term:
+      id: GO:0009410
+      label: response to xenobiotic stimulus
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:12479369
+        reference_title: Mechanisms of resistance to 1,3-bis(2-chloroethyl)-1-nitrosourea in human medulloblastoma
+          and rhabdomyosarcoma.
+        supports: NEUTRAL
         evidence_source: IN_VITRO
         explanation: >-
           The authors measured survival and cross-links in the parental and resistant medulloblastoma lines.
           The resistant subline showed fewer early cross-links and no detectable alkyltransferase activity.
+          These observations establish the resistant phenotype without testing a contribution by midkine.
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
@@ -85,9 +118,9 @@ associations:
       target_size: 863
       overlap_genes: [CA2, MT1A, MT1F, MT1X, MT2A]
     curator_note: >-
-      MT1A, MT1X, MT1F and MT2A encode zinc-binding metallothioneins. The resistant cells express more metallothionein.
-      Zinc binding is a property of these proteins, while sequestration of a carmustine-derived species is
-      a separate biochemical hypothesis.
+      MT1A, MT1X, MT1F and MT2A encode zinc-binding metallothioneins. CA2 also carries zinc ion binding. The
+      resistant cells express more metallothionein. Zinc binding is a property of these proteins, while sequestration
+      of a carmustine-derived species is a separate biochemical hypothesis.
   - term:
       id: GO:0031012
       label: extracellular matrix
