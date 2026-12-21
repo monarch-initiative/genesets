@@ -1,0 +1,141 @@
+gene_set_id: MSIGDB:JOHNSTONE_PARVB_TARGETS_2_DN
+gene_set_name: JOHNSTONE_PARVB_TARGETS_2_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 339
+description: >-
+  Johnstone et al. compared beta-parvin reexpression with vector controls in breast cancer cells grown in
+  three-dimensional collagen I and Matrigel. The worksheet heading reports 410 lower probes, but the sheet
+  contains 402 rows, matching the 402 MSigDB identifiers and 339 released symbols. All 402 raw ratios fall
+  below one in Matrigel. Only 339 fall below one in collagen I. The named direction follows the original grouping.
+  The 356-gene benchmark query omits one released identifier and adds 18 symbols.
+associations:
+  - term:
+      id: GO:0007049
+      label: cell cycle
+    aspect: biological_process
+    category: core_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:17998334
+        reference_title: Parvin-beta inhibits breast cancer tumorigenicity and promotes CDK9-mediated peroxisome
+          proliferator-activated receptor gamma 1 phosphorylation.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          The authors observed decreased tumor proliferation in vivo after beta-parvin reexpression. Both
+          three-dimensional comparisons show lower probes for the named cell cycle genes.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.05980428
+      p_adjust: 1.0
+      overlap: 23
+      query_size: 345
+      target_size: 914
+      overlap_genes: [ARHGEF10, ARPP19, CCNI, CDK6, CENPQ, CUL5, E2F3, EXOC5, FIRRM, FOXJ3, MCM3, MDC1, NUP62,
+        PPP2R5C, PRKCA, PSMB2, SMC3, SRPK1, STAG1, TAF2, TOP2B, UBR2, WEE1]
+    curator_note: >-
+      CDK6, E2F3 and MCM3 have lower raw signals in both matrices. These cell cycle regulators support a growth-related
+      interpretation. PARVB is absent from this arm. The in vivo proliferation endpoint cannot be assigned
+      to these individual transcripts.
+  - term:
+      id: GO:0006270
+      label: DNA replication initiation
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:17998334
+        reference_title: Parvin-beta inhibits breast cancer tumorigenicity and promotes CDK9-mediated peroxisome
+          proliferator-activated receptor gamma 1 phosphorylation.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          Table S2 records lower helicase and primase subunit transcripts in both matrices. The functional
+          assignment follows the released genes.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.08264114
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 345
+      target_size: 27
+      overlap_genes: [MCM3, PRIM2]
+    curator_note: >-
+      MCM3 and PRIM2 carry DNA replication initiation. Their raw ratios are below one in both matrix comparisons.
+      Lower transcript abundance does not establish a change in origin firing.
+  - term:
+      id: GO:0005925
+      label: focal adhesion
+    aspect: cellular_component
+    category: marker_driven_plausible
+    confidence: low
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    evidence:
+      - reference: PMID:17998334
+        reference_title: Parvin-beta inhibits breast cancer tumorigenicity and promotes CDK9-mediated peroxisome
+          proliferator-activated receptor gamma 1 phosphorylation.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          The authors classified the probes in the shared lower worksheet. Its matrix-specific raw ratios
+          limit the interpretation of the adhesion component.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.8465061
+      p_adjust: 1.0
+      overlap: 5
+      query_size: 345
+      target_size: 403
+      overlap_genes: [ALCAM, DST, HSPA1A, PARVA, PTK2]
+    curator_note: >-
+      ALCAM and HSPA1A are lower in both matrices. Two other focal adhesion members, PARVA and PTK2, have
+      raw ratios above one in collagen and below one in Matrigel. The shared worksheet cannot establish uniform
+      suppression of focal adhesions.
+published_analyses:
+  - reference: PMID:17998334
+    reference_title: Parvin-beta inhibits breast cancer tumorigenicity and promotes CDK9-mediated peroxisome
+      proliferator-activated receptor gamma 1 phosphorylation.
+    analysis_role: original
+    method: Group beta-parvin-responsive transcripts by their expression differences across matrix culture
+      conditions.
+    membership_size: 402
+    membership_note: The shared lower worksheet contains 402 probes mapping to 339 released symbols. Its heading
+      gives 410.
+    data_url: https://www.ebi.ac.uk/biostudies/files/S-EPMC2223422/molcellb_28_2_687__Supplementary_Table_2.xls
+    summary: The study relates the three-dimensional response to differentiation and lipid metabolism. The
+      signed shared-matrix worksheet is one subset of the broader experiment.
+  - reference: PMID:38589364
+    reference_title: 'Olfactory genes affect major depression in highly educated, emotionally stable, lean
+      women: a bridge between animal models and precision medicine.'
+    analysis_role: reanalysis
+    tool: FUMA GENE2FUNC
+    method: Test mapped genes in a male depression risk cluster against curated gene sets.
+    correction: Multiple-testing adjustment as reported
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11002013/
+    summary: The authors report adjusted P = 0.00696 and explicitly decline to interpret the breast cancer
+      signature in the depression cohort.
+    reported_terms:
+      - reported_label: JOHNSTONE_PARVB_TARGETS_2_DN
+        authors_stance: reported
+        p_adjust: 0.00696
+        significant: true
+series: SERIES:JOHNSTONE_PARVB_TARGETS_2
+series_role: lower in the two-matrix response group after beta-parvin reexpression
