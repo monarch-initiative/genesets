@@ -1,0 +1,211 @@
+gene_set_id: MSIGDB:FEKIR_HEPARG_SPHERE_VS_HEPARG_DN
+gene_set_name: FEKIR_HEPARG_SPHERE_VS_HEPARG_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 42
+description: >-
+  Fekir et al. compared HepaRG spheres grown in suspension with adherent day-ten differentiating HepaRG cells
+  in GSE75752. This arm contains transcripts with lower expression in the spheres. Supplementary Table 3 lists
+  50 signed rows and MSigDB assigns 42 source identifiers to 42 released members. The benchmark query includes
+  2 additional symbols.
+associations:
+  - term:
+      id: GO:0006119
+      label: oxidative phosphorylation
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:30837223
+        reference_title: Retrodifferentiation of Human Tumor Hepatocytes to Stem Cells Leads to Metabolic
+          Reprogramming and Chemoresistance.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          Table S3 reports signed fold changes of −3.45 for COX6B1, −2.41 for NDUFB4 and −3.31 for UQCRFS1.
+          Figure 3F independently measures lower ATP content and pyruvate consumption in spheres.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.00142453
+      p_adjust: 1.0
+      overlap: 3
+      query_size: 40
+      target_size: 108
+      overlap_genes: [COX6B1, NDUFB4, UQCRFS1]
+    curator_note: >-
+      COX6B1, NDUFB4 and UQCRFS1 encode components of three respiratory complexes. Their lower expression
+      accompanies the loss of mitochondrial energy production reported in spheres. PDK4 is absent from this
+      lower arm.
+  - term:
+      id: GO:0006635
+      label: fatty acid beta-oxidation
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:30837223
+        reference_title: Retrodifferentiation of Human Tumor Hepatocytes to Stem Cells Leads to Metabolic
+          Reprogramming and Chemoresistance.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          Table S3 records ACADL at −11.24 and ECI1 at −3.47. The lipid staining in Figure 3E does not measure
+          beta-oxidation flux.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.005338505
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 40
+      target_size: 53
+      overlap_genes: [ACADL, ECI1]
+    curator_note: >-
+      ACADL and ECI1 carry fatty acid beta-oxidation. Their lower transcript levels indicate reduced expression
+      of oxidation machinery. The study measured lipid accumulation separately.
+  - term:
+      id: GO:0006805
+      label: xenobiotic metabolic process
+    aspect: biological_process
+    category: supporting_process
+    confidence: low
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:30837223
+        reference_title: Retrodifferentiation of Human Tumor Hepatocytes to Stem Cells Leads to Metabolic
+          Reprogramming and Chemoresistance.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          Table S3 lists lower CYP4B1 and FMO3 in spheres. It provides expression measurements without a xenobiotic
+          turnover assay.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.2422145
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 40
+      target_size: 134
+      overlap_genes: [CYP4B1]
+    curator_note: >-
+      CYP4B1 is the sole GOA carrier of xenobiotic metabolism in this arm. FMO3 also falls in the signed list.
+      This is a restricted indication of diminished metabolic specialization.
+published_analyses:
+  - reference: PMID:30837223
+    reference_title: Retrodifferentiation of Human Tumor Hepatocytes to Stem Cells Leads to Metabolic Reprogramming
+      and Chemoresistance.
+    analysis_role: original
+    method: Compare expression in HepaRG spheres grown in suspension with day-ten differentiating HepaRG by
+      t-test, filtering at an absolute fold difference above two.
+    correction: Bonferroni family-wise error correction
+    significance_threshold: 0.03
+    membership_size: 50
+    membership_note: Table S3 has 50 lower rows. Of 42 released names, 34 match the signed symbols directly
+      and 5 match through HGNC identifiers or aliases. 3 released names remain unassigned to individual table
+      rows.
+    data_url: https://doi.org/10.1158/0008-5472.22423950.v1
+    summary: The authors used different thresholds for spheres and sorted cells. MSigDB supplies each signed
+      arm separately.
+  - reference: PMID:30837223
+    reference_title: Retrodifferentiation of Human Tumor Hepatocytes to Stem Cells Leads to Metabolic Reprogramming
+      and Chemoresistance.
+    analysis_role: original
+    tool: Ingenuity Pathway Analysis
+    method: Analyze networks and upstream regulators in the combined higher and lower expression profile.
+    membership_note: Figure 3A analyzes the comparison across both directions. The analysis did not test the
+      released arm separately.
+    data_url: https://doi.org/10.1158/0008-5472.CAN-18-2110
+    summary: The authors report ERK and PI3K/AKT networks and identify TGF-beta and TNF-alpha as upstream
+      regulators.
+  - reference: PMID:30837223
+    reference_title: Retrodifferentiation of Human Tumor Hepatocytes to Stem Cells Leads to Metabolic Reprogramming
+      and Chemoresistance.
+    analysis_role: original
+    tool: GSEA
+    method: Compare expression profiles against the MSigDB C2 collection with 1,000 permutations.
+    annotation_source: MSigDB C2
+    membership_note: Figure 2B uses the expression contrast with day-ten cells as input. The published results
+      describe the profile across both directions.
+    data_url: https://doi.org/10.1158/0008-5472.CAN-18-2110
+    summary: Positive enrichment in the three Figure 2B panels for this contrast. All three show P < 0.001.
+    reported_terms:
+      - reported_label: LIM_MAMMARY_STEM_CELL_UP
+        authors_stance: highlighted
+        significant: true
+        note: Normalized enrichment score 1.66.
+      - reported_label: LIAO_METASTASIS
+        authors_stance: highlighted
+        significant: true
+        note: Normalized enrichment score 1.48.
+      - reported_label: CAIRO_HEPATOBLASTOMA_UP
+        authors_stance: highlighted
+        significant: true
+        note: Normalized enrichment score 1.54.
+  - reference: PMID:30837223
+    reference_title: Retrodifferentiation of Human Tumor Hepatocytes to Stem Cells Leads to Metabolic Reprogramming
+      and Chemoresistance.
+    analysis_role: original
+    tool: GSEA
+    method: Analyze the wider shared sphere and side-population profile against MSigDB C2.
+    annotation_source: MSigDB C2
+    membership_size: 788
+    membership_note: Figure 3B uses 788 common genes selected at P < 0.05 and fold difference > 2. This is
+      a different input from each signed Table S3 arm.
+    data_url: https://doi.org/10.1158/0008-5472.22423959.v1
+    summary: Table S6 lists shared signatures with NES > 1.3 and P < 0.005.
+    reported_terms:
+      - reported_label: LIM_MAMMARY_STEM_CELL_UP
+        authors_stance: reported
+      - reported_label: PECE_MAMMARY_STEM_CELL_UP
+        authors_stance: reported
+      - reported_label: LIAO_METASTASIS
+        authors_stance: reported
+  - reference: DOI:10.1101/2025.10.07.680707
+    reference_title: 'Functional Group Composition: The Blueprint for Protein Interactions'
+    analysis_role: reanalysis
+    tool: ToppGene
+    method: Test functional overlaps in a cluster of compositionally similar human protein segments.
+    membership_size: 42
+    membership_note: The coexpression row uses 42 signature members and 65 cluster query genes.
+    data_url: https://comproteome.katonalab.eu/htm/clust/cluster_10111.htm
+    summary: Cluster 10111 overlaps the sphere DN signature through FMO3, KCNB1 and PDE4DIP.
+    reported_terms:
+      - reported_label: FEKIR_HEPARG_SPHERE_VS_HEPARG_DN
+        authors_stance: reported
+        p_value: 0.000156
+  - reference: PMID:30837223
+    reference_title: Retrodifferentiation of Human Tumor Hepatocytes to Stem Cells Leads to Metabolic Reprogramming
+      and Chemoresistance.
+    analysis_role: original
+    tool: GSEA
+    method: Compare the full expression profile with liver cancer subclass signatures.
+    membership_note: Figure 2D analyzes the ranked contrast with day-ten cells, spanning both directions.
+    data_url: https://doi.org/10.1158/0008-5472.CAN-18-2110
+    summary: The stem subclass score was 2.54 and the periportal subclass score was −2.82. The authors report
+      P < 0.001 for both.
+    reported_terms:
+      - reported_label: DESERT_LIVER_CANCER_SUBCLASS_STEM
+        authors_stance: highlighted
+        significant: true
+      - reported_label: DESERT_LIVER_CANCER_SUBCLASS_PP
+        authors_stance: highlighted
+        significant: true
+series: SERIES:FEKIR_HEPARG_SPHERE_VS_HEPARG
+series_role: down
