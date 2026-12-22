@@ -1,0 +1,169 @@
+gene_set_id: MSIGDB:GRADE_COLON_AND_RECTAL_CANCER_DN
+gene_set_name: GRADE_COLON_AND_RECTAL_CANCER_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 102
+description: >-
+  Grade et al. compared primary tumors with normal mucosa separately in colon and rectum. Supplementary
+  Table 5 selected transcripts deregulated at both sites. This arm is lower in both colon and rectal tumors.
+  Its 104 source entries map to 102 distinct current human genes. The measurements are from bulk tissue.
+series: SERIES:GRADE_COLON_AND_RECTAL_CANCER
+series_role: lower_at_both_sites
+contexts:
+  - term:
+      id: MONDO:0005575
+      label: colorectal cancer
+    context_type: disease
+    role_note: Primary colorectal carcinomas and normal mucosa were profiled.
+  - term:
+      id: UBERON:0001155
+      label: colon
+    context_type: anatomical_structure
+    role_note: The colon ratio compares mean tumor and mean normal colon mucosa expression.
+  - term:
+      id: UBERON:0001052
+      label: rectum
+    context_type: anatomical_structure
+    role_note: The rectal ratio uses the previously profiled rectal tumors and normal rectal mucosa.
+associations:
+  - term:
+      id: GO:0009101
+      label: glycoprotein biosynthetic process
+    aspect: biological_process
+    category: core_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      B3GALNT1, FKRP and ST6GALNAC6 contribute glycan-modifying enzymes. CHST15, CHST8 and UGDH broaden
+      the pattern to sulfation and sugar-donor metabolism. This is a shared reduction in glycan-related
+      transcripts, with the contributing tissue compartments unresolved.
+    evidence:
+      - reference: PMID:17210682
+        reference_title: Gene expression profiling reveals a massive, aneuploidy-dependent transcriptional
+          deregulation and distinct differences between lymph node-negative and lymph node-positive colon
+          carcinomas.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Supplementary Table 5 gives these mean tumor-to-mucosa ratios, with colon first and rectum second:
+          B3GALNT1 0.523/0.349, CHST15 0.574/0.652, UGDH 0.326/0.332.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.002300703
+      p_adjust: 1.0
+      overlap: 6
+      query_size: 98
+      target_size: 266
+      overlap_genes: [B3GALNT1, CHST15, CHST8, FKRP, ST6GALNAC6, UGDH]
+  - term:
+      id: GO:0006029
+      label: proteoglycan metabolic process
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      CHST15, CHST8 and UGDH overlap the broader glycoprotein term. GPC1 adds a cell-surface proteoglycan.
+      These changes do not specify a particular extracellular glycan structure.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.001778121
+      p_adjust: 1.0
+      overlap: 4
+      query_size: 98
+      target_size: 102
+      overlap_genes: [CHST15, CHST8, GPC1, UGDH]
+  - term:
+      id: GO:0050900
+      label: leukocyte migration
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: low
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      CX3CR1 and JAM3 provide limited support for leukocyte trafficking. Bulk carcinoma and mucosa can
+      differ in leukocyte and vascular content, and the study did not measure migration.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.2771745
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 98
+      target_size: 205
+      overlap_genes: [CX3CR1, JAM3]
+  - term:
+      id: GO:0048069
+      label: eye pigmentation
+    aspect: biological_process
+    category: false_association
+    confidence: high
+    specificity: lineage_shared
+    seed_source: enrichment_recovered
+    recovery_status: false_association
+    artifact_cause: wrong_biology
+    curator_note: >-
+      MITF and TYRP1 generate an eye-pigmentation overlap. The overlap does not survive Bonferroni correction,
+      and the colorectal experiment gives no evidence for an ocular phenotype.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.0008874686
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 98
+      target_size: 9
+      overlap_genes: [MITF, TYRP1]
+published_analyses:
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 101
+    membership_note: The worksheet reports 101 tested genes for this 102-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Up, tests the higher direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: GRADE_COLON_AND_RECTAL_CANCER_DN
+        authors_stance: reported
+        p_value: 0.44104
+        p_adjust: 0.75291
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 101
+    membership_note: The worksheet reports 101 tested genes for this 102-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Dn, tests the lower direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: GRADE_COLON_AND_RECTAL_CANCER_DN
+        authors_stance: reported
+        p_value: 0.55897
+        p_adjust: 1
