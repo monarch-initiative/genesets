@@ -1,0 +1,162 @@
+gene_set_id: MSIGDB:GRAHAM_CML_DIVIDING_VS_NORMAL_DIVIDING_DN
+gene_set_name: GRAHAM_CML_DIVIDING_VS_NORMAL_DIVIDING_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 10
+description: >-
+  Graham et al. profiled circulating CD34-positive cells after overnight cytokine exposure and sorting
+  by cell-cycle state. This comparison holds the dividing fraction constant. The 10 released genes map
+  to probes reported at more than threefold higher expression in healthy donors in Supplementary Table
+  5, relative to the other donor group.
+series: SERIES:GRAHAM_CML_DIVIDING_VS_NORMAL_DIVIDING
+series_role: dividing_normal_higher
+contexts:
+  - term:
+      id: MONDO:0011996
+      label: chronic myeloid leukemia
+    context_type: disease
+    role_note: Five untreated chronic-phase CML donors provided the disease samples.
+  - term:
+      id: UBERON:0000178
+      label: blood
+    context_type: anatomical_structure
+    role_note: Both groups provided peripheral blood. The three healthy donors had received G-CSF for
+      mobilization.
+associations:
+  - term:
+      id: GO:0042613
+      label: MHC class II protein complex
+    aspect: cellular_component
+    category: core_component
+    confidence: high
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      HLA-DQA1 and HLA-DQB1 encode complementary chains of HLA-DQ. Five source probes resolve to these
+      two loci. The higher expression in normal dividing cells agrees with the authors’ independent result
+      for antigen presentation.
+    evidence:
+      - reference: PMID:17717066
+        reference_title: Transcriptional analysis of quiescent and proliferating CD34+ human hemopoietic
+          cells from normal and chronic myeloid leukemia sources.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          In the dividing CD34-positive fractions, the authors report lower expression of antigen-presentation
+          and processing genes in CML. The current released set identifies the HLA-DQ alpha and beta chains.
+          The Results subsection comparing CML and normal CD34-positive cells identifies antigen presentation
+          among the groups lower in dividing CML cells.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 3.23499e-05
+      p_adjust: 0.6788303
+      overlap: 2
+      query_size: 10
+      target_size: 17
+      overlap_genes: [HLA-DQA1, HLA-DQB1]
+  - term:
+      id: GO:0019886
+      label: antigen processing and presentation of exogenous peptide antigen via MHC class II
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      The same two HLA-DQ chains account for this process annotation. Their transcripts support class
+      II expression in the normal-higher arm. The experiment did not establish antigen uptake, peptide
+      loading or presentation to T cells.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 8.326214e-05
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 10
+      target_size: 27
+      overlap_genes: [HLA-DQA1, HLA-DQB1]
+  - term:
+      id: GO:0005764
+      label: lysosome
+    aspect: cellular_component
+    category: supporting_process
+    confidence: low
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      HLA-DQA1 and HLA-DQB1 overlap the class II component. GZMB and CRHBP also carry lysosome annotations.
+      These transcripts contribute a compartmental signal with several possible cell sources in the sorted
+      fraction.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.0005311832
+      p_adjust: 1.0
+      overlap: 4
+      query_size: 10
+      target_size: 816
+      overlap_genes: [CRHBP, GZMB, HLA-DQA1, HLA-DQB1]
+published_analyses:
+  - reference: PMID:17717066
+    reference_title: Transcriptional analysis of quiescent and proliferating CD34+ human hemopoietic cells
+      from normal and chronic myeloid leukemia sources.
+    analysis_role: original
+    tool: iterative group analysis (iGA)
+    method: Gene Ontology groups were tested on a rank-products analysis of array probes. GeneSpring fold
+      ratios were used separately to select the released probes.
+    annotation_source: Gene Ontology
+    membership_note: The array-wide iGA comparison and the threefold GeneSpring subset use different inputs.
+      The paper describes four genes higher and twelve lower in dividing CML cells. MSigDB maps 14 higher-arm
+      probes to 14 genes and 13 lower-arm probes to 10 genes. The original signed spreadsheet was unavailable
+      for independent probe-level reconciliation.
+    summary: In the CML-lower direction, the authors identify antigen presentation and processing as the
+      most significantly changed class in dividing cells.
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 10
+    membership_note: The worksheet reports 10 tested genes for this 10-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Up, tests the higher direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: GRAHAM_CML_DIVIDING_VS_NORMAL_DIVIDING_DN
+        authors_stance: reported
+        p_value: 0.0068
+        p_adjust: 0.05762
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 10
+    membership_note: The worksheet reports 10 tested genes for this 10-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Dn, tests the lower direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: GRAHAM_CML_DIVIDING_VS_NORMAL_DIVIDING_DN
+        authors_stance: reported
+        p_value: 0.9932
+        p_adjust: 1
