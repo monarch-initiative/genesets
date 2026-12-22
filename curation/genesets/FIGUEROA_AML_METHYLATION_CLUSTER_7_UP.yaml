@@ -9,22 +9,22 @@ direction: UP
 n_genes: 118
 description: >-
   Figueroa et al. examined DNA methylation in blasts from 344 newly diagnosed acute myeloid leukemia patients
-  and CD34-positive marrow cells from eight healthy donors. In cluster 7 (31 patients), one of the epigenetically
-  defined groups without a defining recurrent lesion, this arm contains loci with higher methylation than
-  the healthy progenitor controls. The HELP assay measured genomic fragments. The arm direction describes
+  and CD34-positive marrow cells from eight healthy donors. Table 2 assigns 31 patients to cluster 7. The authors found no recurrent feature that
+  explained this cluster in their cohort. This arm comprises loci with higher methylation than in the
+  healthy progenitor controls. The HELP assay measured genomic fragments. The arm direction describes
   methylation rather than transcript abundance. Table S3 lists 119 distinct HELP fragments and 169 distinct
   nonempty accessions in this direction. All these accessions match MSigDB, which maps them to 118 released
   genes. The benchmark query adds LOC375196, MOCOS, NELL2 and omits ENSG00000269210 (120 symbols).
 associations:
   - term:
-      id: GO:0006304
-      label: DNA modification
-    aspect: biological_process
+      id: GO:0003886
+      label: DNA (cytosine-5-)-methyltransferase activity
+    aspect: molecular_function
     category: core_process
     confidence: medium
     specificity: broadly_expressed
     seed_source: curator_added
-    recovery_status: annotation_supported
+    recovery_status: membership_gap
     insight: confirmatory
     evidence:
       - reference: PMID:20060365
@@ -33,29 +33,19 @@ associations:
         supports: SUPPORT
         evidence_source: HUMAN_CLINICAL
         explanation: >-
-          Figure 2 compares DNA methylation measured by HELP in blasts with methylation in normal CD34-positive
-          marrow cells. Table S3 lists the hypermethylated genomic fragments in cluster 7. This evidence supports
-          the methylation contrast measured by the assay.
-    enrichment_stats:
-      method: fisher
-      p_adjust_method: bonferroni
-      p_value: 0.1471197
-      p_adjust: 1.0
-      overlap: 1
-      query_size: 114
-      target_size: 27
-      overlap_genes: [EXOSC3]
+          Table 2 gives the cluster 7 count and clinical characteristics. Figure 2 shows the contrast
+          with normal CD34-positive marrow, and Table S3 lists the hypermethylated HELP fragments.
     curator_note: >-
-      DNA modification is core because the defining measurement is methylation at these loci. EXOSC3
-      carries an experimental annotation to DNA deamination (GO:0045006), a child of DNA modification.
-      This supplies the single overlap for the broad parent term. DNA deamination and cytosine methylation
-      are different modifications, and the assay does not implicate EXOSC3 in methylating these loci.
+      The assay measured CpG methylation at these loci. DNMT3A is absent, and no released gene
+      carries the cytosine methyltransferase activity that produces this mark. EXOSC3 maps to
+      hypermethylated fragment MSPI0406S00460689. Its DNA deamination annotation (GO:0045006) accounts
+      for its overlap with DNA modification (GO:0006304).
   - term:
       id: GO:0030099
       label: myeloid cell differentiation
     aspect: biological_process
     category: supporting_process
-    confidence: medium
+    confidence: low
     specificity: broadly_expressed
     seed_source: curator_added
     recovery_status: annotation_supported
@@ -68,8 +58,8 @@ associations:
         evidence_source: HUMAN_CLINICAL
         explanation: >-
           Table S3, cluster 7, lists FARP2 (MSPI0406S00161233, NM_014808), GP9 (MSPI0406S00196163, NM_000174),
-          IL11RA (MSPI0406S00459077, NM_147162) in the hypermethylated group compared with normal CD34-positive
-          marrow cells.
+          IL11RA (MSPI0406S00459077, NM_147162) and TLR2 (MSPI0406S00247456, NM_003264) in the hypermethylated
+          group compared with normal CD34-positive marrow cells.
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
@@ -80,18 +70,17 @@ associations:
       target_size: 224
       overlap_genes: [FARP2, GP9, IL11RA, TLR2]
     curator_note: >-
-      FARP2, GP9, IL11RA map to the signed fragment list. The targets include a platelet glycoprotein locus
-      and a cytokine receptor locus with myeloid differentiation annotations.
+      FARP2, GP9, IL11RA and TLR2 account for the four annotated genes among 114 tested. The study
+      measured methylation at these loci. It did not test their effects on myeloid differentiation.
   - term:
       id: GO:0006325
       label: chromatin organization
     aspect: biological_process
-    category: supporting_process
-    confidence: medium
+    category: marker_driven_plausible
+    confidence: low
     specificity: broadly_expressed
     seed_source: curator_added
     recovery_status: annotation_supported
-    insight: confirmatory
     evidence:
       - reference: PMID:20060365
         reference_title: DNA methylation signatures identify biologically distinct subtypes in acute myeloid
@@ -100,8 +89,8 @@ associations:
         evidence_source: HUMAN_CLINICAL
         explanation: >-
           Table S3, cluster 7, lists KDM5B (MSPI0406S00069595, NM_006618), MORF4L1 (MSPI0406S00722613, NM_006791),
-          TADA2B (MSPI0406S00220627, NM_152293) in the hypermethylated group compared with normal CD34-positive
-          marrow cells.
+          MOS (MSPI0406S00429517, NM_005372), SPHK2 (MSPI0406S00900558, AF245447) and TADA2B
+          (MSPI0406S00220627, NM_152293) in the hypermethylated group compared with normal CD34-positive marrow.
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
@@ -112,8 +101,9 @@ associations:
       target_size: 779
       overlap_genes: [KDM5B, MORF4L1, MOS, SPHK2, TADA2B]
     curator_note: >-
-      KDM5B, MORF4L1, TADA2B map to the signed fragment list. A demethylase and chromatin-associated complex
-      subunits place multiple epigenetic regulators among the affected loci.
+      KDM5B, MORF4L1, MOS, SPHK2 and TADA2B account for five overlaps, close to the 4.6 expected
+      in the background. The signed fragments locate the methylation differences. They provide no
+      functional measurement of chromatin organization.
 published_analyses:
   - reference: PMID:20060365
     reference_title: DNA methylation signatures identify biologically distinct subtypes in acute myeloid leukemia.
@@ -126,12 +116,11 @@ published_analyses:
     membership_note: >-
       Table S3 lists 119 distinct HELP fragments and 169 distinct nonempty accessions in this direction. All
       these accessions match MSigDB, which maps them to 118 released genes. The benchmark query adds LOC375196,
-      MOCOS, NELL2 and omits ENSG00000269210 (120 symbols).
+      MOCOS, NELL2 and omits ENSG00000269210 (120 symbols). DHRS12, FAM131A, GSN-AS1, LOC375196, PRR18
+      and SLX4IP fall outside the all-GOA background, leaving 114 tested symbols.
     data_url: https://ars.els-cdn.com/content/image/1-s2.0-S1535610809004206-mmc3.xls
     summary: >-
       Table S3 identifies the hypermethylated loci in cluster 7. Figure 2 displays the cluster-specific methylation
       contrasts. Figure 4 additionally analyzes expression networks and combined expression and methylation
       pathways in the epigenetically defined clusters. Those results combine information beyond this single
       signed list.
-series: SERIES:FIGUEROA_AML_METHYLATION_CLUSTER_7
-series_role: hypermethylated
