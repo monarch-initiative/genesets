@@ -11,34 +11,13 @@ description: >-
   Fong et al. compared RNA profiles of 48 human left ventricles in each of the highest and lowest OPA1 expression
   quintiles. Both groups were selected from 246 donors in the ventilator category to reduce confounding by
   cause of death. Signed expression changes were intersected with two feature selection methods. This arm
-  has lower transcript abundance in the high-OPA1 group. The paired signatures come from GTEx tissue. Mouse
-  pressure-overload experiments in the same paper address a separate causal question. All 31 source Ensembl
+  has lower transcript abundance in the high-OPA1 group. The paired signatures come from GTEx tissue. OPA1 defines
+  the groups and is absent from the released signature. No member carries a mitochondrial fusion
+  annotation. Mouse pressure-overload experiments in the same paper address a separate causal question. All 31 source Ensembl
   IDs match the signed Supplementary Material 2 overlap column. These map to 19 released symbols. MyGeneSet
   adds LOC101927164, LOC101928525. MyGeneSet omits ENSG00000226706, ENSG00000237101. 10 of 19 benchmark query
   symbols enter the GOA background.
 associations:
-  - term:
-      id: GO:0008053
-      label: mitochondrial fusion
-    aspect: biological_process
-    category: core_process
-    confidence: medium
-    specificity: broadly_expressed
-    seed_source: curator_added
-    recovery_status: membership_gap
-    insight: confirmatory
-    evidence:
-      - reference: PMID:41366320
-        reference_title: Integrated bioinformatic and in vivo analysis confirms the cardioprotective role
-          of OPA1.
-        supports: SUPPORT
-        evidence_source: HUMAN_CLINICAL
-        explanation: >-
-          The Overlapping Genes sheet of Supplementary Material 2 retains GNLY (ENSG00000115523, log2 fold
-          change -2.15), SAP25 (ENSG00000205307, log2 fold change -1.89) after both feature-selection filters.
-    curator_note: >-
-      GNLY and SAP25 occur in the released signature. OPA1 is absent from the released list. Its expression
-      defines the comparison. The short lower arm contains no annotated mitochondrial fusion carrier.
   - term:
       id: GO:0006955
       label: immune response
@@ -67,14 +46,15 @@ associations:
       target_size: 1378
       overlap_genes: [GNLY, NPFF]
     curator_note: >-
-      GNLY and NPFF occur in the released signature. Two immune-associated transcripts contribute to this
-      short tissue list. The assay cannot distinguish immune-cell abundance from changes in expression per
-      cell.
+      GNLY and NPFF account for the entire immune-response overlap among the ten tested genes.
+      Their lower transcript abundance provides limited marker evidence. Bulk ventricular RNA cannot
+      distinguish differences in cell composition from differences in expression within cells.
   - term:
       id: GO:0006355
       label: regulation of DNA-templated transcription
     aspect: biological_process
-    category: marker_driven_plausible
+    category: nonspecific
+    artifact_cause: overly_general_term
     confidence: low
     specificity: broadly_expressed
     seed_source: curator_added
@@ -98,8 +78,9 @@ associations:
       target_size: 3207
       overlap_genes: [SAP25, ZGLP1]
     curator_note: >-
-      SAP25 and ZGLP1 occur in the released signature. These nuclear regulators provide a limited transcriptional
-      annotation. A coherent downstream regulatory program was not demonstrated.
+      SAP25 and ZGLP1 account for two of ten tested genes, close to the 1.65 expected from the background.
+      The broad term describes their annotations but provides little information about this ventricular
+      expression contrast.
 published_analyses:
   - reference: PMID:41366320
     reference_title: Integrated bioinformatic and in vivo analysis confirms the cardioprotective role of OPA1.
