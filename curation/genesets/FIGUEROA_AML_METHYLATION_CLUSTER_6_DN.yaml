@@ -1,0 +1,123 @@
+gene_set_id: MSIGDB:FIGUEROA_AML_METHYLATION_CLUSTER_6_DN
+gene_set_name: FIGUEROA_AML_METHYLATION_CLUSTER_6_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 37
+description: >-
+  Figueroa et al. examined DNA methylation in blasts from 344 newly diagnosed acute myeloid leukemia patients
+  and CD34-positive marrow cells from eight healthy donors. In cluster 6 (8 patients), the cluster associated
+  with t(15;17), this arm contains loci with lower methylation than the healthy progenitor controls. The HELP
+  assay measured genomic fragments. The arm direction describes methylation rather than transcript abundance.
+  Table S3 lists 45 distinct HELP fragments and 45 distinct nonempty accessions in this direction. All these
+  accessions match MSigDB, which maps them to 37 released genes. The benchmark query adds DEFA1A3, KRTAP5-3
+  (39 symbols).
+associations:
+  - term:
+      id: GO:0003886
+      label: DNA (cytosine-5-)-methyltransferase activity
+    aspect: molecular_function
+    category: core_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: membership_gap
+    insight: confirmatory
+    evidence:
+      - reference: PMID:20060365
+        reference_title: DNA methylation signatures identify biologically distinct subtypes in acute myeloid
+          leukemia.
+        supports: SUPPORT
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Figure 2 compares DNA methylation measured by HELP in blasts with methylation in normal CD34-positive
+          marrow cells. Table S3 lists the hypomethylated genomic fragments in cluster 6. This evidence supports
+          the methylation contrast measured by the assay.
+    curator_note: >-
+      HELP measured the CpG methylation state of these loci. Cytosine methyltransferases produce the assayed
+      mark. DNMT3A is absent, and none of the released genes is annotated to this activity.
+  - term:
+      id: GO:0042101
+      label: T cell receptor complex
+    aspect: cellular_component
+    category: marker_driven_plausible
+    confidence: low
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    evidence:
+      - reference: PMID:20060365
+        reference_title: DNA methylation signatures identify biologically distinct subtypes in acute myeloid
+          leukemia.
+        supports: SUPPORT
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Table S3, cluster 6, lists CD3D (MSPI0406S00588766, NM_000732), CD3G (MSPI0406S00588766, NM_000073)
+          in the hypomethylated group compared with normal CD34-positive marrow cells.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.0009425598
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 34
+      target_size: 26
+      overlap_genes: [CD3D, CD3G]
+    curator_note: >-
+      CD3D and CD3G both carry the receptor-complex annotation. Their two gene symbols trace to one
+      hypomethylated HELP fragment, MSPI0406S00588766. This single measurement gives limited evidence
+      about the receptor and cannot establish T cell identity.
+  - term:
+      id: GO:0006355
+      label: regulation of DNA-templated transcription
+    aspect: biological_process
+    category: supporting_process
+    confidence: low
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:20060365
+        reference_title: DNA methylation signatures identify biologically distinct subtypes in acute myeloid
+          leukemia.
+        supports: SUPPORT
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Table S3, cluster 6, lists ASXL3 (MSPI0406S00845698, AI202664), GBX2 (MSPI0406S00156924, NM_001485),
+          POU4F2 (MSPI0406S00245845, NM_004575) in the hypomethylated group compared with normal CD34-positive
+          marrow cells.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.6827832
+      p_adjust: 1.0
+      overlap: 5
+      query_size: 34
+      target_size: 3207
+      overlap_genes: [ASXL3, CTDP1, GBX2, POU4F2, ZNF862]
+    curator_note: >-
+      ASXL3, CTDP1, GBX2, POU4F2 and ZNF862 account for the five annotated genes among 34 tested.
+      The background predicts 5.6. This is a description of the affected loci, with little evidence
+      that transcriptional regulation distinguishes this arm.
+published_analyses:
+  - reference: PMID:20060365
+    reference_title: DNA methylation signatures identify biologically distinct subtypes in acute myeloid leukemia.
+    analysis_role: original
+    method: >-
+      Profile DNA methylation using HELP microarrays, cluster the AML samples, and use ANOVA with Benjamini-Hochberg
+      correction and Dunnett comparisons against the healthy CD34-positive controls. Retain absolute log2
+      ratio differences above two and adjusted P below 0.05.
+    membership_size: 45
+    membership_note: >-
+      Table S3 lists 45 distinct HELP fragments and 45 distinct nonempty accessions in this direction. All
+      these accessions match MSigDB, which maps them to 37 released genes. The benchmark query adds DEFA1A3,
+      KRTAP5-3 (39 symbols). DEFA1A3, DEFA1B, LINC00242, TUSC1 and ZNF663P fall outside the
+      all-GOA background, leaving 34 symbols for the Fisher test.
+    data_url: https://ars.els-cdn.com/content/image/1-s2.0-S1535610809004206-mmc3.xls
+    summary: >-
+      Table S3 identifies the hypomethylated loci in cluster 6. Figure 2 displays the cluster-specific methylation
+      contrasts. Table 2 reports the clinical and cytogenetic composition of the cluster.
