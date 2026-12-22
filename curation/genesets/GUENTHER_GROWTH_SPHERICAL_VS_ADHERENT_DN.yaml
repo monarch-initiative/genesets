@@ -8,10 +8,11 @@ taxon:
 direction: DN
 n_genes: 25
 description: >-
-  Günther et al. separated nine glioblastoma-derived stem-like cell lines into two expression groups.
-  This arm is higher in the five semiadherent or adherent lines (cluster 2). All 50 source probes agree
-  in sign with a line-weighted comparison of the 17 GSE8049 arrays. They map to 25 current genes. Growth
-  pattern and gene expression were properties of the lines, rather than a randomized perturbation.
+  Günther et al. (PMID:18037961, Figure 2) grouped nine glioblastoma-derived stem-like lines by expression.
+  Cluster 2 contains the five semiadherent or adherent lines. In GEO:GSE8049, averaging passage replicates
+  within each line and then weighting the lines equally reproduces the higher expression of all 50 source
+  probes in cluster 2. The 17 arrays cover all nine lines, with one array for GS-6. The released probes
+  map to 25 human genes.
 series: SERIES:GUENTHER_GROWTH_SPHERICAL_VS_ADHERENT
 series_role: adherent_higher
 contexts:
@@ -36,9 +37,8 @@ associations:
       semiadherent or adherent phenotype is supported by the line-level expression difference. It does
       not assign causality to any one marker.
     evidence:
-      - reference: PMID:18037961
-        reference_title: Glioblastoma-derived stem cell-enriched cultures form distinct subgroups according
-          to molecular and phenotypic criteria.
+      - reference: GEO:GSE8049
+        reference_title: Expression analyses of glioblastoma derived neurosphere cultures
         supports: NEUTRAL
         evidence_source: IN_VITRO
         explanation: >-
@@ -65,18 +65,28 @@ associations:
     recovery_status: annotation_supported
     insight: confirmatory
     curator_note: >-
-      COL18A1 and TGFB2 are the two annotated carriers, and FN1 is a released matrix member. The broader
-      ECM enrichment reported for cluster 2 used many additional transcripts outside this selected list.
+      COL18A1 and TGFB2 are the two process carriers. FN1 is a released DN member with matrix component
+      and structural-function annotations. In the human GOA release used here (2026-08-05), none of its
+      annotations reaches extracellular matrix organization through the is_a or part_of relations used
+      for scoring. The broader KEGG result in the paper describes the original cluster 2 list.
     evidence:
+      - reference: GEO:GSE8049
+        reference_title: Expression analyses of glioblastoma derived neurosphere cultures
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          Mean log2 expression differences (spherical minus semiadherent or adherent lines) were −4.04
+          for COL18A1 (209081_s_at) and −2.07 for TGFB2 (209909_s_at). The four released FN1 probes also
+          had lower expression in spherical lines: 210495_x_at (−5.27), 211719_x_at (−5.28), 212464_s_at
+          (−5.53) and 216442_x_at (−5.30). These are curator calculations from the deposited arrays.
       - reference: PMID:18037961
         reference_title: Glioblastoma-derived stem cell-enriched cultures form distinct subgroups according
           to molecular and phenotypic criteria.
         supports: NEUTRAL
         evidence_source: IN_VITRO
         explanation: >-
-          In a curator calculation from GSE8049, the mean expression differences between spherical and
-          adherent or semiadherent lines were as follows, on the deposited log2 scale: COL18A1 (209081_s_at,
-          -4.04), TGFB2 (209909_s_at, -2.07).
+          Figure 2 defines cluster 2 from the semiadherent and adherent lines. The KEGG ECM-receptor interaction
+          result was calculated on the full cluster 2 transcript list.
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
