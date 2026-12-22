@@ -10,8 +10,9 @@ n_genes: 12
 description: >-
   Lower expression in primary uveal melanomas with low aneuploidy relative to tumors with high aneuploidy.
   Thus the 12 Figure 5A DN genes are higher in the more aneuploid tumors. All 12 released symbols occur in
-  the benchmark query and its GOA background. Membrane proteins account for most of this small arm. The study
-  did not perturb these genes to test their effects on chromosome number.
+  the benchmark query and its GOA background. Membrane proteins account for most of this small arm. FZD9 is
+  its only annotated cell-cycle regulator. PTEN and the other cell-cycle carriers from the paired UP list
+  are absent here. The study did not perturb these genes to test their effects on chromosome number.
 associations:
   - term:
       id: GO:0005886
@@ -104,37 +105,6 @@ associations:
       FZD9, GABRB3, ANO6 and LY6E carry cell surface receptor signaling annotations. The four span distinct
       functions, and higher expression in the high-aneuploidy group supplies little evidence for activation
       of a particular pathway.
-  - term:
-      id: GO:0051726
-      label: regulation of cell cycle
-    aspect: biological_process
-    category: marker_driven_plausible
-    confidence: low
-    specificity: broadly_expressed
-    seed_source: curator_added
-    recovery_status: annotation_supported
-    evidence:
-      - reference: PMID:18172260
-        reference_title: Integrative genomic analysis of aneuploidy in uveal melanoma.
-        supports: SUPPORT
-        evidence_source: HUMAN_CLINICAL
-        explanation: >-
-          Ehlers et al. reported cell-cycle regulation in their expression signature and lower PTEN expression
-          with increasing aneuploidy. PTEN is absent from the DN arm. Figure 5A places the principal group
-          of annotated regulators in the low-aneuploidy arm.
-    enrichment_stats:
-      method: fisher
-      p_adjust_method: bonferroni
-      p_value: 0.4706759
-      p_adjust: 1.0
-      overlap: 1
-      query_size: 12
-      target_size: 1002
-      overlap_genes: [FZD9]
-    curator_note: >-
-      FZD9 is the only cell-cycle regulation carrier in these twelve genes. PTEN is absent from this arm and
-      is higher in the low-aneuploidy arm. The paper’s cell-cycle result describes the combined signature,
-      so the DN list alone gives limited support.
 published_analyses:
   - reference: PMID:18172260
     reference_title: Integrative genomic analysis of aneuploidy in uveal melanoma.
@@ -143,20 +113,21 @@ published_analyses:
       fraction of chromosome arms with copy-number variation in the 49-tumor cohort. Supplementary Table S2
       reports the study’s gene set analysis.
     annotation_source: Curated Broad Institute MSigDB gene sets
-    membership_note: Supplementary Table S2 describes the study-level comparison. Its seven scores are not
-      separate enrichment tests on the released DN gene list.
+    membership_note: Supplementary Table S2 analyzes the full tumor expression contrast. It does not test
+      the released DN list separately.
     data_url: https://doi.org/10.1158/1078-0432.22441879.v1
     correction: False discovery rate
     significance_threshold: 0.01
     n_significant: 7
     significant_unit: curated gene sets listed in Supplementary Table S2
     summary: Supplementary Table S2 reports five positive and two negative gene-set scores. Each had nominal
-      P and FDR below 0.01. CELL_CYCLE_KEGG scored 0.4327. The direction assigned to this expression arm follows
-      the Figure 5A mapping.
+      P and FDR below 0.01. The table does not identify which aneuploidy group corresponds to a positive score.
+      The score therefore has no verified phenotype assignment. MSigDB specifies the signed Figure 5A gene
+      lists independently.
     reported_terms:
       - reported_label: CELL_CYCLE_KEGG
         authors_stance: reported
         significant: true
-        note: Positive score 0.4327 in Supplementary Table S2.
+        note: Reported score +0.4327. The positive phenotype is unspecified in Table S2.
 series: SERIES:EHLERS_ANEUPLOIDY
 series_role: higher in high-aneuploidy tumors

@@ -11,14 +11,14 @@ description: >-
   Higher expression in primary uveal melanomas with low aneuploidy relative to tumors with high aneuploidy.
   Ehlers et al. measured copy-number changes across chromosome arms and identified an associated expression
   signature. The MSigDB Figure 5A source list has 41 identifiers, of which 40 map to distinct released symbols.
-  MyGeneSet adds five symbols. Of its 45 query genes, 44 are in the GOA background (RWDD2B is outside it).
+  The released arm contains cell-cycle regulators and centrosomal proteins.
 associations:
   - term:
       id: GO:0051726
       label: regulation of cell cycle
     aspect: biological_process
     category: core_process
-    confidence: high
+    confidence: medium
     specificity: broadly_expressed
     seed_source: curator_added
     recovery_status: annotation_supported
@@ -32,6 +32,8 @@ associations:
           The authors identified cell-cycle regulation as a feature of the signature and reported an inverse
           association between PTEN expression and aneuploidy (P = 0.003). The Figure 5A low-aneuploidy list
           contains PTEN and the other annotated regulators.
+        snippet: enriched for genes involved in cell cycle regulation, centrosome function, and DNA damage
+          repair.
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
@@ -50,7 +52,7 @@ associations:
       label: centrosome
     aspect: cellular_component
     category: core_component
-    confidence: high
+    confidence: medium
     specificity: broadly_expressed
     seed_source: curator_added
     recovery_status: annotation_supported
@@ -146,20 +148,23 @@ published_analyses:
       fraction of chromosome arms with copy-number variation in the 49-tumor cohort. Supplementary Table S2
       reports the study’s gene set analysis.
     annotation_source: Curated Broad Institute MSigDB gene sets
-    membership_note: Supplementary Table S2 describes the study-level comparison. Its seven scores are not
-      separate enrichment tests on the released UP gene list.
+    membership_note: Supplementary Table S2 analyzes the full tumor expression contrast. It does not test
+      the released UP list separately. For the GO benchmark, MyGeneSet adds five symbols to the 40 released
+      members. RWDD2B falls outside the background, leaving 44 query genes. Every reported GO overlap comes
+      from the 40 released members.
     data_url: https://doi.org/10.1158/1078-0432.22441879.v1
     correction: False discovery rate
     significance_threshold: 0.01
     n_significant: 7
     significant_unit: curated gene sets listed in Supplementary Table S2
     summary: Supplementary Table S2 reports five positive and two negative gene-set scores. Each had nominal
-      P and FDR below 0.01. CELL_CYCLE_KEGG scored 0.4327. The direction assigned to this expression arm follows
-      the Figure 5A mapping.
+      P and FDR below 0.01. The table does not identify which aneuploidy group corresponds to a positive score.
+      The score therefore has no verified phenotype assignment. MSigDB specifies the signed Figure 5A gene
+      lists independently.
     reported_terms:
       - reported_label: CELL_CYCLE_KEGG
         authors_stance: reported
         significant: true
-        note: Positive score 0.4327 in Supplementary Table S2.
+        note: Reported score +0.4327. The positive phenotype is unspecified in Table S2.
 series: SERIES:EHLERS_ANEUPLOIDY
 series_role: higher in low-aneuploidy tumors
