@@ -1,0 +1,143 @@
+gene_set_id: LIT:YAMAGUCHI_2026_POST_CT_SERUM_DN
+gene_set_name: YAMAGUCHI_2026_POST_CT_SERUM_DN
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+series: SERIES:YAMAGUCHI_2026_POST_CT_SERUM
+series_role: down
+n_genes: 23
+description: >-
+  Serum proteins lower after than before a clinical trunk CT examination in
+  21 emergency and critical care patients (paired samples, the second taken
+  up to 24 h after the scan), from Yamaguchi et al. (Int J Mol Sci 2026,
+  PMID:43175958, https://pmc.ncbi.nlm.nih.gov/articles/PMC13859968/).
+  MEMBERSHIP: Supplementary Table S1 and Table 1, proteins with a paired
+  Wilcoxon FDR below 0.05 and a negative mean log2 fold change: 24
+  proteins, of which one is a histone H3 protein group that cannot be
+  assigned to a single gene and is left out, giving 23.
+  DESIGN AND BACKGROUND: as for the up list, the post-CT sample was drawn
+  at an unrecorded time up to the next morning, in acutely ill patients
+  most of whom got intravenous contrast. Across all quantified proteins the
+  median log2 change is -0.085 and 255 of 428 fall, a shift consistent
+  with dilution by fluids and contrast that the analysis does not remove;
+  most of this list falls by less than 0.3 log2 units.
+  INTERPRETATION: the largest falls are not secreted serum proteins. MIF
+  and PFN1 drop from detected to undetected (log2 changes of -14.5 and
+  -8.0, inflated by a tiny pseudocount), with YWHAZ, GSN and the platelet
+  granule proteins THBS1 and PPBP also lower. Cell and platelet contents
+  released during clotting vary with how the tube was handled, and
+  fibrinogen chains (FGB, FGG) left in serum vary with clotting time. This
+  list reads as a pre-analytical difference between the two samples as
+  much as a biological one.
+contexts:
+- term:
+    id: UBERON:0001977
+    label: blood serum
+  context_type: anatomical_structure
+  role_note: Residual clinical serum, pre-CT and up to 24 h post-CT, from the same patients.
+- term:
+    id: GO:0010212
+    label: response to ionizing radiation
+  context_type: experimental_condition
+  role_note: Diagnostic trunk CT (with contrast in 19 of 21 patients); exposure is confounded with time since admission and contrast.
+associations:
+- term:
+    id: GO:0006954
+    label: inflammatory response
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: nonspecific
+  confidence: medium
+  specificity: broadly_expressed
+  recovery_status: annotation_supported
+  artifact_cause: multifunctional_gene_bias
+  curator_note: >-
+    Six of the paper's 18 inflammatory response carriers are in this list
+    (THBS1, KLKB1, IGHG1, A2M, MIF, PPBP). In current GOA five of the 23
+    carry the term, 2.6-fold over the quantified proteins (p about 0.04).
+    Pooling the two directions makes falling platelet and plasma proteins
+    look like part of the acute-phase rise.
+  evidence:
+  - reference: PMID:43175958
+    reference_title: Differences in the Circulating Serum Proteome Between Samples Collected Before and After a Clinical Computed Tomography Examination in Emergency Patients
+    supports: SUPPORT
+    evidence_source: HUMAN_CLINICAL
+    snippet: The altered proteins were significantly enriched in BP related to acute inflammatory response, acute-phase responses, inflammatory responses, and innate immunity.
+    explanation: The enrichment was run on up and down proteins together.
+- term:
+    id: GO:0006953
+    label: acute-phase response
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: false_association
+  confidence: high
+  specificity: lineage_shared
+  recovery_status: false_association
+  artifact_cause: wrong_biology
+  curator_note: >-
+    No carrier in this list in current GOA. The paper's acute-phase count
+    of 9 includes A2M, which fell here and is an acute-phase protein in
+    rats, not in people.
+- term:
+    id: GO:0072562
+    label: blood microparticle
+  seed_source: curator_added
+  aspect: cellular_component
+  category: nonspecific
+  confidence: low
+  specificity: broadly_expressed
+  recovery_status: annotation_supported
+  artifact_cause: over_annotation
+  curator_note: >-
+    Twelve carriers, 2.4-fold over the quantified proteins (p about 1e-3),
+    all from one high-throughput proteomics annotation set. It marks
+    abundant blood proteins and says nothing about a response.
+- term:
+    id: GO:0007596
+    label: blood coagulation
+  seed_source: curator_added
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  specificity: lineage_shared
+  recovery_status: annotation_supported
+  curator_note: >-
+    Four carriers (F13B, FGB, FGG, THBS1), 2.2-fold (p about 0.1). The
+    authors discuss coagulation proteins falling; in serum the residual
+    fibrinogen and platelet proteins depend on clotting conditions, so a
+    sample-handling cause is as likely as a coagulation response.
+published_analyses:
+- reference: PMID:43175958
+  reference_title: Differences in the Circulating Serum Proteome Between Samples Collected Before and After a Clinical Computed Tomography Examination in Emergency Patients
+  analysis_role: original
+  method: >-
+    Over-representation of GO biological process terms and KEGG pathways
+    for all 44 changed proteins together (41 mapped to Entrez), with the
+    328 mapped quantified proteins as background and Benjamini-Hochberg
+    correction.
+  membership_size: 41
+  membership_note: The paper tested up and down proteins together; this file holds 23 of the 24 that fell.
+  correction: FDR
+  significance_threshold: 0.05
+  data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13859968/
+  summary: >-
+    Table 2: acute inflammatory response, acute-phase response,
+    inflammatory response, cytokine production and innate immune response,
+    all at FDR 0.0238; nothing in cellular component, molecular function or
+    KEGG.
+  snippet: Of the 434 quantified proteins, 44 showed significant differences in abundance between pre- and post-CT samples, comprising 20 increased and 24 decreased proteins.
+  reported_terms:
+  - reported_label: inflammatory response
+    term:
+      id: GO:0006954
+      label: inflammatory response
+    significant: true
+    authors_stance: highlighted
+  - reported_label: acute-phase response
+    term:
+      id: GO:0006953
+      label: acute-phase response
+    significant: true
+    authors_stance: highlighted

@@ -1,0 +1,177 @@
+gene_set_id: LIT:KIM_2026_THC_VAPOR_STRIATUM_UP
+gene_set_name: KIM_2026_THC_VAPOR_STRIATUM_UP
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:10090
+  label: Mus musculus
+direction: UP
+series: SERIES:KIM_2026_THC_VAPOR_STRIATUM
+series_role: up
+n_genes: 308
+description: >-
+  Genes with at least one transcript higher in the striatum of male ICR
+  mice 24 h after one session of vaporized delta-9-tetrahydrocannabinol
+  (50 mg loaded) than after vehicle vapor (n = 5 per group), from Kim et
+  al. (Cells 2026, PMID:43176603,
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC13858066/). The hypothesis is
+  that acute vaped THC alters striatal coding and noncoding RNA networks.
+  MEMBERSHIP: Supplementary Table S2, mRNA sheet, rows marked Up: 339
+  RefSeq transcripts at a twofold change and an unadjusted t-test p below
+  0.05, collapsed to 308 gene symbols (MGI symbols updated where renamed).
+  DESIGN AND BACKGROUND: calls were made per transcript, not per gene, after
+  Salmon quantification. 305 of the 887 selected transcripts (both
+  directions) have zero counts in at least four of the five mice of one
+  group, the pattern of reads moving between isoforms, as in Mast4, whose
+  selected isoform goes from no reads to about 330. Seventy-two genes have
+  one isoform in this list and another in the down list (Camk2a, Camk2b,
+  Dlgap1 among them). There is no false discovery control over all tested
+  transcripts. GO was run in DAVID against the whole mouse genome, so
+  striatal tissue genes are enriched whatever the treatment did.
+  INTERPRETATION: synapse and neuron development terms come out at the same
+  strength in this list and in the down list, and in both the graded genes
+  and the isoform-switch genes, which points to tissue background rather
+  than to a THC response. Chromatin remodeling rests on the isoform-switch
+  genes.
+contexts:
+- term:
+    id: UBERON:0002435
+    label: striatum
+  context_type: anatomical_structure
+  role_note: Whole striatum of nine-week-old male ICR mice.
+- term:
+    id: CHEBI:66964
+    label: Delta(9)-tetrahydrocannabinol
+  context_type: chemical_perturbagen
+  role_note: One session of vapor from 50 mg THC, against vehicle vapor; tissue taken 24 h later.
+associations:
+- term:
+    id: GO:0098978
+    label: glutamatergic synapse
+  seed_source: enrichment_recovered
+  aspect: cellular_component
+  category: nonspecific
+  confidence: high
+  specificity: lineage_shared
+  recovery_status: annotation_supported
+  artifact_cause: wrong_biology
+  curator_note: >-
+    DAVID's top cellular component term for this list (FDR about 3e-25).
+    Fifty-seven carriers in current mouse GOA, 4.3-fold over the genome,
+    against 3.7-fold for the down list and 4.0-fold for the genes with no
+    isoform switching. A brain tissue signature from a genome background,
+    the same in both directions, not a THC effect.
+  evidence:
+  - reference: PMID:43176603
+    reference_title: Mouse Striatal Coding and Noncoding RNA Profiles 24 h After a Single Exposure to Vaporized Delta-9-Tetrahydrocannabinol and Characterization of THC-Responsive lncRNA NONMMUT081342.1 in Neuro2a Cells
+    supports: SUPPORT
+    evidence_source: MODEL_ORGANISM
+    snippet: Among mRNAs increased in the THC group, representative GO BP terms included chemical synaptic transmission, nervous system development, chromatin remodeling, regulation of synapse maturation, and axonogenesis
+    explanation: The authors' up terms; the synapse terms recur in the down list.
+- term:
+    id: GO:0007268
+    label: chemical synaptic transmission
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: nonspecific
+  confidence: high
+  specificity: lineage_shared
+  recovery_status: annotation_supported
+  artifact_cause: wrong_biology
+  curator_note: >-
+    The authors' top up term. Twenty-one carriers, 4.0-fold over the genome;
+    the down list has 34 carriers at 3.8-fold. The authors note it among
+    the terms shared by both lists but still read it as THC acting on
+    synapses.
+- term:
+    id: GO:0006338
+    label: chromatin remodeling
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: false_association
+  confidence: medium
+  specificity: broadly_expressed
+  recovery_status: false_association
+  artifact_cause: screen_or_assay_artifact
+  curator_note: >-
+    Twenty carriers, 2.2-fold over the genome (p about 1e-3). Among the
+    genes whose selected isoforms are graded rather than on or off, and
+    that are not also in the down list, it falls to 7 carriers (p about
+    0.2). The term is carried by isoform reassignment in long, many-isoform
+    genes.
+- term:
+    id: GO:0090128
+    label: regulation of synapse maturation
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: nonspecific
+  confidence: medium
+  specificity: lineage_shared
+  recovery_status: annotation_supported
+  artifact_cause: wrong_biology
+  curator_note: >-
+    Six carriers, about 13-fold over the genome; the down list has the
+    child term positive regulation of synapse maturation among its top
+    terms. Small, tissue-driven, and present in both directions.
+- term:
+    id: GO:0006357
+    label: regulation of transcription by RNA polymerase II
+  seed_source: curator_added
+  aspect: biological_process
+  category: nonspecific
+  confidence: medium
+  specificity: broadly_expressed
+  recovery_status: annotation_supported
+  artifact_cause: overly_general_term
+  curator_note: >-
+    Fifty-seven carriers, 1.7-fold over the genome. The down list's top
+    term family; here it is weaker but present, another sign that both
+    lists draw on the same pool of long neuronal and regulatory genes.
+published_analyses:
+- reference: PMID:43176603
+  reference_title: Mouse Striatal Coding and Noncoding RNA Profiles 24 h After a Single Exposure to Vaporized Delta-9-Tetrahydrocannabinol and Characterization of THC-Responsive lncRNA NONMMUT081342.1 in Neuro2a Cells
+  analysis_role: original
+  tool: DAVID
+  method: >-
+    Over-representation of GO biological process, cellular component and
+    molecular function terms (GOTERM DIRECT) and KEGG pathways for the up
+    transcripts' genes, whole mouse genome as background, terms kept at
+    an unadjusted EASE p below 0.05.
+  annotation_source: DAVID
+  membership_size: 339
+  membership_note: The 339 up transcripts; DAVID mapped about 301 genes. This file has the 308 gene symbols.
+  correction: none
+  significance_threshold: 0.05
+  data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13858066/
+  summary: >-
+    Supplementary Table S3: chemical synaptic transmission, nervous system
+    development, positive regulation of transcription by RNA polymerase
+    II, modulation of chemical synaptic transmission, endocytosis and
+    chromatin remodeling at the top of the biological process list;
+    glutamatergic synapse and postsynaptic density for cellular
+    component; KEGG oxytocin signaling and axon guidance.
+  snippet: A total of 887 candidate mRNAs met the screening criteria in the THC-versus-Veh comparison, including 339 upregulated and 548 downregulated mRNAs
+  reported_terms:
+  - reported_label: chemical synaptic transmission
+    term:
+      id: GO:0007268
+      label: chemical synaptic transmission
+    significant: true
+    authors_stance: highlighted
+  - reported_label: chromatin remodeling
+    term:
+      id: GO:0006338
+      label: chromatin remodeling
+    significant: true
+    authors_stance: highlighted
+  - reported_label: regulation of synapse maturation
+    term:
+      id: GO:0090128
+      label: regulation of synapse maturation
+    significant: true
+    authors_stance: highlighted
+  - reported_label: glutamatergic synapse
+    term:
+      id: GO:0098978
+      label: glutamatergic synapse
+    significant: true
+    authors_stance: reported
