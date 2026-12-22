@@ -1,0 +1,158 @@
+gene_set_id: MSIGDB:GRADE_COLON_VS_RECTAL_CANCER_UP
+gene_set_name: GRADE_COLON_VS_RECTAL_CANCER_UP
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 38
+description: >-
+  Grade et al. compared primary tumors with normal mucosa separately in colon and rectum. Supplementary
+  Table 5 selected transcripts deregulated at both sites. This arm is higher in rectal tumors and lower
+  in colon tumors, each relative to its own site’s normal mucosa. Its 38 source entries map to 38 distinct
+  current human genes. The measurements are from bulk tissue.
+series: SERIES:GRADE_COLON_VS_RECTAL_CANCER
+series_role: rectal_higher_colon_lower
+contexts:
+  - term:
+      id: MONDO:0005575
+      label: colorectal cancer
+    context_type: disease
+    role_note: Primary colorectal carcinomas and normal mucosa were profiled.
+  - term:
+      id: UBERON:0001155
+      label: colon
+    context_type: anatomical_structure
+    role_note: The colon ratio compares mean tumor and mean normal colon mucosa expression.
+  - term:
+      id: UBERON:0001052
+      label: rectum
+    context_type: anatomical_structure
+    role_note: The rectal ratio uses the previously profiled rectal tumors and normal rectal mucosa.
+associations:
+  - term:
+      id: GO:0006221
+      label: pyrimidine nucleotide biosynthetic process
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      UMPS and CTPS1 contribute distinct steps in pyrimidine nucleotide synthesis. Both have opposite
+      tumor-to-mucosa ratios across sites. Two transcripts support a metabolic component of this mixed
+      signature without establishing nucleotide flux.
+    evidence:
+      - reference: PMID:17210682
+        reference_title: Gene expression profiling reveals a massive, aneuploidy-dependent transcriptional
+          deregulation and distinct differences between lymph node-negative and lymph node-positive colon
+          carcinomas.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Supplementary Table 5 gives these mean tumor-to-mucosa ratios, with colon first and rectum second:
+          UMPS 0.613/2.054, CTPS1 0.67/2.348.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.002379974
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 38
+      target_size: 37
+      overlap_genes: [CTPS1, UMPS]
+  - term:
+      id: GO:0006281
+      label: DNA repair
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      RAD18 and RNASEH2B identify DNA damage tolerance and ribonucleotide removal as two distinct genome-maintenance
+      functions on this side. Neither DNA damage nor repair rates were measured.
+    evidence:
+      - reference: PMID:17210682
+        reference_title: Gene expression profiling reveals a massive, aneuploidy-dependent transcriptional
+          deregulation and distinct differences between lymph node-negative and lymph node-positive colon
+          carcinomas.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Supplementary Table 5 gives these mean tumor-to-mucosa ratios, with colon first and rectum second:
+          RAD18 0.495/1.682, RNASEH2B 0.545/2.291.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.2120214
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 38
+      target_size: 439
+      overlap_genes: [RAD18, RNASEH2B]
+  - term:
+      id: GO:0001568
+      label: blood vessel development
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: low
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      Only CD34 carries this term. EMCN is also a member of the expression set and points to a possible
+      vascular contribution in bulk tissue. Vessel formation was not demonstrated.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.4535777
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 38
+      target_size: 306
+      overlap_genes: [CD34]
+published_analyses:
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 38
+    membership_note: The worksheet reports 38 tested genes for this 38-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Up, tests the higher direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: GRADE_COLON_VS_RECTAL_CANCER_UP
+        authors_stance: reported
+        p_value: 0.94272
+        p_adjust: 1
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 38
+    membership_note: The worksheet reports 38 tested genes for this 38-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Dn, tests the lower direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: GRADE_COLON_VS_RECTAL_CANCER_UP
+        authors_stance: reported
+        p_value: 0.05729
+        p_adjust: 0.60023
