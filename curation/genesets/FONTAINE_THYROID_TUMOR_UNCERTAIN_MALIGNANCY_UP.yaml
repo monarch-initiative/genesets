@@ -12,40 +12,9 @@ description: >-
   the tumors of uncertain malignancy signature. The study included 67 follicular adenomas, 13 papillary carcinomas,
   ten tumors of uncertain malignancy and three follicular carcinomas, with 73 control thyroid specimens. The
   signed class-specific calls include genes shared with other diagnostic groups. The T-UM + column in Supplementary
-  Table 1 supplies 42 source identifiers mapping to 38 released symbols. MyGeneSet adds GKN1. 38 of 39 query
-  symbols enter the human GOA background.
+  Table 1 supplies 42 source identifiers mapping to 38 released symbols. The benchmark query includes one additional symbol, GKN1.
+  Of the 39 query symbols, 38 enter the human GOA background.
 associations:
-  - term:
-      id: GO:0005911
-      label: cell-cell junction
-    aspect: cellular_component
-    category: core_component
-    confidence: medium
-    specificity: broadly_expressed
-    seed_source: curator_added
-    recovery_status: annotation_supported
-    insight: confirmatory
-    evidence:
-      - reference: PMID:17968324
-        reference_title: Microarray analysis refines classification of non-medullary thyroid tumours of uncertain
-          malignancy.
-        supports: SUPPORT
-        evidence_source: HUMAN_CLINICAL
-        explanation: >-
-          Supplementary Table 1 marks CLDN7 (source CLDN7, P = 0.0347), CTNNA1 (source CTNNA1, P = 0.00489)
-          as T-UM + in the class-specific expression analysis.
-    enrichment_stats:
-      method: fisher
-      p_adjust_method: bonferroni
-      p_value: 0.290625
-      p_adjust: 1.0
-      overlap: 2
-      query_size: 38
-      target_size: 547
-      overlap_genes: [CLDN7, CTNNA1]
-    curator_note: >-
-      CLDN7 and CTNNA1 are released members. Claudin and catenin loci supply a concrete epithelial junction
-      interpretation for this heterogeneous diagnostic group.
   - term:
       id: GO:0001525
       label: angiogenesis
@@ -108,6 +77,37 @@ associations:
     curator_note: >-
       CD63 and CITED1 and NR2F2 are released members. Differentiation-associated genes accompany the junctional
       markers. Their expression does not assign a particular lesion to a malignant class.
+  - term:
+      id: GO:0005911
+      label: cell-cell junction
+    aspect: cellular_component
+    category: marker_driven_plausible
+    confidence: low
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    evidence:
+      - reference: PMID:17968324
+        reference_title: Microarray analysis refines classification of non-medullary thyroid tumours of uncertain
+          malignancy.
+        supports: SUPPORT
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Supplementary Table 1 marks CLDN7 (source CLDN7, P = 0.0347), CTNNA1 (source CTNNA1, P = 0.00489)
+          as T-UM + in the class-specific expression analysis.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.290625
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 38
+      target_size: 547
+      overlap_genes: [CLDN7, CTNNA1]
+    curator_note: >-
+      CLDN7 and CTNNA1 are the two junction-annotated genes among 38 tested, with about one expected
+      in the background. Their higher transcript levels support a marker-level interpretation. The tissue
+      profiles do not establish a change in junction structure.
 published_analyses:
   - reference: PMID:17968324
     reference_title: Microarray analysis refines classification of non-medullary thyroid tumours of uncertain
@@ -119,7 +119,8 @@ published_analyses:
     membership_size: 42
     membership_note: >-
       The T-UM + column in Supplementary Table 1 supplies 42 source identifiers mapping to 38 released symbols.
-      MyGeneSet adds GKN1. 38 of 39 query symbols enter the human GOA background.
+      The MyGeneSet mapping used for the benchmark adds GKN1 to those 38 genes. SPATA3-AS1 is outside
+      the human GOA background, leaving 38 of 39 query symbols for the Fisher test.
     data_url: https://static-content.springer.com/esm/art%3A10.1038%2Fsj.onc.1210853/MediaObjects/41388_2008_BF1210853_MOESM6_ESM.xls
     summary: >-
       Supplementary Table 1 contains the T-UM + source list. The study assessed molecular resemblance of uncertain
