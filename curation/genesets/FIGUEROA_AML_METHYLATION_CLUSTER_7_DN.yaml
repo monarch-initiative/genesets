@@ -1,0 +1,137 @@
+gene_set_id: MSIGDB:FIGUEROA_AML_METHYLATION_CLUSTER_7_DN
+gene_set_name: FIGUEROA_AML_METHYLATION_CLUSTER_7_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 5
+description: >-
+  Figueroa et al. examined DNA methylation in blasts from 344 newly diagnosed acute myeloid leukemia patients
+  and CD34-positive marrow cells from eight healthy donors. In cluster 7 (31 patients), one of the epigenetically
+  defined groups without a defining recurrent lesion, this arm contains loci with lower methylation than the
+  healthy progenitor controls. The HELP assay measured genomic fragments. The arm direction describes methylation
+  rather than transcript abundance. Table S3 lists 9 distinct HELP fragments and 6 distinct nonempty accessions
+  in this direction. All these accessions match MSigDB, which maps them to 5 released genes. The benchmark
+  query has the same membership.
+associations:
+  - term:
+      id: GO:0006304
+      label: DNA modification
+    aspect: biological_process
+    category: core_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: membership_gap
+    insight: confirmatory
+    evidence:
+      - reference: PMID:20060365
+        reference_title: DNA methylation signatures identify biologically distinct subtypes in acute myeloid
+          leukemia.
+        supports: SUPPORT
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Figure 2 compares DNA methylation measured by HELP in blasts with methylation in normal CD34-positive
+          marrow cells. Table S3 lists the hypomethylated genomic fragments in cluster 7. This evidence supports
+          the methylation contrast measured by the assay.
+    curator_note: >-
+      DNA modification describes the assay readout. DNMT3A is absent and no released member carries this GO
+      annotation.
+  - term:
+      id: GO:0007186
+      label: G protein-coupled receptor signaling pathway
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:20060365
+        reference_title: DNA methylation signatures identify biologically distinct subtypes in acute myeloid
+          leukemia.
+        supports: SUPPORT
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Table S3, cluster 7, lists RGS7BP (MSPI0406S00271050, NM_001029875), TACR3 (MSPI0406S00239368, NM_001059)
+          in the hypomethylated group compared with normal CD34-positive marrow cells.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.03646671
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 5
+      target_size: 1252
+      overlap_genes: [RGS7BP, TACR3]
+    curator_note: >-
+      RGS7BP, TACR3 map to the signed fragment list. Two of five released genes encode a G-protein signaling
+      regulator and a tachykinin receptor. There is no functional receptor assay for this small methylation
+      list.
+  - term:
+      id: GO:0006355
+      label: regulation of DNA-templated transcription
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: low
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    evidence:
+      - reference: PMID:20060365
+        reference_title: DNA methylation signatures identify biologically distinct subtypes in acute myeloid
+          leukemia.
+        supports: SUPPORT
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Table S3, cluster 7, lists ASXL3 (MSPI0406S00845699, AI202664) in the hypomethylated group compared
+          with normal CD34-positive marrow cells.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.594632
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 5
+      target_size: 3207
+      overlap_genes: [ASXL3]
+    curator_note: >-
+      ASXL3 map to the signed fragment list. One chromatin regulator accounts for this transcriptional interpretation.
+      The hypomethylation measurement cannot identify the downstream transcriptional targets.
+published_analyses:
+  - reference: PMID:20060365
+    reference_title: DNA methylation signatures identify biologically distinct subtypes in acute myeloid leukemia.
+    analysis_role: original
+    method: >-
+      Profile DNA methylation using HELP microarrays, cluster the AML samples, and use ANOVA with Benjamini-Hochberg
+      correction and Dunnett comparisons against the healthy CD34-positive controls. Retain absolute log2
+      ratio differences above two and adjusted P below 0.05.
+    membership_size: 6
+    membership_note: >-
+      Table S3 lists 9 distinct HELP fragments and 6 distinct nonempty accessions in this direction. All these
+      accessions match MSigDB, which maps them to 5 released genes. The benchmark query has the same membership.
+    data_url: https://ars.els-cdn.com/content/image/1-s2.0-S1535610809004206-mmc3.xls
+    summary: >-
+      Table S3 identifies the hypomethylated loci in cluster 7. Figure 2 displays the cluster-specific methylation
+      contrasts. Figure 4 additionally analyzes expression networks and combined expression and methylation
+      pathways in the epigenetically defined clusters. Those results combine information beyond this single
+      signed list.
+  - reference: PMID:40016488
+    reference_title: Machine learning analysis of gene expression profiles of pyroptosis-related differentially
+      expressed genes in ischemic stroke revealed potential targets for drug repurposing.
+    analysis_role: reanalysis
+    method: >-
+      Compare GSVA scores in ischemic stroke samples grouped by a pyroptosis-related risk model.
+    summary: >-
+      Table 4 reports log fold change −0.3504 with an adjusted P of 0.3277.
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11868568/
+    reported_terms:
+      - reported_label: FIGUEROA_AML_METHYLATION_CLUSTER_7_DN
+        authors_stance: reported
+        p_value: 0.0195
+        p_adjust: 0.3277
+series: SERIES:FIGUEROA_AML_METHYLATION_CLUSTER_7
+series_role: hypomethylated
