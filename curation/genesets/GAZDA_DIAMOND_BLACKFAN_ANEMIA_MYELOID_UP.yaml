@@ -1,0 +1,172 @@
+gene_set_id: MSIGDB:GAZDA_DIAMOND_BLACKFAN_ANEMIA_MYELOID_UP
+gene_set_name: GAZDA_DIAMOND_BLACKFAN_ANEMIA_MYELOID_UP
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 30
+description: >-
+  Gazda et al. compared sorted myeloid bone marrow progenitors from three RPS19-mutated patients with
+  Diamond-Blackfan anemia in remission and six controls. This arm comprises 30 current symbols assigned
+  to the patient-higher side of Supplemental Table 1. All 31 source probes had the reported direction
+  in the deposited group means. The paper used additional normalization and selection steps.
+series: SERIES:GAZDA_DIAMOND_BLACKFAN_ANEMIA_MYELOID
+series_role: DBA_myeloid_higher
+contexts:
+  - term:
+      id: MONDO:0015253
+      label: Diamond-Blackfan anemia
+    context_type: disease
+    role_note: The three participants had RPS19 mutations and had been in clinical remission without anemia
+      treatment for at least ten years.
+  - term:
+      id: CL:0000839
+      label: myeloid lineage restricted progenitor cell
+    context_type: cell_type
+    role_note: The authors isolated the myeloid fraction by sorting CD34-positive, CD71-low, CD45RA-positive
+      cells.
+  - term:
+      id: UBERON:0002371
+      label: bone marrow
+    context_type: anatomical_structure
+    role_note: Patient and control progenitors were sorted from bone marrow.
+associations:
+  - term:
+      id: GO:0097191
+      label: extrinsic apoptotic signaling pathway
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      The death receptor TNFRSF10B and the mitochondrial effector BAX both have annotations to extrinsic
+      apoptotic signaling. Higher expression of these two genes supports an apoptosis-related component
+      of the myeloid signature. The arrays did not measure death-receptor signaling or apoptotic cell
+      loss.
+    evidence:
+      - reference: PMID:16741228
+        reference_title: Defective ribosomal protein gene expression alters transcription, translation,
+          apoptosis, and oncogenic pathways in Diamond-Blackfan anemia.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          A curator reanalysis of the deposited GSE41599 series gives these mean MAS 5.0 array intensities
+          in patients versus controls for the myeloid fraction: TNFRSF10B (209295_at, 1637.8 versus 580.1),
+          BAX (211833_s_at, 509.9 versus 272.7). These are deposited expression measurements. The paper
+          used regression normalization before selecting its list.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.006286828
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 30
+      target_size: 77
+      overlap_genes: [BAX, TNFRSF10B]
+  - term:
+      id: GO:0006281
+      label: DNA repair
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      DDB2 and TENT4A contribute an additional damage-response component. The expression contrast does
+      not establish DNA lesion burden or repair capacity. DDB2 rises alongside TNFRSF10B and BAX in this
+      arm. Their coexpression alone cannot establish p53 activation.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.1469607
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 30
+      target_size: 439
+      overlap_genes: [DDB2, TENT4A]
+  - term:
+      id: GO:0000398
+      label: mRNA splicing, via spliceosome
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: low
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      SRSF1 is the only annotated splicing carrier in the higher arm. Its transcript does not establish
+      changes in splice-site choice.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.3443195
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 30
+      target_size: 271
+      overlap_genes: [SRSF1]
+published_analyses:
+  - reference: PMID:16741228
+    reference_title: Defective ribosomal protein gene expression alters transcription, translation, apoptosis,
+      and oncogenic pathways in Diamond-Blackfan anemia.
+    analysis_role: original
+    tool: GeneSpring 6.0
+    annotation_source: Gene Ontology
+    membership_note: The authors discuss changes across the three progenitor populations. No arm-specific
+      result table was given for this myeloid list.
+    summary: The authors reported no major overrepresented GO categories across the changed genes in the
+      three progenitor populations. They did not publish term-level statistics.
+  - reference: PMID:16741228
+    reference_title: Defective ribosomal protein gene expression alters transcription, translation, apoptosis,
+      and oncogenic pathways in Diamond-Blackfan anemia.
+    analysis_role: original
+    tool: MetaCore (GeneGo)
+    membership_note: The authors discuss changes across the three progenitor populations. No arm-specific
+      result table was given for this myeloid list.
+    summary: The authors highlight ribosomal proteins, transcriptional control and apoptosis among transcripts
+      with large expression changes. They did not supply direction-specific pathway statistics.
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 29
+    membership_note: The worksheet reports 29 tested genes for this 30-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Up, tests the higher direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: GAZDA_DIAMOND_BLACKFAN_ANEMIA_MYELOID_UP
+        authors_stance: reported
+        p_value: 0.97012
+        p_adjust: 1
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 29
+    membership_note: The worksheet reports 29 tested genes for this 30-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Dn, tests the lower direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: GAZDA_DIAMOND_BLACKFAN_ANEMIA_MYELOID_UP
+        authors_stance: reported
+        p_value: 0.02988
+        p_adjust: 0.42093
