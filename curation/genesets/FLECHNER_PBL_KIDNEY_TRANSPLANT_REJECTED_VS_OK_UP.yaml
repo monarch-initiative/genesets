@@ -8,12 +8,13 @@ taxon:
 direction: UP
 n_genes: 63
 description: >-
-  Flechner et al. profiled peripheral blood lymphocyte preparations and selected transcripts with higher abundance
-  in the first group in the comparison of biopsy-proven acute rejection versus stable allograft function.
-  The release maps 67 Affymetrix probes to 63 symbols. The benchmark uses 67 symbols, including 4 additional
-  mappings. 54 of 67 probes have the named direction in an unweighted comparison of the deposited GSE1563
-  group means (6 versus 9 samples). The study used dChip processing and SAM to select its lists. The deposited
-  group means are an independent sign check.
+  Flechner et al. profiled peripheral blood lymphocyte preparations and selected transcripts with higher
+  abundance in the first group in the comparison of biopsy-proven acute rejection versus stable allograft
+  function. The release maps 67 Affymetrix probes to 63 symbols. The benchmark uses 67 symbols, including
+  4 additional mappings. 54 of 67 probes have the named direction in an unweighted comparison of the
+  deposited GSE1563 group means (6 versus 9 samples). The study used dChip processing and SAM to select
+  its lists. The deposited group means are an independent sign check. DNA repair and replication genes
+  distinguish this higher-expression arm from the ribosomal genes in the lower-expression arm.
 associations:
   - term:
       id: GO:0006955
@@ -32,8 +33,11 @@ associations:
         supports: SUPPORT
         evidence_source: HUMAN_CLINICAL
         explanation: >-
-          GSE1563 group means in the specified comparison show B2M (428_s_at, 1.01-fold), CD47 (37890_at,
-          1.51-fold), IGKC (38194_s_at, 1.34-fold). These probes are in the MSigDB source list.
+          The paper reports the signed clinical comparison. Curator calculations from the deposited
+          GSE1563 matrix give rejection/stable ratios of unweighted group means for CD47 (37890_at,
+          1.51-fold), IGKC (38194_s_at, 1.34-fold), B2M (428_s_at, 1.01-fold), LYN (1402_at, 0.69-fold).
+          Across the published UP list, 54/67 probes have the named sign in this calculation. No
+          per-probe significance test was applied to these ratios.
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
@@ -44,8 +48,8 @@ associations:
       target_size: 1378
       overlap_genes: [B2M, CD47, IGKC, LYN, OTUD4, PSMD14, PSMD6]
     curator_note: >-
-      B2M, CD47, IGKC are released annotation carriers. Class I antigen-associated, leukocyte surface and
-      immunoglobulin transcripts link the blood comparison to immune function. FOXP3 is absent from this arm.
+      CD47 and IGKC have higher group means in rejection. B2M is essentially flat and LYN has the
+      opposite sign. Immune-cell composition can influence these bulk lymphocyte profiles.
   - term:
       id: GO:0006281
       label: DNA repair
@@ -63,8 +67,11 @@ associations:
         supports: SUPPORT
         evidence_source: HUMAN_CLINICAL
         explanation: >-
-          GSE1563 group means in the specified comparison show ATR (37229_at, 1.64-fold), PARP1 (41146_at,
-          2.67-fold), XRCC5 (2093_s_at, 1.52-fold). These probes are in the MSigDB source list.
+          The paper reports the signed clinical comparison. Curator calculations from the deposited
+          GSE1563 matrix give rejection/stable ratios of unweighted group means for ATR (37229_at,
+          1.64-fold), PARP1 (41146_at, 2.67-fold), XRCC5 (2093_s_at, 1.52-fold), RPA2 (1119_at,
+          0.93-fold). Across the published UP list, 54/67 probes have the named sign in this calculation.
+          No per-probe significance test was applied to these ratios.
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
@@ -75,8 +82,8 @@ associations:
       target_size: 439
       overlap_genes: [ATR, CDK7, MCM6, OTUD4, PARP1, PSMD14, RPA2, XRCC5]
     curator_note: >-
-      ATR, PARP1, XRCC5 are released annotation carriers. Damage surveillance and repair genes form an additional
-      program in the rejection-associated blood list.
+      ATR, PARP1 and XRCC5 support a repair-related expression component of the rejection-associated
+      list. RPA2 has a slightly lower group mean. The study did not assay DNA repair activity.
   - term:
       id: GO:0006260
       label: DNA replication
@@ -94,8 +101,11 @@ associations:
         supports: SUPPORT
         evidence_source: HUMAN_CLINICAL
         explanation: >-
-          GSE1563 group means in the specified comparison show ATR (37229_at, 1.64-fold), MCM6 (40117_at,
-          1.25-fold), PARP1 (41146_at, 2.67-fold). These probes are in the MSigDB source list.
+          The paper reports the signed clinical comparison. Curator calculations from the deposited
+          GSE1563 matrix give rejection/stable ratios of unweighted group means for ATR (37229_at,
+          1.64-fold), MCM6 (40117_at, 1.25-fold), PARP1 (41146_at, 2.67-fold), RPA2 (1119_at, 0.93-fold).
+          Across the published UP list, 54/67 probes have the named sign in this calculation. No
+          per-probe significance test was applied to these ratios.
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
@@ -106,38 +116,9 @@ associations:
       target_size: 211
       overlap_genes: [ATR, MCM6, PARP1, RPA2]
     curator_note: >-
-      ATR, MCM6, PARP1 are released annotation carriers. Replication-associated genes implicate cycling cells.
-      The array did not determine what fraction of the lymphocytes was cycling.
-  - term:
-      id: GO:0002474
-      label: antigen processing and presentation of peptide antigen via MHC class I
-    aspect: biological_process
-    category: marker_driven_plausible
-    confidence: medium
-    specificity: broadly_expressed
-    seed_source: curator_added
-    recovery_status: annotation_supported
-    evidence:
-      - reference: PMID:15307835
-        reference_title: Kidney transplant rejection and tissue injury by gene profiling of biopsies and peripheral
-          blood lymphocytes.
-        supports: SUPPORT
-        evidence_source: HUMAN_CLINICAL
-        explanation: >-
-          GSE1563 group means in the specified comparison show B2M (428_s_at, 1.01-fold). These probes are
-          in the MSigDB source list.
-    enrichment_stats:
-      method: fisher
-      p_adjust_method: bonferroni
-      p_value: 0.1079115
-      p_adjust: 1.0
-      overlap: 1
-      query_size: 67
-      target_size: 33
-      overlap_genes: [B2M]
-    curator_note: >-
-      B2M are released annotation carriers. Beta-2-microglobulin supplies a class I presentation marker. It
-      does not identify the antigen or demonstrate altered surface presentation.
+      ATR, MCM6 and PARP1 have higher group means in rejection. RPA2 has a slightly lower mean. The
+      transcripts identify a replication-associated component, but the array did not measure the fraction
+      of cycling cells.
 contexts:
   - term:
       id: CL:0000542
