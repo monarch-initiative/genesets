@@ -20,11 +20,11 @@ associations:
       label: canonical Wnt signaling pathway
     aspect: biological_process
     category: core_process
-    confidence: high
+    confidence: medium
     specificity: broadly_expressed
     seed_source: curator_added
     recovery_status: annotation_supported
-    insight: mechanistic
+    insight: confirmatory
     evidence:
       - reference: PMID:18794900
         reference_title: CDK8 is a colorectal cancer oncogene that regulates beta-catenin activity.
@@ -43,8 +43,41 @@ associations:
       target_size: 76
       overlap_genes: [CSNK1E]
     curator_note: >-
-      CSNK1E carries the pathway annotation. CDK8 is a released dual-screen hit whose kinase activity the
-      authors linked to beta-catenin target transcription.
+      The beta-catenin reporter defines this pathway readout. CSNK1E is the sole released carrier of the
+      canonical Wnt pathway annotation in the pinned GOA data. CDK8 is a released hit with experimental
+      effects on beta-catenin target transcription, but lacks this particular annotation.
+  - term:
+      id: GO:0016592
+      label: mediator complex
+    aspect: cellular_component
+    category: core_component
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: mechanistic
+    evidence:
+      - reference: PMID:18794900
+        reference_title: CDK8 is a colorectal cancer oncogene that regulates beta-catenin activity.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          Figure 4d shows CDK8 occupancy at a beta-catenin target promoter. Figure 4e shows reduced
+          beta-catenin binding at the proximal site after CDK8 depletion. The authors identify CDK8 as a
+          Mediator kinase.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.01702761
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 9
+      target_size: 37
+      overlap_genes: [CDK8]
+    curator_note: >-
+      CDK8 is the sole released Mediator subunit annotated to this term. The promoter-binding and
+      perturbation experiments connect this hit to transcription through Mediator. The screen did not
+      assay recruitment of the intact complex.
   - term:
       id: GO:0007049
       label: cell cycle
@@ -61,8 +94,8 @@ associations:
         supports: SUPPORT
         evidence_source: IN_VITRO
         explanation: >-
-          Figure 1D includes PLK4, TAOK1 in the shared hit panel. The paper separately tests the dependence
-          of beta-catenin target transcription on CDK8 kinase activity.
+          Figure 1d includes the hits mapped to MAP3K20, PLK4 and TAOK1 among the nine genes whose
+          suppression reduced both reporter activity and proliferation.
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
@@ -73,26 +106,27 @@ associations:
       target_size: 914
       overlap_genes: [MAP3K20, PLK4, TAOK1]
     curator_note: >-
-      PLK4 and TAOK1 carry cell cycle annotations in this nine-gene shortlist. Their inclusion links the proliferation
-      readout to cell cycle functions.
+      MAP3K20, PLK4 and TAOK1 account for all three cell cycle annotations. They link the growth readout
+      to cell cycle functions. The proliferation screen did not resolve which cell cycle phase was
+      affected.
   - term:
       id: GO:0004672
       label: protein kinase activity
     aspect: molecular_function
-    category: supporting_process
+    category: nonspecific
     confidence: medium
     specificity: broadly_expressed
     seed_source: curator_added
     recovery_status: annotation_supported
-    insight: confirmatory
+    artifact_cause: screen_or_assay_artifact
     evidence:
       - reference: PMID:18794900
         reference_title: CDK8 is a colorectal cancer oncogene that regulates beta-catenin activity.
         supports: SUPPORT
         evidence_source: IN_VITRO
         explanation: >-
-          Figure 1D includes CDK8, CSNK1E in the shared hit panel. The paper separately tests the dependence
-          of beta-catenin target transcription on CDK8 kinase activity.
+          Figure 1d lists hits from both kinase-focused screens. Seven of the nine released genes carry
+          protein kinase activity annotations, including CDK8 and CSNK1E.
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
@@ -103,8 +137,9 @@ associations:
       target_size: 565
       overlap_genes: [CDK8, CSNK1E, CSNK1G3, MAP3K14, MAP3K20, PLK4, TAOK1]
     curator_note: >-
-      CDK8 and CSNK1E supply kinase activity. The study tested the requirement for CDK8 kinase activity separately
-      from the initial screen.
+      CDK8 and CSNK1E are among the seven annotated kinases. Selection from two overlapping
+      kinase-focused libraries accounts for the broad kinase signal. The separate functional evidence
+      for CDK8 concerns a specific transcriptional mechanism.
 published_analyses:
   - reference: PMID:18794900
     reference_title: CDK8 is a colorectal cancer oncogene that regulates beta-catenin activity.

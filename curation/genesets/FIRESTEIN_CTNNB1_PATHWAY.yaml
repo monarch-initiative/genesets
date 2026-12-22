@@ -19,11 +19,11 @@ associations:
       label: canonical Wnt signaling pathway
     aspect: biological_process
     category: core_process
-    confidence: high
+    confidence: medium
     specificity: broadly_expressed
     seed_source: curator_added
     recovery_status: annotation_supported
-    insight: mechanistic
+    insight: confirmatory
     evidence:
       - reference: PMID:18794900
         reference_title: CDK8 is a colorectal cancer oncogene that regulates beta-catenin activity.
@@ -43,27 +43,59 @@ associations:
       target_size: 76
       overlap_genes: [CSNK1E]
     curator_note: >-
-      CSNK1E supplies the canonical Wnt signaling overlap. CDK8 is also a released reporter hit. The source
-      study verified kinase-dependent effects on beta-catenin target transcription.
+      The beta-catenin reporter defines this pathway readout. CSNK1E is the sole released carrier of the
+      canonical Wnt pathway annotation in the pinned GOA data. CDK8 is a released hit with experimental
+      effects on beta-catenin target transcription, but lacks this particular annotation.
   - term:
-      id: GO:0004672
-      label: protein kinase activity
-    aspect: molecular_function
-    category: supporting_process
+      id: GO:0016592
+      label: mediator complex
+    aspect: cellular_component
+    category: core_component
     confidence: medium
     specificity: broadly_expressed
     seed_source: curator_added
     recovery_status: annotation_supported
-    insight: confirmatory
+    insight: mechanistic
     evidence:
       - reference: PMID:18794900
         reference_title: CDK8 is a colorectal cancer oncogene that regulates beta-catenin activity.
         supports: SUPPORT
         evidence_source: IN_VITRO
         explanation: >-
-          Supplementary Table 1 reports qualifying clone scores for CDK8 (NM_001260, Z = -2.07), MAP2K1 (NM_002755,
-          Z = -2.40), PLK4 (NM_014264, Z = -2.13). Where several clones match, the most negative score is
-          given.
+          Figure 4d shows CDK8 occupancy at a beta-catenin target promoter. Figure 4e shows reduced
+          beta-catenin binding at the proximal site after CDK8 depletion. The authors identify CDK8 as a
+          Mediator kinase.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.05927107
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 32
+      target_size: 37
+      overlap_genes: [CDK8]
+    curator_note: >-
+      CDK8 is the sole released Mediator subunit annotated to this term. The promoter-binding and
+      perturbation experiments connect this hit to transcription through Mediator. The screen did not
+      assay recruitment of the intact complex.
+  - term:
+      id: GO:0004672
+      label: protein kinase activity
+    aspect: molecular_function
+    category: nonspecific
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    artifact_cause: screen_or_assay_artifact
+    evidence:
+      - reference: PMID:18794900
+        reference_title: CDK8 is a colorectal cancer oncogene that regulates beta-catenin activity.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          The reporter library targeted 1,000 genes covering 95% of the human kinome. Supplementary
+          Table 1 lists reporter hits including CDK8, MAP2K1 and PLK4.
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
@@ -76,8 +108,9 @@ associations:
         MAP2K1, MAP3K14, MAP3K20, PDK3, PKN1, PLK1, PLK4, PTK2B, RPS6KA1, SLK, SRPK3, STK25, TAOK1,
         ULK1]
     curator_note: >-
-      CDK8, MAP2K1 and PLK4 are kinase hits. The screened gene library deliberately included kinases, which
-      contributes to the frequency of this function.
+      CDK8, MAP2K1 and PLK4 are among 26 annotated kinases in 32 released hits. The library was selected
+      for kinase coverage. Against the whole-genome background, this term largely identifies which genes
+      were screened.
 published_analyses:
   - reference: PMID:18794900
     reference_title: CDK8 is a colorectal cancer oncogene that regulates beta-catenin activity.
