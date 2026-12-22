@@ -1,0 +1,171 @@
+gene_set_id: MSIGDB:GRAHAM_CML_QUIESCENT_VS_NORMAL_QUIESCENT_DN
+gene_set_name: GRAHAM_CML_QUIESCENT_VS_NORMAL_QUIESCENT_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 45
+description: >-
+  Graham et al. compared quiescent CML with quiescent normal CD34-positive peripheral blood cells after
+  overnight cytokine exposure. Supplementary Table 3 defines the probe ratio for the lower-in-quiescent
+  CML side. The comparison holds the G0 sorting gate constant. Five CML and two normal G0 samples provided
+  array data. The 60 released probe identifiers map to 45 distinct human genes.
+series: SERIES:GRAHAM_CML_QUIESCENT_VS_NORMAL_QUIESCENT
+series_role: quiescent_normal_higher
+contexts:
+  - term:
+      id: MONDO:0011996
+      label: chronic myeloid leukemia
+    context_type: disease
+    role_note: The disease samples came from untreated patients with chronic-phase CML.
+  - term:
+      id: UBERON:0000178
+      label: blood
+    context_type: anatomical_structure
+    role_note: The mature and progenitor cells in the source material were obtained from peripheral blood.
+      The expression arrays used sorted CD34-positive fractions.
+associations:
+  - term:
+      id: GO:0042613
+      label: MHC class II protein complex
+    aspect: cellular_component
+    category: core_component
+    confidence: high
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      HLA-DM and paired class II chains give a coherent structural signal on the normal-higher side.
+    evidence:
+      - reference: PMID:17717066
+        reference_title: Transcriptional analysis of quiescent and proliferating CD34+ human hemopoietic
+          cells from normal and chronic myeloid leukemia sources.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          The MSigDB mapping of Supplementary Table 3, Ratio NG/CG > 3, includes HLA-DMA (217478_s_at),
+          HLA-DMB (203932_at), HLA-DPA1 (211991_s_at), HLA-DPB1 (201137_s_at) in the quiescent normal-higher
+          subset.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 3.560106e-15
+      p_adjust: 7.470527e-11
+      overlap: 7
+      query_size: 44
+      target_size: 17
+      overlap_genes: [HLA-DMA, HLA-DMB, HLA-DPA1, HLA-DPB1, HLA-DQA1, HLA-DQB1, HLA-DRB4]
+  - term:
+      id: GO:0019886
+      label: antigen processing and presentation of exogenous peptide antigen via MHC class II
+    aspect: biological_process
+    category: supporting_process
+    confidence: high
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      Antigen-presentation genes were also lower in the authors’ G0 CML comparison. The assay did not
+      measure presentation to T cells.
+    evidence:
+      - reference: PMID:17717066
+        reference_title: Transcriptional analysis of quiescent and proliferating CD34+ human hemopoietic
+          cells from normal and chronic myeloid leukemia sources.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          The MSigDB mapping of Supplementary Table 3, Ratio NG/CG > 3, includes HLA-DMA (217478_s_at),
+          HLA-DMB (203932_at), HLA-DQA1 (212671_s_at) in the quiescent normal-higher subset.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 1.598681e-13
+      p_adjust: 3.354673e-09
+      overlap: 7
+      query_size: 44
+      target_size: 27
+      overlap_genes: [HLA-DMA, HLA-DMB, HLA-DPA1, HLA-DPB1, HLA-DQA1, HLA-DQB1, HLA-DRB4]
+  - term:
+      id: GO:0008009
+      label: chemokine activity
+    aspect: molecular_function
+    category: marker_driven_plausible
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      Two ligands are lower in CML within the G0 gate. Other chemokines distinguish quiescence from division,
+      which is a different comparison.
+    evidence:
+      - reference: PMID:17717066
+        reference_title: Transcriptional analysis of quiescent and proliferating CD34+ human hemopoietic
+          cells from normal and chronic myeloid leukemia sources.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          The MSigDB mapping of Supplementary Table 3, Ratio NG/CG > 3, includes CXCL1 (204470_at), CXCL6
+          (206336_at) in the quiescent normal-higher subset.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.005966209
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 44
+      target_size: 51
+      overlap_genes: [CXCL1, CXCL6]
+published_analyses:
+  - reference: PMID:17717066
+    reference_title: Transcriptional analysis of quiescent and proliferating CD34+ human hemopoietic cells
+      from normal and chronic myeloid leukemia sources.
+    analysis_role: original
+    tool: iterative group analysis (iGA)
+    method: The authors assessed GO groupings on rank-products profiles across the array.
+    annotation_source: Gene Ontology
+    membership_note: The authors analyzed the ranked comparison. The released threefold-selected probe
+      subset uses GeneSpring ratios.
+    summary: The authors report antigen-presentation and chemokine groups at lower expression in G0 CML
+      than in normal G0 cells.
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 42
+    membership_note: The worksheet reports 42 tested genes for this 45-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Up, tests the higher direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: GRAHAM_CML_QUIESCENT_VS_NORMAL_QUIESCENT_DN
+        authors_stance: reported
+        p_value: 0.04136
+        p_adjust: 0.18874
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 42
+    membership_note: The worksheet reports 42 tested genes for this 45-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Dn, tests the lower direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: GRAHAM_CML_QUIESCENT_VS_NORMAL_QUIESCENT_DN
+        authors_stance: reported
+        p_value: 0.95865
+        p_adjust: 1
