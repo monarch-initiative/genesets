@@ -1,0 +1,175 @@
+gene_set_id: MSIGDB:GUENTHER_GROWTH_SPHERICAL_VS_ADHERENT_DN
+gene_set_name: GUENTHER_GROWTH_SPHERICAL_VS_ADHERENT_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 25
+description: >-
+  Günther et al. separated nine glioblastoma-derived stem-like cell lines into two expression groups.
+  This arm is higher in the five semiadherent or adherent lines (cluster 2). All 50 source probes agree
+  in sign with a line-weighted comparison of the 17 GSE8049 arrays. They map to 25 current genes. Growth
+  pattern and gene expression were properties of the lines, rather than a randomized perturbation.
+series: SERIES:GUENTHER_GROWTH_SPHERICAL_VS_ADHERENT
+series_role: adherent_higher
+contexts:
+  - term:
+      id: MONDO:0018177
+      label: glioblastoma
+    context_type: disease
+    role_note: The nine stem-like lines were derived from different human glioblastomas.
+associations:
+  - term:
+      id: GO:0005925
+      label: focal adhesion
+    aspect: cellular_component
+    category: core_component
+    confidence: high
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      PXN and VCL encode focal adhesion proteins, alongside CAV1 and CD44. The correspondence with the
+      semiadherent or adherent phenotype is supported by the line-level expression difference. It does
+      not assign causality to any one marker.
+    evidence:
+      - reference: PMID:18037961
+        reference_title: Glioblastoma-derived stem cell-enriched cultures form distinct subgroups according
+          to molecular and phenotypic criteria.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          In a curator calculation from GSE8049, the mean expression differences between spherical and
+          adherent or semiadherent lines were as follows, on the deposited log2 scale: PXN (201087_at,
+          -1.67), VCL (200931_s_at, -2.16), CAV1 (203065_s_at, -4.40).
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 9.978926e-10
+      p_adjust: 2.093978e-05
+      overlap: 9
+      query_size: 25
+      target_size: 403
+      overlap_genes: [ANXA5, CAV1, CD44, CD46, CD59, NRP1, PLAUR, PXN, VCL]
+  - term:
+      id: GO:0030198
+      label: extracellular matrix organization
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      COL18A1 and TGFB2 are the two annotated carriers, and FN1 is a released matrix member. The broader
+      ECM enrichment reported for cluster 2 used many additional transcripts outside this selected list.
+    evidence:
+      - reference: PMID:18037961
+        reference_title: Glioblastoma-derived stem cell-enriched cultures form distinct subgroups according
+          to molecular and phenotypic criteria.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          In a curator calculation from GSE8049, the mean expression differences between spherical and
+          adherent or semiadherent lines were as follows, on the deposited log2 scale: COL18A1 (209081_s_at,
+          -4.04), TGFB2 (209909_s_at, -2.07).
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.03178939
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 25
+      target_size: 218
+      overlap_genes: [COL18A1, TGFB2]
+  - term:
+      id: GO:0071560
+      label: cellular response to transforming growth factor beta stimulus
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      TGFB2 and TGFBR2 contribute ligand and receptor transcripts, together with PXN and NR3C1. The lines
+      were grouped by expression and culture morphology. TGF-beta signaling was not manipulated in this
+      comparison.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 1.75147e-05
+      p_adjust: 0.3675284
+      overlap: 4
+      query_size: 25
+      target_size: 123
+      overlap_genes: [NR3C1, PXN, TGFB2, TGFBR2]
+published_analyses:
+  - reference: PMID:18037961
+    reference_title: Glioblastoma-derived stem cell-enriched cultures form distinct subgroups according
+      to molecular and phenotypic criteria.
+    analysis_role: original
+    membership_size: 374
+    membership_note: The original analysis used the 374 cluster-higher transcripts before MSigDB selected
+      the smaller released subset.
+    tool: FatiGO
+    annotation_source: Gene Ontology
+    method: Compared the cluster-higher transcript lists for their distribution of GO annotations at defined
+      depths.
+    summary: Figure 2 reports that both significantly overrepresented terms were higher in cluster 1.
+      The cluster 2 side had no term that met the reported adjusted P < 0.05 threshold.
+  - reference: PMID:18037961
+    reference_title: Glioblastoma-derived stem cell-enriched cultures form distinct subgroups according
+      to molecular and phenotypic criteria.
+    analysis_role: original
+    membership_size: 374
+    membership_note: The original analysis used the 374 cluster-higher transcripts before MSigDB selected
+      the smaller released subset.
+    tool: FatiGO+
+    annotation_source: KEGG
+    method: Compared pathway assignments in the two lists of differentially expressed transcripts.
+    summary: Five of 36 KEGG-annotated cluster 2 transcripts belonged to ECM-receptor interaction. Only
+      CD44 from the five named genes is in the released DN subset.
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 26
+    membership_note: The worksheet reports 26 tested genes for this 25-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Up, tests the higher direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: GUENTHER_GROWTH_SPHERICAL_VS_ADHERENT_DN
+        authors_stance: reported
+        p_value: 0.07802
+        p_adjust: 0.28015
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 26
+    membership_note: The worksheet reports 26 tested genes for this 25-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Dn, tests the lower direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: GUENTHER_GROWTH_SPHERICAL_VS_ADHERENT_DN
+        authors_stance: reported
+        p_value: 0.92198
+        p_adjust: 1

@@ -1,0 +1,175 @@
+gene_set_id: MSIGDB:GUENTHER_GROWTH_SPHERICAL_VS_ADHERENT_UP
+gene_set_name: GUENTHER_GROWTH_SPHERICAL_VS_ADHERENT_UP
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 22
+description: >-
+  Günther et al. separated nine glioblastoma-derived stem-like cell lines into two expression groups.
+  This arm is higher in the four spherically growing lines (cluster 1). All 27 source probes agree in
+  sign with a line-weighted comparison of the 17 GSE8049 arrays. They map to 22 current genes. Growth
+  pattern and gene expression were properties of the lines, rather than a randomized perturbation.
+series: SERIES:GUENTHER_GROWTH_SPHERICAL_VS_ADHERENT
+series_role: spherical_higher
+contexts:
+  - term:
+      id: MONDO:0018177
+      label: glioblastoma
+    context_type: disease
+    role_note: The nine stem-like lines were derived from different human glioblastomas.
+associations:
+  - term:
+      id: GO:0042063
+      label: gliogenesis
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      OLIG1, OLIG2, HES5 and PTPRZ1 support a neural progenitor and glial lineage program. The paper also
+      reports higher OLIG2 by quantitative PCR. These are tumor-derived cultures, so the expression difference
+      does not by itself show normal glial differentiation.
+    evidence:
+      - reference: PMID:18037961
+        reference_title: Glioblastoma-derived stem cell-enriched cultures form distinct subgroups according
+          to molecular and phenotypic criteria.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          In a curator calculation from GSE8049, the mean expression differences between spherical and
+          adherent or semiadherent lines were as follows, on the deposited log2 scale: OLIG1 (228170_at,
+          6.01), OLIG2 (213824_at, 4.68), HES5 (239230_at, 2.42).
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 3.813506e-10
+      p_adjust: 8.00226e-06
+      overlap: 7
+      query_size: 21
+      target_size: 171
+      overlap_genes: [ADGRG1, CSPG5, HES5, METRN, OLIG1, OLIG2, PTPRZ1]
+  - term:
+      id: GO:0007219
+      label: Notch signaling pathway
+    aspect: biological_process
+    category: supporting_process
+    confidence: high
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      DLL3 and HES5 carry the Notch annotation in the released set and also appear in the primary pathway
+      analysis. Their transcript levels distinguish the culture groups without measuring pathway flux.
+    evidence:
+      - reference: PMID:18037961
+        reference_title: Glioblastoma-derived stem cell-enriched cultures form distinct subgroups according
+          to molecular and phenotypic criteria.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          In a curator calculation from GSE8049, the mean expression differences between spherical and
+          adherent or semiadherent lines were as follows, on the deposited log2 scale: DLL3 (219537_x_at,
+          2.98), HES5 (239230_at, 2.42).
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.001271238
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 21
+      target_size: 49
+      overlap_genes: [DLL3, HES5]
+  - term:
+      id: GO:0030182
+      label: neuron differentiation
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      MAP2 and CELSR2 add neuronal features to the wider neural developmental signature. OLIG1 and OLIG2
+      overlap the glial term. This mixed profile does not imply that the untreated cells were mature neurons.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 1.134756e-07
+      p_adjust: 0.002381172
+      overlap: 9
+      query_size: 21
+      target_size: 859
+      overlap_genes: [ADGRB1, CELSR2, CSPG5, HES5, MAP2, OLIG1, OLIG2, PTPRZ1, VANGL2]
+published_analyses:
+  - reference: PMID:18037961
+    reference_title: Glioblastoma-derived stem cell-enriched cultures form distinct subgroups according
+      to molecular and phenotypic criteria.
+    analysis_role: original
+    membership_size: 392
+    membership_note: The original analysis used the 392 cluster-higher transcripts before MSigDB selected
+      the smaller released subset.
+    tool: FatiGO
+    annotation_source: Gene Ontology
+    method: Compared the cluster-higher transcript lists for their distribution of GO annotations at defined
+      depths.
+    summary: Figure 2 reports two significant terms on the cluster 1 side at adjusted P < 0.05. Fourteen
+      of 59 annotated transcripts belonged to nervous system development and six of 50 to neuropeptide
+      signaling pathway; the denominators differ by ontology depth.
+  - reference: PMID:18037961
+    reference_title: Glioblastoma-derived stem cell-enriched cultures form distinct subgroups according
+      to molecular and phenotypic criteria.
+    analysis_role: original
+    membership_size: 392
+    membership_note: The original analysis used the 392 cluster-higher transcripts before MSigDB selected
+      the smaller released subset.
+    tool: FatiGO+
+    annotation_source: KEGG
+    method: Compared pathway assignments in the two lists of differentially expressed transcripts.
+    summary: DLL3 and HES5 placed two of the 14 KEGG-annotated cluster 1 transcripts in Notch signaling.
+      The study reports no assigned member on the cluster 2 side.
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 22
+    membership_note: The worksheet reports 22 tested genes for this 22-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Up, tests the higher direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: GUENTHER_GROWTH_SPHERICAL_VS_ADHERENT_UP
+        authors_stance: reported
+        p_value: 0.10485
+        p_adjust: 0.33278
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 22
+    membership_note: The worksheet reports 22 tested genes for this 22-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Dn, tests the lower direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: GUENTHER_GROWTH_SPHERICAL_VS_ADHERENT_UP
+        authors_stance: reported
+        p_value: 0.89516
+        p_adjust: 1
