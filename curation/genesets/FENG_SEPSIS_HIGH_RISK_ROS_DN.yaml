@@ -1,0 +1,130 @@
+gene_set_id: MSIGDB:FENG_SEPSIS_HIGH_RISK_ROS_DN
+gene_set_name: FENG_SEPSIS_HIGH_RISK_ROS_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 11
+description: >-
+  Feng et al. constructed a 37-gene survival score from human peripheral blood expression data. They intersected
+  137 reactive-oxygen-related candidates with genes associated with survival. This arm contains the negative
+  weights in the published score. The weights are signs of the reported log fold changes. They are not an
+  experimental perturbation or a direct measurement of oxidative stress. The release has 11 symbols, one per
+  Table 1 entry with negative score weights. MyGeneSet adds TINAGL1. 12 of 12 query genes enter the pinned
+  human GOA background.
+associations:
+  - term:
+      id: GO:0006979
+      label: response to oxidative stress
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:38674159
+        reference_title: Free Radical-Associated Gene Signature Predicts Survival in Sepsis Patients.
+        supports: SUPPORT
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Table 1 assigns a weight of -1 to GCLM (log fold change -0.90), GSR (log fold change -0.61), MSRA
+          (log fold change -0.98).
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 1.560224e-06
+      p_adjust: 0.03273974
+      overlap: 5
+      query_size: 12
+      target_size: 362
+      overlap_genes: [CYP1B1, GCLM, GSR, JAK2, MSRA]
+    curator_note: >-
+      GCLM, GSR, MSRA are present. Antioxidant and protein-repair enzymes are represented among the negative
+      weights. Their source is a list preselected for redox biology, so their presence is confirmatory.
+  - term:
+      id: GO:0006749
+      label: glutathione metabolic process
+    aspect: biological_process
+    category: supporting_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:38674159
+        reference_title: Free Radical-Associated Gene Signature Predicts Survival in Sepsis Patients.
+        supports: SUPPORT
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Table 1 assigns a weight of -1 to GCLM (log fold change -0.90), GSR (log fold change -0.61).
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.0005108295
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 12
+      target_size: 55
+      overlap_genes: [GCLM, GSR]
+    curator_note: >-
+      GCLM, GSR are present. The smaller arm includes the modifier subunit of the glutathione synthesis enzyme
+      and glutathione reductase. The published classifier does not measure glutathione concentration.
+  - term:
+      id: GO:0006457
+      label: protein folding
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    evidence:
+      - reference: PMID:38674159
+        reference_title: Free Radical-Associated Gene Signature Predicts Survival in Sepsis Patients.
+        supports: SUPPORT
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Table 1 assigns a weight of -1 to DNAJC4 (log fold change -0.75), DNAJC5 (log fold change -0.68).
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.007968316
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 12
+      target_size: 222
+      overlap_genes: [DNAJC4, DNAJC5]
+    curator_note: >-
+      DNAJC4, DNAJC5 are present. These two co-chaperones carry the folding annotation. Their lower signed
+      expression alone does not measure folding capacity.
+published_analyses:
+  - reference: PMID:38674159
+    reference_title: Free Radical-Associated Gene Signature Predicts Survival in Sepsis Patients.
+    analysis_role: original
+    method: Intersect the survival-associated expression list and the reactive-oxygen candidate list. Table
+      1 assigns a unit weight of either sign to each selected transcript. Figure 1C annotates all 37 genes
+      using KEGG.
+    tool: DAVID 6.8
+    annotation_source: KEGG
+    membership_size: 37
+    membership_note: >-
+      The original annotation covers both arms together. The release has 11 symbols, one per Table 1 entry
+      with negative score weights. MyGeneSet adds TINAGL1. 12 of 12 query genes enter the pinned human GOA
+      background.
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11049877/#ijms-25-04574-t001
+    summary: The source reports enrichment for peroxisome and glutathione metabolism among the combined 37
+      genes. The broader pathway comparisons in Figure 5 use separate differentially expressed lists from
+      the score-stratified patients.
+    significance_threshold: 0.05
+    reported_terms:
+      - reported_label: Peroxisome
+        authors_stance: reported
+      - reported_label: Glutathione metabolism
+        authors_stance: reported
+series: SERIES:FENG_SEPSIS_HIGH_RISK_ROS
+series_role: negative score weights
