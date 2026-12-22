@@ -16,14 +16,14 @@ description: >-
   accessions match MSigDB, which maps them to 140 released genes. The benchmark query adds NELL2 (141 symbols).
 associations:
   - term:
-      id: GO:0006304
-      label: DNA modification
-    aspect: biological_process
+      id: GO:0003886
+      label: DNA (cytosine-5-)-methyltransferase activity
+    aspect: molecular_function
     category: core_process
     confidence: medium
     specificity: broadly_expressed
     seed_source: curator_added
-    recovery_status: annotation_supported
+    recovery_status: membership_gap
     insight: confirmatory
     evidence:
       - reference: PMID:20060365
@@ -35,30 +35,20 @@ associations:
           Figure 2 compares DNA methylation measured by HELP in blasts with methylation in normal CD34-positive
           marrow cells. Table S3 lists the hypermethylated genomic fragments in cluster 6. This evidence supports
           the methylation contrast measured by the assay.
-    enrichment_stats:
-      method: fisher
-      p_adjust_method: bonferroni
-      p_value: 0.1718435
-      p_adjust: 1.0
-      overlap: 1
-      query_size: 135
-      target_size: 27
-      overlap_genes: [EXOSC3]
     curator_note: >-
-      DNA modification is core because the defining measurement is methylation at these loci. EXOSC3
-      carries an experimental annotation to DNA deamination (GO:0045006), a child of DNA modification.
-      This supplies the single overlap for the broad parent term. DNA deamination and cytosine methylation
-      are different modifications, and the assay does not implicate EXOSC3 in methylating these loci.
+      HELP measured the CpG methylation state of these loci. Cytosine methyltransferases produce the assayed
+      mark. DNMT3A is absent, and none of the released genes is annotated to this activity. EXOSC3 maps
+      to hypermethylated fragment MSPI0406S00460689. Its DNA deamination annotation (GO:0045006) accounts
+      for the single overlap with the broader DNA modification term (GO:0006304).
   - term:
       id: GO:0006915
       label: apoptotic process
     aspect: biological_process
-    category: supporting_process
-    confidence: medium
+    category: marker_driven_plausible
+    confidence: low
     specificity: broadly_expressed
     seed_source: curator_added
     recovery_status: annotation_supported
-    insight: confirmatory
     evidence:
       - reference: PMID:20060365
         reference_title: DNA methylation signatures identify biologically distinct subtypes in acute myeloid
@@ -66,9 +56,9 @@ associations:
         supports: SUPPORT
         evidence_source: HUMAN_CLINICAL
         explanation: >-
-          Table S3, cluster 6, lists CASP2 (MSPI0406S00400025, NM_032982), PMAIP1 (MSPI0406S00852330, NM_021127),
-          ITGAV (MSPI0406S00142327, NM_002210) in the hypermethylated group compared with normal CD34-positive
-          marrow cells.
+          Table S3 records four hypermethylated loci that map to this term. CASP12 (MSPI0406S00584503,
+          AF486845), CASP2 (MSPI0406S00400025, NM_032982), ITGAV (MSPI0406S00142327, NM_002210) and
+          PMAIP1 (MSPI0406S00852330, NM_021127) each map to a distinct HELP fragment.
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
@@ -79,14 +69,14 @@ associations:
       target_size: 545
       overlap_genes: [CASP12, CASP2, ITGAV, PMAIP1]
     curator_note: >-
-      CASP2, PMAIP1, ITGAV map to the signed fragment list. Death-related loci span a caspase, a proapoptotic
-      Bcl-2 family member and an integrin. Their methylation does not measure the rate of apoptosis.
+      CASP12, CASP2, ITGAV and PMAIP1 account for four of 135 tested genes, close to the 3.8 expected
+      from the background. These loci provide marker-level evidence only. The study did not measure apoptosis.
   - term:
       id: GO:0006355
       label: regulation of DNA-templated transcription
     aspect: biological_process
     category: supporting_process
-    confidence: medium
+    confidence: low
     specificity: broadly_expressed
     seed_source: curator_added
     recovery_status: annotation_supported
@@ -98,7 +88,7 @@ associations:
         supports: SUPPORT
         evidence_source: HUMAN_CLINICAL
         explanation: >-
-          Table S3, cluster 6, lists HNF4A (MSPI0406S00926213, NM_178850), POU5F1 (MSPI0406S00315716, NM_002701),
+          Examples from Table S3, cluster 6, include HNF4A (MSPI0406S00926213, NM_178850), POU5F1 (MSPI0406S00315716, NM_002701),
           TAF3 (MSPI0406S00501433, NM_031923) in the hypermethylated group compared with normal CD34-positive
           marrow cells.
     enrichment_stats:
@@ -113,8 +103,9 @@ associations:
         PIAS2, POU5F1, PPP2CA, RECQL5, RIPPLY3, SAP30BP, TADA2B, TAF3, TGFBR1, TP53INP2, YBX3, ZBTB14, ZNF174,
         ZNF343, ZNF454, ZNF560, ZNF582, ZNF667, ZSCAN1, ZSCAN32]
     curator_note: >-
-      HNF4A, POU5F1, TAF3 map to the signed fragment list. The hypermethylated group includes lineage-associated
-      regulators and a basal transcription component.
+      HNF4A, POU5F1 and TAF3 are examples among the 32 annotated genes in 135 tested. About 22.3 are
+      expected in the background. The term describes proteins encoded at these loci. The HELP measurements
+      do not establish a coordinated change in transcription.
 published_analyses:
   - reference: PMID:20060365
     reference_title: DNA methylation signatures identify biologically distinct subtypes in acute myeloid leukemia.
@@ -127,7 +118,8 @@ published_analyses:
     membership_note: >-
       Table S3 lists 141 distinct HELP fragments and 177 distinct nonempty accessions in this direction. All
       these accessions match MSigDB, which maps them to 140 released genes. The benchmark query adds NELL2
-      (141 symbols).
+      (141 symbols). C19orf33, DHRS12, FAM131A, GSN-AS1, PPIL6 and TIPE2 fall outside the
+      all-GOA background, leaving 135 symbols for the Fisher test.
     data_url: https://ars.els-cdn.com/content/image/1-s2.0-S1535610809004206-mmc3.xls
     summary: >-
       Table S3 identifies the hypermethylated loci in cluster 6. Figure 2 displays the cluster-specific methylation
@@ -135,13 +127,14 @@ published_analyses:
   - reference: PMID:29150651
     reference_title: Comprehensive functional enrichment analysis of male infertility.
     analysis_role: reanalysis
+    tool: GSEA
     method: >-
-      Compare enriched gene sets between subtypes of nonobstructive azoospermia.
+      Use the MSigDB C2 v5.0 collection and compare enriched gene sets across subtypes of nonobstructive
+      azoospermia.
     summary: >-
-      Table 3 places the signature among upregulated sets shared by meiotic arrest and postmeiotic arrest.
+      Table 3 places this signature in the downregulated column shared by meiotic arrest and postmeiotic
+      arrest. The UP suffix refers to hypermethylation in the original AML comparison.
     data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5693951/
     reported_terms:
       - reported_label: FIGUEROA_AML_METHYLATION_CLUSTER_6_UP
         authors_stance: reported
-series: SERIES:FIGUEROA_AML_METHYLATION_CLUSTER_6
-series_role: hypermethylated
