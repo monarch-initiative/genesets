@@ -14,20 +14,27 @@ description: >-
   MEMBERSHIP CAPTURE: the 273 distinct gene public names annotated without a NOT
   qualifier, of which 222 are GO Consortium worm GAF symbols and form the scored
   membership; 51 resolve to no GAF symbol.
-  BASELINE, added because a shared-paper percentage means nothing on its own: a gene
-  studied in one paper shares that paper with whatever GO annotation it carries,
-  whichever term, so the expected rate is NOT zero. The control is the shared-paper
-  rate over every paper-citing GO annotation of this set's scored members,
-  regardless of term, and the script prints it per set. For this set it is 56 of 171
-  paper-citing members, 33%.
-  A per-term figure is only informative insofar as it DEPARTS from that. CIRCULARITY
+  CONTROL, and the second attempt at one. A shared-paper percentage means nothing on
+  its own, so each measured term is placed against the distribution of the SAME
+  statistic over every GO term with at least 10 testable carriers in this set
+  (126 of them here, rates running 0%-100%, median 10%). An earlier version
+  compared instead against the rate over the UNION of each member's paper-citing
+  annotations; that is not the same quantity, because sharing a paper via one term
+  implies sharing via some annotation, so the union rate is an upper bound that any
+  single term is expected to fall below. Four "below or on baseline" readings drawn
+  from it were wrong and are corrected in the term notes. CIRCULARITY
   CAVEAT, and this set holds
   the batch record: of the 44 testable members carrying both this phenotype and a
   GO:0018996 annotation, 36 (82%) share at least one identical WBPaper between the
   phenotype record and the GO annotation (80% of all 45 closure carriers). Against
-  this set's 33% baseline that is +49 points, the largest departure in the batch and
-  the one result where "an echo of the same curators" is supported rather than
-  assumed. The full
+  the like-for-like control that is the 90th percentile of this set's 126 terms with
+  at least 10 testable carriers, median 10%. Note that the raw rate is the batch's
+  highest while the PERCENTILE is not: this set's control distribution reaches 100%,
+  so several ordinary terms here are also heavily paper-shared, and the moulting
+  term is extreme in absolute terms rather than relative to its own set. An
+  intermediate version claimed "+49 points, the largest departure in the batch";
+  that came from the invalid union baseline and overstated how exceptional the term
+  is within its set. The full
   batch ranking, for reference, covering EVERY measured term rather than the
   highlights (two earlier versions omitted terms and so miscounted the "Nth most
   circular" claims downstream), is moulting GO:0018996 82% > moulting cycle
@@ -82,11 +89,16 @@ associations:
       The remaining 10 are core endocytic machinery: dyn-1, rab-5, rab-7, rme-8,
       hgrs-1, vps-45, sand-1, dpy-23, csnk-1 and dnj-25. MEASURED rather than left to
       the reader: removing the ptr family from the membership, the term and the
-      population leaves 10 of 205 against 111 of 11,919, nominal p ~2e-05 — still
-      significant, but fifteen orders of magnitude weaker than the 1e-20 headline.
-      The term therefore survives on its own, carried by canonical endocytic genes,
-      and that is why it stays filed mechanistic; but the headline p-value is a
-      family-size artefact and should not be quoted on its own.
+      population leaves 10 of 205 against 111 of 11,919, p ~2e-05 — which is NOMINAL
+      ONLY and does NOT clear this corpus's own gate. The eval applies Bonferroni over
+      93,780 term-set tests, so the threshold is p < 5.3e-07 and the family-removed
+      result adjusts to ~1.9, nowhere near significant. Stated plainly: the
+      mechanistic reading of this term rests on 10 canonical endocytic genes, NOT on
+      a result that would survive the enrichment gate once the ptr family is removed.
+      It is filed enrichment_recovered because the term as GO defines it, ptr
+      paralogs included, does clear the gate (1.15e-15 adjusted); the family-removed
+      figure is a robustness check showing the term is not purely a family artefact,
+      not a second significant finding.
       The mechanism sentence is also narrowed. Moulting is usually described as
       cuticle synthesis and the enrichment instead points at membrane trafficking,
       which is genuinely not entailed by the phenotype. What an earlier version
@@ -95,9 +107,10 @@ associations:
       claim, and is withdrawn too: GO says these genes do endocytosis, not where or
       on what substrate. Evidence over the carriers is IBA:25, IMP:12, IEA:3 distinct
       genes, so the term is fed mostly by projection, which is also why its 42% of 12
-      testable members falls to 17% over all 29 closure carriers. Against this set's
-      33% baseline the 42% is +9 points, a weak elevation rather than the clear echo
-      the moulting term shows at +49.
+      testable members falls to 17% over all 29 closure carriers. Against the
+      like-for-like control the 42% is the 82nd percentile of this set's 126 control
+      terms (median 10%) — elevated, though less so than the moulting terms at the
+      90th.
   - term:
       id: GO:0018996
       label: molting cycle, collagen and cuticulin-based cuticle

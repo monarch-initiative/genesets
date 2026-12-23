@@ -19,29 +19,35 @@ description: >-
   membership; 119 resolve to no GAF symbol. CIRCULARITY CAVEAT: as for the extended
   pole, and worse here. Of the 93 scored members carrying both this phenotype and a
   GO:0008340 annotation, 55 (59%) share at least one identical WBPaper between the
-  two records; all 93 are testable, so 59% is the figure for all carriers too.
+  two records; all 93 are testable, so 59% is the figure for all carriers too. That
+  is the 100th percentile of this set's control distribution: the single most
+  paper-shared term of the 390 with at least 10 testable carriers here.
   HOW THE FIGURE IS COMPUTED, since two annotation sets are in play: circularity is
   measured on the SCORED membership (the GAF-resolved subset) against WormBase's own
   gene_association.WS298.wb.gz, which is the only file carrying both WBPaper and PMID
   references. The enrichment counts come from the GO Consortium wb.gaf.gz. The two
-  BASELINE, added because a shared-paper percentage means nothing on its own: a gene
-  studied in one paper shares that paper with whatever GO annotation it carries,
-  whichever term, so the expected rate is NOT zero. The control is the shared-paper
-  rate over every paper-citing GO annotation of this set's scored members,
-  regardless of term, and the script prints it per set. For this set it is 96 of 398
-  paper-citing members, 24%.
-  A per-term figure is only informative insofar as it DEPARTS from that, and
+  CONTROL, and the second attempt at one. A shared-paper percentage means nothing on
+  its own, so each measured term is placed against the distribution of the SAME
+  statistic over every GO term with at least 10 testable carriers in this set
+  (390 of them here, rates running 0%-59%, median 8%). An earlier version
+  compared instead against the rate over the UNION of each member's paper-citing
+  annotations; that is not the same quantity, because sharing a paper via one term
+  implies sharing via some annotation, so the union rate is an upper bound that any
+  single term is expected to fall below. Four "below or on baseline" readings drawn
+  from it were wrong and are corrected in the term notes.
   earlier versions of these notes interpreted the raw percentages without any such
   reference point.
   files differ slightly in coverage, so a closure-carrier count here can exceed the
   enrichment's carrier count for the same term by a few genes. That gap is DIAGNOSED
   rather than asserted: the script prints, per term, which carriers each file sees
   that the other does not. It is a handful of named genes with an extra WormBase
-  annotation — for GO:0008340 in this pole, aap-1, daf-15, gro-1, sca-1 and tph-1
-  (85 here against 80 in the enrichment); for GO:0042742 in the susceptibility set,
-  fmo-2, sca-1, skr-3, trf-1 and vab-9 against his-12 and hsp-16.1 the other way. At
-  that size it cannot move a percentage materially, and both counts are reported as
-  measured. An earlier version computed circularity over every
+  annotation — for GO:0008340 IN THIS POLE, ckr-2, cup-5, hgap-2, sca-1 and swsn-1
+  (93 here against 88 in the enrichment), and for GO:0006950, akir-1, amx-1, calu-1,
+  jmjd-1.2, sca-1 and sphk-1 against pola-1, polg-1 and pqn-76 the other way. (An
+  earlier version of this paragraph quoted the EXTENDED pole's genes and counts —
+  aap-1, daf-15, gro-1, sca-1, tph-1, 85 against 80 — which are that file's figures,
+  not this one's.) At that size the gap cannot move a percentage materially, and
+  both counts are reported as measured. An earlier version computed circularity over every
   gene WormBase annotates to the phenotype rather than the scored membership, which
   made testable counts exceed the enrichment's own carrier counts -- impossible
   within one population, and the sign the two were being mixed.
@@ -84,12 +90,15 @@ associations:
     curator_note: >-
       145 of 1,145 annotated genes, nominal p ~1e-34, with 25% shared-paper overlap
       (30 of 121 testable members, 20% of all 148 closure carriers). AGAINST THE
-      BASELINE this is the finding that changed: this set's control rate is 24%, so
-      at 25% the term sits essentially ON baseline (+1 point). It is not "low for a
-      term this close to the phenotype", as earlier versions said — it is
-      unremarkable, indistinguishable from what any paper-citing annotation of these
-      members scores. The comparison those versions drew with the batch minimum was
-      beside the point. An earlier version claimed the minimum outright, and a
+      LIKE-FOR-LIKE CONTROL that is the 96th percentile of this set's 390 terms with
+      at least 10 testable carriers, whose median is 8% — strongly elevated. This
+      figure has now been described three ways and only the third is right: first as
+      "the lowest measurable circularity in the batch" (wrong, other terms are
+      lower), then as sitting "essentially ON baseline, unremarkable" (wrong, from
+      the invalid union comparison), and now as 96th percentile. The lesson is that
+      25% looks small only next to other tautology-adjacent terms; next to what an
+      ordinary term scores on this membership it is large. An earlier version claimed
+      the minimum outright, and a
       reflow of that correction left a sentence fragment here asserting that
       stress-response annotation comes "from many assays rather than from lifespan
       papers" — unmeasured (the script reports shared papers and evidence codes, not

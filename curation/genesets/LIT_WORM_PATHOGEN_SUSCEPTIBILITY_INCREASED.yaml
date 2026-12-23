@@ -33,13 +33,15 @@ description: >-
   CONTROL: a set where GO enrichment recovers the selection criterion and almost
   nothing else. The one exception is the MAPK cascade result below, which is the
   only mechanistic claim this set supports.
-  BASELINE, added because a shared-paper percentage means nothing on its own: a gene
-  studied in one paper shares that paper with whatever GO annotation it carries,
-  whichever term, so the expected rate is NOT zero. The control is the shared-paper
-  rate over every paper-citing GO annotation of this set's scored members,
-  regardless of term, and the script prints it per set. For this set it is 68 of 129
-  paper-citing members, 53% — the second highest in the batch.
-  A per-term figure is only informative insofar as it DEPARTS from that.
+  CONTROL, and the second attempt at one. A shared-paper percentage means nothing on
+  its own, so each measured term is placed against the distribution of the SAME
+  statistic over every GO term with at least 10 testable carriers in this set
+  (132 of them here, rates running 0%-79%, median 18%). An earlier version
+  compared instead against the rate over the UNION of each member's paper-citing
+  annotations; that is not the same quantity, because sharing a paper via one term
+  implies sharing via some annotation, so the union rate is an upper bound that any
+  single term is expected to fall below. Four "below or on baseline" readings drawn
+  from it were wrong and are corrected in the term notes.
   All circularity figures in this file are measured on the SCORED membership
   against WormBase's own gene_association.WS298.wb.gz, with "testable" meaning
   the carrier's annotation cites a paper at all; see
@@ -65,9 +67,11 @@ associations:
       p ~2e-97, and at 78% shared-paper overlap (60 of 77 testable members; 77% of
       all 78 closure carriers) the FOURTH most circular term in the batch, behind
       the two moulting terms (82% and 80%) and this set's own Gram-negative child
-      (79%). Against this set's own 53% baseline it is +25 points, so the overlap is
-      genuinely elevated and not merely what any annotation of this membership
-      scores — though the margin is much smaller than the raw 78% implies. Successive
+      (79%). Against the like-for-like control it is the 98th percentile of this
+      set's 132 terms with at least 10 testable carriers, median 18%, so the overlap
+      is strongly elevated. (An intermediate version said "+25 points over a 53%
+      baseline"; that baseline unioned every annotation of the membership and is not
+      comparable with one term's rate.) Successive
       versions of this note said second and then third, both times
       because the batch ranking they were checked against was missing a term; the
       ranking in LIT_WORM_MOLT_DEFECT.yaml is now complete. (The SET is still second
@@ -93,8 +97,9 @@ associations:
     insight: confirmatory
     curator_note: >-
       58 of 134 annotated genes, nominal p ~1e-77, and 79% shared-paper overlap (48
-      of 61 testable), the highest of this set and THIRD among individual terms in
-      the batch, behind the two moulting terms at 82% and 80%. (An earlier version
+      of 61 testable, the 99th percentile of this set's 132 control terms), the
+      highest of this set and THIRD among individual terms in the batch by raw rate,
+      behind the two moulting terms at 82% and 80%. (An earlier version
       said second, counting the two moulting terms as one.) TWO CORRECTIONS to an earlier
       version of this entry, both material. First, it claimed the term "identifies
       the pathogen class the curated assays actually used, which is dominated by
@@ -125,10 +130,13 @@ associations:
       and the JNK cascades, so assigning them to one arm, as an earlier version of
       this note did for mek-1 and mlk-1, is not something GO supports. The specific
       claim is made by GO:0038066 below, which is the
-      term the argument was always about. Circularity 6 of 12 testable (50%) is ON
-      this set's 53% baseline — 3 points below it — so earlier versions that quoted
-      the 50% as a circularity finding were reading noise; the term's real weakness
-      is its breadth across MAPK arms. For the record it is 46% of
+      term the argument was always about. Circularity 6 of 12 testable (50%) is the
+      86th percentile of this set's 132 control terms, median 18% — elevated, not
+      noise. An intermediate version called it "reading noise" on the strength of the
+      invalid union baseline (53%); that was wrong, and the earlier versions which
+      treated the 50% as a real circularity figure were right. The term's weakness is
+      its breadth across MAPK arms, which is a separate point from its paper overlap.
+      For the record it is 46% of
       all 13 carriers.
   - term:
       id: GO:0038066

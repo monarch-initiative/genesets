@@ -209,29 +209,43 @@ def read_go_annotations(path: str):
     return annotated, refs, codes
 
 
-def baseline(members, refs) -> tuple[int, int]:
-    """Shared-paper rate over ALL paper-citing GO annotations of the scored members.
+def term_distribution(members, anc, refs, min_testable=MIN_TESTABLE):
+    """Shared-paper rate of EVERY term with >= min_testable testable carriers here.
 
-    THE CONTROL THE PER-TERM MEASURE LACKED. A shared-paper percentage means nothing
-    on its own: a gene studied in a single paper shares that paper with whatever GO
-    annotation it has, whichever term, so the expected rate is not 0%. Earlier
-    versions of this analysis read 78-82% as "an echo of the same curators" and 7% as
-    evidence of "a different curation act" with no idea what an uninformative term
-    would score on the same membership.
+    THE LIKE-FOR-LIKE CONTROL. An earlier version compared a per-term rate against
+    the rate over the UNION of each member's paper-citing annotations, which is not
+    the same quantity: per gene, "shares a paper via term T" implies "shares a paper
+    via some annotation", so the union rate is an upper bound and an arbitrary term
+    is EXPECTED to fall below it. Four "below or on baseline" readings were drawn
+    from that comparison and did not follow from it.
 
-    Returns (members with any paper-citing annotation, those sharing a paper with
-    their own phenotype record on ANY term). A per-term figure is only interesting
-    insofar as it departs from this.
+    This instead builds the distribution of the SAME statistic -- shared/testable,
+    computed as circularity() computes it -- over every GO term with at least
+    min_testable testable carriers among these members. A measured term is then
+    placed by its percentile in that distribution: like compared with like.
+
+    Returns {term: (testable, shared)}.
     """
-    testable = shared = 0
-    for gene, phenotype_papers in members.items():
+    per_term_testable: dict[str, set[str]] = collections.defaultdict(set)
+    per_term_shared: dict[str, set[str]] = collections.defaultdict(set)
+    for gene in members:
         cited = refs.get(gene, {})
         if not cited:
             continue
-        testable += 1
-        if phenotype_papers & set().union(*cited.values()):
-            shared += 1
-    return testable, shared
+        phenotype_papers = members[gene]
+        for t, papers in cited.items():
+            hit = bool(phenotype_papers & papers)
+            for a in anc.get(t, ()):
+                per_term_testable[a].add(gene)
+                if hit:
+                    per_term_shared[a].add(gene)
+    return {t: (len(genes), len(per_term_shared.get(t, ())))
+            for t, genes in per_term_testable.items() if len(genes) >= min_testable}
+
+
+def percentile_of(rate: float, rates: list[float]) -> float:
+    """Share of the distribution at or below `rate`, as a percentage."""
+    return 100.0 * sum(1 for r in rates if r <= rate) / len(rates) if rates else 0.0
 
 
 def circularity(members, term, anc, annotated, refs, codes):
@@ -312,12 +326,16 @@ def main() -> int:
         # and this reads WormBase's own file, which differ by a few genes per term
         # (the per-term diagnostic below names them).
         scored = {g: papers for g, papers in genes.items() if g in symbols}
-        base_testable, base_shared = baseline(scored, refs)
-        if base_testable:
-            print(f"    BASELINE over any term: {base_shared} of {base_testable} "
-                  f"paper-citing members share a paper with their own phenotype "
-                  f"record ({100 * base_shared / base_testable:.0f}%). A per-term "
-                  f"figure is only meaningful against this.", file=sys.stderr)
+        dist = term_distribution(scored, anc, refs)
+        rates = sorted(100.0 * sh / te for te, sh in dist.values())
+        if rates:
+            mid = rates[len(rates) // 2]
+            print(f"    CONTROL DISTRIBUTION: {len(dist)} GO terms have >= "
+                  f"{MIN_TESTABLE} testable carriers in this set; their shared-paper "
+                  f"rates run {rates[0]:.0f}%-{rates[-1]:.0f}%, median {mid:.0f}%. "
+                  f"Measured terms are placed by percentile in THIS, not against a "
+                  f"union-over-all-terms rate, which is an upper bound and so makes "
+                  f"any single term look low.", file=sys.stderr)
         for term in MEASURED_TERMS[pid]:
             closure, testable, shared, ev = circularity(
                 scored, term, anc, annotated, refs, codes)
@@ -331,6 +349,10 @@ def main() -> int:
                 verdict = (f"{len(shared) / len(testable) * 100:.0f}% of testable "
                            f"share a WBPaper "
                            f"({len(shared) / len(closure) * 100:.0f}% of all carriers)")
+            if len(testable) >= MIN_TESTABLE and rates:
+                pct = percentile_of(100.0 * len(shared) / len(testable), rates)
+                verdict += (f"; {pct:.0f}%ile of the {len(dist)} terms with "
+                            f">= {MIN_TESTABLE} testable carriers here")
             codes_seen = ", ".join(f"{c}:{n}" for c, n in ev.most_common())
             print(f"    {term}: closure {len(closure)}, testable {len(testable)}, "
                   f"shared {len(shared)} -- {verdict}", file=sys.stderr)

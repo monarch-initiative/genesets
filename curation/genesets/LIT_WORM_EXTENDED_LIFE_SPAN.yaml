@@ -32,13 +32,15 @@ description: >-
   measured on the SCORED membership (the GAF-resolved subset) against WormBase's own
   gene_association.WS298.wb.gz, which is the only file carrying both WBPaper and PMID
   references. The enrichment counts come from the GO Consortium wb.gaf.gz. The two
-  BASELINE, added because a shared-paper percentage means nothing on its own: a gene
-  studied in one paper shares that paper with whatever GO annotation it carries,
-  whichever term, so the expected rate is NOT zero. The control is the shared-paper
-  rate over every paper-citing GO annotation of this set's scored members,
-  regardless of term, and the script prints it per set. For this set it is 70 of 396
-  paper-citing members, 18%.
-  A per-term figure is only informative insofar as it DEPARTS from that, and
+  CONTROL, and the second attempt at one. A shared-paper percentage means nothing on
+  its own, so each measured term is placed against the distribution of the SAME
+  statistic over every GO term with at least 10 testable carriers in this set
+  (414 of them here, rates running 0%-50%, median 4%). An earlier version
+  compared instead against the rate over the UNION of each member's paper-citing
+  annotations; that is not the same quantity, because sharing a paper via one term
+  implies sharing via some annotation, so the union rate is an upper bound that any
+  single term is expected to fall below. Four "below or on baseline" readings drawn
+  from it were wrong and are corrected in the term notes.
   earlier versions of these notes interpreted the raw percentages without any such
   reference point.
   files differ slightly in coverage, so a closure-carrier count here can exceed the
@@ -131,9 +133,12 @@ associations:
       because the annotation traces to the same kind of assay that defined the
       membership. The measurement behind that judgment: 36 of the 85 scored members
       carrying both (42%) share an identical WBPaper between the phenotype record
-      and the GO annotation, every one of the 85 being testable. Against this set's
-      18% baseline that is +24 points, so the overlap is genuinely elevated and not
-      just what any paper-citing annotation would score here. The carriers are
+      and the GO annotation, every one of the 85 being testable. Against the
+      like-for-like control that is the 99th percentile of this set's 414 terms with
+      at least 10 testable carriers, median 4% — strongly elevated. (An intermediate
+      version said "+24 points over an 18% baseline"; that baseline unioned every
+      annotation of the membership, which is an upper bound and not comparable with
+      one term's rate. The conclusion holds; the basis is now valid.) The carriers are
       IMP:71, IGI:37, IEA:5, IBA:1, IDA:1 distinct genes of the 85 (a gene with two
       codes counts under both, so the total exceeds the carrier count), i.e.
       overwhelmingly worm experiment, which is exactly why the overlap is high. A

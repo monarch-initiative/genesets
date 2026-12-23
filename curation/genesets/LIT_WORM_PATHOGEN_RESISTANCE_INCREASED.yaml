@@ -38,13 +38,15 @@ description: >-
   phenotype curator wrote them and the result cannot be circular with WormBase
   phenotype curation. For the same reason it is not independently corroborated by
   worm experiment either — it rests on orthology-based inference.
-  BASELINE, added because a shared-paper percentage means nothing on its own: a gene
-  studied in one paper shares that paper with whatever GO annotation it carries,
-  whichever term, so the expected rate is NOT zero. The control is the shared-paper
-  rate over every paper-citing GO annotation of this set's scored members,
-  regardless of term, and the script prints it per set. For this set it is 12 of 74
-  paper-citing members, 16% — the lowest in the batch.
-  A per-term figure is only informative insofar as it DEPARTS from that.
+  CONTROL, and the second attempt at one. A shared-paper percentage means nothing on
+  its own, so each measured term is placed against the distribution of the SAME
+  statistic over every GO term with at least 10 testable carriers in this set
+  (88 of them here, rates running 0%-45%, median 9%). An earlier version
+  compared instead against the rate over the UNION of each member's paper-citing
+  annotations; that is not the same quantity, because sharing a paper via one term
+  implies sharing via some annotation, so the union rate is an upper bound that any
+  single term is expected to fall below. Four "below or on baseline" readings drawn
+  from it were wrong and are corrected in the term notes.
   All circularity figures in this file are measured on the SCORED membership
   against WormBase's own gene_association.WS298.wb.gz, with "testable" meaning
   the carrier's annotation cites a paper at all; see
