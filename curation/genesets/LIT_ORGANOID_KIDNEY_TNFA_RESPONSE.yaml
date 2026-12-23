@@ -1,0 +1,131 @@
+gene_set_id: LIT:ORGANOID_KIDNEY_TNFA_RESPONSE
+gene_set_name: ORGANOID_KIDNEY_TNFA_RESPONSE
+collection: LIT:ORGANOID
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: NA
+n_genes: 322
+description: >-
+  The 322 proteins whose abundance changes significantly when a human iPSC-derived
+  kidney organoid is exposed to the cytokine stressor TNF-alpha for 24-48 h
+  (Lassé et al. 2023, PMID:37580326, Supplementary Table 10). This is the New
+  Approach Methodology use case in its purest form: a human in vitro model, a
+  defined chemical exposure, and a measured molecular response offered as a
+  replacement for animal testing. The authors go further than most and check human
+  relevance directly, flagging each protein for whether it was assayed in two
+  proteinuric-kidney-disease cohorts (ERCB and NEPTUNE). DIRECTION is recorded as
+  NA. Supplementary Table 10 carries only significance flags
+  (significant_in_organoid_cells, significant_in_organoid_culture_medium) and
+  cohort-assay flags; it has NO fold-change or sign column, and the paper calls the
+  322 "differentially expressed proteins" without stating that all are increased.
+  The set is therefore undirected. MEMBERSHIP CAPTURE: all 322
+  gene_first symbols of the table, normalised to approved HGNC symbols (release
+  2026-12-01; 20 alias-mapped, none unmatched), giving 322 symbols. The sheet holds
+  999 rows, of which 677 carry no gene_first value at all; the capture script now
+  counts and reports them rather than dropping them silently, and 322 is both what
+  survives and what the sheet name (ST10_322_prot_tnfa_sig) declares, so the blanks
+  are padding rather than lost members.
+  THE FINDING, and the reason this set belongs in a GO-enrichment benchmark: of the
+  85 terms significant for this membership, ZERO relate to cytokine signalling,
+  inflammation, immunity, NF-kappaB or tumour necrosis factor. A stressor-response
+  set from a TNF-alpha experiment does not return TNF-alpha biology. The effectors
+  are present but too few to enrich, and the list is dominated instead by abundant
+  housekeeping proteins, which is the characteristic bias of a mass-spectrometry
+  readout. For NAM work this is the practical lesson: the organoid detected the
+  exposure, but GO over-representation on the resulting protein list does not
+  recover what the exposure was.
+  N_GENES CONVENTION: n_genes is 322, which here is both the reported and the
+  scored count: every one of the 322 symbols normalised to an approved HGNC
+  symbol, so nothing was dropped.
+  SEED_SOURCE SEMANTICS: `enrichment_recovered` means genesets-rs (Fisher,
+  Bonferroni < 0.05 over the five organoid sets x GO terms, goa_human, GO
+  releases/2026-07-26) recovered the term for this membership; `curator_added`
+  means it did not.
+associations:
+  - term:
+      id: GO:0006954
+      label: inflammatory response
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:37580326
+        reference_title: >-
+          An integrated organoid omics map extends modeling potential of kidney
+          disease.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        snippet: differentially expressed proteins, including cytokines and complement components
+        explanation: >-
+          The authors describe the TNF-alpha response of the organoid as including
+          cytokines and complement components, the biology this term covers.
+    curator_note: >-
+      The core biology of the experiment, annotated in the membership and NOT
+      recovered: 10 of 322 members carry the term, against a term size of 409, which
+      is nowhere near significance. The carriers include the proteins the authors
+      build their argument on — C3 and VCAM1, the two they validate against human
+      cohorts, plus CXCL10, PTX3, HMGB1, HSPG2 and HNRNPA0. So the inflammatory
+      signal is real, specific and verifiable by inspection, and invisible to
+      over-representation testing. Recorded as core_process with recovery_status
+      annotation_supported because the term's annotations are present and correct in
+      this membership, and the dominant failure is statistical power against a list
+      of abundant proteins. There is a PARTIAL ANNOTATION GAP underneath it, which
+      sharpens the point: ICAM1, NFKB2 and ITGA3 are named by the paper as
+      TNF-alpha-induced and are all three in this membership, all three carry GO
+      annotations, and NONE of them is annotated to this term or to response to
+      tumour necrosis factor. So the NF-kappaB-axis proteins that would most directly
+      evidence the exposure are present in the data, known to GO, and attached to
+      none of the terms the experiment is about.
+  - term:
+      id: GO:0034612
+      label: response to tumor necrosis factor
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      The literal description of the experiment, and the single most direct test of
+      whether enrichment can recover a known exposure. 6 of 322 members reach the
+      term against a size of 151, and only TUBA1A carries it directly; not
+      significant. If a method cannot return "response to tumour necrosis factor"
+      for a TNF-alpha exposure, the limitation is worth recording explicitly rather
+      than leaving the set to look like a success on its other terms.
+  - term:
+      id: GO:0070062
+      label: extracellular exosome
+    aspect: cellular_component
+    category: nonspecific
+    confidence: high
+    specificity: ubiquitous
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    artifact_cause: over_annotation
+    insight: confirmatory
+    curator_note: >-
+      The top term instead (122 of 2,102, nominal p ~2e-38), as for both on-target
+      cell-type sets. Together with RNA binding (101 of 1,628) and cytosol (168 of
+      5,148) it describes an abundant-protein list rather than a cytokine response.
+      Nonspecific, artifact_cause over_annotation.
+  - term:
+      id: GO:0003723
+      label: RNA binding
+    aspect: molecular_function
+    category: nonspecific
+    confidence: high
+    specificity: ubiquitous
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    artifact_cause: over_annotation
+    insight: confirmatory
+    curator_note: >-
+      101 of 1,628 annotated genes, nominal p ~2e-33. A 1,600-gene term dominated by
+      highly expressed proteins; in a mass-spectrometry differential list it reports
+      abundance, not regulation.

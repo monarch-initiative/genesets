@@ -1,0 +1,90 @@
+gene_set_id: LIT:ORGANOID_KIDNEY_OFFTARGET_NEURAL
+gene_set_name: ORGANOID_KIDNEY_OFFTARGET_NEURAL
+collection: LIT:ORGANOID
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+series: SERIES:ORGANOID_KIDNEY_FIDELITY
+series_role: off_target_neural
+n_genes: 851
+description: >-
+  Marker genes of the "Neural-1" cluster of a human iPSC-derived KIDNEY organoid
+  (Lassé et al. 2023, PMID:37580326, Supplementary Table 4). This is an OFF-TARGET
+  population: a kidney organoid differentiation protocol is meant to produce
+  nephron lineages, and instead a large fraction of the cells adopt neural identity.
+  Off-target cells are the best-known failure mode of organoid New Approach
+  Methodologies (NAMs), and this set exists so that the gold standard contains the
+  artifact explicitly rather than only the intended biology. The correct enrichment
+  result for this set is neural, and that correctness is precisely the evidence of
+  model infidelity: GO is describing real cells that the model was not supposed to
+  make. MEMBERSHIP CAPTURE: the 851 distinct marker genes the authors report for
+  this cluster at adjusted p < 0.05 and avg_log2FC > 0.25, normalised to approved
+  HGNC symbols (release 2026-12-01; 15 mapped from an alias or previous symbol, 7
+  unmatched and dropped), giving 844 symbols.
+  N_GENES CONVENTION: n_genes is 851, the count the authors report for this
+  cluster, per the schema's "number of genes in the source set". The GMT row and
+  the counts quoted in the notes below are the 844 symbols that survive HGNC
+  normalisation, which is what was actually scored.
+  SEED_SOURCE SEMANTICS: `enrichment_recovered` means genesets-rs (Fisher,
+  Bonferroni < 0.05 over the five organoid sets x GO terms, goa_human, GO
+  releases/2026-07-26) recovered the term for this membership; `curator_added`
+  means it did not.
+associations:
+  - term:
+      id: GO:0007399
+      label: nervous system development
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: lineage_shared
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:37580326
+        reference_title: >-
+          An integrated organoid omics map extends modeling potential of kidney
+          disease.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          The authors identify this cluster as a neural population in their
+          single-cell analysis of the organoid, alongside the nephron lineages.
+    curator_note: >-
+      204 of 1,758 annotated genes, nominal p ~2e-43. Confirmatory for the cluster's
+      own identity and, read at the level of the model, the clearest possible
+      statement that the differentiation went off target. Recorded as core_process
+      because the term genuinely describes these cells; the artifact is the
+      population's presence in a kidney organoid, not the annotation.
+  - term:
+      id: GO:0030424
+      label: axon
+    aspect: cellular_component
+    category: core_component
+    confidence: high
+    specificity: cell_type_specific
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      113 of 652 annotated genes, nominal p ~3e-39, with synapse (175 of 1,686) and
+      neuron projection (156 of 1,321) alongside it. Structures that have no business
+      in a kidney: these cells are not merely neural by transcriptional signature,
+      they are building neuronal compartments.
+  - term:
+      id: GO:0001822
+      label: kidney development
+    aspect: biological_process
+    category: false_association
+    confidence: high
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    artifact_cause: wrong_biology
+    curator_note: >-
+      The term the model was supposed to deliver, recorded here as the thing a method
+      must NOT report for this set. Only 9 of 844 members are annotated to it, and it
+      is not significant. A tool that returned kidney development for this cluster,
+      because the experiment is labelled "kidney organoid", would be reading the
+      label rather than the cells.
