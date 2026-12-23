@@ -1,0 +1,193 @@
+gene_set_id: MSIGDB:GAZDA_DIAMOND_BLACKFAN_ANEMIA_PROGENITOR_DN
+gene_set_name: GAZDA_DIAMOND_BLACKFAN_ANEMIA_PROGENITOR_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 66
+description: >-
+  Gazda et al. compared sorted multipotential bone marrow progenitors from three RPS19-mutated patients
+  with Diamond-Blackfan anemia in remission and six controls. This arm comprises 66 current symbols assigned
+  to the patient-lower side of Supplemental Table 1. 66/68 source probes had the reported direction in
+  the deposited group means. The paper used additional normalization and selection steps.
+series: SERIES:GAZDA_DIAMOND_BLACKFAN_ANEMIA_PROGENITOR
+series_role: DBA_multipotential_lower
+contexts:
+  - term:
+      id: MONDO:0015253
+      label: Diamond-Blackfan anemia
+    context_type: disease
+    role_note: The three participants had RPS19 mutations and had been in clinical remission without anemia
+      treatment for at least ten years.
+  - term:
+      id: CL:0000837
+      label: hematopoietic multipotent progenitor cell
+    context_type: cell_type
+    role_note: The authors isolated the multipotential fraction by sorting CD34-positive, CD71-negative,
+      CD45RA-negative cells.
+  - term:
+      id: UBERON:0002371
+      label: bone marrow
+    context_type: anatomical_structure
+    role_note: Patient and control progenitors were sorted from bone marrow.
+associations:
+  - term:
+      id: GO:0042254
+      label: ribosome biogenesis
+    aspect: biological_process
+    category: core_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      NOP56 is part of the small nucleolar RNP machinery and EXOSC10 participates in pre-rRNA processing.
+      They give the patient-lower multipotential signature a ribosome maturation component before lineage
+      restriction.
+    evidence:
+      - reference: PMID:16741228
+        reference_title: Defective ribosomal protein gene expression alters transcription, translation,
+          apoptosis, and oncogenic pathways in Diamond-Blackfan anemia.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          A curator check of GSE41599 gives these mean MAS 5.0 array intensities in patients versus controls
+          for the multipotential fraction: NOP56 (200875_s_at, 1141.6 versus 2933.3), EXOSC10 (207541_s_at,
+          218.2 versus 495.0), PRKDC (208694_at, 243.9 versus 548.4). These are deposited expression measurements.
+          The paper used regression normalization before selecting its list.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.01619713
+      p_adjust: 1.0
+      overlap: 4
+      query_size: 65
+      target_size: 290
+      overlap_genes: [EXOSC10, NOP56, NUP160, PRKDC]
+  - term:
+      id: GO:0005643
+      label: nuclear pore
+    aspect: cellular_component
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      NUP54 and NUP160 encode two distinct nuclear pore components. Both transcripts are lower in the
+      DBA multipotential fraction, supporting a moderate-confidence inference about expression of pore
+      components. Nuclear transport and export rates were not measured.
+    evidence:
+      - reference: PMID:16741228
+        reference_title: Defective ribosomal protein gene expression alters transcription, translation,
+          apoptosis, and oncogenic pathways in Diamond-Blackfan anemia.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          In the same GSE41599 multipotential samples, a curator comparison of mean MAS 5.0 signals in
+          the three DBA patients versus six controls gives NUP54 (218256_s_at, 917.1 versus 2210.0), NUP160
+          (212709_at, 171.9 versus 403.2).
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.04193868
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 65
+      target_size: 97
+      overlap_genes: [NUP160, NUP54]
+  - term:
+      id: GO:0006281
+      label: DNA repair
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      BRCA2, HELLS, PRKDC and SMC5 each have lower mean expression in the DBA multipotential fraction.
+      These four repair-associated transcripts support a DNA repair interpretation at moderate confidence.
+      The expression measurements do not establish a defect in DNA repair capacity.
+    evidence:
+      - reference: PMID:16741228
+        reference_title: Defective ribosomal protein gene expression alters transcription, translation,
+          apoptosis, and oncogenic pathways in Diamond-Blackfan anemia.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          In a curator reanalysis of GSE41599, the mean MAS 5.0 signals across three DBA and six control
+          multipotential samples, respectively, were BRCA2 (208368_s_at, 10.8 versus 59.1), HELLS (220085_at,
+          11.6 versus 107.0), PRKDC (208694_at, 243.9 versus 548.4), SMC5 (212927_at, 206.5 versus 426.2).
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.05948109
+      p_adjust: 1.0
+      overlap: 4
+      query_size: 65
+      target_size: 439
+      overlap_genes: [BRCA2, HELLS, PRKDC, SMC5]
+published_analyses:
+  - reference: PMID:16741228
+    reference_title: Defective ribosomal protein gene expression alters transcription, translation, apoptosis,
+      and oncogenic pathways in Diamond-Blackfan anemia.
+    analysis_role: original
+    tool: GeneSpring 6.0
+    annotation_source: Gene Ontology
+    membership_note: The authors discuss changes across the three progenitor populations. No arm-specific
+      result table was given for this multipotential list.
+    summary: The authors reported no major overrepresented GO categories across the changed genes in the
+      three progenitor populations. They did not publish term-level statistics.
+  - reference: PMID:16741228
+    reference_title: Defective ribosomal protein gene expression alters transcription, translation, apoptosis,
+      and oncogenic pathways in Diamond-Blackfan anemia.
+    analysis_role: original
+    tool: MetaCore (GeneGo)
+    membership_note: The authors discuss changes across the three progenitor populations. No arm-specific
+      result table was given for this multipotential list.
+    summary: The authors highlight ribosomal proteins, transcriptional control and apoptosis among transcripts
+      with large expression changes. They did not supply direction-specific pathway statistics.
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 66
+    membership_note: The worksheet reports 66 tested genes for this 66-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Up, tests the higher direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: GAZDA_DIAMOND_BLACKFAN_ANEMIA_PROGENITOR_DN
+        authors_stance: reported
+        p_value: 0.9961
+        p_adjust: 1
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 66
+    membership_note: The worksheet reports 66 tested genes for this 66-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Dn, tests the lower direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: GAZDA_DIAMOND_BLACKFAN_ANEMIA_PROGENITOR_DN
+        authors_stance: reported
+        p_value: 0.0039
+        p_adjust: 0.10722

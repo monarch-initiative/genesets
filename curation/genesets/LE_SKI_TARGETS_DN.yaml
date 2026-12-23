@@ -1,0 +1,318 @@
+gene_set_id: MSIGDB:LE_SKI_TARGETS_DN
+gene_set_name: LE_SKI_TARGETS_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 7
+description: >-
+  Selected transcripts decreased in SKI-depleted human MDA-MB-231 breast carcinoma cells relative to the parental
+  cells. The authors used Affymetrix U133A and U133B arrays and selected genes previously implicated in epithelial
+  to mesenchymal transition or metastasis, including prognostic markers. Supplementary Table 1 lists gene
+  functions without individual fold changes. The nine rows under the downregulated heading map to seven released
+  genes. The fibulin-3 and endostatin rows correspond to EFEMP1 and COL18A1. The KISS-1 and Timp-3 rows have
+  no released mapping. MyGeneSet adds CFH and HPLH1. HPLH1 is outside the benchmark background.
+associations:
+  - term:
+      id: GO:0030336
+      label: negative regulation of cell migration
+    aspect: biological_process
+    category: core_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_gap
+    insight: confirmatory
+    evidence:
+      - reference: PMID:18451154
+        reference_title: Transforming growth factor-beta suppresses the ability of Ski to inhibit tumor metastasis
+          by inducing its degradation.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          The downregulated block assigns inhibitory functions to the two genes on the basis of previous observations.
+          The array shows reduced expression of the putative restraints.
+    curator_note: >-
+      FHL1 and DLX4 are released DN members. The supplement describes them as inhibitors of migration or motility.
+      Neither carries negative regulation of cell migration through the pinned annotation closure, and no
+      other query member does. Their source-assigned functions support an annotation gap. Their individual
+      contribution was not tested in this knockdown experiment.
+  - term:
+      id: GO:0016525
+      label: negative regulation of angiogenesis
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_gap
+    insight: confirmatory
+    evidence:
+      - reference: PMID:18451154
+        reference_title: Transforming growth factor-beta suppresses the ability of Ski to inhibit tumor metastasis
+          by inducing its degradation.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          Supplementary Table 1 explicitly identifies inhibitory vascular roles for fibulin-3 and endostatin.
+          The source and release mappings preserve this biological interpretation despite the annotation gap.
+    curator_note: >-
+      EFEMP1 and COL18A1 are released DN members. The supplement describes fibulin-3 and endostatin as antiangiogenic.
+      Neither released gene nor another query member has this exact annotation in the pinned background. The
+      endostatin row refers to a proteolytic fragment of type 18 collagen. The array did not measure fragment
+      production.
+  - term:
+      id: GO:0031012
+      label: extracellular matrix
+    aspect: cellular_component
+    category: core_component
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:18451154
+        reference_title: Transforming growth factor-beta suppresses the ability of Ski to inhibit tumor metastasis
+          by inducing its degradation.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          The supplement lists the three corresponding entries among the decreases. Matrix localization is
+          assigned from the released products.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.001263037
+      p_adjust: 1.0
+      overlap: 3
+      query_size: 8
+      target_size: 570
+      overlap_genes: [COL18A1, EFEMP1, TFPI2]
+    curator_note: >-
+      COL18A1, EFEMP1 and TFPI2 carry extracellular matrix annotations. They represent the collagen precursor,
+      fibulin and an extracellular inhibitor in this small downregulated panel. Changes in their RNA do not
+      quantify deposited matrix or processed endostatin.
+  - term:
+      id: GO:0004867
+      label: serine-type endopeptidase inhibitor activity
+    aspect: molecular_function
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:18451154
+        reference_title: Transforming growth factor-beta suppresses the ability of Ski to inhibit tumor metastasis
+          by inducing its degradation.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          Supplementary Table 1 lists this inhibitor among the downregulated transcripts. Its molecular function
+          is supported by annotation.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.03610155
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 8
+      target_size: 89
+      overlap_genes: [TFPI2]
+    curator_note: >-
+      TFPI2 is the sole serine-type endopeptidase inhibitor carrier. The supplement discusses prior evidence
+      of metastasis suppression by this gene in another tumor model. The change here is in its expression
+      in breast carcinoma cells. Protease activity was not measured.
+series: SERIES:LE_SKI_TARGETS
+series_role: decreased after SKI depletion
+published_analyses:
+  - reference: PMID:18451154
+    reference_title: Transforming growth factor-beta suppresses the ability of Ski to inhibit tumor metastasis
+      by inducing its degradation.
+    analysis_role: original
+    tool: Affymetrix U133A and U133B expression arrays
+    method: >-
+      Compare parental and SKI-depleted breast cancer cells and select differentially expressed transcripts
+      implicated in metastasis, epithelial to mesenchymal transition or prognosis.
+    summary: >-
+      Supplementary Table 1 gives descriptions of prior biological findings for the selected rows. The table
+      does not report fold changes or pathway-level significance.
+    data_url: https://ndownloader.figshare.com/files/39820413
+    reported_terms:
+      - reported_label: EMT and metastasis
+        authors_stance: highlighted
+    membership_size: 9
+    membership_note: 9 source rows in this direction, mapping to 7 released genes.
+  - reference: PMID:23365551
+    reference_title: Significance analysis of prognostic signatures.
+    analysis_role: reanalysis
+    tool: SAPS
+    method: >-
+      Assess prognostic associations in breast cancer (all subtypes).
+    summary: >-
+      Worksheet Global in Table S3 reports SAPS score -0.056 and direction "Good". The nominal P is the enrichment
+      component. The adjusted value is the composite SAPS q-value. P-pure is 0.13 and P-random is 0.3. The
+      significant flag requires all three nominal components and the composite q-value to pass 0.05.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC3554539.1/pcbi.1002875.s004.xls
+    reported_terms:
+      - reported_label: LE_SKI_TARGETS_DN
+        authors_stance: reported
+        p_value: 0.88
+        p_adjust: 1.0
+        significant: false
+    membership_size: 5
+    membership_note: The historical analysis mapped 5 genes. The current MSigDB release contains 7 symbols.
+    correction: SAPS q-value
+    significance_threshold: 0.05
+  - reference: PMID:23365551
+    reference_title: Significance analysis of prognostic signatures.
+    analysis_role: reanalysis
+    tool: SAPS
+    method: >-
+      Assess prognostic associations in breast cancer (estrogen receptor-positive, HER2-negative, high proliferation).
+    summary: >-
+      Worksheet ER_H in Table S3 reports SAPS score -0.17 and direction "Good". The nominal P is the enrichment
+      component. The adjusted value is the composite SAPS q-value. P-pure is 0.026 and P-random is 0.12. The
+      significant flag requires all three nominal components and the composite q-value to pass 0.05.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC3554539.1/pcbi.1002875.s004.xls
+    reported_terms:
+      - reported_label: LE_SKI_TARGETS_DN
+        authors_stance: reported
+        p_value: 0.68
+        p_adjust: 0.72
+        significant: false
+    membership_size: 5
+    membership_note: The historical analysis mapped 5 genes. The current MSigDB release contains 7 symbols.
+    correction: SAPS q-value
+    significance_threshold: 0.05
+  - reference: PMID:23365551
+    reference_title: Significance analysis of prognostic signatures.
+    analysis_role: reanalysis
+    tool: SAPS
+    method: >-
+      Assess prognostic associations in breast cancer (estrogen receptor-positive, HER2-negative, low proliferation).
+    summary: >-
+      Worksheet ER_L in Table S3 reports SAPS score -0.94 and direction "Good". The nominal P is the enrichment
+      component. The adjusted value is the composite SAPS q-value. P-pure is 0.1 and P-random is 0.11. The
+      significant flag requires all three nominal components and the composite q-value to pass 0.05.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC3554539.1/pcbi.1002875.s004.xls
+    reported_terms:
+      - reported_label: LE_SKI_TARGETS_DN
+        authors_stance: reported
+        p_value: 0.048
+        p_adjust: 0.14
+        significant: false
+    membership_size: 5
+    membership_note: The historical analysis mapped 5 genes. The current MSigDB release contains 7 symbols.
+    correction: SAPS q-value
+    significance_threshold: 0.05
+  - reference: PMID:23365551
+    reference_title: Significance analysis of prognostic signatures.
+    analysis_role: reanalysis
+    tool: SAPS
+    method: >-
+      Assess prognostic associations in breast cancer (HER2-positive).
+    summary: >-
+      Worksheet H2 in Table S3 reports SAPS score 0.098 and direction "Poor". The nominal P is the enrichment
+      component. The adjusted value is the composite SAPS q-value. P-pure is 0.73 and P-random is 0.8. The
+      significant flag requires all three nominal components and the composite q-value to pass 0.05.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC3554539.1/pcbi.1002875.s004.xls
+    reported_terms:
+      - reported_label: LE_SKI_TARGETS_DN
+        authors_stance: reported
+        p_value: 0.64
+        p_adjust: 0.99
+        significant: false
+    membership_size: 5
+    membership_note: The historical analysis mapped 5 genes. The current MSigDB release contains 7 symbols.
+    correction: SAPS q-value
+    significance_threshold: 0.05
+  - reference: PMID:23365551
+    reference_title: Significance analysis of prognostic signatures.
+    analysis_role: reanalysis
+    tool: SAPS
+    method: >-
+      Assess prognostic associations in breast cancer (triple-negative).
+    summary: >-
+      Worksheet TN in Table S3 reports SAPS score 0.1 and direction "Poor". The nominal P is the enrichment
+      component. The adjusted value is the composite SAPS q-value. P-pure is 0.7 and P-random is 0.79. The
+      significant flag requires all three nominal components and the composite q-value to pass 0.05.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC3554539.1/pcbi.1002875.s004.xls
+    reported_terms:
+      - reported_label: LE_SKI_TARGETS_DN
+        authors_stance: reported
+        p_value: 0.048
+        p_adjust: 0.91
+        significant: false
+    membership_size: 5
+    membership_note: The historical analysis mapped 5 genes. The current MSigDB release contains 7 symbols.
+    correction: SAPS q-value
+    significance_threshold: 0.05
+  - reference: PMID:23365551
+    reference_title: Significance analysis of prognostic signatures.
+    analysis_role: reanalysis
+    tool: SAPS
+    method: >-
+      Assess prognostic associations in ovarian cancer (all subtypes).
+    summary: >-
+      Worksheet Global in Table S4 reports SAPS score 0.029 and direction "Poor". The nominal P is the enrichment
+      component. The adjusted value is the composite SAPS q-value. P-pure is 0.91 and P-random is 0.94. The
+      significant flag requires all three nominal components and the composite q-value to pass 0.05.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC3554539.1/pcbi.1002875.s005.xls
+    reported_terms:
+      - reported_label: LE_SKI_TARGETS_DN
+        authors_stance: reported
+        p_value: 0.71
+        p_adjust: 0.97
+        significant: false
+    membership_size: 5
+    membership_note: The historical analysis mapped 5 genes. The current MSigDB release contains 7 symbols.
+    correction: SAPS q-value
+    significance_threshold: 0.05
+  - reference: PMID:23365551
+    reference_title: Significance analysis of prognostic signatures.
+    analysis_role: reanalysis
+    tool: SAPS
+    method: >-
+      Assess prognostic associations in ovarian cancer (angiogenic).
+    summary: >-
+      Worksheet Angio in Table S4 reports SAPS score 0.09 and direction "Poor". The nominal P is the enrichment
+      component. The adjusted value is the composite SAPS q-value. P-pure is 0.75 and P-random is 0.81. The
+      significant flag requires all three nominal components and the composite q-value to pass 0.05.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC3554539.1/pcbi.1002875.s005.xls
+    reported_terms:
+      - reported_label: LE_SKI_TARGETS_DN
+        authors_stance: reported
+        p_value: 0.74
+        p_adjust: 0.86
+        significant: false
+    membership_size: 5
+    membership_note: The historical analysis mapped 5 genes. The current MSigDB release contains 7 symbols.
+    correction: SAPS q-value
+    significance_threshold: 0.05
+  - reference: PMID:23365551
+    reference_title: Significance analysis of prognostic signatures.
+    analysis_role: reanalysis
+    tool: SAPS
+    method: >-
+      Assess prognostic associations in ovarian cancer (non-angiogenic).
+    summary: >-
+      Worksheet Non-angio in Table S4 reports SAPS score 0.054 and direction "Poor". The nominal P is the
+      enrichment component. The adjusted value is the composite SAPS q-value. P-pure is 0.65 and P-random
+      is 0.74. The significant flag requires all three nominal components and the composite q-value to pass
+      0.05.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC3554539.1/pcbi.1002875.s005.xls
+    reported_terms:
+      - reported_label: LE_SKI_TARGETS_DN
+        authors_stance: reported
+        p_value: 0.88
+        p_adjust: 0.95
+        significant: false
+    membership_size: 5
+    membership_note: The historical analysis mapped 5 genes. The current MSigDB release contains 7 symbols.
+    correction: SAPS q-value
+    significance_threshold: 0.05

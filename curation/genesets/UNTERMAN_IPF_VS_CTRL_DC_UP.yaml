@@ -1,0 +1,135 @@
+gene_set_id: MSIGDB:UNTERMAN_IPF_VS_CTRL_DC_UP
+gene_set_name: UNTERMAN_IPF_VS_CTRL_DC_UP
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 5
+description: >-
+  Transcripts higher in peripheral blood dendritic cells from 25 patients with idiopathic pulmonary fibrosis (IPF,
+  12 progressive and 13 stable) compared with 13 matched controls. Figure 3 and published Table E4 define the
+  pooled case-control comparison. The signed rows for these cells with adjusted P < 0.05 in the authors’ preprint
+  Table E2 reproduce all 5 MSigDB source identifiers. All five rows map to distinct genes in both the release
+  and the benchmark. The authors highlighted the increased myeloid calgranulin transcripts in this comparison.
+series: SERIES:UNTERMAN_IPF_VS_CTRL_DC
+series_role: higher_in_IPF
+contexts:
+  - term:
+      id: MONDO:0800504
+      label: idiopathic pulmonary fibrosis
+    context_type: disease
+    role_note: The patient group includes stable and progressive disease.
+  - term:
+      id: CL:0000451
+      label: dendritic cell
+    context_type: cell_type
+    role_note: Differential expression was computed within the annotated population of blood dendritic cells.
+  - term:
+      id: UBERON:0000178
+      label: blood
+    context_type: anatomical_structure
+    role_note: The authors profiled peripheral blood mononuclear cells.
+associations:
+  - term:
+      id: GO:0050786
+      label: RAGE receptor binding
+    aspect: molecular_function
+    category: core_process
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      S100A12 and S100A8 are the two calgranulins highlighted in the myeloid case-control comparison. Both carry
+      the RAGE-binding annotation, and their expression was higher in patient dendritic cells. This is a ligand
+      signature. Receptor occupancy and activation were unmeasured.
+    evidence:
+      - reference: PMID:38717443
+        reference_title: Single-Cell Profiling Reveals Immune Aberrations in Progressive Idiopathic Pulmonary
+          Fibrosis.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          The authors describe the increase in S100A8 and S100A12 in myeloid cells in Figure 3. The dendritic-cell
+          rows give average log fold changes of +0.329 and +0.386, respectively.
+      - reference: PMID:10399917
+        reference_title: 'RAGE mediates a novel proinflammatory axis: a central cell surface receptor for S100/calgranulin
+          polypeptides.'
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          The study identifies RAGE as a receptor for EN-RAGE (S100A12). The evidence for S100A8 in this interpretation
+          is its GOA annotation.
+        snippet: a central cell surface receptor for EN-RAGE
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 2.916565e-06
+      p_adjust: 0.0612012
+      overlap: 2
+      query_size: 5
+      target_size: 11
+      overlap_genes: [S100A12, S100A8]
+  - term:
+      id: GO:0010043
+      label: response to zinc ion
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      MT2A and S100A8 carry the zinc-response annotation. The additional MT2A transcript distinguishes this overlap
+      from the two calgranulins above. Blood or cellular zinc concentrations were unmeasured.
+    evidence:
+      - reference: PMID:38717443
+        reference_title: Single-Cell Profiling Reveals Immune Aberrations in Progressive Idiopathic Pulmonary
+          Fibrosis.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          The dendritic-cell table places MT2A and S100A8 in the IPF-high arm.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 6.469914e-05
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 5
+      target_size: 50
+      overlap_genes: [MT2A, S100A8]
+  - term:
+      id: GO:0005201
+      label: extracellular matrix structural constituent
+    aspect: molecular_function
+    category: marker_driven_plausible
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      VCAN is the sole matrix structural constituent. Its transcript in blood dendritic cells gives limited evidence
+      about versican expression and cannot establish matrix deposition in the lung.
+    evidence:
+      - reference: PMID:38717443
+        reference_title: Single-Cell Profiling Reveals Immune Aberrations in Progressive Idiopathic Pulmonary
+          Fibrosis.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          VCAN has average log fold change +0.254 in the dendritic-cell rows.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.04626009
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 5
+      target_size: 183
+      overlap_genes: [VCAN]

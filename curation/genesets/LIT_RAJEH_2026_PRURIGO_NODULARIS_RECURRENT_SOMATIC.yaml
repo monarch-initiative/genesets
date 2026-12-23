@@ -1,0 +1,268 @@
+gene_set_id: LIT:RAJEH_2026_PRURIGO_NODULARIS_RECURRENT_SOMATIC
+gene_set_name: RAJEH_2026_PRURIGO_NODULARIS_RECURRENT_SOMATIC
+collection: LIT:GENETIC
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: NA
+n_genes: 46
+description: >-
+  Genes with lesion-specific nonsynonymous somatic mutations in at least two
+  of 17 patients with prurigo nodularis, from Rajeh et al. (JCI Insight 2026,
+  PMID:42018657, https://pmc.ncbi.nlm.nih.gov/articles/PMC13135409/). Whole
+  exomes of lesional skin were compared with adjacent nonlesional skin from
+  the same patient. The list was rebuilt from Supplemental Table S2
+  (jciinsight-11-172371-s288.xlsx: PN patients, every class except Silent,
+  genes in two or more patients) and matches the 46 genes the paper reports.
+  TMCO3 is mapped to its current HGNC symbol SLC9D1.
+  INTERPRETATION: recurrence here is weak evidence of selection. One
+  hypermutated lesion (PN13, 450 of the 933 PN mutations in the table) is one
+  of the two or more patients for 27 of the 46 genes, and the list is full of
+  very long or repetitive genes that collect passenger mutations in any
+  sequencing study (TTN, OBSCN, FAT1, RELN, VPS13B, TENM1, CDH23, ZZEF1,
+  MUC3A, FLG, EPPK1). The only gene hit in more than three patients is
+  NOTCH1 (four), and NOTCH1 mutant clones are common in normal adult skin. In
+  the authors' own Enrichr output for this list (Figure 3B-D source data), no
+  GO biological process term passes their FDR threshold; the significant
+  pathway hits (Reelin, LIS1, Notch-mediated HES/HEY) each rest on two genes.
+  A tool should report little or nothing for this set, and anything it does
+  report will be carried by long genes or single genes.
+contexts:
+- term:
+    id: MONDO:0026045
+    label: prurigo nodularis
+  context_type: disease
+  role_note: Lesional skin of 17 patients; atopic dermatitis lesions were sequenced for comparison.
+- term:
+    id: UBERON:0002097
+    label: skin of body
+  context_type: anatomical_structure
+  role_note: Lesional skin biopsies; adjacent nonlesional skin was the matched normal.
+associations:
+- term:
+    id: GO:0007219
+    label: Notch signaling pathway
+  seed_source: curator_added
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: medium
+  specificity: broadly_expressed
+  recovery_status: annotation_supported
+  curator_note: >-
+    The paper's headline. NOTCH1 is the most recurrent gene (four patients)
+    and the authors show raised NOTCH1 staining in lesional fibroblasts, so
+    the gene-level finding has support. As a set-level enrichment it is one
+    gene: the other carrier in current GOA is SORBS2 (IBA), and the authors'
+    Notch-mediated HES/HEY hit is NOTCH1 plus NCOA1. NOTCH1 mutant clones are
+    also widespread in normal aged skin, which a lesion versus adjacent-skin
+    comparison does not rule out. Plausible but carried by one marker gene.
+  evidence:
+  - reference: PMID:42018657
+    reference_title: Somatic mutations reveal hyperactive Notch signaling in prurigo nodularis.
+    supports: SUPPORT
+    evidence_source: HUMAN_CLINICAL
+    snippet: Nonsynonymous mutations were most frequently present in NOTCH1 and
+      the Notch signaling pathway
+    explanation: The source paper's main claim.
+  - reference: PMID:25999502
+    reference_title: Tumor evolution. High burden and pervasive positive selection of somatic mutations in normal human skin.
+    supports: NEUTRAL
+    evidence_source: HUMAN_CLINICAL
+    snippet: multiple cancer genes are under strong positive selection even in
+      physiologically normal skin
+    explanation: Clonal driver mutations, NOTCH1 among them, are common in
+      normal sun-exposed skin, so recurrence in lesions needs a stronger
+      comparison than adjacent skin to be specific to the disease.
+- term:
+    id: GO:0001764
+    label: neuron migration
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: nonspecific
+  confidence: high
+  specificity: lineage_shared
+  recovery_status: annotation_supported
+  artifact_cause: screen_or_assay_artifact
+  curator_note: >-
+    Top GO biological process term in the authors' Enrichr table (MAP1B, NAV1,
+    RELN), but its adjusted p is 0.078, above the authors' 0.05 threshold,
+    although the text lists neuronal migration among pathways that passed
+    correction. RELN is a long gene and MAP1B is large; three carriers in
+    current GOA. Recorded as nonspecific so a tool that calls it significant
+    is not rewarded.
+  evidence:
+  - reference: PMID:42018657
+    reference_title: Somatic mutations reveal hyperactive Notch signaling in prurigo nodularis.
+    supports: NEUTRAL
+    evidence_source: HUMAN_CLINICAL
+    snippet: After correction for multiple hypothesis testing, the most commonly
+      mutated pathways included Notch-mediated signaling, neuronal migration
+    explanation: The text's claim; the Figure 3B source data give an adjusted
+      p of 0.078 for neuron migration.
+- term:
+    id: GO:0045214
+    label: sarcomere organization
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: false_association
+  confidence: high
+  specificity: cell_type_specific
+  recovery_status: false_association
+  artifact_cause: screen_or_assay_artifact
+  curator_note: >-
+    Carried by OBSCN and TTN, two of the longest human genes, which are among
+    the most frequently mutated genes in almost every exome study because of
+    their size. Muscle structure has no role in prurigo nodularis skin.
+    Reported unadjusted in the authors' table (adjusted p 0.10).
+  evidence:
+  - reference: PMID:42018657
+    reference_title: Somatic mutations reveal hyperactive Notch signaling in prurigo nodularis.
+    supports: REFUTE
+    evidence_source: HUMAN_CLINICAL
+    snippet: TTN, the largest protein-coding gene in humans
+    explanation: The authors note TTN's size; length alone makes TTN and OBSCN
+      recurrent passenger targets.
+- term:
+    id: GO:0048738
+    label: cardiac muscle tissue development
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: false_association
+  confidence: high
+  specificity: lineage_shared
+  recovery_status: false_association
+  artifact_cause: screen_or_assay_artifact
+  curator_note: >-
+    Second GO biological process term in the authors' table (adjusted p
+    0.078). Four carriers in current GOA (NOTCH1, SCN5A, SORBS2, TTN), driven
+    by TTN and other long genes. Heart development is not the biology of a
+    skin lesion.
+- term:
+    id: GO:0099513
+    label: polymeric cytoskeletal fiber
+  seed_source: enrichment_recovered
+  aspect: cellular_component
+  category: nonspecific
+  confidence: medium
+  specificity: ubiquitous
+  recovery_status: annotation_supported
+  artifact_cause: screen_or_assay_artifact
+  curator_note: >-
+    The lowest of three GO cellular component terms below the authors' FDR
+    threshold (adjusted p 0.027; FLG, MAP1B, EPPK1, KIF20A, MISP); the other
+    two, nuclear chromosome and condensed nuclear chromosome (0.029), rest on
+    TRRAP, RGS12 and TTN, again led by a giant gene. Five carriers in
+    current GOA (EPPK1, KIF20A, MAP1B, MISP, MYO1C). FLG and EPPK1 are large
+    genes built from long repeats, which collect sequencing artifacts and
+    passenger calls. A general cytoskeleton term of 657 human genes.
+- term:
+    id: GO:0030001
+    label: metal ion transport
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: nonspecific
+  confidence: medium
+  specificity: ubiquitous
+  recovery_status: annotation_supported
+  artifact_cause: overly_general_term
+  curator_note: >-
+    Seven carriers in current GOA (CDH23, CLCNKB, ITPR1, SCN5A, SLC40A1,
+    SLC9D1, TRPM2); in the authors' table at adjusted p 0.10. Broad term with
+    no specific link to the disease.
+published_analyses:
+  - reference: PMID:42018657
+    reference_title: Somatic mutations reveal hyperactive Notch signaling in prurigo nodularis.
+    analysis_role: original
+    tool: Enrichr
+    method: Hypergeometric over-representation against GO Biological Process, GO Cellular Component and NCI-Nature pathways
+    annotation_source: Enrichr libraries (GO Biological Process, GO Cellular Component, NCI-Nature 2016)
+    membership_size: 46
+    membership_note: The same 46 genes.
+    correction: Benjamini-Hochberg FDR
+    significance_threshold: 0.05
+    n_significant: 0
+    significant_unit: GO biological process terms
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13135409/
+    summary: >-
+      Source data for Figure 3B-D (jciinsight-11-172371-s289.xlsx). No GO
+      biological process term reaches adjusted p 0.05 (best: neuron migration,
+      0.078). Three GO cellular component terms pass (polymeric cytoskeletal
+      fiber 0.027; nuclear chromosome and condensed nuclear chromosome 0.029,
+      from TRRAP, RGS12 and TTN). Four NCI-Nature pathways pass, each from two
+      genes (LIS1 and Reelin from RELN and MAP1B, 0.024; Notch-mediated HES/HEY
+      from NOTCH1 and NCOA1, 0.044).
+    snippet: "was used to perform GSEA using the following term databases: GO Biological Process, GO Cellular Component, and NCI Nature Pathways"
+    reported_terms:
+      - reported_id: GO:0001764
+        reported_label: neuron migration
+        term:
+          id: GO:0001764
+          label: neuron migration
+        p_value: 0.000207
+        p_adjust: 0.0776
+        significant: false
+        authors_stance: highlighted
+        note: Called significant after correction in the Results text, but the source data give adjusted p 0.078.
+      - reported_id: GO:0048738
+        reported_label: cardiac muscle tissue development
+        term:
+          id: GO:0048738
+          label: cardiac muscle tissue development
+        p_value: 0.000246
+        p_adjust: 0.0776
+        significant: false
+        authors_stance: reported
+      - reported_id: GO:0045214
+        reported_label: sarcomere organization
+        term:
+          id: GO:0045214
+          label: sarcomere organization
+        p_value: 0.00188
+        p_adjust: 0.103
+        significant: false
+        authors_stance: reported
+      - reported_id: GO:0030001
+        reported_label: metal ion transport
+        term:
+          id: GO:0030001
+          label: metal ion transport
+        p_value: 0.00109
+        p_adjust: 0.103
+        significant: false
+        authors_stance: reported
+      - reported_label: Polymeric Cytoskeletal Fiber
+        term:
+          id: GO:0099513
+          label: polymeric cytoskeletal fiber
+        p_value: 0.000295
+        p_adjust: 0.0266
+        significant: true
+        authors_stance: highlighted
+      - reported_label: Nuclear Chromosome
+        term:
+          id: GO:0000228
+          label: nuclear chromosome
+        p_value: 0.00092
+        p_adjust: 0.0287
+        significant: true
+        authors_stance: reported
+        note: TRRAP, RGS12 and TTN.
+      - reported_label: Condensed Nuclear Chromosome
+        term:
+          id: GO:0000794
+          label: condensed nuclear chromosome
+        p_value: 0.000958
+        p_adjust: 0.0287
+        significant: true
+        authors_stance: reported
+        note: RGS12 and TTN.
+      - reported_label: Notch-mediated HES/HEY network
+        p_value: 0.00546
+        p_adjust: 0.0437
+        significant: true
+        authors_stance: highlighted
+      - reported_label: Reelin signaling pathway
+        p_value: 0.00202
+        p_adjust: 0.0242
+        significant: true
+        authors_stance: reported

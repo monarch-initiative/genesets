@@ -1,0 +1,218 @@
+gene_set_id: LIT:PEREZRICO_2026_L1MDTF_ACTIVATION_MESC_DN
+gene_set_name: PEREZRICO_2026_L1MDTF_ACTIVATION_MESC_DN
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:10090
+  label: Mus musculus
+direction: DN
+series: SERIES:PEREZRICO_2026_L1MDTF_ACTIVATION_MESC
+series_role: down
+n_genes: 101
+description: >-
+  Genes down-regulated in female mouse embryonic stem cells after
+  doxycycline-induced dCas9-VPR activation of full-length elements of the
+  young LINE-1 subfamily L1MdTf, from Perez-Rico et al. (EMBO Rep 2026,
+  PMID:42420667, https://pmc.ncbi.nlm.nih.gov/articles/PMC13503937/). The
+  list was rebuilt from Dataset EV6d: genes with adjusted p below 0.01 in
+  both activator clones (VPR-B4 and VPR-D4) with a negative log2 fold
+  change in both, and no repeat family assigned. This gives the 101 genes
+  the paper reports. Cyp51, Fcgr2b and Olfr307 were mapped to their
+  current symbols (Cyp51a1, Fcgr2, Or14a260) where the mouse GOA file
+  lists the old symbol as a synonym of exactly one gene; predicted and
+  unnamed genes (Gm, Rik) are kept as published.
+  INTERPRETATION: unlike the up-regulated side of this experiment, the
+  down list has one tight, specific signal. Seven core enzymes and
+  regulators of cholesterol synthesis (Hmgcs1, Hmgcr, Fdft1, Lss, Cyp51a1,
+  Msmo1, Insig1) fall together with Pcsk9, which is the signature of
+  reduced SREBP activity rather than of genes sitting next to activated
+  LINE-1 copies. The authors mention it in one sentence and attribute it to cell
+  death after induction; the cause is not tested. A tool should recover
+  cholesterol and sterol biosynthesis with few genes and high fold
+  enrichment, and the remaining small terms (thymic T cell selection) are
+  chance overlaps.
+contexts:
+- term:
+    id: CL:0002322
+    label: embryonic stem cell
+  context_type: cell_type
+  role_note: Female PGK12.1-derived mouse ES cells in serum with LIF.
+- term:
+    id: SO:0000194
+    label: LINE_element
+  context_type: genetic_perturbation
+  role_note: >-
+    Doxycycline-induced dCas9-VPR with two guide RNAs against the L1MdTf
+    5' UTR monomer, which activates full-length L1MdTf elements genome-wide.
+associations:
+- term:
+    id: GO:0006695
+    label: cholesterol biosynthetic process
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: core_process
+  confidence: medium
+  specificity: ubiquitous
+  recovery_status: annotation_supported
+  insight: mechanistic
+  curator_note: >-
+    Top DAVID term for the down list (7 of 80 mapped genes, fold
+    enrichment 49, Benjamini 3e-6). Current mouse GOA carriers: Hmgcs1,
+    Hmgcr, Fdft1, Lss, Cyp51a1, Msmo1 and Insig1. All seven, and Pcsk9,
+    are direct SREBP target genes, so the coordinated fall points to
+    reduced SREBP activity, a trans effect of the perturbation rather
+    than cis repression by nearby retrotransposons. The authors suggest cell death
+    after induction as the cause but do not test it. Recorded as the
+    set's real signal with medium confidence because its cause is open.
+  evidence:
+  - reference: PMID:42420667
+    reference_title: Transcriptional perturbation of LINE-1 elements reveals their cis-regulatory potential.
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    snippet: Interestingly, we found that metabolism-related terms are
+      enriched in the downregulated gene set
+    explanation: The authors report the metabolic enrichment for this list.
+  - reference: PMID:42420667
+    reference_title: Transcriptional perturbation of LINE-1 elements reveals their cis-regulatory potential.
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    snippet: This could be related to the increased cell death observed
+      following DOX induction and L1MdTf activation
+    explanation: The authors' proposed cause, which is not tested.
+  - reference: PMID:14512514
+    reference_title: Combined analysis of oligonucleotide microarray data from transgenic and knockout mice identifies direct SREBP target genes.
+    supports: SUPPORT
+    evidence_source: MODEL_ORGANISM
+    snippet: 13 encode enzymes or carrier proteins involved in cholesterol
+      metabolism
+    explanation: Cholesterol synthesis enzymes are the core of the direct
+      SREBP target set, which explains why they move together.
+- term:
+    id: GO:0016126
+    label: sterol biosynthetic process
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: core_process
+  confidence: medium
+  specificity: ubiquitous
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: >-
+    Parent of cholesterol biosynthesis with the same seven carriers in
+    current mouse GOA (Hmgcs1, Hmgcr, Fdft1, Lss, Cyp51a1, Msmo1,
+    Insig1). Second DAVID term (Benjamini 3.3e-5).
+- term:
+    id: GO:0042632
+    label: cholesterol homeostasis
+  seed_source: curator_added
+  aspect: biological_process
+  category: supporting_process
+  confidence: low
+  specificity: ubiquitous
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: >-
+    Not in the authors' DAVID output. Five carriers in current mouse GOA
+    (Insig1, Pcsk9, Apoe, Ephx2, Hnf4a). Insig1 and Pcsk9 are the SREBP
+    feedback genes; Apoe, Ephx2 and Hnf4a add little. Acceptable at low
+    confidence if a tool reports it alongside sterol synthesis.
+- term:
+    id: GO:0006629
+    label: lipid metabolic process
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: nonspecific
+  confidence: medium
+  specificity: ubiquitous
+  recovery_status: annotation_supported
+  artifact_cause: overly_general_term
+  curator_note: >-
+    11 of 80 mapped genes in DAVID (Benjamini 0.003); 13 carriers in
+    current mouse GOA. Carried by the seven sterol genes plus Apoe,
+    Pcsk9, Ephx2, Hnf4a, Apol6 and Akr1b8. Too broad to add anything to
+    the sterol result.
+- term:
+    id: GO:0045060
+    label: negative thymic T cell selection
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: false_association
+  confidence: high
+  specificity: cell_type_specific
+  recovery_status: false_association
+  artifact_cause: wrong_biology
+  curator_note: >-
+    Three carriers (Aire, Dock2, Spn) in a 14-gene term; DAVID Benjamini
+    0.15, not significant. ES cells have no thymic selection, and the
+    three genes share no program here. Recorded so that a tool that
+    reports it at a loose threshold is not rewarded.
+published_analyses:
+- reference: PMID:42420667
+  reference_title: Transcriptional perturbation of LINE-1 elements reveals their cis-regulatory potential.
+  analysis_role: original
+  tool: DAVID v6.8
+  method: Modified Fisher exact test (EASE) on GOTERM_BP_DIRECT against the whole mouse genome
+  annotation_source: DAVID 6.8 knowledgebase (GO direct annotations)
+  membership_size: 80
+  membership_note: >-
+    DAVID mapped 80 of the 101 down-regulated genes; this file has the
+    same 101 genes.
+  correction: Benjamini-Hochberg
+  significance_threshold: 0.05
+  n_significant: 6
+  significant_unit: GO biological process terms
+  data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13503937/
+  summary: >-
+    Dataset EV8a. Six GO biological process terms pass Benjamini 0.05,
+    all sterol or lipid metabolism: cholesterol biosynthetic process
+    (3e-6), sterol biosynthetic process, steroid metabolic process,
+    cholesterol metabolic process, steroid biosynthetic process and lipid
+    metabolic process (0.003).
+  snippet: Interestingly, we found that metabolism-related terms are
+    enriched in the downregulated gene set
+  reported_terms:
+  - reported_id: GO:0006695
+    reported_label: cholesterol biosynthetic process
+    term:
+      id: GO:0006695
+      label: cholesterol biosynthetic process
+    p_value: 4.75e-09
+    p_adjust: 2.95e-06
+    significant: true
+    authors_stance: reported
+    note: 7 genes, fold enrichment 49.
+  - reported_id: GO:0016126
+    reported_label: sterol biosynthetic process
+    term:
+      id: GO:0016126
+      label: sterol biosynthetic process
+    p_value: 1.05e-07
+    p_adjust: 3.26e-05
+    significant: true
+    authors_stance: reported
+  - reported_id: GO:0008202
+    reported_label: steroid metabolic process
+    term:
+      id: GO:0008202
+      label: steroid metabolic process
+    p_value: 1.78e-06
+    p_adjust: 0.000369
+    significant: true
+    authors_stance: reported
+  - reported_id: GO:0006629
+    reported_label: lipid metabolic process
+    term:
+      id: GO:0006629
+      label: lipid metabolic process
+    p_value: 3.03e-05
+    p_adjust: 0.00314
+    significant: true
+    authors_stance: reported
+  - reported_id: GO:0045060
+    reported_label: negative thymic T cell selection
+    term:
+      id: GO:0045060
+      label: negative thymic T cell selection
+    p_value: 0.00166
+    p_adjust: 0.147
+    significant: false
+    authors_stance: reported

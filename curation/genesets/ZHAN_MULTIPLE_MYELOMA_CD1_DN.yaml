@@ -1,0 +1,196 @@
+gene_set_id: MSIGDB:ZHAN_MULTIPLE_MYELOMA_CD1_DN
+gene_set_name: ZHAN_MULTIPLE_MYELOMA_CD1_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 46
+description: >-
+  Zhan et al. profiled CD138-enriched bone marrow plasma cells from newly diagnosed patients with multiple
+  myeloma (256 training and 158 validation cases). Table S3 lists 50 classifier probes with lower expression
+  in the cyclin D subgroup 1 (CD-1) class relative to other myeloma classes. Both CD-1 and CD-2 included
+  tumors with CCND1 or CCND3 expression spikes. The source separately compares CD-1 directly with CD-2
+  in Table S6. Of the 50 source probes, 48 map to 46 distinct released
+  human genes and 2 have no released symbol.
+series: SERIES:ZHAN_MULTIPLE_MYELOMA_CD1
+series_role: CD1_lower
+contexts:
+  - term:
+      id: CL:0000786
+      label: plasma cell
+    context_type: cell_type
+    role_note: CD138-enriched plasma cells from patients at diagnosis.
+  - term:
+      id: UBERON:0002371
+      label: bone marrow
+    context_type: anatomical_structure
+    role_note: Bone marrow aspirates supplied the expression samples.
+associations:
+  - term:
+      id: GO:0007219
+      label: Notch signaling pathway
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: low
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      HES1 is lower in CD-1. MSigDB also maps probe 227067_x_at to NOTCH2, while the original table
+      labels it NOTCH2NL. This discrepancy limits attribution to the receptor and confidence in
+      interpreting the two-gene overlap as evidence of a Notch response.
+    evidence:
+      - reference: PMID:16728703
+        reference_title: The molecular classification of multiple myeloma.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Table S3 assigns SAM scores of −4.76 to HES1 (203395_s_at) and −5.20 to probe 227067_x_at
+          (historical label NOTCH2NL). Both probes occur in the released DN arm.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.005518752
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 44
+      target_size: 49
+      overlap_genes: [HES1, NOTCH2]
+  - term:
+      id: GO:0045916
+      label: negative regulation of complement activation
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: mechanistic
+    curator_note: >-
+      CD46 and CD59 encode cell-surface complement regulators acting at different points in the cascade.
+      Their lower RNA levels identify a complement-protection component without establishing complement
+      deposition or cell injury.
+    evidence:
+      - reference: PMID:16728703
+        reference_title: The molecular classification of multiple myeloma.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Table S3 gives SAM scores of −4.38 to 211574_s_at (MCP, now CD46) and −5.59 to
+          212463_at (CD59). Both transcripts are lower in CD-1.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.0004490833
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 44
+      target_size: 14
+      overlap_genes: [CD46, CD59]
+  - term:
+      id: GO:0042981
+      label: regulation of apoptotic process
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      BCL2L1 and PRKCD are among several genes annotated to apoptosis regulation on the lower side. Regulators
+      with different roles occur together, so the sign of the transcript contrast does not establish the
+      rate of cell death.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.06469831
+      p_adjust: 1.0
+      overlap: 6
+      query_size: 44
+      target_size: 1267
+      overlap_genes: [BCL2L1, CPEB4, NOTCH2, PRKCD, SIK1, UCP2]
+published_analyses:
+  - reference: PMID:36853944
+    reference_title: Mouse models of human multiple myeloma subgroups.
+    analysis_role: reanalysis
+    tool: tmod
+    method: >-
+      Winkler et al. tested ortholog-mapped human myeloma signatures against ranked expression in mouse
+      marrow plasma cells using tmod.
+    annotation_source: Mouse Ensembl-mapped Zhan subgroup signatures
+    membership_size: 31
+    membership_note: >-
+      Table S6 counts 31 mouse Ensembl-annotated genes for this arm of Zhan Table S3. This historical
+      mouse count is distinct from the 46 human symbols in the present release.
+    data_url: https://edoc.mdc-berlin.de/id/eprint/23174/7/23174suppl.pdf#page=25
+    summary: >-
+      Table S6 lists this signed set among the GSEA inputs and gives the number of genes with mouse Ensembl
+      annotation. The table does not report a set-specific enrichment score or P value.
+    reported_terms:
+      - reported_label: Zhan_CD-1_DOWN
+        authors_stance: reported
+  - reference: PMID:31432181
+    reference_title: Clinical significance and prospective molecular mechanism of C‑C motif chemokine
+      receptors in patients with early‑stage pancreatic ductal adenocarcinoma after pancreaticoduodenectomy.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: >-
+      Zhou et al. compared the CCR5-high and CCR5-low halves of an early-stage pancreatic ductal adenocarcinoma
+      cohort after pancreaticoduodenectomy.
+    annotation_source: MSigDB C2
+    membership_size: 43
+    membership_note: >-
+      The historical table reports 43 mapped genes. MSigDB v2026.2.Hs has 46 distinct human symbols.
+    correction: GSEA FDR q value
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6775805.1/Supplementary_Data4.pdf#page=30
+    summary: >-
+      Table SIII reports positive enrichment on the CCR5-high side (NES 1.192491, FDR q 0.39068395).
+    reported_terms:
+      - reported_label: ZHAN_MULTIPLE_MYELOMA_CD1_DN
+        authors_stance: reported
+        p_value: 0.22332016
+        p_adjust: 0.39068395
+  - reference: PMID:31432181
+    reference_title: Clinical significance and prospective molecular mechanism of C‑C motif chemokine
+      receptors in patients with early‑stage pancreatic ductal adenocarcinoma after pancreaticoduodenectomy.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: >-
+      Zhou et al. compared the CCR6-high and CCR6-low halves of an early-stage pancreatic ductal adenocarcinoma
+      cohort after pancreaticoduodenectomy.
+    annotation_source: MSigDB C2
+    membership_size: 43
+    membership_note: >-
+      The historical table reports 43 mapped genes. MSigDB v2026.2.Hs has 46 distinct human symbols.
+    correction: GSEA FDR q value
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6775805.1/Supplementary_Data6.pdf#page=31
+    summary: >-
+      Table SV reports positive enrichment on the CCR6-high side (NES 1.24707, FDR q 0.345439).
+    reported_terms:
+      - reported_label: ZHAN_MULTIPLE_MYELOMA_CD1_DN
+        authors_stance: reported
+        p_value: 0.168067
+        p_adjust: 0.345439
+  - reference: PMID:31432181
+    reference_title: Clinical significance and prospective molecular mechanism of C‑C motif chemokine
+      receptors in patients with early‑stage pancreatic ductal adenocarcinoma after pancreaticoduodenectomy.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: >-
+      Zhou et al. compared the CCR9-high and CCR9-low halves of an early-stage pancreatic ductal adenocarcinoma
+      cohort after pancreaticoduodenectomy.
+    annotation_source: MSigDB C2
+    membership_size: 43
+    membership_note: >-
+      The historical table reports 43 mapped genes. MSigDB v2026.2.Hs has 46 distinct human symbols.
+    correction: GSEA FDR q value
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6775805.1/Supplementary_Data8.pdf#page=5
+    summary: >-
+      Table SVII reports positive enrichment on the CCR9-high side (NES 1.600203, FDR q 0.26757).
+    reported_terms:
+      - reported_label: ZHAN_MULTIPLE_MYELOMA_CD1_DN
+        authors_stance: reported
+        p_value: 0.014141
+        p_adjust: 0.26757

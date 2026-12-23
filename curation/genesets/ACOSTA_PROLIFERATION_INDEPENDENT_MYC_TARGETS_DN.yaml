@@ -1,0 +1,245 @@
+gene_set_id: MSIGDB:ACOSTA_PROLIFERATION_INDEPENDENT_MYC_TARGETS_DN
+gene_set_name: ACOSTA_PROLIFERATION_INDEPENDENT_MYC_TARGETS_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 116
+description: >-
+  Transcripts lower with activation of Myc in human K562-derived Kp27MER cells expressing p27, relative to
+  p27 induction alone. The authors subtracted the activating ligand response of parental cells. Myc impaired
+  erythroid differentiation while the cells remained arrested. All 116 source identifiers in this arm match
+  the signed rows of Table S3. The benchmark query adds ten genes, including BCL11B, EGFL7 and LONP1.
+associations:
+  - term:
+      id: GO:0030218
+      label: erythrocyte differentiation
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:18838534
+        reference_title: Myc inhibits p27-induced erythroid differentiation of leukemia cells by repressing
+          erythroid master genes without reversing p27-mediated cell cycle arrest.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          Tables S3 and S4 place GATA1, NFE2 and JUNB in the lower arm. The authors verified repression of
+          erythroid regulators and tested the contribution of GATA1 to differentiation.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.001292409
+      p_adjust: 1.0
+      overlap: 4
+      query_size: 124
+      target_size: 74
+      overlap_genes: [ALAS2, DMTN, GATA1, HBB]
+    curator_note: >-
+      ALAS2, DMTN, GATA1 and HBB are the four annotated carriers. NFE2 and JUNB also occur among the repressed
+      erythroid transcription factors in Table S4. MXD1 is absent from the released set despite the separate
+      experimental evidence for its role.
+  - term:
+      id: GO:0006783
+      label: heme biosynthetic process
+    aspect: biological_process
+    category: supporting_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:18838534
+        reference_title: Myc inhibits p27-induced erythroid differentiation of leukemia cells by repressing
+          erythroid master genes without reversing p27-mediated cell cycle arrest.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          Table S4 lists log2 changes of −1.45 for ALAS2 and −1.49 for HMBS. The array did not measure metabolic
+          flux.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.01103096
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 124
+      target_size: 25
+      overlap_genes: [ALAS2, HMBS]
+    curator_note: >-
+      ALAS2 and HMBS carry this annotation. Both fell during Myc activation. Their concordant changes identify
+      reduced expression of two heme biosynthetic enzymes as part of the impaired erythroid response.
+  - term:
+      id: GO:0005833
+      label: hemoglobin complex
+    aspect: cellular_component
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:18838534
+        reference_title: Myc inhibits p27-induced erythroid differentiation of leukemia cells by repressing
+          erythroid master genes without reversing p27-mediated cell cycle arrest.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          Table S4 reports a log2 change of −1.88 for HBB. The authors also investigated globin expression
+          separately from the signed array list.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.06808104
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 124
+      target_size: 11
+      overlap_genes: [HBB]
+    curator_note: >-
+      HBB is the only annotated hemoglobin-complex member and fell with Myc activation. HBE1 is absent from
+      the released set. The single subunit gives narrower membership evidence than the broader hemoglobinization
+      phenotype.
+series: SERIES:ACOSTA_PROLIFERATION_INDEPENDENT_MYC_TARGETS
+series_role: lower with Myc activation during p27-induced arrest
+contexts:
+  - term:
+      id: MONDO:0011996
+      label: chronic myeloid leukemia
+    context_type: disease
+    role_note: The Kp27MER line was derived from K562 chronic myeloid leukemia cells.
+published_analyses:
+  - reference: PMID:18838534
+    reference_title: Myc inhibits p27-induced erythroid differentiation of leukemia cells by repressing erythroid
+      master genes without reversing p27-mediated cell cycle arrest.
+    analysis_role: original
+    tool: dChip
+    method: >-
+      Compare Myc activation plus p27 induction with p27 induction alone, adjusting for the ligand response
+      in parental cells. Table S3 gives mean log2 changes across two independent experiments.
+    summary: >-
+      The authors selected 200 genes using a fold-change and a signal-difference filter. All 116 negative
+      LocusLink identifiers occur in this release. Table S4 highlights the erythroid subset.
+    data_url: https://ftp.ebi.ac.uk/pub/databases/biostudies/S-EPMC/424/S-EPMC2593424/Files/supp_28_24_7286__752SuppInfo.zip
+    reported_terms:
+      - reported_label: Fold change (log2)
+        authors_stance: reported
+    membership_size: 116
+    membership_note: 116 signed Table S3 rows of 200, with one released identifier per row.
+  - reference: PMID:26729287
+    reference_title: BPTF is required for c-MYC transcriptional activity and in vivo tumorigenesis.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: >-
+      Rank transcripts by the response to Myc activation in control human foreskin fibroblasts carrying inducible
+      Myc.
+    summary: >-
+      Supplementary Data 2 reports NES 0.5454192 in the positive C2 worksheet. Both the nominal P and FDR
+      q are 1.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC4728380.1/ncomms10153-s3.xlsx
+    reported_terms:
+      - reported_label: ACOSTA_PROLIFERATION_INDEPENDENT_MYC_TARGETS_DN
+        authors_stance: reported
+        p_value: 1
+        p_adjust: 1
+        significant: false
+    membership_size: 101
+    membership_note: The worksheet lists 101 genes for this arm. MSigDB currently maps 116.
+    correction: False discovery rate
+  - reference: PMID:31432181
+    reference_title: Clinical significance and prospective molecular mechanism of C‑C motif chemokine receptors
+      in patients with early‑stage pancreatic ductal adenocarcinoma after pancreaticoduodenectomy.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: >-
+      Compare early-stage pancreatic ductal adenocarcinomas grouped by CCR5 expression.
+    summary: >-
+      Table SIII gives NES 0.858503 in the high-expression group. This arm missed the published significance
+      criteria.
+    data_url: https://www.spandidos-publications.com/356/downloadSupplementary
+    reported_terms:
+      - reported_label: ACOSTA_PROLIFERATION_INDEPENDENT_MYC_TARGETS_DN
+        authors_stance: reported
+        p_value: 0.6391129
+        p_adjust: 0.66673636
+        significant: false
+    membership_size: 107
+    membership_note: The published analysis lists 107 genes. This release has 116.
+    correction: False discovery rate
+    significance_threshold: 0.25
+  - reference: PMID:31432181
+    reference_title: Clinical significance and prospective molecular mechanism of C‑C motif chemokine receptors
+      in patients with early‑stage pancreatic ductal adenocarcinoma after pancreaticoduodenectomy.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: >-
+      Compare early-stage pancreatic ductal adenocarcinomas grouped by CCR6 expression.
+    summary: >-
+      Table SV gives NES 0.971781 in the high-expression group. This arm missed the published significance
+      criteria.
+    data_url: https://www.spandidos-publications.com/358/downloadSupplementary
+    reported_terms:
+      - reported_label: ACOSTA_PROLIFERATION_INDEPENDENT_MYC_TARGETS_DN
+        authors_stance: reported
+        p_value: 0.461066
+        p_adjust: 0.548311
+        significant: false
+    membership_size: 107
+    membership_note: The published analysis lists 107 genes. This release has 116.
+    correction: False discovery rate
+    significance_threshold: 0.25
+  - reference: PMID:31432181
+    reference_title: Clinical significance and prospective molecular mechanism of C‑C motif chemokine receptors
+      in patients with early‑stage pancreatic ductal adenocarcinoma after pancreaticoduodenectomy.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: >-
+      Compare early-stage pancreatic ductal adenocarcinomas grouped by CCR9 expression.
+    summary: >-
+      Table SVII gives NES 0.845622 in the high-expression group. This arm missed the published significance
+      criteria.
+    data_url: https://www.spandidos-publications.com/360/downloadSupplementary
+    reported_terms:
+      - reported_label: ACOSTA_PROLIFERATION_INDEPENDENT_MYC_TARGETS_DN
+        authors_stance: reported
+        p_value: 0.682
+        p_adjust: 0.750437
+        significant: false
+    membership_size: 107
+    membership_note: The published analysis lists 107 genes. This release has 116.
+    correction: False discovery rate
+    significance_threshold: 0.25
+  - reference: PMID:34903841
+    reference_title: Gab2 deficiency prevents Flt3-ITD driven acute myeloid leukemia in vivo.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: >-
+      Compare expression in Gab2-deficient and Gab2-intact bone marrow in a mouse leukemia model.
+    summary: >-
+      Figure 5D plots the Acosta DN signature among the gene sets in the bone marrow comparison.
+    data_url: https://doi.org/10.1038/s41375-021-01490-0
+    reported_terms:
+      - reported_label: ACOSTA_PROLIFERATION_INDEPENDENT_MYC_TARGETS_DN
+        authors_stance: reported
+  - reference: DOI:10.1038/s41419-026-09174-2
+    reference_title: ARID1B promotes DNA end resection via MDC1 and co-transactivation of DNA repair genes
+      with c-MYC in small cell lung cancer
+    analysis_role: reanalysis
+    tool: GSEA
+    method: Rank small cell lung cancer expression data by association with ARID1B.
+    summary: Figure 4A shows enrichment toward the low-ARID1B end of the ranking, with NES −2.3 and adjusted
+      P = 0.000173.
+    data_url: https://www.nature.com/articles/s41419-026-09174-2/figures/4
+    reported_terms:
+      - reported_label: ACOSTA_PROLIFERATION_INDEPENDENT_MYC_TARGETS_DN
+        authors_stance: reported
+        p_adjust: 0.000173
+        significant: true

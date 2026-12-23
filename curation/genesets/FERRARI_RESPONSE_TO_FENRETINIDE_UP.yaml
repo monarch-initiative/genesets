@@ -1,0 +1,159 @@
+gene_set_id: MSIGDB:FERRARI_RESPONSE_TO_FENRETINIDE_UP
+gene_set_name: FERRARI_RESPONSE_TO_FENRETINIDE_UP
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 22
+description: >-
+  Transcripts with increased expression in primary human umbilical vein
+  endothelial cells after five hours of 5 micromolar fenretinide versus vehicle.
+  Table 1 reports changes consistent across three independent donor experiments.
+  MSigDB selects the above-twofold entries. The authors analyzed a larger
+  bidirectional list for pathway enrichment. The Broad release maps to 22
+  symbols. MyGeneSet maps to 22, including 21 in the GOA background.
+  Single-query statistics use Bonferroni correction across 20,984 targets.
+contexts:
+  - term:
+      id: CHEBI:42588
+      label: 4-hydroxyphenyl retinamide
+    context_type: chemical_perturbagen
+    role_note: Fenretinide, the synthetic retinoid used for the array comparison.
+published_analyses:
+  - reference: PMID:15958647
+    reference_title: The transforming growth factor-beta family members bone morphogenetic protein-2 and macrophage inhibitory cytokine-1
+      as mediators of the antiangiogenic activity of N-(4-hydroxyphenyl)retinamide.
+    analysis_role: original
+    tool: EASE
+    method: Overrepresentation of pathway annotations and GO molecular functions among responsive endothelial genes
+    annotation_source: EASE pathway annotations and Gene Ontology molecular function annotations
+    membership_size: 243
+    membership_note: Both directions pooled at a 1.4-fold cutoff. Table 1 and the MSigDB signatures use the narrower twofold list.
+    summary: The authors reported five TGF-beta signaling genes among the 27 pathway-annotated hits, compared with 36 among 669 annotated
+      background genes. They also reported enrichment of signaling molecules.
+    reported_terms:
+      - reported_label: TGF-β signaling pathway
+        p_value: 0.046
+        authors_stance: highlighted
+        note: The paper reports an EASE score.
+associations:
+  - term:
+      id: GO:0016525
+      label: negative regulation of angiogenesis
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_gap
+    insight: confirmatory
+    evidence:
+      - reference: PMID:15958647
+        reference_title: The transforming growth factor-beta family members bone morphogenetic protein-2 and macrophage inhibitory cytokine-1
+          as mediators of the antiangiogenic activity of N-(4-hydroxyphenyl)retinamide.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          The authors confirmed induction of BMP2 after exposure. Blocking the ligand
+          reversed effects of fenretinide on endothelial cells and on vessel growth in
+          the plug assay.
+        snippet: Blocking antibodies to bone morphogenetic protein-2 were able to reverse the suppressive effects of 4HPR in vitro and in vivo.
+    curator_note: >-
+      BMP2 is induced. CD34 is absent and belongs to the repressed arm. The authors
+      reversed the antiangiogenic effect of fenretinide with a blocking antibody.
+      This provides functional evidence for the term despite zero annotated members
+      in the evaluated release.
+  - term:
+      id: GO:0030509
+      label: BMP signaling pathway
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: mechanistic
+    evidence:
+      - reference: PMID:15958647
+        reference_title: The transforming growth factor-beta family members bone morphogenetic protein-2 and macrophage inhibitory cytokine-1
+          as mediators of the antiangiogenic activity of N-(4-hydroxyphenyl)retinamide.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          Table 1 reports 2.43-fold higher BMP2 expression in treated endothelial
+          cells. Figure 4B follows BMP2 RNA induction by quantitative PCR, and
+          Figure 5A shows increased secreted BMP-2 protein at 24 and 48 hours.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.06601958
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 21
+      target_size: 63
+      overlap_genes: [BMP2]
+    curator_note: >-
+      BMP2 is the induced ligand. GDF15 is absent from both released lists even
+      though the paper confirmed its induction separately. Antibodies against
+      BMP2 reversed the endothelial phenotype in this study. The array captures the
+      ligand component of the pathway.
+  - term:
+      id: GO:0030334
+      label: regulation of cell migration
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:15958647
+        reference_title: The transforming growth factor-beta family members bone morphogenetic protein-2 and macrophage inhibitory cytokine-1
+          as mediators of the antiangiogenic activity of N-(4-hydroxyphenyl)retinamide.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          The authors measured endothelial chemotaxis in a Boyden chamber with
+          a collagen IV-coated filter. Fenretinide inhibited migration, and the
+          authors also observed inhibition with BMP-2. BMP2 is an induced
+          member of this signature.
+        snippet: repressing their capacity to migrate, invade, and organize into capillary-like structures
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.002216804
+      p_adjust: 1.0
+      overlap: 5
+      query_size: 21
+      target_size: 891
+      overlap_genes: [BMP2, CCL20, PTGS2, SELE, SEMA3C]
+    curator_note: >-
+      BMP2, CCL20, PTGS2, SELE and SEMA3C carry the migration-regulation term.
+      The functional assay supports a role for BMP2. The array establishes
+      induction of the other four transcripts.
+  - term:
+      id: GO:0008009
+      label: chemokine activity
+    aspect: molecular_function
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 2.197563e-05
+      p_adjust: 0.4611367
+      overlap: 3
+      query_size: 21
+      target_size: 51
+      overlap_genes: [CCL20, CXCL2, CXCL3]
+    curator_note: >-
+      CCL20, CXCL2 and CXCL3 encode chemokine ligands and appear in the early
+      endothelial response. Functional validation in the paper concentrated on other
+      ligands.

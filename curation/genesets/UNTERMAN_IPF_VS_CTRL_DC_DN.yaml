@@ -1,0 +1,137 @@
+gene_set_id: MSIGDB:UNTERMAN_IPF_VS_CTRL_DC_DN
+gene_set_name: UNTERMAN_IPF_VS_CTRL_DC_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 7
+description: >-
+  Transcripts lower in peripheral blood dendritic cells from 25 patients with idiopathic pulmonary fibrosis (IPF,
+  12 progressive and 13 stable) compared with 13 matched controls. Figure 3 and published Table E4 define the
+  pooled case-control comparison. The signed rows for these cells with adjusted P < 0.05 in the authors’ preprint
+  Table E2 reproduce all 8 MSigDB source identifiers. The negative MTRNR2L12 row has no MSigDB symbol mapping.
+  The seven released genes agree with the benchmark. HLA-DRB1 anchors the class II expression change reported
+  for the myeloid compartment.
+series: SERIES:UNTERMAN_IPF_VS_CTRL_DC
+series_role: lower_in_IPF
+contexts:
+  - term:
+      id: MONDO:0800504
+      label: idiopathic pulmonary fibrosis
+    context_type: disease
+    role_note: The patient group includes stable and progressive disease.
+  - term:
+      id: CL:0000451
+      label: dendritic cell
+    context_type: cell_type
+    role_note: Differential expression was computed within the annotated population of blood dendritic cells.
+  - term:
+      id: UBERON:0000178
+      label: blood
+    context_type: anatomical_structure
+    role_note: The authors profiled peripheral blood mononuclear cells.
+associations:
+  - term:
+      id: GO:0042613
+      label: MHC class II protein complex
+    aspect: cellular_component
+    category: core_component
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      HLA-DRB1 is the one released class II chain. The paper highlights the myeloid class II decrease alongside
+      the calgranulin increase. HLA-DRB1 was detected in 99.6% of patient and 99.2% of control dendritic cells.
+      The negative coefficient describes lower mean RNA abundance despite nearly universal detection. Surface
+      complex abundance and peptide presentation were unmeasured.
+    evidence:
+      - reference: PMID:38717443
+        reference_title: Single-Cell Profiling Reveals Immune Aberrations in Progressive Idiopathic Pulmonary
+          Fibrosis.
+        supports: SUPPORT
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Figure 3 reports lower myeloid class II expression in IPF. The signed dendritic-cell worksheet identifies
+          HLA-DRB1 with average log fold change -0.270.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.006115089
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 7
+      target_size: 17
+      overlap_genes: [HLA-DRB1]
+  - term:
+      id: GO:0060213
+      label: positive regulation of nuclear-transcribed mRNA poly(A) tail shortening
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    insight: mechanistic
+    curator_note: >-
+      BTG2 and ZFP36 are two separately annotated regulators of mRNA poly(A) tail shortening. Both transcripts
+      were lower in patient dendritic cells. Poly(A) tail length and RNA turnover were unmeasured in this cohort.
+    evidence:
+      - reference: PMID:38717443
+        reference_title: Single-Cell Profiling Reveals Immune Aberrations in Progressive Idiopathic Pulmonary
+          Fibrosis.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          BTG2 and ZFP36 are both on the control-high side of Table E2.
+      - reference: PMID:34060423
+        reference_title: A conserved motif in human BTG1 and BTG2 proteins mediates interaction with the poly(A)
+          binding protein PABPC1 to stimulate mRNA deadenylation.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          Biochemical and cellular assays connect human BTG2 to the stimulation of deadenylation. The IPF study
+          measured expression of BTG2 and ZFP36.
+        snippet: the molecular interface allowing BTG1 and BTG2 to activate deadenylation
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 7.343939e-06
+      p_adjust: 0.1541052
+      overlap: 2
+      query_size: 7
+      target_size: 12
+      overlap_genes: [BTG2, ZFP36]
+  - term:
+      id: GO:0017017
+      label: MAP kinase tyrosine/serine/threonine phosphatase activity
+    aspect: molecular_function
+    category: marker_driven_plausible
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      DUSP2 is the only MAP kinase phosphatase carrier. Its transcript was detected in 39.7% of patient and 52.2%
+      of control dendritic cells. Protein activity and downstream MAP kinase phosphorylation remain unresolved.
+    evidence:
+      - reference: PMID:38717443
+        reference_title: Single-Cell Profiling Reveals Immune Aberrations in Progressive Idiopathic Pulmonary
+          Fibrosis.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          DUSP2 has a negative case-control coefficient in the dendritic-cell worksheet.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.004679136
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 7
+      target_size: 13
+      overlap_genes: [DUSP2]

@@ -32,7 +32,8 @@ that lacks TH/DBH; a "pro-B" set dominated by cell-cycle genes).
 How to get the membership:
 - **MSigDB sets** (`MSIGDB:<NAME>`, collections C8/C2/H/…): `_id` on
   mygeneset.info equals the MSigDB set name. Fetch with
-  `scripts/fetch_mygeneset_query.py` (or query `_id:"<NAME>"` directly). The full
+  `genesets-workflows fetch-mygeneset` from genesets-rs (or query `_id:"<NAME>"` on
+  mygeneset.info directly). The full
   list is also what gets folded into the eval.
 - **Literature sets** (`LIT:` ids): the defining paper *is* the identity,
   membership, and evidence. For short, explicit lists (GWAS loci, CRISPR hits,
@@ -41,6 +42,18 @@ How to get the membership:
   `<gene_set_name>\tcurated_literature_membership\tGENE1\tGENE2…`). The GMT
   `set_id` MUST equal the YAML `gene_set_name`.
 
+Every gene symbol you write in a note must be in the membership, spelled as it
+is there (`NPC1`, not `NPCA1`; current HGNC, not an old alias), unless the note
+says it is absent. A carrier list names the members GOA actually annotates to
+that term, not every member of the pathway.
+
+**Keep the set's direction as named.** `X_VS_Y_UP` is higher in X; `_DN` is
+higher in Y. Reinterpret the sign only from the GEO sample assignment or the
+paper, cited in the YAML. A few genes, or which terms enrichment returned,
+never settle a direction. When the name has no explicit contrast (a bare
+`_UP`/`_DN`, a time point), take the comparison from the GEO record or paper
+(usually vs baseline or control) and say which it is in the description.
+
 ## Ranked signatures: ground in the leading edge
 
 When the source scores every measured gene, curate the ranking rather than a
@@ -48,17 +61,18 @@ thresholded list (full detail: "Ranked signatures" in `curation/README.md`).
 
 1. Write `curation/rankings/<NAME>.recipe.yaml` (copy an existing one: source
    URL + SHA-256, table format, gene/score columns, id type, transform, pinned
-   HGNC release) and run `genesets-workflows curate build-ranking` on it. It
+   HGNC release) and run `genesets-curate build-ranking` on it. It
    writes `<NAME>.rnk.gz` reproducibly and reports rows dropped for a missing
    score or symbol; put those counts in `score_description`.
 2. Decide `signed`: is the low end a second program (fold change, t) or just
    "not associated" (p-values, MAGMA Z)? Unsigned rankings get UP associations
    only.
-3. Run `genesets-rs gsea ... --leading-edge-genes`, with both `--statistic ks`
+3. Run `genesets-rs gsea ... --leading-edge-genes` (the CLI from
+   monarch-initiative/genesets-rs), with both `--statistic ks`
    and `--statistic wilcoxon`. KS suits a concentrated top, Wilcoxon a broad
    shift. If KS finds nothing and Wilcoxon does, the signal is diffuse: use
    Wilcoxon and say so in the description.
-4. `genesets-workflows curate draft-ranked` from the significant rows, then
+4. `genesets-curate draft-ranked` from the significant rows, then
    adjudicate as below. The leading edge plays the membership's role: read it
    and name its genes in `curator_note`.
 5. Watch for score confounds. Burden and GWAS gene scores track gene length
@@ -84,6 +98,12 @@ and optional `evidence`. Aim for ~5–7 associations: the cell/state's defining
 core terms (a process + a component), 1–2 supporting, at most one `nonspecific`
 *only if* the membership clearly carries it (don't invent a housekeeping hit).
 
+**Do not seed the gold only from enrichment.** A set whose every association is
+`enrichment_recovered` scores ~100% recall by construction. Read the set's name
+and description: the biology it names (a Hallmark's titular process, the
+transport or sterol-regulation genes its description calls out) goes in as
+`curator_added`, with the `recovery_status` the membership and GOA give it.
+
 **Exception: fully adjudicated sets.** When the set is being made scoreable for
 precision, label *every* pooled hit of the compared variants instead, however
 many there are, give every noise term an `artifact_cause`, and add a
@@ -107,8 +127,9 @@ many there are, give every noise term an `artifact_cause`, and add a
 
 3. **`insight` — interpretive value** (only on core/supporting). The tightened rule:
    - `confirmatory` — entailed by the set's construction/identity (the default for
-     a marker signature; ALL generic hallmarks — proliferation, apoptosis, generic
-     PI3K/MAPK, known disease OXPHOS, expected immune terms).
+     a marker signature; ALL generic hallmarks — proliferation, apoptosis and its
+     regulation, generic PI3K/MAPK, known disease OXPHOS, expected immune terms
+     such as response to cytokine or inflammatory response).
    - Do not name a set's biology with a "response to X" term that restates the
      experiment (response to wounding, metal ion, chitin...). Name the mechanism
      BP instead (JA biosynthesis, peptidase inhibition, copper ion homeostasis).
@@ -132,7 +153,7 @@ many there are, give every noise term an `artifact_cause`, and add a
   hand-edit: `just curate-drift` reports and `just curate-migrate` applies what GO
   declares. For an obsoletion with no single replacement, pick the replacement
   from the members' actual annotations and record it with
-  `genesets-workflows curate drift FILE --map OLD=NEW --note "..."`, then update
+  `genesets-curate drift FILE --map OLD=NEW --note "..."`, then update
   the `curator_note` and re-check `recovery_status`. Every change lands in
   `curation/ontology_migrations.tsv`.
 - **Evidence snippets are verbatim or absent.** Include an `evidence` item with a
@@ -140,41 +161,72 @@ many there are, give every noise term an `artifact_cause`, and add a
   and copied it character-for-character — the reference-validator substring-checks
   it and fails on any mismatch. Otherwise use `curator_note` only. Never fabricate.
   Any item with a `snippet` must also carry a `reference`.
+- **Cite the source study.** Put the set's defining paper (or the GEO
+  record's paper) on at least one association as `evidence` with a verified
+  `reference`; a reference without a snippet is fine. If you cannot resolve a
+  PMID, leave it out and say so in the PR; never guess one.
 - **Cite the right paper.** Verify PMIDs. (The Descartes fetal atlas is
   `PMID:33184181`, not `32848094` — a recurring trap.)
+
+## Prior enrichment results (`published_analyses`)
+
+If the defining paper, or a later paper, ran enrichment on the set, record
+each run under `published_analyses`, one entry per paper and setting: tool,
+annotation source and date, membership size and how it differs from yours,
+correction, threshold, number significant, and the terms the argument rests
+on (`reported_terms`, with `authors_stance`). Copy `reported_id` and
+`reported_label` as printed; map each to a current, OLS-verified, non-obsolete
+GO `term`, or leave the mapping out. Fetch deposited result tables when
+available (`data_url`) and take stats from them rather than from prose. This
+block is a record, not gold: it never sets category or recovery_status. See
+"Published analyses" in `curation/README.md`.
 
 ## Pairs / series
 
 Link contrasting poles of one axis with `series` (a shared `SERIES:<NAME>` id) and
 `series_role` (this set's pole, free text). Add the field to *both/all* poles
-(edit the partner files too). The eval checks that opposite poles resolve to
+(edit the partner files too). Only use it when at least two poles are curated
+and they are expected to resolve differently (UP vs DN, A vs B, distinct time
+points). Sets that only share a study, or that all resolve to the same program,
+get no series; nor does a lone pole. The eval checks that opposite poles resolve to
 contrasting GO interpretations — e.g. `SERIES:PANCREATIC_ISLET` alpha/beta/delta,
 `SERIES:MYELINATING_GLIA` central/peripheral.
 
-## Validate, then regenerate the manifest
+## Validate
 
 ```bash
 # 5 gates: linkml structural, term id+label, reference snippet, obsolescence,
 # ranking (file, checksum, leading edges, directions; ranked entries only)
-uv run --project python/genesets-workflows --extra curation \
-  genesets-workflows curate validate curation/genesets/<SET>.yaml   # exit 0 = pass
+uv run genesets-curate validate curation/genesets/<SET>.yaml   # exit 0 = pass
 ```
 Iterate until exit 0. Validate the whole corpus before a PR with `just curate-validate`.
 
-Regenerate `curation/genesets/manifest.tsv` after a batch (columns:
-`gene_set_id, collection, context_term, context_type, context_label, series,
-series_role`) by looping every YAML through `model.load_interpretation`. Run
-`just curate-test` (40 unit + 7 doctest).
+Validation writes a file to `curation/references_cache/` for each newly cited
+reference. Commit the files for references you quote with a `snippet` (others
+need none) with the set (check each holds the paper, not a
+bot-check page); never hand-edit or regenerate a committed one. CI re-runs the
+reference check offline against the committed cache (`just curate-validate-references-offline`).
+Then self-review the diff with `.claude/skills/review-curation-pr/SKILL.md`, the
+checklist the PR reviewer applies, and fix what it finds before opening the PR.
+
+Run `just curate-test`. Do not add or edit `curation/genesets/manifest.tsv`: the
+index is derived from the YAML, gitignored, and written on demand by
+`just curate-manifest`. A curation PR touches only the set's own files.
 
 ## Fold the set into the eval (so it becomes scoreable)
 
 A set is only evaluable if its membership is in the eval's `queries.gmt`. MSigDB
-sets come from the mygeneset base; `LIT:` sets come from `lit_members.gmt`. After
-adding sets, rebuild `queries.gmt` and re-run the **evaluate-enrichment** skill.
-Ranked signatures need no membership: `evals/gsea_benchmark` scores every entry
-with a `ranking` block on its real scores.
+sets come from the mygeneset base; `LIT:` sets come from `lit_members.gmt`. The
+evals live in monarch-initiative/genesets-rs and read this corpus at a pinned
+ref, so a new set is scored when that pin moves past it; nothing else is needed
+in the curation PR. Eval numbers in the PR description are optional: if you
+want them, run genesets-rs's **evaluate-enrichment** skill with
+`GENESETS_CURATION` pointing at your branch's `curation/`, and quote the GO
+release.
+Ranked signatures need no membership: `evals/gsea_benchmark` (in genesets-rs)
+scores every entry with a `ranking` block on its real scores.
 
-## The guardrail (read `evals/iba_vs_benchmark/README.md`)
+## The guardrail (read `evals/iba_vs_benchmark/README.md` in genesets-rs)
 
 The eval *measures* the gold; it must never *refit* it. `category` is the scored
 truth. `recovery_status`/`insight` are curator judgments adjudicated against GOA

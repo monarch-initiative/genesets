@@ -6,7 +6,7 @@ models*, Bioinformatics 2026, btag214; https://github.com/ncbi-nlp/cGSA). These
 are kept in a **separate corpus** from `curation/genesets/` on purpose — see
 "Why isolated" below.
 
-The source data is ingested under `evals/cgsa/` (see that directory's README).
+The source data is ingested under `evals/cgsa/` of [genesets-rs](https://github.com/monarch-initiative/genesets-rs/tree/main/evals/cgsa) (see that directory's README).
 Each set here is one differentially-expressed-gene (DEG) module from the
 benchmark, curated with the same discipline as the native corpus
 (`curation/README.md` is the authority): every association grounded in the
@@ -17,7 +17,7 @@ obsolescence, biology-first `category`, orthogonal `recovery_status`, and
 ## Layout
 - `genesets/CGSA_<SET>.yaml` — one interpretation per DEG module.
 - `genesets/cgsa_members.gmt` — the module memberships (from the benchmark).
-- `genesets/manifest.tsv` — index (same columns as the native manifest).
+- `genesets/manifest.tsv` — index (same columns as the native manifest). Derived by `just curate-manifest`; gitignored.
 
 ## Current sets
 
@@ -45,13 +45,13 @@ enrichment `nonspecific` as a gene-family artifact; and the rheumatoid-arthritis
 "T cell" set is curated to the striated-muscle biology its membership carries
 (documented mismatch, see issue #9).
 
-> Most of these were drafted with **`evals/cgsa/draft/draft_cgsa.py`**, which
+> Most of these were drafted with **`scripts/cgsa_draft/draft_cgsa.py`**, which
 > does the deterministic gene-list work — real genesets-rs enrichment against
 > species-matched GOA, so each candidate GO term arrives with its true carrier
 > genes and stats, plus a GT/membership mismatch flag — and leaves the GO-term
 > `category`/`insight` and context grounding to the curator. See
-> `evals/cgsa/draft/README.md`. All 71 remaining benchmark sets have been drafted
-> and triaged in **`evals/cgsa/draft/triage.tsv`** (53 curatable, ranked by
+> `scripts/cgsa_draft/README.md`. All 71 remaining benchmark sets have been drafted
+> and triaged in **`scripts/cgsa_draft/triage.tsv`** (53 curatable, ranked by
 > informative-term richness; empty/thin sets flagged for skip). The drafter also
 > caught a benchmark mislabel: PMC9205785-2, ground-truthed as a "T cell receptor
 > complex" set, is actually a striated-**muscle** signature (sarcomere/myofibril)
@@ -120,7 +120,7 @@ before curation.
 
 ## Why isolated from `curation/genesets/`
 
-The native gold is scored by `scripts/score_method_vs_benchmark.py`, which globs
+The native gold is scored by `scripts/score_method_vs_benchmark.py` (in genesets-rs), which globs
 `curation/genesets/*.yaml` and measures recall against **human GOA** enrichment.
 The cGSA benchmark is 52%% mouse and consists of large (~800-gene) DEG contrasts;
 dropping those into the human-GOA precision/recall gold would silently distort
@@ -131,8 +131,7 @@ while still subjecting every cGSA-derived YAML to the same 4-gate validator.
 
 ```bash
 # same 4 gates as the native corpus (structural, term id+label, reference, obsolescence)
-uv run --project python/genesets-workflows --extra curation \
-  genesets-workflows curate validate curation/cgsa/genesets/CGSA_PMC10202813_3_INTERFERON.yaml
+uv run genesets-curate validate curation/cgsa/genesets/CGSA_PMC10202813_3_INTERFERON.yaml
 ```
 
 > Environment note: the validator's OAK/eutils import chain needs

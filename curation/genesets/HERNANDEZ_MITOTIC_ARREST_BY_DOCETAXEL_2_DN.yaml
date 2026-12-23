@@ -1,0 +1,159 @@
+gene_set_id: MSIGDB:HERNANDEZ_MITOTIC_ARREST_BY_DOCETAXEL_2_DN
+gene_set_name: HERNANDEZ_MITOTIC_ARREST_BY_DOCETAXEL_2_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 20
+description: >-
+  The MDA-MB-231 100 nM worksheet in Hernández-Vargas et al. contains 20 accessions
+  with negative fold changes after docetaxel treatment. GSE5149 profiled treated cells
+  at 8, 24 and 48 hours on duplicate arrays normalized to untreated cells. The authors
+  report mitotic arrest followed by apoptosis at 100 nM. The worksheet provides a
+  single signed value per accession. MSigDB maps this arm to 18 distinct symbols.
+  MyGeneSet additionally supplies CCNA2, FZR1. The benchmark uses 20 members,
+  including 20 in the human GOA background. Fisher statistics use single-query
+  Bonferroni correction across 20,984 terms.
+contexts:
+  - term:
+      id: CHEBI:755540
+      label: docetaxel
+    context_type: chemical_perturbagen
+    role_note: GSE5149 reports docetaxel exposure at 100 nM in MDA-MB-231 cells. Hydration state is unspecified.
+associations:
+  - term:
+      id: GO:0097327
+      label: response to antineoplastic agent
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_gap
+    insight: confirmatory
+    evidence:
+      - reference: PMID:17099726
+        reference_title: 'Molecular profiling of docetaxel cytotoxicity in breast cancer cells: uncoupling of aberrant mitosis
+          and apoptosis.'
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          GSE5149 identifies docetaxel and the untreated controls. The signed MDA-MB-231 100
+          nM worksheet defines the negative arm of this contrast.
+    curator_note: >-
+      EGR1 and CDH1 have negative fold changes. TUBB is absent from both arms for this
+      cell line. The controlled drug exposure defines the response. No member carries this
+      term in the propagated human GOA annotations.
+  - term:
+      id: GO:0000278
+      label: mitotic cell cycle
+    aspect: biological_process
+    category: core_process
+    confidence: low
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:17099726
+        reference_title: 'Molecular profiling of docetaxel cytotoxicity in breast cancer cells: uncoupling of aberrant mitosis
+          and apoptosis.'
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          The authors observed mitotic arrest in cells treated with 100 nM docetaxel. The 20
+          negative accessions in the MDA-MB-231 worksheet supply no independently mapped
+          mitotic cell-cycle carrier.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.1112402
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 20
+      target_size: 557
+      overlap_genes: [CCNA2, FZR1]
+    curator_note: >-
+      CCNA2 and FZR1 are the only annotated carriers in the benchmark membership. Both
+      occur only in the expanded MyGeneSet mapping. No signed accession maps to either
+      symbol on the MSigDB card. The arrest phenotype is established by cell-cycle
+      measurements, with weak support from this repressed list.
+  - term:
+      id: GO:0006915
+      label: apoptotic process
+    aspect: biological_process
+    category: supporting_process
+    confidence: low
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:17099726
+        reference_title: 'Molecular profiling of docetaxel cytotoxicity in breast cancer cells: uncoupling of aberrant mitosis
+          and apoptosis.'
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          The MDA-MB-231 worksheet reports a negative fold change for ITGB2.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.4343752
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 20
+      target_size: 545
+      overlap_genes: [ITGB2]
+    curator_note: >-
+      ITGB2 is the sole apoptosis carrier in this arm. The integrin transcript declines,
+      which provides limited evidence about death execution. The cell-death measurement
+      establishes the phenotype.
+  - term:
+      id: GO:0007155
+      label: cell adhesion
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.008434747
+      p_adjust: 1.0
+      overlap: 4
+      query_size: 20
+      target_size: 807
+      overlap_genes: [CCN1, CDH1, ITGB2, VCAN]
+    curator_note: >-
+      CDH1, ITGB2, CCN1 and VCAN encode adhesion-related proteins with repressed probes.
+      Two accessions map to VCAN and count as one gene. The arrays establish a
+      transcriptional component without testing adhesion strength.
+  - term:
+      id: GO:0031012
+      label: extracellular matrix
+    aspect: cellular_component
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.002450437
+      p_adjust: 1.0
+      overlap: 4
+      query_size: 20
+      target_size: 570
+      overlap_genes: [A2M, CCN1, EGFL7, VCAN]
+    curator_note: >-
+      A2M, CCN1, EGFL7 and VCAN carry extracellular matrix annotations. Concordant
+      negative probes identify a matrix component extending beyond the adhesion receptors
+      in this arm.

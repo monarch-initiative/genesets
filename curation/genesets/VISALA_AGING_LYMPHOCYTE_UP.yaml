@@ -1,0 +1,191 @@
+gene_set_id: MSIGDB:VISALA_AGING_LYMPHOCYTE_UP
+gene_set_name: VISALA_AGING_LYMPHOCYTE_UP
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 8
+description: >-
+  Visala Rao et al. profiled peripheral lymphocytes from young and old donors by cDNA microarray. MSigDB
+  assigns this list to the Table 3 donor-age comparison, with higher transcript levels in older donors.
+  Table 1 defines a separate comparison after heat shock. Eight distinct genes map from ten source accessions.
+  H08816 and W88740 have no released symbol.
+series: SERIES:VISALA_AGING_LYMPHOCYTE
+series_role: older_donor_high
+contexts:
+  - term:
+      id: CL:0000542
+      label: lymphocyte
+    context_type: cell_type
+    role_note: The array measured a mixed peripheral lymphocyte population.
+  - term:
+      id: UBERON:0000178
+      label: blood
+    context_type: anatomical_structure
+    role_note: The authors profiled cells from peripheral blood.
+associations:
+  - term:
+      id: GO:0006355
+      label: regulation of DNA-templated transcription
+    aspect: biological_process
+    category: core_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      Three of the eight older-donor-high transcripts encode regulators of transcription: the DNA-binding
+      protein CUX1, the acetyltransferase KAT6A and the RNA-binding transcriptional regulator TAF15. Their
+      expression identifies a transcriptional regulatory component. It does not establish uniform activation
+      of their targets.
+    evidence:
+      - reference: PMID:12618007
+        reference_title: Influence of ageing, heat shock treatment and in vivo total antioxidant status
+          on gene-expression profile and protein synthesis in human peripheral lymphocytes.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          The donor study measured lymphocyte RNA. The Table 3 accessions assigned to this arm by MSigDB
+          include AA292536 (CUX1), AA599173 (KAT6A) and AA857343 (TAF15). The functional grouping is based
+          on the mapped genes.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.1320812
+      p_adjust: 1.0
+      overlap: 3
+      query_size: 8
+      target_size: 3207
+      overlap_genes: [CUX1, KAT6A, TAF15]
+  - term:
+      id: GO:0001906
+      label: cell killing
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      The granulysin transcript GNLY is higher in older donors and is the only released carrier of this
+      term. More GNLY-expressing lymphocytes could contribute to the bulk difference. The array did not
+      measure killing by individual cells.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.05940063
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 8
+      target_size: 148
+      overlap_genes: [GNLY]
+    evidence:
+      - reference: PMID:39881000
+        reference_title: Integrating single-cell RNA and T cell/B cell receptor sequencing with mass cytometry
+          reveals dynamic trajectories of human peripheral immune cells from birth to old age.
+        supports: SUPPORT
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          In an independent lifespan cohort, the proportions of GNLY-expressing CD4 and CD8 effector-memory
+          T-cell subsets correlated positively with age (Extended Data Figure 3b). This supports a possible
+          composition effect in the earlier bulk sample.
+  - term:
+      id: GO:0034097
+      label: response to cytokine
+    aspect: biological_process
+    category: supporting_process
+    confidence: low
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      CSF1R and TMSB4X carry cytokine-response annotations. CSF1R is a receptor transcript on the older-donor
+      side. The cellular source and cytokine exposure of the cells contributing this RNA are unresolved.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.03197047
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 8
+      target_size: 706
+      overlap_genes: [CSF1R, TMSB4X]
+  - term:
+      id: GO:0003785
+      label: actin monomer binding
+    aspect: molecular_function
+    category: marker_driven_plausible
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      TMSB4X encodes an actin monomer-binding protein. It is the sole annotated carrier here. Its higher
+      RNA abundance does not show that actin polymerization or lymphocyte motility changed.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.0118912
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 8
+      target_size: 29
+      overlap_genes: [TMSB4X]
+published_analyses:
+  - reference: PMID:40111675
+    reference_title: Classification of lung adenocarcinoma based on senescence-related genes identifies
+      a cluster with immunotherapy resistance and poor prognosis.
+    analysis_role: reanalysis
+    tool: GSVA R package (ssGSEA), limma
+    method: >-
+      Gao et al. scored each lung adenocarcinoma sample in TCGA with ssGSEA and compared the scores for
+      clusters C1 and C2.
+    annotation_source: MSigDB senescence-related gene sets
+    membership_note: >-
+      The heatmap labels this exact signature but does not report its mapped size.
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11925839/figure/Fig2/
+    summary: >-
+      Figure 2A displays per-sample scores for this set. The authors used an absolute limma t statistic
+      above 4 as their threshold. They do not print the set-specific statistic or adjusted P value in
+      this panel. The panel identifies TCGA as the discovery cohort.
+    reported_terms:
+      - reported_label: VISALA_AGING_LYMPHOCYTE_UP
+        authors_stance: reported
+  - reference: PMID:40111675
+    reference_title: Classification of lung adenocarcinoma based on senescence-related genes identifies
+      a cluster with immunotherapy resistance and poor prognosis.
+    analysis_role: reanalysis
+    tool: GSVA R package (ssGSEA), limma
+    method: >-
+      Gao et al. scored each lung adenocarcinoma sample in GSE72094 with ssGSEA and compared the scores
+      for clusters C1 and C2.
+    annotation_source: MSigDB senescence-related gene sets
+    membership_note: >-
+      The heatmap labels this exact signature but does not report its mapped size.
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11925839/figure/Fig2/
+    summary: >-
+      Figure 2B displays per-sample scores for this set. The authors used an absolute limma t statistic
+      above 4 as their threshold. They do not print the set-specific statistic or adjusted P value in
+      this panel. The caption and Methods identify the validation cohort as GSE72094. The panel header
+      reads GSE72084.
+    reported_terms:
+      - reported_label: VISALA_AGING_LYMPHOCYTE_UP
+        authors_stance: reported
+  - reference: PMID:35754849
+    reference_title: 'Construction of Immune-Related ceRNA Network in Dilated Cardiomyopathy: Based on
+      Sex Differences.'
+    analysis_role: reanalysis
+    tool: GSEA
+    annotation_source: Curated gene sets
+    method: Liu et al. compared myocardial expression between male and female patients with dilated cardiomyopathy.
+    membership_note: Figure 5A labels the signature without a mapped set size.
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9214033/figure/F5/
+    summary: Figure 5A puts the set on the negative (female) side of the sex comparison. The figure does
+      not give an exact NES or adjusted P value for this row.
+    reported_terms:
+      - reported_label: VISALA_AGING_LYMPHOCYTE_UP
+        authors_stance: reported

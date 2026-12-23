@@ -1,0 +1,179 @@
+gene_set_id: MSIGDB:KOINUMA_COLON_CANCER_MSI_DN
+gene_set_name: KOINUMA_COLON_CANCER_MSI_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 8
+description: >-
+  Koinuma et al. compared ten MSI-positive and ten MSI-negative primary colorectal carcinomas on the Affymetrix
+  U133A and U133B arrays. The 8 probes in this arm of Supplementary Table 1 each map to one distinct gene.
+  Every probe has lower mean expression in the MSI-positive group. The sample annotations and deposited
+  intensities in GSE2138 give the same direction.
+series: SERIES:KOINUMA_COLON_CANCER_MSI
+series_role: MSI_negative_higher
+contexts:
+  - term:
+      id: MONDO:0024331
+      label: colorectal carcinoma
+    context_type: disease
+    role_note: Both comparison groups consist of primary colorectal carcinomas.
+  - term:
+      id: UBERON:0000059
+      label: large intestine
+    context_type: anatomical_structure
+    role_note: In GSE2138, all ten MSI-positive tumors were proximal. Seven MSI-negative tumors were proximal
+      and three were distal.
+associations:
+  - term:
+      id: GO:0006298
+      label: mismatch repair
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      MLH1 is the only mismatch repair carrier in this eight-gene arm. Its lower expression is central
+      to the comparison because all ten MSI-positive tumors in GSE2138 were recorded as MLH1-methylated,
+      compared with none of the ten MSI-negative tumors. This interpretation applies to the profiled cohort.
+    evidence:
+      - reference: PMID:16247484
+        reference_title: Epigenetic silencing of AXIN2 in colorectal carcinoma with microsatellite instability.
+        supports: SUPPORT
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Supplementary Table 1 gives these mean array intensities in the ten MSI-positive versus ten
+          MSI-negative tumors: MLH1 (202520_s_at, 43.2 versus 93.5). The GSE2138 sample records report
+          MLH1 methylation in 10/10 MSI-positive and 0/10 MSI-negative tumors.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.01311423
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 8
+      target_size: 32
+      overlap_genes: [MLH1]
+  - term:
+      id: GO:0090090
+      label: negative regulation of canonical Wnt signaling pathway
+    aspect: biological_process
+    category: core_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: mechanistic
+    curator_note: >-
+      AXIN2 encodes a negative regulator in the beta-catenin destruction complex. Its lower expression
+      identifies loss of a Wnt feedback regulator as a molecular feature beyond the mismatch repair defect.
+      Promoter methylation provides a candidate explanation in a subset of the tumors. The direction applies
+      to the inhibitor transcript and does not establish net Wnt activity.
+    evidence:
+      - reference: PMID:16247484
+        reference_title: Epigenetic silencing of AXIN2 in colorectal carcinoma with microsatellite instability.
+        supports: SUPPORT
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Supplementary Table 1 gives these mean array intensities in the ten MSI-positive versus ten
+          MSI-negative tumors: AXIN2 (222696_at, 24.2 versus 100.9). For these 20 patients, Supplementary
+          Table 2 reports AXIN2 methylation in five MSI-positive tumors and no methylation in the other
+          five. Of the ten MSI-negative tumors, nine are listed as unmethylated and patient 319 as undetermined
+          (ND). GEO lists that patient as unmethylated.
+      - reference: PMID:16247484
+        reference_title: Epigenetic silencing of AXIN2 in colorectal carcinoma with microsatellite instability.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          The same study reports cell death after restoration of AXIN2 expression in an MSI-positive colorectal
+          cancer cell line. This links AXIN2 loss to a cellular phenotype. It does not directly establish
+          the direction of Wnt signaling in the tumors.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.05116486
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 8
+      target_size: 127
+      overlap_genes: [AXIN2]
+  - term:
+      id: GO:0071985
+      label: multivesicular body sorting pathway
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      CHMP4B and LAPTM4B are both lower in MSI-positive tumors and both have annotations to multivesicular
+      body sorting. Together they support a small endosomal component of this arm. The arrays do not establish
+      altered cargo delivery.
+    evidence:
+      - reference: PMID:16247484
+        reference_title: Epigenetic silencing of AXIN2 in colorectal carcinoma with microsatellite instability.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Supplementary Table 1 gives these mean array intensities in the ten MSI-positive versus ten
+          MSI-negative tumors: CHMP4B (225498_at, 59.5 versus 112.3), LAPTM4B (214039_s_at, 229.8 versus
+          674.6).
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.0001591719
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 8
+      target_size: 47
+      overlap_genes: [CHMP4B, LAPTM4B]
+published_analyses:
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon gene-set test comparing progressing and nonprogressing ductal carcinoma in situ.
+    annotation_source: MSigDB
+    membership_size: 8
+    membership_note: >-
+      The worksheet lists 8 genes, the same number as this released arm. The worksheet specifies the tested
+      direction in progressing breast lesions. The original signature suffix specifies the direction in
+      MSI-positive colorectal tumors.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: >-
+      Supplemental Table ST2, worksheet GSE_curated_Up, tests the higher direction in progressing lesions.
+    reported_terms:
+      - reported_label: KOINUMA_COLON_CANCER_MSI_DN
+        authors_stance: reported
+        p_value: 0.43871
+        p_adjust: 0.75141
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon gene-set test comparing progressing and nonprogressing ductal carcinoma in situ.
+    annotation_source: MSigDB
+    membership_size: 8
+    membership_note: >-
+      The worksheet lists 8 genes, the same number as this released arm. The worksheet specifies the tested
+      direction in progressing breast lesions. The original signature suffix specifies the direction in
+      MSI-positive colorectal tumors.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: >-
+      Supplemental Table ST2, worksheet GSE_curated_Dn, tests the lower direction in progressing lesions.
+    reported_terms:
+      - reported_label: KOINUMA_COLON_CANCER_MSI_DN
+        authors_stance: reported
+        p_value: 0.56131
+        p_adjust: 1

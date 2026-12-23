@@ -1,0 +1,132 @@
+gene_set_id: MSIGDB:HP_IMPAIRED_ADP_INDUCED_PLATELET_AGGREGATION
+gene_set_name: HP_IMPAIRED_ADP_INDUCED_PLATELET_AGGREGATION
+collection: C5:HPO
+msigdb_release: v2025.1.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: NA
+n_genes: 19
+description: >-
+  MSigDB C5:HPO gene set of human genes annotated to Impaired ADP-induced
+  platelet aggregation (HP:0004866). The exact membership contains the ADP
+  receptor P2RY12 and final aggregation receptor ITGA2B/ITGB3, plus the GPIb
+  subunit GP1BA, Hermansky-Pudlak dense-granule genes, platelet-lineage
+  regulators (FLI1, RUNX1, THPO, SH2B3) and cytoskeletal genes (ACTN1, MYH9,
+  TPM4). GO has no ADP-induced platelet aggregation child term, and current GOA
+  is shallow for several of these genes, so the phenotype is a useful
+  annotation-gap case.
+contexts:
+  - term:
+      id: HP:0004866
+      label: Impaired ADP-induced platelet aggregation
+    context_type: phenotype
+  - term:
+      id: CL:0000233
+      label: platelet
+    context_type: cell_type
+associations:
+  - term:
+      id: GO:0070527
+      label: platelet aggregation
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: cell_type_specific
+    seed_source: curator_added
+    recovery_status: annotation_gap
+    insight: confirmatory
+    evidence:
+      - reference: PMID:27095789
+        reference_title: "Inherited platelet disorders: toward DNA-based diagnosis."
+        supports: SUPPORT
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          The review describes ADP and thromboxane receptor defects, fibrinogen
+          receptor defects and collagen receptor defects as inherited
+          platelet-disorder mechanisms, matching the P2RY12 and ITGA2B/ITGB3
+          membership of this HPO set.
+    curator_note: >-
+      The named phenotype is ADP-induced platelet aggregation. P2RY12, the
+      platelet ADP receptor, is present along with ITGA2B/ITGB3, GP1BA, ACTN1
+      and RASGRP2; however, only a small subset reaches the generic
+      platelet aggregation term in GOA-human, and GO lacks a more specific
+      ADP-induced aggregation child. The real causal genes are in the set but
+      the GO/GOA representation is too shallow for Bonferroni recovery, so this
+      is an annotation_gap.
+  - term:
+      id: GO:0030168
+      label: platelet activation
+    aspect: biological_process
+    category: supporting_process
+    confidence: high
+    specificity: cell_type_specific
+    seed_source: curator_added
+    recovery_status: annotation_gap
+    insight: confirmatory
+    curator_note: >-
+      ADP signaling through P2RY12 is a platelet-activation pathway, and the set
+      also contains GP1BA, ITGA2B/ITGB3, HPS5, HPS6 and RASGRP2 as
+      platelet-receptor, dense-granule or signaling genes that converge on
+      activation and aggregation. GOA-human annotates too few of those carriers
+      to platelet activation for enrichment to recover the term in this
+      19-gene panel, making the broader activation process another annotation
+      gap.
+  - term:
+      id: GO:0035855
+      label: megakaryocyte development
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: medium
+    specificity: cell_type_specific
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 2.259495e-7
+      p_adjust: 3.318927e-2
+      overlap: 3
+      query_size: 19
+      target_size: 13
+      overlap_genes:
+        - GP1BA
+        - SH2B3
+        - THPO
+    curator_note: >-
+      The set includes several inherited platelet-disorder genes that act in
+      platelet production or megakaryocyte maturation, including GP1BA, RUNX1,
+      SH2B3, THPO, MYH9 and TPM4. The recovered GOA carrier subset is only
+      GP1BA, SH2B3 and THPO, so megakaryocyte development is a plausible
+      side-program of the causal-gene panel rather than the ADP-response
+      phenotype itself.
+  - term:
+      id: GO:0050878
+      label: regulation of body fluid levels
+    aspect: biological_process
+    category: nonspecific
+    confidence: high
+    specificity: lineage_shared
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    artifact_cause: overly_general_term
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 2.481988e-7
+      p_adjust: 3.645742e-2
+      overlap: 6
+      query_size: 19
+      target_size: 291
+      overlap_genes:
+        - EPHB2
+        - FLI1
+        - GP1BA
+        - ITGB3
+        - P2RY12
+        - SH2B3
+    curator_note: >-
+      Regulation of body fluid levels is a high parent term that subsumes
+      hemostasis and is recovered through EPHB2, FLI1, GP1BA, ITGB3, P2RY12 and
+      SH2B3. It is true of the annotated genes but too broad to interpret an
+      ADP-induced platelet aggregation phenotype.

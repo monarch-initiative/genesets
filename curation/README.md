@@ -20,16 +20,29 @@ future curated gene set browser.
 - `schema/genesets_interpretation.yaml` - LinkML schema (source of truth).
 - `conf/` - OAK adapters and reference-validator config.
 - `ontology_migrations.tsv` - audit log of every ontology-drift migration (see "Ontology drift").
-- `genesets/manifest.tsv` - index of curated sets (id, collection, biological context term, series, series_role).
+- `genesets/manifest.tsv` - index of curated sets (id, collection, biological context term, series, series_role). Derived from the YAML by `just curate-manifest`; gitignored, never edited by hand.
 - `genesets/<SET>.yaml` - one interpretation per gene set or ranked signature.
 - `rankings/<NAME>.rnk.gz` - scores of ranked signatures (gzipped `gene`/`score` TSV).
 - `cache/` - committed ontology label cache (written by linkml-term-validator).
-- `references_cache/` - cited-paper cache (gitignored; rebuilt on demand).
+- `references_cache/` - committed cache of the papers quoted by snippets, one markdown file
+  per reference (title, abstract and PMC full text where open access). The
+  reference validator checks snippets against these files and never re-fetches
+  a committed one, so validation works offline and CI can run it. Add an entry
+  with `just curate-fetch-reference PMID:<id>` and commit it with the set that
+  cites it; never create or hand-edit one.
+  A fetch from a PDF also writes the PDF to `references_cache/files/`; that
+  directory is gitignored, because validation reads only the Markdown entry,
+  so an entry's `local_pdf_path` may name a file that is not in the repository.
+  Papers outside PMC are often cached abstract-only; a snippet quoted from the
+  body of one fails until the entry is rebuilt with
+  `just curate-fetch-reference PMID:<id> --force` from a machine that can
+  reach a full-text source. If two PRs add the same paper's file, a merge
+  conflict between the two copies can be resolved by taking either one.
 
 ## Workflow
 1. `just curate-validate-schema` - sanity-check the schema's enum meanings.
 2. Draft from enrichment output:
-   `genesets-workflows curate draft MSIGDB:<SET> --enrichment-tsv <tsv> -o genesets/<SET>.yaml`
+   `genesets-curate draft MSIGDB:<SET> --enrichment-tsv <tsv> -o genesets/<SET>.yaml`
 3. Adjudicate: set each association's `category`, `confidence`, `specificity`;
    add `curator_added` core terms the tool missed; add `evidence`.
 4. `just curate-validate` - structural + term + reference + ontology-drift +
@@ -204,22 +217,36 @@ rather than a shared mechanism, which makes such co-matches at most
 targets that phenocopy covalent PPARG inverse agonists (CDK4/6, RRM1/2, TOP2A,
 …), which resolve to the CDK4/6-Rb G1/S checkpoint and senescence.
 
+A fifth, `LIT:PROXIMITY_INTERACTOME`, holds **proximity-labeling interactomes**
+(TurboID, BioID, APEX): the members are the proteins a bait labeled above a
+control. The bait is the `genetic_perturbation` context (it is overexpressed as
+a fusion) and may itself be a member. These sets have their own background: an
+overexpressed membrane bait labels the ER folding machinery and ribosomes it is
+made on, and a cytoplasmic control cannot subtract that, so ER-lumen and
+ribosomal terms are `nonspecific` (`screen_or_assay_artifact` /
+`housekeeping_contamination`). Papers often test against the detected proteome
+rather than the genome, which a `published_analyses` entry should record. The
+worked example is `LIT:NSG_FAMILY_PROXIMITY_INTERACTOME` (NSG1-3 in human
+iPSC-derived neurons), whose real biology is AMPA receptor and endosomal
+recycling.
+
 ### Model-organism sets
 A set is curated in the species it was defined in (`taxon`), and must be scored
 against that species' GAF, never `goa_human`. Three non-human sources are in use:
-native-mouse MSigDB M2 perturbation sets (`MSIGDB:` ids, `collection: M2:CGP`,
+native-mouse (and a few rat-symbol) MSigDB perturbation sets (`MSIGDB:` ids, `collection: M2:CGP`,
 `msigdb_release: v2025.1.Mm`), and CTD chemical-gene interaction sets for worm,
 fly and zebrafish as served by mygeneset.info (`MYGENESET:<MeSH>_<taxid>`,
 `collection: CTD:chem_gene_ixns`; context is the chemical's `CHEBI:` or `MESH:`
 term); and yeast genome-wide deletion screens as `LIT:GENETIC` sets, whose
-membership is SGD's curated null-mutant phenotypes from the one defining paper
-(`taxon: NCBITaxon:559292`). CTD sets pool mixed-direction literature (sensitivity phenotypes,
+membership is SGD's curated null-mutant phenotypes (budding yeast,
+`taxon: NCBITaxon:559292`) or PomBase's curated deletion FYPO phenotypes (fission
+yeast, `NCBITaxon:4896`) from the one defining paper. CTD sets pool mixed-direction literature (sensitivity phenotypes,
 expression, proteomics), so they are `direction: NA` and have no single defining
 paper to quote. Membership for every non-human set is snapshotted in
 `genesets/model_organism_members.gmt`. Ground and adjudicate `recovery_status`
 on the species' GOA (MGI, WormBase, FlyBase, ZFIN, SGD), which often has different
 gaps from human GOA. For example, mouse Saa1, Saa2 and Hp are not annotated to
-acute-phase response. Eval: `evals/model_organism_benchmark/`.
+acute-phase response. Eval: `evals/model_organism_benchmark/` in genesets-rs.
 
 ## Pairs and series
 Related signatures are linked with two optional fields: `series` (a shared id,
@@ -232,6 +259,13 @@ interpretations (a shared term being core-up on one pole and absent or
 down on the other). `series_role` is free text because the meaningful poles
 differ per series; the `series` id need not be separately defined.
 
+Use a series only when its members are distinct positions on one axis and at
+least two of them are curated: UP vs DN, A vs B, or time points whose
+interpretations are expected to differ. Sets that merely share a study or a
+GEO series, or that resolve to the same program (five DN sets of one vaccine
+time course), are not a series; leave the fields blank. A lone pole is not a
+series either: add the partner, or leave the fields blank.
+
 ## Evidence
 Each `evidence` item carries a `reference` (PMID/DOI), a verbatim `snippet`
 (substring-checked against the cited paper by linkml-reference-validator), a
@@ -240,6 +274,54 @@ Each `evidence` item carries a `reference` (PMID/DOI), a verbatim `snippet`
 OTHER — mirrors dismech for interoperability). A schema rule enforces that any
 item with a `snippet` also has a `reference`, so a quote can never bypass
 reference validation.
+
+Cite the study that defines the set (its paper, or the GEO record's paper)
+on at least one association, when a verified PMID exists. An item with a
+verified `reference` and no `snippet` is fine; a snippet is added only when
+retrieved verbatim. Never cite a PMID you have not resolved.
+
+## Published analyses (prior enrichment results)
+
+`evidence` records the mechanisms a paper asserts. `published_analyses`
+records what enrichment analyses of the set returned in the literature: the
+defining paper's own run (`analysis_role: original`) and later reanalyses by
+others (`reanalysis`). Each entry gives the reference, tool, method,
+`annotation_source` and `annotation_date`, the `membership_size` it ran on
+with a `membership_note` relating it to this entry's membership, the
+`correction` and `significance_threshold`, `n_significant` with its
+`significant_unit` (GO terms, or PANTHER's groups of related terms), a
+`data_url` for deposited inputs or results, a `summary`, and an optional
+verbatim `snippet`, which the reference validator checks like an evidence
+snippet.
+
+`reported_terms` lists the terms the paper's argument rests on, with the
+stats as printed (`p_value`, `p_adjust`, and `p_adjust_corrected` when the
+paper also reports a bias-corrected value, e.g. Ballouz et al.'s
+multifunctionality correction), whether each was `significant`, and the
+`authors_stance` (`highlighted` / `reported` / `discounted`). Papers from
+older GO releases cite ids that have since been renamed or retired, so
+`reported_id` and `reported_label` are copied as printed and not validated;
+`term` is the curator's mapping to a current GO term, which goes through the
+id+label gate and the ontology-drift gate (and is rewritten by
+`just curate-migrate` like any other term; the `reported_*` lines are never
+touched). Leave `term` out when nothing current fits.
+
+Keep one entry per paper and setting: the same list analysed with all GO
+annotations and with PAN-GO alone is two entries. Record membership
+differences explicitly. Reanalyses often run on a different version of the
+list (an older MSigDB mapping, a larger cluster from the same study), and
+results are not comparable without that context.
+
+Published analyses are a historical record, not gold. They are never scored
+and never set `category`, `recovery_status` or `insight`. A curator may cite
+them in a `curator_note`, and should check whether a reported result still
+holds under current GOA. For example, the peptidyl-proline modification
+result in `LIT_MANALO_2005_HYPOXIA_HIF1_UP` has no carriers today, because the
+prolyl hydroxylases are now annotated with molecular-function terms instead.
+The three case studies of Ballouz et al. (NAR 2017) and the PAN-GO
+functionome paper (Nature 2025) carry this block: `LIT_GILMAN_2011_AUTISM_CNV`,
+`LIT_MANALO_2005_HYPOXIA_HIF1_UP` and `LIT_SCHMIDT_KASTNER_2012_SCHIZOPHRENIA`
+(sources in `curation/sources/ballouz2017/`).
 
 ## Ranked signatures
 
@@ -258,7 +340,7 @@ same: per-GO-term judgments on the same axes. Four things differ.
   the source URL and its SHA-256, the table format, the gene and score columns,
   the id type, a transform (`identity`, `neg_log10`, `negate`), and a pinned
   HGNC release for mapping ids to approved symbols (previous and alias symbols
-  are used only when unambiguous). `genesets-workflows curate build-ranking
+  are used only when unambiguous). `genesets-curate build-ranking
   rankings/<NAME>.recipe.yaml` rebuilds the file byte for byte and reports how
   many source rows lacked a score or a symbol. Built files are committed only
   when the recipe sets `store: true`, because the source has no stable URL to
@@ -314,7 +396,7 @@ CRISPR screens have their own traps, all visible in the curated screens:
 genesets-rs gsea --annotations gene_terms.tsv --terms terms.tsv --closure closure.tsv \
   --ranks rankings/<NAME>.rnk.gz --statistic wilcoxon --leading-edge-genes \
   --max-p-adjust 0.05 -o run.tsv
-genesets-workflows curate draft-ranked LIT:<NAME> --gsea-tsv run.tsv \
+genesets-curate draft-ranked LIT:<NAME> --gsea-tsv run.tsv \
   --ranks rankings/<NAME>.rnk.gz --source PMID:<id> --score-type <type> \
   --unsigned --method wilcoxon -o genesets/LIT_<NAME>.yaml
 ```
@@ -351,7 +433,7 @@ maintenance with an audit trail, not as surprise build failures:
   is held back as `needs_review` so associations are never silently duplicated.
 - **Curator decisions.** An obsoletion with only `consider` suggestions or no
   replacement needs a curator:
-  `genesets-workflows curate drift FILE --map OLD=NEW --note "why"`. Choose
+  `genesets-curate drift FILE --map OLD=NEW --note "why"`. Choose
   from the members' actual annotations, then update the `curator_note`.
 - **Audit log.** Every applied change is appended to
   `curation/ontology_migrations.tsv` (old/new id and label, kind, ontology
@@ -363,7 +445,7 @@ replacement is narrower or broader, re-check `recovery_status` against GOA as
 part of the review. For example, on 2026-11-14 no CAD member was still annotated
 to obsolete `GO:0007263`, while four carry its replacement `GO:0038060`.
 
-The eval side pins and records its GO version: `prepare_go_eval.py
+The eval side (in genesets-rs) pins and records its GO version: `prepare_go_eval.py
 --go-release YYYY-MM-DD` uses a dated release, resolving that release's archive
 layout, and every run records the OBO `data-version` in `metadata.json`.
 `score_method_vs_benchmark.py` prints that version and warns, or fails with
@@ -372,5 +454,5 @@ so version skew between the gold and the eval is never mistaken for a recall
 change.
 
 ## Domain & Multi-Species Sub-Corpora
-- [`curation/cgsa/`](cgsa/README.md) — Curated GO interpretations for the Hu et al. 2024 Nature Methods LLM gene set evaluation panel (`evals/cgsa/`).
-- [`curation/plants/`](plants/README.md) — Multi-species plant GO-interpretation gold standard (30 gene sets across 6 vascular plant species) spanning *Arabidopsis thaliana* (`NCBITaxon:3702`) and five DOE/BER bioenergy & oilseed species (*Populus trichocarpa* `NCBITaxon:3694`, *Panicum virgatum* `NCBITaxon:38727`, *Sorghum bicolor* `NCBITaxon:4558`, *Thlaspi arvense* `NCBITaxon:13288`, and *Brachypodium distachyon* `NCBITaxon:15368`), paired with the multi-species GOA evidence variant benchmark in [`evals/plants/`](../evals/plants/README.md).
+- [`curation/cgsa/`](cgsa/README.md) — Curated GO interpretations for the Hu et al. 2024 Nature Methods LLM gene set evaluation panel (`evals/cgsa/` in genesets-rs).
+- [`curation/plants/`](plants/README.md) — Multi-species plant GO-interpretation gold standard (30 gene sets across 6 vascular plant species) spanning *Arabidopsis thaliana* (`NCBITaxon:3702`) and five DOE/BER bioenergy & oilseed species (*Populus trichocarpa* `NCBITaxon:3694`, *Panicum virgatum* `NCBITaxon:38727`, *Sorghum bicolor* `NCBITaxon:4558`, *Thlaspi arvense* `NCBITaxon:13288`, and *Brachypodium distachyon* `NCBITaxon:15368`), paired with the multi-species GOA evidence variant benchmark in [`evals/plants/`](https://github.com/monarch-initiative/genesets-rs/tree/main/evals/plants/README.md).

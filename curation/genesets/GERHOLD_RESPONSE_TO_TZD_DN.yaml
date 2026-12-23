@@ -1,0 +1,149 @@
+gene_set_id: MSIGDB:GERHOLD_RESPONSE_TO_TZD_DN
+gene_set_name: GERHOLD_RESPONSE_TO_TZD_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 13
+description: >-
+  Gerhold et al. compared differentiating mouse 3T3-L1 cells and the response of mature adipocytes to
+  the PPARγ agonist AD-5075. MSigDB chose representative accessions from clusters 1, 8, 9, 18–20, 23 and
+  27 in the mature-adipocyte drug-lower group. Table 3 lists examples from each expression cluster. The
+  13 listed source accessions map to 13 distinct genes in the human MSigDB release.
+series: SERIES:GERHOLD_RESPONSE_TO_TZD
+series_role: mature_adipocyte_TZD_lower_clusters
+contexts:
+  - term:
+      id: CL:0000136
+      label: adipocyte
+    context_type: cell_type
+    role_note: Mouse 3T3-L1 cells were differentiated in vitro. The released set contains human-mapped
+      symbols.
+associations:
+  - term:
+      id: GO:0140075
+      label: regulation of lipoprotein transport
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      APOE and PPARG share cluster 27. The authors describe this cluster as higher in differentiated cells
+      and lower after TZD treatment of mature adipocytes. Expression of the two genes does not establish
+      the rate of lipoprotein transport.
+    evidence:
+      - reference: PMID:12021175
+        reference_title: Gene expression profile of adipocyte differentiation and its regulation by peroxisome
+          proliferator-activated receptor-gamma agonists.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          The source accessions in Table 3 correspond to these current human-mapped genes: APOE (D00466,
+          cluster 27), PPARG (U01841, cluster 27). Cluster directions refer to the mouse 3T3-L1 measurements
+          in Figure 1.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 4.135367e-06
+      p_adjust: 0.08677654
+      overlap: 2
+      query_size: 13
+      target_size: 5
+      overlap_genes: [APOE, PPARG]
+  - term:
+      id: GO:0045444
+      label: fat cell differentiation
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      PPARG accounts for this annotation. Its lower transcript level in the drug-exposed mature cells
+      is compatible with the feedback discussed in the paper. The experiment did not show that the mature
+      cells lost their differentiated identity.
+    evidence:
+      - reference: PMID:12021175
+        reference_title: Gene expression profile of adipocyte differentiation and its regulation by peroxisome
+          proliferator-activated receptor-gamma agonists.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          The source accessions in Table 3 correspond to these current human-mapped genes: PPARG (U01841,
+          cluster 27). Cluster directions refer to the mouse 3T3-L1 measurements in Figure 1.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.05356014
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 13
+      target_size: 82
+      overlap_genes: [PPARG]
+  - term:
+      id: GO:0042127
+      label: regulation of cell population proliferation
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: low
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      The carriers span several clusters with different response profiles. CXCL12 belongs to cluster 1,
+      which the paper describes as showing little response to TZD. The set gives weak support for a uniform
+      drug-induced proliferation change.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 5.794427e-07
+      p_adjust: 0.01215903
+      overlap: 8
+      query_size: 13
+      target_size: 1375
+      overlap_genes: [AGT, APOE, CD81, CXCL12, GHR, PMP22, PPARG, SOX4]
+published_analyses:
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 13
+    membership_note: The worksheet reports 13 tested genes for this 13-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Up, tests the higher direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: GERHOLD_RESPONSE_TO_TZD_DN
+        authors_stance: reported
+        p_value: 0.41777
+        p_adjust: 0.7309
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 13
+    membership_note: The worksheet reports 13 tested genes for this 13-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Dn, tests the lower direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: GERHOLD_RESPONSE_TO_TZD_DN
+        authors_stance: reported
+        p_value: 0.58225
+        p_adjust: 1

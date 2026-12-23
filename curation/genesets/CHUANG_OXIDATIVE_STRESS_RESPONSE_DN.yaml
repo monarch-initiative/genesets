@@ -1,0 +1,176 @@
+gene_set_id: MSIGDB:CHUANG_OXIDATIVE_STRESS_RESPONSE_DN
+gene_set_name: CHUANG_OXIDATIVE_STRESS_RESPONSE_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 11
+description: >-
+  Chuang et al. measured gene expression in human MCF7 breast cancer cells after separate exposures to hydrogen
+  peroxide, menadione and tert-butyl hydroperoxide. Each experiment was replicated three times, with RNA collected
+  at 1, 3, 7 and 24 hours. MSigDB assigns this arm to negative ratios in Table 3, a functional selection of
+  70 genes. The sign describes the expression response across the time course. Individual oxidants differ
+  in magnitude and timing. The 11 MSigDB source identifiers map to 11 released genes. MyGeneSet also includes
+  ADCY8. The GOA background contains 11 of the 12 query symbols.
+associations:
+  - term:
+      id: GO:0006979
+      label: response to oxidative stress
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: membership_gap
+    insight: confirmatory
+    evidence:
+      - reference: PMID:12414654
+        reference_title: Gene expression after treatment with hydrogen peroxide, menadione, or t-butyl hydroperoxide
+          in breast cancer cells.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          The source measured expression after three independent oxidant exposures. Table 3 includes lower
+          cell-cycle and repair transcripts.
+    curator_note: >-
+      CCNA2, CHEK1 and UNG are lower checkpoint, cell-cycle and repair transcripts. None of the lower-arm
+      genes carries response to oxidative stress in the pinned GOA. HMOX1 is absent from this arm and present
+      in the matched UP signature. Oxidant exposure defines the comparison. The transcriptional response alone
+      does not establish an oxidative-stress function for the lower genes.
+  - term:
+      id: GO:0000278
+      label: mitotic cell cycle
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:12414654
+        reference_title: Gene expression after treatment with hydrogen peroxide, menadione, or t-butyl hydroperoxide
+          in breast cancer cells.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          The study groups cell cycle-regulated genes in Table 3. Its lower arm includes the cyclin, checkpoint
+          kinase and mitotic regulators.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 7.648354e-06
+      p_adjust: 0.1604931
+      overlap: 5
+      query_size: 11
+      target_size: 557
+      overlap_genes: [CCNA2, CHEK1, PLK1, TUBA1A, UBE2C]
+    curator_note: >-
+      CCNA2, CHEK1, PLK1, TUBA1A and UBE2C are released mitotic cell-cycle genes. Lower transcript abundance
+      identifies a cell-cycle response without establishing arrest at a particular phase.
+  - term:
+      id: GO:0006974
+      label: DNA damage response
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:12414654
+        reference_title: Gene expression after treatment with hydrogen peroxide, menadione, or t-butyl hydroperoxide
+          in breast cancer cells.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          Table 3 includes lower repair-associated transcripts after oxidant treatment. The more general DNA
+          damage response assignment uses their annotations.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.007373702
+      p_adjust: 1.0
+      overlap: 3
+      query_size: 11
+      target_size: 745
+      overlap_genes: [CHEK1, PLK1, UNG]
+    curator_note: >-
+      CHEK1, PLK1 and UNG carry DNA damage response annotations. The contrast measures expression of checkpoint
+      and repair genes, without measuring the number of lesions.
+  - term:
+      id: GO:0006284
+      label: base-excision repair
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:12414654
+        reference_title: Gene expression after treatment with hydrogen peroxide, menadione, or t-butyl hydroperoxide
+          in breast cancer cells.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          Table 3 reports a negative ratio for uracil DNA-glycosylase for each of the three oxidants.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.02742551
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 11
+      target_size: 49
+      overlap_genes: [UNG]
+    curator_note: >-
+      UNG is the sole released carrier of base-excision repair. Its lower expression locates a specific glycosylase
+      in the response. The array cannot determine the rate of uracil removal.
+series: SERIES:CHUANG_OXIDATIVE_STRESS_RESPONSE
+series_role: lower expression after oxidant exposure
+published_analyses:
+  - reference: PMID:12414654
+    reference_title: Gene expression after treatment with hydrogen peroxide, menadione, or t-butyl hydroperoxide
+      in breast cancer cells.
+    analysis_role: original
+    method: >-
+      Group time-dependent expression profiles by template matching and compare responses across three oxidants.
+      Table 3 presents selected genes grouped by function.
+    summary: >-
+      The authors identified 421 genes using time-course selection criteria and added 25 biologically selected
+      genes. Table 3 reports extrema and their times for individual oxidants. The released arm is a subset
+      of that table.
+    membership_size: 70
+    membership_note: >-
+      The published table contains 70 genes across both directions. The 11 MSigDB source identifiers map to
+      11 released genes. MyGeneSet also includes ADCY8. The GOA background contains 11 of the 12 query symbols.
+    data_url: https://aacrjournals.org/cancerres/article/62/21/6246/509321/Gene-Expression-after-Treatment-with-Hydrogen
+  - reference: PMID:24567396
+    reference_title: Estrogen controls the survival of BRCA1-deficient cells via a PI3K-NRF2-regulated pathway.
+    analysis_role: reanalysis
+    method: >-
+      Pool both Chuang arms with six other oxidative gene sets and remove duplicates. Compare estradiol-treated
+      and untreated MCF7 profiles in GSE11324 using limma, followed by functional clustering with DAVID.
+    summary: >-
+      The authors examined estrogen-responsive genes in the pooled list. They did not give a separate enrichment
+      statistic for this Chuang arm.
+    correction: False discovery rate for differential expression
+    significance_threshold: 0.05
+    data_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE11324
+  - reference: PMID:40563571
+    reference_title: Combined Radiation and Endocrine Therapies Elicit Benefit in ER+ Breast Cancer.
+    analysis_role: reanalysis
+    method: >-
+      Use the two Chuang arms to compute a Spearman correlation score in breast tumor profiles collected before
+      and after presurgical endocrine therapy.
+    summary: >-
+      Figure 1F reports higher combined scores following treatment in each of three human datasets.
+    membership_size: 39
+    membership_note: >-
+      The score combines 28 UP and 11 DN genes, matching the two current release sizes.
+    data_url: https://www.mdpi.com/2072-6694/17/12/1921

@@ -1,0 +1,150 @@
+gene_set_id: MSIGDB:GOLUB_ALL_VS_AML_UP
+gene_set_name: GOLUB_ALL_VS_AML_UP
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 23
+description: >-
+  Golub et al. selected 50 probes that distinguish acute lymphoblastic and acute myeloid leukemia in pretreatment
+  marrow. The 25 probes in this half of Figure 3B had higher mean expression in acute lymphoblastic leukemia
+  (ALL) in the 27 ALL and 11 AML training cases. The current MSigDB mapping resolves 23 distinct genes
+  in this arm.
+series: SERIES:GOLUB_ALL_VS_AML
+series_role: ALL_higher
+contexts:
+  - term:
+      id: MONDO:0004967
+      label: acute lymphoblastic leukemia
+    context_type: disease
+    role_note: Lymphoblastic arm of the diagnostic comparison.
+  - term:
+      id: MONDO:0018874
+      label: acute myeloid leukemia
+    context_type: disease
+    role_note: Myeloid arm of the diagnostic comparison.
+  - term:
+      id: UBERON:0002371
+      label: bone marrow
+    context_type: anatomical_structure
+    role_note: The 38 training specimens were diagnostic bone marrow aspirates.
+associations:
+  - term:
+      id: GO:0030098
+      label: lymphocyte differentiation
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      TCF3 and MYB encode hematopoietic transcription factors, while CD79A marks the B-lineage part of
+      the classifier. The training ALL samples include 19 B-lineage and eight T-lineage cases. Mean expression
+      across this mixed group does not imply that every marker is shared by both lineages.
+    evidence:
+      - reference: PMID:10521349
+        reference_title: 'Molecular classification of cancer: class discovery and class prediction by
+          gene expression monitoring.'
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Figure 3B selects probes correlated with leukemia class. A curator calculation from the deposited
+          training profiles gives these mean array intensities for ALL versus AML: TCF3 (M31523_at, 1331.7
+          versus 310.27), CD79A (U05259_rna1_at, 3562.93 versus 288.18), MYB (U22376_cds2_s_at, 3863.3
+          versus 702.36). These measurements establish the expression direction.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 4.550045e-06
+      p_adjust: 0.09547814
+      overlap: 5
+      query_size: 23
+      target_size: 215
+      overlap_genes: [CD79A, MYB, PSMA6, TCF3, TOP2B]
+  - term:
+      id: GO:0050853
+      label: B cell receptor signaling pathway
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      CD79A is the sole B-cell receptor signaling carrier. Its presence helps identify the B-lineage contribution
+      to the ALL group. The arrays did not measure receptor engagement.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.06097934
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 23
+      target_size: 53
+      overlap_genes: [CD79A]
+  - term:
+      id: GO:0006338
+      label: chromatin remodeling
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      SMARCA4, RBBP4 and CBX1 add a chromatin component to the ALL expression profile. These broadly expressed
+      regulators help characterize this classifier without establishing chromatin accessibility or a lymphoid-specific
+      remodeling complex.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.04007448
+      p_adjust: 1.0
+      overlap: 3
+      query_size: 23
+      target_size: 649
+      overlap_genes: [CBX1, RBBP4, SMARCA4]
+published_analyses:
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 24
+    membership_note: The worksheet reports 24 tested genes for this 23-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Up, tests the higher direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: GOLUB_ALL_VS_AML_UP
+        authors_stance: reported
+        p_value: 0.13153
+        p_adjust: 0.38085
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 24
+    membership_note: The worksheet reports 24 tested genes for this 23-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Dn, tests the lower direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: GOLUB_ALL_VS_AML_UP
+        authors_stance: reported
+        p_value: 0.86848
+        p_adjust: 1

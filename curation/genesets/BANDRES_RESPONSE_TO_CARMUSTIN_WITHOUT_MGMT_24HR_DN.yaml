@@ -1,0 +1,133 @@
+gene_set_id: MSIGDB:BANDRES_RESPONSE_TO_CARMUSTIN_WITHOUT_MGMT_24HR_DN
+gene_set_name: BANDRES_RESPONSE_TO_CARMUSTIN_WITHOUT_MGMT_24HR_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 9
+description: >-
+  Bandres et al. measured expression of 3,800 genes in glioma cells exposed to carmustine. This list contains
+  transcripts with lower expression at 24 hours relative to the control for MGMT-deficient A172 cells. MSigDB
+  assigns 9 symbols to the Table 2 24-hour down-regulated list.
+contexts:
+  - term:
+      id: CHEBI:3423
+      label: carmustine
+    context_type: chemical_perturbagen
+    role_note: Carmustine was the alkylating agent applied to A172 glioma cells.
+associations:
+  - term:
+      id: GO:0097327
+      label: response to antineoplastic agent
+    aspect: biological_process
+    category: core_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_gap
+    insight: confirmatory
+    evidence:
+      - reference: PMID:15980968
+        reference_title: Gene expression profile induced by BCNU in human glioma cell lines with differential
+          MGMT expression.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          The primary study measured the effect of carmustine on glioma gene expression. MSigDB identifies
+          this 24-hour subset and its direction.
+        snippet: gene expression profiles altered by BCNU treatment
+    curator_note: >-
+      SLCO1A2 is a repressed member with a broader cellular xenobiotic-response annotation. SNAPC1 is absent
+      from this arm. No scoring member carries the propagated antineoplastic-agent response annotation.
+      The treated-versus-control expression comparison establishes the drug response at signature level.
+      It provides limited evidence for assigning that function to an individual responder.
+  - term:
+      id: GO:0006352
+      label: DNA-templated transcription initiation
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    evidence:
+      - reference: PMID:15980968
+        reference_title: Gene expression profile induced by BCNU in human glioma cell lines with differential
+          MGMT expression.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          The abstract describes induction of initiation factors across the experiment. The signed A172
+          release provides the evidence for decreased GTF2F1 at 24 hours.
+        snippet: up-regulation of transcription factors involved in the nucleation of both RNA polymerase
+          II and III transcription initiation complexes
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.09962861
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 9
+      target_size: 225
+      overlap_genes: [GTF2F1]
+    curator_note: >-
+      GTF2F1 is the sole carrier and encodes a general transcription-initiation factor. This transcript
+      decreased. One decreased transcript gives limited evidence about overall initiation in A172 cells.
+  - term:
+      id: GO:0007015
+      label: actin filament organization
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.006741038
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 9
+      target_size: 275
+      overlap_genes: [ACTN1, INPPL1]
+    curator_note: >-
+      ACTN1 encodes an actin crosslinker and INPPL1 a phosphoinositide phosphatase with a role in actin
+      regulation. Both carry the filament-organization annotation. Their lower expression supports a cytoskeletal
+      component. The experiment did not measure filament organization.
+  - term:
+      id: GO:0007049
+      label: cell cycle
+    aspect: biological_process
+    category: supporting_process
+    confidence: low
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:15980968
+        reference_title: Gene expression profile induced by BCNU in human glioma cell lines with differential
+          MGMT expression.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          The paper reports a cell-cycle component across the glioma experiments. The down-regulated A172
+          arm contributes these two annotated genes.
+        snippet: cell cycle and survival-related genes
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.06397996
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 9
+      target_size: 914
+      overlap_genes: [GOLGA2, INPPL1]
+    curator_note: >-
+      GOLGA2 and INPPL1 carry cell-cycle annotations. Both are repressed members with functions beyond the
+      cell cycle, so they provide limited support for the cell-cycle theme described across the experiment.
+      These transcripts do not identify a phase or an arrest point.

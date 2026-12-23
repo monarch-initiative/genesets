@@ -1,0 +1,218 @@
+gene_set_id: MSIGDB:ZHAN_MULTIPLE_MYELOMA_LB_UP
+gene_set_name: ZHAN_MULTIPLE_MYELOMA_LB_UP
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 47
+description: >-
+  Zhan et al. profiled CD138-enriched bone marrow plasma cells from newly diagnosed patients with multiple
+  myeloma (256 training and 158 validation cases). Table S2 lists 50 classifier probes with higher expression
+  in the low bone disease (LB) class relative to other myeloma classes. Patients in this expression class
+  had fewer MRI-defined focal bone lesions. The classifier was derived from tumor-cell RNA and the reference
+  group was the other myeloma classes. Of the 50 source probes, 48 map to 47 distinct released
+  human genes and 2 have no released symbol.
+series: SERIES:ZHAN_MULTIPLE_MYELOMA_LB
+series_role: LB_higher
+contexts:
+  - term:
+      id: CL:0000786
+      label: plasma cell
+    context_type: cell_type
+    role_note: CD138-enriched plasma cells from patients at diagnosis.
+  - term:
+      id: UBERON:0002371
+      label: bone marrow
+    context_type: anatomical_structure
+    role_note: Bone marrow aspirates supplied the expression samples.
+associations:
+  - term:
+      id: GO:0042981
+      label: regulation of apoptotic process
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      The pro-apoptotic BH3-only genes BIK and HRK are both higher in the LB subtype. The same arm includes
+      CFLAR, a regulator of death-receptor signaling. These markers establish mixed apoptosis-regulatory
+      machinery without giving a net survival direction.
+    evidence:
+      - reference: PMID:16728703
+        reference_title: The molecular classification of multiple myeloma.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          The Results identify higher BIK in LB. Table S2 gives BIK probe 205780_at a score of 4.35
+          and probe 229552_at a score of 4.09. The latter is labeled LOC283454 in the original
+          table and maps to HRK in the release.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.05898391
+      p_adjust: 1.0
+      overlap: 6
+      query_size: 43
+      target_size: 1267
+      overlap_genes: [ARNT2, BIK, CFLAR, EDN1, HRK, ITGB1]
+  - term:
+      id: GO:0007155
+      label: cell adhesion
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      ITGB1, PECAM1 and PLEKHA7 are among the higher adhesion-related transcripts. These measurements
+      come from enriched marrow plasma cells rather than bone or a functional adhesion assay.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.008311117
+      p_adjust: 1.0
+      overlap: 6
+      query_size: 43
+      target_size: 807
+      overlap_genes: [BOC, HES5, ITGB1, PECAM1, PLEKHA7, SRGAP2]
+  - term:
+      id: GO:0007219
+      label: Notch signaling pathway
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      HES5 is the sole annotated carrier here and is highlighted in the source. Its higher RNA abundance
+      does not establish activation of a particular Notch receptor.
+    evidence:
+      - reference: PMID:16728703
+        reference_title: The molecular classification of multiple myeloma.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          The Results name HES5 among the elevated LB transcripts. Probe 239230_at has a
+          positive SAM score of 4.28 in the LB rows of Table S2.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.1030868
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 43
+      target_size: 49
+      overlap_genes: [HES5]
+published_analyses:
+  - reference: PMID:36853944
+    reference_title: Mouse models of human multiple myeloma subgroups.
+    analysis_role: reanalysis
+    tool: tmod
+    method: >-
+      Winkler et al. tested ortholog-mapped human myeloma signatures against ranked expression in mouse
+      marrow plasma cells using tmod.
+    annotation_source: Mouse Ensembl-mapped Zhan subgroup signatures
+    membership_size: 35
+    membership_note: >-
+      Table S6 counts 35 mouse Ensembl-annotated genes for this arm of Zhan Table S2. This historical
+      mouse count is distinct from the 47 human symbols in the present release.
+    data_url: https://edoc.mdc-berlin.de/id/eprint/23174/7/23174suppl.pdf#page=25
+    summary: >-
+      Table S6 lists this signed set among the GSEA inputs and gives the number of genes with mouse Ensembl
+      annotation. The table does not report a set-specific enrichment score or P value.
+    reported_terms:
+      - reported_label: Zhan_LB_UP
+        authors_stance: reported
+  - reference: PMID:31432181
+    reference_title: Clinical significance and prospective molecular mechanism of C‑C motif chemokine
+      receptors in patients with early‑stage pancreatic ductal adenocarcinoma after pancreaticoduodenectomy.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: >-
+      Zhou et al. compared the CCR5-high and CCR5-low halves of an early-stage pancreatic ductal adenocarcinoma
+      cohort after pancreaticoduodenectomy.
+    annotation_source: MSigDB C2
+    membership_size: 41
+    membership_note: >-
+      The historical table reports 41 mapped genes. MSigDB v2026.2.Hs has 47 distinct human symbols.
+    correction: GSEA FDR q value
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6775805.1/Supplementary_Data4.pdf#page=22
+    summary: >-
+      Table SIII reports positive enrichment on the CCR5-high side (NES 1.332683, FDR q 0.29881412).
+    reported_terms:
+      - reported_label: ZHAN_MULTIPLE_MYELOMA_LB_UP
+        authors_stance: reported
+        p_value: 0.11089109
+        p_adjust: 0.29881412
+  - reference: PMID:31432181
+    reference_title: Clinical significance and prospective molecular mechanism of C‑C motif chemokine
+      receptors in patients with early‑stage pancreatic ductal adenocarcinoma after pancreaticoduodenectomy.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: >-
+      Zhou et al. compared the CCR6-high and CCR6-low halves of an early-stage pancreatic ductal adenocarcinoma
+      cohort after pancreaticoduodenectomy.
+    annotation_source: MSigDB C2
+    membership_size: 41
+    membership_note: >-
+      The historical table reports 41 mapped genes. MSigDB v2026.2.Hs has 47 distinct human symbols.
+    correction: GSEA FDR q value
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6775805.1/Supplementary_Data6.pdf#page=15
+    summary: >-
+      Table SV reports positive enrichment on the CCR6-high side (NES 1.541696, FDR q 0.177936).
+    reported_terms:
+      - reported_label: ZHAN_MULTIPLE_MYELOMA_LB_UP
+        authors_stance: reported
+        p_value: 0.022901
+        p_adjust: 0.177936
+  - reference: PMID:31432181
+    reference_title: Clinical significance and prospective molecular mechanism of C‑C motif chemokine
+      receptors in patients with early‑stage pancreatic ductal adenocarcinoma after pancreaticoduodenectomy.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: >-
+      Zhou et al. compared the CCR9-high and CCR9-low halves of an early-stage pancreatic ductal adenocarcinoma
+      cohort after pancreaticoduodenectomy.
+    annotation_source: MSigDB C2
+    membership_size: 41
+    membership_note: >-
+      The historical table reports 41 mapped genes. MSigDB v2026.2.Hs has 47 distinct human symbols.
+    correction: GSEA FDR q value
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6775805.1/Supplementary_Data8.pdf#page=3
+    summary: >-
+      Table SVII reports positive enrichment on the CCR9-high side (NES 1.57737, FDR q 0.285227).
+    reported_terms:
+      - reported_label: ZHAN_MULTIPLE_MYELOMA_LB_UP
+        authors_stance: reported
+        p_value: 0.008163
+        p_adjust: 0.285227
+  - reference: PMID:31115549
+    reference_title: Investigation of the clinical significance and prospective molecular mechanisms of
+      cystatin genes in patients with hepatitis B virus‑related hepatocellular carcinoma.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: >-
+      Zhou et al. compared tumors with high and low CST7 expression in the GSE14520 hepatocellular carcinoma
+      cohort.
+    annotation_source: MSigDB C2
+    membership_size: 27
+    membership_note: >-
+      The historical table reports 27 mapped genes. MSigDB v2026.2.Hs has 47 distinct human symbols.
+    correction: GSEA FDR q value
+    data_url: https://www.spandidos-publications.com/126/downloadSupplementary#page=60
+    summary: >-
+      Table SII reports enrichment on the CST7-high side (NES 1.5507755, nominal P 0.017475728, FDR q
+      0.09303372).
+    reported_terms:
+      - reported_label: ZHAN_MULTIPLE_MYELOMA_LB_UP
+        authors_stance: reported
+        p_value: 0.017475728
+        p_adjust: 0.09303372

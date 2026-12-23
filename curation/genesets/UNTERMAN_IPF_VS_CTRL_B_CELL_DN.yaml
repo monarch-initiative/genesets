@@ -1,0 +1,243 @@
+gene_set_id: MSIGDB:UNTERMAN_IPF_VS_CTRL_B_CELL_DN
+gene_set_name: UNTERMAN_IPF_VS_CTRL_B_CELL_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 36
+description: >-
+  Unterman et al. profiled peripheral blood B cells from 25 patients with idiopathic pulmonary fibrosis
+  (IPF) and 13 matched controls. Stable and progressive cases were pooled. The 37 MSigDB source identifiers
+  match all B-cell rows with negative average log fold change and adjusted P below 0.05 in the authors’
+  preprint Table E2 (pages 5–6). Published Figure 3A and Table E4 define this patient/control contrast.
+  MTRNR2L12 has no released symbol. H3F3B maps to H3-3B and HIST1H1E to H1-4, yielding 36 released genes.
+  Lower expression of FOS, JUN, JUNB and other early-response regulators is prominent. The individual Fisher
+  tests below use the 35 released genes in the human GOA background.
+contexts:
+  - term:
+      id: MONDO:0800504
+      label: idiopathic pulmonary fibrosis
+    context_type: disease
+    role_note: IPF cases include both outcome groups.
+  - term:
+      id: CL:0000236
+      label: B cell
+    context_type: cell_type
+    role_note: The authors compared expression within the blood B-cell population.
+  - term:
+      id: UBERON:0000178
+      label: blood
+    context_type: anatomical_structure
+    role_note: Peripheral blood supplied the mononuclear cells.
+associations:
+  - term:
+      id: GO:0035976
+      label: transcription factor AP-1 complex
+    aspect: cellular_component
+    category: core_component
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      FOS, JUN and JUNB encode AP-1 subunits. All three have lower average transcript levels in IPF B cells,
+      alongside EGR1 and other early-response genes. JUNB was detected in similar fractions of cells in
+      both groups. The RNA measurements support a shift in subunit expression and leave AP-1 assembly and
+      DNA binding unresolved.
+    evidence:
+      - reference: PMID:37163015
+        reference_title: Single-cell profiling reveals immune aberrations in progressive idiopathic pulmonary
+          fibrosis
+        supports: SUPPORT
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          The B-cell worksheet reports average log fold changes of −0.864 for FOS, −0.531 for JUN and −0.646
+          for JUNB. JUNB was detected in 85.4% of IPF cells and 85.1% of control cells.
+      - reference: PMID:38717443
+        reference_title: Single-Cell Profiling Reveals Immune Aberrations in Progressive Idiopathic Pulmonary
+          Fibrosis
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Figure 3A compares circulating immune cells from the combined IPF cohort with matched controls.
+          Table E4 contains the underlying cell-type-specific differential expression results.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 1.06988e-07
+      p_adjust: 0.002245037
+      overlap: 3
+      query_size: 35
+      target_size: 6
+      overlap_genes: [FOS, JUN, JUNB]
+  - term:
+      id: GO:0042113
+      label: B cell activation
+    aspect: biological_process
+    category: supporting_process
+    confidence: low
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      GPR183 and KLF6 carry the B-cell activation annotation in the pinned human GOA. CD69 and CD83 are
+      additional activation-associated transcripts in the list, outside this GO overlap. Their lower expression
+      is compatible with a difference in B-cell state. The comparison cannot distinguish altered expression
+      within a subset from a change in subset proportions.
+    evidence:
+      - reference: PMID:37163015
+        reference_title: Single-cell profiling reveals immune aberrations in progressive idiopathic pulmonary
+          fibrosis
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          The B-cell worksheet lists GPR183, KLF6, CD69 and CD83 on the IPF-low side. CD69 was detected
+          in 38.5% of IPF B cells and 56.1% of control B cells.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.03098518
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 35
+      target_size: 153
+      overlap_genes: [GPR183, KLF6]
+  - term:
+      id: GO:0017017
+      label: MAP kinase tyrosine/serine/threonine phosphatase activity
+    aspect: molecular_function
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      DUSP1 and DUSP2 encode MAP kinase phosphatases. Their coordinated decrease accompanies the lower
+      early-response transcripts. No phosphorylation or enzymatic activity measurement establishes the
+      net direction of MAP kinase signaling.
+    evidence:
+      - reference: PMID:37163015
+        reference_title: Single-cell profiling reveals immune aberrations in progressive idiopathic pulmonary
+          fibrosis
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          The source rows for DUSP1 and DUSP2 give average log fold changes of −0.396 and −0.386. Both
+          are also detected in smaller fractions of IPF B cells.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.0002432811
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 35
+      target_size: 13
+      overlap_genes: [DUSP1, DUSP2]
+  - term:
+      id: GO:0004879
+      label: nuclear receptor activity
+    aspect: molecular_function
+    category: marker_driven_plausible
+    confidence: low
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      NR4A1 and NR4A2 contribute a nuclear receptor component to the early-response transcripts. Both were
+      detected in fewer IPF B cells. The two genes identify a receptor family without establishing its
+      downstream activity.
+    evidence:
+      - reference: PMID:37163015
+        reference_title: Single-cell profiling reveals immune aberrations in progressive idiopathic pulmonary
+          fibrosis
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          NR4A1 was detected in 3.3% versus 13.4% of IPF and control B cells, respectively. The corresponding
+          fractions for NR4A2 were 13.6% and 28.6%.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.005066253
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 35
+      target_size: 59
+      overlap_genes: [NR4A1, NR4A2]
+  - term:
+      id: GO:0019814
+      label: immunoglobulin complex
+    aspect: cellular_component
+    category: marker_driven_plausible
+    confidence: low
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      IGLC2 and IGLC3 encode lambda light-chain constant regions. These two transcripts supply a narrower
+      immunoglobulin signal than a coordinated change across heavy and light chains. They cannot determine
+      isotype, antigen specificity or antibody secretion.
+    evidence:
+      - reference: PMID:37163015
+        reference_title: Single-cell profiling reveals immune aberrations in progressive idiopathic pulmonary
+          fibrosis
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Table E2 reports negative average log fold changes for IGLC2 (−0.279) and IGLC3 (−0.352) in the
+          IPF versus control comparison.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.02325451
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 35
+      target_size: 131
+      overlap_genes: [IGLC2, IGLC3]
+published_analyses:
+  - reference: DOI:10.1101/2025.10.07.680707
+    reference_title: 'Functional Group Composition: The Blueprint for Protein Interactions'
+    analysis_role: reanalysis
+    tool: ToppGene
+    method: >-
+      Test human protein composition cluster 18094 for overlap with the B-cell reference signature.
+    annotation_source: ToppGene Coexpression category, MSigDB M48286
+    membership_size: 8
+    membership_note: >-
+      The resource lists 8 genes in the query cluster and 36 in the reference signature. The overlap consists
+      of NR4A2 and EGR1.
+    data_url: https://comproteome.katonalab.eu/htm/clust/cluster_18094.htm
+    summary: >-
+      The cluster table reports a nominal P value for gene overlap. This analysis uses protein composition
+      and supplies no independent test of expression direction in IPF.
+    reported_terms:
+      - reported_id: M48286
+        reported_label: UNTERMAN_IPF_VS_CTRL_B_CELL_DN
+        p_value: 5.11e-05
+        authors_stance: reported
+  - reference: DOI:10.1101/2025.10.07.680707
+    reference_title: 'Functional Group Composition: The Blueprint for Protein Interactions'
+    analysis_role: reanalysis
+    tool: ToppGene
+    method: >-
+      Test human protein composition cluster 17879 for overlap with the B-cell reference signature.
+    annotation_source: ToppGene Coexpression category, MSigDB M48286
+    membership_size: 92
+    membership_note: >-
+      The resource lists 92 genes in the query cluster and 36 in the reference signature. The overlap consists
+      of NR4A1, NR4A2 and ZNF331.
+    data_url: https://comproteome.katonalab.eu/htm/clust/cluster_17879.htm
+    summary: >-
+      The cluster table reports a nominal P value for gene overlap. This analysis uses protein composition
+      and supplies no independent test of expression direction in IPF.
+    reported_terms:
+      - reported_id: M48286
+        reported_label: UNTERMAN_IPF_VS_CTRL_B_CELL_DN
+        p_value: 0.000275
+        authors_stance: reported

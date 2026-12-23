@@ -1,0 +1,176 @@
+gene_set_id: MSIGDB:UNTERMAN_PROGRESSIVE_VS_STABLE_IPF_NK_CELL_UP
+gene_set_name: UNTERMAN_PROGRESSIVE_VS_STABLE_IPF_NK_CELL_UP
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 8
+description: >-
+  Peripheral blood natural killer cell transcripts higher in 12 patients with progressive idiopathic pulmonary
+  fibrosis (IPF) relative to 13 patients with stable IPF. These are cell-type-specific differential expression
+  results. The MSigDB source identifiers match the signed NK-cell rows with adjusted P < 0.05 in the authors’
+  preprint Table E3. The published Table E5 link returned an empty file. Figure 4 confirms the comparator. Nine
+  positive source rows yield eight released genes because MTRNR2L8 has no MSigDB symbol mapping. The benchmark
+  contains the same eight genes. The adhesion, Fc receptor and S100 markers suggest several features without defining
+  one dominant process.
+series: SERIES:UNTERMAN_PROGRESSIVE_VS_STABLE_IPF_NK_CELL
+series_role: higher_in_progressive_IPF
+contexts:
+  - term:
+      id: MONDO:0800504
+      label: idiopathic pulmonary fibrosis
+    context_type: disease
+    role_note: Stable IPF is the reference within the patient cohort.
+  - term:
+      id: CL:0000623
+      label: natural killer cell
+    context_type: cell_type
+    role_note: Differential expression was computed within the NK-cell population.
+  - term:
+      id: UBERON:0000178
+      label: blood
+    context_type: anatomical_structure
+    role_note: The authors profiled peripheral blood mononuclear cells.
+associations:
+  - term:
+      id: GO:0007159
+      label: leukocyte cell-cell adhesion
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      SELL and S100A9 are the two annotated adhesion genes. SELL was detected in 30.5% of progressive-group NK
+      cells and 23.0% of stable-group cells. The two independently annotated adhesion carriers support a limited
+      adhesion component within this mixed arm. A shift in the representation of CD62L-positive NK subsets could
+      contribute to the SELL difference. The study did not measure blood-cell adhesion or migration.
+    evidence:
+      - reference: PMID:38717443
+        reference_title: Single-Cell Profiling Reveals Immune Aberrations in Progressive Idiopathic Pulmonary
+          Fibrosis.
+        supports: SUPPORT
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Both source rows have positive average log fold changes in the progressive group.
+      - reference: PMID:20505160
+        reference_title: CD62L expression identifies a unique subset of polyfunctional CD56dim NK cells.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          The CD62L-positive subset identified in a separate human blood study provides context for the SELL distribution.
+          This study did not measure adhesion in IPF.
+        snippet: CD56(dim) CD62L(+) cells represent a unique subset of polyfunctional NK cells
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.000259926
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 8
+      target_size: 60
+      overlap_genes: [S100A9, SELL]
+  - term:
+      id: GO:0038093
+      label: Fc receptor signaling pathway
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      FCGR3A encodes CD16A and is the only Fc receptor signaling carrier in this arm. Its transcript increased
+      in progressive IPF. The receptor measurement provides no readout of antibody-dependent killing in these
+      patients.
+    evidence:
+      - reference: PMID:38717443
+        reference_title: Single-Cell Profiling Reveals Immune Aberrations in Progressive Idiopathic Pulmonary
+          Fibrosis.
+        supports: SUPPORT
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          FCGR3A has a positive average log fold change of 0.278 in preprint Table E3.
+      - reference: PMID:34178429
+        reference_title: Low number of KIR ligands in lymphoma patients favors a good rituximab-dependent NK cell
+          response.
+        supports: SUPPORT
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          A separate human NK-cell study connects CD16 with antibody-dependent effector responses. Unterman measured
+          RNA abundance.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.02325477
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 8
+      target_size: 57
+      overlap_genes: [FCGR3A]
+  - term:
+      id: GO:0050786
+      label: RAGE receptor binding
+    aspect: molecular_function
+    category: marker_driven_plausible
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      S100A9 and S100B are two annotated RAGE ligands. Both transcripts were higher in the progressive group.
+      Extracellular release, ligand binding and receptor activation were unmeasured.
+    evidence:
+      - reference: PMID:38717443
+        reference_title: Single-Cell Profiling Reveals Immune Aberrations in Progressive Idiopathic Pulmonary
+          Fibrosis.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Both S100 transcripts appear among the positive NK-cell rows.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 8.158812e-06
+      p_adjust: 0.1712045
+      overlap: 2
+      query_size: 8
+      target_size: 11
+      overlap_genes: [S100A9, S100B]
+  - term:
+      id: GO:0042612
+      label: MHC class I protein complex
+    aspect: cellular_component
+    category: marker_driven_plausible
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      HLA-B is the only class I complex carrier. It was detected in all NK cells in both groups, with higher mean
+      expression in progressive IPF. The class II genes move in the opposite direction in this comparison.
+    evidence:
+      - reference: PMID:38717443
+        reference_title: Single-Cell Profiling Reveals Immune Aberrations in Progressive Idiopathic Pulmonary
+          Fibrosis.
+        supports: SUPPORT
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Table E3 reports an average log fold change of +0.301 for HLA-B, with a detection fraction of 1.0 in
+          both groups.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.002059095
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 8
+      target_size: 5
+      overlap_genes: [HLA-B]
