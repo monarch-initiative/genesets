@@ -13,11 +13,16 @@ description: >-
   direction, so the set has no direction. MEMBERSHIP CAPTURE: the 89 distinct gene
   public names annotated without a NOT qualifier, of which 71 are GO Consortium worm
   GAF symbols and form the scored membership; 18 resolve to no GAF symbol.
-  CIRCULARITY: this is the one set of the batch where the shared-paper test finds
-  NO circularity. No member carries a GO:0034620 annotation with a WB_REF reference
-  that also appears on its phenotype record, so the UPR enrichment below rests on
-  annotations independent of the phenotype curation. That makes it the batch's
-  cleanest positive control.
+  CIRCULARITY: 6 of the 18 testable members (33%) share an identical WBPaper between
+  the phenotype record and their GO:0034620 annotation, and 2 of 10 (20%) for the ER
+  membrane. CORRECTION: an earlier version of this file claimed NO circularity here
+  and called the set the batch's cleanest positive control. That was an artefact of
+  the measurement, not a property of the data — the first version of the test
+  compared only DIRECT annotations to the exact GO id, and GO:0034620's carriers
+  arrive through the closure, so it returned 0/0 and was read as clean. Measured
+  closure-aware, this set is a third circular, in the same range as dauer. It is
+  still the least circular of the sets whose tautological term is testable, but the
+  "positive control" framing was wrong and is withdrawn.
   SEED_SOURCE SEMANTICS: `enrichment_recovered` means genesets-rs (Fisher,
   Bonferroni < 0.05 over all ten worm phenotype sets x GO terms, GO Consortium
   wb.gaf.gz, GO releases/2026-07-26) recovered the term for this membership;
@@ -35,10 +40,12 @@ associations:
     insight: confirmatory
     curator_note: >-
       17 of 184 annotated genes, nominal p ~4e-16, all through the closure. The
-      process the phenotype names, so confirmatory rather than mechanistic — but
-      unlike the lifespan and dauer top terms it is not circular: the shared-paper
-      test finds no member whose GO annotation and phenotype record cite the same
-      WBPaper. Recovering it is therefore a genuine hit rather than an echo.
+      process the phenotype names, so confirmatory rather than mechanistic. Its
+      measured circularity is 6 of 18 testable members (33%) — lower than the
+      lifespan poles (44% and 60%) and the moulting term (82%), comparable to dauer
+      (39%), and NOT the zero an earlier version of this file reported. Recovering
+      it is therefore neither a clean independent hit nor a pure echo; roughly a
+      third of the evidence is shared with the phenotype curation.
   - term:
       id: GO:0005789
       label: endoplasmic reticulum membrane
