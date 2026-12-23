@@ -1,0 +1,227 @@
+gene_set_id: LIT:ZIMA_2026_CCI_HIPPOCAMPUS_FEMALE_UP
+gene_set_name: ZIMA_2026_CCI_HIPPOCAMPUS_FEMALE_UP
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:10090
+  label: Mus musculus
+direction: UP
+series: SERIES:ZIMA_2026_CCI_HIPPOCAMPUS
+series_role: female_up
+n_genes: 785
+description: >-
+  Genes higher in the ipsilateral hippocampus of female mice 5 days after
+  controlled cortical impact than in female sham mice, from Zima et al.
+  (Neurotrauma Rep 2026, PMID:43048324,
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC13775236/). The study tests
+  the hypothesis that the hippocampal transcriptional response to brain
+  injury differs between the sexes.
+  MEMBERSHIP: Supplemental Table 3, the female injured versus sham DESeq2
+  contrast from a factorial sex by injury model, adjusted p below 0.05
+  and absolute log2 fold change above 0.5 (785 genes, symbols as
+  published).
+  DESIGN: three mice per sex and condition (the methods also say four
+  per sex were injured), one time point, bulk tissue. The sex by injury
+  interaction found only three genes, two of them unannotated gene
+  models with log2 fold changes near 22 that come from zero counts.
+  FLAWS: the sex differences are argued by comparing separate per-sex
+  DEG lists and their top ten GO terms, not by testing the difference.
+  GO used clusterProfiler with its default universe, every annotated
+  mouse gene (25,730 for biological process), rather than the genes
+  expressed in hippocampus. Leukocyte proliferation, ranked second, is
+  carried mostly by regulators of proliferation counted through the
+  regulates relation.
+  INTERPRETATION: a strong microglial and immune activation set (immune
+  effector regulation, antigen presentation, Fc receptors and
+  complement C1q), shared with males. What the authors' top ten list
+  hides is a real cell proliferation signal: mitotic cell cycle genes
+  (Cdk1, Plk1, Aurkb, Birc5) are enriched here and not
+  in the male list, and the direct female versus male comparison
+  confirms that they rise more in females.
+contexts:
+- term:
+    id: UBERON:0002421
+    label: hippocampal formation
+  context_type: anatomical_structure
+  role_note: >-
+    Ipsilateral hippocampus dissected 5 days after injury, bulk RNA-seq,
+    adult C57BL/6 mice.
+- term:
+    id: MONDO:0858950
+    label: traumatic brain injury
+  context_type: disease
+  role_note: >-
+    Moderate to severe controlled cortical impact over the parietal
+    cortex, compared with sham craniotomy.
+associations:
+- term:
+    id: GO:0002697
+    label: regulation of immune effector process
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: core_process
+  confidence: high
+  specificity: lineage_shared
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: >-
+    The authors' top female term (69 of 719). With is_a and part_of
+    propagation only, 59 carriers, 3.7-fold over all annotated mouse
+    genes, p 5e-18. Complement, Fc receptor and MHC genes from activated
+    microglia and infiltrating myeloid cells; the expected injury
+    response, equally strong in males.
+  evidence:
+  - reference: PMID:43048324
+    reference_title: Hippocampal transcriptomic response to experimental traumatic brain injury in male and female mice.
+    supports: SUPPORT
+    evidence_source: MODEL_ORGANISM
+    snippet: Gene ontology (GO) analysis of DEGs showed a prominent enrichment for upregulated immune and inflammatory-related biological process terms in both females and males.
+    explanation: The abstract's summary of the up lists.
+- term:
+    id: GO:0019882
+    label: antigen processing and presentation
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: core_process
+  confidence: high
+  specificity: lineage_shared
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: >-
+    Twenty-three carriers, 5.6-fold, p 2e-11: MHC class I and II genes
+    (H2-D1, H2-K1, H2-Q7, H2-Ab1, H2-DMb1), the peptide loading genes Tap1,
+    Tap2, Psmb8 and Psmb9, and Fc receptors. The authors
+    present antigen presentation as a female feature; the male up list
+    gives 5.0-fold (17 carriers), so the list-level difference is small,
+    though the direct comparison shows these genes rise further in
+    females.
+- term:
+    id: GO:0070661
+    label: leukocyte proliferation
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: nonspecific
+  confidence: medium
+  specificity: lineage_shared
+  recovery_status: annotation_supported
+  artifact_cause: over_annotation
+  curator_note: >-
+    Ranked second by the authors with 53 of 719 genes. Counting only
+    is_a and part_of children, 12 carriers remain (Csf1r, Trem2, Tgfb1,
+    Itgb2, Vav1, Slc11a1 and others), 2.9-fold, p 9e-4; the other 40
+    come from regulation of leukocyte proliferation, regulators such as
+    Lgals9, Pycard and Cd37 rather than proliferating leukocytes. The
+    proliferation that is present is better captured by mitotic cell
+    cycle below.
+- term:
+    id: GO:0000278
+    label: mitotic cell cycle
+  seed_source: curator_added
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  recovery_status: annotation_supported
+  insight: mechanistic
+  curator_note: >-
+    Not in the authors' top terms. Forty carriers (Cdk1, Plk1, Aurka,
+    Aurkb, Birc5, Ccnb2, Cdc20, Foxm1, Mcm2, Mcm3, Ube2c and others),
+    2.0-fold, p 3e-5, while the male up list gives 0.8-fold (13
+    carriers). Day 5 after cortical impact is the peak of microglial and
+    glial progenitor proliferation; this is the clearest sex difference
+    in the up lists, and the direct female versus male comparison puts
+    Cdk1, Plk1, Aurka and Foxm1 among the genes that rise more in
+    females.
+- term:
+    id: GO:0030198
+    label: extracellular matrix organization
+  seed_source: curator_added
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: lineage_shared
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: >-
+    Thirty-four carriers, 3.2-fold, p 2e-9. The authors describe matrix
+    terms as a male feature because they ranked high in the male
+    molecular function list; the female list is enriched almost as
+    strongly, so this is shared scar formation rather than a sex
+    difference.
+  evidence:
+  - reference: PMID:43048324
+    reference_title: Hippocampal transcriptomic response to experimental traumatic brain injury in male and female mice.
+    supports: REFUTE
+    evidence_source: MODEL_ORGANISM
+    snippet: multiple terms for extracellular matrix were highly ranked in male mice
+    explanation: The authors' framing of matrix terms as male, which the female list does not bear out.
+- term:
+    id: GO:0019864
+    label: IgG binding
+  seed_source: enrichment_recovered
+  aspect: molecular_function
+  category: supporting_process
+  confidence: high
+  specificity: lineage_shared
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: >-
+    Seven carriers (Fcgr1, Fcgr2, Fcgr3, Fcer1g, C1qa, C1qb, C1qc), 18-fold,
+    p 2e-8. Fc receptors and C1q are microglial and macrophage markers;
+    shared with the male list (six carriers).
+published_analyses:
+- reference: PMID:43048324
+  reference_title: Hippocampal transcriptomic response to experimental traumatic brain injury in male and female mice.
+  analysis_role: original
+  tool: clusterProfiler enrichGO
+  method: >-
+    Over-representation of GO biological process and molecular function
+    terms in the female up genes, with the package default universe of
+    all annotated mouse genes; top 10 terms in figures, top 20 in
+    Supplemental Tables 5 and 6.
+  annotation_source: org.Mm.eg.db
+  membership_size: 719
+  membership_note: >-
+    719 of the 785 up genes mapped for biological process (716 for
+    molecular function); the universe was 25,730 genes for biological
+    process and 23,909 for molecular function.
+  correction: Benjamini-Hochberg
+  significance_threshold: 0.05
+  data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13775236/
+  summary: >-
+    Regulation of immune effector process, leukocyte proliferation,
+    leukocyte migration, regulation of inflammatory response, myeloid
+    leukocyte activation; IgG binding, MHC protein binding, TAP binding.
+  snippet: Differentially expressed genes were selected using an adjusted p value < 0.05 and absolute log2(fold change) > 0.5 as the inputs for GO analysis.
+  reported_terms:
+  - reported_id: GO:0002697
+    reported_label: regulation of immune effector process
+    term:
+      id: GO:0002697
+      label: regulation of immune effector process
+    p_adjust: 6.6e-25
+    significant: true
+    authors_stance: highlighted
+  - reported_id: GO:0070661
+    reported_label: leukocyte proliferation
+    term:
+      id: GO:0070661
+      label: leukocyte proliferation
+    p_adjust: 8.7e-19
+    significant: true
+    authors_stance: highlighted
+  - reported_id: GO:0019882
+    reported_label: antigen processing and presentation
+    term:
+      id: GO:0019882
+      label: antigen processing and presentation
+    p_adjust: 1.0e-15
+    significant: true
+    authors_stance: reported
+  - reported_id: GO:0019864
+    reported_label: IgG binding
+    term:
+      id: GO:0019864
+      label: IgG binding
+    p_adjust: 1.2e-07
+    significant: true
+    authors_stance: highlighted
