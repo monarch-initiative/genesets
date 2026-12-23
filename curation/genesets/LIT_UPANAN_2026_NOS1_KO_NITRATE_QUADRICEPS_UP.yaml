@@ -1,0 +1,156 @@
+gene_set_id: LIT:UPANAN_2026_NOS1_KO_NITRATE_QUADRICEPS_UP
+gene_set_name: UPANAN_2026_NOS1_KO_NITRATE_QUADRICEPS_UP
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:10090
+  label: Mus musculus
+direction: UP
+series: SERIES:UPANAN_2026_NOS1_KO_NITRATE_QUADRICEPS
+series_role: up
+n_genes: 1585
+description: >-
+  Genes higher in quadriceps of nNOS (Nos1) knockout mice given 1 g/L
+  sodium nitrate in drinking water for seven days than in untreated nNOS
+  knockout mice (n = 6 per group, three of each sex), from Upanan et al.
+  (Skelet Muscle 2026, PMID:43120324,
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC13822109/). The hypothesis is
+  that dietary nitrate, through the nitrate-nitrite-NO pathway, makes up
+  for the missing nNOS in muscle.
+  MEMBERSHIP: Supplementary Table S2, the nNOS nitrate versus nNOS control
+  contrast (DESeq2 with sex as a covariate) at FDR below 0.05 and log2
+  fold change above 0.5: 1,611 genes, of which 1,585 have a gene symbol in
+  the table.
+  DESIGN AND BACKGROUND: the headline, that nitrate changes 3,886 genes in
+  knockout muscle but 12 in wild-type muscle, does not survive a look at
+  the same table. For those 3,886 genes the wild-type nitrate effect has
+  the same direction (r = 0.83) at about half the size (median 0.36 against
+  0.70 log2 units), and the untreated knockout group sits on the other side
+  (r = -0.74 against knockout versus wild type), while knockout and
+  wild-type mice on nitrate barely differ (median 0.13). No genotype by
+  nitrate interaction was tested. GO was run in ShinyGO with no stated
+  background, which defaults to the genome.
+  INTERPRETATION: the up list is vessel and connective tissue: endothelial
+  genes (Pecam1, Cdh5, Nos3), collagens and ECM organization (73
+  carriers), blood vessel development (141 carriers). Its partner, the
+  down list, is ribosome and oxidative phosphorylation, which is the
+  profile of fewer myofiber transcripts relative to other cells, or of a
+  sample-handling difference, rather than of muscle development. The
+  authors read eNOS (Nos3) and Cav1 as nitrate acting on NO signalling,
+  but they rise with the other endothelial genes.
+contexts:
+- term:
+    id: UBERON:0001377
+    label: quadriceps femoris
+  context_type: anatomical_structure
+  role_note: Whole quadriceps from 14 to 17 week old mice.
+- term:
+    id: PR:000011326
+    label: nitric oxide synthase 1
+  context_type: genetic_perturbation
+  role_note: nNOS knockout (exon 1 replaced), both groups of this contrast.
+- term:
+    id: CHEBI:63005
+    label: sodium nitrate
+  context_type: chemical_perturbagen
+  role_note: 1 g/L in drinking water for seven days, against plain water.
+associations:
+- term:
+    id: GO:0001568
+    label: blood vessel development
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: core_process
+  confidence: medium
+  specificity: broadly_expressed
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: >-
+    The authors' top up term. 141 carriers in current mouse GOA, about
+    3.6-fold over the genome and 2.8-fold over the 14,283 detected genes
+    (p about 8e-32). Read here as more vascular tissue in the samples, not
+    as vessels growing in a week.
+  evidence:
+  - reference: PMID:43120324
+    reference_title: Transcriptomic profiling of skeletal muscle in nNOS-deficient mice implies nitrate-induced activation of muscle development pathways.
+    supports: SUPPORT
+    evidence_source: MODEL_ORGANISM
+    snippet: the enrichment analysis suggested several upregulated enriched gene pathways including tube morphogenesis, tissue development, cell morphogenesis, cell migration, and blood vessel development
+    explanation: The authors' up terms for this contrast.
+- term:
+    id: GO:0030198
+    label: extracellular matrix organization
+  seed_source: curator_added
+  aspect: biological_process
+  category: core_process
+  confidence: medium
+  specificity: broadly_expressed
+  recovery_status: annotation_supported
+  curator_note: >-
+    Seventy-three carriers, 2.9-fold over the detected genes (p about
+    2e-17): fibrillar and basement membrane collagens (Col1a1, Col1a2,
+    Col4a1, Col4a2, Col5a1, Col6a1), Fbn1, Hspg2 and the ADAMTS proteases.
+    The connective tissue half of the composition shift.
+- term:
+    id: GO:0009888
+    label: tissue development
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: nonspecific
+  confidence: high
+  specificity: broadly_expressed
+  recovery_status: annotation_supported
+  artifact_cause: overly_general_term
+  curator_note: >-
+    The term the authors chose to follow up. 331 carriers, 2.1-fold over
+    the detected genes; it gathers the vascular and matrix genes above
+    under a developmental name. Of its candidates, Pax7, Myc, Notch1 and
+    Vangl2 are developmental regulators, Dmd and Ryr1 are mature muscle
+    genes, and Nos3 and Cav1 are endothelial.
+- term:
+    id: GO:0007519
+    label: skeletal muscle tissue development
+  seed_source: curator_added
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  specificity: lineage_shared
+  recovery_status: annotation_supported
+  curator_note: >-
+    The claim in the title. Thirty carriers, 1.9-fold over the detected
+    genes (p about 4e-4), mostly from knockout phenotypes (Cav1, Col6a1,
+    Dmd, Egr1, Fos, Myc, Notch1, Pax7, Ryr1). A weak and mixed signal; the
+    down list shows the muscle fiber's own highly expressed genes falling.
+published_analyses:
+- reference: PMID:43120324
+  reference_title: Transcriptomic profiling of skeletal muscle in nNOS-deficient mice implies nitrate-induced activation of muscle development pathways.
+  analysis_role: original
+  tool: ShinyGO
+  method: >-
+    Over-representation of GO biological process terms and KEGG pathways
+    for the up and down genes separately; no background stated.
+  annotation_source: ShinyGO
+  membership_size: 1611
+  membership_note: The 1,611 up genes of the contrast; 26 have no gene symbol in the supplement and are not in this file.
+  correction: FDR
+  n_significant: 19
+  significant_unit: GO biological process terms shown (top 20)
+  data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13822109/
+  summary: >-
+    Supplementary Table S7: blood vessel development, vasculature
+    development, regulation of cell migration, tube morphogenesis, cell
+    adhesion and tissue development at the top; KEGG ECM-receptor
+    interaction and focal adhesion.
+  snippet: Mice treated with nitrate exhibited a substantially larger transcriptional difference in nNOS deficient mice compared to controls, with 1611 genes upregulated and 2275 genes downregulated
+  reported_terms:
+  - reported_label: Blood vessel development
+    term:
+      id: GO:0001568
+      label: blood vessel development
+    significant: true
+    authors_stance: reported
+  - reported_label: Tissue development
+    term:
+      id: GO:0009888
+      label: tissue development
+    significant: true
+    authors_stance: highlighted

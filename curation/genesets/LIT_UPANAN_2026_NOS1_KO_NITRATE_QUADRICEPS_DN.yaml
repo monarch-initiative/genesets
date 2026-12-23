@@ -1,0 +1,133 @@
+gene_set_id: LIT:UPANAN_2026_NOS1_KO_NITRATE_QUADRICEPS_DN
+gene_set_name: UPANAN_2026_NOS1_KO_NITRATE_QUADRICEPS_DN
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:10090
+  label: Mus musculus
+direction: DN
+series: SERIES:UPANAN_2026_NOS1_KO_NITRATE_QUADRICEPS
+series_role: down
+n_genes: 2174
+description: >-
+  Genes lower in quadriceps of nNOS (Nos1) knockout mice given sodium
+  nitrate for seven days than in untreated nNOS knockout mice, from Upanan
+  et al. (Skelet Muscle 2026, PMID:43120324,
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC13822109/); see
+  LIT:UPANAN_2026_NOS1_KO_NITRATE_QUADRICEPS_UP for the design and why the
+  knockout-specific framing does not hold.
+  MEMBERSHIP: Supplementary Table S2, nNOS nitrate versus nNOS control at
+  FDR below 0.05 and log2 fold change below -0.5: 2,275 genes, of which
+  2,174 have a gene symbol in the table.
+  INTERPRETATION: the larger half of the contrast, and the one the paper's
+  text does not discuss. Its own supplement (Table S7) gives cytoplasmic
+  translation, mitochondrial respiratory chain complex I assembly and
+  oxidative phosphorylation as the top terms, and current GOA agrees:
+  cytosolic ribosome (85 carriers, 4.9-fold over the 14,283 detected
+  genes) and oxidative phosphorylation (60, 3.7-fold), with the myofiber
+  genes Ckm, Mylpf and Pvalb. A week of nitrate that improved muscle would
+  not be expected to lower the respiratory chain; together with the
+  vascular and matrix gain in the up list, this reads as a difference in
+  tissue composition or sample handling between the two knockout groups.
+contexts:
+- term:
+    id: UBERON:0001377
+    label: quadriceps femoris
+  context_type: anatomical_structure
+  role_note: Whole quadriceps from 14 to 17 week old mice.
+- term:
+    id: PR:000011326
+    label: nitric oxide synthase 1
+  context_type: genetic_perturbation
+  role_note: nNOS knockout (exon 1 replaced), both groups of this contrast.
+- term:
+    id: CHEBI:63005
+    label: sodium nitrate
+  context_type: chemical_perturbagen
+  role_note: 1 g/L in drinking water for seven days, against plain water.
+associations:
+- term:
+    id: GO:0022626
+    label: cytosolic ribosome
+  seed_source: enrichment_recovered
+  aspect: cellular_component
+  category: core_component
+  confidence: high
+  specificity: ubiquitous
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: >-
+    Eighty-five carriers, 4.9-fold over the detected genes (p about
+    8e-46). The authors' cytoplasmic translation term (and KEGG ribosome)
+    rests on the same genes. Unreported in the text.
+  evidence:
+  - reference: PMID:43120324
+    reference_title: Transcriptomic profiling of skeletal muscle in nNOS-deficient mice implies nitrate-induced activation of muscle development pathways.
+    supports: NEUTRAL
+    evidence_source: MODEL_ORGANISM
+    snippet: Mice treated with nitrate exhibited a substantially larger transcriptional difference in nNOS deficient mice compared to controls, with 1611 genes upregulated and 2275 genes downregulated
+    explanation: The text gives the size of this list but discusses only the up half.
+- term:
+    id: GO:0006119
+    label: oxidative phosphorylation
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: core_process
+  confidence: high
+  specificity: broadly_expressed
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: >-
+    Sixty carriers (ATP synthase subunits, Cox4i1, Cox5a, Cox5b, Cox7a1,
+    many Nduf complex I subunits), 7.6-fold over the genome and 3.7-fold
+    over the detected genes (p about 7e-23). Mitochondrion has 376
+    carriers. The authors list it in their supplementary enrichment table but do not mention it.
+- term:
+    id: GO:0006941
+    label: striated muscle contraction
+  seed_source: curator_added
+  aspect: biological_process
+  category: nonspecific
+  confidence: high
+  specificity: lineage_shared
+  recovery_status: annotation_supported
+  artifact_cause: over_annotation
+  curator_note: >-
+    The route by which a ribosome list reads as muscle. Fifty-two
+    carriers, 2.4-fold over the detected genes (p about 6e-10), and 44 of
+    them are ribosomal proteins annotated to this term by a non-traceable
+    author statement (NAS) from a single paper. A tool that reports
+    striated muscle contraction or muscle system process for this list is
+    counting ribosomes.
+published_analyses:
+- reference: PMID:43120324
+  reference_title: Transcriptomic profiling of skeletal muscle in nNOS-deficient mice implies nitrate-induced activation of muscle development pathways.
+  analysis_role: original
+  tool: ShinyGO
+  method: >-
+    Over-representation of GO biological process terms and KEGG pathways
+    for the up and down genes separately; no background stated.
+  annotation_source: ShinyGO
+  membership_size: 2275
+  membership_note: The 2,275 down genes of the contrast; 101 have no gene symbol in the supplement and are not in this file.
+  correction: FDR
+  n_significant: 20
+  significant_unit: GO biological process terms shown (top 20)
+  data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13822109/
+  summary: >-
+    Supplementary Table S7: complex I assembly, cytoplasmic translation,
+    oxidative phosphorylation, electron transport chain and aerobic
+    respiration at the top; KEGG ribosome and oxidative phosphorylation.
+    None of it appears in the main text.
+  reported_terms:
+  - reported_label: Oxidative phosphorylation
+    term:
+      id: GO:0006119
+      label: oxidative phosphorylation
+    significant: true
+    authors_stance: reported
+  - reported_label: Cytoplasmic translation
+    term:
+      id: GO:0002181
+      label: cytoplasmic translation
+    significant: true
+    authors_stance: reported
