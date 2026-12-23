@@ -1,0 +1,79 @@
+gene_set_id: LIT:ORGANOID_KIDNEY_PROXIMAL_TUBULAR
+gene_set_name: ORGANOID_KIDNEY_PROXIMAL_TUBULAR
+collection: LIT:ORGANOID
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+series: SERIES:ORGANOID_KIDNEY_FIDELITY
+series_role: on_target_proximal_tubular
+n_genes: 553
+description: >-
+  Marker genes of the "Proximal tubular" cluster of a human iPSC-derived kidney
+  organoid (Lasse et al. 2023, PMID:37580326, Supplementary Table 4). The second
+  ON-TARGET pole of SERIES:ORGANOID_KIDNEY_FIDELITY. The proximal tubule is the
+  nephron segment that reabsorbs most of the filtrate and the one that matters most
+  for nephrotoxicity testing, which is the main regulatory use case for kidney
+  organoids as a New Approach Methodology. MEMBERSHIP CAPTURE: the 553 distinct
+  marker genes at adjusted p < 0.05 and avg_log2FC > 0.25, normalised to approved
+  HGNC symbols (release 2026-12-01; 80 alias-mapped, 11 unmatched and dropped),
+  giving 533 symbols. DATA-QUALITY NOTE: four entries of this sheet are Excel date
+  serials (44441, 44446, 44447, 44454) rather than gene symbols — the familiar
+  corruption of SEPT- and MARCH-family names by spreadsheet autoformatting. They are
+  dropped rather than guessed, since the original identity cannot be recovered from
+  the serial alone. This sheet also needed by far the most alias mapping (80 of
+  553), so its symbol space is the oldest in the batch.
+  SEED_SOURCE SEMANTICS: `enrichment_recovered` means genesets-rs (Fisher,
+  Bonferroni < 0.05 over the five organoid sets x GO terms, goa_human, GO
+  releases/2026-07-26) recovered the term for this membership; `curator_added`
+  means it did not.
+associations:
+  - term:
+      id: GO:0098803
+      label: respiratory chain complex
+    aspect: cellular_component
+    category: core_component
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    insight: mechanistic
+    curator_note: >-
+      32 of 110 annotated genes, nominal p ~9e-25, with proton-transporting ATP
+      synthase complex at a remarkable 17 of 21 and mitochondrial inner membrane at
+      58 of 516. The informative result for this set: the proximal tubule is the most
+      mitochondria-dense segment of the nephron because its bulk solute reabsorption
+      runs on oxidative phosphorylation. Mechanistic — a marker list for a tubular
+      cluster does not entail the respiratory chain, and recovering it says the
+      organoid's proximal tubular cells have built the energetic apparatus the real
+      segment depends on.
+  - term:
+      id: GO:0009060
+      label: aerobic respiration
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    insight: mechanistic
+    curator_note: >-
+      37 of 182 annotated genes, nominal p ~2e-22, with cellular respiration at 38 of
+      198 and mitochondrion at 116 of 1,764. The process arm of the component above,
+      and the functional claim that makes this cluster credible as a nephrotoxicity
+      model: proximal tubular injury from drugs is largely mitochondrial.
+  - term:
+      id: GO:0070062
+      label: extracellular exosome
+    aspect: cellular_component
+    category: nonspecific
+    confidence: high
+    specificity: ubiquitous
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    artifact_cause: over_annotation
+    insight: confirmatory
+    curator_note: >-
+      The strongest term for this set too (162 of 2,102, nominal p ~2e-38), ahead of
+      all the mitochondrial biology. Same over-annotated compartment as in the
+      podocyte pole; nonspecific.
