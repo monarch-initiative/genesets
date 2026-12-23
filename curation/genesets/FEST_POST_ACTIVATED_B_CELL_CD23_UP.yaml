@@ -11,15 +11,16 @@ description: >-
   Pignarre et al. compared sorted human B cell populations from three donors. The authors
   contributed the transcripts enriched in post-activated CD23-positive cells. In GSE136988, 69 of
   the 72 released input symbols occur under their exact names in the normalized count matrix. For 66
-  of those 69, CD23-positive counts exceed CD23-negative counts in every donor. Three transcripts
-  have the opposite or mixed pattern.
+  of those 69, CD23-positive counts exceed CD23-negative counts in every donor. CORIN and DHX34
+  have lower counts in the positive fraction in all three donors. DHX8 is lower in donors 1 and 2
+  and higher in donor 3.
 associations:
   - term:
       id: GO:0071353
       label: cellular response to interleukin-4
     aspect: biological_process
     category: core_process
-    confidence: high
+    confidence: medium
     specificity: broadly_expressed
     seed_source: curator_added
     recovery_status: annotation_supported
@@ -31,9 +32,19 @@ associations:
         supports: SUPPORT
         evidence_source: IN_VITRO
         explanation: >-
-          GSE136988 mean normalized counts in the positive and negative fractions respectively are IL13RA1
-          (2748.9/365.2), FCER2 (21768.2/499.3). The original study used surface CD23 to separate cells with
-          distinct differentiation fates.
+          Pignarre et al. found that cells retaining surface CD23 continued to respond to interleukin-4,
+          whereas cells losing CD23 progressed toward plasmablast differentiation. This comparison
+          establishes the cytokine-response context of the positive fraction.
+      - reference: PMID:33150420
+        reference_title: Plasmablasts derive from CD23- activated B cells after the extinction of IL-4/STAT6
+          signaling and IRF4 induction.
+        supports: SUPPORT
+        evidence_source: COMPUTATIONAL
+        explanation: >-
+          A curator calculation from the GSE136988 normalized counts gives donor means of 2748.9 in
+          CD23-positive cells and 365.2 in CD23-negative cells for IL13RA1. Mean FCER2 counts are
+          21768.2 and 499.3, respectively. Both genes are higher in the positive fraction in all three
+          paired comparisons.
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
@@ -51,22 +62,21 @@ associations:
       id: GO:0042113
       label: B cell activation
     aspect: biological_process
-    category: supporting_process
-    confidence: medium
+    category: marker_driven_plausible
+    confidence: low
     specificity: broadly_expressed
     seed_source: curator_added
     recovery_status: annotation_supported
-    insight: confirmatory
     evidence:
       - reference: PMID:33150420
         reference_title: Plasmablasts derive from CD23- activated B cells after the extinction of IL-4/STAT6
           signaling and IRF4 induction.
-        supports: SUPPORT
-        evidence_source: IN_VITRO
+        supports: NEUTRAL
+        evidence_source: COMPUTATIONAL
         explanation: >-
-          GSE136988 mean normalized counts in the positive and negative fractions respectively are KIT (255.5/21.7),
-          FCER2 (21768.2/499.3). The original study used surface CD23 to separate cells with distinct differentiation
-          fates.
+          A curator calculation from GSE136988 gives mean normalized KIT counts of 255.5 in the
+          CD23-positive fraction and 21.7 in the CD23-negative fraction. Its expression distinguishes
+          the sorted populations. Both populations had previously been activated.
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
@@ -77,9 +87,40 @@ associations:
       target_size: 153
       overlap_genes: [KIT]
     curator_note: >-
-      KIT carries the B cell activation annotation and its transcript is higher in the positive fraction in
-      each donor. FCER2 marks the sorted population. The comparison distinguishes two previously activated
-      populations and does not measure activation against resting cells.
+      KIT is the only released carrier of the B cell activation annotation. Its expression is higher
+      in the positive fraction in each donor. This is weak evidence for activation as a feature of the
+      signature because the experiment compares two previously activated populations.
+  - term:
+      id: GO:0019863
+      label: IgE binding
+    aspect: molecular_function
+    category: marker_driven_plausible
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    evidence:
+      - reference: PMID:33150420
+        reference_title: Plasmablasts derive from CD23- activated B cells after the extinction of IL-4/STAT6
+          signaling and IRF4 induction.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          The study sorted cells by surface CD23, encoded by FCER2. The assay establishes the
+          presence of the receptor in the positive fraction. It did not measure IgE binding.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.01561509
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 61
+      target_size: 5
+      overlap_genes: [FCER2]
+    curator_note: >-
+      FCER2 encodes the low-affinity IgE receptor and is the only released carrier. Sorting on its
+      product explains the presence of this molecular function in the signature. The data provide
+      no evidence of ligand engagement.
 published_analyses:
   - reference: PMID:33150420
     reference_title: Plasmablasts derive from CD23- activated B cells after the extinction of IL-4/STAT6 signaling
@@ -93,8 +134,7 @@ published_analyses:
       The Fisher statistics use 61 of 72 released genes with GOA background entries. The benchmark
       query contains the same genes.
     summary: >-
-      Pignarre et al. compared sorted human B cell populations from three donors. The authors contributed
-      the transcripts enriched in post-activated CD23-positive cells. In GSE136988, 69 of the 72 released
-      input symbols occur under their exact names in the normalized count matrix. For 66 of those 69, CD23-positive
-      counts exceed CD23-negative counts in every donor. Three transcripts have the opposite or mixed pattern.
+      Cells retaining CD23 maintained interleukin-4 signaling. The CD23-negative population
+      contained plasmablast precursors. The contributed UP signature describes the positive
+      fraction of this post-activation comparison.
     data_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE136988
