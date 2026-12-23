@@ -1,0 +1,125 @@
+gene_set_id: LIT:JACK_2026_CBS_ABNEG_CSF_CORE37_UP
+gene_set_name: JACK_2026_CBS_ABNEG_CSF_CORE37_UP
+collection: LIT:DISEASE_ACTIVITY
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 37
+description: >-
+  CSF proteins higher in beta-amyloid-negative corticobasal syndrome (CBS)
+  than in each of Parkinson's disease, multiple system atrophy and
+  progressive supranuclear palsy (age- and sex-adjusted, BH q below 0.05 in
+  all three comparisons), from the NULISA CNS panel study by Jack and
+  colleagues (Mol Neurodegener 2026, PMID:43194140,
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC13875832/). The aim is a
+  CBS-specific CSF signature among the parkinsonian syndromes.
+  MEMBERSHIP: rebuilt from Supplementary Material 2 (age_sex models); it
+  reproduces the paper's 37-protein core exactly.
+  DESIGN AND BACKGROUND: the enrichment was done well, with the 108
+  measured panel proteins as background. The problem is the assay plates.
+  Thirteen of 20 CBS patients were run on plate 1, against none of the 19
+  PD patients and 2 of 26 PSP patients. In the same supplement, adding
+  plate to the models takes the CBS-versus-PD, -MSA and -PSP differences
+  from 58, 47 and 95 proteins to 0, 0 and 1, and the median coefficient
+  from about +0.7 to about 0. The authors report this as a sensitivity
+  analysis but keep the core set, its pathways and its AUCs in the
+  abstract. With diagnosis and plate this tangled, the data cannot say
+  which one the 37 proteins track.
+  INTERPRETATION: a benchmark case for a confounded contrast with a
+  correct background. Against the genome, vasculature development looks
+  17-fold enriched; against the panel it is 2-fold, carried by 10 of the 14
+  panel proteins with that term.
+contexts:
+- term:
+    id: UBERON:0001359
+    label: cerebrospinal fluid
+  context_type: anatomical_structure
+  role_note: NULISAseq CNS Disease panel, 127 targets (108 retained), lumbar CSF.
+- term:
+    id: MONDO:0022308
+    label: corticobasal degeneration disorder
+  context_type: disease
+  role_note: Clinical corticobasal syndrome with negative amyloid biomarkers, 20 patients, compared with PD, MSA and PSP.
+associations:
+- term:
+    id: GO:0001944
+    label: vasculature development
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: supporting_process
+  confidence: low
+  specificity: broadly_expressed
+  recovery_status: annotation_supported
+  curator_note: >-
+    The authors' ORA term (with tube morphogenesis and circulatory system
+    development). Ten carriers in current GOA (VEGFA, VEGFD, PGF, TEK,
+    IGFBP7, SLIT2, FOLR1, CCL2, CXCL8, IL18): 2.1-fold over the panel (p
+    about 3e-3), 17-fold over the genome. Plate imbalance makes even the
+    panel figure unsafe.
+  evidence:
+  - reference: PMID:43194140
+    reference_title: High-plex CSF proteomics highlights vascular and immune alterations in β-amyloid-negative corticobasal syndrome
+    supports: SUPPORT
+    evidence_source: HUMAN_CLINICAL
+    snippet: Panel-aware ORA identified four terms with FDR < 0.05 among the ten displayed, including tube morphogenesis, vasculature development and circulatory system development
+    explanation: The authors' ORA of the 37-protein core.
+- term:
+    id: GO:0035239
+    label: tube morphogenesis
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: nonspecific
+  confidence: low
+  specificity: broadly_expressed
+  recovery_status: annotation_supported
+  artifact_cause: overly_general_term
+  curator_note: >-
+    The same ten carriers as vasculature development; the panel's growth
+    factors carry both.
+- term:
+    id: GO:0006954
+    label: inflammatory response
+  seed_source: curator_added
+  aspect: biological_process
+  category: nonspecific
+  confidence: medium
+  specificity: broadly_expressed
+  recovery_status: annotation_supported
+  artifact_cause: screen_or_assay_artifact
+  curator_note: >-
+    Fourteen carriers, 1.4-fold over the panel (p about 0.05), 19-fold over
+    the genome. The panel was built from inflammatory and neurodegeneration
+    markers, so this term is near the panel's own makeup.
+published_analyses:
+- reference: PMID:43194140
+  reference_title: High-plex CSF proteomics highlights vascular and immune alterations in β-amyloid-negative corticobasal syndrome
+  analysis_role: original
+  method: >-
+    Over-representation of MSigDB GO, Reactome, WikiPathways and KEGG
+    pathways for the 37 core proteins, hypergeometric test against the 108
+    measured targets, BH correction within each library; plus panel-aware
+    preranked GSEA per comparison.
+  membership_size: 37
+  correction: FDR
+  significance_threshold: 0.05
+  data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13875832/
+  summary: >-
+    Supplementary Fig. S5: tube morphogenesis, vasculature development and
+    circulatory system development among four terms at FDR below 0.05;
+    GSEA vascular development and inflammatory signaling, clearest against
+    MSA.
+  snippet: A core set of 37 proteins remained significant after correction for multiple testing in all three age- and sex-adjusted comparisons with the other patient groups
+  reported_terms:
+  - reported_label: vasculature development
+    term:
+      id: GO:0001944
+      label: vasculature development
+    significant: true
+    authors_stance: highlighted
+  - reported_label: tube morphogenesis
+    term:
+      id: GO:0035239
+      label: tube morphogenesis
+    significant: true
+    authors_stance: reported

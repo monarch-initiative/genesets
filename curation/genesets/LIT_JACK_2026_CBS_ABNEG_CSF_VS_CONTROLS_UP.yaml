@@ -1,0 +1,93 @@
+gene_set_id: LIT:JACK_2026_CBS_ABNEG_CSF_VS_CONTROLS_UP
+gene_set_name: JACK_2026_CBS_ABNEG_CSF_VS_CONTROLS_UP
+collection: LIT:DISEASE_ACTIVITY
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 56
+description: >-
+  CSF proteins higher in beta-amyloid-negative corticobasal syndrome than in
+  controls (age- and sex-adjusted, BH q below 0.05), from the NULISA CNS
+  panel study by Jack and colleagues (Mol Neurodegener 2026,
+  PMID:43194140, https://pmc.ncbi.nlm.nih.gov/articles/PMC13875832/).
+  MEMBERSHIP: Supplementary Material 2, comparator Controls, age_sex
+  model: 59 targets, all increased; the three phospho-tau assays are left
+  out, giving 56 genes.
+  DESIGN AND BACKGROUND: CBS and controls sit mostly on the same plate, so
+  this contrast survives plate adjustment (73 targets). But controls were
+  chosen for low NfL and GFAP and came from a different recruitment site,
+  which the authors note cannot be separated. 100 of the 108 targets are
+  higher in CBS (median coefficient +0.85), so the list is half the panel
+  and reads as a general rise in CSF protein levels rather than a pathway.
+  INTERPRETATION: inflammatory response is the one term that holds against
+  the panel, and then only at 1.3-fold. The neurofilament and glial markers
+  (NEFL, NEFH, GFAP) here are expected given how the controls were chosen.
+contexts:
+- term:
+    id: UBERON:0001359
+    label: cerebrospinal fluid
+  context_type: anatomical_structure
+  role_note: NULISAseq CNS Disease panel, 127 targets (108 retained), lumbar CSF.
+- term:
+    id: MONDO:0022308
+    label: corticobasal degeneration disorder
+  context_type: disease
+  role_note: Clinical corticobasal syndrome with negative amyloid biomarkers, 20 patients, against 22 controls.
+associations:
+- term:
+    id: GO:0006954
+    label: inflammatory response
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: supporting_process
+  confidence: low
+  specificity: broadly_expressed
+  recovery_status: annotation_supported
+  curator_note: >-
+    The authors' theme for this contrast (interleukin 10 signaling in
+    GSEA). Twenty-one carriers, mostly chemokines (CCL2, CCL3, CCL4, CCL11,
+    CCL13, CCL22, CCL26, CXCL1, CXCL8, CXCL10), 1.3-fold over the panel (p
+    about 0.02) and 19-fold over the genome.
+  evidence:
+  - reference: PMID:43194140
+    reference_title: High-plex CSF proteomics highlights vascular and immune alterations in β-amyloid-negative corticobasal syndrome
+    supports: SUPPORT
+    evidence_source: HUMAN_CLINICAL
+    snippet: Plate adjustment attenuated the focused associations and substantially reduced CBS-versus-patient DAP counts
+    explanation: The authors' own caveat, which applies to the patient comparisons and much less to this one.
+- term:
+    id: GO:0001944
+    label: vasculature development
+  seed_source: curator_added
+  aspect: biological_process
+  category: nonspecific
+  confidence: low
+  specificity: broadly_expressed
+  recovery_status: annotation_supported
+  artifact_cause: screen_or_assay_artifact
+  curator_note: >-
+    Ten carriers, 1.3-fold over the panel (p about 0.14): not enriched
+    once the panel is the background, though 11-fold over the genome.
+published_analyses:
+- reference: PMID:43194140
+  reference_title: High-plex CSF proteomics highlights vascular and immune alterations in β-amyloid-negative corticobasal syndrome
+  analysis_role: original
+  method: >-
+    Panel-aware preranked GSEA on covariate-adjusted t-statistics, MSigDB
+    GO, Reactome, WikiPathways and KEGG sets with 6 to 60 panel members,
+    10,000 permutations.
+  membership_size: 59
+  membership_note: 59 targets; this file drops the three phospho-tau assays.
+  correction: FDR
+  data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13875832/
+  summary: >-
+    Inflammatory pathways including IL-10 associated signaling enriched in
+    CBS against controls.
+  reported_terms:
+  - reported_label: inflammatory response
+    term:
+      id: GO:0006954
+      label: inflammatory response
+    significant: true
+    authors_stance: highlighted
