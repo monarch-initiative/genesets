@@ -1,0 +1,151 @@
+gene_set_id: LIT:DICTY_STALK_CELL
+gene_set_name: DICTY_STALK_CELL
+collection: LIT:DISEASE_ACTIVITY
+taxon:
+  id: NCBITaxon:44689
+  label: Dictyostelium discoideum
+direction: UP
+series: SERIES:DICTY_CELL_TYPE
+series_role: stalk
+n_genes: 751
+description: >-
+  Genes enriched in mature STALK cells of the Dictyostelium discoideum fruiting body
+  (Kin, Forbes, Cassidy and Schaap 2018, PMID:30348074, Additional file 5, "Stalk"
+  k-means sheet). Stalk cells are the altruistic somatic cell type: they vacuolate,
+  build a cellulose tube around themselves and die, lifting the spore mass clear of
+  the substratum. The biology this set should show is therefore cell-wall
+  construction and the autophagic death programme. MEMBERSHIP CAPTURE: the 751
+  Gene_ID rows of the "Stalk" sheet, resolved to dictyBase GAF symbols by Gene Name,
+  then DDB_G id, then synonym: 481 by name, 18 by id, 1 by synonym, giving 500
+  distinct annotated symbols; 251 rows resolve to nothing in the GAF. This is the
+  one set of the series whose expected biology is both annotated and recovered, so
+  it is the series' positive control.
+  SEED_SOURCE SEMANTICS: `enrichment_recovered` means genesets-rs (Fisher,
+  Bonferroni < 0.05 over all four sets x GO terms, dictyBase GAF, GO
+  releases/2026-07-26) recovered the term for this membership; `curator_added`
+  means it did not.
+published_analyses:
+  - reference: PMID:30348074
+    reference_title: >-
+      Cell-type specific RNA-Seq reveals novel roles and regulatory programs for
+      terminally differentiated Dictyostelium cells.
+    analysis_role: original
+    tool: topGO
+    method: >-
+      Over-representation of GO terms in the stalk-enriched gene list against all
+      annotated genes (Additional file 3, "st_BP"/"st_MF"/"st_CC" sheets).
+    annotation_source: dictyBase GO annotations
+    correction: none (raw topGO p-value)
+    membership_size: 751
+    membership_note: The same stalk-enriched list this interpretation captures.
+    summary: >-
+      The authors report extracellular matrix organization and autophagy for stalk.
+      The matrix arm survives Bonferroni correction on this membership; the autophagy
+      arm does not, which is where their uncorrected p-values and a corrected run
+      part company.
+    reported_terms:
+      - reported_id: GO:0030198
+        reported_label: extracellular matrix organization
+        term:
+          id: GO:0030198
+          label: extracellular matrix organization
+        p_value: 1.9e-14
+        significant: true
+        authors_stance: highlighted
+        note: 19 of 35 annotated background genes.
+      - reported_id: GO:0016236
+        reported_label: macroautophagy
+        p_value: 0.00024
+        significant: true
+        authors_stance: reported
+        note: >-
+          Significant only without multiple-testing correction; 8 of 28 annotated
+          background genes.
+associations:
+  - term:
+      id: GO:0030198
+      label: extracellular matrix organization
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: cell_type_specific
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:30348074
+        reference_title: >-
+          Cell-type specific RNA-Seq reveals novel roles and regulatory programs for
+          terminally differentiated Dictyostelium cells.
+        supports: SUPPORT
+        evidence_source: MODEL_ORGANISM
+        snippet: cell wall synthesis related transcripts in stalk cells
+        explanation: >-
+          The defining paper names cell-wall synthesis as the stalk signature. This
+          supports the stalk programme as a whole rather than this exact term: the
+          authors' own phrase is "cell wall synthesis", and the stalk sheath is the
+          extracellular matrix this term covers in dictyBase. Supportive, not
+          term-specific.
+    curator_note: >-
+      17 of 40 annotated genes, nominal p ~3e-11, Bonferroni ~8e-7. Building the
+      cellulose stalk tube is the defining act of a stalk cell, so this is
+      confirmatory, not an insight. Carriers include the ecm genes named for this
+      role (ecmF, ecmL) and psvA.
+  - term:
+      id: GO:0030248
+      label: cellulose binding
+    aspect: molecular_function
+    category: core_component
+    confidence: high
+    specificity: cell_type_specific
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    insight: mechanistic
+    curator_note: >-
+      10 of 24 annotated genes, nominal p ~5e-7, Bonferroni ~1e-2 (polysaccharide
+      binding, its parent, is stronger still at 19 of 48). Filed as core_component
+      for want of a core-function category. Marked mechanistic because it is more
+      specific than "cell wall": it names cellulose as the polymer the stalk sheath
+      is built from and identifies the proteins that bind it, which is what
+      distinguishes a Dictyostelium stalk from any other supporting structure.
+      Carriers are ecmF, ecmL, psvA, cotA and six unnamed DDB_G models
+      (DDB_G0270288, DDB_G0270290, DDB_G0270292, DDB_G0270294, DDB_G0281233,
+      DDB_G0284303). cotA is a spore-coat gene that this k-means classification
+      places in the stalk cluster, not the spore one.
+  - term:
+      id: GO:0006914
+      label: autophagy
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: cell_type_specific
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: mechanistic
+    curator_note: >-
+      Stalk cells die by an autophagic programme, so this is core biology, and the
+      membership carries it: 11 of 500 members are annotated (atg9, atg12, atg18,
+      tipD, vps13E, wdr45l and five unnamed DDB_G models), against a 73-gene term.
+      It is NOT recovered under Bonferroni correction, although the authors report
+      macroautophagy and autophagosome assembly from their uncorrected run. Marked
+      mechanistic because autophagic cell death is the specific route by which a
+      stalk cell dies rather than a generic death term; recorded as
+      annotation_supported because the carriers are annotated and the miss is a
+      power and threshold effect, not a gap in GO.
+  - term:
+      id: GO:0030244
+      label: cellulose biosynthetic process
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: cell_type_specific
+    seed_source: curator_added
+    recovery_status: membership_gap
+    insight: confirmatory
+    curator_note: >-
+      Making cellulose is the stalk's defining synthetic act, and dictyBase annotates
+      only three genes to it. None is in this membership: the cellulose synthase dcsA
+      is absent from all four sheets of Additional file 5. The set contains the
+      proteins that bind and organise the finished wall, not the enzyme that makes
+      it. A membership gap, and the clearest example in this series of a set whose
+      named biology its own membership does not carry.
