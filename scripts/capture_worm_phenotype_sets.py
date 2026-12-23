@@ -209,6 +209,31 @@ def read_go_annotations(path: str):
     return annotated, refs, codes
 
 
+def baseline(members, refs) -> tuple[int, int]:
+    """Shared-paper rate over ALL paper-citing GO annotations of the scored members.
+
+    THE CONTROL THE PER-TERM MEASURE LACKED. A shared-paper percentage means nothing
+    on its own: a gene studied in a single paper shares that paper with whatever GO
+    annotation it has, whichever term, so the expected rate is not 0%. Earlier
+    versions of this analysis read 78-82% as "an echo of the same curators" and 7% as
+    evidence of "a different curation act" with no idea what an uninformative term
+    would score on the same membership.
+
+    Returns (members with any paper-citing annotation, those sharing a paper with
+    their own phenotype record on ANY term). A per-term figure is only interesting
+    insofar as it departs from this.
+    """
+    testable = shared = 0
+    for gene, phenotype_papers in members.items():
+        cited = refs.get(gene, {})
+        if not cited:
+            continue
+        testable += 1
+        if phenotype_papers & set().union(*cited.values()):
+            shared += 1
+    return testable, shared
+
+
 def circularity(members, term, anc, annotated, refs, codes):
     """closure carriers, testable members, those sharing a WBPaper, evidence codes.
 
@@ -281,9 +306,18 @@ def main() -> int:
             f"{name}: {len(genes)} genes -> {len(kept)} in GAF ({len(dropped)} not), "
             f"{len(papers)} papers", file=sys.stderr,
         )
-        # Measured on `scored`, the GAF-resolved membership the enrichment sees, so
-        # the closure count here is the enrichment's own carrier count for the term.
+        # Measured on `scored`, the GAF-resolved membership the enrichment sees.
+        # The closure count here is close to, but not identical with, the
+        # enrichment's own carrier count: the enrichment reads the GO Consortium GAF
+        # and this reads WormBase's own file, which differ by a few genes per term
+        # (the per-term diagnostic below names them).
         scored = {g: papers for g, papers in genes.items() if g in symbols}
+        base_testable, base_shared = baseline(scored, refs)
+        if base_testable:
+            print(f"    BASELINE over any term: {base_shared} of {base_testable} "
+                  f"paper-citing members share a paper with their own phenotype "
+                  f"record ({100 * base_shared / base_testable:.0f}%). A per-term "
+                  f"figure is only meaningful against this.", file=sys.stderr)
         for term in MEASURED_TERMS[pid]:
             closure, testable, shared, ev = circularity(
                 scored, term, anc, annotated, refs, codes)
@@ -308,7 +342,7 @@ def main() -> int:
             # which carriers does WormBase's file see that the Consortium GAF
             # does not, and vice versa?
             cons = {g for g in scored
-                    if any(term in anc[t] for t in consortium.get(g, ()))}
+                    if any(term in anc.get(t, ()) for t in consortium.get(g, ()))}
             only_wb = sorted(set(closure) - cons)
             only_cons = sorted(cons - set(closure))
             if only_wb or only_cons:

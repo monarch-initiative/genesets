@@ -38,6 +38,13 @@ description: >-
   phenotype curator wrote them and the result cannot be circular with WormBase
   phenotype curation. For the same reason it is not independently corroborated by
   worm experiment either — it rests on orthology-based inference.
+  BASELINE, added because a shared-paper percentage means nothing on its own: a gene
+  studied in one paper shares that paper with whatever GO annotation it carries,
+  whichever term, so the expected rate is NOT zero. The control is the shared-paper
+  rate over every paper-citing GO annotation of this set's scored members,
+  regardless of term, and the script prints it per set. For this set it is 12 of 74
+  paper-citing members, 16% — the lowest in the batch.
+  A per-term figure is only informative insofar as it DEPARTS from that.
   All circularity figures in this file are measured on the SCORED membership
   against WormBase's own gene_association.WS298.wb.gz, with "testable" meaning
   the carrier's annotation cites a paper at all; see
@@ -59,13 +66,18 @@ associations:
     insight: mechanistic
     curator_note: >-
       The finding of this set: 21 of 30 annotated genes, nominal p ~2e-37 — a term
-      almost entirely contained in the membership. Carriers are the small-subunit
-      proteins rps-2, rps-10, rps-11, rps-13, rps-14, rps-15, rps-16, rps-17,
-      rps-19, rps-21, rps-23, rps-24, rps-26 and T07A9.14. Mechanistic and
-      non-obvious: nothing about "survives infection better" suggests the ribosome.
-      Translational attenuation on infection is a known route to enhanced survival,
-      and the striking detail is that it is the SMALL subunit specifically (21 of 30)
-      rather than the ribosome as a whole (23 of 172).
+      almost entirely contained in the membership. ALL 21 carriers, listed in full
+      because an earlier version gave 14 of them and read as complete: rps-2,
+      rps-3A, rps-5, rps-7, rps-8, rps-9, rps-10, rps-11, rps-13, rps-14, rps-15,
+      rps-16, rps-17, rps-19, rps-21, rps-23, rps-24, rps-26, rps-27, rps-29 and
+      T07A9.14. Mechanistic and non-obvious: nothing about "survives infection
+      better" suggests the ribosome. Translational attenuation on infection is
+      reported as a route to enhanced survival in the worm literature, though no
+      reference is cited here and the claim is offered as context rather than as
+      evidence this curation rests on. The striking detail is that it is the SMALL
+      subunit specifically (GO:0022627, 21 of 30) rather than the ribosome as a
+      whole (GO:0005840, 23 of 172) — the comparator term is named because the
+      small-versus-large contrast depends on it.
   - term:
       id: GO:0006412
       label: translation
@@ -82,7 +94,9 @@ associations:
       translation is both a longevity and an infection-survival route — but NOT
       "independently", a word an earlier version of this note used and which is
       withdrawn. The overlap is measured: 32 of this set's 107 members are also in
-      WORM_EXTENDED_LIFE_SPAN, 13 of them ribosomal-protein genes (rps-5, rps-8,
+      WORM_EXTENDED_LIFE_SPAN, 13 of them ribosomal-protein genes — defined by
+      annotation to GO:0005840 ribosome, not by name prefix, though for this overlap
+      the two definitions give the same 13 genes (rps-5, rps-8,
       rps-10, rps-11, rps-14, rps-15, rps-16, rps-21, rps-23, rps-26, rps-27, rps-29
       among them). Nearly a third of this membership is shared, so the convergence is
       substantially the same genes recovered twice, not two independent arrivals at

@@ -24,6 +24,15 @@ description: >-
   measured on the SCORED membership (the GAF-resolved subset) against WormBase's own
   gene_association.WS298.wb.gz, which is the only file carrying both WBPaper and PMID
   references. The enrichment counts come from the GO Consortium wb.gaf.gz. The two
+  BASELINE, added because a shared-paper percentage means nothing on its own: a gene
+  studied in one paper shares that paper with whatever GO annotation it carries,
+  whichever term, so the expected rate is NOT zero. The control is the shared-paper
+  rate over every paper-citing GO annotation of this set's scored members,
+  regardless of term, and the script prints it per set. For this set it is 96 of 398
+  paper-citing members, 24%.
+  A per-term figure is only informative insofar as it DEPARTS from that, and
+  earlier versions of these notes interpreted the raw percentages without any such
+  reference point.
   files differ slightly in coverage, so a closure-carrier count here can exceed the
   enrichment's carrier count for the same term by a few genes. That gap is DIAGNOSED
   rather than asserted: the script prints, per term, which carriers each file sees
@@ -74,10 +83,13 @@ associations:
     insight: confirmatory
     curator_note: >-
       145 of 1,145 annotated genes, nominal p ~1e-34, with 25% shared-paper overlap
-      (30 of 121 testable members, 20% of all 148 closure carriers) — low for a term
-      this close to the phenotype, though not the batch minimum: regulation of dauer
-      larval development is 7% and the UPR set's ER membrane is 20% of testable and
-      9% of all carriers. An earlier version claimed the minimum outright, and a
+      (30 of 121 testable members, 20% of all 148 closure carriers). AGAINST THE
+      BASELINE this is the finding that changed: this set's control rate is 24%, so
+      at 25% the term sits essentially ON baseline (+1 point). It is not "low for a
+      term this close to the phenotype", as earlier versions said — it is
+      unremarkable, indistinguishable from what any paper-citing annotation of these
+      members scores. The comparison those versions drew with the batch minimum was
+      beside the point. An earlier version claimed the minimum outright, and a
       reflow of that correction left a sentence fragment here asserting that
       stress-response annotation comes "from many assays rather than from lifespan
       papers" — unmeasured (the script reports shared papers and evidence codes, not

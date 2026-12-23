@@ -33,6 +33,13 @@ description: >-
   CONTROL: a set where GO enrichment recovers the selection criterion and almost
   nothing else. The one exception is the MAPK cascade result below, which is the
   only mechanistic claim this set supports.
+  BASELINE, added because a shared-paper percentage means nothing on its own: a gene
+  studied in one paper shares that paper with whatever GO annotation it carries,
+  whichever term, so the expected rate is NOT zero. The control is the shared-paper
+  rate over every paper-citing GO annotation of this set's scored members,
+  regardless of term, and the script prints it per set. For this set it is 68 of 129
+  paper-citing members, 53% — the second highest in the batch.
+  A per-term figure is only informative insofar as it DEPARTS from that.
   All circularity figures in this file are measured on the SCORED membership
   against WormBase's own gene_association.WS298.wb.gz, with "testable" meaning
   the carrier's annotation cites a paper at all; see
@@ -58,7 +65,10 @@ associations:
       p ~2e-97, and at 78% shared-paper overlap (60 of 77 testable members; 77% of
       all 78 closure carriers) the FOURTH most circular term in the batch, behind
       the two moulting terms (82% and 80%) and this set's own Gram-negative child
-      (79%). Successive versions of this note said second and then third, both times
+      (79%). Against this set's own 53% baseline it is +25 points, so the overlap is
+      genuinely elevated and not merely what any annotation of this membership
+      scores — though the margin is much smaller than the raw 78% implies. Successive
+      versions of this note said second and then third, both times
       because the batch ranking they were checked against was missing a term; the
       ranking in LIT_WORM_MOLT_DEFECT.yaml is now complete. (The SET is still second
       to moulting; it is this individual TERM that is fourth.) An earlier version filed
@@ -115,7 +125,10 @@ associations:
       and the JNK cascades, so assigning them to one arm, as an earlier version of
       this note did for mek-1 and mlk-1, is not something GO supports. The specific
       claim is made by GO:0038066 below, which is the
-      term the argument was always about. Circularity 6 of 12 testable (50%), 46% of
+      term the argument was always about. Circularity 6 of 12 testable (50%) is ON
+      this set's 53% baseline — 3 points below it — so earlier versions that quoted
+      the 50% as a circularity finding were reading noise; the term's real weakness
+      is its breadth across MAPK arms. For the record it is 46% of
       all 13 carriers.
   - term:
       id: GO:0038066
