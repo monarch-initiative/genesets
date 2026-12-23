@@ -1,0 +1,133 @@
+gene_set_id: LIT:WORM_MOLT_DEFECT
+gene_set_name: WORM_MOLT_DEFECT
+collection: LIT:GENETIC
+taxon:
+  id: NCBITaxon:6239
+  label: Caenorhabditis elegans
+direction: UP
+n_genes: 273
+description: >-
+  Genes whose perturbation WormBase curates as causing a MOLT DEFECT
+  (WBPhenotype:0000638), aggregated from the WS298 phenotype_association file over
+  52 primary papers. Moulting is the nematode-specific process of building and
+  shedding a collagenous cuticle four times during larval development.
+  MEMBERSHIP CAPTURE: the 273 distinct gene public names annotated without a NOT
+  qualifier, of which 222 are GO Consortium worm GAF symbols and form the scored
+  membership; 51 resolve to no GAF symbol.
+  CIRCULARITY TEST. A phenotype set drawn from a model-organism database can be
+  partly circular with that database's own GO annotations: the same curator reading
+  the same paper may have written both. Each measured term is reported three ways.
+  (1) The raw share of testable members whose GO annotation cites a WBPaper also
+  cited by their phenotype record. (2) That share's mid-rank percentile among all GO
+  terms with at least 10 testable carriers in this set, EXCLUDING the term's own
+  ancestors and descendants, which would otherwise pad the comparison with
+  same-family terms written from the same papers. (3) An empirical p from a null
+  that resamples carrier sets of the same size matched, gene by gene, on how many
+  phenotype papers each gene has. (3) is the test that matters: a term enriched in a
+  phenotype set preferentially carries much-studied genes, and such a gene shares a
+  paper with almost any annotation it has, so a high percentile alone does not show
+  curator echo. Where the two disagree, the null governs. Terms with fewer than 10
+  testable carriers are labelled too thin and are not interpreted.
+  CIRCULARITY CAVEAT, and this set holds the batch's highest raw rate: of the 44
+  testable members carrying both this phenotype and a GO:0018996 annotation, 36 (82%)
+  share at least one identical WBPaper between the phenotype record and the GO
+  annotation (80% of all 45 closure carriers). That is the 90th percentile of 122
+  lineage-excluded control terms (median 10%), with a paper-count-matched null p of
+  0.000. The percentile is lower than the raw rate suggests because this set's
+  control distribution reaches 100%, and the terms above the moulting pair are a
+  DIFFERENT heavily inter-cited literature rather than moulting neighbours: sensory
+  organ development (13/13), nematode male tail mating organ morphogenesis (13/13),
+  male genitalia morphogenesis (13/14) and their relatives, i.e. the worm male-tail
+  papers. The null is what settles it — the moulting overlap exceeds what these
+  genes' own paper counts explain, so it is genuine curator echo. The full
+  batch ranking, for reference, covering every measured term, is moulting GO:0018996
+  82% > moulting cycle
+  GO:0042303 80% > Gram-negative defence 79% > defence response to bacterium 78% >
+  shortened life span 59% > Gram-positive defence 54% > MAPK cascade 50% > extended
+  life span 42% = endocytosis 42% > dauer 39% > UPR 33% > response to stress 25% >
+  ER membrane 20% > regulation of dauer larval development 7%. Terms too thin to
+  quote are excluded from the ranking, with ids so each maps to MEASURED_TERMS in
+  the capture script: translation GO:0006412 (6 testable), p38MAPK cascade
+  GO:0038066 (6), insulin receptor signaling pathway GO:0008286 (5), transforming
+  growth factor beta receptor signaling pathway GO:0007179 (4), JNK cascade GO:0007254
+  (3), and the two vacuous resistance terms (GO:0022627, GO:0006412) at 0. Every
+  percentage in the ranking is shared/TESTABLE; where a note also quotes
+  shared/all-carriers the two are given side by side, and they diverge most for
+  terms fed largely by projected annotations (endocytosis is 42% of testable but 17%
+  of all carriers). The moulting term is, for this set, very nearly a re-encoding of
+  the phenotype records themselves. The endocytosis result below is not exempt
+  either: 5 of its 12 testable members (42%) share a paper, the 81st percentile with
+  a null p of 0.018, so it too carries some echo of the same papers — though only 17%
+  of all 29 closure carriers, since most endocytosis annotation here is IBA.
+  All circularity figures in this file are measured on the SCORED membership
+  against WormBase's own gene_association.WS298.wb.gz, with "testable" meaning
+  the carrier's annotation cites a paper at all; see
+  LIT_WORM_EXTENDED_LIFE_SPAN.yaml for the full method note.
+  SEED_SOURCE SEMANTICS: `enrichment_recovered` means genesets-rs (Fisher,
+  Bonferroni < 0.05 over all ten worm phenotype sets x GO terms, GO Consortium
+  wb.gaf.gz, GO releases/2026-07-26) recovered the term for this membership;
+  `curator_added` means it did not.
+associations:
+  - term:
+      id: GO:0006897
+      label: endocytosis
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: ubiquitous
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    insight: mechanistic
+    curator_note: >-
+      The informative result for this set: 27 of 135 annotated genes, nominal
+      p ~1e-20, with cytoplasmic vesicle membrane (34 of 235) alongside it.
+      THIS IS LARGELY A ONE-FAMILY RESULT. Seventeen of the 27 carriers are
+      patched-related paralogs — ptr-1,
+      ptr-2, ptr-3, ptr-4, ptr-5, ptr-6, ptr-8, ptr-10, ptr-12, ptr-13, ptr-14,
+      ptr-16, ptr-18, ptr-20, ptr-21, ptr-22, ptr-23 — and Fisher's exact test
+      treats them as 17 independent observations when they are one expanded family.
+      The remaining 10 are core endocytic machinery: dyn-1, rab-5, rab-7, rme-8,
+      hgrs-1, vps-45, sand-1, dpy-23, csnk-1 and dnj-25. MEASURED rather than left to
+      the reader: removing the ptr family from the membership, the term and the
+      population leaves 10 of 205 against 111 of 11,919, p ~2e-05 — which is NOMINAL
+      ONLY and does NOT clear this corpus's own gate. The eval applies Bonferroni over
+      93,780 term-set tests, so the threshold is p < 5.3e-07 and the family-removed
+      result adjusts to ~1.9, nowhere near significant. Stated plainly: the
+      mechanistic reading of this term rests on 10 canonical endocytic genes, NOT on
+      a result that would survive the enrichment gate once the ptr family is removed.
+      It is filed enrichment_recovered because the term as GO defines it, ptr
+      paralogs included, does clear the gate (1.15e-15 adjusted); the family-removed
+      figure is a robustness check showing the term is not purely a family artefact,
+      not a second significant finding.
+      Mechanistic, but narrowly: moulting is usually described as cuticle synthesis
+      and the enrichment instead points at membrane trafficking, which is genuinely
+      not entailed by the phenotype. The claim stops there. GO says these genes do
+      endocytosis; it does not say where or on what substrate, so no statement about
+      apical recycling or cuticle remodelling is supported by this evidence. Evidence
+      over the carriers is IBA:25, IMP:12, IEA:3 distinct genes, so the term is fed
+      mostly by projection, which is also why its 42% of 12 testable members falls to
+      17% over all 29 closure carriers. The 42% is the 81st percentile of 120
+      lineage-excluded control terms (median 10%) with a null p of 0.018: some
+      curator echo, less than the moulting pair's.
+  - term:
+      id: GO:0018996
+      label: molting cycle, collagen and cuticulin-based cuticle
+    aspect: biological_process
+    category: nonspecific
+    confidence: high
+    specificity: cell_type_specific
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    artifact_cause: screen_or_assay_artifact
+    insight: confirmatory
+    curator_note: >-
+      44 of 103 annotated genes, nominal p ~9e-50, and the clearest circularity in
+      the batch at 82% shared-paper overlap (36 of 44 testable members): the curators
+      who recorded "molt defect" for a gene also annotated it to the moulting cycle,
+      citing the same paper.
+      That is the 90th percentile of 122 lineage-excluded control terms (median 10%)
+      with a paper-count-matched null p of 0.000, so the overlap exceeds what these
+      genes' own paper counts explain. Nonspecific, with artifact_cause
+      screen_or_assay_artifact. Its parent, molting cycle (GO:0042303, 45 of 108),
+      measures the same: 36 of 45 testable members share a paper, 80%, also the 90th
+      percentile at p=0.000.

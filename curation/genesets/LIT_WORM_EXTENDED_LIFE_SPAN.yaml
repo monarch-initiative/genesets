@@ -1,0 +1,170 @@
+gene_set_id: LIT:WORM_EXTENDED_LIFE_SPAN
+gene_set_name: WORM_EXTENDED_LIFE_SPAN
+collection: LIT:GENETIC
+taxon:
+  id: NCBITaxon:6239
+  label: Caenorhabditis elegans
+direction: UP
+series: SERIES:WORM_LIFE_SPAN
+series_role: extended
+n_genes: 768
+description: >-
+  Genes whose perturbation WormBase curates as EXTENDING adult life span
+  (WBPhenotype:0000061), aggregated from the WS298 phenotype_association file over
+  224 primary papers and both perturbation types (RNAi and characterised alleles).
+  This is a curated aggregate, not one screen: it is every gene for which some
+  published experiment reported a long-lived animal. MEMBERSHIP CAPTURE: the 768
+  distinct gene public names annotated to the phenotype without a NOT qualifier, of
+  which 622 are present as gene symbols in the GO Consortium worm GAF and form the
+  scored membership; 146 resolve to no GAF symbol and so carry no GO annotation.
+  CIRCULARITY CAVEAT, which governs how the top term below is scored: a phenotype
+  set drawn from a model-organism database and scored against that same database's
+  GO annotations is partly circular, because the curators who recorded the phenotype
+  also recorded the GO annotation. Measured here: of the 85 scored members carrying
+  both this phenotype and a GO:0008340 annotation, 36 (42%) have at least one
+  identical WBPaper reference on both, and every one of the 85 is testable. For the
+  translation terms below the test is TOO THIN to say anything: only 6 of the 66
+  closure carriers of GO:0006412, and 1 of the 41 of GO:0044391, have a paper-citing
+  annotation at all, the rest being computational projections (GO:0006412 carriers
+  are IEA:60, IBA:42, ISS:7, IMP:3 distinct genes over the closure). No circularity estimate is
+  claimed for them in either direction.
+  HOW THE FIGURE IS COMPUTED, since two annotation sets are in play: circularity is
+  measured on the SCORED membership (the GAF-resolved subset) against WormBase's own
+  gene_association.WS298.wb.gz, which is the only file carrying both WBPaper and PMID
+  references. The enrichment counts come from the GO Consortium wb.gaf.gz. The two
+  CIRCULARITY TEST. A phenotype set drawn from a model-organism database can be
+  partly circular with that database's own GO annotations: the same curator reading
+  the same paper may have written both. Each measured term is reported three ways.
+  (1) The raw share of testable members whose GO annotation cites a WBPaper also
+  cited by their phenotype record. (2) That share's mid-rank percentile among all GO
+  terms with at least 10 testable carriers in this set, EXCLUDING the term's own
+  ancestors and descendants, which would otherwise pad the comparison with
+  same-family terms written from the same papers. (3) An empirical p from a null
+  that resamples carrier sets of the same size matched, gene by gene, on how many
+  phenotype papers each gene has. (3) is the test that matters: a term enriched in a
+  phenotype set preferentially carries much-studied genes, and such a gene shares a
+  paper with almost any annotation it has, so a high percentile alone does not show
+  curator echo. Where the two disagree, the null governs. Terms with fewer than 10
+  testable carriers are labelled too thin and are not interpreted.
+  COVERAGE NOTE: circularity needs WormBase's own gene_association.WS298.wb.gz, the
+  only file carrying WBPaper references, while the enrichment reads the GO Consortium
+  worm GAF. The two
+  files differ slightly in coverage, so a closure-carrier count here can exceed the
+  enrichment's carrier count for the same term by a few genes. That gap is DIAGNOSED
+  rather than asserted: the script prints, per term, which carriers each file sees
+  that the other does not. It is a handful of named genes with an extra WormBase
+  annotation — for GO:0008340 in this pole, aap-1, daf-15, gro-1, sca-1 and tph-1
+  (85 here against 80 in the enrichment); for GO:0042742 in the susceptibility set,
+  fmo-2, sca-1, skr-3, trf-1 and vab-9 against his-12 and hsp-16.1 the other way. At
+  that size it cannot move a percentage materially, and both counts are reported as
+  measured. All circularity figures are computed on the SCORED membership, the
+  GAF-resolved subset the enrichment itself sees, not on every gene WormBase
+  annotates to the phenotype.
+  WormBase's GAF carries exactly two reference forms: GO_REF (282,105 rows, the
+  computational projections, citing no paper) and WB_REF|PMID (30,092 rows, the
+  curated ones). There are NO PMID-only rows, so "testable" is every carrier whose
+  annotation cites a paper at all, and the ratio is NOT a lower bound on the share
+  among all carriers -- a GO_REF carrier cannot share a paper, so the all-carrier
+  share is lower. Both ratios are given where they differ.
+  SEED_SOURCE SEMANTICS: `enrichment_recovered` means genesets-rs (Fisher,
+  Bonferroni < 0.05 over all ten worm phenotype sets x GO terms, GO Consortium
+  wb.gaf.gz, GO releases/2026-07-26) recovered the term for this membership;
+  `curator_added` means it did not.
+associations:
+  - term:
+      id: GO:0006412
+      label: translation
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: ubiquitous
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    insight: mechanistic
+    curator_note: >-
+      The finding of this set, and the reason it is worth curating: 66 of 300
+      annotated genes, nominal p ~2e-24. Reducing translation extends life span in
+      every major model organism, and here it emerges from a membership defined only
+      by "lived longer", with no reference to ribosomes. Carriers are cytosolic and
+      mitochondrial ribosomal proteins and translation factors (rpl-10a, rpl-17,
+      eef-1A.1, eif-2beta, eif-3.F, abce-1, mrpl-12, mrpl-16, mrpl-47, mrps-5,
+      mrps-9, qars-1, rars-1). Mechanistic: translational attenuation is a specific,
+      non-obvious route to longevity, not a restatement of the phenotype. On
+      circularity the honest statement is that the test CANNOT SPEAK here: only 6 of
+      the 66 closure carriers have a paper-citing annotation to the term, below the
+      10-carrier floor, so the term is too thin to interpret in either direction. (Of
+      those 6, none cites a paper shared with its phenotype record — suggestive of
+      independence but not enough to claim it.) The evidence profile, counted as
+      distinct genes per code, is IEA:60, IBA:42, ISS:7 and only IMP:3 of the 66
+      carriers, so translation annotation on these genes is overwhelmingly
+      computational projection rather than worm experiment — which is itself the
+      reason so few carriers cite a paper at all.
+  - term:
+      id: GO:0044391
+      label: ribosomal subunit
+    aspect: cellular_component
+    category: core_component
+    confidence: high
+    specificity: ubiquitous
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    insight: mechanistic
+    curator_note: >-
+      42 of 141 annotated genes, nominal p ~4e-21, all through the closure rather
+      than direct annotation. The component counterpart of the translation signal
+      above; recorded separately because it is the structure whose loss produces the
+      phenotype.
+  - term:
+      id: GO:0008340
+      label: determination of adult lifespan
+    aspect: biological_process
+    category: nonspecific
+    confidence: high
+    specificity: ubiquitous
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    artifact_cause: screen_or_assay_artifact
+    insight: confirmatory
+    curator_note: >-
+      The strongest term for this set by far (80 of 227, nominal p ~7e-46) and the
+      least informative. It restates the selection criterion: a gene is in this set
+      because a lifespan assay changed lifespan, and GO:0008340 says the gene
+      participates in determining lifespan. Filed as nonspecific rather than
+      core_process for that reason, with artifact_cause screen_or_assay_artifact,
+      because the annotation traces to the same kind of assay that defined the
+      membership. The measurement behind that judgment: 36 of the 85 scored members
+      carrying both (42%) share an identical WBPaper between the phenotype record
+      and the GO annotation, every one of the 85 being testable. That is the 99th
+      percentile of 411 lineage-excluded control terms (median 4%), and the
+      paper-count-matched null gives p=0.000, so the overlap exceeds what the
+      carriers' own paper counts explain: this is curator echo, not just
+      much-studied genes. The carriers are
+      IMP:71, IGI:37, IEA:5, IBA:1, IDA:1 distinct genes of the 85 (a gene with two
+      codes counts under both, so the total exceeds the carrier count), i.e.
+      overwhelmingly worm experiment, which is exactly why the overlap is high. A
+      method that returns only this term has learned nothing about the biology; a
+      method that returns translation has.
+  - term:
+      id: GO:0006950
+      label: response to stress
+    aspect: biological_process
+    category: nonspecific
+    confidence: medium
+    specificity: ubiquitous
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    artifact_cause: overly_general_term
+    curator_note: >-
+      Recorded for the contrast with the shortened-life-span pole, where stress
+      response is a leading term. It is not significant for this membership even though
+      90 of its 622 members are annotated to it, which is
+      the honest asymmetry: long-lived mutants are enriched for the translation
+      machinery, short-lived ones for generic stress. NOTE ON THE ASYMMETRY, since
+      the same term is filed two ways within one series: here response to stress is
+      nonspecific with artifact_cause overly_general_term, while in the shortened
+      pole it is supporting_process with none. That is deliberate, not drift. In the
+      shortened pole stress resistance is genuinely upstream of the phenotype —
+      losing a stress-response gene plausibly shortens life — so the term carries
+      real if unsurprising biology there. In this pole it is a background term that
+      is significant because 1,145 worm genes carry it, with no comparable causal
+      story for longevity, so it is filed as the artifact it is.
