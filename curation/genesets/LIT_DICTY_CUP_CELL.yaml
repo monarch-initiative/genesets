@@ -1,0 +1,139 @@
+gene_set_id: LIT:DICTY_CUP_CELL
+gene_set_name: DICTY_CUP_CELL
+collection: LIT:DISEASE_ACTIVITY
+taxon:
+  id: NCBITaxon:44689
+  label: Dictyostelium discoideum
+direction: UP
+series: SERIES:DICTY_CELL_TYPE
+series_role: cup
+n_genes: 737
+description: >-
+  Genes enriched in mature CUP cells of the Dictyostelium discoideum fruiting body
+  (Kin, Forbes, Cassidy and Schaap 2018, PMID:30348074, Additional file 5, "Cup"
+  k-means sheet). Cup cells are an evolutionary novelty of Dictyostelid taxon group
+  4: the upper and lower cup support the spore mass on the stalk, and until this
+  paper their function and ancestry were unclear. The authors purified mature spore,
+  stalk and cup cells plus vegetative amoebae and ran RNA-Seq on each, so the four
+  sets of this series are the first transcriptomes of terminally differentiated
+  Dictyostelium cell types. MEMBERSHIP CAPTURE: the 737 Gene_ID rows of the "Cup"
+  sheet. For scoring against the dictyBase GAF each row was resolved to a GAF gene
+  symbol, preferring the sheet's Gene Name, then its DDB_G id, then a synonym: 495
+  by name, 21 by DDB_G id, 7 by synonym, giving 523 distinct annotated symbols; 214
+  rows resolve to nothing in the GAF. ANALYSIS CAVEAT: that unmapped fraction is not
+  random. The paper's headline cup-specific genes are a family of hssA-like genes,
+  and in this sheet they are unnamed DDB_G models (eight rows whose product
+  description mentions hssA, e.g. DDB_G0270176, DDB_G0292214) carrying no GO
+  annotation at all. The cup cell's most distinctive genes therefore contribute
+  nothing to enrichment, which is why a single GO term survives for this set. Note
+  also that the k-means clusters do not follow gene names: the spore-coat gene cotB
+  is in this cup cluster, and cotA and cotC in the stalk cluster (see
+  DICTY_SPORE_CELL). No Cell Ontology class exists for Dictyostelium cup, stalk or
+  spore cells, so these sets carry no `contexts` term.
+  SEED_SOURCE SEMANTICS: `enrichment_recovered` means genesets-rs (Fisher,
+  Bonferroni < 0.05 over all four sets x GO terms, dictyBase GAF, GO
+  releases/2026-07-26) recovered the term for this membership; `curator_added`
+  means it did not.
+published_analyses:
+  - reference: PMID:30348074
+    reference_title: >-
+      Cell-type specific RNA-Seq reveals novel roles and regulatory programs for
+      terminally differentiated Dictyostelium cells.
+    analysis_role: original
+    tool: topGO
+    method: >-
+      Over-representation of GO biological process, molecular function and cellular
+      component terms in the cup-enriched gene list against a background of all
+      annotated genes (Additional file 3, "cup_BP"/"cup_MF"/"cup_CC" sheets).
+    annotation_source: dictyBase GO annotations
+    correction: none (raw topGO p-value)
+    membership_size: 737
+    membership_note: >-
+      The same cup-enriched list this interpretation captures; the authors report
+      7,506 background genes and do not state how many of the 737 were feasible.
+    summary: >-
+      The authors report GTPase-mediated signalling as the unexpected signature of
+      cup cells. Their top biological-process term agrees with the only term this
+      membership recovers under Bonferroni correction, so the headline claim is
+      robust to correction even though the rest of their list is not.
+    reported_terms:
+      - reported_id: GO:0007264
+        reported_label: small GTPase mediated signal transduction
+        term:
+          id: GO:0007264
+          label: small GTPase-mediated signal transduction
+        p_value: 3.2e-10
+        significant: true
+        authors_stance: highlighted
+        note: 47 of 276 annotated background genes; enrichment score 2.67.
+      - reported_id: GO:0035556
+        reported_label: intracellular signal transduction
+        p_value: 1.5e-08
+        significant: true
+        authors_stance: reported
+associations:
+  - term:
+      id: GO:0007264
+      label: small GTPase-mediated signal transduction
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: cell_type_specific
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    insight: mechanistic
+    evidence:
+      - reference: PMID:30348074
+        reference_title: >-
+          Cell-type specific RNA-Seq reveals novel roles and regulatory programs for
+          terminally differentiated Dictyostelium cells.
+        supports: SUPPORT
+        evidence_source: MODEL_ORGANISM
+        snippet: the unexpected prominence of GTPase mediated signalling in cup cells
+        explanation: >-
+          The defining paper names GTPase signalling as the cup cell's distinguishing
+          enrichment, against its expectation that cup would resemble stalk.
+    curator_note: >-
+      The only term significant for this set: 24 of 128 annotated genes, nominal
+      p ~9e-7, Bonferroni ~3e-2. Carriers include small GTPases and their exchange
+      factors: cpras1, racE, gpaA, gpaB, gefC, gefD, gefE, gefM, docC, gacF, glkA,
+      phr, rabif and the unnamed models DDB_G0280143 and DDB_G0271806. Marked mechanistic with the generic-term caveat in
+      mind: "small GTPase-mediated signal transduction" is a broad class, and a broad
+      signalling term would normally be confirmatory. It is mechanistic here because
+      nothing about a purified cup-cell transcriptome entails it, the authors
+      expected cup to look like stalk (the two cluster together and share promoter
+      activity), and this term is what separates them. It is the paper's novel claim
+      about an evolutionarily novel cell type, not a restatement of how the set was
+      built.
+  - term:
+      id: GO:0030587
+      label: sorocarp development
+    aspect: biological_process
+    category: supporting_process
+    confidence: high
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      Cup cells exist only in the mature fruiting body, so the organism-level
+      developmental process is real for this set and well annotated (37 of 523
+      members, against a 581-gene term). It is not recovered, and should not be: the
+      term is so large in dictyBase that a cell-type signature cannot be enriched for
+      it. Confirmatory, since every set in this series is part of sorocarp
+      development by construction.
+  - term:
+      id: GO:0005576
+      label: extracellular region
+    aspect: cellular_component
+    category: marker_driven_plausible
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      Cup cells are embedded in, and secrete, the matrix that holds the spore mass,
+      so secreted proteins are expected. 37 of 523 members are annotated here, well
+      short of significance, and the signal is far weaker than in the stalk set,
+      where extracellular matrix is the dominant hit. Recorded as plausible rather
+      than core because this membership does not carry it.

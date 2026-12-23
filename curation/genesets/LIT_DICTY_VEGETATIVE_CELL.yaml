@@ -1,0 +1,118 @@
+gene_set_id: LIT:DICTY_VEGETATIVE_CELL
+gene_set_name: DICTY_VEGETATIVE_CELL
+collection: LIT:DISEASE_ACTIVITY
+taxon:
+  id: NCBITaxon:44689
+  label: Dictyostelium discoideum
+direction: UP
+series: SERIES:DICTY_CELL_TYPE
+series_role: vegetative
+n_genes: 1585
+description: >-
+  Genes enriched in growing VEGETATIVE amoebae of Dictyostelium discoideum, the
+  unicellular state the other three poles of this series differentiate away from
+  (Kin, Forbes, Cassidy and Schaap 2018, PMID:30348074, Additional file 5,
+  "Vegetative" k-means sheet). A vegetative amoeba grows and divides, hunts bacteria
+  by phagocytosis and is not part of a fruiting body, so this pole is expected to
+  resolve to growth and feeding rather than to any differentiation programme.
+  MEMBERSHIP CAPTURE: the 1,585 Gene ID rows of the "Vegetative" sheet, resolved to
+  dictyBase GAF symbols by Gene Name, then DDB_G id, then synonym: 1,244 by name, 43
+  by id, 22 by synonym, giving 1,309 distinct annotated symbols; 276 rows resolve to
+  nothing in the GAF. This is both the largest set of the series and the best
+  annotated, and it is the one whose enrichment is almost entirely housekeeping: 96
+  terms are significant, led by the ribosome.
+  SEED_SOURCE SEMANTICS: `enrichment_recovered` means genesets-rs (Fisher,
+  Bonferroni < 0.05 over all four sets x GO terms, dictyBase GAF, GO
+  releases/2026-07-26) recovered the term for this membership; `curator_added`
+  means it did not.
+published_analyses:
+  - reference: PMID:30348074
+    reference_title: >-
+      Cell-type specific RNA-Seq reveals novel roles and regulatory programs for
+      terminally differentiated Dictyostelium cells.
+    analysis_role: original
+    tool: topGO
+    method: >-
+      Over-representation of GO terms in the growth-enriched gene list against all
+      annotated genes (Additional file 3, "veg_BP"/"veg_MF"/"veg_CC" sheets, which
+      report the uncorrected "classic" statistic).
+    annotation_source: dictyBase GO annotations
+    correction: none (raw topGO p-value)
+    membership_size: 1582
+    membership_note: >-
+      The authors' KEGG sheet (Additional file 4) describes the growth-enriched set
+      as 1,582 genes; the k-means sheet this interpretation captures has 1,585 rows.
+    summary: >-
+      The authors treat the vegetative list mainly as a contrast for the three
+      differentiated types rather than as a finding in itself. A corrected run agrees
+      that its signal is translation and growth machinery.
+associations:
+  - term:
+      id: GO:0005840
+      label: ribosome
+    aspect: cellular_component
+    category: core_component
+    confidence: high
+    specificity: ubiquitous
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      The dominant signal of this set and of the whole series: 105 of 146 annotated
+      genes, nominal p ~4e-53. Growing amoebae invest in ribosome biogenesis, so this
+      is exactly what a growth-state signature should show. Confirmatory, and in a
+      cell-type signature it would be housekeeping noise; here the growth state is
+      the biology, which is why it is core rather than nonspecific.
+  - term:
+      id: GO:0002181
+      label: cytoplasmic translation
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: ubiquitous
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      37 of 72 annotated genes, nominal p ~2e-12: the process the ribosomal component
+      serves. Carriers are the cytosolic ribosomal proteins (rpl17, rpl18, rpl22,
+      rpl24, rpl26, rpl29, rpl31, rpl35a, rpl36, rpl38 and more) with the initiation
+      factors eif2b2, eif2b3, eif2s3 and the eif3 subunits reaching it through the
+      closure.
+  - term:
+      id: GO:0006909
+      label: phagocytosis
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: cell_type_specific
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: mechanistic
+    curator_note: >-
+      Vegetative amoebae feed by engulfing bacteria, and Dictyostelium is a model
+      organism for phagocytosis precisely because of this state. The membership
+      carries it well: 23 of 1,309 members are annotated, against a 123-gene term,
+      including the actin machinery it runs on (abpA, arcA, arcB, arcE, arpB, arpC,
+      corA, corB, act10, myoB), the lysozyme alyA and comA. It is NOT recovered,
+      because 23 genes in a 1,309-gene set against a 123-gene term is close to what
+      chance gives once the ribosome has absorbed the signal. Marked mechanistic
+      because feeding, not growth, is what distinguishes this cell state
+      biologically, and it is the one piece of vegetative biology a reader would want
+      enrichment to return.
+  - term:
+      id: GO:0030587
+      label: sorocarp development
+    aspect: biological_process
+    category: false_association
+    confidence: high
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      Recorded as the series' negative control in the opposite direction. Vegetative
+      amoebae are by definition not developing, yet 74 of 1,309 members are annotated
+      to sorocarp development, because dictyBase annotates most of the genome's
+      characterised genes to development somewhere. Not significant here, and it
+      would be wrong for this pole if it were: a method that returned development for
+      the growth state would be reading dictyBase's annotation bias, not the set.

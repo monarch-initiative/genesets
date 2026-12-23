@@ -1,0 +1,152 @@
+gene_set_id: LIT:DICTY_SPORE_CELL
+gene_set_name: DICTY_SPORE_CELL
+collection: LIT:DISEASE_ACTIVITY
+taxon:
+  id: NCBITaxon:44689
+  label: Dictyostelium discoideum
+direction: UP
+series: SERIES:DICTY_CELL_TYPE
+series_role: spore
+n_genes: 787
+description: >-
+  Genes enriched in mature SPORE cells of the Dictyostelium discoideum fruiting body
+  (Kin, Forbes, Cassidy and Schaap 2018, PMID:30348074, Additional file 5, "Spore"
+  k-means sheet). Spores are the dispersal cell type: a dormant cell inside a
+  three-layered coat of cellulose and glycoproteins, loaded with trehalose. This is
+  the hardest set in the series and its most instructive: not one GO term reaches
+  significance for it. MEMBERSHIP CAPTURE: the 787 Gene ID rows of the "Spore"
+  sheet, resolved to dictyBase GAF symbols by Gene Name, then DDB_G id, then
+  synonym, giving 572 distinct annotated symbols; the rest resolve to nothing in the
+  GAF. ANALYSIS CAVEAT, and the reason nothing is recovered: the canonical
+  spore-coat genes are NOT in this cluster. cotA and cotC fall in the stalk sheet,
+  cotB in the cup sheet, and pspA and the trehalose-6-phosphate synthase tpsA appear
+  in none of the four sheets, even though all of them are richly annotated in
+  dictyBase (cotA, cotB and cotC all carry spore wall assembly and sporulation). The
+  authors explain why: cell-type transcripts peak at 8 h and 16 h of development,
+  before the cells overtly differentiate, so a cluster built on mature-cell
+  expression does not recover the genes that built the coat earlier. spiA, a late
+  spore marker, is the one classic spore gene present. The set is therefore a real
+  spore signature by construction and an almost empty one for GO, which makes it a
+  negative control for the series rather than a failure of the method.
+  SEED_SOURCE SEMANTICS: `enrichment_recovered` means genesets-rs (Fisher,
+  Bonferroni < 0.05 over all four sets x GO terms, dictyBase GAF, GO
+  releases/2026-07-26) recovered the term for this membership; `curator_added`
+  means it did not. No association in this set is `enrichment_recovered`, because
+  the run returned no significant term for it.
+published_analyses:
+  - reference: PMID:30348074
+    reference_title: >-
+      Cell-type specific RNA-Seq reveals novel roles and regulatory programs for
+      terminally differentiated Dictyostelium cells.
+    analysis_role: original
+    tool: topGO
+    method: >-
+      Over-representation of GO terms in the spore-enriched gene list against all
+      annotated genes (Additional file 3, "sp_BP"/"sp_MF"/"sp_CC" sheets).
+    annotation_source: dictyBase GO annotations
+    correction: none (raw topGO p-value)
+    membership_size: 787
+    membership_note: The same spore-enriched list this interpretation captures.
+    summary: >-
+      The authors' strongest spore terms are anatomical structure development and
+      cellulose/beta-glucan metabolism, all at uncorrected p >= 1e-4. None survives
+      multiple-testing correction on this membership, so for this set the published
+      conclusions rest entirely on uncorrected p-values.
+    reported_terms:
+      - reported_id: GO:0030243
+        reported_label: cellulose metabolic process
+        term:
+          id: GO:0030243
+          label: cellulose metabolic process
+        p_value: 0.00026
+        significant: true
+        authors_stance: reported
+        note: >-
+          5 of 10 annotated background genes. Only 1 of the 572 resolved members of
+          this membership is annotated to the term in the current dictyBase GAF,
+          where it has just 3 annotated genes.
+      - reported_id: GO:0048856
+        reported_label: anatomical structure development
+        p_value: 0.00013
+        significant: true
+        authors_stance: reported
+associations:
+  - term:
+      id: GO:0030435
+      label: sporulation resulting in formation of a cellular spore
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: cell_type_specific
+    seed_source: curator_added
+    recovery_status: membership_gap
+    insight: confirmatory
+    curator_note: >-
+      The defining process of the cell type, and dictyBase annotates 74 genes to it.
+      Only 9 of the 572 resolved members reach it, all through the closure (acgA,
+      amtA, cnrN, dagA, fbxA, grlA, iptA, sigD, srsA) and all of them signalling
+      genes rather than spore-coat genes. The genes that carry this term directly,
+      cotA, cotB and cotC, are annotated but sit in the stalk and cup clusters
+      instead. A membership gap, not a GO gap.
+  - term:
+      id: GO:0042244
+      label: spore wall assembly
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: cell_type_specific
+    seed_source: curator_added
+    recovery_status: membership_gap
+    insight: confirmatory
+    curator_note: >-
+      Building the spore coat is what makes a spore, and dictyBase annotates 10 genes
+      to it, including cotA, cotB and cotC. Zero of the 572 resolved members are
+      annotated to it. The clearest single statement of this set's problem: the
+      annotations exist and are good, the membership simply does not contain the
+      genes that carry them.
+  - term:
+      id: GO:0005992
+      label: trehalose biosynthetic process
+    aspect: biological_process
+    category: supporting_process
+    confidence: high
+    specificity: cell_type_specific
+    seed_source: curator_added
+    recovery_status: membership_gap
+    insight: mechanistic
+    curator_note: >-
+      Trehalose is the disaccharide that lets a spore survive desiccation, so its
+      synthesis is a specific, non-obvious mechanism rather than a restatement of
+      "spore". dictyBase annotates 3 genes; none is in this membership, and tpsA
+      (trehalose-6-phosphate synthase, annotated to the term) appears in none of the
+      four sheets. A membership gap.
+  - term:
+      id: GO:0030587
+      label: sorocarp development
+    aspect: biological_process
+    category: supporting_process
+    confidence: high
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      The best-annotated term this membership actually carries: 52 of 572 members,
+      against a 581-gene term. It is not recovered, and could not be: a term covering
+      most of development is too large for a cell-type signature to be enriched for
+      it. Confirmatory for the same reason, and shared with every pole of this series.
+  - term:
+      id: GO:0030247
+      label: polysaccharide binding
+    aspect: molecular_function
+    category: marker_driven_plausible
+    confidence: medium
+    specificity: cell_type_specific
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      The spore coat is largely polysaccharide, and the authors report cellulose and
+      beta-glucan metabolism for this list, so coat-polymer binding is plausible.
+      Only 5 of 572 members are annotated (dscE plus unnamed models DDB_G0280223 and
+      DDB_G0292054), against the 19 of 48 that make this the stalk set's strongest
+      hit. Recorded as plausible, not core: the spore membership does not carry it.
