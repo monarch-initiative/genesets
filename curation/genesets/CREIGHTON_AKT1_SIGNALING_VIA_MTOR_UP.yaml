@@ -8,28 +8,27 @@ taxon:
 direction: UP
 n_genes: 34
 description: >-
-  Creighton related a mouse Akt-induced signature to AKT1 mRNA abundance in five human breast tumor cohorts.
-  Both source groups were induced by Akt in the model. Akt-induced transcripts insensitive to RAD001 in the
-  mouse model. Table 1 selects genes with positive tumor expression correlations in the van de Vijver, Wang
-  and Miller datasets.
+  Creighton related a mouse Akt-induced signature to AKT1 mRNA abundance in five human breast tumor
+  cohorts. Both groups were induced by Akt. This arm contains transcripts whose induction was
+  insensitive to RAD001 in the mouse model. Table 1 selects genes with positive tumor expression
+  correlations in the van de Vijver, Wang and Miller datasets.
 associations:
   - term:
       id: GO:0043491
       label: phosphatidylinositol 3-kinase/protein kinase B signal transduction
     aspect: biological_process
-    category: core_process
-    confidence: high
+    category: marker_driven_plausible
+    confidence: medium
     specificity: broadly_expressed
     seed_source: curator_added
     recovery_status: annotation_supported
-    insight: confirmatory
     evidence:
       - reference: PMID:17213801
         reference_title: A gene transcription signature of the Akt/mTOR pathway in clinical breast tumors.
         supports: SUPPORT
         evidence_source: HUMAN_CLINICAL
         explanation: >-
-          Table 1 lists the source identifiers for AKT1 (207) in the RAD001-insensitive group.
+          Table 1 places AKT1 (Entrez 207) in the RAD001-insensitive group.
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
@@ -40,8 +39,9 @@ associations:
       target_size: 47
       overlap_genes: [AKT1]
     curator_note: >-
-      AKT1 itself anchors this arm to the inducing kinase. MTOR is absent. The model defines RAD001 insensitivity,
-      while the human tumor profiles establish an association with AKT1 expression.
+      AKT1 is the only one of the 34 released genes annotated to this pathway. It is also the inducing
+      kinase in the mouse model and the expression correlate used to select the human tumor signature.
+      MTOR is absent. Pathway membership therefore rests on the selection marker itself.
   - term:
       id: GO:0030054
       label: cell junction
@@ -70,18 +70,18 @@ associations:
       target_size: 2366
       overlap_genes: [AKT1, BSG, CDK16, CLDN3, CLSTN1, CORO1B, LASP1, NECTIN2, NEDD8, NEU1, PRKCD, TJP3, UBE2M]
     curator_note: >-
-      CLDN3, TJP3 and NECTIN2 identify junctional components in the RAD001-insensitive subset. Their RNA abundance
-      does not measure junction integrity.
+      The claudin CLDN3 and the scaffold TJP3 give this broad term a specific tight-junction basis.
+      NECTIN2 adds an adhesion protein. The tumor arrays measured expression, leaving junction integrity
+      untested.
   - term:
       id: GO:0030334
       label: regulation of cell migration
     aspect: biological_process
-    category: supporting_process
-    confidence: medium
+    category: marker_driven_plausible
+    confidence: low
     specificity: broadly_expressed
     seed_source: curator_added
     recovery_status: annotation_supported
-    insight: confirmatory
     evidence:
       - reference: PMID:17213801
         reference_title: A gene transcription signature of the Akt/mTOR pathway in clinical breast tumors.
@@ -100,8 +100,9 @@ associations:
       target_size: 891
       overlap_genes: [ADIPOR1, AKT1, BRMS1, BSG, CLDN3, CORO1B, DUSP10, SYNJ2BP]
     curator_note: >-
-      BRMS1 and CORO1B represent regulators of migration among the insensitive genes. The clinical comparisons
-      did not measure cell movement.
+      BRMS1 and the actin-binding protein CORO1B make a migration-related interpretation plausible.
+      The eight annotated genes have diverse roles. Their expression gives little evidence for a
+      coordinated change in cell movement in these tumors.
 published_analyses:
   - reference: PMID:17213801
     reference_title: A gene transcription signature of the Akt/mTOR pathway in clinical breast tumors.
@@ -111,8 +112,8 @@ published_analyses:
     membership_note: 34 source identifiers map to 34 distinct genes in the MSigDB release. The benchmark query
       contains 36 symbols.
     data_url: https://www.nature.com/articles/1210245/tables/1
-    summary: The drug-sensitive subset was associated with adverse clinicopathologic features in multiple
-      cohorts. The drug sensitivity assignment comes from the mouse experiment.
+    summary: In human tumors, associations with adverse clinicopathologic features were weaker or absent
+      for the RAD001-insensitive subset compared with the sensitive subset.
   - reference: PMID:36966254
     reference_title: LZTFL1 inhibits kidney tumor cell growth by destabilizing AKT through ZNRF1-mediated
       ubiquitin proteosome pathway.
@@ -141,5 +142,24 @@ published_analyses:
       comparisons.
     data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7176421/
     membership_note: The authors identify this MSigDB arm by name.
+  - reference: PMID:33568140
+    reference_title: Genome-wide transcriptome study using deep RNA sequencing for myocardial infarction and
+      coronary artery calcification.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: Compared myocardial infarction cases with controls using a ranking of 12,062 filtered genes.
+    membership_note: Supplementary Table 7 reports a tested size of 30 for this arm. The current release
+      contains 34 genes. The table gives set-level statistics without listing the 30 symbols.
+    membership_size: 30
+    significance_threshold: 0.25
+    correction: False discovery rate
+    data_url: https://www.ebi.ac.uk/biostudies/files/S-EPMC7874462/12920_2020_838_MOESM1_ESM.pdf
+    summary: Supplementary Table 7 reports enrichment in the myocardial infarction group with NES 0.564
+      and FDR q of 0.084.
+    reported_terms:
+      - reported_label: CREIGHTON_AKT1_SIGNALING_VIA_MTOR_UP
+        authors_stance: reported
+        p_value: 0
+        p_adjust: 0.084
 series: SERIES:CREIGHTON_AKT1_SIGNALING_VIA_MTOR
 series_role: Akt-induced transcripts insensitive to RAD001 in the mouse model.
