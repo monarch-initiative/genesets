@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Capture human kidney-organoid gene sets (Lasse et al. 2023) as NAM gene sets.
+"""Capture human kidney-organoid gene sets (Lassé et al. 2023) as NAM gene sets.
 
-Source: Lasse M, El Saghir J, Berthier CC, et al. "An integrated organoid omics map
+Source: Lassé M, El Saghir J, Berthier CC, et al. "An integrated organoid omics map
 extends modeling potential of kidney disease." Nat Commun 14:4747 (2023),
 PMID:37580326, doi:10.1038/s41467-023-39740-7 (open access, CC BY 4.0).
 Membership comes from Supplementary Data 4
@@ -87,9 +87,11 @@ def read_sheets(xlsx: str) -> dict[str, list[str]]:
     rows = list(ws.iter_rows(values_only=True))
     hdr = [str(c) if c is not None else "" for c in rows[0]]
     gi = hdr.index("gene_first")
-    out: dict[str, list[str]] = {
-        "tnfa": [str(r[gi]).strip() for r in rows[1:] if r and r[gi]]
-    }
+    tnfa = [str(r[gi]).strip() for r in rows[1:] if r and r[gi]]
+    tnfa_blank = sum(1 for r in rows[1:] if not r or not r[gi])
+    print(f"ST10: {len(rows) - 1} rows -> {len(tnfa)} protein rows "
+          f"({tnfa_blank} with an empty gene_first)", file=sys.stderr)
+    out: dict[str, list[str]] = {"tnfa": tnfa}
 
     ws = wb["ST4_org_cell_types_scRNA_Seq"]
     rows = list(ws.iter_rows(values_only=True))
