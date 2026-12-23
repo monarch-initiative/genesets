@@ -1,0 +1,130 @@
+gene_set_id: MSIGDB:BOYAULT_LIVER_CANCER_SUBCLASS_G6_UP
+gene_set_name: BOYAULT_LIVER_CANCER_SUBCLASS_G6_UP
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 66
+description: >-
+  Boyault et al. identified six classes by clustering human liver tumor expression profiles. G6 showed particularly
+  strong β-catenin pathway activity and reduced E-cadherin expression. These transcripts are higher in the
+  G6 expression class.
+associations:
+  - term:
+      id: GO:0060070
+      label: canonical Wnt signaling pathway
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:17187432
+        reference_title: Transcriptome classification of HCC is related to gene alterations and to new therapeutic
+          targets.
+        supports: SUPPORT
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Figure 5 and the accompanying results link G6 to stronger β-catenin activity and increased LEF1
+          expression. Source mappings include 210948_s_at (LEF1), 209339_at (SIAH2).
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.0268414
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 65
+      target_size: 76
+      overlap_genes: [LEF1, SIAH2]
+    curator_note: >-
+      LEF1 is the transcriptional effector highlighted in G6, and SIAH2 is another annotated carrier. CTNNB1
+      is absent. Genotyping and protein localization establish the pathway context independently of membership.
+  - term:
+      id: GO:0055085
+      label: transmembrane transport
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: low
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    evidence:
+      - reference: PMID:17187432
+        reference_title: Transcriptome classification of HCC is related to gene alterations and to new therapeutic
+          targets.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          These transporter genes map to the released G6-high probe list. Source mappings include 205896_at
+          (SLC22A4), 220100_at (SLC22A11), 204087_s_at (SLC5A6).
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.009379332
+      p_adjust: 1.0
+      overlap: 10
+      query_size: 65
+      target_size: 1273
+      overlap_genes: [ATP6V0E2, ITPR2, PANX1, SAMM50, SLC13A3, SLC22A11, SLC22A4, SLC5A6, SLC6A2, TIMM17A]
+    curator_note: >-
+      SLC22A4, SLC22A11 and SLC5A6 encode solute transporters among the higher-expression genes.
+      This incidental grouping has ten annotated carriers among 65 tested genes (adjusted P = 1.0).
+      The study did not measure solute transport.
+published_analyses:
+  - reference: PMID:17187432
+    reference_title: Transcriptome classification of HCC is related to gene alterations and to new therapeutic
+      targets.
+    analysis_role: original
+    method: Affymetrix expression profiling and unsupervised clustering. Supplementary Table 4 supplies the
+      class-associated probesets. The independent qPCR classifier used a separate 16-gene panel.
+    membership_note: 'MSigDB assigns 109 source identifiers to 66 released symbols in Table 4S: G6_UP. The
+      benchmark query contains 68 symbols.'
+    data_url: https://inserm.hal.science/inserm-00130313/file/BoyaultRevised.pdf
+    summary: These transcripts are higher in the G6 expression class.
+  - reference: PMID:28434945
+    reference_title: Prognostic Biomarker Identification Through Integrating the Gene Signatures of Hepatocellular
+      Carcinoma Properties.
+    analysis_role: reanalysis
+    tool: Nearest-template prediction
+    method: Classified liver tumors using the published UP and DN arms together.
+    summary: Table 1 assigns 69 of 242 tumors in GSE14520 to the G6 signature.
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5440601/
+    membership_size: 84
+    membership_note: The reported size is for the combined signature.
+  - reference: PMID:34150665
+    reference_title: Identification of NAA40 as a Potential Prognostic Marker for Aggressive Liver Cancer
+      Subtypes.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: Compared HCC transcriptomes by NAA40 expression.
+    summary: Table 3 reports NES 1.67 for G6-high genes.
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8208081/
+    reported_terms:
+      - reported_label: BOYAULT_LIVER_CANCER_SUBCLASS_G6_UP
+        authors_stance: reported
+        p_value: 0.041
+        p_adjust: 0.031
+  - reference: PMID:36849926
+    reference_title: Combining a machine-learning derived 4-lncRNA signature with AFP and TNM stages in predicting
+      early recurrence of hepatocellular carcinoma.
+    analysis_role: reanalysis
+    tool: Gene-set analysis
+    method: Compared high- and low-risk liver tumor groups.
+    summary: The G6-high signature was among the suppressed sets in the high-risk group.
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9972730/
+  - reference: PMID:26431491
+    reference_title: Long non-coding RNA profiling links subgroup classification of endometrioid endometrial
+      carcinomas with trithorax and polycomb complex aberrations.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: Compared cluster C2 with the other long non-coding RNA expression clusters in endometrioid
+      endometrial carcinoma.
+    summary: Figure S1 reports enrichment of the Boyault G6-high liver signature in endometrial tumor
+      cluster C2, with P below 1e-10 and FDR below 1e-6.
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4741866/
+series: SERIES:BOYAULT_LIVER_CANCER_SUBCLASS_G6
+series_role: Higher in G6
