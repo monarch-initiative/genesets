@@ -44,18 +44,30 @@ percentage.
 
 The measurement needs WormBase's own GO association file
 (``gene_association.WS298.wb.gz``), because the GO Consortium GAF cites PMIDs while
-the phenotype file cites WBPaper ids; WormBase's file carries both. It sees only
-annotations carrying a WB_REF, so a percentage is a lower bound, and annotations
-projected computationally (IBA, IEA, ISS, with a GO_REF) are invisible to it. That
-is why the pathogen-resistance ribosome terms are vacuous: every ribosomal
-annotation there is IBA or IEA, so no WormBase phenotype curator wrote it, and the
-result cannot be circular with WormBase phenotype curation in the first place.
+the phenotype file cites WBPaper ids; WormBase's file carries both. That file holds
+exactly two reference forms, checked over the whole file: ``GO_REF:nnnnnnn``
+(282,105 rows, computational projections citing no paper) and
+``WB_REF:WBPapernnnnnnn|PMID:nnnnnnnn`` (30,092 rows, curated). There are NO
+PMID-only rows, so a percentage here is NOT a lower bound on the share among all
+carriers: a GO_REF carrier cannot share a paper, so the all-carrier share is lower.
+Both ratios are printed. That is also why the pathogen-resistance ribosome terms are
+vacuous -- their carriers carry IBA, IEA and ISS codes only, so no WormBase
+phenotype curator cited a paper for them, and the result cannot be circular with
+WormBase phenotype curation in the first place.
 
-Run from the repository root:
+The script also prints, per term, the carriers it sees that the enrichment did not,
+so the small systematic gap between this file and the GO Consortium GAF is shown
+rather than asserted.
 
-    uv run --with requests python scripts/capture_worm_phenotype_sets.py \
+Run from the repository root. ``--closure`` is the child<TAB>ancestor table written
+by ``scripts/prepare_go_eval.py`` in monarch-initiative/genesets-rs (not this repo);
+any equivalent GO ancestor-closure table works. No network access is needed, so no
+extra dependencies: plain ``uv run python``.
+
+    uv run python scripts/capture_worm_phenotype_sets.py \
         --phenotypes phenotype_association.WS298.wb.gz \
-        --gaf wb.gaf.gz --wb-gene-association gene_association.WS298.wb.gz
+        --gaf wb.gaf.gz --wb-gene-association gene_association.WS298.wb.gz \
+        --closure closure.tsv
 """
 
 from __future__ import annotations
@@ -84,9 +96,9 @@ SETS = {
 MEASURED_TERMS = {
     "WBPhenotype:0000061": ["GO:0008340", "GO:0006412", "GO:0044391"],
     "WBPhenotype:0001171": ["GO:0008340", "GO:0006950"],
-    "WBPhenotype:0000012": ["GO:0040024", "GO:0008286", "GO:0007179"],
+    "WBPhenotype:0000012": ["GO:0040024", "GO:0061065", "GO:0008286", "GO:0007179"],
     "WBPhenotype:0001719": ["GO:0034620", "GO:0005789"],
-    "WBPhenotype:0000638": ["GO:0018996", "GO:0006897"],
+    "WBPhenotype:0000638": ["GO:0018996", "GO:0042303", "GO:0006897"],
     "WBPhenotype:0001013": ["GO:0042742", "GO:0050829", "GO:0050830", "GO:0000165",
                            "GO:0038066", "GO:0007254"],
     "WBPhenotype:0001014": ["GO:0022627", "GO:0006412"],
@@ -106,6 +118,40 @@ def gaf_symbols(path: str) -> set[str]:
     return symbols
 
 
+def gaf_annotations(path: str) -> dict[str, set[str]]:
+    """gene -> annotated GO ids, from a GO annotation file (NOT rows excluded).
+
+    Read from the GO Consortium GAF so the script can show which carriers WormBase's
+    own file sees that the enrichment did not, instead of asserting that the two
+    "differ slightly in coverage".
+    """
+    out: dict[str, set[str]] = collections.defaultdict(set)
+    with gzip.open(path, "rt") as handle:
+        for line in handle:
+            if line.startswith("!"):
+                continue
+            f = line.rstrip("\n").split("\t")
+            if len(f) < 7 or "NOT" in f[3]:
+                continue
+            out[f[2]].add(f[4])
+    return out
+
+
+def wbpapers(field: str) -> set[str]:
+    """The WBPaper ids in a GAF reference field, whatever else it holds.
+
+    Used for BOTH files, because parsing them differently is a bug waiting to happen.
+    The phenotype file's field is ``WB_REF:WBPapernnnnnnn`` (421,174 rows) or
+    ``WB:WBVarnnnnnnn`` (18,750 rows -- a variant, not a paper). WormBase's GO file's
+    is ``GO_REF:nnnnnnn`` or ``WB_REF:WBPapernnnnnnn|PMID:nnnnnnnn``. An earlier
+    version stripped the ``WB_REF:`` prefix from the phenotype field as a whole while
+    splitting the GO field on ``|``, so a pipe-joined phenotype reference would never
+    have matched, and WBVar ids were counted as papers.
+    """
+    return {part[len("WB_REF:"):] for part in field.split("|")
+            if part.startswith("WB_REF:WBPaper")}
+
+
 def read_phenotypes(path: str):
     """Per phenotype: gene -> set of WBPaper ids, excluding NOT annotations."""
     out = collections.defaultdict(lambda: collections.defaultdict(set))
@@ -116,7 +162,7 @@ def read_phenotypes(path: str):
             f = line.rstrip("\n").split("\t")
             if len(f) < 9 or "NOT" in f[3]:
                 continue
-            out[f[4]][f[2]].add(f[5].replace("WB_REF:", ""))
+            out[f[4]][f[2]] |= wbpapers(f[5])
     return out
 
 
@@ -157,8 +203,7 @@ def read_go_annotations(path: str):
             gene, term = f[2], f[4]
             annotated[gene].add(term)
             codes[gene][term].add(f[6])
-            papers = {r.replace("WB_REF:", "") for r in f[5].split("|")
-                      if r.startswith("WB_REF:")}
+            papers = wbpapers(f[5])
             if papers:
                 refs[gene][term] |= papers
     return annotated, refs, codes
@@ -204,6 +249,7 @@ def main() -> int:
     args = parser.parse_args()
 
     symbols = gaf_symbols(args.gaf)
+    consortium = gaf_annotations(args.gaf)
     phenotypes = read_phenotypes(args.phenotypes)
     anc = read_closure(args.closure)
     annotated, refs, codes = read_go_annotations(args.wb_gene_association)
@@ -240,6 +286,17 @@ def main() -> int:
                   f"shared {len(shared)} -- {verdict}", file=sys.stderr)
             print(f"        evidence codes over the closure carriers: {codes_seen}",
                   file=sys.stderr)
+            # Diagnose the gap against the enrichment rather than asserting it:
+            # which carriers does WormBase's file see that the Consortium GAF
+            # does not, and vice versa?
+            cons = {g for g in scored
+                    if any(term in anc[t] for t in consortium.get(g, ()))}
+            only_wb = sorted(set(closure) - cons)
+            only_cons = sorted(cons - set(closure))
+            if only_wb or only_cons:
+                print(f"        vs GO Consortium GAF ({len(cons)} carriers): "
+                      f"only in WormBase {only_wb or '-'}; "
+                      f"only in Consortium {only_cons or '-'}", file=sys.stderr)
         print("\t".join([name, f"wormbase_phenotype_{RELEASE}:{pid}:taxon6239", *kept]))
     return 0
 

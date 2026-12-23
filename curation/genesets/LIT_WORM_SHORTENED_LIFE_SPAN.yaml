@@ -11,7 +11,7 @@ n_genes: 637
 description: >-
   Genes whose perturbation WormBase curates as SHORTENING adult life span
   (WBPhenotype:0001171), aggregated from the WS298 phenotype_association file over
-  261 primary papers. The contrasting pole of SERIES:WORM_LIFE_SPAN, and the pole
+  257 primary papers. The contrasting pole of SERIES:WORM_LIFE_SPAN, and the pole
   that should NOT resolve to a mechanism: dying early is the generic outcome of
   perturbing almost anything important, whereas living longer is specific.
   MEMBERSHIP CAPTURE: the 637 distinct gene public names annotated without a NOT
@@ -25,8 +25,14 @@ description: >-
   gene_association.WS298.wb.gz, which is the only file carrying both WBPaper and PMID
   references. The enrichment counts come from the GO Consortium wb.gaf.gz. The two
   files differ slightly in coverage, so a closure-carrier count here can exceed the
-  enrichment's carrier count for the same term by a few genes; both are reported as
-  measured rather than reconciled. An earlier version computed circularity over every
+  enrichment's carrier count for the same term by a few genes. That gap is DIAGNOSED
+  rather than asserted: the script prints, per term, which carriers each file sees
+  that the other does not. It is a handful of named genes with an extra WormBase
+  annotation — for GO:0008340 in this pole, aap-1, daf-15, gro-1, sca-1 and tph-1
+  (85 here against 80 in the enrichment); for GO:0042742 in the susceptibility set,
+  fmo-2, sca-1, skr-3, trf-1 and vab-9 against his-12 and hsp-16.1 the other way. At
+  that size it cannot move a percentage materially, and both counts are reported as
+  measured. An earlier version computed circularity over every
   gene WormBase annotates to the phenotype rather than the scored membership, which
   made testable counts exceed the enrichment's own carrier counts -- impossible
   within one population, and the sign the two were being mixed.
@@ -68,8 +74,10 @@ associations:
     insight: confirmatory
     curator_note: >-
       145 of 1,145 annotated genes, nominal p ~1e-34, with 25% shared-paper overlap
-      (30 of 121 testable members, 20% of all 148 closure carriers) — the lowest
-      measurable circularity of any tautology-adjacent term in the batch, which is consistent with stress-response
+      (30 of 121 testable members, 20% of all 148 closure carriers) — low for a term
+      this close to the phenotype, though not the batch minimum: regulation of dauer
+      larval development is 7% and the UPR set's ER membrane is 20% of testable and
+      9% of all carriers. An earlier version claimed the minimum outright. which is consistent with stress-response
       annotation coming from many assays rather than from lifespan papers. Real but
       uninformative all the same: losing a stress-response gene shortens life, which
       is what the phenotype already says.
