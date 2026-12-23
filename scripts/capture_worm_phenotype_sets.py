@@ -225,13 +225,21 @@ def circularity(members, term, anc, annotated, refs, codes):
     """
     closure, testable, shared, ev = [], [], [], collections.Counter()
     for gene in members:
-        hits = [t for t in annotated.get(gene, ()) if term in anc[t]]
+        hits = [t for t in annotated.get(gene, ()) if term in anc.get(t, ())]
         if hits:
             closure.append(gene)
+            # DISTINCT GENES per evidence code, not annotation rows. An earlier
+            # version did ev.update(...) inside this loop over every descendant
+            # term, counting (gene, term, code) triples: the totals then exceeded
+            # the carrier count (159 rows over 66 carriers for translation) while
+            # being labelled as carriers, so "only IMP:3" read as 3 genes when it
+            # was 3 rows.
+            gene_codes = set()
             for t in hits:
-                ev.update(codes.get(gene, {}).get(t, ()))
+                gene_codes |= set(codes.get(gene, {}).get(t, ()))
+            ev.update(gene_codes)
         cited = {t: papers for t, papers in refs.get(gene, {}).items()
-                 if term in anc[t]}
+                 if term in anc.get(t, ())}
         if cited:
             testable.append(gene)
             if members[gene] & set().union(*cited.values()):
@@ -252,6 +260,14 @@ def main() -> int:
     consortium = gaf_annotations(args.gaf)
     phenotypes = read_phenotypes(args.phenotypes)
     anc = read_closure(args.closure)
+    # The closure table MUST be reflexive (t -> t), or direct annotations drop out
+    # silently -- the same failure mode as the original direct-only bug, which
+    # returned 0/0 for closure-fed terms and was read as "no circularity".
+    for terms in MEASURED_TERMS.values():
+        for t in terms:
+            assert t in anc.get(t, ()), (
+                f"closure table is not reflexive: {t} is not its own ancestor, so "
+                f"direct annotations to it would be dropped")
     annotated, refs, codes = read_go_annotations(args.wb_gene_association)
     print(f"worm GAF: {len(symbols)} gene symbols", file=sys.stderr)
 
@@ -284,7 +300,9 @@ def main() -> int:
             codes_seen = ", ".join(f"{c}:{n}" for c, n in ev.most_common())
             print(f"    {term}: closure {len(closure)}, testable {len(testable)}, "
                   f"shared {len(shared)} -- {verdict}", file=sys.stderr)
-            print(f"        evidence codes over the closure carriers: {codes_seen}",
+            print(f"        evidence codes, DISTINCT GENES per code (a gene with "
+                  f"two codes is counted under both, so the total can exceed the "
+                  f"carrier count): {codes_seen}",
                   file=sys.stderr)
             # Diagnose the gap against the enrichment rather than asserting it:
             # which carriers does WormBase's file see that the Consortium GAF
