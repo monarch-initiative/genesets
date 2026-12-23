@@ -9,7 +9,8 @@ direction: DN
 n_genes: 20
 description: >-
   Barrier et al. profiled non-neoplastic mucosa from 24 stage II colon cancer patients. Ten developed metachronous
-  metastases and fourteen had no recurrence. Negative recurrence-associated mucosal expression statistic.
+  metastases and fourteen had no recurrence.
+  These transcripts were lower in mucosa from patients who later developed metastases.
 associations:
   - term:
       id: GO:0001959
@@ -27,8 +28,9 @@ associations:
         supports: SUPPORT
         evidence_source: HUMAN_CLINICAL
         explanation: >-
-          Table 5 lists the source identifiers for CD24 (266_s_at, t = −4.9832) and STAT2 (205170_at, t =
-          −5.9022) in the lower in mucosa from patients with later recurrence group.
+          Table 5 reports lower mucosal expression in patients with later recurrence for probes mapping
+          to CD24 (266_s_at, t = −4.9832), STAT2 (205170_at, t = −5.9022) and SPPL2B (215833_s_at, t =
+          −5.3517).
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
@@ -40,8 +42,8 @@ associations:
       overlap_genes: [CD24, SPPL2B, STAT2]
     curator_note: >-
       CD24, STAT2 and SPPL2B support a cytokine-regulatory interpretation of the lower mucosal transcripts.
-      SAR1A is absent. The prognostic comparison does not isolate an immune population or measure cytokine
-      activity.
+      SAR1A is absent from DN and is a member of UP. The study measured bulk mucosal expression at surgery
+      and did not assay cytokine activity.
   - term:
       id: GO:0098576
       label: lumenal side of membrane
@@ -58,8 +60,8 @@ associations:
         supports: SUPPORT
         evidence_source: HUMAN_CLINICAL
         explanation: >-
-          Table 5 lists the source identifiers for CTSA (200661_at, t = −4.7356) and SPPL2B (215833_s_at,
-          t = −5.3517) in the lower in mucosa from patients with later recurrence group.
+          The CTSA probe (200661_at, t = −4.7356) and the SPPL2B probe (215833_s_at, t = −5.3517) both
+          have negative recurrence-associated statistics in Table 5.
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
@@ -77,7 +79,7 @@ associations:
       label: glycolytic process
     aspect: biological_process
     category: marker_driven_plausible
-    confidence: medium
+    confidence: low
     specificity: broadly_expressed
     seed_source: curator_added
     recovery_status: annotation_supported
@@ -87,8 +89,8 @@ associations:
         supports: SUPPORT
         evidence_source: HUMAN_CLINICAL
         explanation: >-
-          Table 5 lists the source identifiers for PFKL (211065_x_at, t = −4.5081) in the lower in mucosa
-          from patients with later recurrence group.
+          Table 5 reports lower expression of the PFKL probe (211065_x_at, t = −4.5081) in mucosa from
+          patients who later developed metastases.
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
@@ -99,16 +101,19 @@ associations:
       target_size: 37
       overlap_genes: [PFKL]
     curator_note: >-
-      PFKL is the sole glycolysis carrier in the released arm. Its predictive expression supplies limited
-      evidence about the rest of the pathway.
+      PFKL is the only glycolytic enzyme among the 20 released genes. Its lower expression identifies
+      a metabolic marker in the predictor. A coordinated glycolytic response would require additional
+      evidence.
 published_analyses:
   - reference: PMID:17043639
     reference_title: Prognosis of stage II colon cancer by non-neoplastic mucosa gene expression profiling.
     analysis_role: original
     method: Ranked mucosal probe sets by a signed t statistic and evaluated a 70-probe predictor by repeated
       training and validation splits.
-    membership_note: 24 source identifiers map to 20 distinct genes in the MSigDB release. The benchmark query
-      contains 20 symbols.
+    membership_note: MSigDB maps 23 of the 24 Table 5 probes to 20 distinct genes. MyGeneSet returns
+      the same 20 symbols. CD24P4 falls outside the GOA background, leaving 19 genes for enrichment.
+      Probes 208651_x_at and 209771_x_at map to CD24P4 in the release. The distinct probe 266_s_at maps
+      to CD24 and supports the cytokine-regulation call.
     data_url: https://www.nature.com/articles/1210060/tables/5
     summary: The combined predictor used diagonal linear discriminant analysis. The paper reports mean prediction
       accuracy of 81.8% across 1000 splits.
