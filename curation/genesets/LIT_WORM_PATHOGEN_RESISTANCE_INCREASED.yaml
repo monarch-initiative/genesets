@@ -16,18 +16,17 @@ description: >-
   makes the animal survive infection BETTER, which is the less obvious direction.
   DIRECTION SEMANTICS: direction DN here runs along the SUSCEPTIBILITY axis, not
   along gene dosage. WBPhenotype:0001014 aggregates alleles of every kind, including
-  gain-of-function and overexpression, so "knocking these genes down" — the phrasing
-  an earlier version used — is wrong for part of the membership; what the whole set
-  shares is that the perturbation moved susceptibility downward.
+  gain-of-function and overexpression, so no statement about knockdown holds for the
+  whole membership; what it shares is that the perturbation moved susceptibility
+  downward.
   MEMBERSHIP CAPTURE: the 131 distinct gene public names annotated without a NOT
   qualifier, of which 107 are GO Consortium worm GAF symbols and form the scored
   membership; 24 resolve to no GAF symbol. CIRCULARITY: the shared-paper test is
   VACUOUS for this set and cannot be quoted as evidence of cleanliness. Of the 21
   scored members annotated to GO:0022627 through the closure, ZERO have an annotation
-  citing a paper, and the same holds for translation (23 carriers, 0 testable). An
-  earlier version reported "no shared paper" as though it were a finding; with a
-  denominator of zero it was not. The evidence profile is now MEASURED over the
-  closure carriers rather than argued from a handful of hand-checked genes:
+  citing a paper, and the same holds for translation (23 carriers, 0 testable). With
+  a denominator of zero, "no shared paper" is not a finding of cleanliness — the test
+  simply cannot speak. The evidence profile over the closure carriers:
   GO:0022627 is IBA:20, IEA:2, ISS:2 and GO:0006412 is IEA:23, IBA:6, ISS:2,
   counted as distinct genes per code — not one experimental code between them.
   WormBase's GAF carries only GO_REF rows
@@ -38,15 +37,20 @@ description: >-
   phenotype curator wrote them and the result cannot be circular with WormBase
   phenotype curation. For the same reason it is not independently corroborated by
   worm experiment either — it rests on orthology-based inference.
-  CONTROL, and the second attempt at one. A shared-paper percentage means nothing on
-  its own, so each measured term is placed against the distribution of the SAME
-  statistic over every GO term with at least 10 testable carriers in this set
-  (88 of them here, rates running 0%-45%, median 9%). An earlier version
-  compared instead against the rate over the UNION of each member's paper-citing
-  annotations; that is not the same quantity, because sharing a paper via one term
-  implies sharing via some annotation, so the union rate is an upper bound that any
-  single term is expected to fall below. Four "below or on baseline" readings drawn
-  from it were wrong and are corrected in the term notes.
+  CIRCULARITY TEST. A phenotype set drawn from a model-organism database can be
+  partly circular with that database's own GO annotations: the same curator reading
+  the same paper may have written both. Each measured term is reported three ways.
+  (1) The raw share of testable members whose GO annotation cites a WBPaper also
+  cited by their phenotype record. (2) That share's mid-rank percentile among all GO
+  terms with at least 10 testable carriers in this set, EXCLUDING the term's own
+  ancestors and descendants, which would otherwise pad the comparison with
+  same-family terms written from the same papers. (3) An empirical p from a null
+  that resamples carrier sets of the same size matched, gene by gene, on how many
+  phenotype papers each gene has. (3) is the test that matters: a term enriched in a
+  phenotype set preferentially carries much-studied genes, and such a gene shares a
+  paper with almost any annotation it has, so a high percentile alone does not show
+  curator echo. Where the two disagree, the null governs. Terms with fewer than 10
+  testable carriers are labelled too thin and are not interpreted.
   All circularity figures in this file are measured on the SCORED membership
   against WormBase's own gene_association.WS298.wb.gz, with "testable" meaning
   the carrier's annotation cites a paper at all; see
@@ -68,8 +72,7 @@ associations:
     insight: mechanistic
     curator_note: >-
       The finding of this set: 21 of 30 annotated genes, nominal p ~2e-37 — a term
-      almost entirely contained in the membership. ALL 21 carriers, listed in full
-      because an earlier version gave 14 of them and read as complete: rps-2,
+      almost entirely contained in the membership. All 21 carriers: rps-2,
       rps-3A, rps-5, rps-7, rps-8, rps-9, rps-10, rps-11, rps-13, rps-14, rps-15,
       rps-16, rps-17, rps-19, rps-21, rps-23, rps-24, rps-26, rps-27, rps-29 and
       T07A9.14. Mechanistic and non-obvious: nothing about "survives infection
@@ -93,9 +96,8 @@ associations:
     curator_note: >-
       24 of 300 annotated genes, nominal p ~1e-16: the process the component above
       serves. Translation is also the extended-lifespan pole's mechanism, so reduced
-      translation is both a longevity and an infection-survival route — but NOT
-      "independently", a word an earlier version of this note used and which is
-      withdrawn. The overlap is measured: 32 of this set's 107 members are also in
+      translation is both a longevity and an infection-survival route, but NOT an
+      independent arrival at it: 32 of this set's 107 members are also in
       WORM_EXTENDED_LIFE_SPAN, 13 of them ribosomal-protein genes — defined by
       annotation to GO:0005840 ribosome, not by name prefix, though for this overlap
       the two definitions give the same 13 genes (rps-5, rps-8,

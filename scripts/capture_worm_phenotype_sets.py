@@ -34,13 +34,31 @@ set's tautological term. For each (set, term) it prints three numbers:
 * ``shared``   -- testable members whose GO annotation and phenotype annotation
   cite at least one identical WBPaper.
 
-Reporting ``testable`` is the point. An earlier version of this script compared only
-DIRECT annotations to the exact GO id, which silently produced 0/0 -- read as "no
-circularity" -- for terms whose carriers arrive through the closure. Two conclusions
-in this batch were wrong for that reason. Where ``testable`` is 0 the test is
-VACUOUS and says nothing either way; where it is under 10 it is too thin to support
-a claim. Both are labelled as such in the output rather than reported as a
-percentage.
+Reporting ``testable`` is the point. A test that compares only DIRECT annotations to
+the exact GO id silently produces 0/0 -- read as "no circularity" -- for every term
+whose carriers arrive through the closure, which is most of them here. Where
+``testable`` is 0 the test is VACUOUS and says nothing either way; where it is under
+``MIN_TESTABLE`` (10) it is too thin to support a claim. Both are labelled as such in
+the output rather than reported as a percentage.
+
+Two further numbers place that rate in context, because a raw share means little on
+its own:
+
+* the term's MID-RANK PERCENTILE among every GO term with at least ``MIN_TESTABLE``
+  testable carriers in the same set, EXCLUDING the term's own ancestors and
+  descendants (otherwise the comparison is padded with same-family terms written from
+  the same papers). Mid-rank, not "share at or below", because rates over 10-15
+  carriers are coarse and ties would inflate the figure. The top ten terms of each
+  distribution are printed with labels, so what a percentile is measured against can
+  be read rather than assumed.
+* an empirical p from a PAPER-COUNT-MATCHED NULL (``paper_matched_null``), resampling
+  carrier sets of the same size from the set's testable members matched gene by gene
+  on how many phenotype papers each gene has.
+
+The null is the test; the percentile is description. A term enriched in a phenotype
+set preferentially carries much-studied genes, and such a gene shares a paper with
+almost any annotation it has, so a high percentile alone does not establish curator
+echo. Where the two disagree the null governs, and the interpretations say so.
 
 The measurement needs WormBase's own GO association file
 (``gene_association.WS298.wb.gz``), because the GO Consortium GAF cites PMIDs while
@@ -73,8 +91,10 @@ extra dependencies: plain ``uv run python``.
 from __future__ import annotations
 
 import argparse
+import bisect
 import collections
 import gzip
+import random
 import sys
 
 RELEASE = "WS298"
@@ -209,6 +229,18 @@ def read_go_annotations(path: str):
     return annotated, refs, codes
 
 
+def read_labels(path: str) -> dict[str, str]:
+    """term_id -> name, from the eval's terms.tsv, for naming control terms."""
+    out = {}
+    with open(path) as handle:
+        next(handle, None)
+        for line in handle:
+            f = line.rstrip("\n").split("\t")
+            if len(f) >= 2:
+                out[f[0]] = f[1]
+    return out
+
+
 def term_distribution(members, anc, refs, min_testable=MIN_TESTABLE):
     """Shared-paper rate of EVERY term with >= min_testable testable carriers here.
 
@@ -243,9 +275,54 @@ def term_distribution(members, anc, refs, min_testable=MIN_TESTABLE):
             for t, genes in per_term_testable.items() if len(genes) >= min_testable}
 
 
-def percentile_of(rate: float, rates: list[float]) -> float:
-    """Share of the distribution at or below `rate`, as a percentage."""
-    return 100.0 * sum(1 for r in rates if r <= rate) / len(rates) if rates else 0.0
+def mid_rank_percentile(rate: float, rates: list[float]) -> float:
+    """Mid-rank percentile of `rate` within `rates` (sorted), ties averaged.
+
+    An earlier version counted rates <= rate, which inflates a percentile whenever
+    several terms tie -- and with 10-15 testable carriers the possible rates are
+    coarse, so ties are common. It also counted the measured term inside its own
+    distribution. `rates` here EXCLUDES the measured term and its lineage.
+    """
+    if not rates:
+        return float("nan")
+    below = bisect.bisect_left(rates, rate)
+    equal = bisect.bisect_right(rates, rate) - below
+    return 100.0 * (below + 0.5 * equal) / len(rates)
+
+
+def paper_matched_null(members, carriers, refs, trials=2000, seed=0):
+    """Empirical p for the shared rate of `carriers`, matched on phenotype-paper count.
+
+    THE CONFOUND A PERCENTILE CANNOT ADDRESS. A term enriched in a phenotype set
+    preferentially carries genes with MANY phenotype papers, and such a gene shares a
+    paper with almost any annotation it has. So an enriched term is expected to rank
+    high among ordinary terms even with no curator echo at all, which means a high
+    percentile alone does not show circularity.
+
+    This resamples carrier sets of the same size from the set's testable members,
+    matched stratum by stratum on how many phenotype papers each gene has, and
+    returns the share of resamples whose shared rate is at least the observed one.
+    A small p means the overlap exceeds what the carriers' own paper counts explain.
+    """
+    pool: dict[int, list[str]] = collections.defaultdict(list)
+    shared_flag: dict[str, bool] = {}
+    for gene in members:
+        cited = refs.get(gene, {})
+        if not cited:
+            continue
+        pool[len(members[gene])].append(gene)
+        shared_flag[gene] = bool(members[gene] & set().union(*cited.values()))
+    want: dict[int, int] = collections.Counter(len(members[g]) for g in carriers)
+    if any(len(pool.get(k, ())) < v for k, v in want.items()):
+        return float("nan")  # cannot match the strata; do not pretend to a p-value
+    observed = sum(1 for g in carriers if shared_flag.get(g)) / len(carriers)
+    rng = random.Random(seed)
+    at_least = 0
+    for _ in range(trials):
+        drawn = [g for k, v in want.items() for g in rng.sample(pool[k], v)]
+        if sum(1 for g in drawn if shared_flag[g]) / len(drawn) >= observed:
+            at_least += 1
+    return at_least / trials
 
 
 def circularity(members, term, anc, annotated, refs, codes):
@@ -291,6 +368,8 @@ def main() -> int:
     parser.add_argument("--phenotypes", required=True)
     parser.add_argument("--gaf", required=True)
     parser.add_argument("--wb-gene-association", required=True)
+    parser.add_argument("--labels", help="terms.tsv (term_id<TAB>name) for naming "
+                                        "the control terms in the report")
     parser.add_argument("--closure", required=True,
                         help="closure.tsv (child<TAB>ancestor) from prepare_go_eval.py")
     args = parser.parse_args()
@@ -299,6 +378,7 @@ def main() -> int:
     consortium = gaf_annotations(args.gaf)
     phenotypes = read_phenotypes(args.phenotypes)
     anc = read_closure(args.closure)
+    labels = read_labels(args.labels) if args.labels else {}
     # The closure table MUST be reflexive (t -> t), or direct annotations drop out
     # silently -- the same failure mode as the original direct-only bug, which
     # returned 0/0 for closure-fed terms and was read as "no circularity".
@@ -330,6 +410,12 @@ def main() -> int:
         rates = sorted(100.0 * sh / te for te, sh in dist.values())
         if rates:
             mid = rates[len(rates) // 2]
+            top = sorted(dist.items(), key=lambda kv: -kv[1][1] / kv[1][0])[:10]
+            print("    top of the control distribution (what a high percentile is "
+                  "measured against):", file=sys.stderr)
+            for t, (te, sh) in top:
+                print(f"        {t} {labels.get(t, '?')}: {sh}/{te} "
+                      f"({100 * sh / te:.0f}%)", file=sys.stderr)
             print(f"    CONTROL DISTRIBUTION: {len(dist)} GO terms have >= "
                   f"{MIN_TESTABLE} testable carriers in this set; their shared-paper "
                   f"rates run {rates[0]:.0f}%-{rates[-1]:.0f}%, median {mid:.0f}%. "
@@ -349,10 +435,23 @@ def main() -> int:
                 verdict = (f"{len(shared) / len(testable) * 100:.0f}% of testable "
                            f"share a WBPaper "
                            f"({len(shared) / len(closure) * 100:.0f}% of all carriers)")
-            if len(testable) >= MIN_TESTABLE and rates:
-                pct = percentile_of(100.0 * len(shared) / len(testable), rates)
-                verdict += (f"; {pct:.0f}%ile of the {len(dist)} terms with "
-                            f">= {MIN_TESTABLE} testable carriers here")
+            if len(testable) >= MIN_TESTABLE and dist:
+                # EXCLUDE the term's own lineage from its control. The distribution
+                # otherwise contains the term itself, its ancestors, its descendants
+                # and same-family siblings annotated from the same papers, so a high
+                # percentile could just mean the set has a circular cluster in it.
+                lineage = {t for t in dist
+                           if t == term or term in anc.get(t, ())
+                           or t in anc.get(term, ())}
+                ctrl = sorted(100.0 * sh / te for t, (te, sh) in dist.items()
+                              if t not in lineage)
+                rate = 100.0 * len(shared) / len(testable)
+                pct = mid_rank_percentile(rate, ctrl)
+                pval = paper_matched_null(scored, testable, refs)
+                verdict += (f"; {pct:.0f}%ile of {len(ctrl)} control terms "
+                            f"(lineage of {len(lineage)} excluded)"
+                            f"; paper-count-matched null p="
+                            + ("n/a" if pval != pval else f"{pval:.3f}"))
             codes_seen = ", ".join(f"{c}:{n}" for c, n in ev.most_common())
             print(f"    {term}: closure {len(closure)}, testable {len(testable)}, "
                   f"shared {len(shared)} -- {verdict}", file=sys.stderr)
