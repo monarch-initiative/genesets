@@ -51,7 +51,7 @@ def validate(
     skip_references: bool = typer.Option(False, "--skip-references", help="Skip the reference-validator step."),
     offline: bool = typer.Option(
         False, "--offline",
-        help="Only the gates that need no download: schema, ranking, noise labels, warnings.",
+        help="Only the gates that need no download: schema, ranking, published analyses, noise labels, warnings.",
     ),
 ) -> None:
     """Run structural, term, and reference validation on an interpretation file."""

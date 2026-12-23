@@ -41,6 +41,7 @@ def test_build_minimal_interpretation():
     assert interp.to_dict()["associations"][0]["term"]["id"] == "GO:0006955"
 
 
+FLAWED = ROOT / "curation" / "genesets" / "LIT_KIDDER_2026_REFRACTORY_GGE_SHARED_VARIANTS.yaml"
 PUBLISHED = ROOT / "curation" / "genesets" / "LIT_MANALO_2005_HYPOXIA_HIF1_UP.yaml"
 
 
@@ -61,6 +62,17 @@ def test_published_analyses_load():
     ]
     assert retired.reported_id == "GO:0061418"
     assert retired.term is None
+
+
+def test_published_analysis_correction_status_and_flaws(tmp_path):
+    interp = model.load_interpretation(FLAWED)
+    metascape, enrichr = interp.published_analyses
+    assert metascape.correction_status == "not_stated"
+    assert enrichr.correction_status == "uncorrected"
+    assert "no_multiple_testing_correction" in enrichr.flaws
+    out = tmp_path / "rt.yaml"
+    model.dump_interpretation(interp, out)
+    assert model.load_interpretation(out).published_analyses == interp.published_analyses
 
 
 def test_published_analyses_roundtrip(tmp_path):

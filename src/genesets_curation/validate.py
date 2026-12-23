@@ -69,6 +69,35 @@ def noise_label_errors(interp) -> list[str]:
     return errors
 
 
+UNCORRECTED_FLAW = "no_multiple_testing_correction"
+
+
+def published_analysis_errors(interp) -> list[str]:
+    """Consistency of `correction_status` and `flaws` on published analyses.
+
+    The missing-correction flaw and `correction_status: uncorrected` state the
+    same fact, so each requires the other. `none_identified` records that the
+    analysis was checked and nothing was found, so it stands alone.
+    """
+    errors = []
+    for number, analysis in enumerate(interp.published_analyses, start=1):
+        where = f"published_analyses[{number}] {analysis.reference}"
+        uncorrected = analysis.correction_status == "uncorrected"
+        if uncorrected and UNCORRECTED_FLAW not in analysis.flaws:
+            errors.append(f"{where}: correction_status is uncorrected, so flaws needs {UNCORRECTED_FLAW}")
+        if UNCORRECTED_FLAW in analysis.flaws and not uncorrected:
+            errors.append(
+                f"{where}: flaw {UNCORRECTED_FLAW} needs correction_status: uncorrected, "
+                f"not {analysis.correction_status}"
+            )
+        if "none_identified" in analysis.flaws and len(analysis.flaws) > 1:
+            errors.append(f"{where}: none_identified can't be combined with other flaws")
+        repeated = sorted(f for f, n in Counter(analysis.flaws).items() if n > 1)
+        if repeated:
+            errors.append(f"{where}: repeated flaws: {', '.join(repeated)}")
+    return errors
+
+
 SERIES_LINE = re.compile(r"^series:\s*(\S+)\s*$", re.MULTILINE)
 # A gene-like token: upper case, containing a digit (NPC1, ATP6V1A). Words
 # without digits (GOA, ER, IFN) are too often not genes to check.
@@ -216,7 +245,7 @@ def validate_file(
     """Run each validator; return 0 if all succeed, else the first non-zero code.
 
     ``offline`` runs only the gates that need no download: the schema, the
-    ranking, the noise labels and the warnings. It skips term id+label,
+    ranking, the published analyses, the noise labels and the warnings. It skips term id+label,
     reference snippets and ontology drift, which fetch ontologies and papers.
     """
     for command in build_commands(
@@ -251,6 +280,8 @@ def validate_file(
 
     interp = model.load_interpretation(path)
     errors = ranking_errors(interp, Path(path).parent)
+    print("$ published-analysis check (correction_status, flaws)")
+    errors += published_analysis_errors(interp)
     print("$ noise-label check (artifact_cause, hit_adjudication)")
     errors += noise_label_errors(interp)
     print("$ curation warnings (enrichment-only seeds, lone series, note symbols)")
