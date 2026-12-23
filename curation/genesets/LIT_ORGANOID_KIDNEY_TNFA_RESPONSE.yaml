@@ -4,7 +4,7 @@ collection: LIT:ORGANOID
 taxon:
   id: NCBITaxon:9606
   label: Homo sapiens
-direction: UP
+direction: NA
 n_genes: 322
 description: >-
   The 322 proteins whose abundance changes significantly when a human iPSC-derived
@@ -14,7 +14,12 @@ description: >-
   defined chemical exposure, and a measured molecular response offered as a
   replacement for animal testing. The authors go further than most and check human
   relevance directly, flagging each protein for whether it was assayed in two
-  proteinuric-kidney-disease cohorts (ERCB and NEPTUNE). MEMBERSHIP CAPTURE: all 322
+  proteinuric-kidney-disease cohorts (ERCB and NEPTUNE). DIRECTION is recorded as
+  NA. Supplementary Table 10 carries only significance flags
+  (significant_in_organoid_cells, significant_in_organoid_culture_medium) and
+  cohort-assay flags; it has NO fold-change or sign column, and the paper calls the
+  322 "differentially expressed proteins" without stating that all are increased.
+  The set is therefore undirected. MEMBERSHIP CAPTURE: all 322
   gene_first symbols of the table, normalised to approved HGNC symbols (release
   2026-12-01; 20 alias-mapped, none unmatched), giving 322 symbols.
   THE FINDING, and the reason this set belongs in a GO-enrichment benchmark: of the
@@ -26,6 +31,9 @@ description: >-
   readout. For NAM work this is the practical lesson: the organoid detected the
   exposure, but GO over-representation on the resulting protein list does not
   recover what the exposure was.
+  N_GENES CONVENTION: n_genes is 322, which here is both the reported and the
+  scored count: every one of the 322 symbols normalised to an approved HGNC
+  symbol, so nothing was dropped.
   SEED_SOURCE SEMANTICS: `enrichment_recovered` means genesets-rs (Fisher,
   Bonferroni < 0.05 over the five organoid sets x GO terms, goa_human, GO
   releases/2026-07-26) recovered the term for this membership; `curator_added`
@@ -55,14 +63,20 @@ associations:
     curator_note: >-
       The core biology of the experiment, annotated in the membership and NOT
       recovered: 10 of 322 members carry the term, against a term size of 409, which
-      is nowhere near significance. The carriers are exactly the proteins the authors
+      is nowhere near significance. The carriers include the proteins the authors
       build their argument on — C3 and VCAM1, the two they validate against human
       cohorts, plus CXCL10, PTX3, HMGB1, HSPG2 and HNRNPA0. So the inflammatory
       signal is real, specific and verifiable by inspection, and invisible to
-      over-representation testing. Recorded as core_process with
-      recovery_status annotation_supported because the annotations are present and
-      correct; the failure is one of statistical power against a list dominated by
-      abundant proteins, not a gap in GO.
+      over-representation testing. Recorded as core_process with recovery_status
+      annotation_supported because the term's annotations are present and correct in
+      this membership, and the dominant failure is statistical power against a list
+      of abundant proteins. There is a PARTIAL ANNOTATION GAP underneath it, which
+      sharpens the point: ICAM1, NFKB2 and ITGA3 are named by the paper as
+      TNF-alpha-induced and are all three in this membership, all three carry GO
+      annotations, and NONE of them is annotated to this term or to response to
+      tumour necrosis factor. So the NF-kappaB-axis proteins that would most directly
+      evidence the exposure are present in the data, known to GO, and attached to
+      none of the terms the experiment is about.
   - term:
       id: GO:0034612
       label: response to tumor necrosis factor

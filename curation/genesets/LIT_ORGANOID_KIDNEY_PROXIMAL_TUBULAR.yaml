@@ -23,6 +23,10 @@ description: >-
   dropped rather than guessed, since the original identity cannot be recovered from
   the serial alone. This sheet also needed by far the most alias mapping (80 of
   553), so its symbol space is the oldest in the batch.
+  N_GENES CONVENTION: n_genes is 553, the count the authors report for this
+  cluster, per the schema's "number of genes in the source set". The GMT row and
+  the counts quoted in the notes below are the 533 symbols that survive HGNC
+  normalisation, which is what was actually scored.
   SEED_SOURCE SEMANTICS: `enrichment_recovered` means genesets-rs (Fisher,
   Bonferroni < 0.05 over the five organoid sets x GO terms, goa_human, GO
   releases/2026-07-26) recovered the term for this membership; `curator_added`
@@ -62,6 +66,25 @@ associations:
       198 and mitochondrion at 116 of 1,764. The process arm of the component above,
       and the functional claim that makes this cluster credible as a nephrotoxicity
       model: proximal tubular injury from drugs is largely mitochondrial.
+  - term:
+      id: GO:0005903
+      label: brush border
+    aspect: cellular_component
+    category: core_component
+    confidence: high
+    specificity: cell_type_specific
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      The proximal tubule's defining apical structure and the physical basis of the
+      reabsorption this set's description invokes, NOT recovered by enrichment: 13 of
+      533 members against a term size of 111, not significant. The carriers are the
+      canonical apical machinery — CUBN and LRP2 (the megalin-cubilin receptor pair
+      that retrieves filtered protein), SLC34A1, VIL1, EZR and PDZK1. Added so the
+      set is not scored as full recall on enrichment-seeded terms alone. Note the
+      contrast with the mitochondrial terms above, which the method did return: the
+      energetic apparatus is recovered, the transport apparatus it powers is not.
   - term:
       id: GO:0070062
       label: extracellular exosome

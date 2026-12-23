@@ -97,15 +97,24 @@ def read_sheets(xlsx: str) -> dict[str, list[str]]:
     gi, ci = hdr.index("gene"), hdr.index("cluster_cell_type")
     pi, fi = hdr.index("p_val_adj"), hdr.index("avg_log2fc")
     clusters: dict[str, list[str]] = collections.defaultdict(list)
+    blank, unparsed = 0, 0
     for r in rows[1:]:
         if not r or r[gi] is None or r[ci] is None:
+            blank += 1
             continue
+        # A statistic that is not a number is a defect in the sheet, not a row to
+        # drop quietly: count it and report it below, as with the Excel date serials.
         try:
             padj, lfc = float(r[pi]), float(r[fi])
         except (TypeError, ValueError):
+            unparsed += 1
             continue
         if padj < 0.05 and lfc > 0.25:
             clusters[str(r[ci]).strip()].append(str(r[gi]).strip())
+    kept = sum(len(v) for v in clusters.values())
+    print(f"ST4: {len(rows) - 1} rows -> {kept} marker rows at p_val_adj < 0.05 and "
+          f"avg_log2FC > 0.25 ({blank} rows with no gene or cluster, {unparsed} with an "
+          f"unparseable p_val_adj or avg_log2fc)", file=sys.stderr)
     out.update(clusters)
     return out
 
