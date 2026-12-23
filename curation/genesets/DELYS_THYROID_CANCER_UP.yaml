@@ -28,9 +28,8 @@ associations:
         supports: SUPPORT
         evidence_source: HUMAN_CLINICAL
         explanation: >-
-          The authors propose tissue remodeling based on the expression of proteases. Supplementary Table
-          1 identifies these metalloproteinases in the higher-expression section. Source identifiers map as
-          follows MMP1 (MMP1), MMP7 (MMP7), MMP11 (MMP11).
+          Supplementary Table 1 gives the following tumor-to-normal expression ratios in dataset order: MMP1
+          (1.866, 8.000, 1.000), MMP7 (3.732, 6.964, 55.715), MMP11 (2.144, 2.828, 1.231).
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
@@ -60,8 +59,8 @@ associations:
         supports: SUPPORT
         evidence_source: HUMAN_CLINICAL
         explanation: >-
-          The paper implicates EGF signaling. The three ligands appear in the higher-expression section of
-          Supplementary Table 1. Source identifiers map as follows AREG (AREG), EREG (EREG), TGFA (TGFA).
+          Supplementary Table 1 gives the following tumor-to-normal expression ratios in dataset order: AREG
+          (1.625, 4.925, 2.144), EREG (1.516, 12.996, 1.000), TGFA (4.925, 3.732, unavailable).
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
@@ -72,14 +71,14 @@ associations:
       target_size: 57
       overlap_genes: [ADORA1, AREG, ERBB3, EREG, GRB7, TGFA]
     curator_note: >-
-      AREG, EREG and TGFA encode ligands of the EGF receptor. EGFR is absent. Ligand expression supports the
-      authors’ signaling interpretation but does not measure receptor phosphorylation.
+      AREG, EREG and TGFA encode EGF receptor ligands. EGFR is absent. The expression profiles show ligand
+      availability at the transcript level. They do not measure receptor phosphorylation.
   - term:
       id: GO:0007254
       label: JNK cascade
     aspect: biological_process
     category: supporting_process
-    confidence: medium
+    confidence: low
     specificity: broadly_expressed
     seed_source: curator_added
     recovery_status: annotation_supported
@@ -87,12 +86,11 @@ associations:
     evidence:
       - reference: PMID:17621275
         reference_title: Gene expression and the biological phenotype of papillary thyroid carcinomas.
-        supports: SUPPORT
+        supports: NEUTRAL
         evidence_source: HUMAN_CLINICAL
         explanation: >-
-          The authors identify higher expression of JNK pathway components. Table 1 gives the signed ratios
-          for the three kinases. Source identifiers map as follows MAP3K5 (MAP3K5), MAP3K6 (MAP3K6), MAP4K1
-          (MAP4K1).
+          Supplementary Table 1 gives the following tumor-to-normal expression ratios in dataset order: MAP3K5
+          (1.516, 1.741, 2.297), MAP3K6 (1.516, 1.866, unavailable), MAP4K1 (1.516, 3.249, 0.871).
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
@@ -115,11 +113,9 @@ published_analyses:
     membership_note: 452 MSigDB source identifiers map to 445 released symbols. Of these, 443 are in the GOA
       background. The separate MyGeneSet query contains 478 symbols before and 473 after background restriction.
     data_url: https://static-content.springer.com/esm/art%3A10.1038%2Fsj.onc.1210588/MediaObjects/41388_2007_BF1210588_MOESM3_ESM.xls
-    summary: 'All 233 lower source names match the signed worksheet. The higher worksheet contains 451 distinct
-      names. Of those, 444 match MSigDB source names exactly. The remainder include four class II HLA names
-      tokenized by MSigDB: the source HLA-DRA is split and DRA maps to SLC26A3 in the release. I retained
-      the released membership and did not use that mapping as evidence for immune biology. The contrasts are
-      from bulk tissue.'
+    summary: The higher worksheet contains 451 distinct names. Of these, 444 match MSigDB source names exactly.
+      MSigDB splits several HLA names, including HLA-DRA. The resulting DRA token maps to SLC26A3 in the released
+      set. SLC26A3 contributes to none of the curated overlaps.
   - reference: PMID:40067113
     reference_title: 'GEMDiff: a diffusion workflow bridges between normal and tumor gene expression states:
       a breast cancer case study.'

@@ -16,39 +16,6 @@ associations:
       id: GO:0003700
       label: DNA-binding transcription factor activity
     aspect: molecular_function
-    category: core_process
-    confidence: high
-    specificity: broadly_expressed
-    seed_source: curator_added
-    recovery_status: annotation_supported
-    insight: confirmatory
-    evidence:
-      - reference: PMID:17621275
-        reference_title: Gene expression and the biological phenotype of papillary thyroid carcinomas.
-        supports: SUPPORT
-        evidence_source: HUMAN_CLINICAL
-        explanation: >-
-          The paper identifies lower expression of immediate early genes. Supplementary Table 1 places all
-          three regulators in the lower-expression list. Source identifiers map as follows FOS (FOS), JUN
-          (JUN), EGR1 (EGR1).
-    enrichment_stats:
-      method: fisher
-      p_adjust_method: bonferroni
-      p_value: 0.5692869
-      p_adjust: 1.0
-      overlap: 17
-      query_size: 232
-      target_size: 1450
-      overlap_genes: [EGR1, EGR2, ESRRG, FOS, FOSB, FOXJ1, GPER1, HHEX, HLF, JUN, MEIS2, MEOX2, MYCN, PAX8,
-        SALL2, TAL1, ZNF302]
-    curator_note: >-
-      FOS, JUN and EGR1 represent the immediate early regulators identified by the paper. Their tumor-to-normal
-      ratios are below one in each dataset. MMP7 is absent from this arm. The term describes expression of
-      transcription factors. The arrays did not measure DNA binding.
-  - term:
-      id: GO:0006590
-      label: thyroid hormone generation
-    aspect: biological_process
     category: supporting_process
     confidence: medium
     specificity: broadly_expressed
@@ -61,9 +28,40 @@ associations:
         supports: NEUTRAL
         evidence_source: HUMAN_CLINICAL
         explanation: >-
-          Supplementary Table 1 reports ratios for TPO of 0.125, 0.165 and 0.233 and lower expression of the
-          two deiodinases where measured. The GO assignment follows from the identities of these genes. Source
-          identifiers map as follows TPO (TPO), DIO1 (DIO1), DIO2 (DIO2).
+          Supplementary Table 1 gives the following tumor-to-normal expression ratios in dataset order: FOS
+          (0.406, 0.660, 0.660), JUN (0.435, 0.574, 0.536), EGR1 (0.574, 0.660, 0.758).
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.5692869
+      p_adjust: 1.0
+      overlap: 17
+      query_size: 232
+      target_size: 1450
+      overlap_genes: [EGR1, EGR2, ESRRG, FOS, FOSB, FOXJ1, GPER1, HHEX, HLF, JUN, MEIS2, MEOX2, MYCN, PAX8,
+        SALL2, TAL1, ZNF302]
+    curator_note: >-
+      FOS, JUN and EGR1 represent a group of lower immediate early transcripts. The broader transcription
+      factor annotation also includes genes outside this group. The arrays did not assay DNA binding. MMP7
+      is absent.
+  - term:
+      id: GO:0006590
+      label: thyroid hormone generation
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:17621275
+        reference_title: Gene expression and the biological phenotype of papillary thyroid carcinomas.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Supplementary Table 1 gives the following tumor-to-normal expression ratios in dataset order: TPO
+          (0.125, 0.165, 0.233), DIO1 (unavailable, 0.268, 0.233), DIO2 (0.574, 0.435, 0.435).
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
@@ -74,9 +72,9 @@ associations:
       target_size: 12
       overlap_genes: [CPQ, DIO1, DIO2, TPO]
     curator_note: >-
-      TPO and DIO2 are lower in all three datasets. DIO1 has lower ratios in the two datasets with available
-      measurements. These thyroid hormone metabolism enzymes give the arm a thyroid differentiation component.
-      The expression comparison does not measure circulating hormone.
+      TPO and both deiodinases DIO1 and DIO2 contribute a characteristic thyroid hormone production program.
+      Each has lower tumor expression in every dataset with available measurements. The study measured transcripts
+      rather than circulating hormone.
 published_analyses:
   - reference: PMID:17621275
     reference_title: Gene expression and the biological phenotype of papillary thyroid carcinomas.
@@ -87,11 +85,8 @@ published_analyses:
     membership_note: 233 MSigDB source identifiers map to 233 released symbols. Of these, 232 are in the GOA
       background. The separate MyGeneSet query contains 249 symbols before and 244 after background restriction.
     data_url: https://static-content.springer.com/esm/art%3A10.1038%2Fsj.onc.1210588/MediaObjects/41388_2007_BF1210588_MOESM3_ESM.xls
-    summary: 'All 233 lower source names match the signed worksheet. The higher worksheet contains 451 distinct
-      names. Of those, 444 match MSigDB source names exactly. The remainder include four class II HLA names
-      tokenized by MSigDB: the source HLA-DRA is split and DRA maps to SLC26A3 in the release. I retained
-      the released membership and did not use that mapping as evidence for immune biology. The contrasts are
-      from bulk tissue.'
+    summary: All 233 lower source names match entries in the lower-expression section of Supplementary Table
+      1. The measurement is from bulk thyroid tissue.
   - reference: PMID:40067113
     reference_title: 'GEMDiff: a diffusion workflow bridges between normal and tumor gene expression states:
       a breast cancer case study.'
