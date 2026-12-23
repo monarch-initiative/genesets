@@ -1,0 +1,78 @@
+gene_set_id: LIT:WORM_PATHOGEN_SUSCEPTIBILITY_INCREASED
+gene_set_name: WORM_PATHOGEN_SUSCEPTIBILITY_INCREASED
+collection: LIT:GENETIC
+taxon:
+  id: NCBITaxon:6239
+  label: Caenorhabditis elegans
+direction: UP
+series: SERIES:WORM_PATHOGEN_RESPONSE
+series_role: susceptibility_increased
+n_genes: 193
+description: >-
+  Genes whose perturbation WormBase curates as INCREASING susceptibility to a
+  pathogen (WBPhenotype:0001013), aggregated from the WS298 phenotype_association
+  file over 69 primary papers. One pole of SERIES:WORM_PATHOGEN_RESPONSE, and the
+  pole expected to be confirmatory: losing a defence gene makes the animal more
+  susceptible, so enrichment should return defence itself. MEMBERSHIP CAPTURE: the
+  193 distinct gene public names annotated without a NOT qualifier, of which 152 are
+  GO Consortium worm GAF symbols and form the scored membership; 41 resolve to no
+  GAF symbol. CIRCULARITY CAVEAT: the shared-paper test is underpowered for this
+  pair — only 4 members carry a GO:0042742 annotation bearing a WB_REF reference at
+  all (2 of those 4 share a paper with the phenotype record), while enrichment
+  counts 75 carriers. Most of the defence-response annotations here therefore come
+  from sources the test cannot see (PMID-only, IEA or IBA), so no circularity
+  estimate is claimed for this set.
+  SEED_SOURCE SEMANTICS: `enrichment_recovered` means genesets-rs (Fisher,
+  Bonferroni < 0.05 over all ten worm phenotype sets x GO terms, GO Consortium
+  wb.gaf.gz, GO releases/2026-07-26) recovered the term for this membership;
+  `curator_added` means it did not.
+associations:
+  - term:
+      id: GO:0042742
+      label: defense response to bacterium
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      The dominant term of the whole worm batch: 75 of 196 annotated genes, nominal
+      p ~2e-97. Correct and expected — these are the genes whose loss leaves the
+      animal defenceless — so confirmatory, not an insight. Kept as core_process
+      rather than nonspecific because, unlike determination of adult lifespan, the
+      term names a real effector programme rather than the assay readout.
+  - term:
+      id: GO:0050829
+      label: defense response to Gram-negative bacterium
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    insight: mechanistic
+    curator_note: >-
+      58 of 134 annotated genes, nominal p ~1e-77. More informative than its parent:
+      it identifies the pathogen class the curated assays actually used, which is
+      dominated by Pseudomonas aeruginosa and other Gram-negatives rather than
+      pathogens in general. Marked mechanistic on that specificity, modestly — it
+      narrows the biology rather than restating it.
+  - term:
+      id: GO:0022627
+      label: cytosolic small ribosomal subunit
+    aspect: cellular_component
+    category: false_association
+    confidence: high
+    specificity: ubiquitous
+    seed_source: curator_added
+    recovery_status: membership_gap
+    artifact_cause: wrong_biology
+    curator_note: >-
+      The series' discriminating term, recorded on both poles. The ribosome is the
+      resistance pole's strongest signal (21 of 30) and is absent here: ZERO of this
+      set's 152 members carry the term at all, which is why the status is
+      membership_gap rather than annotation_supported. A method that returned it for
+      both poles would have found the shared "perturbation affects infection outcome"
+      annotation bias rather than the direction-specific biology.

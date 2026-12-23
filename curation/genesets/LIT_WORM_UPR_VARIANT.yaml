@@ -1,0 +1,58 @@
+gene_set_id: LIT:WORM_UPR_VARIANT
+gene_set_name: WORM_UPR_VARIANT
+collection: LIT:GENETIC
+taxon:
+  id: NCBITaxon:6239
+  label: Caenorhabditis elegans
+direction: NA
+n_genes: 89
+description: >-
+  Genes whose perturbation WormBase curates as altering the UNFOLDED PROTEIN
+  RESPONSE (WBPhenotype:0001719), aggregated from the WS298 phenotype_association
+  file over 36 primary papers. The phenotype is a variant response in either
+  direction, so the set has no direction. MEMBERSHIP CAPTURE: the 89 distinct gene
+  public names annotated without a NOT qualifier, of which 71 are GO Consortium worm
+  GAF symbols and form the scored membership; 18 resolve to no GAF symbol.
+  CIRCULARITY: this is the one set of the batch where the shared-paper test finds
+  NO circularity. No member carries a GO:0034620 annotation with a WB_REF reference
+  that also appears on its phenotype record, so the UPR enrichment below rests on
+  annotations independent of the phenotype curation. That makes it the batch's
+  cleanest positive control.
+  SEED_SOURCE SEMANTICS: `enrichment_recovered` means genesets-rs (Fisher,
+  Bonferroni < 0.05 over all ten worm phenotype sets x GO terms, GO Consortium
+  wb.gaf.gz, GO releases/2026-07-26) recovered the term for this membership;
+  `curator_added` means it did not.
+associations:
+  - term:
+      id: GO:0034620
+      label: cellular response to unfolded protein
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: ubiquitous
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      17 of 184 annotated genes, nominal p ~4e-16, all through the closure. The
+      process the phenotype names, so confirmatory rather than mechanistic — but
+      unlike the lifespan and dauer top terms it is not circular: the shared-paper
+      test finds no member whose GO annotation and phenotype record cite the same
+      WBPaper. Recovering it is therefore a genuine hit rather than an echo.
+  - term:
+      id: GO:0005789
+      label: endoplasmic reticulum membrane
+    aspect: cellular_component
+    category: core_component
+    confidence: high
+    specificity: ubiquitous
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    insight: mechanistic
+    curator_note: >-
+      21 of 364 annotated genes, nominal p ~1e-15, with the parent endoplasmic
+      reticulum at 27 of 611 (p ~3e-17) and organelle membrane the single strongest
+      term for this set. Mechanistic: the phenotype is a signalling readout, and
+      enrichment localises it to the compartment whose stress sensors (IRE-1 and its
+      relatives) generate it. The ER membrane is where the mechanism lives, and
+      nothing about "altered UPR reporter" entails that a method will find it.

@@ -1,0 +1,79 @@
+gene_set_id: LIT:WORM_SHORTENED_LIFE_SPAN
+gene_set_name: WORM_SHORTENED_LIFE_SPAN
+collection: LIT:GENETIC
+taxon:
+  id: NCBITaxon:6239
+  label: Caenorhabditis elegans
+direction: DN
+series: SERIES:WORM_LIFE_SPAN
+series_role: shortened
+n_genes: 637
+description: >-
+  Genes whose perturbation WormBase curates as SHORTENING adult life span
+  (WBPhenotype:0001171), aggregated from the WS298 phenotype_association file over
+  261 primary papers. The contrasting pole of SERIES:WORM_LIFE_SPAN, and the pole
+  that should NOT resolve to a mechanism: dying early is the generic outcome of
+  perturbing almost anything important, whereas living longer is specific.
+  MEMBERSHIP CAPTURE: the 637 distinct gene public names annotated without a NOT
+  qualifier, of which 518 are GO Consortium worm GAF symbols and form the scored
+  membership; 119 resolve to no GAF symbol. CIRCULARITY CAVEAT: as for the extended
+  pole, and worse here. Of the 95 members carrying both this phenotype and a
+  GO:0008340 annotation, 57 (60%) share at least one identical WBPaper between the
+  two records. The test sees only GO annotations carrying a WB_REF reference, so 60%
+  is a lower bound.
+  SEED_SOURCE SEMANTICS: `enrichment_recovered` means genesets-rs (Fisher,
+  Bonferroni < 0.05 over all ten worm phenotype sets x GO terms, GO Consortium
+  wb.gaf.gz, GO releases/2026-07-26) recovered the term for this membership;
+  `curator_added` means it did not.
+associations:
+  - term:
+      id: GO:0008340
+      label: determination of adult lifespan
+    aspect: biological_process
+    category: nonspecific
+    confidence: high
+    specificity: ubiquitous
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    artifact_cause: screen_or_assay_artifact
+    insight: confirmatory
+    curator_note: >-
+      The top term (88 of 227, nominal p ~1e-61) and circular for the same reason as
+      in the extended pole, measured at 60% shared-paper overlap here. Nonspecific.
+  - term:
+      id: GO:0006950
+      label: response to stress
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: ubiquitous
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      145 of 1,145 annotated genes, nominal p ~1e-34. Real but uninformative: losing
+      a stress-response gene shortens life, which is what the phenotype already says.
+      Kept as supporting_process rather than nonspecific because stress resistance is
+      genuinely upstream of survival, so no artifact_cause is recorded (the validator
+      allows that field only on nonspecific and false_association); the term is simply
+      very general, covering 1,145 worm genes.
+  - term:
+      id: GO:0006412
+      label: translation
+    aspect: biological_process
+    category: false_association
+    confidence: high
+    specificity: ubiquitous
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    artifact_cause: wrong_biology
+    curator_note: >-
+      The load-bearing contrast of this series, recorded explicitly so the two poles
+      cannot both score on it. Translation is the extended pole's mechanism; for the
+      shortened pole it is NOT significant, and it should not be: the membership does carry 6 of 518 members on
+      the term, against 66 of 622 in the extended pole, so the difference is in the
+      biology rather than in whether the genes could have been found. If an enrichment
+      method returned translation for both poles of a lifespan axis it would have
+      recovered the shared annotation bias of lifespan genes rather than the
+      direction-specific biology, which is exactly the failure this series is here to
+      detect.

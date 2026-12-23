@@ -1,0 +1,105 @@
+gene_set_id: LIT:WORM_EXTENDED_LIFE_SPAN
+gene_set_name: WORM_EXTENDED_LIFE_SPAN
+collection: LIT:GENETIC
+taxon:
+  id: NCBITaxon:6239
+  label: Caenorhabditis elegans
+direction: UP
+series: SERIES:WORM_LIFE_SPAN
+series_role: extended
+n_genes: 768
+description: >-
+  Genes whose perturbation WormBase curates as EXTENDING adult life span
+  (WBPhenotype:0000061), aggregated from the WS298 phenotype_association file over
+  228 primary papers and both perturbation types (RNAi and characterised alleles).
+  This is a curated aggregate, not one screen: it is every gene for which some
+  published experiment reported a long-lived animal. MEMBERSHIP CAPTURE: the 768
+  distinct gene public names annotated to the phenotype without a NOT qualifier, of
+  which 622 are present as gene symbols in the GO Consortium worm GAF and form the
+  scored membership; 146 resolve to no GAF symbol and so carry no GO annotation.
+  CIRCULARITY CAVEAT, which governs how the top term below is scored: a phenotype
+  set drawn from a model-organism database and scored against that same database's
+  GO annotations is partly circular, because the curators who recorded the phenotype
+  also recorded the GO annotation. Measured here: of the 88 members carrying both
+  this phenotype and a GO:0008340 annotation, 39 (44%) have at least one identical
+  WBPaper reference on both. The test covers only GO annotations that carry a
+  WB_REF reference, so it is a lower bound.
+  SEED_SOURCE SEMANTICS: `enrichment_recovered` means genesets-rs (Fisher,
+  Bonferroni < 0.05 over all ten worm phenotype sets x GO terms, GO Consortium
+  wb.gaf.gz, GO releases/2026-07-26) recovered the term for this membership;
+  `curator_added` means it did not.
+associations:
+  - term:
+      id: GO:0006412
+      label: translation
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: ubiquitous
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    insight: mechanistic
+    curator_note: >-
+      The finding of this set, and the reason it is worth curating: 66 of 300
+      annotated genes, nominal p ~2e-24. Reducing translation extends life span in
+      every major model organism, and here it emerges from a membership defined only
+      by "lived longer", with no reference to ribosomes. Carriers are cytosolic and
+      mitochondrial ribosomal proteins and translation factors (rpl-10a, rpl-17,
+      eef-1A.1, eif-2beta, eif-3.F, abce-1, mrpl-12, mrpl-16, mrpl-47, mrps-5,
+      mrps-9, qars-1, rars-1). Mechanistic: translational attenuation is a specific,
+      non-obvious route to longevity, not a restatement of the phenotype, and it is
+      not circular by the reference test (the ribosomal annotations rest on
+      structural and biochemical work, not on lifespan assays).
+  - term:
+      id: GO:0044391
+      label: ribosomal subunit
+    aspect: cellular_component
+    category: core_component
+    confidence: high
+    specificity: ubiquitous
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    insight: mechanistic
+    curator_note: >-
+      42 of 141 annotated genes, nominal p ~4e-21, all through the closure rather
+      than direct annotation. The component counterpart of the translation signal
+      above; recorded separately because it is the structure whose loss produces the
+      phenotype.
+  - term:
+      id: GO:0008340
+      label: determination of adult lifespan
+    aspect: biological_process
+    category: nonspecific
+    confidence: high
+    specificity: ubiquitous
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    artifact_cause: screen_or_assay_artifact
+    insight: confirmatory
+    curator_note: >-
+      The strongest term for this set by far (80 of 227, nominal p ~7e-46) and the
+      least informative. It restates the selection criterion: a gene is in this set
+      because a lifespan assay changed lifespan, and GO:0008340 says the gene
+      participates in determining lifespan. Filed as nonspecific rather than
+      core_process for that reason, with artifact_cause screen_or_assay_artifact,
+      because the annotation traces to the same kind of assay that defined the
+      membership. The measurement behind that judgment: 39 of the 88 members
+      carrying both (44%) share an identical WBPaper between the phenotype record
+      and the GO annotation. A method that returns only this term has learned
+      nothing about the biology; a method that returns translation has.
+  - term:
+      id: GO:0006950
+      label: response to stress
+    aspect: biological_process
+    category: nonspecific
+    confidence: medium
+    specificity: ubiquitous
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    artifact_cause: overly_general_term
+    curator_note: >-
+      Recorded for the contrast with the shortened-life-span pole, where stress
+      response is a leading term. It is not significant for this membership even though
+      90 of its 622 members are annotated to it, which is
+      the honest asymmetry: long-lived mutants are enriched for the translation
+      machinery, short-lived ones for generic stress and development.
