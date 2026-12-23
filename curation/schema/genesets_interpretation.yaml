@@ -693,6 +693,34 @@ enums:
         description: >-
           An artefact of how the set was measured, e.g. fitness genes or
           shared-guide hits in a CRISPR screen, or batch-driven genes.
+      locus_structure_artifact:
+        description: >-
+          For sets built from genetic association: the term's carriers come
+          from one genomic interval, so the enrichment counts one observation
+          as many. Variant-to-gene mapping is positional, so a single
+          associated variant pulls in every gene near it -- an LD block, the
+          MHC, or a tandem gene family such as the histone, butyrophilin or
+          olfactory-receptor clusters. Fisher's exact test treats the carriers
+          as independent and returns an extreme p-value for a single finding.
+          Measure it before using it: count the independent loci the carriers
+          occupy and the share in the largest one
+          (`scripts/measure_gwas_locus_artifacts.py`). Distinct from
+          `screen_or_assay_artifact`, which is about the assay rather than the
+          genome, and from `multifunctional_gene_bias`, which is about
+          annotation depth rather than position.
+      gene_length_bias:
+        description: >-
+          The term's carriers are systematically longer than the rest of the
+          set, so they entered it disproportionately for their genomic
+          footprint rather than their biology. Longer genes contain more common
+          variants (and more coding sequence for a rare-variant filter to hit),
+          and in candidate-gene literature they are also the better-studied
+          ones, so terms loaded with long genes -- synapse, cell adhesion, ion
+          channels, cell junction -- recur across unrelated traits. Measure the
+          carriers' median gene-body length against the set's own other members
+          before using it, not against the genome. Where the term is also
+          root-level or a generic parent of the real finding, prefer
+          `overly_general_term`: that names the more informative defect.
       wrong_biology:
         description: >-
           The association is simply wrong for this set's biology, with none
