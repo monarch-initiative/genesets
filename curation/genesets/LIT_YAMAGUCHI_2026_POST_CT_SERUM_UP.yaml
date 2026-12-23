@@ -1,0 +1,147 @@
+gene_set_id: LIT:YAMAGUCHI_2026_POST_CT_SERUM_UP
+gene_set_name: YAMAGUCHI_2026_POST_CT_SERUM_UP
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+series: SERIES:YAMAGUCHI_2026_POST_CT_SERUM
+series_role: up
+n_genes: 20
+description: >-
+  Serum proteins higher after than before a clinical trunk CT examination
+  in 21 emergency and critical care patients (paired samples, the second
+  taken up to 24 h after the scan), from Yamaguchi et al. (Int J Mol Sci
+  2026, PMID:43175958, https://pmc.ncbi.nlm.nih.gov/articles/PMC13859968/).
+  The question is whether diagnostic CT leaves a mark on the circulating
+  proteome.
+  MEMBERSHIP: Supplementary Table S1 and Table 1, proteins with a paired
+  Wilcoxon FDR below 0.05 and a positive mean log2 fold change: 20 of 434
+  quantified proteins (DIA-NN, label free).
+  DESIGN AND BACKGROUND: GO was run with the quantified proteins as the
+  universe, which is the right choice for serum. The weak point is the
+  contrast itself. The post-CT sample was residual blood drawn for
+  clinical reasons at an unrecorded time up to the next morning, in
+  patients admitted for acute illness or injury, most of whom also got
+  intravenous contrast. Cumulative dose correlated with no protein after
+  correction. The authors list these confounders but still frame the
+  changes as responses around CT.
+  INTERPRETATION: SAA1, SAA2 and CRP rising over the first day is the
+  hepatic acute-phase response to whatever brought the patient in, and
+  CKM rising points to muscle injury. Nothing here separates radiation
+  from the passage of time.
+contexts:
+- term:
+    id: UBERON:0001977
+    label: blood serum
+  context_type: anatomical_structure
+  role_note: Residual clinical serum, pre-CT and up to 24 h post-CT, from the same patients.
+- term:
+    id: GO:0010212
+    label: response to ionizing radiation
+  context_type: experimental_condition
+  role_note: Diagnostic trunk CT (with contrast in 19 of 21 patients); exposure is confounded with time since admission and contrast.
+associations:
+- term:
+    id: GO:0006953
+    label: acute-phase response
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: core_process
+  confidence: high
+  specificity: lineage_shared
+  recovery_status: annotation_gap
+  curator_note: >-
+    The real signal in the list, but an acute-phase response to the
+    patients' illness over the sampling interval, not to the scan. In
+    current human GOA only 5 of the 20 carry the term (APCS, CRP, LBP,
+    ORM1, ORM2), still about 12-fold over the quantified proteins (p about
+    2e-5). SAA1, SAA2 and SERPINA3, textbook acute-phase proteins, have no
+    acute-phase response annotation, so a current-GOA rerun undercounts the
+    paper's 9.
+  evidence:
+  - reference: PMID:43175958
+    reference_title: Differences in the Circulating Serum Proteome Between Samples Collected Before and After a Clinical Computed Tomography Examination in Emergency Patients
+    supports: SUPPORT
+    evidence_source: HUMAN_CLINICAL
+    snippet: The altered proteins were significantly enriched in BP related to acute inflammatory response, acute-phase responses, inflammatory responses, and innate immunity.
+    explanation: The authors' enriched terms.
+- term:
+    id: GO:0006954
+    label: inflammatory response
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  recovery_status: annotation_supported
+  curator_note: >-
+    Nine of the 20, 5.4-fold over the quantified proteins (p about 7e-6).
+    The paper's count of 18 mixes the two directions: six of its carriers
+    are in the down list of this series.
+- term:
+    id: GO:0045087
+    label: innate immune response
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: nonspecific
+  confidence: medium
+  specificity: broadly_expressed
+  recovery_status: annotation_supported
+  artifact_cause: overly_general_term
+  curator_note: >-
+    Seven of the 20, 3.1-fold (p about 4e-3). The paper's 18 carriers again
+    span both lists and include complement and immunoglobulin proteins that
+    make up much of serum.
+- term:
+    id: GO:0006956
+    label: complement activation
+  seed_source: curator_added
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  specificity: broadly_expressed
+  recovery_status: annotation_supported
+  curator_note: >-
+    The authors discuss C5, C8B and C9 rising. Four carriers, 2.4-fold over
+    the quantified proteins (p about 0.08): not enriched, and the changes are
+    small (log2 fold change 0.1 to 0.23).
+published_analyses:
+- reference: PMID:43175958
+  reference_title: Differences in the Circulating Serum Proteome Between Samples Collected Before and After a Clinical Computed Tomography Examination in Emergency Patients
+  analysis_role: original
+  method: >-
+    Over-representation of GO biological process terms and KEGG pathways
+    for all 44 changed proteins together (41 mapped to Entrez), with the
+    328 mapped quantified proteins as background and Benjamini-Hochberg
+    correction.
+  membership_size: 41
+  membership_note: The paper tested up and down proteins together; this file holds the 20 that rose.
+  correction: FDR
+  significance_threshold: 0.05
+  data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13859968/
+  summary: >-
+    Table 2: acute inflammatory response, acute-phase response,
+    inflammatory response, positive regulation of cytokine production,
+    tumor necrosis factor production and innate immune response, all at
+    FDR 0.0238; nothing in cellular component, molecular function or KEGG.
+  snippet: Of the 434 quantified proteins, 44 showed significant differences in abundance between pre- and post-CT samples, comprising 20 increased and 24 decreased proteins.
+  reported_terms:
+  - reported_label: acute-phase response
+    term:
+      id: GO:0006953
+      label: acute-phase response
+    significant: true
+    authors_stance: highlighted
+  - reported_label: inflammatory response
+    term:
+      id: GO:0006954
+      label: inflammatory response
+    significant: true
+    authors_stance: highlighted
+  - reported_label: innate immune response
+    term:
+      id: GO:0045087
+      label: innate immune response
+    significant: true
+    authors_stance: highlighted
