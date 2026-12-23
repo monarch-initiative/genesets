@@ -1,0 +1,142 @@
+gene_set_id: LIT:ZHANG_2026_RESVERATROL_HFD_QUADRICEPS_REVERSED_UP
+gene_set_name: ZHANG_2026_RESVERATROL_HFD_QUADRICEPS_REVERSED_UP
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:10116
+  label: Rattus norvegicus
+direction: UP
+series: SERIES:ZHANG_2026_RESVERATROL_HFD_QUADRICEPS_REVERSED
+series_role: up
+n_genes: 83
+description: >-
+  Genes higher in quadriceps of rats fed a high-fat diet for 5 weeks than
+  in chow-fed controls and lower again in high-fat-fed rats given
+  resveratrol, from Zhang et al. (Cells 2026, PMID:43176607,
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC13858511/). The hypothesis is
+  that resveratrol counters diet-induced extracellular matrix remodeling in
+  muscle.
+  MEMBERSHIP: Supplementary Table S2, the 85 "directionally reversed"
+  genes with a higher high-fat-diet level: unadjusted p below 0.05 and a
+  1.5-fold change in both the diet and the resveratrol comparison, in
+  opposite directions. Two unplaced or uncharacterized rat models are left
+  out, giving 83.
+  DESIGN AND BACKGROUND: RNA-seq used three rats per group, and both
+  comparisons share the same three high-fat-diet rats, so anything odd
+  about those three samples is selected as a reversal by construction.
+  Only 15 of the 112 reversed genes pass FDR in the diet comparison, and 5
+  pass in both. In Supplementary Table S3 the chow, chow plus resveratrol
+  and high-fat plus resveratrol groups sit together (median log2 change
+  against chow +0.08 and +0.04), while the high-fat group alone is up 0.8
+  log2 units. That is the pattern of one deviant group, not of a diet
+  effect that resveratrol undoes. RT-qPCR on other rats matched the
+  direction for five chosen genes.
+  INTERPRETATION: the list is a connective tissue block (Col3a1, Col5a2,
+  Col6a1, Fbn1, Postn, Dpt, Mmp2), the signature of more fibroblast-rich
+  tissue in three dissected muscles. The collagen terms are real for the
+  list, but the list may not be a diet or drug response.
+contexts:
+- term:
+    id: UBERON:0001377
+    label: quadriceps femoris
+  context_type: anatomical_structure
+  role_note: Whole quadriceps after 5 weeks of diet with daily gavage.
+- term:
+    id: CHEBI:27881
+    label: resveratrol
+  context_type: chemical_perturbagen
+  role_note: Oral gavage during high-fat feeding; the set is genes up with the diet and down with resveratrol.
+associations:
+- term:
+    id: GO:0030199
+    label: collagen fibril organization
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: core_process
+  confidence: medium
+  specificity: lineage_shared
+  recovery_status: annotation_supported
+  curator_note: >-
+    The authors' top term. Seven carriers in current rat GOA (Col3a1,
+    Col5a2, Col6a1, Col14a1, Adamts2, Dpt, Loxl2), about 28-fold over the
+    genome. A strong fibroblast matrix signal; whether it reflects diet,
+    drug or dissection cannot be told from three rats per group.
+  evidence:
+  - reference: PMID:43176607
+    reference_title: Resveratrol Modulates High-Fat Diet-Associated Skeletal Muscle Alterations and Extracellular Matrix-Related Transcriptional Responses
+    supports: SUPPORT
+    evidence_source: MODEL_ORGANISM
+    snippet: After Benjamini–Hochberg correction, GO analysis identified collagen fibril organisation and extracellular matrix organisation as significantly enriched biological process terms
+    explanation: The authors' enriched terms for the 112 reversed genes.
+- term:
+    id: GO:0030198
+    label: extracellular matrix organization
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: core_process
+  confidence: medium
+  specificity: broadly_expressed
+  recovery_status: annotation_supported
+  curator_note: >-
+    Fifteen carriers (adding Fbn1, Fn1, Postn, Mmp2, Mmp14, Mfap4, Smoc2,
+    Ccdc80), about 13-fold over the genome. Same caveat as above.
+- term:
+    id: GO:0031012
+    label: extracellular matrix
+  seed_source: curator_added
+  aspect: cellular_component
+  category: core_component
+  confidence: high
+  specificity: broadly_expressed
+  recovery_status: annotation_supported
+  curator_note: >-
+    Thirty-four of 80 annotated genes, about 19-fold over the genome: the
+    list is mostly secreted matrix proteins, which is why it reads as
+    tissue composition.
+- term:
+    id: GO:0006936
+    label: muscle contraction
+  seed_source: curator_added
+  aspect: biological_process
+  category: false_association
+  confidence: medium
+  specificity: lineage_shared
+  recovery_status: false_association
+  artifact_cause: wrong_biology
+  curator_note: >-
+    Added as a negative control: one carrier, no enrichment. Nothing in the
+    list speaks to the muscle fibers themselves, so the paper's fiber
+    morphology findings get no support from it.
+published_analyses:
+- reference: PMID:43176607
+  reference_title: Resveratrol Modulates High-Fat Diet-Associated Skeletal Muscle Alterations and Extracellular Matrix-Related Transcriptional Responses
+  analysis_role: original
+  tool: clusterProfiler
+  method: >-
+    Over-representation of GO biological process, cellular component and
+    molecular function terms and KEGG pathways for all 112 reversed genes
+    together, with the expressed genes carrying an annotation as
+    background and Benjamini-Hochberg correction.
+  annotation_source: org.Rn.eg.db
+  membership_size: 112
+  membership_note: The paper tested both reversal directions together; this file holds the 85 genes up with the diet (83 kept).
+  correction: FDR
+  significance_threshold: 0.05
+  data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13858511/
+  summary: >-
+    Figure 6B and Figure S4: collagen fibril organisation and extracellular
+    matrix organisation significant for biological process; KEGG protein
+    digestion and absorption the only significant pathway.
+  snippet: A total of 112 candidate genes showed opposite expression directions, including 85 with an HFD-upregulated/HFDR-downregulated pattern and 27 with an HFD-downregulated/HFDR-upregulated pattern
+  reported_terms:
+  - reported_label: collagen fibril organisation
+    term:
+      id: GO:0030199
+      label: collagen fibril organization
+    significant: true
+    authors_stance: highlighted
+  - reported_label: extracellular matrix organisation
+    term:
+      id: GO:0030198
+      label: extracellular matrix organization
+    significant: true
+    authors_stance: highlighted

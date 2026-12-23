@@ -1,0 +1,113 @@
+gene_set_id: LIT:ZHANG_2026_RESVERATROL_HFD_QUADRICEPS_REVERSED_DN
+gene_set_name: ZHANG_2026_RESVERATROL_HFD_QUADRICEPS_REVERSED_DN
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:10116
+  label: Rattus norvegicus
+direction: DN
+series: SERIES:ZHANG_2026_RESVERATROL_HFD_QUADRICEPS_REVERSED
+series_role: down
+n_genes: 21
+description: >-
+  Genes lower in quadriceps of rats fed a high-fat diet for 5 weeks than in
+  chow-fed controls and higher again in high-fat-fed rats given
+  resveratrol, from Zhang et al. (Cells 2026, PMID:43176607,
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC13858511/).
+  MEMBERSHIP: Supplementary Table S2, the 27 "directionally reversed"
+  genes with a lower high-fat-diet level (unadjusted p below 0.05 and a
+  1.5-fold change in both comparisons, in opposite directions). Retroviral
+  element and unplaced models are left out, giving 21.
+  DESIGN AND BACKGROUND: as for the up list, three rats per group and a
+  shared high-fat-diet group in both comparisons. Here the high-fat group
+  is down a median 1.4 log2 units against chow, while the chow plus
+  resveratrol and high-fat plus resveratrol groups are within 0.2 of chow.
+  INTERPRETATION: the authors did not discuss this half of the reversal.
+  It is led by glucocorticoid and clock-regulated genes (Fkbp5, Ddit4,
+  Klf9, Per1, Cdkn1a, Slc7a5), which change with time of day and stress at
+  tissue collection. Lower levels in one group of three rats point to how
+  or when that group was sampled.
+contexts:
+- term:
+    id: UBERON:0001377
+    label: quadriceps femoris
+  context_type: anatomical_structure
+  role_note: Whole quadriceps after 5 weeks of diet with daily gavage.
+- term:
+    id: CHEBI:27881
+    label: resveratrol
+  context_type: chemical_perturbagen
+  role_note: Oral gavage during high-fat feeding; the set is genes down with the diet and up with resveratrol.
+associations:
+- term:
+    id: GO:0051384
+    label: response to glucocorticoid
+  seed_source: curator_added
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: medium
+  specificity: broadly_expressed
+  recovery_status: annotation_gap
+  curator_note: >-
+    Three carriers in current rat GOA (Cdkn1a, Ddit4, Klf9), about 9-fold
+    over the genome (p about 4e-3). Fkbp5 and Per1, the best-known
+    glucocorticoid targets, are in the list but not annotated to the term
+    in rat. Read as a sampling-time or stress difference, not as diet or
+    resveratrol biology.
+  evidence:
+  - reference: PMID:43176607
+    reference_title: Resveratrol Modulates High-Fat Diet-Associated Skeletal Muscle Alterations and Extracellular Matrix-Related Transcriptional Responses
+    supports: SUPPORT
+    evidence_source: MODEL_ORGANISM
+    snippet: A total of 112 candidate genes showed opposite expression directions, including 85 with an HFD-upregulated/HFDR-downregulated pattern and 27 with an HFD-downregulated/HFDR-upregulated pattern
+    explanation: The membership of this list; the paper gives it no separate GO.
+- term:
+    id: GO:0048511
+    label: rhythmic process
+  seed_source: curator_added
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  specificity: broadly_expressed
+  recovery_status: annotation_supported
+  curator_note: >-
+    Three carriers (Per1, Klf9, Gnrh1), about 9-fold over the genome (p
+    about 4e-3). Per1 rises within an hour of a stress or light change, so
+    small differences in collection time between groups shift it.
+- term:
+    id: GO:0030198
+    label: extracellular matrix organization
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: false_association
+  confidence: high
+  specificity: broadly_expressed
+  recovery_status: false_association
+  artifact_cause: wrong_biology
+  curator_note: >-
+    The paper's pooled term has no carrier in this half of the reversal;
+    all of its signal comes from the up list.
+published_analyses:
+- reference: PMID:43176607
+  reference_title: Resveratrol Modulates High-Fat Diet-Associated Skeletal Muscle Alterations and Extracellular Matrix-Related Transcriptional Responses
+  analysis_role: original
+  tool: clusterProfiler
+  method: >-
+    Over-representation of GO and KEGG terms for all 112 reversed genes
+    together, with the expressed genes carrying an annotation as
+    background and Benjamini-Hochberg correction.
+  annotation_source: org.Rn.eg.db
+  membership_size: 112
+  membership_note: The paper tested both reversal directions together; this file holds the 27 genes down with the diet (21 kept).
+  correction: FDR
+  significance_threshold: 0.05
+  data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13858511/
+  summary: >-
+    Collagen fibril organisation and extracellular matrix organisation for
+    the pooled list, both carried by genes in the up half.
+  reported_terms:
+  - reported_label: extracellular matrix organisation
+    term:
+      id: GO:0030198
+      label: extracellular matrix organization
+    significant: true
+    authors_stance: highlighted
