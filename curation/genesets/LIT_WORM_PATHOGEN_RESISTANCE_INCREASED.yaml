@@ -17,18 +17,25 @@ description: >-
   MEMBERSHIP CAPTURE: the 131 distinct gene public names annotated without a NOT
   qualifier, of which 107 are GO Consortium worm GAF symbols and form the scored
   membership; 24 resolve to no GAF symbol. CIRCULARITY: the shared-paper test is
-  VACUOUS for this set and cannot be quoted as evidence of cleanliness. Of the 22
-  members annotated to GO:0022627 through the closure, ZERO carry a WB_REF-bearing
-  annotation to it, and the same holds for translation: every ribosomal annotation
-  on these genes is IBA or IEA citing a GO_REF (checked directly in
-  gene_association.WS298.wb.gz — rps-2, rps-5, rps-7, rps-8, rps-9 are all
-  GO_REF:0000033 by IBA, rps-3A is GO_REF:0000104 by IEA). An earlier version of
-  this file reported "no shared paper" as though it were a finding; with a
-  denominator of zero it was not. The structural argument survives and is in fact
-  stronger: because these annotations are computationally projected, no WormBase
-  phenotype curator wrote them, so the result cannot be circular with WormBase
-  phenotype curation at all. It is also, for the same reason, not independently
-  corroborated by worm experiments.
+  VACUOUS for this set and cannot be quoted as evidence of cleanliness. Of the 21
+  scored members annotated to GO:0022627 through the closure, ZERO have an annotation
+  citing a paper, and the same holds for translation (23 carriers, 0 testable). An
+  earlier version reported "no shared paper" as though it were a finding; with a
+  denominator of zero it was not. The evidence profile is now MEASURED over the
+  closure carriers rather than argued from a handful of hand-checked genes:
+  GO:0022627 is IBA:20, IEA:2, ISS:2 and GO:0006412 is IEA:25, IBA:6, ISS:2 — not one
+  experimental code between them. WormBase's GAF carries only GO_REF rows
+  (computational, citing no paper) and WB_REF|PMID rows (curated), with no PMID-only
+  rows, so zero testable members means no curator cited any paper for these
+  annotations at all. The structural argument therefore holds and is stronger than
+  the vacuous percentage: these are computational projections, so no WormBase
+  phenotype curator wrote them and the result cannot be circular with WormBase
+  phenotype curation. For the same reason it is not independently corroborated by
+  worm experiment either — it rests on orthology-based inference.
+  All circularity figures in this file are measured on the SCORED membership
+  against WormBase's own gene_association.WS298.wb.gz, with "testable" meaning
+  the carrier's annotation cites a paper at all; see
+  LIT_WORM_EXTENDED_LIFE_SPAN.yaml for the full method note.
   SEED_SOURCE SEMANTICS: `enrichment_recovered` means genesets-rs (Fisher,
   Bonferroni < 0.05 over all ten worm phenotype sets x GO terms, GO Consortium
   wb.gaf.gz, GO releases/2026-07-26) recovered the term for this membership;

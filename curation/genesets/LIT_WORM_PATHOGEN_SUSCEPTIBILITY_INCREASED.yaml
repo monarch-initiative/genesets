@@ -16,21 +16,27 @@ description: >-
   susceptible, so enrichment should return defence itself. MEMBERSHIP CAPTURE: the
   193 distinct gene public names annotated without a NOT qualifier, of which 152 are
   GO Consortium worm GAF symbols and form the scored membership; 41 resolve to no
-  GAF symbol. CIRCULARITY, and it is the worst in the batch: 64 of the 82 testable
-  members (78%) share an identical WBPaper between the phenotype record and their
-  GO:0042742 annotation, 52 of 66 (79%) for the Gram-negative child, and 15 of 28
-  (54%) for the Gram-positive one. CORRECTION: an earlier version of this file said
-  the test was underpowered here and claimed no estimate, on the basis of 4 testable
-  members. That was wrong — it counted only DIRECT annotations to the exact GO id,
-  while most carriers reach the term through the closure. Measured closure-aware the
-  denominator is 82, not 4, and this set is the most circular of the seven, not the
-  least measurable. The defence terms below are filed accordingly.
+  GAF symbol. CIRCULARITY, and it is the second worst in the batch after moulting:
+  60 of the 77 testable members (78%) share an identical WBPaper between the
+  phenotype record and their GO:0042742 annotation, 48 of 61 (79%) for the
+  Gram-negative child, and 15 of 28 (54%) for the Gram-positive one. TWO CORRECTIONS
+  to earlier versions. First, the original claimed the test was underpowered here
+  and offered no estimate, on the basis of 4 testable members; that counted only
+  DIRECT annotations to the exact GO id while most carriers reach the term through
+  the closure, so the denominator is 77, not 4. Second, the revision that fixed
+  that then called this set "the worst in the batch" and "the most circular of the
+  seven"; moulting is higher at 82%, so this set is second, and those claims are
+  corrected here. The defence terms below are filed accordingly.
   WHAT THIS SET IS FOR: of its 94 significant terms, every strong one is a defence
   or response-to-stimulus term at some level of generality — the phenotype restated
   at 78% shared-paper overlap. It therefore earns its place as an honest NEGATIVE
   CONTROL: a set where GO enrichment recovers the selection criterion and almost
   nothing else. The one exception is the MAPK cascade result below, which is the
   only mechanistic claim this set supports.
+  All circularity figures in this file are measured on the SCORED membership
+  against WormBase's own gene_association.WS298.wb.gz, with "testable" meaning
+  the carrier's annotation cites a paper at all; see
+  LIT_WORM_EXTENDED_LIFE_SPAN.yaml for the full method note.
   SEED_SOURCE SEMANTICS: `enrichment_recovered` means genesets-rs (Fisher,
   Bonferroni < 0.05 over all ten worm phenotype sets x GO terms, GO Consortium
   wb.gaf.gz, GO releases/2026-07-26) recovered the term for this membership;
@@ -49,8 +55,9 @@ associations:
     insight: confirmatory
     curator_note: >-
       The dominant term of the whole worm batch: 75 of 196 annotated genes, nominal
-      p ~2e-97, and at 78% shared-paper overlap (64 of 82 testable members) the most
-      circular result in the batch. An earlier version filed this as core_process,
+      p ~2e-97, and at 78% shared-paper overlap (60 of 77 testable members; 77% of
+      all 78 closure carriers) the second most circular result in the batch, behind
+      moulting at 82%. An earlier version filed this as core_process,
       arguing the term names a real effector programme rather than an assay readout.
       That distinction does not survive the measurement: whatever the term means in
       the abstract, in THIS membership it is overwhelmingly the same curators citing
@@ -70,8 +77,9 @@ associations:
     artifact_cause: screen_or_assay_artifact
     insight: confirmatory
     curator_note: >-
-      58 of 134 annotated genes, nominal p ~1e-77, and 79% shared-paper overlap (52
-      of 66 testable), the highest in the batch. TWO CORRECTIONS to an earlier
+      58 of 134 annotated genes, nominal p ~1e-77, and 79% shared-paper overlap (48
+      of 61 testable), the highest of this set and second in the batch behind
+      moulting's 82%. TWO CORRECTIONS to an earlier
       version of this entry, both material. First, it claimed the term "identifies
       the pathogen class the curated assays actually used, which is dominated by
       Pseudomonas aeruginosa". That was read off the GO term's label, not measured
@@ -90,20 +98,39 @@ associations:
     specificity: broadly_expressed
     seed_source: enrichment_recovered
     recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      13 of 45 annotated genes, nominal p ~7e-15. Filed CONFIRMATORY, not
+      mechanistic: an earlier version argued the p38 module here while filing this
+      generic cascade term, and the carriers span all three arms — p38 (nsy-1,
+      sek-1, pmk-1), KGB-1/JNK (jkk-1, mek-1, mlk-1, kgb-1 through the closure) and
+      ERK (lin-45, mek-2, mpk-1) — so the generic term does not itself carry the
+      specific claim. The specific claim is made by GO:0038066 below, which is the
+      term the argument was always about. Circularity 6 of 12 testable (50%), 46% of
+      all 13 carriers.
+  - term:
+      id: GO:0038066
+      label: p38MAPK cascade
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
     insight: mechanistic
     curator_note: >-
-      The one informative result this set yields, and the reason it is worth keeping
-      once the defence terms are filed as artifacts: 13 of 45 annotated genes,
-      nominal p ~7e-15. The carriers are the canonical C. elegans innate-immunity
-      signalling cassettes rather than effectors — nsy-1, sek-1 and pmk-1, the
-      complete p38 MAPK module that is the central pathway of worm innate immunity,
-      together with the KGB-1/JNK arm (jkk-1, mek-1, mlk-1, kgb-1 through the
-      closure) and the ERK arm (lin-45, mek-2, mpk-1). Mechanistic because "more
-      susceptible to pathogen" says nothing about the route, and the enrichment
-      answers with the signalling axis rather than with antimicrobial output.
-      Circularity 6 of 12 testable members (50%) — real and worth stating, but half
-      the evidence is independent, against 78-79% for the defence terms, and the
-      claim being made (signal transduction) is not the claim the phenotype makes.
+      The one genuinely informative result this set yields, and the reason it is
+      worth keeping once the defence terms are filed as artifacts: 6 of the 8 genes
+      GO knows for the worm p38 cascade, nominal p ~1e-10. Carriers are nsy-1, sek-1
+      and pmk-1 — the complete NSY-1/SEK-1/PMK-1 module that is the central pathway
+      of C. elegans innate immunity — plus mek-1, mkk-4 and mlk-1. Mechanistic:
+      "more susceptible to pathogen" says nothing about the route, and the
+      enrichment answers with the specific signalling cassette rather than with
+      antimicrobial output. Circularity is TOO THIN to quote (6 testable, 3 of them
+      sharing a paper), so this is recorded as a specific, non-tautological recovery
+      whose independence is not established either way — not as a clean one. The
+      sister JNK cascade (GO:0007254) is also significant at 5 of 10 but is left
+      unfiled: 3 testable members, 0 sharing, too thin to interpret.
   - term:
       id: GO:0022627
       label: cytosolic small ribosomal subunit

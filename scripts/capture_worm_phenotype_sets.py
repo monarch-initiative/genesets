@@ -87,7 +87,8 @@ MEASURED_TERMS = {
     "WBPhenotype:0000012": ["GO:0040024", "GO:0008286", "GO:0007179"],
     "WBPhenotype:0001719": ["GO:0034620", "GO:0005789"],
     "WBPhenotype:0000638": ["GO:0018996", "GO:0006897"],
-    "WBPhenotype:0001013": ["GO:0042742", "GO:0050829", "GO:0050830", "GO:0000165"],
+    "WBPhenotype:0001013": ["GO:0042742", "GO:0050829", "GO:0050830", "GO:0000165",
+                           "GO:0038066", "GO:0007254"],
     "WBPhenotype:0001014": ["GO:0022627", "GO:0006412"],
 }
 
@@ -130,10 +131,21 @@ def read_closure(path: str) -> dict[str, set[str]]:
 
 
 def read_go_annotations(path: str):
-    """From WormBase's own GAF, per gene: every annotated GO id, and the subset of
-    those ids whose annotation carries a WB_REF, with the WBPaper ids it cites."""
+    """From WormBase's own GAF, per gene: every annotated GO id, the subset whose
+    annotation carries a WB_REF (with the WBPaper ids), and the evidence codes.
+
+    WormBase's own GAF carries exactly two reference forms, checked over the whole
+    file: ``GO_REF:nnnnnnn`` (282,105 rows, the computational projections) and
+    ``WB_REF:WBPapernnnnnnn|PMID:nnnnnnnn`` (30,092 rows, the curated ones). There
+    are NO PMID-only rows. So "carries a WB_REF" and "cites a paper at all" are the
+    same predicate here, and a gene annotated only through GO_REF cannot share a
+    paper with anything. That is why the testable count is not merely a sampling of
+    the carriers: it is every carrier whose annotation cites a paper.
+    """
     annotated: dict[str, set[str]] = collections.defaultdict(set)
     refs: dict[str, dict[str, set[str]]] = collections.defaultdict(
+        lambda: collections.defaultdict(set))
+    codes: dict[str, dict[str, set[str]]] = collections.defaultdict(
         lambda: collections.defaultdict(set))
     with gzip.open(path, "rt") as handle:
         for line in handle:
@@ -144,32 +156,42 @@ def read_go_annotations(path: str):
                 continue
             gene, term = f[2], f[4]
             annotated[gene].add(term)
+            codes[gene][term].add(f[6])
             papers = {r.replace("WB_REF:", "") for r in f[5].split("|")
                       if r.startswith("WB_REF:")}
             if papers:
                 refs[gene][term] |= papers
-    return annotated, refs
+    return annotated, refs, codes
 
 
-def circularity(members, term, anc, annotated, refs):
-    """closure carriers, testable members, and those sharing a WBPaper.
+def circularity(members, term, anc, annotated, refs, codes):
+    """closure carriers, testable members, those sharing a WBPaper, evidence codes.
+
+    ``members`` MUST be the scored membership (the GAF-resolved subset), not every
+    gene WormBase annotates to the phenotype. An earlier version passed the
+    unfiltered list, which let the testable count exceed the enrichment's own
+    carrier count for the same term -- impossible within one population, and the
+    sign that two different populations were being mixed.
 
     A member is TESTABLE only if its annotation to this term or one of its
-    descendants carries a WB_REF; computationally projected annotations (IBA, IEA,
-    ISS, which cite a GO_REF) cannot be compared against phenotype references at
-    all, and counting them as clean is what made the earlier version wrong.
+    descendants cites a paper (a WB_REF). Annotations projected computationally cite
+    a GO_REF and no paper, so they cannot be compared against phenotype references
+    at all; counting them as clean is what made the first version wrong.
     """
-    closure, testable, shared = [], [], []
+    closure, testable, shared, ev = [], [], [], collections.Counter()
     for gene in members:
-        if any(term in anc[t] for t in annotated.get(gene, ())):
+        hits = [t for t in annotated.get(gene, ()) if term in anc[t]]
+        if hits:
             closure.append(gene)
+            for t in hits:
+                ev.update(codes.get(gene, {}).get(t, ()))
         cited = {t: papers for t, papers in refs.get(gene, {}).items()
                  if term in anc[t]}
         if cited:
             testable.append(gene)
             if members[gene] & set().union(*cited.values()):
                 shared.append(gene)
-    return closure, testable, shared
+    return closure, testable, shared, ev
 
 
 def main() -> int:
@@ -184,7 +206,7 @@ def main() -> int:
     symbols = gaf_symbols(args.gaf)
     phenotypes = read_phenotypes(args.phenotypes)
     anc = read_closure(args.closure)
-    annotated, refs = read_go_annotations(args.wb_gene_association)
+    annotated, refs, codes = read_go_annotations(args.wb_gene_association)
     print(f"worm GAF: {len(symbols)} gene symbols", file=sys.stderr)
 
     for pid, name in SETS.items():
@@ -197,18 +219,27 @@ def main() -> int:
             f"{name}: {len(genes)} genes -> {len(kept)} in GAF ({len(dropped)} not), "
             f"{len(papers)} papers", file=sys.stderr,
         )
+        # Measured on `scored`, the GAF-resolved membership the enrichment sees, so
+        # the closure count here is the enrichment's own carrier count for the term.
+        scored = {g: papers for g, papers in genes.items() if g in symbols}
         for term in MEASURED_TERMS[pid]:
-            closure, testable, shared = circularity(genes, term, anc, annotated, refs)
+            closure, testable, shared, ev = circularity(
+                scored, term, anc, annotated, refs, codes)
             if not testable:
-                verdict = ("VACUOUS: no member's annotation to this term carries a "
-                           "WB_REF, so the test says nothing either way")
+                verdict = ("VACUOUS: not one carrier's annotation cites a paper, so "
+                           "the test says nothing either way")
             elif len(testable) < MIN_TESTABLE:
                 verdict = (f"TOO THIN to quote ({len(testable)} testable "
                            f"< {MIN_TESTABLE})")
             else:
-                verdict = f"{len(shared) / len(testable) * 100:.0f}% share a WBPaper"
+                verdict = (f"{len(shared) / len(testable) * 100:.0f}% of testable "
+                           f"share a WBPaper "
+                           f"({len(shared) / len(closure) * 100:.0f}% of all carriers)")
+            codes_seen = ", ".join(f"{c}:{n}" for c, n in ev.most_common())
             print(f"    {term}: closure {len(closure)}, testable {len(testable)}, "
                   f"shared {len(shared)} -- {verdict}", file=sys.stderr)
+            print(f"        evidence codes over the closure carriers: {codes_seen}",
+                  file=sys.stderr)
         print("\t".join([name, f"wormbase_phenotype_{RELEASE}:{pid}:taxon6239", *kept]))
     return 0
 
