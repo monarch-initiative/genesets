@@ -1,0 +1,123 @@
+gene_set_id: MSIGDB:DER_IFN_BETA_RESPONSE_DN
+gene_set_name: DER_IFN_BETA_RESPONSE_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 8
+description: >-
+  Der et al. compared human HT1080 fibrosarcoma cells six hours after exogenous interferon treatment with
+  untreated cells. This pair uses the interferon-beta column. Lower expression after interferon-beta.
+associations:
+  - term:
+      id: GO:0048009
+      label: insulin-like growth factor receptor signaling pathway
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: low
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    evidence:
+      - reference: PMID:9861020
+        reference_title: Identification of genes differentially regulated by interferon alpha, beta, or gamma
+          using oligonucleotide arrays.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          Table 3 reports a greater than 6.4-fold decrease in the IGF2 probe under interferon-beta. Source
+          mappings include X03562 (IGF2).
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.009849864
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 8
+      target_size: 24
+      overlap_genes: [IGF2]
+    curator_note: >-
+      IGF2 is the only annotated ligand in this eight-gene arm. IGF1R is absent. The fold decrease identifies
+      a growth-factor transcript without establishing the state of the receptor pathway.
+  - term:
+      id: GO:0005764
+      label: lysosome
+    aspect: cellular_component
+    category: supporting_process
+    confidence: low
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:9861020
+        reference_title: Identification of genes differentially regulated by interferon alpha, beta, or gamma
+          using oligonucleotide arrays.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          Table 3 reports fold decreases of greater than 3.5 for SGSH and 4 for the zinc transporter. The
+          compartment assignment follows from the mapped products. Source mappings include U30894_at (SGSH),
+          U76010_at (SLC30A3).
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.0417512
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 8
+      target_size: 816
+      overlap_genes: [SGSH, SLC30A3]
+    curator_note: >-
+      SGSH and SLC30A3 encode a lysosomal enzyme and a zinc transporter with a lysosomal annotation, respectively.
+      These two transcripts provide limited evidence for a shared compartment. Lysosome physiology was not
+      assayed.
+  - term:
+      id: GO:0050671
+      label: positive regulation of lymphocyte proliferation
+    aspect: biological_process
+    category: false_association
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    evidence:
+      - reference: PMID:9861020
+        reference_title: Identification of genes differentially regulated by interferon alpha, beta, or gamma
+          using oligonucleotide arrays.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          The methods identify the cultured human fibrosarcoma line. The experiment included no lymphocyte
+          population. Source mappings include U62437_at (CHRNB2), X03562 (IGF2), U78798_at (TRAF6).
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 1.109972e-05
+      p_adjust: 0.2329164
+      overlap: 3
+      query_size: 8
+      target_size: 115
+      overlap_genes: [CHRNB2, IGF2, TRAF6]
+    curator_note: >-
+      CHRNB2, IGF2 and TRAF6 carry annotations to lymphocyte proliferation. The measured cells were HT1080
+      fibrosarcoma cells in monoculture. This hit describes functions in another cell type.
+    artifact_cause: wrong_biology
+published_analyses:
+  - reference: PMID:9861020
+    reference_title: Identification of genes differentially regulated by interferon alpha, beta, or gamma
+      using oligonucleotide arrays.
+    analysis_role: original
+    method: Affymetrix Hu6800 expression arrays compared one RNA sample per condition. Each sample was hybridized
+      to four chips covering different probes. The published tables selected genes across all three treatments,
+      so an individual treatment column can contain smaller changes.
+    membership_note: 11 MSigDB source identifiers map to 8 released symbols. Of these, 8 are in the GOA background.
+      Using its own source-to-symbol mappings, the MyGeneSet query contains 8 symbols before and 8 after background
+      restriction. The association statistics use the released symbols in the GOA background.
+    data_url: https://www.pnas.org/doi/10.1073/pnas.95.26.15623
+    summary: Table 3 lists decreases relative to untreated cells. All released source mappings in this arm
+      agree in direction with the corresponding treatment column.
+series: SERIES:DER_IFN_BETA_RESPONSE
+series_role: Lower expression after interferon-beta
