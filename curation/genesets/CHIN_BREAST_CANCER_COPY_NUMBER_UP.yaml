@@ -1,0 +1,108 @@
+gene_set_id: MSIGDB:CHIN_BREAST_CANCER_COPY_NUMBER_UP
+gene_set_name: CHIN_BREAST_CANCER_COPY_NUMBER_UP
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 28
+description: >-
+  Chin et al. used a targeted BAC array to identify recurrent DNA copy number changes in 148 primary breast
+  cancers. MSigDB selects the Figure 2b loci altered in more than 15 percent of tumors. Genes mapping to commonly
+  gained loci.
+associations:
+  - term:
+      id: GO:0008284
+      label: positive regulation of cell population proliferation
+    aspect: biological_process
+    category: core_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:17001317
+        reference_title: Using array-comparative genomic hybridization to define molecular portraits of primary
+          breast cancers.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Chin et al. identify a breast tumor cluster carrying amplifications at 11q13, 17q12 and 20q13. The
+          MYC and CCND1 clone ratios in Supplementary Excel File 2 average 1.22 and 1.32, respectively. These
+          are DNA ratios. Source mappings include CCND1 (CCND1), ERBB2 (ERBB2), FGF3 (FGF3), FGF4 (FGF4),
+          MYC (MYC).
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 9.749107e-07
+      p_adjust: 0.02045753
+      overlap: 9
+      query_size: 28
+      target_size: 787
+      overlap_genes: [CCND1, ERBB2, FGF3, FGF4, LAMC2, MYC, PAK1, PTK2, TGFB2]
+    curator_note: >-
+      CCND1, ERBB2 and MYC mark recurrent gains at distinct oncogenic loci. FGF3 and FGF4 share a BAC at 11q13.
+      CDH1 is absent. Counting the two growth factors as independent events would overstate the evidence.
+  - term:
+      id: GO:0038128
+      label: ERBB2 signaling pathway
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:17001317
+        reference_title: Using array-comparative genomic hybridization to define molecular portraits of primary
+          breast cancers.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          The ERBB2(HER-2) clone maps to 17q11.2–q12 in the supplementary workbook. Its mean ratio across
+          all 148 tumors is 1.48. The authors identify 17q12 as an amplified locus in a poor-prognosis cluster.
+          Source mappings include ERBB2 (ERBB2).
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.0312736
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 28
+      target_size: 22
+      overlap_genes: [ERBB2]
+    curator_note: >-
+      ERBB2 is the sole annotated carrier for this signaling term. Its recurrent gain identifies a receptor
+      locus, but neither receptor activation nor pathway output was measured. The corrected overlap misses
+      significance.
+published_analyses:
+  - reference: PMID:17001317
+    reference_title: Using array-comparative genomic hybridization to define molecular portraits of primary
+      breast cancers.
+    analysis_role: original
+    method: Figure 2b defines common alterations. Supplementary Excel File 1 annotates the BACs and File 2
+      gives the tumor-level DNA ratios. Multiple gene names can represent a single clone.
+    membership_note: 40 MSigDB source identifiers map to 28 released symbols. Of these, 28 are in the GOA
+      background. The separate MyGeneSet query contains 32 symbols before and 31 after background restriction.
+    data_url: https://static-content.springer.com/esm/art%3A10.1038%2Fsj.onc.1209985/MediaObjects/41388_2007_BF1209985_MOESM3_ESM.xls
+    summary: The chromosome assignments and observed BAC ratios support recurrent growth-associated gains
+      and cadherin-region losses. These are DNA measurements on a cancer-enriched clone panel. The nuclear
+      PTGS2(COX2) clone at 1q31.1 generated an ambiguous historical symbol that MSigDB also maps to MT-CO2.
+      I kept released membership intact and excluded this mapping as evidence for mitochondrial biology.
+  - reference: PMID:36700096
+    reference_title: PathBIX-a web server for network-based pathway annotation with adaptive null models.
+    analysis_role: reanalysis
+    tool: PathBIX / ANUBIX
+    method: Ran PathBIX against human KEGG using a FunCoup network cutoff of 0.95.
+    summary: The query was used as a worked example. Breast cancer was among the top five pathways.
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9710673/
+    membership_size: 28
+    reported_terms:
+      - reported_label: Breast cancer
+        authors_stance: reported
+        p_adjust: 0.00235
+series: SERIES:CHIN_BREAST_CANCER_COPY_NUMBER
+series_role: Genes mapping to commonly gained loci
