@@ -1,0 +1,114 @@
+gene_set_id: MSIGDB:BOYAULT_LIVER_CANCER_SUBCLASS_G1_DN
+gene_set_name: BOYAULT_LIVER_CANCER_SUBCLASS_G1_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 38
+description: >-
+  Boyault et al. classified primary human liver tumors by expression. This pair captures the G1 subclass,
+  characterized by increased expression of fetal liver genes, against the other subclasses. Lower expression
+  in G1 tumors.
+associations:
+  - term:
+      id: GO:0006750
+      label: glutathione biosynthetic process
+    aspect: biological_process
+    category: supporting_process
+    confidence: low
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:17187432
+        reference_title: Transcriptome classification of HCC is related to gene alterations and to new therapeutic
+          targets.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          MSigDB attributes these probes to the lower-expression G1 list from Supplementary Table 4. The glutathione
+          interpretation follows from the functions of their mapped products. Source mappings include 202922_at
+          (GCLC), 203925_at (GCLM).
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 9.826765e-05
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 37
+      target_size: 8
+      overlap_genes: [GCLC, GCLM]
+    curator_note: >-
+      GCLC and GCLM encode the catalytic and modifier subunits of glutamate-cysteine ligase, the first enzyme
+      of glutathione synthesis. GSS is absent. The two transcripts support lower expression at one biosynthetic
+      step. Glutathione concentration and flux were not measured.
+  - term:
+      id: GO:0019752
+      label: carboxylic acid metabolic process
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:17187432
+        reference_title: Transcriptome classification of HCC is related to gene alterations and to new therapeutic
+          targets.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          The cited study profiled liver tumor transcripts. These genes map to its G1_DN list, and the metabolic
+          interpretation follows from their annotations. Source mappings include 212224_at (ALDH1A1), 206153_at
+          (CYP4F11), 207386_at (CYP7B1), 202675_at (SDHB).
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 4.462771e-07
+      p_adjust: 0.009364678
+      overlap: 10
+      query_size: 37
+      target_size: 691
+      overlap_genes: [ABHD2, ALDH1A1, CYP4F11, CYP7B1, GCLC, GCLM, HSD17B10, SDHB, SLC16A1, SLC39A8]
+    curator_note: >-
+      ALDH1A1, CYP4F11, CYP7B1 and SDHB span several branches of carboxylic acid metabolism. The breadth of
+      the membership supports a metabolic component in G1_DN without identifying a single shared substrate.
+published_analyses:
+  - reference: PMID:17187432
+    reference_title: Transcriptome classification of HCC is related to gene alterations and to new therapeutic
+      targets.
+    analysis_role: original
+    method: The discovery arrays covered 57 hepatocellular carcinomas, three adenomas and five pools of non-tumor
+      liver. Unsupervised clustering of 6,712 variable probes identified two main groups and six subclasses.
+      A separate 16-gene PCR classifier was applied to 63 additional carcinomas.
+    membership_note: 72 MSigDB source identifiers map to 38 released symbols. Of these, 37 are in the GOA
+      background. Using its own source-to-symbol mappings, the MyGeneSet query contains 39 symbols before
+      and 38 after background restriction. Association enrichment_stats use the released list restricted to
+      the GOA background.
+    data_url: https://www.gsea-msigdb.org/gsea/msigdb/human/geneset/BOYAULT_LIVER_CANCER_SUBCLASS_G1_DN.html
+    summary: GCLC and GCLM occur together with a wider group of metabolic transcripts in the G1_DN list. Their
+      abundance describes a tumor expression difference.
+  - reference: PMID:34150665
+    reference_title: Identification of NAA40 as a Potential Prognostic Marker for Aggressive Liver Cancer
+      Subtypes.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: Compared the upper and lower quartiles of NAA40 expression within TCGA liver tumors, using 1,000
+      permutations.
+    annotation_source: MSigDB liver-related sets
+    correction: FDR
+    significance_threshold: 0.25
+    summary: Table 3 reports enrichment in the low-NAA40 group with NES 1.79.
+    reported_terms:
+      - reported_label: BOYAULT_LIVER_CANCER_SUBCLASS_G1_DN
+        authors_stance: reported
+        significant: true
+        p_value: 0.008
+        p_adjust: 0.017
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8208081/
+series: SERIES:BOYAULT_LIVER_CANCER_SUBCLASS_G1
+series_role: Lower expression in G1 tumors
