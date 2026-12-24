@@ -8,16 +8,16 @@ taxon:
 direction: DN
 n_genes: 236
 description: >-
-  Aguirre et al. mapped recurrent copy number changes in 24 pancreatic adenocarcinoma cell lines and 13 primary
-  tumors. They integrated DNA dosage and expression by comparing samples with an alteration at each locus
-  to samples without that alteration. Negative expression weight in the MSigDB Table 5 loss arm.
+  Aguirre et al. profiled recurrent DNA copy number changes in 24 pancreatic adenocarcinoma cell lines and
+  13 primary tumors. They compared expression in cell lines with and without a local copy number alteration.
+  MSigDB assigns probes with negative gene weights in Supplementary Table 5 to this arm.
 associations:
   - term:
       id: GO:0043409
       label: negative regulation of MAPK cascade
     aspect: biological_process
     category: supporting_process
-    confidence: medium
+    confidence: low
     specificity: broadly_expressed
     seed_source: curator_added
     recovery_status: annotation_supported
@@ -41,15 +41,15 @@ associations:
       target_size: 148
       overlap_genes: [DUSP6, PPP5C]
     curator_note: >-
-      DUSP6 and PPP5C carry negative MAPK regulation annotations in the lower arm. MYC is absent. DUSP6 provides
-      a candidate link between dosage and feedback regulation. There are two carriers and no corrected enrichment
-      or direct kinase activity measurement.
+      DUSP6 and PPP5C are the two GOA carriers in the negative-weight list. MYC is absent. DUSP6 provides
+      a candidate link to feedback regulation. The assay measured transcript abundance and the corrected overlap
+      is nonsignificant.
   - term:
       id: GO:0006281
       label: DNA repair
     aspect: biological_process
     category: supporting_process
-    confidence: medium
+    confidence: low
     specificity: broadly_expressed
     seed_source: enrichment_recovered
     recovery_status: annotation_supported
@@ -73,9 +73,9 @@ associations:
       target_size: 439
       overlap_genes: [ASCC2, ASF1A, CHEK2, CSNK1E, DMC1, PPP5C, REV3L, SMUG1, XPC]
     curator_note: >-
-      CHEK2, XPC and SMUG1 span checkpoint-associated repair, lesion recognition and base excision. Their
-      presence identifies repair genes among candidates at lost loci. It does not establish a shared repair
-      defect across samples.
+      CHEK2, XPC and SMUG1 span checkpoint-associated repair, lesion recognition and base excision. These
+      repair genes occur in the negative-weight partition. Their inclusion provides limited evidence for a
+      shared repair phenotype (adjusted P = 1.0).
 published_analyses:
   - reference: PMID:15199222
     reference_title: High-resolution characterization of the pancreatic adenocarcinoma genome.
@@ -86,10 +86,5 @@ published_analyses:
     membership_note: 359 MSigDB source identifiers map to 236 released symbols. Of these, 233 are in the GOA
       background. The separate MyGeneSet query contains 244 symbols before and 241 after background restriction.
     data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC428474/
-    summary: MYC and DUSP6 are examples the authors identify in the integrated analysis. The MSigDB probe
-      mappings and named poles were verified. The original Table 5 PDF was unavailable for a row-by-row sign
-      audit. In particular, MSigDB places two CDKN2A probes on the positive side while Figure 3 documents
-      loss of p16 expression in deleted cell lines. I retained the released poles and excluded CDKN2A as evidence
-      for gain.
-series: SERIES:AGUIRRE_PANCREATIC_CANCER_COPY_NUMBER
-series_role: Negative expression weight in the MSigDB Table 5 loss arm
+    summary: DUSP6 was among the dosage-associated candidates identified in the integrated analysis. MSigDB
+      places its two probes in the negative-weight partition of Supplementary Table 5.
