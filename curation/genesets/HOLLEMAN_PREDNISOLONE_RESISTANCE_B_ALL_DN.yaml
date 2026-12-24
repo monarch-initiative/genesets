@@ -1,0 +1,145 @@
+gene_set_id: MSIGDB:HOLLEMAN_PREDNISOLONE_RESISTANCE_B_ALL_DN
+gene_set_name: HOLLEMAN_PREDNISOLONE_RESISTANCE_B_ALL_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 12
+description: >-
+  The historical MSigDB DN arm contains 12 genes with higher diagnostic expression in prednisolone-resistant
+  versus sensitive childhood B-lineage ALL. Its source label points to Supplementary Figure 5S. All 16
+  source probes have higher group means and medians in the authors’ 20 resistant (GSE656) versus 54 sensitive
+  (GSE655) specimens. The direction field uses this documented sample comparison. The separate in vitro
+  MTT assay determined resistance.
+series: SERIES:HOLLEMAN_PREDNISOLONE_RESISTANCE_B_ALL
+series_role: higher_at_diagnosis_in_prednisolone_resistant_samples
+contexts:
+  - term:
+      id: MONDO:0000872
+      label: B-cell childhood acute lymphoblastic leukemia
+    context_type: disease
+    role_note: The primary expression comparison uses diagnostic leukemia cells from children with B-lineage
+      ALL.
+associations:
+  - term:
+      id: GO:0005975
+      label: carbohydrate metabolic process
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      GAPDH and SLC2A3 support a glucose-metabolism component in resistant B-lineage samples. The three
+      higher GAPDH probes represent one gene. Figure 4 assessed carbohydrate metabolism across the original
+      two directions together.
+    evidence:
+      - reference: PMID:15295046
+        reference_title: Gene-expression patterns in drug-resistant acute lymphoblastic leukemia cells
+          and response to treatment.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Using the original GSE635 probe measurements and the GSM assignments in GSE656 and GSE655, the
+          resistant/sensitive ratios of arithmetic mean signal were GAPDH (1.23, 1.26, 1.23), SLC2A3 (1.82).
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.01970745
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 12
+      target_size: 357
+      overlap_genes: [GAPDH, SLC2A3]
+  - term:
+      id: GO:0098609
+      label: cell-cell adhesion
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      CNTN5, NECTIN2 and PCDHA9 carry cell-cell adhesion annotations. Their higher diagnostic expression
+      supports an adhesion-related component. Functional adhesion was not measured.
+    evidence:
+      - reference: PMID:15295046
+        reference_title: Gene-expression patterns in drug-resistant acute lymphoblastic leukemia cells
+          and response to treatment.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Using the original GSE635 probe measurements and the GSM assignments in GSE656 and GSE655, the
+          resistant/sensitive ratios of arithmetic mean signal were CNTN5 (1.52), NECTIN2 (1.79), PCDHA9
+          (1.60).
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.003625673
+      p_adjust: 1.0
+      overlap: 3
+      query_size: 12
+      target_size: 526
+      overlap_genes: [CNTN5, NECTIN2, PCDHA9]
+published_analyses:
+  - reference: PMID:15295046
+    reference_title: Gene-expression patterns in drug-resistant acute lymphoblastic leukemia cells and
+      response to treatment.
+    analysis_role: original
+    method: Fisher exact test of functional categories against the U133A array, pooling the sensitive-
+      and resistant-associated probes. Figure 4 marks nominal P < 0.05.
+    annotation_source: Gene Ontology
+    membership_size: 42
+    membership_note: The study reports 42 discriminating probe sets for prednisolone in B-lineage ALL
+      across both directions. This YAML represents one mapped arm of that comparison.
+    summary: The paper reports 25% carbohydrate metabolism among classified genes in the prednisolone
+      comparison versus 11% on the array. The published result does not establish enrichment separately
+      in either direction.
+    reported_terms:
+      - reported_label: Carbohydrate metabolism
+        authors_stance: highlighted
+        p_value: 0.039
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 12
+    membership_note: The worksheet reports 12 tested genes for this 12-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Up, tests the higher direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: HOLLEMAN_PREDNISOLONE_RESISTANCE_B_ALL_DN
+        authors_stance: reported
+        p_value: 0.07532
+        p_adjust: 0.2736
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 12
+    membership_note: The worksheet reports 12 tested genes for this 12-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Dn, tests the lower direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: HOLLEMAN_PREDNISOLONE_RESISTANCE_B_ALL_DN
+        authors_stance: reported
+        p_value: 0.92468
+        p_adjust: 1
