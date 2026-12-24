@@ -1,0 +1,137 @@
+gene_set_id: MSIGDB:BONOME_OVARIAN_CANCER_POOR_SURVIVAL_UP
+gene_set_name: BONOME_OVARIAN_CANCER_POOR_SURVIVAL_UP
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 29
+description: >-
+  Bonome et al. related expression in 95 suboptimally debulked advanced serous ovarian tumors to time-to-event
+  survival using univariate Cox models. MSigDB selects the signed Table 1 subset of 57 probes. Higher expression
+  associated with greater mortality hazard.
+associations:
+  - term:
+      id: GO:0042127
+      label: regulation of cell population proliferation
+    aspect: biological_process
+    category: core_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:18593951
+        reference_title: A gene signature predicting for survival in suboptimally debulked patients with ovarian
+          cancer.
+        supports: SUPPORT
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          The authors identify a proliferation-related survival network involving these genes. Table 1 gives
+          Cox coefficients of +0.3 for IGFBP5, +0.4 for LEPR and +1.0 for SIRT1. Source mappings include 211959_at
+          (IGFBP5), 209894_at (LEPR), 218878_s_at (SIRT1).
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.05073009
+      p_adjust: 1.0
+      overlap: 5
+      query_size: 29
+      target_size: 1375
+      overlap_genes: [CCPG1, IGFBP5, LEPR, RB1CC1, SIRT1]
+    curator_note: >-
+      IGFBP5, LEPR and SIRT1 contribute growth-regulatory annotations to the positive-hazard arm. EHMT2 is
+      absent. Survival association and network context support this interpretation, although corrected enrichment
+      misses it.
+  - term:
+      id: GO:0030334
+      label: regulation of cell migration
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:18593951
+        reference_title: A gene signature predicting for survival in suboptimally debulked patients with ovarian
+          cancer.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          The authors discuss motility in the combined network and list positive Cox coefficients for these
+          three probes. Their assignment to the signed GO term is based on gene annotations. Source mappings
+          include 205407_at (RECK), 211959_at (IGFBP5), 218878_s_at (SIRT1).
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.1462001
+      p_adjust: 1.0
+      overlap: 3
+      query_size: 29
+      target_size: 891
+      overlap_genes: [IGFBP5, RECK, SIRT1]
+    curator_note: >-
+      RECK, IGFBP5 and SIRT1 support a motility-regulation component. Their expression coefficients do not
+      specify whether migration increased.
+  - term:
+      id: GO:0033210
+      label: leptin-mediated signaling pathway
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: low
+    specificity: broadly_expressed
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    evidence:
+      - reference: PMID:18593951
+        reference_title: A gene signature predicting for survival in suboptimally debulked patients with ovarian
+          cancer.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Table 1 places the receptor and deacetylase probes on the positive side. The study does not measure
+          leptin-dependent signaling in these patients. Source mappings include 209894_at (LEPR), 218878_s_at
+          (SIRT1).
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 7.707623e-05
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 29
+      target_size: 9
+      overlap_genes: [LEPR, SIRT1]
+    curator_note: >-
+      LEPR and SIRT1 carry leptin signaling annotations. These two genes give limited evidence about the specific
+      ligand and its activity in these tumors.
+published_analyses:
+  - reference: PMID:18593951
+    reference_title: A gene signature predicting for survival in suboptimally debulked patients with ovarian
+      cancer.
+    analysis_role: original
+    method: Table 1 lists signed Cox coefficients for probes associated with continuous survival at P < 0.001
+      within the suboptimally debulked group. Tumor versus surface epithelium was a separate comparison.
+    membership_note: 33 MSigDB source identifiers map to 29 released symbols. Of these, 29 are in the GOA
+      background. The separate MyGeneSet query contains 29 symbols before and 29 after background restriction.
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7039050/#T1
+    summary: All 33 positive and 24 negative source probe IDs match the signs of the published coefficients.
+      The external prediction test used the larger 572-probe signature. PathwayStudio placed a subset of the
+      57 Table 1 probes in an interaction network with tumor-versus-normal expression overlaid. The signed
+      arms alone do not measure pathway activity.
+  - reference: PMID:18593951
+    reference_title: A gene signature predicting for survival in suboptimally debulked patients with ovarian
+      cancer.
+    analysis_role: original
+    tool: PathwayStudio 4.0
+    method: Constructed an interaction network for the combined 57 survival probes, then overlaid expression
+      differences from the tumor versus ovarian surface epithelium comparison.
+    summary: The authors found documented interactions for 38 probes. The network implicated growth, motility,
+      secretion, apoptosis, chemoresistance and chromatin maintenance. The signed arms were not tested separately
+      in that network.
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7039050/#F5
+series: SERIES:BONOME_OVARIAN_CANCER_POOR_SURVIVAL
+series_role: Higher expression associated with greater mortality hazard
