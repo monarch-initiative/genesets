@@ -44,21 +44,28 @@ curate-fetch-reference id *args:
     uv run linkml-reference-validator cache reference "{{id}}" \
       --cache-dir curation/references_cache --config curation/conf/reference_validator_config.yaml {{args}}
 
-# Takes interpretation YAMLs (default: all of curation/genesets). Fails if validation leaves a new or changed
+# Takes interpretation YAMLs (default: all of curation/genesets, and the study records). Fails if validation leaves a new or changed
 # file in curation/references_cache/, i.e. a cited reference whose cache entry was not committed.
 # Check every evidence snippet against the committed reference cache, offline (what CI runs).
 curate-validate-references-offline *files:
     #!/usr/bin/env bash
     set -euo pipefail
     files=({{files}})
-    if (( ${#files[@]} == 0 )); then files=(curation/genesets/*.yaml); fi
+    studies=()
+    if (( ${#files[@]} == 0 )); then files=(curation/genesets/*.yaml); studies=(curation/studies/*.yaml); fi
     # Every reference quoted by a snippet must have a committed cache entry; check that first.
-    {{gc}} check-reference-cache "${files[@]}" \
+    {{gc}} check-reference-cache "${files[@]}" "${studies[@]}" \
       --cache-dir curation/references_cache --ref-config curation/conf/reference_validator_config.yaml
     uv run linkml-reference-validator validate data "${files[@]}" \
       --schema {{curation_schema}} --target-class GeneSetInterpretation \
       --cache-dir curation/references_cache --config curation/conf/reference_validator_config.yaml \
       --no-full-text
+    if (( ${#studies[@]} )); then
+      uv run linkml-reference-validator validate data "${studies[@]}" \
+        --schema curation/schema/study.yaml --target-class Study \
+        --cache-dir curation/references_cache --config curation/conf/reference_validator_config.yaml \
+        --no-full-text
+    fi
     changed=$(git status --porcelain --untracked-files=all -- curation/references_cache)
     if [[ -n "$changed" ]]; then
       echo "ERROR: validation wrote to curation/references_cache/; commit the cache file for each newly cited reference:"
@@ -91,6 +98,10 @@ curate-validate-changed base="origin/main":
       printf 'FAILED (%d):\n' "${#failed[@]}"; printf '  %s\n' "${failed[@]}"; exit 1
     fi
     echo "validated ${#files[@]} changed file(s) offline"
+
+# Validate the study records in curation/studies (draft). --offline skips term labels and reference snippets.
+curate-validate-studies *args:
+    {{gc}} validate-studies {{args}}
 
 # Print the warn-only curation checks (enrichment-only seeds, lone series, note symbols) across the corpus.
 curate-warnings:

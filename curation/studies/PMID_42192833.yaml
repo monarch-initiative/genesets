@@ -1,0 +1,197 @@
+study_id: PMID:42192833
+title: Genomic Profiling of Adults with Pharmacoresistant Genetic Generalized Epilepsy.
+year: 2026
+publication_status:
+  status: current
+  checked_on: "2026-12-24"
+provenance:
+  assessor: ai_agent
+  assessed_on: "2026-12-24"
+  checklist_version: "0.1"
+  sources_read: [full_text, supplement]
+  review_status: draft
+summary: >-
+  Whole-genome sequencing of ten adults with pharmacoresistant generalized epilepsy. The authors kept
+  predicted-damaging variants that at least eight of the ten carry, and tested the 69 genes affected for
+  enriched pathways. A variant that common in ten unrelated patients is common in everyone, and the
+  supplement shows it. The list therefore says nothing specific about epilepsy, and neither do its enriched
+  terms. The authors state the main limitation themselves and call the findings hypothesis-generating.
+experiments:
+  - id: gge_genomes
+    description: Whole-genome sequencing of ten adults with pharmacoresistant genetic generalized epilepsy.
+    taxon:
+      id: NCBITaxon:9606
+      label: Homo sapiens
+    contexts:
+      - term:
+          id: MONDO:0100575
+          label: genetic generalized epilepsy
+        context_type: disease
+        role_note: Seizures continued despite antiseizure medication.
+    assay: genome_or_exome_sequencing
+    replicate_unit: patient
+    design: One group. Population databases were consulted afterwards.
+    groups:
+      - id: patients
+        label: Adults with pharmacoresistant genetic generalized epilepsy
+        n_samples: 10
+        n_replicates: 10
+    assessments:
+      - item: comparison_group
+        finding: problem
+        effect: overturns
+        acknowledged_by_authors: true
+        note: No unaffected or drug-responsive people were sequenced, and the filter used no reference frequency.
+        quotes:
+          - reference: PMID:42192833
+            snippet: >-
+              Without such a group, it is not possible to determine whether the prioritized variants are
+              specific to pharmacoresistance or reflect GGE more broadly
+      - item: independent_replication
+        finding: ok
+gene_lists:
+  - id: shared_variant_genes
+    gene_sets: ["LIT:KIDDER_2026_REFRACTORY_GGE_SHARED_VARIANTS"]
+    made_by: authors
+    experiment: gge_genomes
+    test_groups: [patients]
+    direction: NA
+    selection: Genes with a predicted-damaging variant carried by at least eight of the ten patients.
+    n_genes: 69
+    universe: Protein-coding genes
+    recheck:
+      outcome: does_not_hold
+      method: Read the gnomAD allele frequencies the authors list for the 133 variants behind the genes (Table S4).
+      result: >-
+        Of 132 variants with a gnomAD frequency, the median is 0.50, the lowest 0.18, and 126 are at 0.30 or
+        more. None is rare in the general population.
+      script: scripts/recheck_studies.py
+      checked_on: "2026-12-24"
+    assessments:
+      - item: selection_neutrality
+        finding: problem
+        effect: overturns
+        note: >-
+          Requiring eight carriers in ten selects common variants, and so selects the genes that tolerate
+          damaging alleles in everyone, such as olfactory receptors.
+        quotes:
+          - reference: PMID:42192833
+            snippet: variants were retained only if they occurred in at least eight of the ten samples
+      - item: error_rate_control
+        finding: not_applicable
+        note: A frequency filter, not a test.
+enrichment_analyses:
+  - id: metascape
+    gene_lists: [shared_variant_genes]
+    tool: Metascape
+    method: Over-representation and clustering of GO and pathway terms, default settings
+    annotation_source: Metascape defaults (GO, Reactome, KEGG and others)
+    assessments:
+      - item: input_list
+        finding: ok
+      - item: background
+        finding: not_reported
+      - item: multiple_testing
+        finding: not_reported
+        note: The paper gives default settings and no cutoff.
+      - item: independent_carriers
+        finding: ok
+        note: The olfactory receptors behind the top cluster sit in five separate loci.
+      - item: settings_reported
+        finding: not_reported
+        note: No version or annotation date.
+        quotes:
+          - reference: PMID:42192833
+            snippet: unsupervised clustering of Gene Ontology and pathway terms was performed in Metascape
+  - id: enrichr
+    gene_lists: [shared_variant_genes]
+    tool: Enrichr
+    method: Over-representation in Enrichr pathway libraries
+    cutoff: None stated. Raw p-values up to 0.0545 are called significant.
+    assessments:
+      - item: input_list
+        finding: ok
+      - item: background
+        finding: not_reported
+      - item: multiple_testing
+        finding: problem
+        effect: overturns
+        note: The three pathways named have raw p-values of 0.027, 0.046 and 0.055. None survives correction for even two tests.
+        quotes:
+          - reference: PMID:42192833
+            snippet: showed significant over-representation of Vitamin D metabolism and signaling
+      - item: carriers_per_term
+        finding: problem
+        effect: weakens
+        note: The vitamin D result rests on VDR alone.
+      - item: settings_reported
+        finding: not_reported
+        note: The pathway library is not named.
+claims:
+  - id: convergent_pathways
+    statement: >-
+      Shared damaging variants in these patients converge on pathways for drug absorption and metabolism,
+      vitamin D signaling, immunity and ion transport.
+    quote:
+      reference: PMID:42192833
+      snippet: >-
+        revealing shared high-impact variants and convergent pathways spanning absorption/metabolism, vitamin D
+        signaling, immunity, and ion transport
+    terms:
+      - id: GO:0050911
+        label: detection of chemical stimulus involved in sensory perception of smell
+      - id: GO:0007586
+        label: digestion
+    rests_on: [metascape, enrichr]
+    strength: hypothesis
+    other_support: prior_literature
+    recheck:
+      outcome: does_not_hold
+      method: Follows from the recheck of shared_variant_genes and from the Enrichr p-values.
+      result: >-
+        The variants are common in the general population, so terms enriched among their genes describe which
+        genes tolerate common damaging variants. The vitamin D result does not survive correction.
+      checked_on: "2026-12-24"
+    assessments:
+      - item: claim_strength
+        finding: ok
+        note: The discussion hedges throughout.
+        quotes:
+          - reference: PMID:42192833
+            snippet: >-
+              variant-level and pathway-level findings in this cohort should be interpreted as
+              hypothesis-generating rather than evidence of pharmacoresistance-specific genetic risk
+  - id: variants_above_epi25
+    statement: Five of the variants are more frequent in these patients than in generalized epilepsy patients at large.
+    quote:
+      reference: PMID:42192833
+      snippet: >-
+        Several prioritized variants were significantly enriched in the pharmacoresistant GGE cohort compared
+        with individuals with GGE from the Epi25 reference dataset
+    rests_on: [gge_genomes]
+    strength: hypothesis
+    other_support: none
+    recheck:
+      outcome: weakened
+      method: >-
+        Recomputed the exact binomial tests in Table S4 from the authors' own counts, first as patients
+        carrying the variant out of ten, then as alternate alleles out of alleles genotyped.
+      result: >-
+        All 38 Epi25 and all 130 gnomAD p-values that can be recomputed match carriers out of ten patients
+        tested against an allele frequency. Tested as alleles against an allele frequency, two of the five
+        variants stay significant against Epi25, in HLA-DPB1 and ANKRD36. The ANKRD36 variant has a frequency
+        of 0.002 in Epi25 and 0.47 in gnomAD, so that reference value is itself doubtful.
+      script: scripts/recheck_studies.py
+      checked_on: "2026-12-24"
+    assessments:
+      - item: statistical_test
+        finding: problem
+        effect: weakens
+        note: >-
+          The share of patients who carry a variant is compared with an allele frequency. The two differ: an
+          allele at frequency 0.5 is carried by about 75% of people, so common variants look enriched.
+        quotes:
+          - reference: PMID:42192833
+            snippet: >-
+              Exact binomial tests were conducted to determine whether the observed frequencies in this
+              pharmacoresistant epilepsy cohort significantly diverged from those in the reference cohorts

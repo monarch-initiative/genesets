@@ -25,6 +25,8 @@ future curated gene set browser.
 - `ontology_migrations.tsv` - audit log of every ontology-drift migration (see "Ontology drift").
 - `genesets/manifest.tsv` - index of curated sets (id, collection, biological context term, series, series_role). Derived from the YAML by `just curate-manifest`; gitignored, never edited by hand.
 - `genesets/<SET>.yaml` - one interpretation per gene set or ranked signature.
+- `studies/<PMID>.yaml` - draft: one record per paper, with its experiments, gene lists, enrichment
+  analyses and claims, and an assessment of rigor at each level. See [`studies/README.md`](studies/README.md).
 - `rankings/<NAME>.rnk.gz` - scores of ranked signatures (gzipped `gene`/`score` TSV).
 - `cache/` - committed ontology label cache (written by linkml-term-validator).
 - `references_cache/` - committed cache of the papers quoted by snippets, one markdown file

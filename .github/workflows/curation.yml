@@ -35,6 +35,8 @@ jobs:
       - run: uv sync --locked
       - name: Validate the changed interpretation YAMLs, offline gates
         run: just curate-validate-changed "origin/${{ github.base_ref || 'main' }}"
+      - name: Validate the study records, offline checks
+        run: just curate-validate-studies --offline
 
   test:
     runs-on: ubuntu-latest

@@ -1,0 +1,554 @@
+id: https://w3id.org/genesets-rs/study
+name: study
+title: Study Record Schema (draft)
+description: >-
+  One record per paper: the experiment behind its gene lists, how each list was
+  made, the enrichment analyses run on it, and what the authors concluded, with
+  a coded assessment of rigor at each of those four levels. Draft: exercised on
+  three papers so far. See curation/studies/README.md.
+license: MIT
+prefixes:
+  linkml: https://w3id.org/linkml/
+  study: https://w3id.org/genesets-rs/study/
+  GEO: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=
+  CVCL: https://www.cellosaurus.org/CVCL_
+default_prefix: study
+default_range: string
+imports:
+  - linkml:types
+  # Term, BiologicalContext, DirectionEnum
+  - genesets_interpretation
+
+classes:
+
+  Study:
+    tree_root: true
+    description: >-
+      A paper, assessed once, however many gene sets were made from it. The
+      record may exist without any curated gene set.
+    attributes:
+      study_id:
+        identifier: true
+        range: uriorcurie
+        required: true
+        description: The paper (PMID, or DOI when it has no PMID). The file is named after it, e.g. PMID_15516835.yaml.
+      title:
+        required: true
+      year:
+        range: integer
+        required: true
+        description: Publication year. Practice changed a lot over two decades, so report rates by year.
+      publication_status:
+        range: PublicationStatus
+        inlined: true
+        required: true
+      provenance:
+        range: AssessmentProvenance
+        inlined: true
+        required: true
+      summary:
+        description: What the paper did, and what this record concludes about it, in a few sentences.
+      experiments:
+        range: Experiment
+        multivalued: true
+        inlined_as_list: true
+      gene_lists:
+        range: GeneList
+        multivalued: true
+        inlined_as_list: true
+      enrichment_analyses:
+        range: EnrichmentAnalysis
+        multivalued: true
+        inlined_as_list: true
+      claims:
+        range: Claim
+        multivalued: true
+        inlined_as_list: true
+
+  PublicationStatus:
+    description: Whether the paper still stands, as the journal and PubMed have it.
+    attributes:
+      status:
+        range: PublicationStatusEnum
+        required: true
+      checked_on:
+        range: date
+        required: true
+      notice:
+        range: uriorcurie
+        description: The retraction, expression of concern or correction, when there is one.
+
+  AssessmentProvenance:
+    description: Who judged the paper, when, against which checklist, and from what text.
+    attributes:
+      assessor:
+        range: AssessorEnum
+        required: true
+      assessed_on:
+        range: date
+        required: true
+      checklist_version:
+        required: true
+        description: Version of the item enums below that was used. An item added later was not checked.
+      sources_read:
+        range: SourceReadEnum
+        multivalued: true
+        required: true
+        description: >-
+          What the assessor actually read. From an abstract alone, most items
+          are not assessable: leave them out instead of recording not_reported.
+      review_status:
+        range: ReviewStatusEnum
+        required: true
+
+  Experiment:
+    description: One experiment (or patient cohort) that produced data for a gene list.
+    attributes:
+      id:
+        required: true
+        description: Identifier within this record.
+      description:
+        required: true
+      taxon:
+        range: Term
+        inlined: true
+        required: true
+        description: >-
+          Species of the samples. A gene set's own `taxon` is the species of its
+          symbols: a human MSigDB set can come from a mouse experiment.
+      contexts:
+        range: BiologicalContext
+        multivalued: true
+        inlined_as_list: true
+      cell_lines:
+        range: CellLine
+        multivalued: true
+        inlined_as_list: true
+      assay:
+        range: AssayEnum
+        required: true
+      platform:
+        description: Array, sequencer or library, as named by the paper.
+      platform_id:
+        range: uriorcurie
+        description: Platform accession, e.g. GEO:GPL91. For an array it fixes which genes could be selected.
+      data_accessions:
+        range: uriorcurie
+        multivalued: true
+      replicate_unit:
+        required: true
+        description: What counts as one independent replicate, e.g. "umbilical cord donor", "patient", "culture".
+      design:
+        description: Pairing, blocking or matching between the groups.
+      groups:
+        range: SampleGroup
+        multivalued: true
+        inlined_as_list: true
+        required: true
+      assessments:
+        range: ExperimentAssessment
+        multivalued: true
+        inlined_as_list: true
+
+  CellLine:
+    attributes:
+      name:
+        required: true
+      accession:
+        range: uriorcurie
+        description: Cellosaurus accession, e.g. CVCL:0417.
+      problem:
+        description: >-
+          Cellosaurus's caution on the line, when it has one, e.g. "derived from
+          the M14 melanoma line, not breast" for MDA-MB-435.
+
+  SampleGroup:
+    description: One arm of an experiment.
+    attributes:
+      id:
+        required: true
+      label:
+        required: true
+      n_samples:
+        range: integer
+        minimum_value: 0
+        description: Arrays, libraries or cells measured.
+      n_replicates:
+        range: integer
+        minimum_value: 0
+        description: >-
+          Independent replicates, counted in the experiment's replicate_unit.
+          Six arrays from four donors are four replicates.
+      note:
+
+  GeneList:
+    description: >-
+      A gene list cut from an experiment. The authors did not necessarily make
+      it: MSigDB derives most C6 and C7 sets from deposited data itself, so a
+      fault in the list is not automatically a fault in the paper.
+    attributes:
+      id:
+        required: true
+      gene_sets:
+        range: uriorcurie
+        multivalued: true
+        description: Gene sets (MSIGDB:, LIT:) that are this list, curated here or not.
+      made_by:
+        range: ListMakerEnum
+        required: true
+      experiment:
+        required: true
+        description: id of the experiment it was cut from.
+      test_groups:
+        multivalued: true
+        description: ids of the groups the direction refers to.
+      reference_groups:
+        multivalued: true
+        description: ids of the groups they were compared with. Leave out, and say so in the note, when the source does not state them.
+      direction:
+        range: DirectionEnum
+      selection:
+        required: true
+        description: How genes were chosen, with the test and cutoff as stated.
+      n_genes:
+        range: integer
+      universe:
+        description: Which genes could have been selected, e.g. "genes on the HG-U95A array".
+      n_universe:
+        range: integer
+      note:
+      recheck:
+        range: Recheck
+        inlined: true
+      assessments:
+        range: GeneListAssessment
+        multivalued: true
+        inlined_as_list: true
+
+  EnrichmentAnalysis:
+    description: >-
+      One enrichment run the paper reports. Term-level results stay in the
+      `published_analyses` of each gene set; what is true of the run as a whole
+      is recorded here once.
+    attributes:
+      id:
+        required: true
+      gene_lists:
+        multivalued: true
+        required: true
+        description: ids of the lists it was run on.
+      tool:
+      method:
+      annotation_source:
+      annotation_date:
+        description: Release or date the paper gives. Leave out when it gives none.
+      background:
+        description: The universe the paper tested against, as stated.
+      n_background:
+        range: integer
+      cutoff:
+        description: >-
+          The significance cutoff as stated, with its scale, e.g. "FDR < 0.05"
+          or "raw p < 0.01". Whether calls rest on corrected values is the
+          multiple_testing item.
+      assessments:
+        range: EnrichmentAssessment
+        multivalued: true
+        inlined_as_list: true
+
+  Claim:
+    description: A conclusion the paper draws, wholly or partly, from its enrichment results.
+    attributes:
+      id:
+        required: true
+      statement:
+        required: true
+        description: The claim in the curator's words.
+      quote:
+        range: Quote
+        inlined: true
+        required: true
+        description: The paper's own words, so a reader can judge the paraphrase.
+      terms:
+        range: Term
+        multivalued: true
+        inlined_as_list: true
+        description: Current GO terms the claim is about.
+      rests_on:
+        multivalued: true
+        required: true
+        description: ids of the analyses, gene lists or experiments it depends on.
+      strength:
+        range: ClaimStrengthEnum
+        required: true
+      other_support:
+        range: OtherSupportEnum
+        required: true
+        description: Support in the same paper beyond the enrichment result.
+      recheck:
+        range: Recheck
+        inlined: true
+      assessments:
+        range: ClaimAssessment
+        multivalued: true
+        inlined_as_list: true
+
+  Recheck:
+    description: >-
+      What happened when the result was tested again. A fault in the methods and
+      a wrong conclusion are different findings: many uncorrected analyses have
+      a headline that survives correction.
+    attributes:
+      outcome:
+        range: OutcomeEnum
+        required: true
+      method:
+        required: true
+      result:
+        required: true
+        description: The figures the outcome rests on.
+      script:
+        description: Path, from the repository root, of the script that prints those figures.
+      checked_on:
+        range: date
+        required: true
+
+  Quote:
+    attributes:
+      reference:
+        range: uriorcurie
+        required: true
+        implements:
+          - linkml:authoritative_reference
+      snippet:
+        required: true
+        description: Verbatim excerpt, substring-checked against the cached reference.
+        implements:
+          - linkml:excerpt
+
+  Assessment:
+    abstract: true
+    description: >-
+      One checklist item, answered. An item that is absent was not checked;
+      it is never read as "no problem".
+    attributes:
+      finding:
+        range: FindingEnum
+        required: true
+      effect:
+        range: EffectEnum
+        description: For a problem, what it does to the conclusion. Required for a problem, unused otherwise.
+      acknowledged_by_authors:
+        range: boolean
+        description: True when the paper itself states the limitation.
+      note:
+        description: The reason for the finding. Required for a problem, unless a quote is given.
+      quotes:
+        range: Quote
+        multivalued: true
+        inlined_as_list: true
+
+  ExperimentAssessment:
+    is_a: Assessment
+    attributes:
+      item:
+        range: ExperimentItemEnum
+        required: true
+
+  GeneListAssessment:
+    is_a: Assessment
+    attributes:
+      item:
+        range: GeneListItemEnum
+        required: true
+
+  EnrichmentAssessment:
+    is_a: Assessment
+    attributes:
+      item:
+        range: EnrichmentItemEnum
+        required: true
+
+  ClaimAssessment:
+    is_a: Assessment
+    attributes:
+      item:
+        range: ClaimItemEnum
+        required: true
+
+enums:
+
+  FindingEnum:
+    permissible_values:
+      ok:
+        description: Checked, and sound.
+      problem:
+        description: Checked, and the source shows it was done wrongly.
+      not_reported:
+        description: >-
+          Checked, and the source does not say. This is a gap in reporting, not
+          evidence of a mistake; never add it to a count of problems.
+      not_applicable:
+        description: The item does not apply to this kind of study.
+
+  EffectEnum:
+    permissible_values:
+      none:
+        description: The conclusion stands regardless.
+      weakens:
+        description: Part of the conclusion is lost, or its support is thinner than presented.
+      overturns:
+        description: Without the problem, the conclusion would not have been drawn.
+      unknown:
+        description: Not tested, or not testable from what was deposited.
+
+  OutcomeEnum:
+    permissible_values:
+      holds:
+      weakened:
+      does_not_hold:
+      not_testable:
+        description: The data or lists needed to repeat it are not available.
+
+  ExperimentItemEnum:
+    description: Was the experiment able to answer the question?
+    permissible_values:
+      comparison_group:
+        description: There is a comparison group, and it suits the question.
+      independent_replication:
+        description: Each group has independent biological replicates (at least two), not repeated measures of one.
+      group_balance:
+        description: The groups do not differ in something else, such as donor, sex, batch, age or processing.
+      material_identity:
+        description: Cell lines, strains or samples are what the paper says they are (check Cellosaurus).
+      sample_handling:
+        description: Dissociation, ischemia, storage or contamination cannot account for the signal.
+
+  GeneListItemEnum:
+    description: Does the list capture the contrast it is named for?
+    permissible_values:
+      design_respected:
+        description: The comparison uses the design it has - pairs compared as pairs, and donors, not cells or arrays, as the unit.
+      error_rate_control:
+        description: Genes were chosen by a test with multiple-testing correction, not by raw p, fold change or a fixed number alone.
+      selection_neutrality:
+        description: The filter does not favor a class of genes whatever the biology.
+      selection_independence:
+        description: >-
+          Genes were not chosen using what they are then tested for, e.g. by
+          their GO annotations, or by clustering cells and then testing the
+          same genes between the clusters.
+
+  EnrichmentItemEnum:
+    description: Was the enrichment analysis run properly?
+    permissible_values:
+      input_list:
+        description: It was run on the list the paper presents.
+      direction_separated:
+        description: Up and down genes were tested separately, or the pooling is justified.
+      background:
+        description: The universe is the genes that could have been selected, not the whole genome or every annotated gene.
+      multiple_testing:
+        description: >-
+          Significance rests on corrected p-values. A problem when the calls
+          rest on raw p-values, even if adjusted ones are printed beside them.
+      gene_level_bias:
+        description: Gene length, expression level or annotation depth was accounted for where the list visibly favors it.
+      independent_carriers:
+        description: Neighboring or paralogous genes from one locus or cluster are not counted as independent hits.
+      carriers_per_term:
+        description: Highlighted terms rest on more than three genes.
+      annotation_currency:
+        description: The annotations were reasonably current when the paper was written.
+      annotation_propagation:
+        description: Annotations were propagated up the ontology.
+      redundancy:
+        description: Overlapping parent and child terms are not presented as separate findings.
+      settings_reported:
+        description: Tool, version, library and settings are enough to repeat the run.
+
+  ClaimItemEnum:
+    description: Does the conclusion follow?
+    permissible_values:
+      term_selection:
+        description: The highlighted terms represent the full result, and the full result is available.
+      direction_of_effect:
+        description: Enrichment is not read as activation or inhibition without evidence of direction.
+      restates_design:
+        description: The claim says more than how the set was made (a "response to X" finding in cells treated with X).
+      statistical_test:
+        description: The test behind the claim compares like with like, and its assumptions hold.
+      claim_strength:
+        description: The wording goes no further than the evidence, e.g. no activity or cause inferred from expression alone.
+
+  ClaimStrengthEnum:
+    permissible_values:
+      descriptive:
+        description: These genes or terms are over-represented.
+      hypothesis:
+        description: Offered explicitly as something to test.
+      functional:
+        description: A process is active, or altered, in these cells.
+      causal:
+        description: The process drives the phenotype.
+
+  OtherSupportEnum:
+    permissible_values:
+      none:
+        description: The claim rests on enrichment alone.
+      same_data:
+        description: Other analyses of the same data.
+      independent_assay:
+        description: A separate experiment that tests the claim.
+      prior_literature:
+        description: Only earlier work cited by the authors.
+
+  ListMakerEnum:
+    permissible_values:
+      authors:
+      msigdb:
+        description: Derived by MSigDB from deposited data, as in C6 and ImmuneSigDB.
+      curator:
+        description: Derived here from the paper's data or supplement.
+      other:
+
+  AssayEnum:
+    permissible_values:
+      expression_microarray:
+      bulk_rna_seq:
+      single_cell_rna_seq:
+      genome_or_exome_sequencing:
+      genome_wide_association:
+      crispr_or_rnai_screen:
+      chromatin_profiling:
+      proteomics:
+      interaction_proteomics:
+      other:
+
+  AssessorEnum:
+    permissible_values:
+      human:
+      ai_agent:
+      ai_agent_with_human_review:
+
+  ReviewStatusEnum:
+    permissible_values:
+      draft:
+        description: Not yet reviewed. Do not count it or cite it.
+      single_assessor:
+      double_assessed:
+        description: Two assessors worked independently and their differences were resolved.
+
+  SourceReadEnum:
+    permissible_values:
+      abstract:
+      full_text:
+      supplement:
+      deposited_data:
+
+  PublicationStatusEnum:
+    permissible_values:
+      current:
+      corrected:
+      expression_of_concern:
+      retracted:

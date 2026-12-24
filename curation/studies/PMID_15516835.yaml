@@ -1,0 +1,143 @@
+study_id: PMID:15516835
+title: >-
+  Bioinformatic analysis of primary endothelial cell gene array data illustrated by the analysis of
+  transcriptome changes in endothelial cells exposed to VEGF-A and PlGF.
+year: 2004
+publication_status:
+  status: current
+  checked_on: "2026-12-24"
+provenance:
+  assessor: ai_agent
+  assessed_on: "2026-12-24"
+  checklist_version: "0.1"
+  sources_read: [abstract, deposited_data]
+  review_status: draft
+summary: >-
+  A methods paper on analyzing arrays from primary endothelial cultures, with VEGF-A and PlGF as the
+  example. The authors compared each treated culture with the same donor's control and reported only
+  small sets of responding transcripts. MSigDB's C6 sets PGF_UP.V1_UP and PGF_UP.V1_DN were cut from the
+  same data without that pairing. Most of what they contain is the difference between donors, sex included,
+  not a response to PlGF. The fault is in the derived sets, not in the paper. The paper's own gene lists
+  and conclusions were not assessed, because only the abstract was available.
+experiments:
+  - id: huvec_growth_factors
+    description: >-
+      Human umbilical vein endothelial cell isolates in rich or low-serum medium, with VEGF-A for 4 or 24
+      hours or PlGF for 24 hours, each beside an untreated culture of the same isolate.
+    taxon:
+      id: NCBITaxon:9606
+      label: Homo sapiens
+    contexts:
+      - term:
+          id: CL:0002618
+          label: endothelial cell of umbilical vein
+        context_type: cell_type
+        role_note: Primary cultures, one per umbilical cord.
+    assay: expression_microarray
+    platform: Affymetrix HG-U95A
+    platform_id: GEO:GPL91
+    data_accessions: [GEO:GSE837]
+    replicate_unit: umbilical cord donor (isolate)
+    design: Paired. Each treated array has a control from the same donor and medium.
+    groups:
+      - id: plgf
+        label: PlGF, 24 hours
+        n_samples: 6
+        n_replicates: 4
+        note: Isolates V and 8 in both media, H in rich and Z in low-serum medium. One array of six is from a male donor.
+      - id: plgf_controls
+        label: Controls matched to the PlGF arrays
+        n_samples: 6
+        n_replicates: 4
+        note: The same four isolates. One array of six is from a male donor.
+      - id: vegf
+        label: VEGF-A, 4 or 24 hours
+        n_samples: 9
+        n_replicates: 6
+      - id: vegf_controls
+        label: Controls matched to the VEGF-A arrays
+        n_samples: 9
+        n_replicates: 6
+        note: Isolates 52, 55, C, 9, 22 and 36, none of them used for PlGF. Seven arrays of nine are from male donors.
+      - id: untreated
+        label: Further untreated cultures in rich medium
+        n_samples: 3
+        n_replicates: 3
+        note: Isolates 22, 9 and 36.
+    assessments:
+      - item: comparison_group
+        finding: ok
+        note: Every treated culture has its own untreated control.
+      - item: independent_replication
+        finding: ok
+        note: The PlGF arm has four donors, but only three per medium.
+        quotes:
+          - reference: PMID:15516835
+            snippet: These experiments followed a paired design and were biologically replicated three times
+      - item: group_balance
+        finding: ok
+        note: >-
+          Balanced as designed, because each donor is its own control. The PlGF and VEGF-A arms used
+          different donors, so controls can't be pooled across arms.
+gene_lists:
+  - id: msigdb_pgf_dn
+    gene_sets: ["MSIGDB:PGF_UP.V1_DN"]
+    made_by: msigdb
+    experiment: huvec_growth_factors
+    test_groups: [plgf]
+    direction: DN
+    selection: MSigDB gives "PGF vs control; bottom 200 genes (diff. of means)".
+    n_genes: 191
+    universe: Genes on the HG-U95A array
+    note: >-
+      MSigDB does not say which arrays were the control. Pooling the VEGF-A controls with the PlGF ones
+      reproduces the set far better than using the matched controls alone, so pooling is inferred.
+    recheck:
+      outcome: does_not_hold
+      method: >-
+        Compared the set's genes between PlGF and control arrays twice, against all 18 controls and against
+        the six from the same donors, using the best probe per gene. Donor sex was read from RPS4Y1.
+      result: >-
+        The median gene is lower by 0.38 log2 against all controls and by 0.04 against the same donors'
+        controls. Male donors supply 1 of 6 PlGF arrays, 1 of 6 matched controls and 10 of 18 controls overall.
+        The set contains the Y-linked genes DDX3Y, RPS4Y1, TMSB4Y and USP9Y. A top 200 by difference of means
+        shares 72 of the 191 genes when the VEGF-A controls are pooled in, and 21 with matched controls only.
+      script: scripts/recheck_studies.py
+      checked_on: "2026-12-24"
+    assessments:
+      - item: design_respected
+        finding: problem
+        effect: overturns
+        note: The donor pairing was dropped, so differences between donors, including their sex, pass for a PlGF response.
+      - item: error_rate_control
+        finding: problem
+        effect: unknown
+        note: A fixed 200 genes from each end of a ranking, with no test. The method always returns a full set.
+  - id: msigdb_pgf_up
+    gene_sets: ["MSIGDB:PGF_UP.V1_UP"]
+    made_by: msigdb
+    experiment: huvec_growth_factors
+    test_groups: [plgf]
+    direction: UP
+    selection: MSigDB gives "PGF vs control; top 200 genes (diff. of means)".
+    n_genes: 190
+    universe: Genes on the HG-U95A array
+    note: Control arrays are inferred as for msigdb_pgf_dn.
+    recheck:
+      outcome: does_not_hold
+      method: As for msigdb_pgf_dn.
+      result: >-
+        The median gene is higher by 0.37 log2 against all controls and unchanged (-0.02) against the same
+        donors' controls. The set contains XIST. A top 200 by difference of means shares 85 of the 190 genes
+        when the VEGF-A controls are pooled in, and 6 with matched controls only.
+      script: scripts/recheck_studies.py
+      checked_on: "2026-12-24"
+    assessments:
+      - item: design_respected
+        finding: problem
+        effect: overturns
+        note: As for msigdb_pgf_dn.
+      - item: error_rate_control
+        finding: problem
+        effect: unknown
+        note: As for msigdb_pgf_dn.

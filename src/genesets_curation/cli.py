@@ -69,6 +69,21 @@ def validate(
     raise typer.Exit(code)
 
 
+@app.command("validate-studies")
+def validate_studies_cmd(
+    paths: list[Path] = typer.Argument(None, help="Study records (default: every curation/studies/*.yaml)."),
+    curation_dir: Path = typer.Option(Path("curation"), "--curation-dir"),
+    offline: bool = typer.Option(False, "--offline", help="Skip term id+label and reference snippets."),
+) -> None:
+    """Validate study records (draft; see curation/studies/README.md)."""
+    from genesets_curation import studies
+
+    files = list(paths or sorted((curation_dir / "studies").glob("*.yaml")))
+    failed = studies.validate_studies(files, curation_dir, offline=offline)
+    typer.echo(f"{len(files) - failed} of {len(files)} study record(s) valid")
+    raise typer.Exit(1 if failed else 0)
+
+
 @app.command("msigdb-index")
 def msigdb_index_cmd(
     releases: list[str] = typer.Argument(..., help="MSigDB releases to add or refresh, e.g. v2026.2.Hs."),

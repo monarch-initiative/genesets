@@ -164,6 +164,7 @@ def build_commands(
     skip_references: bool,
     ref_config: Path | None = None,
     offline: bool = False,
+    target_class: str = TARGET_CLASS,
 ) -> list[list[str]]:
     """The external validator commands for one file.
 
@@ -173,7 +174,7 @@ def build_commands(
     structural = [
         "linkml-validate",
         "--schema", str(schema),
-        "--target-class", TARGET_CLASS,
+        "--target-class", target_class,
         str(path),
     ]
     if offline:
@@ -184,7 +185,7 @@ def build_commands(
             "linkml-term-validator",
             "validate-data", str(path),
             "-s", str(schema),
-            "-t", TARGET_CLASS,
+            "-t", target_class,
             "--labels",
             "-c", str(oak_config),
         ],
@@ -194,13 +195,19 @@ def build_commands(
             "linkml-reference-validator",
             "validate", "data", str(path),
             "--schema", str(schema),
-            "--target-class", TARGET_CLASS,
+            "--target-class", target_class,
             "--cache-dir", str(cache_dir),
         ]
         if ref_config is not None:
             reference_command += ["--config", str(ref_config)]
         commands.append(reference_command)
     return commands
+
+
+def run(command: list[str]) -> int:
+    """Echo and run one validator; return its exit code."""
+    print(f"$ {' '.join(command)}", flush=True)
+    return subprocess.run(command).returncode
 
 
 def validate_file(
@@ -229,10 +236,8 @@ def validate_file(
         ref_config=ref_config,
         offline=offline,
     ):
-        print(f"$ {' '.join(command)}")
-        completed = subprocess.run(command)
-        if completed.returncode != 0:
-            return completed.returncode
+        if code := run(command):
+            return code
 
     if offline:
         print("$ offline: skipped term id+label, reference snippets and ontology drift")
