@@ -1,0 +1,106 @@
+gene_set_id: MSIGDB:BONOME_OVARIAN_CANCER_POOR_SURVIVAL_DN
+gene_set_name: BONOME_OVARIAN_CANCER_POOR_SURVIVAL_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 22
+description: >-
+  Bonome et al. related expression in 95 suboptimally debulked advanced serous ovarian tumors to time-to-event
+  survival using univariate Cox models. MSigDB selects the signed Table 1 subset of 57 probes. Higher expression
+  associated with lower mortality hazard.
+associations:
+  - term:
+      id: GO:0006325
+      label: chromatin organization
+    aspect: biological_process
+    category: core_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:18593951
+        reference_title: A gene signature predicting for survival in suboptimally debulked patients with ovarian
+          cancer.
+        supports: SUPPORT
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Bonome et al. discuss chromatin maintenance and the G9A methyltransferase in favorable-prognosis
+          tumors. Table 1 gives negative coefficients for EHMT2 (-1.4) and the historical HIST1H2BB probe
+          (-3.3). Source mappings include 207484_s_at (EHMT2), 208547_at (H2BC3), 216855_s_at (HNRNPU), 216684_s_at
+          (SS18).
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.008927037
+      p_adjust: 1.0
+      overlap: 4
+      query_size: 21
+      target_size: 779
+      overlap_genes: [EHMT2, H2BC3, HNRNPU, SS18]
+    curator_note: >-
+      EHMT2, H2BC3, HNRNPU and SS18 support chromatin organization on the favorable-survival side. IGFBP5
+      is absent. Four GOA carriers support this interpretation despite the corrected miss.
+  - term:
+      id: GO:0042254
+      label: ribosome biogenesis
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:18593951
+        reference_title: A gene signature predicting for survival in suboptimally debulked patients with ovarian
+          cancer.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Table 1 gives negative coefficients for BOP1 (-1.2) and PPAN (-1.0). The association with ribosome
+          production is an annotation-based inference. Source mappings include 216397_s_at (BOP1), 221649_s_at
+          (PPAN).
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.03875043
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 21
+      target_size: 290
+      overlap_genes: [BOP1, PPAN]
+    curator_note: >-
+      BOP1 and PPAN connect two of the lower-hazard probes to large-subunit biogenesis. This small overlap
+      does not resolve the contribution of ribosome assembly to patient survival.
+published_analyses:
+  - reference: PMID:18593951
+    reference_title: A gene signature predicting for survival in suboptimally debulked patients with ovarian
+      cancer.
+    analysis_role: original
+    method: Table 1 lists signed Cox coefficients for probes associated with continuous survival at P < 0.001
+      within the suboptimally debulked group. Tumor versus surface epithelium was a separate comparison.
+    membership_note: 24 MSigDB source identifiers map to 22 released symbols. Of these, 21 are in the GOA
+      background. The separate MyGeneSet query contains 22 symbols before and 21 after background restriction.
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7039050/#T1
+    summary: All 33 positive and 24 negative source probe IDs match the signs of the published coefficients.
+      The external prediction test used the larger 572-probe signature. PathwayStudio placed a subset of the
+      57 Table 1 probes in an interaction network with tumor-versus-normal expression overlaid. The signed
+      arms alone do not measure pathway activity.
+  - reference: PMID:18593951
+    reference_title: A gene signature predicting for survival in suboptimally debulked patients with ovarian
+      cancer.
+    analysis_role: original
+    tool: PathwayStudio 4.0
+    method: Constructed an interaction network for the combined 57 survival probes, then overlaid expression
+      differences from the tumor versus ovarian surface epithelium comparison.
+    summary: The authors found documented interactions for 38 probes. The network implicated growth, motility,
+      secretion, apoptosis, chemoresistance and chromatin maintenance. The signed arms were not tested separately
+      in that network.
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7039050/#F5
+series: SERIES:BONOME_OVARIAN_CANCER_POOR_SURVIVAL
+series_role: Higher expression associated with lower mortality hazard
