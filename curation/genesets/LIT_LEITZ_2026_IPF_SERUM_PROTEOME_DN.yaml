@@ -1,0 +1,138 @@
+gene_set_id: LIT:LEITZ_2026_IPF_SERUM_PROTEOME_DN
+gene_set_name: LEITZ_2026_IPF_SERUM_PROTEOME_DN
+collection: LIT:DISEASE_ACTIVITY
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+series: SERIES:LEITZ_2026_IPF_SERUM_PROTEOME
+series_role: down
+n_genes: 60
+description: >-
+  Serum proteins lower in men with newly diagnosed idiopathic pulmonary
+  fibrosis (n = 58, before antifibrotic therapy) than in controls (n = 18),
+  by LC-MS/MS, from Leitz et al. (Respir Res 2026, PMID:43140157,
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC13839804/).
+  MEMBERSHIP: Additional file 1, limma IPF baseline versus control, FDR
+  below 0.05 and absolute log2 fold change above 0.15: 78 protein groups on
+  60 genes (albumin alone accounts for 8 groups).
+  DESIGN AND BACKGROUND: controls were men with pulmonary hamartoma, with
+  far more current smokers (8 of 18 against 4 of 58), and the model
+  adjusted for age only. GSEA used the quantified proteins as universe. Its
+  top down terms include the Reactome root term itself (NES -2.02), and
+  "Metabolism" and "Metabolism of proteins".
+  INTERPRETATION: the authors read this list as "systemic metabolic
+  suppression". It is mostly liver-made plasma proteins (ALB, APOA1, APOA2,
+  APOB, TF, RBP4, GC, AHSG, HRG, KNG1, F2, F9, F10, F11, F12, PLG), which
+  Reactome files under metabolism because they carry lipids, vitamins and
+  hormones. A fall in these is the negative acute-phase pattern of chronic
+  inflammation or poorer nutrition, not lower metabolism in cells. A second
+  group are platelet and neutrophil granule proteins (PF4, PPBP, PFN1, LYZ,
+  LTF, DEFA1, MMP9), which in serum depend on clotting and handling.
+contexts:
+- term:
+    id: UBERON:0001977
+    label: blood serum
+  context_type: anatomical_structure
+  role_note: Biobank serum, DIA LC-MS/MS, 617 protein groups on 502 proteins quantified.
+- term:
+    id: MONDO:0800504
+    label: idiopathic pulmonary fibrosis
+  context_type: disease
+  role_note: Newly diagnosed, before pirfenidone or nintedanib; all male.
+associations:
+- term:
+    id: GO:0007596
+    label: blood coagulation
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  recovery_status: annotation_supported
+  curator_note: >-
+    The authors' fibrin clot formation terms. Eleven carriers, 1.8-fold over
+    the quantified proteins (p about 0.02) and 25-fold over the genome. The
+    clotting factors fall with the other liver-made proteins.
+  evidence:
+  - reference: PMID:43140157
+    reference_title: Comparative serum proteomics of idiopathic pulmonary fibrosis patients treated with pirfenidone or nintedanib
+    supports: SUPPORT
+    evidence_source: HUMAN_CLINICAL
+    snippet: Gene set enrichment analysis revealed widespread downregulation of metabolic pathways in IPF serum indicating systemic metabolic suppression and a catabolic disease state
+    explanation: The authors' reading of the down direction.
+- term:
+    id: GO:0006869
+    label: lipid transport
+  seed_source: curator_added
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  recovery_status: annotation_supported
+  curator_note: >-
+    Seven carriers (apolipoproteins and carriers), 2.1-fold over the
+    quantified proteins (p about 0.03). This is what the Reactome
+    "Metabolism" terms pick up in serum: transport proteins, not enzymes.
+- term:
+    id: GO:0008152
+    label: metabolic process
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: false_association
+  confidence: high
+  specificity: broadly_expressed
+  recovery_status: false_association
+  artifact_cause: overly_general_term
+  curator_note: >-
+    Stands in for the authors' Reactome "Metabolism", "Metabolism of
+    proteins" and "Metabolism of vitamins and cofactors". In serum these
+    gather secreted carriers and protease inhibitors; the claim of
+    systemic metabolic suppression does not follow from them.
+- term:
+    id: GO:0006953
+    label: acute-phase response
+  seed_source: curator_added
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  specificity: lineage_shared
+  recovery_status: annotation_gap
+  curator_note: >-
+    Two carriers in current GOA (AHSG and ORM2). Albumin, transferrin and
+    retinol-binding protein are classic negative acute-phase proteins but
+    are not annotated to the term, so the pattern the list most resembles
+    is not recoverable from GO.
+published_analyses:
+- reference: PMID:43140157
+  reference_title: Comparative serum proteomics of idiopathic pulmonary fibrosis patients treated with pirfenidone or nintedanib
+  analysis_role: original
+  tool: clusterProfiler
+  method: >-
+    Preranked GSEA on limma statistics for IPF baseline versus control,
+    Reactome and GO, with the quantified proteins as the universe.
+  annotation_source: Reactome
+  membership_size: 78
+  membership_note: 78 protein groups; this file holds their 60 genes.
+  correction: FDR
+  significance_threshold: 0.05
+  data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13839804/
+  summary: >-
+    Additional file 2: down in IPF, the Reactome root term, neutrophil
+    degranulation, Metabolism, Metabolism of proteins, Metabolism of
+    vitamins and cofactors, IGF transport and uptake by IGFBPs, and the
+    fibrin clot formation pathways.
+  snippet: Comparison of IPF patients with healthy controls identified 126 protein groups with statistically significant differential abundance
+  reported_terms:
+  - reported_label: Metabolism
+    term:
+      id: GO:0008152
+      label: metabolic process
+    significant: true
+    authors_stance: highlighted
+  - reported_label: Formation of Fibrin Clot (Clotting Cascade)
+    term:
+      id: GO:0007596
+      label: blood coagulation
+    significant: true
+    authors_stance: highlighted
