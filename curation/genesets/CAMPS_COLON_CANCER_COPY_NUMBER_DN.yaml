@@ -16,22 +16,21 @@ associations:
       id: GO:0000786
       label: nucleosome
     aspect: cellular_component
-    category: core_component
-    confidence: medium
+    category: false_association
+    confidence: high
     specificity: broadly_expressed
     seed_source: curator_added
     recovery_status: annotation_supported
-    insight: confirmatory
     evidence:
       - reference: PMID:18316590
         reference_title: Chromosomal breakpoints in primary colon cancer cluster at sites of structural variants
           in the genome.
-        supports: SUPPORT
+        supports: NEUTRAL
         evidence_source: HUMAN_CLINICAL
         explanation: >-
-          The 1q21.1–1q21.2 loss row in Table S2 includes HIST2H2AA, HIST2H2AC and HIST2H2BE. The frequency
-          for that interval was one of 29. This is distinct from the broader study’s separate 6p histone amplification.
-          Source mappings include HIST2H2AA (H2AC18), HIST2H2AC (H2AC20), HIST2H2BE (H2BC21).
+          Supplementary Table S2, spreadsheet row 9, lists the 1q21.1–1q21.2 loss in one of 29 samples. The
+          five released carriers map to five historical names in that row. Source mappings include HIST2H2AA
+          (H2AC18), HIST2H2AC (H2AC20), HIST2H2AB (H2AC21), HIST2H2BE (H2BC21), HIST2H3PS2 (H3-7).
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
@@ -42,8 +41,10 @@ associations:
       target_size: 98
       overlap_genes: [H2AC18, H2AC20, H2AC21, H2BC21, H3-7]
     curator_note: >-
-      H2AC18, H2AC20 and H2BC21 encode nucleosome subunits within a shared loss. KRT13 is absent. Their physical
-      linkage accounts for several annotated carriers. The corrected overlap misses significance.
+      H2AC18, H2AC20, H2AC21, H2BC21 and H3-7 account for all five nucleosome carriers. They occur together
+      in one 1q21.1–1q21.2 loss. This single event explains the overlap (adjusted P = 0.58). It gives no measurement
+      of nucleosome abundance or assembly.
+    artifact_cause: screen_or_assay_artifact
   - term:
       id: GO:0007608
       label: sensory perception of smell
@@ -60,9 +61,9 @@ associations:
         supports: NEUTRAL
         evidence_source: HUMAN_CLINICAL
         explanation: >-
-          The 11q11 interval in Table S2 contains all four named receptors and is reported as a loss in four
-          of 29 samples. The study supplies physical linkage as an explanation for the overlap. Source mappings
-          include OR4C6 (OR4C6), OR4C11 (OR4C11), OR4P4 (OR4P4), OR4S2 (OR4S2).
+          Supplementary Table S2 lists the 11q11 loss in four of 29 samples (spreadsheet row 43). The remaining
+          annotated receptors map to losses at 1q44, 7q35, 11p15.4 and 15q11.2. Source mappings include OR4C6
+          (OR4C6), OR4C11 (OR4C11), OR4P4 (OR4P4), OR4S2 (OR4S2).
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
@@ -73,23 +74,22 @@ associations:
       target_size: 457
       overlap_genes: [OR2A1, OR2T10, OR2T11, OR2T34, OR4C11, OR4C6, OR4M2, OR4N4, OR4P4, OR4S2, OR51A2, OR51A4]
     curator_note: >-
-      OR4C6, OR4C11, OR4P4 and OR4S2 all lie within one called loss. Olfactory receptor loci explain the enrichment,
-      but sensory perception is a false interpretation of this colon tumor DNA assay.
+      The twelve annotated olfactory receptor genes map to five loss intervals. Four of them, OR4C6, OR4C11,
+      OR4P4 and OR4S2, are neighbors at 11q11. Co-deletion of receptor loci explains the sensory annotation
+      in this DNA-based signature.
     artifact_cause: screen_or_assay_artifact
 published_analyses:
   - reference: PMID:18316590
     reference_title: Chromosomal breakpoints in primary colon cancer cluster at sites of structural variants
       in the genome.
     analysis_role: original
-    method: The table gives gain or loss relative to reference DNA. In five matched tumor–normal comparisons
-      only 13 of 54 known CNVs persisted. GO annotations describe the contents of selected intervals.
+    method: Supplementary Table S2 records copy number relative to reference DNA. In the CNVs section of the
+      Results, the authors report that 13 of the 54 known variants called in five tumors persisted when DNA
+      from each tumor was compared with matched normal mucosa. This separate comparison does not assign somatic
+      status to every interval.
     membership_note: 74 MSigDB source identifiers map to 74 released symbols. Of these, 70 are in the GOA
       background. The separate MyGeneSet query contains 76 symbols before and 71 after background restriction.
     data_url: https://doi.org/10.1158/0008-5472.22373847.v1
-    summary: All 94 UP source identifiers and 73 of 74 DN identifiers match the signed workbook after case
-      normalization. The historical DN identifier PTPN20B did not match a gene name in the loss rows and was
-      excluded as evidence. The 17q keratin and 1q histone blocks illustrate how one interval can account
-      for multiple GO carriers. Relative copy number alone cannot identify a tumor-specific event or altered
-      pathway activity.
-series: SERIES:CAMPS_COLON_CANCER_COPY_NUMBER
-series_role: Genes overlapping DNA copy number losses
+    summary: The curator matched 73 of 74 DN source identifiers to loss rows in Supplementary Table S2. The
+      historical identifier PTPN20B could not be matched and was excluded as evidence. All five nucleosome
+      carriers belong to one loss, while the twelve olfactory receptor carriers span five losses.
