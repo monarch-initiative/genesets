@@ -17,7 +17,7 @@ associations:
       label: genomic imprinting
     aspect: biological_process
     category: marker_driven_plausible
-    confidence: medium
+    confidence: low
     specificity: broadly_expressed
     seed_source: curator_added
     recovery_status: annotation_supported
@@ -25,11 +25,12 @@ associations:
       - reference: PMID:17187432
         reference_title: Transcriptome classification of HCC is related to gene alterations and to new therapeutic
           targets.
-        supports: SUPPORT
+        supports: NEUTRAL
         evidence_source: HUMAN_CLINICAL
         explanation: >-
-          Figure 4a and the accompanying text report PCR validation of increased IGF2 and PEG3 expression
-          and examination of fetal liver samples. Source mappings include 202409_at (IGF2).
+          Figure 4a compares transcript abundance in ten G1 tumors, 99 other tumors and 19 fetal liver samples.
+          The validation of IGF2 and PEG3 concerns RNA abundance. It does not test maintenance or loss of
+          imprinting. Source mappings include 202409_at (IGF2).
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
@@ -40,8 +41,44 @@ associations:
       target_size: 11
       overlap_genes: [IGF2]
     curator_note: >-
-      IGF2 is the annotated carrier. PEG3 is also an imprinted gene in this arm. H19 is absent. These transcripts
-      mark expression of imprinted loci in the fetal-like G1 profile. Allele-specific expression was not measured.
+      IGF2 is the sole GOA carrier. PEG3 is another imprinted gene in this arm. H19 is absent. Their expression
+      marks the fetal-like G1 profile. The study did not measure parent-of-origin expression.
+    insight: confirmatory
+  - term:
+      id: GO:0048568
+      label: embryonic organ development
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    evidence:
+      - reference: PMID:17187432
+        reference_title: Transcriptome classification of HCC is related to gene alterations and to new therapeutic
+          targets.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Figure 4a compares IGF2 and SOX9 RNA across tumor subclasses, non-tumor tissues and fetal liver.
+          The assay measures a developmental expression pattern in bulk tissues. Organ development itself
+          was outside its scope. Source mappings include 202409_at (IGF2), 205463_s_at (PDGFA), 202935_s_at
+          (SOX9).
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.1851669
+      p_adjust: 1.0
+      overlap: 3
+      query_size: 115
+      target_size: 250
+      overlap_genes: [IGF2, PDGFA, SOX9]
+    curator_note: >-
+      IGF2, PDGFA and SOX9 carry embryonic organ development annotations. IGF2 and SOX9 were among the transcripts
+      assayed in fetal liver and G1 tumors. AFP is absent. These developmental markers support the fetal-like
+      expression pattern. No released member carries the more specific liver development annotation in this
+      GOA release.
+    insight: confirmatory
   - term:
       id: GO:0048009
       label: insulin-like growth factor receptor signaling pathway
@@ -120,7 +157,8 @@ published_analyses:
       A separate 16-gene PCR classifier was applied to 63 additional carcinomas.
     membership_note: 191 MSigDB source identifiers map to 116 released symbols. Of these, 115 are in the GOA
       background. Using its own source-to-symbol mappings, the MyGeneSet query contains 120 symbols before
-      and 118 after background restriction.
+      and 118 after background restriction. Association enrichment_stats use the released list restricted
+      to the GOA background.
     data_url: https://www.gsea-msigdb.org/gsea/msigdb/human/geneset/BOYAULT_LIVER_CANCER_SUBCLASS_G1_UP.html
     summary: The G1_UP list includes IGF2, PEG3 and SOX9, three transcripts assayed in Figure 4a. The study
       also measured receptor protein and phosphorylated AKT in a subset of tumors.
