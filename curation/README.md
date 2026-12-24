@@ -72,6 +72,8 @@ term an `artifact_cause`, which says why it is noise:
 | `housekeeping_contamination` | driven by housekeeping or ribosomal genes that entered the set for technical reasons |
 | `overly_general_term` | true of the genes but too general to say anything about the set |
 | `screen_or_assay_artifact` | fitness genes, shared guides, batch effects and the like |
+| `locus_structure_artifact` | genetic-association sets: the carriers come from one genomic interval, so the enrichment counts one observation as many (LD block, MHC, a tandem gene family). **Measure before use** — see "Ranked signatures" below |
+| `gene_length_bias` | the carriers are systematically longer than the rest of the *set*, so they entered it for their genomic footprint rather than their biology. **Measure before use** |
 | `wrong_biology` | wrong for the set, with none of the causes above |
 
 **Scoring precision needs every hit labelled.** A curated set normally lists
@@ -373,6 +375,44 @@ unweighted KS (`--weight 0`) finds 181. Use Wilcoxon or `--weight 0` there.
 For GWAS gene scores, also count independent loci in a leading edge: MAGMA
 p-values of neighbouring genes are correlated through LD, so an HLA or APOE
 block lights up whole terms as one finding.
+
+Two `artifact_cause` values exist for exactly these failures, and both must be
+**measured before they are used**, with
+`scripts/measure_gwas_locus_artifacts.py`. Coordinates are Ensembl GRCh38,
+cached in `curation/coords/gwas_gene_coords_grch38.tsv`, which is committed and
+already holds every gene in the sets measured so far — so re-deriving those
+figures needs no network, while a gene new to the cache is fetched and appended
+and should be committed with the set that introduced it. The script's docstring
+carries a full invocation; `--gene-terms`, `--closure` and `--labels` come from
+an enrichment run's output directory in genesets-rs:
+
+- **`locus_structure_artifact`** — the carriers come from one genomic interval,
+  so the enrichment counts one observation as many. Report the number of
+  independent loci the carriers occupy and the share in the largest.
+  `LIT_REHMAN_2025_MDD_SLEEP_DURATION_SHARED_LOCI` is the worked example: all
+  16 `nucleosome` carriers and all 17 `structural constituent of chromatin`
+  carriers lie in a single 1.87 Mb window at chr6:26.02-27.89, the 6p22 histone
+  cluster mapped from one SNP.
+- **`gene_length_bias`** — the carriers are systematically longer than the rest
+  of the *set* (not the genome), so they entered it for their genomic footprint
+  rather than their biology. Report the median-length ratio and a Mann-Whitney
+  p. `LIT_SCHMIDT_KASTNER_2012_SCHIZOPHRENIA` shows the scale: `cell junction`
+  carriers run 4.5x longer than the rest of that list, `plasma membrane region`
+  4.6x.
+
+The two are independent and the script tells them apart, which is the reason to
+measure rather than assert: the Rehman histone terms are maximally
+locus-driven while their carriers are *shorter* than the list (0.06x), and the
+Schmidt-Kastner terms are strongly length-biased across 21-33 independent loci.
+A hypothesis can also fail — the six olfactory receptors in
+`LIT_KIDDER_2026_REFRACTORY_GGE_SHARED_VARIANTS` sit in five separate loci, so
+despite olfactory receptors being a clustered gene family that set keeps
+`screen_or_assay_artifact`: its cause is a no-control shared-variant filter, not
+position.
+
+Where a term is *also* root-level or the generic parent of the term that is the
+real finding, prefer `overly_general_term`; it names the more informative
+defect. Record the length or locus figure in the `curator_note` anyway.
 
 CRISPR screens have their own traps, all visible in the curated screens:
 

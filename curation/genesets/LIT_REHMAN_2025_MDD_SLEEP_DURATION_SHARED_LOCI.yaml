@@ -48,16 +48,27 @@ associations:
   confidence: high
   specificity: ubiquitous
   recovery_status: false_association
-  artifact_cause: screen_or_assay_artifact
+  artifact_cause: locus_structure_artifact
   curator_note: >-
-    17 carriers in current human GOA (H1-3, H1-5, H2AC4, H2AC7, H2AC11,
-    H2AC12, H2AC14, H2BC9, H2BC11, H2BC12, H2BC13, H2BC14, H2BC15, H2BC17,
-    H3C1, H4C1, PHF1) out of 212 annotated genes, so it is highly significant.
+    16 carriers in human GOA at GO releases/2026-07-26 (H1-3, H1-5, H2AC4,
+    H2AC7, H2AC11, H2AC12, H2AC14, H2BC9, H2BC11, H2BC12, H2BC13, H2BC14,
+    H2BC15, H2BC17, H3C1, H4C1) out of 212 annotated genes, so it is highly
+    significant. An earlier count gave 17 by including PHF1; PHF1 is in this
+    membership but is annotated to heterochromatin formation (GO:0031507), NOT
+    to nucleosome, so it is a carrier of that term and not this one. The
+    release is stated because the carrier set is annotation-dependent.
     The other histone members (H3C2, H4C2 and the rest) are identical
     proteins without the annotation, so a tool would score even higher with
-    complete annotation. All come from the 6p22 histone cluster mapped from
-    one SNP. Added as the GO form of the authors' histone and PRC2 pathway
-    hits so any tool reporting it is penalised.
+    complete annotation. MEASURED: all 16 of the carriers this membership
+    resolves lie in ONE interval, chr6:26.02-27.89 Mb (1.87 Mb) on GRCh38 --
+    the 6p22 histone cluster, mapped from one SNP. One observation reported as
+    sixteen, which is why artifact_cause is locus_structure_artifact rather
+    than screen_or_assay_artifact: nothing about the assay is at fault, the
+    genome is. Not gene_length_bias either, and the measurement separates the
+    two -- these carriers are far SHORTER than the rest of the list (median
+    1 kb against 13 kb, 0.06x, Mann-Whitney p<0.001), replication-dependent
+    histones being single-exon genes. Added as the GO form of the authors'
+    histone and PRC2 pathway hits so any tool reporting it is penalised.
   evidence:
   - reference: PMID:41463110
     reference_title: Unraveling the Shared Genetic Architecture and Polygenic Overlap Between Loneliness, Major Depressive Disorder, and Sleep-Related Traits.
@@ -78,14 +89,16 @@ associations:
   confidence: high
   specificity: ubiquitous
   recovery_status: false_association
-  artifact_cause: screen_or_assay_artifact
+  artifact_cause: locus_structure_artifact
   curator_note: >-
     17 carriers (the histone members), out of only 65 annotated human genes,
     so this is the strongest term any GO tool will report. The authors name
     it among their 51 significant GO terms pooled across loneliness, MDD and
     the sleep traits, but the published analysis for this MDD and sleep
     duration list (Table S65) reports no GO terms, so the association is
-    curator_added. Same locus artifact as nucleosome.
+    curator_added. Same locus artifact as nucleosome, and measured the same
+    way: all 17 carriers lie in the single chr6:26.02-27.89 Mb interval, so
+    the term's extreme p-value rests on one locus.
   evidence:
   - reference: PMID:41463110
     reference_title: Unraveling the Shared Genetic Architecture and Polygenic Overlap Between Loneliness, Major Depressive Disorder, and Sleep-Related Traits.
@@ -105,13 +118,21 @@ associations:
   confidence: high
   specificity: ubiquitous
   recovery_status: false_association
-  artifact_cause: screen_or_assay_artifact
+  artifact_cause: locus_structure_artifact
   curator_note: >-
     The GO process closest to the authors' top Reactome hit (PRC2 methylates
-    histones and DNA). Eight carriers: five H2A genes plus DAXX, PHF1 and
-    RING1, all from the 6p22 and 6p21 loci. The PRC2 pathway's hits in this
-    list are mostly the histones themselves; PHF1, a PRC2.1 accessory subunit,
-    is the only PRC2-associated protein, and RING1 belongs to PRC1.
+    histones and DNA). NINE carriers, not the eight an earlier count gave:
+    five H2A genes and H3C1, plus DAXX, PHF1 and RING1. MEASURED: they fall in
+    TWO intervals, both on chr6 -- six in the histone cluster at
+    chr6:26.02-27.81 Mb and three (DAXX, PHF1, RING1) at chr6:33.21-33.42 Mb
+    inside the extended MHC -- so 6 of 9 sit in the largest locus and every
+    carrier is on one chromosome. Two loci rather than one, but still
+    locus_structure_artifact: no carrier is independent of the 6p21-6p22
+    block. Carriers are also short relative to the list (median 1 kb against
+    12 kb, 0.09x, p=0.004), so length bias is not the cause. The PRC2
+    pathway's hits in this list are mostly the histones themselves; PHF1, a
+    PRC2.1 accessory subunit, is the only PRC2-associated protein, and RING1
+    belongs to PRC1.
 - term:
     id: GO:0002376
     label: immune system process
@@ -121,12 +142,25 @@ associations:
   confidence: medium
   specificity: broadly_expressed
   recovery_status: annotation_supported
-  artifact_cause: screen_or_assay_artifact
+  artifact_cause: locus_structure_artifact
   curator_note: >-
     16 carriers, mostly the butyrophilin cluster (BTN2A1, BTN2A2, BTN3A1,
     BTN3A2, BTN3A3), TAPBP and seven histone genes with immune annotations.
     These are the MHC-adjacent genes again; the authors' systemic lupus
-    erythematosus pathway hit is the histone genes. Recorded as nonspecific.
+    erythematosus pathway hit is the histone genes. MEASURED: 12 of the 16
+    carriers (75%) lie in one interval, chr6:26.25-27.89 Mb -- the butyrophilin
+    and histone clusters together -- and 15 of 16 are on chr6, leaving EIF2B2
+    on chr14 as the single independent carrier. Unlike the chromatin terms this
+    one is NOT length-biased (median 12 kb against 9 kb, 1.44x, p=0.654), so
+    the locus is the whole of it. WHY NOT overly_general_term, which this term's
+    breadth would otherwise invite: generality is not what produced the hit
+    here. A near-root term enriches because it is true of many genes, and the
+    remedy is to read a more specific descendant; this term enriched because 15
+    of its 16 carriers are one chromosome's worth of butyrophilins and histones,
+    and no descendant of it would be any cleaner. The locus is the defect, so
+    locus_structure_artifact is the informative label. Recorded as nonspecific
+    rather than false_association because immune involvement in these traits is
+    not refuted by this list, merely unsupported by it.
 - term:
     id: GO:0045202
     label: synapse
