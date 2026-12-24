@@ -72,6 +72,8 @@ term an `artifact_cause`, which says why it is noise:
 | `housekeeping_contamination` | driven by housekeeping or ribosomal genes that entered the set for technical reasons |
 | `overly_general_term` | true of the genes but too general to say anything about the set |
 | `screen_or_assay_artifact` | fitness genes, shared guides, batch effects and the like |
+| `locus_structure_artifact` | genetic-association sets: the carriers come from one genomic interval, so the enrichment counts one observation as many (LD block, MHC, a tandem gene family). **Measure before use** — see "Ranked signatures" below |
+| `gene_length_bias` | the carriers are systematically longer than the rest of the *set*, so they entered it for their genomic footprint rather than their biology. **Measure before use** |
 | `wrong_biology` | wrong for the set, with none of the causes above |
 
 **Scoring precision needs every hit labelled.** A curated set normally lists
@@ -376,8 +378,13 @@ block lights up whole terms as one finding.
 
 Two `artifact_cause` values exist for exactly these failures, and both must be
 **measured before they are used**, with
-`scripts/measure_gwas_locus_artifacts.py` (Ensembl GRCh38 coordinates, cached
-so a rerun needs no network):
+`scripts/measure_gwas_locus_artifacts.py`. Coordinates are Ensembl GRCh38,
+cached in `curation/coords/gwas_gene_coords_grch38.tsv`, which is committed and
+already holds every gene in the sets measured so far — so re-deriving those
+figures needs no network, while a gene new to the cache is fetched and appended
+and should be committed with the set that introduced it. The script's docstring
+carries a full invocation; `--gene-terms`, `--closure` and `--labels` come from
+an enrichment run's output directory in genesets-rs:
 
 - **`locus_structure_artifact`** — the carriers come from one genomic interval,
   so the enrichment counts one observation as many. Report the number of

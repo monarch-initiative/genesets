@@ -38,6 +38,33 @@ Neither measurement is a verdict on its own. A term can occupy one locus and
 still be real biology (the locus may be the mechanism); what the measurement
 settles is whether the ENRICHMENT STATISTIC is supported by as many independent
 observations as its p-value claims.
+
+CAVEAT, and it cuts against this script's own length test. The Mann-Whitney p
+treats the carriers as independent draws, which is exactly the assumption the
+locus measurement exists to refute. For a term whose carriers sit in one
+interval -- a histone or olfactory-receptor cluster -- the length p is inflated
+in the same way a Fisher p is, because tandem paralogs have correlated lengths
+as well as correlated positions. Read the length p only for terms the locus
+measurement shows are spread over many loci, and quote the ratio rather than
+the p where they are not. The two measurements are not independent of each
+other and the locus one is the more reliable.
+
+Example invocation. `--gene-terms`, `--closure` and `--labels` come from an
+enrichment run's output directory in genesets-rs (`gene_terms.tsv`,
+`closure.tsv`, `terms.tsv`); `--coord-cache` may be the committed
+`curation/coords/gwas_gene_coords_grch38.tsv`, which already holds every gene
+in the sets measured so far, so a rerun over those needs no network:
+
+    uv run python scripts/measure_gwas_locus_artifacts.py \
+      --gmt curation/genesets/lit_members.gmt \
+      --set REHMAN_2025_MDD_SLEEP_DURATION_SHARED_LOCI \
+      --terms GO:0000786 GO:0030527 GO:0031507 GO:0002376 \
+      --gene-terms <eval>/all/gene_terms.tsv \
+      --closure <eval>/closure.tsv --labels <eval>/terms.tsv \
+      --coord-cache curation/coords/gwas_gene_coords_grch38.tsv
+
+A symbol absent from the cache is fetched from Ensembl and appended, so the
+cache grows as new sets are measured and should be committed with them.
 """
 
 from __future__ import annotations
@@ -45,6 +72,7 @@ from __future__ import annotations
 import argparse
 import collections
 import json
+import math
 import os
 import statistics
 import sys
@@ -160,16 +188,15 @@ def mann_whitney_u(a, b):
     if var <= 0:
         return float("nan")
     z = (abs(u1 - mu) - 0.5) / var ** 0.5
-    # two-sided normal tail, Abramowitz & Stegun 7.1.26 via erfc
-    import math
-    return math.erfc(z / math.sqrt(2))
+    return math.erfc(z / math.sqrt(2))  # two-sided normal tail
 
 
 def read_gmt(path, wanted):
-    for line in open(path):
-        f = line.rstrip("\n").split("\t")
-        if f and f[0] == wanted:
-            return f[2:]
+    with open(path) as handle:
+        for line in handle:
+            f = line.rstrip("\n").split("\t")
+            if f and f[0] == wanted:
+                return f[2:]
     raise SystemExit(f"{wanted} not found in {path}")
 
 
@@ -230,9 +257,11 @@ def main() -> int:
                     labels[f[0]] = f[1]
 
     for t in args.terms:
-        assert t in anc.get(t, ()), (
-            f"{t} is not its own ancestor in the closure: the closure file is not "
-            "reflexive, so carrier counts here would miss direct annotations")
+        if t not in anc.get(t, ()):
+            raise SystemExit(
+                f"{t} is not its own ancestor in {args.closure}: the closure is not "
+                "reflexive, so carrier counts here would miss direct annotations. "
+                "Refusing to report numbers from it.")
 
     print(f"{args.set}: {len(members)} members", file=sys.stderr)
     cache = read_cache(args.coord_cache)
@@ -276,18 +305,22 @@ def main() -> int:
                 print(f"        chr{chrom}:{s/1e6:.2f}-{e/1e6:.2f} Mb  "
                       f"{len(mem)} gene(s): {', '.join(sorted(mem))}")
 
-        lens = [cache[g][2] - cache[g][1] for g in carriers if cache.get(g, ("",0,0))[0]]
-        if lens:
-            others = [cache[g][2] - cache[g][1] for g in placed if g not in set(carriers)]
-            ratio = statistics.median(lens) / statistics.median(others) if others else float("nan")
+        carrier_set = set(carriers)
+        lens = [cache[g][2] - cache[g][1] for g in carriers if cache.get(g, ("", 0, 0))[0]]
+        others = [cache[g][2] - cache[g][1] for g in placed if g not in carrier_set]
+        if lens and others:
+            ratio = statistics.median(lens) / statistics.median(others)
             p = mann_whitney_u(lens, others)
+            shown = "n/a" if p != p else ("p<0.001" if p < 0.001 else f"p={p:.3f}")
             print(f"    LENGTH: carrier median {statistics.median(lens)/1000:.0f} kb vs "
                   f"{statistics.median(others)/1000:.0f} kb for the set's other "
                   f"{len(others)} placed members, ratio {ratio:.2f}x, "
-                  f"Mann-Whitney p=" + ("n/a" if p != p else f"{p:.3f}"))
+                  f"Mann-Whitney {shown}")
+        elif lens:
+            print(f"    LENGTH: every placed member carries this term; no within-set "
+                  f"comparison is possible")
     return 0
 
 
 if __name__ == "__main__":
-    import urllib.parse  # noqa: E402  (used in fetch_coords)
     raise SystemExit(main())
