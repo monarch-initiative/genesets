@@ -18,7 +18,10 @@ future curated gene set browser.
 
 ## Layout
 - `schema/genesets_interpretation.yaml` - LinkML schema (source of truth).
-- `conf/` - OAK adapters and reference-validator config.
+- `conf/` - OAK adapters, reference-validator config, and `msigdb_set_names.tsv.gz`, the index of
+  every set name in the MSigDB releases the corpus uses. Validation fails an `MSIGDB:` id that is
+  not in it, because a set that does not exist has no membership to curate from. Adding a curated
+  set needs no change here; a new MSigDB release is added with `just curate-msigdb-index v2026.2.Hs`.
 - `ontology_migrations.tsv` - audit log of every ontology-drift migration (see "Ontology drift").
 - `genesets/manifest.tsv` - index of curated sets (id, collection, biological context term, series, series_role). Derived from the YAML by `just curate-manifest`; gitignored, never edited by hand.
 - `genesets/<SET>.yaml` - one interpretation per gene set or ranked signature.

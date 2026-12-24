@@ -34,6 +34,10 @@ curate-validate: curate-build-rankings
       printf 'FAILED (%d):\n' "${#failed[@]}"; printf '  %s\n' "${failed[@]}"; exit 1; \
     fi
 
+# Add MSigDB releases (e.g. v2026.2.Hs) to the index of real set names that validation checks ids against.
+curate-msigdb-index +releases:
+    {{gc}} msigdb-index {{releases}}
+
 # Add --force to rebuild an entry on purpose; validation never rewrites a committed one.
 # Cache one cited reference (e.g. PMID:12345678) into curation/references_cache/; commit the new file.
 curate-fetch-reference id *args:
@@ -62,7 +66,7 @@ curate-validate-references-offline *files:
       exit 1
     fi
 
-# Offline gates (schema, ranking, noise labels, warnings) on the interpretation YAMLs changed since base; what CI runs.
+# Offline gates (schema, MSigDB set id, ranking, noise labels, warnings) on the interpretation YAMLs changed since base; what CI runs.
 curate-validate-changed base="origin/main":
     #!/usr/bin/env bash
     set -euo pipefail

@@ -51,8 +51,9 @@ def validate(
     skip_references: bool = typer.Option(False, "--skip-references", help="Skip the reference-validator step."),
     offline: bool = typer.Option(
         False, "--offline",
-        help="Only the gates that need no download: schema, ranking, noise labels, warnings.",
+        help="Only the gates that need no download: schema, MSigDB set id, ranking, noise labels, warnings.",
     ),
+    msigdb_index: Path = typer.Option(Path("curation/conf/msigdb_set_names.tsv.gz"), "--msigdb-index"),
 ) -> None:
     """Run structural, term, and reference validation on an interpretation file."""
     code = validate_mod.validate_file(
@@ -63,8 +64,26 @@ def validate(
         skip_references=skip_references,
         ref_config=ref_config,
         offline=offline,
+        msigdb_index=msigdb_index,
     )
     raise typer.Exit(code)
+
+
+@app.command("msigdb-index")
+def msigdb_index_cmd(
+    releases: list[str] = typer.Argument(..., help="MSigDB releases to add or refresh, e.g. v2026.2.Hs."),
+    index_path: Path = typer.Option(Path("curation/conf/msigdb_set_names.tsv.gz"), "--index"),
+) -> None:
+    """Add MSigDB releases to the index of real set names that `validate` checks ids against."""
+    from genesets_curation import msigdb_index as mi
+
+    index = mi.read_index(index_path) if index_path.exists() else {}
+    for release in releases:
+        names = mi.fetch_release_names(release)
+        mi.add_release(index, release, names)
+        typer.echo(f"{release}: {len(names)} sets")
+    mi.write_index(index, index_path)
+    typer.echo(f"wrote {index_path} ({len(index)} set names)")
 
 
 @app.command("warnings")

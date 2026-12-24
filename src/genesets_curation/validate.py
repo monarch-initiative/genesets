@@ -212,11 +212,12 @@ def validate_file(
     skip_references: bool = False,
     ref_config: Path | None = None,
     offline: bool = False,
+    msigdb_index: Path = Path("curation/conf/msigdb_set_names.tsv.gz"),
 ) -> int:
     """Run each validator; return 0 if all succeed, else the first non-zero code.
 
     ``offline`` runs only the gates that need no download: the schema, the
-    ranking, the noise labels and the warnings. It skips term id+label,
+    MSigDB set id, the ranking, the noise labels and the warnings. It skips term id+label,
     reference snippets and ontology drift, which fetch ontologies and papers.
     """
     for command in build_commands(
@@ -245,12 +246,17 @@ def validate_file(
                 print(f"  ERROR: {error}")
             return 1
 
-    print("$ ranking check (file, checksum, leading edges, directions)")
     from genesets_curation import model
+    from genesets_curation.msigdb_index import read_index, set_id_problems
     from genesets_curation.ranking import ranking_errors
 
     interp = model.load_interpretation(path)
-    errors = ranking_errors(interp, Path(path).parent)
+    print("$ set id check (an MSIGDB: id names a set in an MSigDB release)")
+    errors, id_warnings = set_id_problems(interp.gene_set_id, interp.msigdb_release, read_index(msigdb_index))
+    for warning in id_warnings:
+        print(f"  WARNING: {warning}")
+    print("$ ranking check (file, checksum, leading edges, directions)")
+    errors += ranking_errors(interp, Path(path).parent)
     print("$ noise-label check (artifact_cause, hit_adjudication)")
     errors += noise_label_errors(interp)
     print("$ curation warnings (enrichment-only seeds, lone series, note symbols)")

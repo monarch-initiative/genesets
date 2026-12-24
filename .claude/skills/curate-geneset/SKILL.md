@@ -35,6 +35,9 @@ How to get the membership:
   `genesets-workflows fetch-mygeneset` from genesets-rs (or query `_id:"<NAME>"` on
   mygeneset.info directly). The full
   list is also what gets folded into the eval.
+  If the name returns nothing, the set does not exist: stop, and never curate
+  from the cell type or pathway the name suggests. The validator checks every
+  `MSIGDB:` id against MSigDB's own list of names.
 - **Literature sets** (`LIT:` ids): the defining paper *is* the identity,
   membership, and evidence. For short, explicit lists (GWAS loci, CRISPR hits,
   causal-gene panels) capture the genes verbatim from the primary source,
