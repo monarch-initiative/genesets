@@ -26,12 +26,13 @@ associations:
       - reference: PMID:14769913
         reference_title: 'Incipient Alzheimer''s disease: microarray correlation analyses reveal major transcriptional
           and tumor suppressor responses.'
-        supports: SUPPORT
+        supports: NEUTRAL
         evidence_source: HUMAN_CLINICAL
         explanation: >-
-          The study highlighted transcriptional responses. In the full matrix each cited probe increases with
-          tangle burden and decreases with MMSE. The EP300 probe has r=0.39 with tangle count and r=-0.56
-          with MMSE. Source mappings include 204039_at (CEBPA), 207034_s_at (GLI2), 213579_s_at (EP300).
+          Blalock et al. selected probes by association with severity. In the curator recomputation from GSE1297,
+          the EP300 probe correlated positively with tangle count (r = 0.39) and negatively with MMSE (r =
+          -0.56). The RNA polymerase II assignment comes from member annotations. Source mappings include
+          204039_at (CEBPA), 207034_s_at (GLI2), 213579_s_at (EP300).
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
@@ -83,8 +84,9 @@ associations:
         supports: NEUTRAL
         evidence_source: HUMAN_CLINICAL
         explanation: >-
-          The authors discuss proliferation and differentiation in the incipient analysis. In the full cohort,
-          the three cited probes are higher at lower MMSE. Source mappings include 201700_at (CCND3), 201853_s_at
+          The incipient-subset analysis discusses regulation of proliferation. In the curator recomputation
+          from GSE1297, each of the three probes correlated negatively with MMSE. The CDK2 probe had little
+          association with tangle count (r = -0.03). Source mappings include 201700_at (CCND3), 201853_s_at
           (CDC25B), 204252_at (CDK2).
     enrichment_stats:
       method: fisher
@@ -103,11 +105,47 @@ associations:
         SIRT7, SMC1A, SMC4, STAG1, STAG2, STK11, SUN2, SYCP2, TACC1, TAOK2, TIMELESS, TOP3A, TP53, TPD52L1,
         TTN, TUBA1A, TUBA3C, TUBA8, TUBD1, UBE2C, UBE2L3, UPF1, USH1C, USP22, USP33, UVRAG, WDR6, WRN, ZBTB17]
     curator_note: >-
-      CCND3, CDC25B and CDK2 link the higher arm to cell-cycle regulation. The corrected overlap misses significance.
-      These RNA measurements do not establish neuronal division.
+      CCND3, CDC25B and CDK2 represent a cyclin, a cell-cycle phosphatase and a cyclin-dependent kinase. Their
+      higher expression with poorer cognitive scores connects the full-cohort arm to the proliferation theme
+      in the incipient subset. The corrected overlap is nonsignificant (P = 0.35), and bulk hippocampal RNA
+      does not establish neuronal division.
   - term:
       id: GO:0006956
       label: complement activation
+    aspect: biological_process
+    category: supporting_process
+    confidence: low
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:14769913
+        reference_title: 'Incipient Alzheimer''s disease: microarray correlation analyses reveal major transcriptional
+          and tumor suppressor responses.'
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          The study describes inflammation in the incipient subset. In the curator recomputation from GSE1297,
+          the three listed probes had both expected signs across all subjects. Complement is a narrower inference
+          from their annotations. Source mappings include 212067_s_at (C1R), 208747_s_at (C1S), 208451_s_at
+          (C4A).
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.01485932
+      p_adjust: 1.0
+      overlap: 9
+      query_size: 1628
+      target_size: 47
+      overlap_genes: [C1R, C1S, C4A, C5, C7, CFHR2, CLU, CR1, MASP1]
+    curator_note: >-
+      C1R, C1S and C4A are among nine complement-annotated genes in the 1,628-gene query. This is a minor
+      subset of the higher-expression signature (adjusted P = 1). Transcript abundance gives no direct measure
+      of complement cleavage or activity.
+  - term:
+      id: GO:0006954
+      label: inflammatory response
     aspect: biological_process
     category: supporting_process
     confidence: medium
@@ -122,37 +160,42 @@ associations:
         supports: NEUTRAL
         evidence_source: HUMAN_CLINICAL
         explanation: >-
-          The primary study describes emerging inflammation. The three probes have the published direction
-          for both full-cohort severity measures; the more specific complement interpretation comes from GO
-          annotations. Source mappings include 212067_s_at (C1R), 208747_s_at (C1S), 208451_s_at (C4A).
+          The authors discuss emerging inflammation in their incipient-subset analysis. In the curator recomputation
+          from GSE1297, the IL18, IFNG and NFKB1 probes had positive correlations with tangle count and negative
+          correlations with MMSE across all 31 subjects. Source mappings include 206295_at (IL18), 210354_at
+          (IFNG), 209239_at (NFKB1).
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
-      p_value: 0.01485932
+      p_value: 0.001655752
       p_adjust: 1.0
-      overlap: 9
+      overlap: 51
       query_size: 1628
-      target_size: 47
-      overlap_genes: [C1R, C1S, C4A, C5, C7, CFHR2, CLU, CR1, MASP1]
+      target_size: 399
+      overlap_genes: [AGTR1, ANXA1, APOL2, APP, BIRC2, C4A, C5, CASP3, CASP4, CASP6, CD44, CLU, CXCL2, ELF3,
+        F2R, FBN1, HDAC4, HMOX1, HRH4, IFNG, IL10RA, IL10RB, IL18, IL1R1, IL22RA1, IL6, IL6R, IL6ST, IRAK1,
+        IRAK4, ITIH4, LGALS9, MAPKAPK2, NAIP, NAMPT, NFATC3, NFKB1, NFX1, RAC1, RARRES2, S100A12, SERPINA3,
+        SLC11A1, SMAD1, TBXA2R, TGFB1, TLR1, TNFRSF1A, TRIM14, TXNIP, VCAM1]
     curator_note: >-
-      C1R, C1S and C4A identify a classical complement component. The overlap misses corrected significance.
-      RNA from whole hippocampus cannot establish proteolytic activation of complement.
+      IL18 and IFNG encode inflammatory cytokines and NFKB1 encodes a transcriptional mediator. Together they
+      connect the wider 51-gene inflammatory overlap to the inflammation described in the incipient subset.
+      The full-cohort overlap is nonsignificant after correction and the contributing cell types are unresolved.
 published_analyses:
   - reference: PMID:14769913
     reference_title: 'Incipient Alzheimer''s disease: microarray correlation analyses reveal major transcriptional
       and tumor suppressor responses.'
     analysis_role: original
-    method: The source differentiates the two expression poles by their correlations with severity. Independent
-      checks used Pearson correlations with higher tangle count or lower MMSE in the GSE1297 series matrix
-      across all 31 subjects.
+    method: Web Table 5 groups probes by the direction of their association with tangle count or Mini-Mental
+      State Examination (MMSE) across all 31 subjects. The curator recomputed Pearson correlations from the
+      GSE1297 series matrix using both severity measures. These are checks on the selection data.
     membership_note: 1976 MSigDB source identifiers map to 1647 released symbols. Of these, 1628 are in the
       GOA background. The separate MyGeneSet query contains 1722 symbols before and 1692 after background
-      restriction.
+      restriction. The released MSigDB probe-to-symbol mapping and the independently mapped MyGeneSet query
+      give different symbol lists before the same background filter is applied.
     data_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE1297
-    summary: All 1,976 UP probes and 1,413 of 1,436 DN probes had the expected sign for at least one severity
-      measure in the deposited matrix. The remaining 23 DN probes retain their published assignment. Tissue
-      composition, different probes mapping to the same gene and the distinction between the full cohort and
-      incipient-only EASE analysis limit interpretation.
+    summary: In the curator recomputation, 1,930 of 1,976 UP probes had both expected signs (positive with
+      tangle count and negative with MMSE). The other 46 agreed on one measure. The measures were correlated
+      in these same subjects (r = -0.53).
   - reference: PMID:36462719
     reference_title: The Caribbean-Hispanic Alzheimer's disease brain transcriptome reveals ancestry-specific
       disease mechanisms.
