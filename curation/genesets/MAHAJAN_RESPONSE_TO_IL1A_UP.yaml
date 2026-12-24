@@ -13,6 +13,17 @@ description: >-
   experiments. MSigDB selected positive changes of at least two from Tables 1 and 2.
 series: SERIES:MAHAJAN_RESPONSE_TO_IL1A
 series_role: increased after interleukin-1α exposure
+contexts:
+- term:
+    id: CL:0000057
+    label: fibroblast
+  context_type: cell_type
+  role_note: The study profiled cultured fibroblasts derived from human cornea.
+- term:
+    id: PR:000001135
+    label: interleukin-1 alpha
+  context_type: experimental_condition
+  role_note: The investigators added this cytokine to the treated cultures.
 associations:
 - term:
     id: GO:0071347
@@ -41,15 +52,15 @@ associations:
     label: leukocyte migration
   aspect: biological_process
   category: supporting_process
-  confidence: high
+  confidence: medium
   specificity: lineage_shared
   seed_source: curator_added
   recovery_status: annotation_supported
   insight: confirmatory
   curator_note: >-
-    Increased transcripts for CCL20, CCL5, CCL8, CXCL3 and CXCL5 provide a potential signal for
-    leukocyte recruitment. The assay measured fibroblast RNA, so it cannot establish migration
-    by leukocytes.
+    CCL20, CCL5, CCL8, CXCL3, CXCL5, FLT1, IL6 and NEDD9 carry the leukocyte migration
+    annotation in human GOA. Higher chemokine transcripts suggest a possible recruitment signal
+    from fibroblasts. The assay did not measure leukocyte movement.
   evidence:
   - reference: PMID:12091409
     reference_title: Microarray analysis of corneal fibroblast gene expression after interleukin-1 treatment.
@@ -58,3 +69,47 @@ associations:
     explanation: >-
       The authors highlighted strong induction of CCL20. Its membership and GOA annotation
       support a recruitment signal in the positive arm.
+- term:
+    id: GO:0070098
+    label: chemokine-mediated signaling pathway
+  aspect: biological_process
+  category: core_process
+  confidence: medium
+  specificity: lineage_shared
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: >-
+    CCL5 and CCL8 encode chemokines, and ACKR3 encodes an atypical chemokine receptor. All
+    three carry this annotation. Their higher transcript levels identify a chemokine response
+    in the fibroblasts. The experiment did not measure ligand secretion or receptor activation.
+  evidence:
+  - reference: PMID:12091409
+    reference_title: Microarray analysis of corneal fibroblast gene expression after interleukin-1 treatment.
+    evidence_source: IN_VITRO
+    supports: SUPPORT
+    explanation: >-
+      The authors identified chemokines among the reproducibly altered transcripts. The signed
+      MSigDB extraction places CCL5, CCL8 and ACKR3 in the increased arm.
+- term:
+    id: GO:0022617
+    label: extracellular matrix disassembly
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: medium
+  specificity: lineage_shared
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: >-
+    MMP12 is the only higher-arm gene annotated to matrix disassembly. Its induction suggests
+    increased potential for extracellular proteolysis. Protease activity and net matrix loss
+    were outside the scope of the expression assay.
+  evidence:
+  - reference: PMID:12091409
+    reference_title: Microarray analysis of corneal fibroblast gene expression after interleukin-1 treatment.
+    evidence_source: IN_VITRO
+    supports: SUPPORT
+    explanation: >-
+      Mahajan and colleagues specifically report MMP12 induction following interleukin-1α
+      treatment. Its matrix disassembly annotation supplies the functional interpretation.
