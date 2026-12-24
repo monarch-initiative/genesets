@@ -1,0 +1,138 @@
+gene_set_id: MSIGDB:HUANG_GATA2_TARGETS_DN
+gene_set_name: HUANG_GATA2_TARGETS_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 73
+description: >-
+  Transcripts lower after GATA2 knockdown in GATA1-deficient mouse G1ME progenitors relative to control
+  cells. GSE16521 compares three knockdown samples with three controls. Among 59 source names matched
+  exactly to GPL6481 symbols, 58 had the named direction after taking the median difference across probes.
+  Gp1bb and Cxcl4 decreased in the mouse data. The released mappings include GP1BB and PF4. MSigDB maps
+  76 source names to 73 distinct human genes. The paper reports 39 mouse genes at its differential-expression
+  threshold.
+series: SERIES:HUANG_GATA2_TARGETS
+series_role: lower_after_GATA2_knockdown
+contexts:
+  - term:
+      id: CL:0000050
+      label: megakaryocyte-erythroid progenitor cell
+    context_type: cell_type
+    role_note: The study used the mouse GATA1-deficient G1ME progenitor cell line. The human MSigDB set
+      contains its mapped gene symbols.
+associations:
+  - term:
+      id: GO:0030219
+      label: megakaryocyte differentiation
+    aspect: biological_process
+    category: core_process
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      GP1BB and ZFPM1 link the lower arm to loss of the megakaryocytic program. The progenitor model and
+      independent changes in lineage transcripts support the interpretation. Neither transcript alone
+      measures the number of differentiated cells.
+    evidence:
+      - reference: PMID:19620289
+        reference_title: GATA-2 reinforces megakaryocyte development in the absence of GATA-1.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          Huang et al. report lower Gp1bb and Zfpm1 after GATA2 knockdown in GATA1-deficient G1ME cells.
+          Both effects have the same direction in the GSE16521 group means.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.003649085
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 73
+      target_size: 24
+      overlap_genes: [GP1BB, ZFPM1]
+  - term:
+      id: GO:0030218
+      label: erythrocyte differentiation
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      KLF1, RCOR1 and ZFPM1 mark an erythroid component of the lower arm in this bipotential progenitor
+      model. Reduced RNA abundance indicates attenuation of that program. Mature erythrocyte output was
+      not measured in the expression comparison.
+    evidence:
+      - reference: PMID:19620289
+        reference_title: GATA-2 reinforces megakaryocyte development in the absence of GATA-1.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          Figure 6A reports lower Klf1 and Zfpm1 in the GATA2 knockdown. GSE16521 likewise shows lower
+          signals for both mouse source names.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.002731523
+      p_adjust: 1.0
+      overlap: 3
+      query_size: 73
+      target_size: 74
+      overlap_genes: [KLF1, RCOR1, ZFPM1]
+published_analyses:
+  - reference: PMID:19620289
+    reference_title: GATA-2 reinforces megakaryocyte development in the absence of GATA-1.
+    analysis_role: original
+    annotation_source: Gene Ontology
+    membership_size: 146
+    membership_note: The article describes a combined differential list of 191 probes representing 146
+      mouse genes (107 higher and 39 lower). The published analysis covers both directions. The human
+      release uses a different membership.
+    summary: The authors describe cell-cycle regulation, proliferation, transcription factors and lineage
+      markers in the combined differential list. They provide no per-term enrichment statistics in the
+      Results description.
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 70
+    membership_note: The worksheet reports 70 tested genes for this 73-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Up, tests the higher direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: HUANG_GATA2_TARGETS_DN
+        authors_stance: reported
+        p_value: 0.09826
+        p_adjust: 0.32111
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 70
+    membership_note: The worksheet reports 70 tested genes for this 73-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Dn, tests the lower direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: HUANG_GATA2_TARGETS_DN
+        authors_stance: reported
+        p_value: 0.90175
+        p_adjust: 1

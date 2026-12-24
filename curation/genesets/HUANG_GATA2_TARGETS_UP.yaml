@@ -1,0 +1,139 @@
+gene_set_id: MSIGDB:HUANG_GATA2_TARGETS_UP
+gene_set_name: HUANG_GATA2_TARGETS_UP
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 152
+description: >-
+  Transcripts higher after GATA2 knockdown in GATA1-deficient mouse G1ME progenitors relative to control
+  cells. GSE16521 compares three knockdown samples with three controls. Among 127 source names matched
+  exactly to GPL6481 symbols, 125 had the named direction after taking the median difference across probes.
+  Cebpa and Sfpi1 increased in the mouse data. MSigDB maps 158 source names to 152 distinct human genes.
+  The paper reports 107 mouse genes at its differential-expression threshold.
+series: SERIES:HUANG_GATA2_TARGETS
+series_role: higher_after_GATA2_knockdown
+contexts:
+  - term:
+      id: CL:0000050
+      label: megakaryocyte-erythroid progenitor cell
+    context_type: cell_type
+    role_note: The study used the mouse GATA1-deficient G1ME progenitor cell line. The human MSigDB set
+      contains its mapped gene symbols.
+associations:
+  - term:
+      id: GO:0002573
+      label: myeloid leukocyte differentiation
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: mechanistic
+    curator_note: >-
+      SPI1 and CEBPA identify induction of a myeloid differentiation program in megakaryocyte-erythroid
+      progenitors after GATA2 depletion. The functional experiments implicate these transcription factors
+      in the change in cell identity and growth. The higher expression profile alone cannot establish
+      terminal differentiation.
+    evidence:
+      - reference: PMID:19620289
+        reference_title: GATA-2 reinforces megakaryocyte development in the absence of GATA-1.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          The authors confirmed higher Sfpi1 and Cebpa expression in Figure 6A. Knockdown of either factor
+          partially reversed the GATA2-depletion phenotype. In GSE16521 the control-adjusted mean expression
+          differences for Sfpi1 and Cebpa were positive.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 3.160369e-05
+      p_adjust: 0.6631719
+      overlap: 7
+      query_size: 149
+      target_size: 116
+      overlap_genes: [ANXA2, CEBPA, KIT, PRTN3, SPI1, TGFBR2, TYROBP]
+  - term:
+      id: GO:1902807
+      label: negative regulation of cell cycle G1/S phase transition
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      CDKN1A and CDKN1B encode inhibitors of G1/S progression. Their higher expression accompanies reduced
+      entry into S phase. The study does not establish that these two transcripts account for the growth
+      arrest.
+    evidence:
+      - reference: PMID:19620289
+        reference_title: GATA-2 reinforces megakaryocyte development in the absence of GATA-1.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          Figure 6A reports increased Cdkn1a and Cdkn1b expression after GATA2 knockdown. The authors
+          also measured a reduction in cells in S phase.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.06887514
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 149
+      target_size: 56
+      overlap_genes: [CDKN1A, CDKN1B]
+published_analyses:
+  - reference: PMID:19620289
+    reference_title: GATA-2 reinforces megakaryocyte development in the absence of GATA-1.
+    analysis_role: original
+    annotation_source: Gene Ontology
+    membership_size: 146
+    membership_note: The article describes a combined differential list of 191 probes representing 146
+      mouse genes (107 higher and 39 lower). The published analysis covers both directions. The human
+      release uses a different membership.
+    summary: The authors describe cell-cycle regulation, proliferation, transcription factors and lineage
+      markers in the combined differential list. They provide no per-term enrichment statistics in the
+      Results description.
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 148
+    membership_note: The worksheet reports 148 tested genes for this 152-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Up, tests the higher direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: HUANG_GATA2_TARGETS_UP
+        authors_stance: reported
+        p_value: 0.00122
+        p_adjust: 0.01622
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 148
+    membership_note: The worksheet reports 148 tested genes for this 152-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Dn, tests the lower direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: HUANG_GATA2_TARGETS_UP
+        authors_stance: reported
+        p_value: 0.99878
+        p_adjust: 1
