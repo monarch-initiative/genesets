@@ -1,0 +1,106 @@
+gene_set_id: MSIGDB:BRACHAT_RESPONSE_TO_METHOTREXATE_DN
+gene_set_name: BRACHAT_RESPONSE_TO_METHOTREXATE_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 26
+description: >-
+  Brachat et al. exposed mouse FL5.12 pro-B cells to several cytotoxic drugs and profiled transcript abundance
+  by cDNA array. This signature contains the human ortholog mappings released by MSigDB. The paper confirms
+  methotrexate marks for 28 of 34 UP source accessions and 25 of 27 DN accessions. The other released accessions
+  occur under other drug columns. Lower expression refers to the drug-treated cells.
+associations:
+  - term:
+      id: GO:0006096
+      label: glycolytic process
+    aspect: biological_process
+    category: supporting_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:12447701
+        reference_title: A microarray-based, integrated approach to identify novel regulators of cancer drug
+          response and apoptosis.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          Table 1 marks the aldolase A, beta enolase, glyceraldehyde-3-phosphate dehydrogenase and glucose
+          phosphate isomerase accessions as lower in the methotrexate column. Source mappings include AA518639
+          (ALDOA), W11965 (ENO3), AA122891 (GAPDH), AA276216 (GPI).
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 1.213362e-09
+      p_adjust: 2.546118e-05
+      overlap: 5
+      query_size: 26
+      target_size: 37
+      overlap_genes: [ALDOA, ENO1, ENO3, GAPDH, GPI]
+    curator_note: >-
+      ALDOA, ENO3, GAPDH and GPI encode enzymes catalyzing different glycolytic steps. Their lower RNA abundance
+      supports a coordinated glycolytic signature. HK2 is absent. The array did not measure glycolytic flux.
+  - term:
+      id: GO:0006915
+      label: apoptotic process
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:12447701
+        reference_title: A microarray-based, integrated approach to identify novel regulators of cancer drug
+          response and apoptosis.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          Table 1 marks the NIX mitochondrial transcript and the glyceraldehyde-3-phosphate dehydrogenase
+          clone as lower after methotrexate. The table does not establish a death-promoting or protective
+          consequence of either decrease. Source mappings include AA028342 (BNIP3L), AA122891 (GAPDH).
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.005622929
+      p_adjust: 1.0
+      overlap: 4
+      query_size: 26
+      target_size: 545
+      overlap_genes: [BCL2, BNIP3L, GAPDH, PPIA]
+    curator_note: >-
+      BNIP3L and GAPDH are annotated to apoptosis, but GAPDH also reports glycolysis. BNIP3L supplies the
+      clearer death-related transcript. BCL2 belongs to the released set, although its accession has no methotrexate
+      mark in Table 1.
+contexts:
+  - term:
+      id: CL:0000826
+      label: pro-B cell
+    context_type: cell_type
+    role_note: Mouse FL5.12 pro-B cells supplied the source RNA.
+  - term:
+      id: CHEBI:44185
+      label: methotrexate
+    context_type: chemical_perturbagen
+    role_note: Drug applied in the original expression comparison.
+published_analyses:
+  - reference: PMID:12447701
+    reference_title: A microarray-based, integrated approach to identify novel regulators of cancer drug response
+      and apoptosis.
+    analysis_role: original
+    method: The authors listed shared responses across treatments in Table 1 and signed drug-specific changes
+      in Table 2. The MSigDB arm contains a selection of mouse GenBank accessions mapped to human symbols.
+    membership_note: 27 mouse source accessions map to 26 distinct human genes in the v2026.2.Hs release.
+      Of these, 26 are in the human GOA background. MyGeneSet serves this identifier as mouse. The human evaluation
+      uses the Broad human release membership.
+    data_url: https://www.nature.com/articles/1206016/tables/1
+    summary: The glycolytic enzyme accessions and the mitochondrial NIX accession occur among the shared decreases
+      marked for methotrexate.
+series: SERIES:BRACHAT_RESPONSE_TO_METHOTREXATE
+series_role: Lower RNA abundance after methotrexate
