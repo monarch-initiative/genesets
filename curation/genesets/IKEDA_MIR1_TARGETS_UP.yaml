@@ -1,0 +1,234 @@
+gene_set_id: MSIGDB:IKEDA_MIR1_TARGETS_UP
+gene_set_name: IKEDA_MIR1_TARGETS_UP
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 53
+description: >-
+  Predicted miR-1 targets with higher mRNA abundance in hypertrophic calcineurin-transgenic mouse hearts
+  compared with nontransgenic controls. The source contrast in Table S3 is transgenic divided by nontransgenic
+  expression. The human MSigDB projection contains 53 genes from 92 mouse array probes. The deposited
+  mRNA data from four hearts per group independently confirm the direction of every probe. The prediction
+  filter identifies candidate miR-1 substrates. Direct miR-1 binding and protein responses were not measured
+  for each member.
+series: SERIES:IKEDA_MIR1_TARGETS
+series_role: higher_in_calcineurin_transgenic_hearts
+contexts:
+  - term:
+      id: UBERON:0000948
+      label: heart
+    context_type: anatomical_structure
+    role_note: The arrays measured RNA from whole hearts of calcineurin-transgenic and nontransgenic mice.
+associations:
+  - term:
+      id: GO:0010611
+      label: regulation of cardiac muscle hypertrophy
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      EDN1 and IGF1 encode growth signals annotated to regulation of cardiac hypertrophy. Both transcripts
+      increase in the hypertrophic hearts. Their presence connects the signature to the measured cardiac
+      phenotype, while the experiment leaves the contribution of each gene and its dependence on miR-1
+      unresolved.
+    evidence:
+      - reference: PMID:19188439
+        reference_title: MicroRNA-1 negatively regulates expression of the hypertrophy-associated calmodulin
+          and Mef2a genes.
+        supports: NEUTRAL
+        evidence_source: MODEL_ORGANISM
+        explanation: >-
+          In the Figure 2A heart-array comparison, the deposited GSE13874 group means give transgenic/control
+          ratios of 2.51 for probe 1451924_a_at (EDN1) and 2.84 for 1452014_a_at (IGF1). These values
+          use the deposited PLIER signals.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.009882287
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 52
+      target_size: 56
+      overlap_genes: [EDN1, IGF1]
+  - term:
+      id: GO:0006888
+      label: endoplasmic reticulum to Golgi vesicle-mediated transport
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      ARCN1 and ARF4 represent early secretory trafficking. Both are higher in the transgenic hearts.
+      This supports a trafficking component in the expression response, without a measurement of cargo
+      transit.
+    evidence:
+      - reference: PMID:19188439
+        reference_title: MicroRNA-1 negatively regulates expression of the hypertrophy-associated calmodulin
+          and Mef2a genes.
+        supports: NEUTRAL
+        evidence_source: MODEL_ORGANISM
+        explanation: >-
+          In the deposited heart profiles, ARCN1 probe 1451089_a_at and ARF4 probe 1423053_at have transgenic/control
+          mean ratios of 1.30 and 1.70, respectively.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.04361945
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 52
+      target_size: 124
+      overlap_genes: [ARCN1, ARF4]
+  - term:
+      id: GO:0006417
+      label: regulation of translation
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      Five higher-arm genes carry this annotation, including the RNA-binding proteins CPEB1 and SYNCRIP.
+      The measured change is in mRNA encoding translation regulators. The heart arrays do not quantify
+      their protein activity or a net shift in translation.
+    evidence:
+      - reference: PMID:19188439
+        reference_title: MicroRNA-1 negatively regulates expression of the hypertrophy-associated calmodulin
+          and Mef2a genes.
+        supports: NEUTRAL
+        evidence_source: MODEL_ORGANISM
+        explanation: >-
+          Probe 1417960_at (CPEB1) has a transgenic/control mean ratio of 3.14 and 1423043_s_at (DDX3X)
+          has a ratio of 1.32 in GSE13874. Both belong to the upper signature.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.001885458
+      p_adjust: 1.0
+      overlap: 5
+      query_size: 52
+      target_size: 331
+      overlap_genes: [CPEB1, DDX3X, NFAT5, SYNCRIP, ZFP36L2]
+published_analyses:
+  - reference: PMID:33242410
+    reference_title: Circulating miRNA Spaceflight Signature Reveals Targets for Countermeasure Development.
+    analysis_role: reanalysis
+    tool: RBiomirGS v0.2.12
+    method: C2 gene set analysis of mouse miRNA-seq after simulated spaceflight stressors.
+    annotation_source: MSigDB C2
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8441986/#F3
+    membership_note: Figure 3G identifies this arm by name without a tested gene count.
+    summary: Figure 3G plots this named set among predicted suppressed pathways in the miRNA-seq analysis.
+      Its circle sizes encode statistical significance and color encodes suppression. The figure gives
+      no numerical value for an individual circle.
+    reported_terms:
+      - reported_label: IKEDA_MIR1_TARGETS_UP
+        authors_stance: reported
+    correction: Study used an FDR cutoff of 0.25.
+  - reference: PMID:31432181
+    reference_title: Clinical significance and prospective molecular mechanism of C‑C motif chemokine
+      receptors in patients with early‑stage pancreatic ductal adenocarcinoma after pancreaticoduodenectomy.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: Early-stage pancreatic ductal adenocarcinoma grouped by median CCR5 expression.
+    annotation_source: MSigDB C2
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6775805.1/Supplementary_Data4.pdf#page=48
+    membership_note: The supplementary C2 table lists the tested upper-arm gene count.
+    summary: The CCR5-high group has positive NES 0.843117. The reported nominal P value and FDR exceed
+      the authors' cutoffs.
+    reported_terms:
+      - reported_label: IKEDA_MIR1_TARGETS_UP
+        authors_stance: reported
+        p_value: 0.6007984
+        p_adjust: 0.6831363
+        significant: false
+    membership_size: 53
+    correction: Study-reported GSEA FDR q-value
+  - reference: PMID:31432181
+    reference_title: Clinical significance and prospective molecular mechanism of C‑C motif chemokine
+      receptors in patients with early‑stage pancreatic ductal adenocarcinoma after pancreaticoduodenectomy.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: Early-stage pancreatic ductal adenocarcinoma grouped by median CCR6 expression.
+    annotation_source: MSigDB C2
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6775805.1/Supplementary_Data6.pdf#page=46
+    membership_note: The supplementary C2 table lists the tested upper-arm gene count.
+    summary: The CCR6-high group has positive NES 0.972137. The reported nominal P value and FDR exceed
+      the authors' cutoffs.
+    reported_terms:
+      - reported_label: IKEDA_MIR1_TARGETS_UP
+        authors_stance: reported
+        p_value: 0.488235
+        p_adjust: 0.548093
+        significant: false
+    membership_size: 53
+    correction: Study-reported GSEA FDR q-value
+  - reference: PMID:31432181
+    reference_title: Clinical significance and prospective molecular mechanism of C‑C motif chemokine
+      receptors in patients with early‑stage pancreatic ductal adenocarcinoma after pancreaticoduodenectomy.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: Early-stage pancreatic ductal adenocarcinoma grouped by median CCR9 expression.
+    annotation_source: MSigDB C2
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6775805.1/Supplementary_Data8.pdf#page=41
+    membership_note: The supplementary C2 table lists the tested upper-arm gene count.
+    summary: The CCR9-high group has positive NES 0.980678. The reported nominal P value and FDR exceed
+      the authors' cutoffs.
+    reported_terms:
+      - reported_label: IKEDA_MIR1_TARGETS_UP
+        authors_stance: reported
+        p_value: 0.486056
+        p_adjust: 0.651305
+        significant: false
+    membership_size: 53
+    correction: Study-reported GSEA FDR q-value
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 54
+    membership_note: The worksheet reports 54 tested genes for this 53-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Up, tests the higher direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: IKEDA_MIR1_TARGETS_UP
+        authors_stance: reported
+        p_value: 0.99641
+        p_adjust: 1
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 54
+    membership_note: The worksheet reports 54 tested genes for this 53-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Dn, tests the lower direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: IKEDA_MIR1_TARGETS_UP
+        authors_stance: reported
+        p_value: 0.00359
+        p_adjust: 0.10074
