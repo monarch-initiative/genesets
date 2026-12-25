@@ -1,0 +1,550 @@
+gene_set_id: MSIGDB:LU_AGING_BRAIN_UP
+gene_set_name: LU_AGING_BRAIN_UP
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 260
+description: >-
+  Transcripts with higher expression in older human frontal cortex in the age-associated list from Lu
+  and colleagues (supplementary Table 2S, at least 1.5-fold by the source threshold). In the public postmortem
+  series GSE1572, the 11 donors aged 73 years or older and the 10 aged 42 years or younger reproduce this
+  direction for all 283 source probes by both mean and median. The full series comprises 30 donors. MSigDB
+  maps this arm to 260 distinct human genes. The array measured bulk cortex across individuals.
+series: SERIES:LU_AGING_BRAIN
+series_role: higher_in_older_versus_younger_frontal_cortex
+contexts:
+  - term:
+      id: UBERON:0001870
+      label: frontal cortex
+    context_type: anatomical_structure
+    role_note: The study profiled bulk postmortem human frontal cortex across adulthood.
+associations:
+  - term:
+      id: GO:0034599
+      label: cellular response to oxidative stress
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      The antioxidant regulator NFE2L2, the DNA glycosylase OGG1 and the stress-responsive kinase MAP3K5
+      all increase with age. Together they support the study’s oxidative-stress response in older cortex.
+      RNA abundance does not locate the response in a particular cell population.
+    evidence:
+      - reference: PMID:15190254
+        reference_title: Gene regulation and DNA damage in the ageing human brain.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          In GSE1572 the older-to-younger ratios of mean probe signal were NFE2L2 (853_at, 1.74), OGG1
+          (38335_at, 1.59), MAP3K5 (1327_s_at, 1.58).
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.05757594
+      p_adjust: 1.0
+      overlap: 6
+      query_size: 258
+      target_size: 206
+      overlap_genes: [CYP1B1, FYN, HIF1A, MAP3K5, NFE2L2, OGG1]
+  - term:
+      id: GO:0006284
+      label: base-excision repair
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      OGG1 and UNG encode glycosylases with different substrates. Higher abundance of both transcripts
+      supports a base-excision repair response. The authors separately found reduced repair of selected
+      damaged promoters. Transcript induction does not establish greater repair capacity.
+    evidence:
+      - reference: PMID:15190254
+        reference_title: Gene regulation and DNA damage in the ageing human brain.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          In GSE1572 the older-to-younger ratios of mean probe signal were OGG1 (38335_at, 1.59), UNG
+          (37686_s_at, 1.74).
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.138089
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 258
+      target_size: 49
+      overlap_genes: [OGG1, UNG]
+published_analyses:
+  - reference: PMID:15190254
+    reference_title: Gene regulation and DNA damage in the ageing human brain.
+    analysis_role: original
+    tool: Significance Analysis of Microarrays (SAM) for transcript selection
+    method: The authors selected age-associated probe sets using 5,000 permutations and grouped them by
+      biological function.
+    annotation_source: Affymetrix NetAffx functional annotations based on LocusLink and Gene Ontology
+    membership_size: 463
+    membership_note: The functional classification used both arms together. Of 283 probes in this arm,
+      274 have a literal platform accession match in the study authors’ signed Table 3, all with the expected
+      direction. The public GSE1572 data also verify the signs of the other probes.
+    data_url: https://patents.google.com/patent/US20080274456A1#TABLE-US-00003
+    summary: The authors emphasize higher expression of stress-response and repair genes. The signed table
+      lists OGG1 at +1.59-fold and UNG at +1.74-fold. The 1.5-fold cutoff and median FDR below 0.01 apply
+      to the transcript selection. The functional headings have no separate P value in Table 1.
+    reported_terms:
+      - reported_label: Stress response
+        authors_stance: highlighted
+  - reference: PMID:25415051
+    reference_title: RUNX1, a transcription factor mutated in breast cancer, controls the fate of ER-positive
+      mammary luminal cells.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: Ortholog-mapped mouse mammary luminal-cell expression in Runx1-null versus wild-type cells.
+    annotation_source: MSigDB
+    data_url: https://cdn.elifesciences.org/articles/03881/elife-03881-fig4-data1-v2.xlsx
+    summary: Figure 4 source data 1, worksheet b, gives NES -1.0655676 on the wild-type side.
+    reported_terms:
+      - reported_label: LU_AGING_BRAIN_UP
+        authors_stance: reported
+        p_value: 0.30401036
+        p_adjust: 0.7243686
+    membership_size: 220
+    membership_note: The historical table gives 220 tested genes in this signature.
+    correction: GSEA FDR
+  - reference: PMID:30518876
+    reference_title: Obesity-associated inflammation promotes angiogenesis and breast cancer via angiopoietin-like
+      4
+    analysis_role: reanalysis
+    tool: GSEA
+    method: Expression-tertile comparisons in breast tumors.
+    annotation_source: MSigDB
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6440811.1/NIHMS1512660-supplement-2.pdf#page=4
+    summary: Table S1 lists the signature in the ANGPTL4-high group with NES -1.6397022.
+    reported_terms:
+      - reported_label: LU_AGING_BRAIN_UP
+        authors_stance: reported
+        p_adjust: 0.08474199
+    correction: GSEA FDR
+  - reference: PMID:30518876
+    reference_title: Obesity-associated inflammation promotes angiogenesis and breast cancer via angiopoietin-like
+      4
+    analysis_role: reanalysis
+    tool: GSEA
+    method: Expression-tertile comparisons in breast tumors.
+    annotation_source: MSigDB
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6440811.1/NIHMS1512660-supplement-2.pdf#page=36
+    summary: Table S4 lists the signature in the VEGFA-low and ANGPTL4-high group with NES -1.5105631.
+    reported_terms:
+      - reported_label: LU_AGING_BRAIN_UP
+        authors_stance: reported
+        p_adjust: 0.15945439
+    correction: GSEA FDR
+  - reference: PMID:28706887
+    reference_title: Associations between gene expression profiles of invasive breast cancer and Breast
+      Imaging Reporting and Data System MRI lexicon
+    analysis_role: reanalysis
+    tool: GSEA
+    method: Expression groups of invasive breast tumors with MRI.
+    annotation_source: MSigDB v5.2
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC5507787.1/astr-93-18-s003.pdf#page=34
+    summary: Supplementary Data 3 gives a positive score (NES 0.9122236). The nominal P and FDR exceed
+      the study cutoffs.
+    reported_terms:
+      - reported_label: LU_AGING_BRAIN_UP
+        authors_stance: reported
+        p_value: 0.5700389
+        p_adjust: 0.88904506
+        significant: false
+    membership_size: 111
+    membership_note: The historical table gives 111 tested genes in this signature.
+    correction: GSEA FDR. Nominal P < 0.01 was an alternative when no signature passed FDR < 0.25.
+  - reference: PMID:32381579
+    reference_title: The clinical and biological characteristics of NUP98-KDM5A pediatric acute myeloid
+      leukemia
+    analysis_role: reanalysis
+    tool: GAGE v2.30.0
+    method: Pediatric acute myeloid leukemia grouped by NUP98–NSD1 status.
+    annotation_source: MSigDB
+    data_url: https://haematologica.org/article/download/9743/72887#page=122
+    summary: Supplemental Table 9 gives mean statistic -0.87723443 in the lower-expression list.
+    reported_terms:
+      - reported_label: LU_AGING_BRAIN_UP
+        authors_stance: reported
+        p_value: 1.08e-09
+        p_adjust: 1.92e-08
+    membership_size: 231
+    membership_note: The historical table gives 231 tested genes in this signature.
+    correction: Study-reported q-value
+  - reference: PMID:31432181
+    reference_title: Clinical significance and prospective molecular mechanism of C‑C motif chemokine
+      receptors in patients with early‑stage pancreatic ductal adenocarcinoma after pancreaticoduodenectomy.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: Early-stage pancreatic ductal adenocarcinoma grouped by median CCR5 expression.
+    annotation_source: MSigDB C2
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6775805.1/Supplementary_Data4.pdf#page=27
+    summary: Supplementary Data 4 gives NES 1.31429 for the CCR5-high group.
+    reported_terms:
+      - reported_label: LU_AGING_BRAIN_UP
+        authors_stance: reported
+        p_value: 0.18235295
+        p_adjust: 0.3083942
+        significant: false
+    membership_size: 253
+    membership_note: The historical table gives 253 tested genes in this signature.
+    correction: GSEA FDR together with a nominal P < 0.05 requirement.
+    significance_threshold: 0.25
+  - reference: PMID:31432181
+    reference_title: Clinical significance and prospective molecular mechanism of C‑C motif chemokine
+      receptors in patients with early‑stage pancreatic ductal adenocarcinoma after pancreaticoduodenectomy.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: Early-stage pancreatic ductal adenocarcinoma grouped by median CCR6 expression.
+    annotation_source: MSigDB C2
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6775805.1/Supplementary_Data6.pdf#page=27
+    summary: Supplementary Data 6 gives NES 1.315135 for the CCR6-high group.
+    reported_terms:
+      - reported_label: LU_AGING_BRAIN_UP
+        authors_stance: reported
+        p_value: 0.183267
+        p_adjust: 0.30002
+        significant: false
+    membership_size: 253
+    membership_note: The historical table gives 253 tested genes in this signature.
+    correction: GSEA FDR together with a nominal P < 0.05 requirement.
+    significance_threshold: 0.25
+  - reference: PMID:31432181
+    reference_title: Clinical significance and prospective molecular mechanism of C‑C motif chemokine
+      receptors in patients with early‑stage pancreatic ductal adenocarcinoma after pancreaticoduodenectomy.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: Early-stage pancreatic ductal adenocarcinoma grouped by median CCR9 expression.
+    annotation_source: MSigDB C2
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6775805.1/Supplementary_Data8.pdf#page=20
+    summary: Supplementary Data 8 gives NES 1.340726 for the CCR9-high group.
+    reported_terms:
+      - reported_label: LU_AGING_BRAIN_UP
+        authors_stance: reported
+        p_value: 0.157787
+        p_adjust: 0.43454
+        significant: false
+    membership_size: 253
+    membership_note: The historical table gives 253 tested genes in this signature.
+    correction: GSEA FDR together with a nominal P < 0.05 requirement.
+    significance_threshold: 0.25
+  - reference: PMID:31811565
+    reference_title: Candesartan neuroprotection in rat primary neurons negatively correlates with aging
+      and senescence; a transcriptomic analysis
+    analysis_role: reanalysis
+    tool: GSEA
+    method: Rat cerebellar granule cell expression after glutamate challenge with or without candesartan
+      pretreatment.
+    annotation_source: MSigDB
+    data_url: https://www.ebi.ac.uk/biostudies/files/S-EPMC7062590/NIHMS1546013-supplement-12035_2019_1800_MOESM1_ESM.xlsx
+    summary: Online Resource 1 places this signature on the glutamate-alone side (NES −1.426563). The
+      text reports 129 negatively correlated genes.
+    reported_terms:
+      - reported_label: LU_AGING_BRAIN_UP
+        authors_stance: reported
+        p_value: 0.10621242
+        p_adjust: 0.14040394
+    correction: GSEA FDR
+  - reference: PMID:30073192
+    reference_title: Genetic Control of Myelin Plasticity after Chronic Psychosocial Stress
+    analysis_role: reanalysis
+    tool: GSEA Preranked v3.0
+    method: RNA-seq in B6 mouse medial prefrontal cortex, susceptible versus control, in the chronic social
+      stress study.
+    annotation_source: MSigDB C2 v6.0
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6071195.1/sup_enu-eN-NWR-0166-18-s07.xlsx
+    summary: Extended Data Figure 2-4 places this signature on the negative side (NES -1.8219432).
+    reported_terms:
+      - reported_label: LU_AGING_BRAIN_UP
+        authors_stance: reported
+        p_adjust: 0.0155043695
+        significant: true
+        note: Nominal P < 0.001.
+    membership_size: 223
+    membership_note: The historical table gives 223 tested genes in this signature.
+    correction: GSEA FDR
+    significance_threshold: 0.05
+  - reference: PMID:30073192
+    reference_title: Genetic Control of Myelin Plasticity after Chronic Psychosocial Stress
+    analysis_role: reanalysis
+    tool: GSEA Preranked v3.0
+    method: RNA-seq in B6 mouse ventral hippocampus, susceptible versus control, in the chronic social
+      stress study.
+    annotation_source: MSigDB C2 v6.0
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6071195.1/sup_enu-eN-NWR-0166-18-s07.xlsx
+    summary: Extended Data Figure 2-4 places this signature on the negative side (NES -2.2377646).
+    reported_terms:
+      - reported_label: LU_AGING_BRAIN_UP
+        authors_stance: reported
+        significant: true
+        note: Nominal P and FDR are both reported as < 0.001.
+    membership_size: 223
+    membership_note: The historical table gives 223 tested genes in this signature.
+    correction: GSEA FDR
+    significance_threshold: 0.05
+  - reference: PMID:30073192
+    reference_title: Genetic Control of Myelin Plasticity after Chronic Psychosocial Stress
+    analysis_role: reanalysis
+    tool: GSEA Preranked v3.0
+    method: RNA-seq in D2 mouse ventral hippocampus, susceptible versus control, in the chronic social
+      stress study.
+    annotation_source: MSigDB C2 v6.0
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6071195.1/sup_enu-eN-NWR-0166-18-s07.xlsx
+    summary: Extended Data Figure 2-4 places this signature on the negative side (NES -2.078958).
+    reported_terms:
+      - reported_label: LU_AGING_BRAIN_UP
+        authors_stance: reported
+        p_adjust: 0.015310465
+        significant: true
+        note: Nominal P < 0.001.
+    membership_size: 223
+    membership_note: The historical table gives 223 tested genes in this signature.
+    correction: GSEA FDR
+    significance_threshold: 0.05
+  - reference: PMID:30073192
+    reference_title: Genetic Control of Myelin Plasticity after Chronic Psychosocial Stress
+    analysis_role: reanalysis
+    tool: GSEA Preranked v3.0
+    method: RNA-seq in B6 mouse ventral hippocampus, resilient versus control, in the chronic social stress
+      study.
+    annotation_source: MSigDB C2 v6.0
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6071195.1/sup_enu-eN-NWR-0166-18-s07.xlsx
+    summary: Extended Data Figure 2-4 places this signature on the negative side (NES -1.9938184).
+    reported_terms:
+      - reported_label: LU_AGING_BRAIN_UP
+        authors_stance: reported
+        p_adjust: 0.032883827
+        significant: true
+        note: Nominal P < 0.001.
+    membership_size: 223
+    membership_note: The historical table gives 223 tested genes in this signature.
+    correction: GSEA FDR
+    significance_threshold: 0.05
+  - reference: PMID:30073192
+    reference_title: Genetic Control of Myelin Plasticity after Chronic Psychosocial Stress
+    analysis_role: reanalysis
+    tool: GSEA Preranked v3.0
+    method: RNA-seq in B6 mouse ventral hippocampus, susceptible versus resilient, in the chronic social
+      stress study.
+    annotation_source: MSigDB C2 v6.0
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6071195.1/sup_enu-eN-NWR-0166-18-s07.xlsx
+    summary: Extended Data Figure 2-4 places this signature on the negative side (NES -1.9642155).
+    reported_terms:
+      - reported_label: LU_AGING_BRAIN_UP
+        authors_stance: reported
+        p_adjust: 0.0065118712
+        significant: true
+        note: Nominal P < 0.001.
+    membership_size: 223
+    membership_note: The historical table gives 223 tested genes in this signature.
+    correction: GSEA FDR
+    significance_threshold: 0.05
+  - reference: PMID:30073192
+    reference_title: Genetic Control of Myelin Plasticity after Chronic Psychosocial Stress
+    analysis_role: reanalysis
+    tool: GSEA Preranked v3.0
+    method: RNA-seq in D2 mouse bed nucleus of the stria terminalis, susceptible versus control, in the
+      chronic social stress study.
+    annotation_source: MSigDB C2 v6.0
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6071195.1/sup_enu-eN-NWR-0166-18-s07.xlsx
+    summary: Extended Data Figure 2-4 places this signature on the negative side (NES -2.069659).
+    reported_terms:
+      - reported_label: LU_AGING_BRAIN_UP
+        authors_stance: reported
+        p_adjust: 0.0008484495
+        significant: true
+        note: Nominal P < 0.001.
+    membership_size: 222
+    membership_note: The historical table gives 222 tested genes in this signature.
+    correction: GSEA FDR
+    significance_threshold: 0.05
+  - reference: PMID:30073192
+    reference_title: Genetic Control of Myelin Plasticity after Chronic Psychosocial Stress
+    analysis_role: reanalysis
+    tool: GSEA Preranked v3.0
+    method: RNA-seq in D2 mouse bed nucleus of the stria terminalis, resilient versus control, in the
+      chronic social stress study.
+    annotation_source: MSigDB C2 v6.0
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6071195.1/sup_enu-eN-NWR-0166-18-s07.xlsx
+    summary: Extended Data Figure 2-4 places this signature on the negative side (NES -2.0552793).
+    reported_terms:
+      - reported_label: LU_AGING_BRAIN_UP
+        authors_stance: reported
+        p_adjust: 0.0037091342
+        significant: true
+        note: Nominal P < 0.001.
+    membership_size: 222
+    membership_note: The historical table gives 222 tested genes in this signature.
+    correction: GSEA FDR
+    significance_threshold: 0.05
+  - reference: PMID:30073192
+    reference_title: Genetic Control of Myelin Plasticity after Chronic Psychosocial Stress
+    analysis_role: reanalysis
+    tool: GSEA Preranked v3.0
+    method: RNA-seq in B6 mouse bed nucleus of the stria terminalis, resilient versus control, in the
+      chronic social stress study.
+    annotation_source: MSigDB C2 v6.0
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6071195.1/sup_enu-eN-NWR-0166-18-s07.xlsx
+    summary: Extended Data Figure 2-4 places this signature on the positive side (NES 2.152223).
+    reported_terms:
+      - reported_label: LU_AGING_BRAIN_UP
+        authors_stance: reported
+        significant: true
+        note: Nominal P and FDR are both reported as < 0.001.
+    membership_size: 222
+    membership_note: The historical table gives 222 tested genes in this signature.
+    correction: GSEA FDR
+    significance_threshold: 0.05
+  - reference: PMID:30073192
+    reference_title: Genetic Control of Myelin Plasticity after Chronic Psychosocial Stress
+    analysis_role: reanalysis
+    tool: GSEA Preranked v3.0
+    method: RNA-seq in B6 mouse bed nucleus of the stria terminalis, susceptible versus control, in the
+      chronic social stress study.
+    annotation_source: MSigDB C2 v6.0
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6071195.1/sup_enu-eN-NWR-0166-18-s07.xlsx
+    summary: Extended Data Figure 2-4 places this signature on the positive side (NES 2.152223).
+    reported_terms:
+      - reported_label: LU_AGING_BRAIN_UP
+        authors_stance: reported
+        significant: true
+        note: Nominal P and FDR are both reported as < 0.001.
+    membership_size: 222
+    membership_note: The historical table gives 222 tested genes in this signature.
+    correction: GSEA FDR
+    significance_threshold: 0.05
+  - reference: PMID:30073192
+    reference_title: Genetic Control of Myelin Plasticity after Chronic Psychosocial Stress
+    analysis_role: reanalysis
+    tool: GSEA Preranked v3.0
+    method: RNA-seq in B6 mouse bed nucleus of the stria terminalis, susceptible versus resilient, in
+      the chronic social stress study.
+    annotation_source: MSigDB C2 v6.0
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6071195.1/sup_enu-eN-NWR-0166-18-s07.xlsx
+    summary: Extended Data Figure 2-4 places this signature on the positive side (NES 2.2832596).
+    reported_terms:
+      - reported_label: LU_AGING_BRAIN_UP
+        authors_stance: reported
+        p_adjust: 0.00061144325
+        significant: true
+        note: Nominal P < 0.001.
+    membership_size: 222
+    membership_note: The historical table gives 222 tested genes in this signature.
+    correction: GSEA FDR
+    significance_threshold: 0.05
+  - reference: PMID:35159171
+    reference_title: The Transcriptome and Methylome of the Developing and Aging Brain and Their Relations
+      to Gliomas and Psychological Disorders
+    analysis_role: reanalysis
+    tool: oposSOM
+    method: Fisher exact enrichment of self-organizing map gene clusters in human brain expression data
+      across development and aging.
+    annotation_source: oposSOM collection of literature gene sets
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8834030/
+    summary: Appendix Table A1 reports this set in spots F (late-adult lipid metabolism) and G (late-adult
+      transcription). The authors used a nominal P < 0.00001 threshold and give no individual P value
+      in this table.
+    reported_terms:
+      - reported_label: LU_AGING_BRAIN_UP
+        authors_stance: reported
+  - reference: PMID:40098618
+    reference_title: 'SysNatMed: rational natural medicine discovery by systems genetics'
+    analysis_role: reanalysis
+    tool: GSEA
+    method: Hippocampal gene expression in an amyloid-β rat model with versus without Angelicae Sinensis
+      Radix pretreatment.
+    annotation_source: MSigDB
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11911470/
+    summary: Table 2 reports NES -1.45 and adjusted P 0.0733 for the cortex-aging signature in rat hippocampus.
+    reported_terms:
+      - reported_label: LU_AGING_BRAIN_UP
+        authors_stance: reported
+        p_value: 0.00329
+        p_adjust: 0.0733
+    correction: Study-reported adjusted P value
+  - reference: PMID:32564518
+    reference_title: Association between herpes simplex virus 1 exposure and the risk of depression in
+      UK Biobank
+    analysis_role: reanalysis
+    tool: Modified GSEA
+    method: Gene-set analysis of additive genotype-by-serostatus interactions for depressive-symptom questionnaire
+      scores in UK Biobank.
+    annotation_source: Study pathway collection
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7403656/
+    summary: The authors highlight the older-brain signature for the PHQ score with FDR 0.0421. This human
+      association analysis used genetic and serological data.
+    reported_terms:
+      - reported_label: LU_AGING_BRAIN_UP
+        authors_stance: reported
+        p_adjust: 0.0421
+        significant: true
+    correction: Study-reported FDR
+    significance_threshold: 0.05
+  - reference: PMID:26524630
+    reference_title: Genomic dynamics associated with malignant transformation in IDH1 mutated gliomas
+    analysis_role: reanalysis
+    tool: GSEA
+    method: Comparison of high- and low-grade IDH1-mutant glioma tissue from case 2.
+    annotation_source: MSigDB C2
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4791257/
+    summary: In Table 3, 17 of 262 genes overlap the underexpressed list for high-grade glioma (ES −0.3781).
+      The table gives the FDR used here.
+    reported_terms:
+      - reported_label: LU_AGING_BRAIN_UP
+        authors_stance: reported
+        p_value: 3.77e-10
+        p_adjust: 8.09e-08
+    membership_size: 262
+    membership_note: The historical table gives 262 tested genes in this signature.
+    correction: Study-reported FDR
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 256
+    membership_note: The worksheet reports 256 tested genes for this 260-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Up, tests the higher direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: LU_AGING_BRAIN_UP
+        authors_stance: reported
+        p_value: 0.99745
+        p_adjust: 1
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 256
+    membership_note: The worksheet reports 256 tested genes for this 260-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Dn, tests the lower direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: LU_AGING_BRAIN_UP
+        authors_stance: reported
+        p_value: 0.00255
+        p_adjust: 0.07945
