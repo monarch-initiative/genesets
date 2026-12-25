@@ -1,0 +1,245 @@
+gene_set_id: LIT:TOMBESI_2026_LRRK2_BDNF_INCREASED_BINDING
+gene_set_name: TOMBESI_2026_LRRK2_BDNF_INCREASED_BINDING
+collection: LIT:AFFINITY_INTERACTOME
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+series: SERIES:TOMBESI_2026_LRRK2_BDNF_INTERACTOME
+series_role: binding to LRRK2 increased after BDNF
+n_genes: 19
+description: >-
+  Proteins whose co-purification with GFP-tagged LRRK2 increased after 15
+  minutes of BDNF stimulation in retinoic acid differentiated SH-SY5Y
+  cells, from Tombesi et al. (eLife 2026, PMID:42559947,
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC13446905/). The driving
+  hypothesis is that the Parkinson disease kinase LRRK2 acts at the synapse
+  downstream of the neurotrophin BDNF; the authors showed by western blot
+  that BDNF raises LRRK2 activity before running the interactome, and then
+  tested the actin result in Lrrk2 knockout mice and LRRK2 knockout iPSC
+  neurons. MEMBERSHIP: rebuilt from Supplementary file 1 (Final list,
+  log2 fold change of LRRK2 plus BDNF over LRRK2) with the authors' rule:
+  p below 0.05 and log2 fold change above 0.5, or log2 fold change above 1
+  whatever the p value. That rule gives 20 proteins; JUP is dropped
+  because it is depleted, not enriched, against the GFP control, leaving
+  the 19 the paper reports. Current HGNC symbols.
+  DESIGN AND BACKGROUND: three biological replicates, each run twice on
+  the mass spectrometer, and only 269 rows in the final table. Those rows
+  hold 263 detected proteins once the GFP tag is removed and repeated
+  isoform rows are merged (ACTG1, MPRIP and TPM3 appear twice, TPM1 three
+  times); the 263 are the background used below. Eight
+  of the 19 members pass the authors' rule on fold change alone, with p
+  above 0.05 (DBN1, the protein the authors chose to validate, has p about
+  0.12), and three of them (CALD1, CFL1, ARPC2) were not significant
+  LRRK2 interactors over GFP in the first place. The authors say the rule
+  was loosened to increase discovery power for gene ontology analysis.
+  The gene ontology enrichment was then run only on the 10 of the 19 hits
+  that SynGO annotates as synaptic, without a background of detected
+  proteins, so the published actin result rests on 10 proteins; the text
+  names eight of them (DBN1, ARPC2, ACTR2, ACTR3, CFL1, CALD1, ACTN1,
+  FLNA). After GFP itself, keratin and actin (ACTG1) are the
+  most intense proteins in four of the six GFP control lanes, and MYH9 is
+  present in all six; nonmuscle myosin, filamin and alpha actinin are among the most
+  common affinity purification background proteins.
+  INTERPRETATION: the actin result is real within this experiment: against
+  the 263 detected proteins, actin cytoskeleton (15 of 19) and actin
+  filament organization (11 of 19) remain about 4 and 6-fold enriched,
+  with all three detected Arp2/3 subunits. What does not hold is the
+  synaptic framing: the synapse term is not enriched over the detected
+  proteins (7 of 19, p about 0.3), and no member carries postsynaptic
+  actin cytoskeleton in current human GOA, so the postsynaptic call comes
+  from SynGO alone, in a cell line the authors note has sparse synapses.
+  Whether BDNF moves LRRK2 onto actin, or only changes how much insoluble
+  actomyosin co-sediments with the bead, is not separated by the design.
+contexts:
+- term:
+    id: PR:000003033
+    label: leucine-rich repeat serine/threonine-protein kinase 2
+  context_type: experimental_condition
+  role_note: >-
+    Overexpressed GFP-LRRK2 pulled down with GFP-trap beads; GFP alone is
+    the control, and unstimulated GFP-LRRK2 is the comparison.
+- term:
+    id: PR:000004716
+    label: neurotrophic factor BDNF precursor form
+  context_type: experimental_condition
+  role_note: Fifteen minutes of BDNF before lysis.
+- term:
+    id: MONDO:0005180
+    label: Parkinson disease
+  context_type: disease
+  role_note: LRRK2 is the most common genetic cause of familial Parkinson disease; the study asks how it acts at synapses.
+associations:
+- term:
+    id: GO:0015629
+    label: actin cytoskeleton
+  seed_source: curator_added
+  aspect: cellular_component
+  category: core_component
+  confidence: medium
+  specificity: ubiquitous
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: >-
+    The component term for the authors' headline; the paper reports
+    biological process categories, not this term. Fifteen of 19 members carry the term in current
+    human GOA: ACTN1, ACTR2, ACTR3, ARPC2, CALD1, CFL1, CORO1C, DBN1, FLNA,
+    LIMCH1, MYH11, MYH9, SPECC1L, SVIL and TMOD1. About 23-fold over the
+    genome (p about 3e-19) and still 3.9-fold over the 263 detected
+    proteins (p about 1e-8), so a background-aware tool will report it.
+    Medium confidence because several carriers pass only on fold change
+    and myosin, filamin and alpha actinin are frequent bead background.
+  evidence:
+  - reference: PMID:42559947
+    reference_title: LRRK2 regulates synaptic function through modulation of actin cytoskeletal dynamics.
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    snippet: reshaping the LRRK2 interactome toward a network of actin cytoskeleton-related proteins
+    explanation: The authors' conclusion from this list.
+  - reference: PMID:42559947
+    reference_title: LRRK2 regulates synaptic function through modulation of actin cytoskeletal dynamics.
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    snippet: we increased the discovery power for gene ontology analysis
+    explanation: >-
+      The selection rule was loosened, admitting hits on fold change alone,
+      to make the gene ontology analysis work.
+- term:
+    id: GO:0005885
+    label: Arp2/3 protein complex
+  seed_source: curator_added
+  aspect: cellular_component
+  category: core_component
+  confidence: medium
+  specificity: ubiquitous
+  recovery_status: annotation_supported
+  curator_note: >-
+    Not named by the authors as a term, though they list the subunits.
+    Three carriers (ACTR2, ACTR3, ARPC2), which are all three Arp2/3
+    subunits detected; about 10-fold over the detected proteins (p about
+    0.001). The most specific actin term the list supports, pointing to
+    branched actin nucleation rather than bulk filaments.
+- term:
+    id: GO:0007015
+    label: actin filament organization
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: core_process
+  confidence: medium
+  specificity: ubiquitous
+  recovery_status: annotation_supported
+  curator_note: >-
+    The authors' actin cytoskeleton GO:BP categories. Eleven carriers:
+    ACTN1, ACTR2, ACTR3, ARPC2, CALD1, CFL1, CORO1C, DBN1, FLNA, SVIL and
+    TMOD1; about 41-fold over the genome and 6-fold over the detected
+    proteins (p about 3e-8).
+  evidence:
+  - reference: PMID:42559947
+    reference_title: LRRK2 regulates synaptic function through modulation of actin cytoskeletal dynamics.
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    snippet: BDNF stimulation engages LRRK2 into actin cytoskeleton dynamics via its interaction with actin-regulatory proteins
+    explanation: The authors' reading of the process terms.
+- term:
+    id: GO:0098871
+    label: postsynaptic actin cytoskeleton
+  seed_source: enrichment_recovered
+  aspect: cellular_component
+  category: marker_driven_plausible
+  confidence: low
+  specificity: cell_type_specific
+  recovery_status: annotation_gap
+  curator_note: >-
+    The authors' synaptic claim, made with SynGO. No member carries the
+    term in current human GOA, so a GO-based tool cannot recover it. The
+    general synapse term has 7 carriers (ACTN1, ARPC2, CFL1, CORO1C, FLNA,
+    MYH9, VGF), mostly by electronic annotation, about 4-fold over the
+    genome but not enriched over the detected proteins (p about 0.3),
+    because the whole pulldown is synapse-annotated at the same rate.
+    The neuroblastoma cells used have few synapses, so the postsynaptic location is an
+    inference from where these proteins sit in neurons, later tested in
+    mice and iPSC neurons rather than shown by this list.
+  evidence:
+  - reference: PMID:42559947
+    reference_title: LRRK2 regulates synaptic function through modulation of actin cytoskeletal dynamics.
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    snippet: While SH-SY5Y cells may only contain sparse synapses
+    explanation: The authors acknowledge the cell line has few synapses.
+- term:
+    id: GO:0016459
+    label: myosin complex
+  seed_source: curator_added
+  aspect: cellular_component
+  category: nonspecific
+  confidence: medium
+  specificity: ubiquitous
+  recovery_status: annotation_supported
+  artifact_cause: screen_or_assay_artifact
+  curator_note: >-
+    Three carriers (LIMCH1, MYH11, MYH9), about 4-fold over the detected
+    proteins (p about 0.03). MYH9 is detected in all six GFP control lanes
+    as well as the bait lanes; nonmuscle myosin is a textbook bead
+    contaminant. A tool will report this term; it should not
+    be read as bait-specific biology without other evidence.
+- term:
+    id: GO:0045202
+    label: synapse
+  seed_source: curator_added
+  aspect: cellular_component
+  category: false_association
+  confidence: medium
+  specificity: cell_type_specific
+  recovery_status: false_association
+  artifact_cause: overly_general_term
+  curator_note: >-
+    The authors' SynGO framing (10 of 19 SynGO annotated). Seven carriers
+    in current human GOA (ACTN1, ARPC2, CFL1, CORO1C, FLNA, MYH9, VGF),
+    mostly by electronic annotation; about 4-fold over the genome but
+    1.3-fold over the 263 detected proteins (p about 0.3), the same rate
+    as the rest of the pulldown. Recorded as for the decreased binders;
+    the postsynaptic claim is under postsynaptic actin cytoskeleton.
+  evidence:
+  - reference: PMID:42559947
+    reference_title: LRRK2 regulates synaptic function through modulation of actin cytoskeletal dynamics.
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    snippet: SynGO gene ontology revealed that 10 out of 19 hits with increased binding after BDNF
+    explanation: The synaptic subset is defined by SynGO membership, not by enrichment over the detected proteins.
+published_analyses:
+- reference: PMID:42559947
+  reference_title: LRRK2 regulates synaptic function through modulation of actin cytoskeletal dynamics.
+  analysis_role: original
+  tool: SynGO and g:Profiler
+  method: >-
+    SynGO annotation of the 19 increased binders, then g:Profiler g:GOSt
+    biological process enrichment of the 10 SynGO annotated (synaptic)
+    ones, g:SCS correction, terms under 500 genes, against the default
+    genome background.
+  annotation_source: SynGO; GO
+  membership_size: 10
+  membership_note: >-
+    A subset of this file: the 10 of its 19 proteins that SynGO annotates.
+    The text names eight (DBN1, ARPC2, ACTR2, ACTR3, CFL1, CALD1, ACTN1,
+    FLNA); the other two are not named. The analysis is recorded here
+    rather than on a separate set because the 10 cannot be fully rebuilt.
+  significant_unit: GO biological process terms
+  data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13446905/
+  summary: >-
+    Figure 2D, top five biological process categories. Actin cytoskeleton
+    related categories for the synaptic increased binders; the decreased
+    binders have their own entry in the sibling set. No background of the
+    detected proteins was used.
+  snippet: the BDNF(+) binders are enriched in actin-cytoskeleton-related GO:BP categories while the BDNF(-) binders are enriched in protein translation GO:BP categories
+  reported_terms:
+  - reported_label: actin-cytoskeleton-related GO:BP categories
+    term:
+      id: GO:0007015
+      label: actin filament organization
+    significant: true
+    authors_stance: highlighted
+    note: >-
+      The text reports a family of actin categories (the top five in
+      Figure 2D) without naming them; actin filament organization stands
+      for the family. The individual terms are not recorded because the
+      figure was not read.
