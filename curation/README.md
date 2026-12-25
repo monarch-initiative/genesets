@@ -520,4 +520,5 @@ change.
 
 ## Domain & Multi-Species Sub-Corpora
 - [`curation/cgsa/`](cgsa/README.md) — Curated GO interpretations for the Hu et al. 2024 Nature Methods LLM gene set evaluation panel (`evals/cgsa/` in genesets-rs).
-- [`curation/plants/`](plants/README.md) — Multi-species plant GO-interpretation gold standard (30 gene sets across 6 vascular plant species) spanning *Arabidopsis thaliana* (`NCBITaxon:3702`) and five DOE/BER bioenergy & oilseed species (*Populus trichocarpa* `NCBITaxon:3694`, *Panicum virgatum* `NCBITaxon:38727`, *Sorghum bicolor* `NCBITaxon:4558`, *Thlaspi arvense* `NCBITaxon:13288`, and *Brachypodium distachyon* `NCBITaxon:15368`), paired with the multi-species GOA evidence variant benchmark in [`evals/plants/`](https://github.com/monarch-initiative/genesets-rs/tree/main/evals/plants/README.md).
+- [`curation/plants/`](plants/README.md) — Plant gene sets: five potato leaf expression sets.
+- [`curation/unverified/`](unverified/README.md) — Not part of the gold standard. Sets whose gene lists can't be traced to a source, kept until someone finds one. Nothing here is scored or validated.

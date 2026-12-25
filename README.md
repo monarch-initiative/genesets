@@ -28,8 +28,9 @@ commit.
 curation/
   genesets/         one YAML per curated human (and model-organism) set, plus
                     lit_members.gmt / model_organism_members.gmt memberships
-  plants/           multi-species plant interpretations
+  plants/           plant interpretations (potato)
   cgsa/             interpretations of the cGSA LLM-benchmark panel
+  unverified/       sets whose gene lists have no traceable source; never scored
   rankings/         ranked-signature recipes (and the few committed .rnk.gz)
   schema/           the LinkML schema (genesets_interpretation.yaml)
   conf/             OAK and reference-validator configuration

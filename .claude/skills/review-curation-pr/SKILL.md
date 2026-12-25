@@ -61,6 +61,8 @@ and, where it says so, the set's membership.
    in a note should be in the set (spelled as there, current HGNC symbol), or
    be described as absent. A carrier list should be the members GOA annotates
    to the term, not the whole pathway's membership.
+   For a `LIT:` set, the description must also name the table, supplement or
+   dataset the genes came from (🔴 if it doesn't, or if the paper has no such list).
 
 Also check:
 

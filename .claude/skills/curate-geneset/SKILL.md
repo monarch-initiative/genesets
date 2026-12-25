@@ -43,7 +43,9 @@ How to get the membership:
   causal-gene panels) capture the genes verbatim from the primary source,
   HGNC-normalize, and append to `curation/genesets/lit_members.gmt` (tab-sep:
   `<gene_set_name>\tcurated_literature_membership\tGENE1\tGENE2…`). The GMT
-  `set_id` MUST equal the YAML `gene_set_name`.
+  `set_id` MUST equal the YAML `gene_set_name`. Name the table, supplement or
+  dataset the genes came from in the `description`, with any filter you applied,
+  so the list can be rebuilt. No source, no set: never assemble genes from memory.
 
 Every gene symbol you write in a note must be in the membership, spelled as it
 is there (`NPC1`, not `NPCA1`; current HGNC, not an old alias), unless the note
