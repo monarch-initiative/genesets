@@ -57,7 +57,7 @@ def validate(
     oak_config: Path = typer.Option(OAK_CONFIG, "--oak-config"),
     cache_dir: Path = typer.Option(Path("curation/references_cache"), "--cache-dir"),
     ref_config: Path = typer.Option(Path("curation/conf/reference_validator_config.yaml"), "--ref-config"),
-    skip_references: bool = typer.Option(False, "--skip-references", help="Skip the reference-validator step."),
+    skip_references: bool = typer.Option(False, "--skip-references", help="Skip the snippet check. PMIDs and titles are still checked."),
     offline: bool = typer.Option(
         False, "--offline",
         help="Only the gates that need no download: schema, species, MSigDB set id, ranking, noise labels, warnings.",
@@ -82,7 +82,7 @@ def validate(
 def validate_studies_cmd(
     paths: list[Path] = typer.Argument(None, help="Study records (default: every curation/studies/*.yaml)."),
     curation_dir: Path = typer.Option(Path("curation"), "--curation-dir"),
-    offline: bool = typer.Option(False, "--offline", help="Skip reference snippets, and ontology terms other than species."),
+    offline: bool = typer.Option(False, "--offline", help="Skip reference snippets, citations, and ontology terms other than species."),
 ) -> None:
     """Validate study records (draft; see curation/studies/README.md)."""
     from genesets_curation import studies
@@ -231,6 +231,25 @@ def check_terms(
             typer.echo(f"ERROR {path}: {error}")
     failed = sum(bool(errors) for errors, _ in problems.values())
     typer.echo(f"{len(files) - failed} of {len(files)} file(s) have only valid ontology terms")
+    raise typer.Exit(1 if failed else 0)
+
+
+@app.command("check-citations")
+def check_citations(
+    paths: list[Path] = typer.Argument(None, help="Curated YAMLs (default: the whole corpus)."),
+) -> None:
+    """Run only `validate`'s citation check: each PMID is the paper its title names, per PubMed."""
+    from genesets_curation.citations import check_files
+
+    files = list(paths or corpus_files())
+    found = check_files(files)
+    for path, (errors, warnings) in found.items():
+        for warning in warnings:
+            typer.echo(f"WARNING {path}: {warning}")
+        for error in errors:
+            typer.echo(f"ERROR {path}: {error}")
+    failed = sum(bool(errors) for errors, _ in found.values())
+    typer.echo(f"{len(files) - failed} of {len(files)} file(s) cite the papers they name")
     raise typer.Exit(1 if failed else 0)
 
 

@@ -224,8 +224,8 @@ def validate_file(
 
     ``offline`` runs only the gates that need no download: the schema, the
     species, the MSigDB set id, the ranking, the noise labels and the warnings.
-    It skips the other ontology terms and the reference snippets, which fetch
-    ontologies and papers.
+    It skips the other ontology terms, the citations and the reference
+    snippets, which need ontologies, PubMed and papers.
     """
     for command in build_commands(
         path,
@@ -239,7 +239,7 @@ def validate_file(
             return code
 
     if offline:
-        print("$ offline: skipped reference snippets, and every ontology term but the species")
+        print("$ offline: skipped reference snippets, citations, and every ontology term but the species")
     print("$ ontology term check (every id live, every label the ontology's own)")
     term_errors, term_warnings = term_problems([path], oak_config, offline=offline)[Path(path)]
     for warning in term_warnings:
@@ -248,6 +248,18 @@ def validate_file(
         print(f"  ERROR: {error}")
     if term_errors:
         return 1
+
+    if not offline:
+        from genesets_curation.citations import check_files
+
+        print("$ citation check (each PMID is the paper its title names)")
+        citation_errors, citation_warnings = check_files([path])[Path(path)]
+        for warning in citation_warnings:
+            print(f"  WARNING: {warning}")
+        for error in citation_errors:
+            print(f"  ERROR: {error}")
+        if citation_errors:
+            return 1
 
     from genesets_curation import model
     from genesets_curation.msigdb_index import read_index, set_id_problems

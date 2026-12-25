@@ -99,7 +99,7 @@ curate-validate-changed base="origin/main":
     fi
     echo "validated ${#files[@]} changed file(s) offline"
 
-# Validate the study records in curation/studies (draft). --offline skips reference snippets, and term labels other than species.
+# Validate the study records in curation/studies (draft). --offline skips snippets, citations, and term labels other than species.
 curate-validate-studies *args:
     {{gc}} validate-studies {{args}}
 
@@ -111,14 +111,21 @@ curate-warnings:
 curate-check-terms *files:
     {{gc}} check-terms {{files}}
 
-# The same check on the curated files changed since base; what CI runs.
-curate-check-terms-changed base="origin/main":
+# Check that every cited PMID is the paper its title names, on the files given or the whole corpus.
+curate-check-citations *files:
+    {{gc}} check-citations {{files}}
+
+# Both checks on the curated files changed since base; what CI runs.
+curate-check-identifiers-changed base="origin/main":
     #!/usr/bin/env bash
     set -euo pipefail
     mapfile -t files < <(git diff --name-only --diff-filter=AMR "{{base}}...HEAD" -- \
       'curation/genesets/*.yaml' 'curation/*/genesets/*.yaml' 'curation/studies/*.yaml')
     if (( ${#files[@]} == 0 )); then echo "no changed curated YAML"; exit 0; fi
-    {{gc}} check-terms "${files[@]}"
+    failed=0
+    {{gc}} check-terms "${files[@]}" || failed=1
+    {{gc}} check-citations "${files[@]}" || failed=1
+    exit $failed
 
 # Add species (e.g. NCBITaxon:9606) to the table `taxon` is checked against, with NCBI's names.
 curate-add-taxon +ids:
@@ -149,7 +156,7 @@ curate-report out="curation/report.tsv":
 curate-validate-plants:
     for f in curation/plants/genesets/*.yaml; do \
       echo "== $f =="; \
-      {{gc}} validate "$f" --skip-references || exit 1; \
+      {{gc}} validate "$f" || exit 1; \
     done
 
 # Build the precision/recall report over all curated plant interpretations.

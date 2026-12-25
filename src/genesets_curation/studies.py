@@ -14,7 +14,7 @@ from pathlib import Path
 
 import yaml
 
-from genesets_curation import msigdb_index, validate
+from genesets_curation import citations, msigdb_index, validate
 
 TARGET_CLASS = "Study"
 SET_ID_LINE = re.compile(r"^gene_set_id:\s*(\S+)", re.MULTILINE)
@@ -122,10 +122,11 @@ def known_gene_sets(curation_dir: Path) -> set[str]:
 def validate_studies(paths: list[Path], curation_dir: Path, *, offline: bool = False) -> int:
     """Run every check on each record; return the number of records that fail.
 
-    ``offline`` skips reference snippets and every ontology term but the species.
+    ``offline`` skips reference snippets, citations, and every ontology term but the species.
     """
     known = known_gene_sets(curation_dir)
     problems = validate.term_problems(paths, curation_dir / "conf" / "oak_config.yaml", offline=offline)
+    citation_problems = {} if offline else citations.check_files(paths)
     failed = 0
     for path in paths:
         print(f"== {path} ==")
@@ -142,8 +143,10 @@ def validate_studies(paths: list[Path], curation_dir: Path, *, offline: bool = F
         if any(validate.run(command) for command in commands):
             failed += 1
             continue
-        errors, warnings = problems[Path(path)]
-        errors = errors + study_errors(yaml.safe_load(path.read_text()), path, known)
+        errors, warnings = (
+            terms + cited for terms, cited in zip(problems[Path(path)], citation_problems.get(Path(path), ([], [])))
+        )
+        errors += study_errors(yaml.safe_load(path.read_text()), path, known)
         for warning in warnings:
             print(f"  WARNING: {warning}")
         for error in errors:

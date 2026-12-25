@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from genesets_curation import model, ontology_drift, validate
+from genesets_curation import citations, model, ontology_drift, validate
 
 
 def test_every_ontology_term_in_a_file_is_scanned(tmp_path):
@@ -195,6 +195,7 @@ def test_validate_file_stays_warn_only(tmp_path, monkeypatch, capsys):
 
     monkeypatch.setattr(validate.subprocess, "run", lambda cmd: subprocess.CompletedProcess(cmd, 0))
     monkeypatch.setattr(validate, "term_problems", lambda paths, oak, offline: {p: ([], []) for p in paths})
+    monkeypatch.setattr(citations, "check_files", lambda paths: {p: ([], []) for p in paths})
     path = tmp_path / "X.yaml"
     model.dump_interpretation(_warn_interp([_warn_assoc(note="NPCA1 carries it")], series="SERIES:LONE"), path)
     (tmp_path / "lit_members.gmt").write_text("X\tcurated\tNPC1\n")

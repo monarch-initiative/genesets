@@ -169,7 +169,10 @@ many there are, give every noise term an `artifact_cause`, and add a
   record's paper) on at least one association as `evidence` with a verified
   `reference`; a reference without a snippet is fine. If you cannot resolve a
   PMID, leave it out and say so in the PR; never guess one.
-- **Cite the right paper.** Verify PMIDs. (The Descartes fetal atlas is
+- **Cite the right paper.** Look each PMID up and copy the title into
+  `reference_title`; validation fails when PubMed has a different title for that
+  PMID. If it fails, find the paper you meant. Change the title only if the PMID
+  is the paper you read. (The Descartes fetal atlas is
   `PMID:33184181`, not `32848094` — a recurring trap.)
 
 ## Prior enrichment results (`published_analyses`)
@@ -199,9 +202,9 @@ contrasting GO interpretations — e.g. `SERIES:PANCREATIC_ISLET` alpha/beta/del
 ## Validate
 
 ```bash
-# 5 gates: linkml structural, reference snippets, ontology terms (id live, label
-# exact), MSigDB set id, ranking (file, checksum, leading edges, directions;
-# ranked entries only)
+# 5 gates: linkml structural, references (snippets verbatim, each PMID the paper
+# its title names), ontology terms (id live, label exact), MSigDB set id, ranking
+# (file, checksum, leading edges, directions; ranked entries only)
 uv run genesets-curate validate curation/genesets/<SET>.yaml   # exit 0 = pass
 ```
 Iterate until exit 0. Validate the whole corpus before a PR with `just curate-validate`.

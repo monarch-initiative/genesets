@@ -288,6 +288,14 @@ on at least one association, when a verified PMID exists. An item with a
 verified `reference` and no `snippet` is fine; a snippet is added only when
 retrieved verbatim. Never cite a PMID you have not resolved.
 
+Every PMID needs the paper's title in `reference_title`, unless it has a
+`snippet`. Validation compares the title with PubMed's, ignoring case,
+punctuation and markup, and fails when they differ: a PMID is an opaque number,
+and a wrong one looks as good as a right one. When they differ, find out which is
+wrong. Usually it is the PMID. A PMID mentioned only in a description or note
+gets a warning, because nothing beside it can be checked. DOIs, GEO accessions
+and URLs are not checked. `just curate-check-citations` runs this check alone.
+
 ## Published analyses (prior enrichment results)
 
 `evidence` records the mechanisms a paper asserts. `published_analyses`
@@ -472,7 +480,7 @@ maintenance with an audit trail, not as surprise build failures:
   prefix has no ontology configured. The one warning is a plain rename, where
   the ontology keeps the old label as an exact synonym (`label_changed`). Each
   message names its fix. `just curate-check-terms` runs this gate alone over the
-  whole corpus, and CI runs it on the files a PR changes.
+  whole corpus, and CI's `identifiers` job runs it on the files a PR changes.
 - **Report.** `just curate-drift` scans the whole corpus, prints each ontology's
   version, and exits 1 while anything is unresolved (usable as a CI check).
 - **Label mismatches.** A label that isn't the id's means the wrong id, or a rename

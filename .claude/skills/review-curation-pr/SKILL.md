@@ -49,10 +49,11 @@ and, where it says so, the set's membership.
 4. **`insight: mechanistic` on a generic term** (🟡). Apoptosis and its
    regulation, proliferation, generic PI3K/MAPK, response to cytokine,
    inflammatory response and other expected immune terms are `confirmatory`.
-5. **No evidence for the source study** (🔵, 🟡 when the YAML makes a claim,
+5. **No evidence for the source study, or a citation that doesn't fit** (🔵, 🟡 when the YAML makes a claim,
    such as a direction, that rests on the paper). A verified PMID without a
    snippet is fine. Never suggest a PMID you have not resolved; say "if you can
-   confirm the PMID".
+   confirm the PMID". CI checks that a PMID and its title agree, not that the
+   paper supports the claim: 🟡 when its title is plainly about something else.
 6. **Eval numbers** (no finding). The evals live in
    monarch-initiative/genesets-rs; eval numbers in a curation PR are optional.
    Do not ask for them, and do not ask for an eval README update.
@@ -64,7 +65,7 @@ and, where it says so, the set's membership.
 Also check:
 
 8. **Ontology ids current.** Every GO/CL/UBERON/MONDO id resolves to its exact
-   label and is not obsolete or merged (🔴). The `terms` CI job checks this. It
+   label and is not obsolete or merged (🔴). The `identifiers` CI job checks this. It
    can't tell that a valid term is the wrong one for the note beside it, so
    check that the two agree.
 9. **No manifest edits** (🟡). `curation/genesets/manifest.tsv` is derived from

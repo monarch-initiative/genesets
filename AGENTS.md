@@ -58,6 +58,10 @@ categories, and the findings. Don't duplicate — extend.
   without a single replacement, need a curator `--map OLD=NEW` decision grounded in the members'
   annotations. Every change is logged to `curation/ontology_migrations.tsv`.
   Never hand-edit ids to silence the gate.
+- **A PMID is cited with the title of the paper you read.** Validation and CI ask
+  PubMed for each PMID's title and fail when it isn't the `reference_title` beside
+  it. Look a PMID up; never write one from memory. If they disagree, cite the paper
+  you meant, or drop the citation. A PMID only in a description gets a warning.
 - **Evidence snippets are verbatim or absent.** The reference-validator
   substring-checks every `snippet` against the cited paper. Never fabricate a
   quote, a gene, or a PMID.
@@ -136,8 +140,8 @@ see `evals/model_organism_benchmark/README.md` there. Never put them in a `goa_h
   `monarch-initiative/genesets-rs`; pushes to it print a "repository moved"
   notice but succeed, and PRs land here.
 - CI (`.github/workflows/curation.yml`) validates only the YAMLs a PR changes:
-  the offline gates, and the ontology term gate in a job of its own, which
-  downloads the ontologies the changed files use. Run the full
+  the offline gates, and in a job of its own the ontology term and citation
+  gates, which need the network. Run the full
   `genesets-curate validate` locally before a PR.
 - The Descartes fetal atlas (`DESCARTES_FETAL_*` sets) is **PMID:33184181**, not
   `32848094` (a Dravet-syndrome paper) — a citation that's easy to get wrong.

@@ -64,13 +64,13 @@ or cite it.
 | `PMID_42192833` | A filter that selects common variants, so the enriched terms aren't about the disease. The authors state the main limitation. |
 
 ```bash
-just curate-validate-studies              # schema, cross-references, term labels, quotes
+just curate-validate-studies              # schema, cross-references, term labels, PMID and title, quotes
 just curate-validate-studies --offline    # schema, cross-references and species only
 uv run python scripts/recheck_studies.py  # reprint every figure the rechecks quote
 ```
 
-CI runs the offline checks on every record, the term labels on changed records,
-and the quotes against the committed reference cache.
+CI runs the offline checks on every record, the term labels and PMIDs on changed
+records, and the quotes against the committed reference cache.
 
 ## Relation to `published_analyses` and PR #1769
 

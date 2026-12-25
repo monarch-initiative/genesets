@@ -11,6 +11,14 @@ This sub-corpus extends the hand-curated GO-interpretation gold standard to **va
 
 Like [`curation/cgsa/`](../cgsa/README.md), this sub-corpus uses the same LinkML schema ([`curation/schema/genesets_interpretation.yaml`](../schema/genesets_interpretation.yaml)) and 5-gate validator as the human gold standard while living in its own directory (`curation/plants/genesets/`) so human benchmark numbers in `curation/genesets/` remain untouched.
 
+### Citations corrected in December 2026
+
+Most PMIDs in this sub-corpus belonged to unrelated papers. Each was replaced where author, year, journal and title
+together point to one paper on the subject it is cited for, and removed otherwise; four had the right PMID under a
+wrong title. [`citation_corrections.tsv`](citation_corrections.tsv) lists every change with its reason. The check was
+that each citation is the paper it names, on the right subject. Whether each paper supports each claim it is attached
+to has not been checked.
+
 ---
 
 ## Corpus Summary (30 Gene Sets, 6 Species, 12 Contrasting Series)
