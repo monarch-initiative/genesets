@@ -1,0 +1,172 @@
+gene_set_id: MSIGDB:KUROKAWA_LIVER_CANCER_EARLY_RECURRENCE_DN
+gene_set_name: KUROKAWA_LIVER_CANCER_EARLY_RECURRENCE_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 6
+description: >-
+  Genes with lower RNA expression at primary hepatocellular carcinoma resection in the 32 patients with
+  intrahepatic recurrence within two years compared with the 28 patients who remained recurrence-free
+  for more than two years. These entries come from the 20-feature classifier selected in the 60-patient
+  training cohort. Another 40 patients formed the validation cohort.Eight lower accessions appear in Table
+  3. Six map to released human genes. The two remaining expressed sequence tags have no mapped symbol
+  in the release.
+series: SERIES:KUROKAWA_LIVER_CANCER_EARLY_RECURRENCE
+series_role: lower_in_resected_primary_tumors_with_early_recurrence
+contexts:
+  - term:
+      id: MONDO:0007256
+      label: hepatocellular carcinoma
+    context_type: disease
+    role_note: The expression profiles came from primary hepatocellular carcinomas at surgical resection.
+  - term:
+      id: UBERON:0002107
+      label: liver
+    context_type: anatomical_structure
+    role_note: The outcome was intrahepatic recurrence within two years of resection.
+associations:
+  - term:
+      id: GO:0042612
+      label: MHC class I protein complex
+    aspect: cellular_component
+    category: core_component
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      HLA-A and HLA-B encode two classical class I heavy chains among six mapped lower transcripts. Their
+      coordinated direction identifies a component of the bulk tumor signature. The arrays measured RNA
+      and did not assign it to a cell type.
+    evidence:
+      - reference: PMID:15288478
+        reference_title: Molecular-based prediction of early recurrence in hepatocellular carcinoma.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Table 3 lists lower expression in the early-recurrence group for the accessions mapped to HLA-A
+          (NM_002116, rank 18, P = 0.01206), HLA-B (NM_005514, rank 15, P = 0.00996). The probabilities
+          are transcript-level permutation P values.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 7.958369e-07
+      p_adjust: 0.01669984
+      overlap: 2
+      query_size: 6
+      target_size: 5
+      overlap_genes: [HLA-A, HLA-B]
+  - term:
+      id: GO:0005768
+      label: endosome
+    aspect: cellular_component
+    category: marker_driven_plausible
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      IGF2R is a cargo receptor that cycles through endosomes. VPS35 is a retromer subunit. These two
+      lower transcripts give a distinct endosomal trafficking component. The study did not measure receptor
+      recycling.
+    evidence:
+      - reference: PMID:15288478
+        reference_title: Molecular-based prediction of early recurrence in hepatocellular carcinoma.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Table 3 lists lower expression in the early-recurrence group for the accessions mapped to IGF2R
+          (NM_000876, rank 10, P = 0.00560), VPS35 (NM_018206, rank 12, P = 0.00654). The probabilities
+          are transcript-level permutation P values.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.0001613105
+      p_adjust: 1.0
+      overlap: 4
+      query_size: 6
+      target_size: 1140
+      overlap_genes: [HLA-A, HLA-B, IGF2R, VPS35]
+published_analyses:
+  - reference: PMID:15288478
+    reference_title: Molecular-based prediction of early recurrence in hepatocellular carcinoma.
+    analysis_role: original
+    method: The authors screened expression differences by permutation testing and combined the 20 highest-ranked
+      features in a weighted-voting classifier.
+    membership_note: Table 3 has 12 higher and eight lower accessions. This lower arm maps to 6 human
+      genes in the release.
+    summary: The combined classifier correctly classified 29 of 40 patients in the independent validation
+      cohort. This is a result for the full predictor. The authors did not report accuracy for the individual
+      arms.
+    data_url: https://mhlw-grants.niph.go.jp/system/files/2004/043121/200400679B/200400679B0006.pdf#page=3
+  - reference: PMID:21320499
+    reference_title: Combining Clinical, Pathology, and Gene Expression Data to Predict Recurrence of
+      Hepatocellular Carcinoma
+    analysis_role: reanalysis
+    tool: nearest-template prediction
+    method: Application of published prognostic signatures to expression data from resected hepatocellular
+      carcinomas.
+    annotation_source: MSigDB
+    membership_note: Table 1 groups both Kurokawa arms as a single signature.
+    correction: Sample classification required FDR < 0.05.
+    summary: Table 1 marks the Kurokawa signature NA. Its footnote states that no sample met the confidence
+      threshold for nearest-template classification. This row contains no arm-specific enrichment statistic.
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3081971/#T1
+  - reference: PMID:21612662
+    reference_title: A scan statistic to extract causal gene clusters from case-control genome-wide rare
+      CNV data
+    analysis_role: reanalysis
+    annotation_source: MSigDB
+    tool: gene-cluster overlap
+    method: Comparison of a gene cluster from a rare deletion study of autism with MSigDB v3.0 curated
+      gene sets.
+    summary: Table 1 reports overlap proportion 0.50 with the six-gene DN signature. The authors do not
+      report a P value for this overlap. The cluster-level P value refers to a different test.
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3130692/#T1
+    reported_terms:
+      - reported_label: KUROKAWA_LIVER_CANCER_EARLY_RECURRENCE_DN
+        authors_stance: reported
+    membership_size: 6
+    membership_note: The source tested 6 members of its signature version.
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 6
+    membership_note: The worksheet reports 6 tested genes for this 6-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Up, tests the higher direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: KUROKAWA_LIVER_CANCER_EARLY_RECURRENCE_DN
+        authors_stance: reported
+        p_value: 0.06786
+        p_adjust: 0.25664
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 6
+    membership_note: The worksheet reports 6 tested genes for this 6-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Dn, tests the lower direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: KUROKAWA_LIVER_CANCER_EARLY_RECURRENCE_DN
+        authors_stance: reported
+        p_value: 0.93215
+        p_adjust: 1
