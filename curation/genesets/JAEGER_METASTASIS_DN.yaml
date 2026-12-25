@@ -86,6 +86,42 @@ associations:
       target_size: 116
       overlap_genes: [EPPK1, KRT1, KRT10, KRT14, KRT15, KRT16, KRT17, KRT19, KRT23, KRT31, KRT33A, KRT5,
         KRT6A, KRT6B]
+  - term:
+      id: GO:0008544
+      label: epidermis development
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      Involucrin, filaggrin and loricrin link the lower-expression arm to epidermal differentiation.
+      The contrast measures expression in laser-microdissected specimens. It cannot distinguish loss
+      of an epidermal program within melanoma cells from differences in the cells sampled at each site.
+    evidence:
+      - reference: PMID:17289871
+        reference_title: Gene expression signatures for tumor progression, tumor subtype, and tumor thickness
+          in laser-microdissected melanoma tissues.
+        supports: SUPPORT
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Supplemental Table 3 places IVL (214599_at), FLG (215704_at), loricrin (207720_at, listed
+          as LOR) and CSTA (204971_at) on the metastasis-lower side. Figure 2 identifies epidermis
+          development among the processes enriched in that arm.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 8.602489e-41
+      p_adjust: 1.805146e-36
+      overlap: 46
+      query_size: 251
+      target_size: 238
+      overlap_genes: [ABCA12, CALML5, CDH3, COL17A1, COL7A1, CSTA, DSC1, DSG1, DSP, EVPL, EXPH5, FGFR2,
+        FLG, GRHL2, IVL, JAG1, KLF4, KLK7, KRT1, KRT10, KRT14, KRT15, KRT16, KRT17, KRT31, KRT5, KRT6A,
+        KRT6B, LAMA3, LAMB3, LAMC2, LORICRIN, LSR, MYO6, PI3, POU2F3, S100A7, SFN, SPINK5, SPRR1A,
+        SPRR1B, ST14, TP63, TXNIP, WNT5A, ZNF750]
 published_analyses:
   - reference: PMID:17289871
     reference_title: Gene expression signatures for tumor progression, tumor subtype, and tumor thickness
@@ -195,8 +231,8 @@ published_analyses:
         p_value: 5.25e-45
         p_adjust: 2.55e-42
     membership_size: 258
-    membership_note: The published analysis lists 258 genes for this signature. The v2026.2.Hs release
-      contains 257.
+    membership_note: The study used a 258-gene set as its denominator (K) and reports 43 overlapping
+      genes (k) for the type II analysis. The current release has 257 genes.
     correction: Study-reported FDR
   - reference: PMID:29484115
     reference_title: Transcriptomes define distinct subgroups of salivary gland adenoid cystic carcinoma
@@ -206,15 +242,16 @@ published_analyses:
     method: Analysis of expression-defined adenoid cystic carcinoma subgroups.
     annotation_source: MSigDB
     data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5800907/#T6
-    summary: Table 6 lists DN among signatures enriched in the better-outcome group 2.
+    summary: Table 6 lists DN among signatures enriched in better-outcome group 2 when the authors
+      restricted the comparison to MYB-expressing tumors.
     reported_terms:
       - reported_label: JAEGER_METASTASIS_DN
         authors_stance: reported
         p_value: 0.008310249
         p_adjust: 0.06001583
     membership_size: 22
-    membership_note: The published analysis lists 22 genes for this signature. The v2026.2.Hs release
-      contains 257.
+    membership_note: Table 6 reports GSEA SIZE 22. The authors used approximately 1,000 differentially
+      expressed genes from the MYB-expressing tumors as input. The released DN signature has 257 genes.
     correction: GSEA FDR
   - reference: PMID:33043974
     reference_title: Identification of three molecular subtypes based on immune infiltration in ovarian
@@ -283,8 +320,8 @@ published_analyses:
         p_value: 1.0e-10
         p_adjust: 2.87e-08
     membership_size: 251
-    membership_note: The published analysis lists 251 genes for this signature. The v2026.2.Hs release
-      contains 257.
+    membership_note: Table 3 reports GSEA setSize 251 for GSE154650. The released DN signature has 257
+      genes.
     correction: Table 3 adjusted P
   - reference: PMID:41407774
     reference_title: Bioinformatic analysis of glycosylation-related genes in intervertebral disc degeneration
@@ -301,8 +338,8 @@ published_analyses:
         p_value: 5.83e-08
         p_adjust: 3.84e-05
     membership_size: 235
-    membership_note: The published analysis lists 235 genes for this signature. The v2026.2.Hs release
-      contains 257.
+    membership_note: Table 3 reports a GSEA Set Size of 235 in the combined disc datasets. The released
+      DN signature has 257 genes.
     correction: Table 3 adjusted P
   - reference: PMID:31432181
     reference_title: Clinical significance and prospective molecular mechanism of C‑C motif chemokine
@@ -312,7 +349,8 @@ published_analyses:
     method: Early-stage pancreatic ductal adenocarcinomas grouped by median CCR9 expression.
     annotation_source: MSigDB
     data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6775805.1/Supplementary_Data8.pdf#page=48
-    summary: The CCR9-high table gives NES 0.836943. The signature exceeded the study significance cutoffs.
+    summary: The CCR9-high table gives NES 0.836943. The signature did not meet the study
+      criteria of nominal P < 0.05 and FDR < 0.25.
     reported_terms:
       - reported_label: JAEGER_METASTASIS_DN
         authors_stance: reported
@@ -320,8 +358,7 @@ published_analyses:
         p_adjust: 0.75746
         significant: false
     membership_size: 252
-    membership_note: The published analysis lists 252 genes for this signature. The v2026.2.Hs release
-      contains 257.
+    membership_note: The CCR9-high GSEA table reports SIZE 252 for the 257-gene release signature.
     correction: GSEA FDR < 0.25 and nominal P < 0.05
   - reference: PMID:32381579
     reference_title: The clinical and biological characteristics of NUP98-KDM5A pediatric acute myeloid
@@ -338,8 +375,8 @@ published_analyses:
         p_value: 1.24e-12
         p_adjust: 3.71e-11
     membership_size: 158
-    membership_note: The published analysis lists 158 genes for this signature. The v2026.2.Hs release
-      contains 257.
+    membership_note: Supplementary Table 9 reports 158 under set.size for the GAGE test. The released DN
+      signature has 257 genes.
     correction: GAGE q-value
   - reference: PMID:25415051
     reference_title: RUNX1, a transcription factor mutated in breast cancer, controls the fate of ER-positive
@@ -349,7 +386,8 @@ published_analyses:
     method: Expression in Runx1-null versus wild-type mammary luminal cells.
     annotation_source: MSigDB C2 CGP v3.1
     data_url: https://cdn.elifesciences.org/articles/03881/elife-03881-fig4-data1-v2.xlsx
-    summary: The wild-type worksheet gives NES -1.1307361. The study applies an FDR threshold of 0.25.
+    summary: The score points toward wild-type luminal cells versus Runx1-null cells (NES -1.1307361).
+      The FDR of 0.622 exceeds the study threshold of 0.25.
     reported_terms:
       - reported_label: JAEGER_METASTASIS_DN
         authors_stance: reported
@@ -357,8 +395,7 @@ published_analyses:
         p_adjust: 0.6222373
         significant: false
     membership_size: 191
-    membership_note: The published analysis lists 191 genes for this signature. The v2026.2.Hs release
-      contains 257.
+    membership_note: Worksheet b reports GSEA SIZE 191 for the 257-gene release signature.
     correction: GSEA FDR
   - reference: PMID:39633428
     reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma

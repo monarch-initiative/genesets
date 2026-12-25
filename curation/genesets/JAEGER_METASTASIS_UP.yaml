@@ -61,11 +61,11 @@ associations:
     specificity: lineage_shared
     seed_source: curator_added
     recovery_status: annotation_supported
-    insight: mechanistic
+    insight: confirmatory
     curator_note: >-
-      PLOD2 and SULF1 support matrix modification. FN1 and SPP1 give additional context for the change
-      in tumor–matrix interactions described by the authors. The expression contrast alone cannot establish
-      remodeling activity.
+      Matrix organization is expected in a metastasis contrast. PLOD2 and SULF1 carry the GO annotation
+      in the pinned human GOA data. FN1 and SPP1 are also higher in metastases, but neither contributes
+      to the overlap for this term. Expression alone cannot establish matrix remodeling activity.
     evidence:
       - reference: PMID:17289871
         reference_title: Gene expression signatures for tumor progression, tumor subtype, and tumor thickness
@@ -74,7 +74,9 @@ associations:
         evidence_source: HUMAN_CLINICAL
         explanation: >-
           The source probe list mapped by MSigDB includes PLOD2 (202620_s_at), SULF1 (212353_at, 212354_at),
-          SPP1 (209875_s_at) on the metastasis-higher side.
+          and SPP1 (209875_s_at) on the metastasis-higher side. Supplemental Table 2 also lists FN1
+          at 210495_x_at, 212464_s_at and 216442_x_at. It prints a fourth FN1 probe as 211719_x_a.
+          This curation retains the MSigDB mapping of 211719_x_at to FN1.
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
@@ -228,7 +230,8 @@ published_analyses:
     method: Early-stage pancreatic ductal adenocarcinomas grouped by median CCR5 expression.
     annotation_source: MSigDB
     data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6775805.1/Supplementary_Data4.pdf#page=51
-    summary: The CCR5-high table gives NES 0.758184. The signature exceeded the study significance cutoffs.
+    summary: The CCR5-high table gives NES 0.758184. The signature did not meet the study
+      criteria of nominal P < 0.05 and FDR < 0.25.
     reported_terms:
       - reported_label: JAEGER_METASTASIS_UP
         authors_stance: reported
@@ -236,8 +239,7 @@ published_analyses:
         p_adjust: 0.77491903
         significant: false
     membership_size: 44
-    membership_note: The published analysis lists 44 genes for this signature. The v2026.2.Hs release
-      contains 46.
+    membership_note: The CCR5-high GSEA table reports SIZE 44 for the 46-gene release signature.
     correction: GSEA FDR < 0.25 and nominal P < 0.05
   - reference: PMID:25415051
     reference_title: RUNX1, a transcription factor mutated in breast cancer, controls the fate of ER-positive
@@ -247,7 +249,8 @@ published_analyses:
     method: Expression in Runx1-null versus wild-type mammary luminal cells.
     annotation_source: MSigDB C2 CGP v3.1
     data_url: https://cdn.elifesciences.org/articles/03881/elife-03881-fig4-data1-v2.xlsx
-    summary: The wild-type worksheet gives NES -1.5508645. The study applies an FDR threshold of 0.25.
+    summary: Worksheet b reports enrichment in wild-type luminal cells versus Runx1-null cells (NES
+      -1.5508645, FDR 0.203). The study uses an FDR threshold of 0.25.
     reported_terms:
       - reported_label: JAEGER_METASTASIS_UP
         authors_stance: reported
@@ -255,8 +258,7 @@ published_analyses:
         p_adjust: 0.20251739
         significant: true
     membership_size: 37
-    membership_note: The published analysis lists 37 genes for this signature. The v2026.2.Hs release
-      contains 46.
+    membership_note: Worksheet b reports GSEA SIZE 37 for the 46-gene release signature.
     correction: GSEA FDR
   - reference: PMID:30518876
     reference_title: Obesity-associated inflammation promotes angiogenesis and breast cancer via angiopoietin-like
