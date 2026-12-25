@@ -1,0 +1,244 @@
+gene_set_id: MSIGDB:INGRAM_SHH_TARGETS_DN
+gene_set_name: INGRAM_SHH_TARGETS_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 63
+description: >-
+  Transcripts with lower abundance in mouse C3H/10T1/2 mesodermal cells expressing N-terminal Sonic Hedgehog
+  compared with a matched null construct in six independent experiments. MSigDB assigns 77 source accessions
+  from Supplementary Table B to this arm, mapping to 63 human genes in v2026.2.Hs. The paper classified
+  changes both when signals were detectable in both groups and when they crossed the detection threshold.
+series: SERIES:INGRAM_SHH_TARGETS
+series_role: lower_after_shh_expression_in_mesodermal_cells
+contexts:
+  - term:
+      id: PR:000014841
+      label: sonic hedgehog protein
+    context_type: genetic_perturbation
+    role_note: The experimental cells expressed the N-terminal Shh signal, with a matched null construct
+      as control.
+  - term:
+      id: CL:0008019
+      label: mesenchymal cell
+    context_type: cell_type
+    role_note: The expression arrays profiled multipotent mouse C3H/10T1/2 mesodermal cells.
+associations:
+  - term:
+      id: GO:0090090
+      label: negative regulation of canonical Wnt signaling pathway
+    aspect: biological_process
+    category: supporting_process
+    confidence: high
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      The Wnt antagonists SFRP1 and SFRP2 both have lower RNA after Shh expression. The pair supports
+      a decrease in transcripts encoding negative regulators at the interface between the two developmental
+      pathways. These RNA measurements alone do not establish increased Wnt signaling.
+    evidence:
+      - reference: PMID:17873912
+        reference_title: Sonic Hedgehog regulates Hes1 through a novel mechanism that is independent of
+          canonical Notch pathway signalling.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          Table 2 places AK008943 (SFRP1) and NM_009144 (SFRP2) on the lower side of the paired comparison.
+          The source paper discusses the transcriptional response across developmental signaling pathways.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.06051984
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 61
+      target_size: 127
+      overlap_genes: [SFRP1, SFRP2]
+  - term:
+      id: GO:0030198
+      label: extracellular matrix organization
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      COL1A1, GAS6, GPM6B and TGFBI carry this annotation. Lower abundance of matrix-associated transcripts
+      supports a matrix component in the response. Matrix deposition and mechanical properties were not
+      measured.
+    evidence:
+      - reference: PMID:17873912
+        reference_title: Sonic Hedgehog regulates Hes1 through a novel mechanism that is independent of
+          canonical Notch pathway signalling.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          Table 2 includes NM_009369 (TGFBI) among lower transcripts. The full released lower arm also
+          contains COL1A1, GAS6 and GPM6B.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.00489769
+      p_adjust: 1.0
+      overlap: 4
+      query_size: 61
+      target_size: 218
+      overlap_genes: [COL1A1, GAS6, GPM6B, TGFBI]
+published_analyses:
+  - reference: PMID:33607172
+    reference_title: Genome-wide association analysis of cognitive function in Danish long-lived individuals
+    analysis_role: reanalysis
+    tool: MAGMA in FUMA v1.3.4
+    method: Competitive gene-set analysis of GWAS associations with cognitive function in Danish long-lived
+      individuals.
+    annotation_source: MSigDB v6.2
+    data_url: https://findresearcher.sdu.dk/ws/files/180773699/Nygaard_MAD_2021_Manuscript.pdf#page=57
+    membership_note: Supplementary Table 2 reports the number of genes tested.
+    summary: The supplement lists beta 0.1882 and nominal P 4.27E-2. No gene set passed the prespecified
+      Bonferroni correction across 10,678 sets and GO terms.
+    reported_terms:
+      - reported_label: INGRAM_SHH_TARGETS_DN
+        authors_stance: reported
+        p_value: 0.0427
+        significant: false
+    membership_size: 56
+    correction: Bonferroni across 10,678 gene sets and GO terms
+  - reference: PMID:32381579
+    reference_title: The clinical and biological characteristics of NUP98-KDM5A pediatric acute myeloid
+      leukemia
+    analysis_role: reanalysis
+    tool: GAGE v2.30.0
+    method: Enrichment among transcripts downregulated in NUP98-NSD1 pediatric acute myeloid leukemia.
+    annotation_source: MSigDB
+    data_url: https://haematologica.org/article/download/9743/72887#page=131
+    membership_note: Supplemental Table 9 gives the tested size in its set.size column.
+    summary: The NUP98-NSD1 downregulated table lists mean statistic -0.301145692, P 0.020558373 and q
+      0.057556314.
+    reported_terms:
+      - reported_label: INGRAM_SHH_TARGETS_DN
+        authors_stance: reported
+        p_value: 0.020558373
+        p_adjust: 0.057556314
+    correction: Study-reported q-value
+    membership_size: 53
+  - reference: PMID:28706887
+    reference_title: Associations between gene expression profiles of invasive breast cancer and Breast
+      Imaging Reporting and Data System MRI lexicon
+    analysis_role: reanalysis
+    tool: Broad GSEA
+    method: Comparison of expression-defined groups of invasive breast cancers with matched MRI.
+    annotation_source: MSigDB v5.2
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC5507787.1/astr-93-18-s003.pdf#page=38
+    membership_note: Supplementary Table 3 provides the number of genes tested in these profiles.
+    summary: The positive-score table reports NES 0.8734242. Both FDR and nominal P exceed the selection
+      criteria.
+    reported_terms:
+      - reported_label: INGRAM_SHH_TARGETS_DN
+        authors_stance: reported
+        p_value: 0.6080808
+        p_adjust: 0.8902852
+        significant: false
+    membership_size: 37
+    correction: GSEA FDR; nominal P < 0.01 was a fallback when no signatures passed FDR < 0.25.
+    significance_threshold: 0.25
+  - reference: PMID:31432181
+    reference_title: Clinical significance and prospective molecular mechanism of C‑C motif chemokine
+      receptors in patients with early‑stage pancreatic ductal adenocarcinoma after pancreaticoduodenectomy.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: Comparison of early-stage pancreatic ductal adenocarcinoma samples grouped by median CCR5
+      expression.
+    annotation_source: MSigDB C2
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6775805.1/Supplementary_Data4.pdf#page=14
+    membership_note: The historical C2 table gives the tested size.
+    summary: The CCR5-high table gives NES 1.537789, nominal P 0.04191617 and FDR 0.17567635.
+    reported_terms:
+      - reported_label: INGRAM_SHH_TARGETS_DN
+        authors_stance: reported
+        p_value: 0.04191617
+        p_adjust: 0.17567635
+        significant: true
+    membership_size: 57
+    correction: Study-reported GSEA FDR with nominal P < 0.05 and FDR < 0.25.
+  - reference: PMID:31432181
+    reference_title: Clinical significance and prospective molecular mechanism of C‑C motif chemokine
+      receptors in patients with early‑stage pancreatic ductal adenocarcinoma after pancreaticoduodenectomy.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: Comparison of early-stage pancreatic ductal adenocarcinoma samples grouped by median CCR6
+      expression.
+    annotation_source: MSigDB C2
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6775805.1/Supplementary_Data6.pdf#page=18
+    membership_note: The historical C2 table gives the tested size.
+    summary: The CCR6-high table gives NES 1.502454, nominal P 0.057851 and FDR 0.191999.
+    reported_terms:
+      - reported_label: INGRAM_SHH_TARGETS_DN
+        authors_stance: reported
+        p_value: 0.057851
+        p_adjust: 0.191999
+        significant: false
+    membership_size: 57
+    correction: Study-reported GSEA FDR with nominal P < 0.05 and FDR < 0.25.
+  - reference: PMID:26997480
+    reference_title: Genomic and Transcriptomic Features of Response to Anti-PD-1 Therapy in Metastatic
+      Melanoma
+    analysis_role: reanalysis
+    tool: GSVA
+    method: Single-sample signature scores compared across pretreatment melanoma biopsies from anti-PD-1
+      responders and nonresponders using a two-sided Welch test.
+    annotation_source: MSigDB C2 CGP
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4808437/
+    membership_note: The Methods name the DN set without giving its tested size.
+    summary: The authors identify this signature among the top eight in Table S2B but expressly exclude
+      it from the core anti-PD-1 resistance signatures because it lacked a specific or shared process
+      interpretation.
+    reported_terms:
+      - reported_label: INGRAM_SHH_TARGETS_DN
+        authors_stance: discounted
+    correction: Study-reported FDR on Welch test P values; additional minimum 10% difference in score.
+    significance_threshold: 0.25
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 61
+    membership_note: The worksheet reports 61 tested genes for this 63-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Up, tests the higher direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: INGRAM_SHH_TARGETS_DN
+        authors_stance: reported
+        p_value: 0.37623
+        p_adjust: 0.6871
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 61
+    membership_note: The worksheet reports 61 tested genes for this 63-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Dn, tests the lower direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: INGRAM_SHH_TARGETS_DN
+        authors_stance: reported
+        p_value: 0.62378
+        p_adjust: 1

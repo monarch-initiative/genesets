@@ -1,0 +1,105 @@
+gene_set_id: MSIGDB:SPIRA_SMOKERS_LUNG_CANCER_UP
+gene_set_name: SPIRA_SMOKERS_LUNG_CANCER_UP
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+series: SERIES:SPIRA_SMOKERS_LUNG_CANCER
+series_role: bronchial epithelium of smokers diagnosed with lung cancer
+n_genes: 39
+description: >-
+  Spira et al. profiled histologically normal bronchial epithelium from smokers evaluated for suspected
+  lung cancer. Figure 2 shows the 80 classifier probes. In GSE4115, the direction of every probe
+  agrees with the difference in mean RMA expression between the 60 cancer and 68 no-cancer samples
+  with explicit cancer_status metadata in the initial deposit. The UP arm contains 40 released source
+  identifiers mapping to 39 distinct current genes.
+contexts:
+- term:
+    id: UBERON:0002031
+    label: epithelium of bronchus
+  context_type: anatomical_structure
+  role_note: Both groups provided bronchial epithelial brushings at bronchoscopy. Cancer status is
+    the patient diagnosis. The profiled material was sampled from a normal-appearing airway.
+associations:
+- term:
+    id: GO:0006954
+    label: inflammatory response
+  aspect: biological_process
+  category: core_process
+  confidence: medium
+  specificity: lineage_shared
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: >-
+    CXCL2, CXCL8, FCGR3A, FOS and PPBP carry inflammatory response annotations. The chemokines accompany
+    Fc receptor and immediate-early transcripts in airway brushings from the cancer group. The arrays
+    do not identify which cells contributed each transcript. In the pinned human GOA, 5 of 39 mapped
+    members carry this term (399 of 19,412 background genes).
+  evidence:
+  - reference: PMID:17334370
+    reference_title: Airway epithelial gene expression in the diagnostic evaluation of smokers with
+      suspect lung cancer.
+    supports: NEUTRAL
+    evidence_source: HUMAN_CLINICAL
+    explanation: >-
+      The higher-expression block in Figure 2 supplies the 40 UP probes. The samples are airway brushings
+      from smokers in both groups.
+  - reference: url:https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE4115
+    reference_title: GSE4115 series matrix
+    supports: NEUTRAL
+    evidence_source: HUMAN_CLINICAL
+    explanation: >-
+      Mean log2 signal differences calculated from the GSE4115 series matrix are CXCL2 (209774_x_at,
+      +0.607 log2 expression difference), CXCL8 (211506_s_at, +0.614 log2 expression difference),
+      FCGR3A (204006_s_at, +0.372 log2 expression difference), FOS (209189_at, +1.573 log2 expression
+      difference), PPBP (214146_s_at, +0.584 log2 expression difference).
+- term:
+    id: GO:0008009
+    label: chemokine activity
+  aspect: molecular_function
+  category: supporting_process
+  confidence: medium
+  specificity: lineage_shared
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: >-
+    CXCL2, CXCL8 and PPBP account for all three chemokine activity carriers. These genes supply the
+    ligand component of the inflammatory signature. Their RNA levels do not measure chemokine release.
+    In the pinned human GOA, 3 of 39 mapped members carry this term (51 of 19,412 background genes).
+  evidence:
+  - reference: url:https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE4115
+    reference_title: GSE4115 series matrix
+    supports: NEUTRAL
+    evidence_source: HUMAN_CLINICAL
+    explanation: >-
+      Mean log2 signal differences calculated from the GSE4115 series matrix are CXCL2 (209774_x_at,
+      +0.607 log2 expression difference), CXCL8 (211506_s_at, +0.614 log2 expression difference),
+      PPBP (214146_s_at, +0.584 log2 expression difference).
+published_analyses:
+- reference: PMID:17334370
+  reference_title: Airway epithelial gene expression in the diagnostic evaluation of smokers with
+    suspect lung cancer.
+  analysis_role: original
+  method: Functional groupings alongside the biomarker heat map in Figure 2. The figure labels the
+    probe sets by function without reporting term enrichment statistics.
+  membership_note: The original classifier contains 80 probes from both directions. The UP group
+    contains 40 probes.
+  summary: The primary paper describes inflammation, cell cycle and signaling among the cancer-higher
+    transcripts. The chemokine and inflammatory annotations here are grounded in the released symbols.
+- reference: PMID:28592245
+  reference_title: In silico identification of potential key regulatory factors in smoking-induced
+    lung cancer.
+  analysis_role: reanalysis
+  tool: Enrichr
+  method: The investigators ranked enriched items and counted how often they appeared among the top
+    ten across nine input lists.
+  annotation_source: ChEA, KEA, PPI hubs and KEGG
+  membership_note: The Spira panel was one input list combining both directions. The paper does not
+    provide the number of accepted identifiers for this run. This interpretation covers only the
+    UP arm.
+  summary: MAPK signaling frequently ranked among the top pathways across the nine lists. That frequency
+    does not give an arm-specific enrichment result.

@@ -1,0 +1,177 @@
+gene_set_id: MSIGDB:LIM_MAMMARY_LUMINAL_PROGENITOR_DN
+gene_set_name: LIM_MAMMARY_LUMINAL_PROGENITOR_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 14
+description: >-
+  Transcripts lower in sorted mammary luminal progenitor cells than in both mature luminal cells and the
+  basal population enriched for mammary stem cells. The conserved analysis required concordant differences
+  in human and mouse. Its 14 mouse probe IDs map to 14 distinct human genes in this arm.
+series: SERIES:LIM_MAMMARY_LUMINAL_PROGENITOR
+series_role: lower_in_luminal_progenitors_versus_both_other_epithelial_populations
+contexts:
+  - term:
+      id: CL:0009116
+      label: progenitor cell of mammary luminal epithelium
+    context_type: cell_type
+    role_note: Sorted mammary luminal progenitors were compared separately with mature luminal cells and
+      the basal population enriched for mammary stem cells.
+  - term:
+      id: UBERON:0001911
+      label: mammary gland
+    context_type: anatomical_structure
+    role_note: The conserved transcriptional differences were observed in human and mouse mammary gland.
+associations:
+  - term:
+      id: GO:0007155
+      label: cell adhesion
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      The four adhesion-associated transcripts mark the lower arm. The experiment measured RNA
+      in sorted populations. It did not measure physical attachment.
+    evidence:
+      - reference: PMID:20346151
+        reference_title: Transcriptome analyses of mouse and human mammary cell subpopulations reveal
+          multiple conserved genes and pathways.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Supplementary Table 2 places ITGA5 and EPDR1 in the lower group in both species. ITGA5 has log
+          fold changes of −2.30 in human and −1.26 in mouse.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.002124757
+      p_adjust: 1.0
+      overlap: 4
+      query_size: 14
+      target_size: 807
+      overlap_genes: [EPDR1, ITGA5, SCARF2, TRIM29]
+  - term:
+      id: GO:0008092
+      label: cytoskeletal protein binding
+    aspect: molecular_function
+    category: marker_driven_plausible
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      Dystonin and the kinesin KIF3C supply the two annotated cytoskeletal binders. Their lower RNA levels
+      do not establish a general decrease in cytoskeletal organization.
+    evidence:
+      - reference: PMID:20346151
+        reference_title: Transcriptome analyses of mouse and human mammary cell subpopulations reveal
+          multiple conserved genes and pathways.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Supplementary Table 2 reports lower DST and KIF3C in each species.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.1507657
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 14
+      target_size: 962
+      overlap_genes: [DST, KIF3C]
+published_analyses:
+  - reference: PMID:20346151
+    reference_title: Transcriptome analyses of mouse and human mammary cell subpopulations reveal multiple
+      conserved genes and pathways
+    analysis_role: original
+    tool: Ingenuity Pathway Analysis
+    method: Canonical pathway overlays of the conserved luminal progenitor signature. Because the signature
+      yielded few direct connections, the authors added network neighbors of KIT and CYP24A1.
+    annotation_source: Ingenuity canonical pathways
+    membership_note: Figure 6 uses both directions of the progenitor signature and adds neighboring nodes.
+      It does not report arm-specific enrichment tests.
+    summary: The authors highlight vitamin D receptor, ERK/MAPK and Toll-like receptor networks in the
+      combined progenitor analysis.
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC2879567/#F6
+    reported_terms:
+      - reported_label: vitamin D receptor signaling
+        authors_stance: highlighted
+      - reported_label: Erk/Mapk signaling
+        authors_stance: highlighted
+      - reported_label: Toll-like receptor signaling
+        authors_stance: highlighted
+  - reference: PMID:29333246
+    reference_title: Easy and efficient ensemble gene set testing with EGSEA
+    analysis_role: reanalysis
+    tool: EGSEA
+    method: Combined RNA-seq ensemble comparison across basal, luminal progenitor and mature luminal mouse
+      mammary populations.
+    summary: The combined C2 analysis gives overall rank 178 for this arm.
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5747338/
+    annotation_source: MSigDB
+    reported_terms:
+      - reported_label: LIM_MAMMARY_LUMINAL_PROGENITOR_DN
+        authors_stance: reported
+        p_adjust: 2.033005e-06
+    correction: Study-reported adjusted P
+  - reference: PMID:25415051
+    reference_title: RUNX1, a transcription factor mutated in breast cancer, controls the fate of ER-positive
+      mammary luminal cells.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: Runx1-null versus wild-type mammary luminal cells.
+    summary: The wild-type worksheet lists the set. NES was -1.1630763.
+    data_url: https://cdn.elifesciences.org/articles/03881/elife-03881-fig4-data1-v2.xlsx
+    annotation_source: MSigDB
+    reported_terms:
+      - reported_label: LIM_MAMMARY_LUMINAL_PROGENITOR_DN
+        authors_stance: reported
+        p_value: 0.28327644
+        p_adjust: 0.5833524
+    membership_size: 11
+    membership_note: The authors tested 11 mapped genes or features in their version of the signature.
+    correction: GSEA FDR
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 14
+    membership_note: The worksheet reports 14 tested genes for this 14-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Up, tests the higher direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: LIM_MAMMARY_LUMINAL_PROGENITOR_DN
+        authors_stance: reported
+        p_value: 0.4685
+        p_adjust: 0.77711
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 14
+    membership_note: The worksheet reports 14 tested genes for this 14-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Dn, tests the lower direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: LIM_MAMMARY_LUMINAL_PROGENITOR_DN
+        authors_stance: reported
+        p_value: 0.53151
+        p_adjust: 1
