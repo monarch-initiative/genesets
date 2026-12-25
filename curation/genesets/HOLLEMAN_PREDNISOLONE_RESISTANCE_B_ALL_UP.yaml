@@ -27,7 +27,7 @@ associations:
       id: GO:0006357
       label: regulation of transcription by RNA polymerase II
     aspect: biological_process
-    category: core_process
+    category: supporting_process
     confidence: medium
     specificity: broadly_expressed
     seed_source: curator_added
@@ -35,18 +35,18 @@ associations:
     insight: confirmatory
     curator_note: >-
       Eight lower genes, including CTCF, MED28 and SMARCB1, carry transcriptional regulation annotations.
-      The authors specifically discuss lower CTCF and SMARCB1 in resistant leukemia. This describes expression
-      of regulators rather than a global change in polymerase activity.
+      The diagnostic arrays measured regulator transcripts. They provide no direct measurement of polymerase
+      activity or evidence that these eight genes act on a common target in this comparison.
     evidence:
-      - reference: PMID:15295046
-        reference_title: Gene-expression patterns in drug-resistant acute lymphoblastic leukemia cells
-          and response to treatment.
+      - reference: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE656
+        reference_title: PRED resistant B-ALL
         supports: NEUTRAL
         evidence_source: HUMAN_CLINICAL
         explanation: >-
-          Using the original GSE635 probe measurements and the GSM assignments in GSE656 and GSE655, the
-          resistant/sensitive ratios of arithmetic mean signal were CTCF (0.65), SMARCB1 (0.75), MED28
-          (0.65).
+          Curator-calculated ratios of arithmetic mean GSE635 probe signal in the 20 resistant samples
+          (GSE656) divided by the 54 sensitive samples (GSE655) were CDK2AP1 (0.59), CTCF (0.65),
+          HDGF (0.70 and 0.74 on two probes), MED28 (0.65), PCBP1 (0.79), SMARCB1 (0.75),
+          THAP11 (0.52) and TLE5 (0.69).
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
@@ -68,16 +68,15 @@ associations:
     insight: confirmatory
     curator_note: >-
       HNRNPR, HNRNPUL1 and PRPF18 are annotated splicing factors. All three had lower expression in the
-      resistant group. The source paper highlights reduced PRPF18.
+      resistant group. The arrays did not measure splicing activity.
     evidence:
-      - reference: PMID:15295046
-        reference_title: Gene-expression patterns in drug-resistant acute lymphoblastic leukemia cells
-          and response to treatment.
+      - reference: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE656
+        reference_title: PRED resistant B-ALL
         supports: NEUTRAL
         evidence_source: HUMAN_CLINICAL
         explanation: >-
-          Using the original GSE635 probe measurements and the GSM assignments in GSE656 and GSE655, the
-          resistant/sensitive ratios of arithmetic mean signal were HNRNPR (0.81), HNRNPUL1 (0.71), PRPF18
+          Curator-calculated ratios of arithmetic mean GSE635 probe signal in the 20 resistant samples
+          (GSE656) divided by the 54 sensitive samples (GSE655) were HNRNPR (0.81), HNRNPUL1 (0.71), PRPF18
           (0.71).
     enrichment_stats:
       method: fisher
@@ -98,7 +97,8 @@ published_analyses:
     annotation_source: Gene Ontology
     membership_size: 42
     membership_note: The study reports 42 discriminating probe sets for prednisolone in B-lineage ALL
-      across both directions. This YAML represents one mapped arm of that comparison.
+      across both directions. The two MSigDB source lists contain 40 probe identifiers (24 UP and 16 DN)
+      before symbol mapping. The records do not identify which two additional probes account for the difference.
     summary: The paper reports 25% carbohydrate metabolism among classified genes in the prednisolone
       comparison versus 11% on the array. The published result does not establish enrichment separately
       in either direction.
