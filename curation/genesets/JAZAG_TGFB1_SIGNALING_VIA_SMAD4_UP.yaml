@@ -1,0 +1,252 @@
+gene_set_id: MSIGDB:JAZAG_TGFB1_SIGNALING_VIA_SMAD4_UP
+gene_set_name: JAZAG_TGFB1_SIGNALING_VIA_SMAD4_UP
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 107
+description: >-
+  Transcripts with increased expression two hours after TGF-beta1 stimulation of the SMAD4-knockdown PANC-1-S4KD
+  pool compared with untreated cells from that pool. Supplementary Table 3b lists 120 increased accessions.
+  The MSigDB v2026.2.Hs mapping retains 108 of these accessions, yielding 107 distinct human genes. The
+  experiment measures ligand response in the knockdown background.
+series: SERIES:JAZAG_TGFB1_SIGNALING_VIA_SMAD4
+series_role: increased_after_tgfb1_in_smad4_knockdown
+contexts:
+  - term:
+      id: PR:000000182
+      label: TGF-beta 1
+    context_type: experimental_condition
+    role_note: Ligand-treated and untreated cells came from the same SMAD4-knockdown PANC-1 pool.
+associations:
+  - term:
+      id: GO:0071560
+      label: cellular response to transforming growth factor beta stimulus
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_gap
+    insight: confirmatory
+    curator_note: >-
+      NUP153, DNAH2 and UBA2 increased after ligand exposure in the knockdown pool, with independent expression
+      measurements in Figure 5a. None of the 107 released genes carries this specific process annotation
+      in the human GOA snapshot. The ligand response persisted despite reduced SMAD4 expression.
+    evidence:
+      - reference: PMID:15592526
+        reference_title: Smad4 silencing in pancreatic cancer cell lines using stable RNA interference
+          and gene expression profiles induced by transforming growth factor-beta.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          Table 3b gives the treated-to-untreated S4KD ratios for NUP153 (NM_005124, 17.2), DNAH2 (U83570,
+          7.3), UBA2 (NM_005499, 2.28).
+  - term:
+      id: GO:0006338
+      label: chromatin remodeling
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: mechanistic
+    curator_note: >-
+      SRCAP, EP300, HDAC4, CBX5 and other chromatin-associated genes contribute to this arm. Their increased
+      RNA abundance supports altered expression of remodeling machinery. The study did not measure its
+      activity or chromatin accessibility.
+    evidence:
+      - reference: PMID:15592526
+        reference_title: Smad4 silencing in pancreatic cancer cell lines using stable RNA interference
+          and gene expression profiles induced by transforming growth factor-beta.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          Table 3b gives the treated-to-untreated S4KD ratios for SRCAP (NM_006662, 16.5), EP300 (NM_001429,
+          2.51), HDAC4 (NM_006037, 3.58), CBX5 (L07515, 2.02).
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 5.853066e-05
+      p_adjust: 1.0
+      overlap: 13
+      query_size: 107
+      target_size: 649
+      overlap_genes: [ACTB, CBX2, CBX5, DAXX, EP300, HDAC4, HMGA1, LHX2, MBD1, PCGF2, SATB1, SRCAP, TP53]
+  - term:
+      id: GO:0050501
+      label: hyaluronan synthase activity
+    aspect: molecular_function
+    category: marker_driven_plausible
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      HAS3 alone supports this enzymatic function. Its array signal increased about threefold. The study
+      did not measure hyaluronan production.
+    evidence:
+      - reference: PMID:15592526
+        reference_title: Smad4 silencing in pancreatic cancer cell lines using stable RNA interference
+          and gene expression profiles induced by transforming growth factor-beta.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          Table 3b gives the treated-to-untreated S4KD ratios for HAS3 (U86409, 3.09).
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.01644602
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 107
+      target_size: 3
+      overlap_genes: [HAS3]
+published_analyses:
+  - reference: PMID:15592526
+    reference_title: Smad4 silencing in pancreatic cancer cell lines using stable RNA interference and
+      gene expression profiles induced by transforming growth factor-beta.
+    analysis_role: original
+    method: The investigators manually classified the directional array lists by biological function.
+    membership_size: 120
+    membership_note: Table 3 classifies all 120 increased S4KD entries, including accessions missing from
+      MSigDB.
+    summary: The S4KD column of Table 3 lists 21 signal transduction, 21 transcription, 5 cell motility
+      and 2 cell adhesion entries. These are descriptive counts.
+    data_url: https://www.nature.com/articles/1208102
+  - reference: PMID:15592526
+    reference_title: Smad4 silencing in pancreatic cancer cell lines using stable RNA interference and
+      gene expression profiles induced by transforming growth factor-beta.
+    analysis_role: original
+    method: Comparison of the signed expression responses in the control and SMAD4-knockdown pools.
+    membership_note: Figure 6 compares the full source lists from both cell pools.
+    summary: The two source tables share 22 accessions. Nine increase in both pools, four decrease in
+      both, and nine switch direction. These are overlap counts across the two arms.
+    data_url: https://www.nature.com/articles/1208102
+  - reference: PMID:35926460
+    reference_title: Medulloblastoma group 3 and 4 tumors comprise a clinically and biologically significant
+      expression continuum reflecting human cerebellar development
+    analysis_role: reanalysis
+    tool: GSVA (ssGSEA)
+    method: Single-sample scoring of expression in group 3 and group 4 medulloblastomas.
+    summary: The authors selected the UP set as one of three TGF-beta signatures for their expression-based
+      pathway summary across 223 tumors. They did not report a separate significance test for this set
+      in the Methods.
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9638015/
+    annotation_source: MSigDB v7.1
+    reported_terms:
+      - reported_label: JAZAG_TGFB1_SIGNALING_VIA_SMAD4_UP
+        authors_stance: reported
+  - reference: PMID:32381579
+    reference_title: The clinical and biological characteristics of NUP98-KDM5A pediatric acute myeloid
+      leukemia
+    analysis_role: reanalysis
+    tool: GAGE v2.30.0
+    method: Pediatric acute myeloid leukemia with NUP98-NSD1.
+    summary: Supplementary Table 9 lists the UP signature among downregulated gene sets.
+    data_url: https://haematologica.org/article/download/9743/72887#page=129
+    annotation_source: MSigDB
+    reported_terms:
+      - reported_label: JAZAG_TGFB1_SIGNALING_VIA_SMAD4_UP
+        authors_stance: reported
+        p_value: 0.002763863
+        p_adjust: 0.010092476
+    membership_size: 88
+    membership_note: The published analysis gives 88 tested genes. The v2026.2.Hs release has 107 symbols.
+    correction: GAGE q-value
+  - reference: PMID:28706887
+    reference_title: Associations between gene expression profiles of invasive breast cancer and Breast
+      Imaging Reporting and Data System MRI lexicon
+    analysis_role: reanalysis
+    tool: GSEA
+    method: Comparison of expression-defined groups of invasive breast cancers with matched MRI.
+    summary: The positive-score table gives NES 0.6865765 for the UP set. The result exceeds the authors’
+      cutoffs.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC5507787.1/astr-93-18-s003.pdf#page=50
+    annotation_source: MSigDB v5.2
+    reported_terms:
+      - reported_label: JAZAG_TGFB1_SIGNALING_VIA_SMAD4_UP
+        authors_stance: reported
+        p_value: 0.8986867
+        p_adjust: 0.9547555
+        significant: false
+    membership_size: 30
+    membership_note: The published analysis gives 30 tested genes. The v2026.2.Hs release has 107 symbols.
+    correction: GSEA FDR
+  - reference: PMID:31432181
+    reference_title: Clinical significance and prospective molecular mechanism of C‑C motif chemokine
+      receptors in patients with early‑stage pancreatic ductal adenocarcinoma after pancreaticoduodenectomy.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: Early-stage pancreatic ductal adenocarcinomas grouped by median CCR9 expression.
+    summary: The CCR9-high arm of the study gives NES 0.816056. This result exceeded the FDR cutoff.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6775805.1/Supplementary_Data8.pdf#page=51
+    annotation_source: MSigDB
+    reported_terms:
+      - reported_label: JAZAG_TGFB1_SIGNALING_VIA_SMAD4_UP
+        authors_stance: reported
+        p_value: 0.705645
+        p_adjust: 0.777148
+        significant: false
+    membership_size: 102
+    membership_note: The published analysis gives 102 tested genes. The v2026.2.Hs release has 107 symbols.
+    correction: GSEA FDR < 0.25 and nominal P < 0.05
+  - reference: PMID:25415051
+    reference_title: RUNX1, a transcription factor mutated in breast cancer, controls the fate of ER-positive
+      mammary luminal cells.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: Comparison of Runx1-null and wild-type mammary luminal cells.
+    summary: The wild-type worksheet gives NES -0.7886773. The signature exceeded the study FDR cutoff.
+    data_url: https://cdn.elifesciences.org/articles/03881/elife-03881-fig4-data1-v2.xlsx
+    annotation_source: MSigDB C2 CGP v3.1
+    reported_terms:
+      - reported_label: JAZAG_TGFB1_SIGNALING_VIA_SMAD4_UP
+        authors_stance: reported
+        p_value: 0.86226684
+        p_adjust: 1
+        significant: false
+    membership_size: 86
+    membership_note: The published analysis gives 86 tested genes. The v2026.2.Hs release has 107 symbols.
+    correction: GSEA FDR
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 107
+    membership_note: The worksheet reports 107 tested genes for this 107-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Up, tests the higher direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: JAZAG_TGFB1_SIGNALING_VIA_SMAD4_UP
+        authors_stance: reported
+        p_value: 0.01201
+        p_adjust: 0.08451
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 107
+    membership_note: The worksheet reports 107 tested genes for this 107-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Dn, tests the lower direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: JAZAG_TGFB1_SIGNALING_VIA_SMAD4_UP
+        authors_stance: reported
+        p_value: 0.98799
+        p_adjust: 1
