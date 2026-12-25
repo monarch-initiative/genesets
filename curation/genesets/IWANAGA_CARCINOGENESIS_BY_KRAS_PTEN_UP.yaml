@@ -1,0 +1,235 @@
+gene_set_id: MSIGDB:IWANAGA_CARCINOGENESIS_BY_KRAS_PTEN_UP
+gene_set_name: IWANAGA_CARCINOGENESIS_BY_KRAS_PTEN_UP
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 192
+description: >-
+  Transcripts with higher abundance in whole lung from eight-week-old mice with both oncogenic Kras and
+  Pten inactivation, relative to the Kras-only, Pten-only and control groups. Following a differential-expression
+  screen against controls, the authors assigned these transcripts to cluster 1 by their genotype-dependent
+  expression pattern. The 257 probe sets in Supplementary Table S3 map to 192 distinct human genes in
+  MSigDB v2026.2.Hs.
+series: SERIES:IWANAGA_CARCINOGENESIS_BY_KRAS_PTEN
+series_role: higher_in_kras_pten_double_mutant_lung
+contexts:
+  - term:
+      id: UBERON:0002048
+      label: lung
+    context_type: anatomical_structure
+    role_note: Whole lungs were profiled at eight weeks, including the lesions and surrounding lung.
+  - term:
+      id: PR:000009442
+      label: GTPase KRas
+    context_type: genetic_perturbation
+    role_note: The double-mutant group carried the oncogenic Kras allele. The three comparison groups
+      included the Kras-only group.
+  - term:
+      id: PR:000028746
+      label: phosphatidylinositol 3,4,5-trisphosphate 3-phosphatase and dual-specificity protein phosphatase
+        PTEN
+    context_type: genetic_perturbation
+    role_note: The double-mutant group also had Pten inactivation in the bronchial epithelium. Pten-only
+      mice were one of the three comparison groups.
+associations:
+  - term:
+      id: GO:0008083
+      label: growth factor activity
+    aspect: molecular_function
+    category: core_process
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      HGF, PDGFC and NTF4 place growth-factor transcripts in the higher arm. The authors examined growth-factor
+      production in the setting of increased vascularity and inflammation. Whole-lung RNA does not identify
+      which cells produce these ligands or show that the corresponding receptors were activated.
+    evidence:
+      - reference: PMID:18281487
+        reference_title: Pten inactivation accelerates oncogenic K-ras-initiated tumorigenesis in a mouse
+          model of lung cancer.
+        supports: NEUTRAL
+        evidence_source: MODEL_ORGANISM
+        explanation: >-
+          Supplementary Table S3, cluster 1, contains the probes mapping to HGF (1458943_at), PDGFC (1419123_a_at),
+          NTF4 (1440353_at). Figure 6 places them in the double-mutant-specific expression pattern.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.1506401
+      p_adjust: 1.0
+      overlap: 3
+      query_size: 187
+      target_size: 139
+      overlap_genes: [HGF, NTF4, PDGFC]
+  - term:
+      id: GO:0030595
+      label: leukocyte chemotaxis
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      Two probes map to CCR1, the one member annotated to leukocyte chemotaxis in the benchmark. CCL15
+      and MIF also occur in this arm. The authors counted more neutrophils in double-mutant lesions than
+      in comparable Kras-only lesions. The tissue counts and RNA measurements do not establish a CCR1-dependent
+      migration mechanism.
+    evidence:
+      - reference: PMID:18281487
+        reference_title: Pten inactivation accelerates oncogenic K-ras-initiated tumorigenesis in a mouse
+          model of lung cancer.
+        supports: NEUTRAL
+        evidence_source: MODEL_ORGANISM
+        explanation: >-
+          Supplementary Table S3, cluster 1, contains the probes mapping to CCR1 (1419609_at, 1419610_at),
+          CCL15 (1417936_at), MIF (1416335_at). Figure 6 places them in the double-mutant-specific expression
+          pattern.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.7143147
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 187
+      target_size: 129
+      overlap_genes: [CCR1]
+published_analyses:
+  - reference: PMID:30577835
+    reference_title: 'GSAE: an autoencoder with embedded gene-set nodes for genomics functional characterization'
+    analysis_role: reanalysis
+    tool: GSAE
+    method: Gene-set autoencoder followed by a median split on the gene-set node value and a log-rank
+      test for survival in lung adenocarcinoma.
+    annotation_source: MSigDB C2 CGP
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6302374/#Tab7
+    membership_note: Table 7 names the set without reporting how many genes entered its node.
+    summary: Within the fourth-ranked survival-associated superset, the authors list a gene-set log-rank
+      P of 0.0249, gsScore of 0.090 and model weight of 0.088. The positive weight describes a connection
+      to the superset and does not give a hazard ratio.
+    reported_terms:
+      - reported_label: IWANAGA_CARCINOGENESIS_BY_KRAS_PTEN_UP
+        authors_stance: reported
+        p_value: 0.0249
+  - reference: PMID:32381579
+    reference_title: The clinical and biological characteristics of NUP98-KDM5A pediatric acute myeloid
+      leukemia
+    analysis_role: reanalysis
+    tool: GAGE v2.30.0
+    method: Enrichment among transcripts downregulated in pediatric acute myeloid leukemia with NUP98-NSD1.
+    annotation_source: MSigDB
+    data_url: https://haematologica.org/article/download/9743/72887#page=131
+    membership_note: Table 9 lists the number of tested genes in the set.size field.
+    summary: Table 9 gives statistic -0.320417719, nominal P 0.014276617 and q 0.041868614 for the NUP98-NSD1
+      comparison.
+    reported_terms:
+      - reported_label: IWANAGA_CARCINOGENESIS_BY_KRAS_PTEN_UP
+        authors_stance: reported
+        p_value: 0.014276617
+        p_adjust: 0.041868614
+    membership_size: 140
+    correction: Study-reported GAGE q-value
+  - reference: PMID:31432181
+    reference_title: Clinical significance and prospective molecular mechanism of C‑C motif chemokine
+      receptors in patients with early‑stage pancreatic ductal adenocarcinoma after pancreaticoduodenectomy.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: Comparison of early-stage pancreatic ductal adenocarcinoma samples grouped by median CCR5
+      expression.
+    annotation_source: MSigDB C2
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6775805.1/Supplementary_Data4.pdf#page=42
+    membership_note: The C2 worksheet gives the number of genes tested in these profiles.
+    summary: The CCR5-high table lists NES 0.984186, nominal P 0.4665392 and FDR 0.5560744.
+    reported_terms:
+      - reported_label: IWANAGA_CARCINOGENESIS_BY_KRAS_PTEN_UP
+        authors_stance: reported
+        p_value: 0.4665392
+        p_adjust: 0.5560744
+        significant: false
+    membership_size: 165
+    correction: GSEA FDR with nominal P < 0.05
+    significance_threshold: 0.25
+  - reference: PMID:31432181
+    reference_title: Clinical significance and prospective molecular mechanism of C‑C motif chemokine
+      receptors in patients with early‑stage pancreatic ductal adenocarcinoma after pancreaticoduodenectomy.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: Comparison of early-stage pancreatic ductal adenocarcinoma samples grouped by median CCR6
+      expression.
+    annotation_source: MSigDB C2
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6775805.1/Supplementary_Data6.pdf#page=41
+    membership_note: The C2 worksheet gives the number of genes tested in these profiles.
+    summary: The CCR6-high table lists NES 1.069172, nominal P 0.348337 and FDR 0.468912.
+    reported_terms:
+      - reported_label: IWANAGA_CARCINOGENESIS_BY_KRAS_PTEN_UP
+        authors_stance: reported
+        p_value: 0.348337
+        p_adjust: 0.468912
+        significant: false
+    membership_size: 165
+    correction: GSEA FDR with nominal P < 0.05
+    significance_threshold: 0.25
+  - reference: PMID:31432181
+    reference_title: Clinical significance and prospective molecular mechanism of C‑C motif chemokine
+      receptors in patients with early‑stage pancreatic ductal adenocarcinoma after pancreaticoduodenectomy.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: Comparison of early-stage pancreatic ductal adenocarcinoma samples grouped by median CCR9
+      expression.
+    annotation_source: MSigDB C2
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6775805.1/Supplementary_Data8.pdf#page=53
+    membership_note: The C2 worksheet gives the number of genes tested in these profiles.
+    summary: The CCR9-high table lists NES 0.800033, nominal P 0.763486 and FDR 0.787028.
+    reported_terms:
+      - reported_label: IWANAGA_CARCINOGENESIS_BY_KRAS_PTEN_UP
+        authors_stance: reported
+        p_value: 0.763486
+        p_adjust: 0.787028
+        significant: false
+    membership_size: 165
+    correction: GSEA FDR with nominal P < 0.05
+    significance_threshold: 0.25
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 188
+    membership_note: The worksheet reports 188 tested genes for this 192-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Up, tests the higher direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: IWANAGA_CARCINOGENESIS_BY_KRAS_PTEN_UP
+        authors_stance: reported
+        p_value: 0.8852
+        p_adjust: 1
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 188
+    membership_note: The worksheet reports 188 tested genes for this 192-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Dn, tests the lower direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: IWANAGA_CARCINOGENESIS_BY_KRAS_PTEN_UP
+        authors_stance: reported
+        p_value: 0.1148
+        p_adjust: 0.8448
