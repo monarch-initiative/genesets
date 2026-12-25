@@ -32,6 +32,24 @@ the common case and "testable" covers most curated annotation. An FBrf with no
 PMID (an unpublished personal communication, of which FlyBase holds many) is
 NOT testable, and is counted separately rather than silently treated as
 non-shared.
+
+The invocation that produced the figures quoted in the interpretations, so they can
+be re-derived. ``--closure`` and ``--labels`` come from an enrichment run's output
+directory in genesets-rs (prepare_go_eval.py with the fly GAF, GO releases/2026-07-26):
+
+    uv run python scripts/capture_fly_phenotype_sets.py \
+      --phenotypes genotype_phenotype_data_fb_2026_04.tsv.gz \
+      --allele-to-gene fbal_to_fbgn_fb_2026_04.tsv.gz \
+      --fbrf-to-pmid fbrf_pmid_pmcid_doi_fb_2026_04.tsv.gz \
+      --gaf fb.gaf.gz --closure <eval>/closure.tsv --labels <eval>/terms.tsv \
+      --measure "FBcv:0000355=GO:0048072,GO:0030123,GO:0007034,GO:0048757" \
+                "FBcv:0000356=GO:0048067,GO:0042417,GO:0007593" \
+                "FBcv:0000386=GO:0008340,GO:0008286,GO:0031519" \
+                "FBcv:0000385=GO:0008340,GO:0006979" \
+                "FBcv:0000370=GO:0007283,GO:0016007,GO:0007291,GO:0007140"
+
+Without ``--closure`` the script emits only the GMT, which is how the committed
+membership in model_organism_members.gmt is regenerated.
 """
 
 from __future__ import annotations
@@ -44,7 +62,7 @@ import random
 import statistics
 import sys
 
-# FBcv class -> (set name, the GO terms whose circularity the interpretations quote)
+# FBcv class -> (set name for the GMT row, the class's FlyBase label)
 PHENOTYPES = {
     "FBcv:0000355": ("FLY_ABNORMAL_EYE_COLOR", "abnormal eye color"),
     "FBcv:0000386": ("FLY_LONG_LIVED", "long lived"),
@@ -353,11 +371,6 @@ def main() -> int:
                          + ("p=n/a" if p != p else
                             ("p<0.001" if p < 0.001 else f"p={p:.3f}")))
             print(line, file=sys.stderr)
-            gene_codes = set()
-            for g in clo:
-                for t in codes.get(g, ()):
-                    if term in anc.get(t, ()):
-                        gene_codes |= codes[g][t]
             ev = collections.Counter()
             for g in clo:
                 seen = set()
