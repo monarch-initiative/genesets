@@ -6,11 +6,11 @@ taxon:
   id: NCBITaxon:9606
   label: Homo sapiens
 direction: DN
-n_genes: 49
+n_genes: 47
 description: >-
-  Transcripts reduced in human HEK293 cells following siRNA depletion of the nuclear poly(A)
-  polymerase Star-PAP relative to control siRNA. Supplementary Table 1 is the source of the
-  lower arm.
+  Polyadenylated RNAs less abundant in human HEK293 cells after Star-PAP (TUT1) siRNA treatment
+  than after control siRNA treatment. The separate kinase knockdown in GSE9361 was excluded from
+  this comparison.
 series: SERIES:MELLMAN_TUT1_TARGETS
 series_role: lower after Star-PAP knockdown
 associations:
@@ -19,23 +19,34 @@ associations:
     label: response to oxidative stress
   aspect: biological_process
   category: core_process
-  confidence: high
+  confidence: medium
   specificity: broadly_expressed
   seed_source: curator_added
   recovery_status: annotation_supported
   insight: mechanistic
   curator_note: >-
-    The lower arm contains seven genes annotated to oxidative stress response, including HMOX1,
-    CAT, NQO1 and PRDX1. The authors separately linked HMOX1 expression to Star-PAP-dependent
-    mRNA end formation. That mechanism should not be extrapolated to every lower transcript.
+    Seven of the 47 released genes carry oxidative-stress response annotations (APOE, BNIP3,
+    CAT, HMOX1, NQO1, PRDX1 and SCARA3). This is a core interpretation because the study
+    specifically linked the loss of HMOX1 RNA to Star-PAP-dependent end formation. Direct
+    processing was established for selected targets. The remaining carriers support the broader
+    interpretation through annotation and RNA abundance.
   evidence:
   - reference: PMID:18288197
     reference_title: A PtdIns4,5P2-regulated nuclear poly(A) polymerase controls expression of select mRNAs.
     evidence_source: IN_VITRO
     supports: SUPPORT
     explanation: >-
-      The authors identified haem oxygenase 1 as a Star-PAP-dependent RNA in their study of end
-      processing. The HMOX1 probe also decreases in the deposited knockdown comparison.
+      Mellman et al. found that Star-PAP and its associated nuclear kinase regulate end
+      formation of selected oxidative-stress response mRNAs, including the transcript encoding
+      haem oxygenase-1.
+  - reference: GEO:GSE9361
+    reference_title: Functional interaction between a PIP2 novel polyA polymerase and type 1 PIPKIalpha
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: >-
+      HMOX1 probe 203665_at had mean signal 179.6 after Star-PAP knockdown and 1,599.1 with
+      control siRNA. The probes for the other six named oxidative-stress response members also
+      had lower mean signals.
 - term:
     id: GO:0031124
     label: mRNA 3'-end processing
@@ -47,15 +58,15 @@ associations:
   recovery_status: annotation_supported
   insight: confirmatory
   curator_note: >-
-    CPSF6, NUDT21 and PCF11 carry mRNA end-processing annotations in the decreased arm. These
-    are processing factors whose own transcripts fell. The array cannot measure cleavage or
-    polyadenylation efficiency for their substrates.
+    CPSF6, NUDT21 and PCF11 are the three mRNA end-processing carriers among the 47 lower genes.
+    Several processing factors support a coordinated expression change in this arm. The RNA
+    measurements do not establish altered processing of their substrates.
   evidence:
-  - reference: PMID:18288197
-    reference_title: A PtdIns4,5P2-regulated nuclear poly(A) polymerase controls expression of select mRNAs.
-    evidence_source: IN_VITRO
-    supports: SUPPORT
+  - reference: GEO:GSE9361
+    reference_title: Functional interaction between a PIP2 novel polyA polymerase and type 1 PIPKIalpha
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
     explanation: >-
-      The three corresponding source probes all decrease in the Star-PAP versus control siRNA
-      comparison. The study connects Star-PAP activity to the processing of selected
-      transcripts.
+      The probes for CPSF6, NUDT21 and PCF11 each had lower mean signal in the three Star-PAP
+      siRNA samples than in the three control siRNA samples. Their GO annotations identify their
+      roles in RNA end processing.
