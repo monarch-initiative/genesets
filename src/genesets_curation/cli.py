@@ -10,6 +10,15 @@ from genesets_curation import manifest as manifest_mod
 from genesets_curation import report as report_mod
 from genesets_curation import validate as validate_mod
 
+OAK_CONFIG = Path("curation/conf/oak_config.yaml")
+
+
+def corpus_files() -> list[Path]:
+    """Every curated file that asserts ontology terms: all sub-corpora, and the study records."""
+    root = Path("curation")
+    return sorted([*root.glob("genesets/*.yaml"), *root.glob("*/genesets/*.yaml"), *root.glob("studies/*.yaml")])
+
+
 app = typer.Typer(no_args_is_help=True, add_completion=False, help="Curate GO interpretations of gene sets.")
 
 
@@ -45,13 +54,13 @@ def manifest(
 def validate(
     path: Path = typer.Argument(..., help="Interpretation YAML file to validate."),
     schema: Path = typer.Option(Path("curation/schema/genesets_interpretation.yaml"), "--schema"),
-    oak_config: Path = typer.Option(Path("curation/conf/oak_config.yaml"), "--oak-config"),
+    oak_config: Path = typer.Option(OAK_CONFIG, "--oak-config"),
     cache_dir: Path = typer.Option(Path("curation/references_cache"), "--cache-dir"),
     ref_config: Path = typer.Option(Path("curation/conf/reference_validator_config.yaml"), "--ref-config"),
     skip_references: bool = typer.Option(False, "--skip-references", help="Skip the reference-validator step."),
     offline: bool = typer.Option(
         False, "--offline",
-        help="Only the gates that need no download: schema, MSigDB set id, ranking, noise labels, warnings.",
+        help="Only the gates that need no download: schema, species, MSigDB set id, ranking, noise labels, warnings.",
     ),
     msigdb_index: Path = typer.Option(Path("curation/conf/msigdb_set_names.tsv.gz"), "--msigdb-index"),
 ) -> None:
@@ -73,7 +82,7 @@ def validate(
 def validate_studies_cmd(
     paths: list[Path] = typer.Argument(None, help="Study records (default: every curation/studies/*.yaml)."),
     curation_dir: Path = typer.Option(Path("curation"), "--curation-dir"),
-    offline: bool = typer.Option(False, "--offline", help="Skip term id+label and reference snippets."),
+    offline: bool = typer.Option(False, "--offline", help="Skip reference snippets, and ontology terms other than species."),
 ) -> None:
     """Validate study records (draft; see curation/studies/README.md)."""
     from genesets_curation import studies
@@ -141,10 +150,10 @@ def check_reference_cache(
 
 @app.command()
 def drift(
-    paths: list[Path] = typer.Argument(None, help="Interpretation YAMLs (default: every curation/genesets/*.yaml)."),
-    oak_config: Path = typer.Option(Path("curation/conf/oak_config.yaml"), "--oak-config"),
+    paths: list[Path] = typer.Argument(None, help="Curated YAMLs (default: every interpretation, plant and cGSA included, and every study record)."),
+    oak_config: Path = typer.Option(OAK_CONFIG, "--oak-config"),
     apply_fixes: bool = typer.Option(False, "--apply", help="Rewrite the changes the ontology declares (relabels, merges, single replaced_by)."),
-    remaps: list[str] = typer.Option(None, "--map", help="Curator decision OLD=NEW for a term the ontology gives no single replacement for (repeatable; implies --apply for it)."),
+    remaps: list[str] = typer.Option(None, "--map", help="Curator decision OLD=NEW for a term that can't be fixed automatically (repeatable; implies --apply for it). OLD=OLD confirms a rename."),
     note: str = typer.Option("", "--note", help="Free-text note recorded in the migration log for --map decisions."),
     log: Path = typer.Option(Path("curation/ontology_migrations.tsv"), "--log", help="Migration log (TSV) every applied change is appended to."),
 ) -> None:
@@ -154,7 +163,7 @@ def drift(
     """
     from genesets_curation import ontology_drift as od
 
-    files = list(paths or sorted(Path("curation/genesets").glob("*.yaml")))
+    files = list(paths or corpus_files())
     prefixes = {tid.split(":", 1)[0] for f in files for tid, _ in od.asserted_terms(f)}
     views = od.load_views(oak_config, prefixes)
     for prefix, view in views.items():
@@ -174,7 +183,11 @@ def drift(
     to_apply, remaining = [], []
     for d in drifts:
         if d.term_id in decisions:
-            to_apply.append(od.remap(d, decisions[d.term_id], views[d.term_id.split(":", 1)[0]]))
+            new_id = decisions[d.term_id]
+            view = views.get(new_id.split(":", 1)[0])
+            if view is None:
+                raise typer.BadParameter(f"no ontology to check {new_id} against; see {oak_config}")
+            to_apply.append(od.remap(d, new_id, view))
         elif apply_fixes and d.auto_fixable:
             to_apply.append(d)
         else:
@@ -187,6 +200,8 @@ def drift(
         typer.echo(f"{tag} {Path(d.file).name}: {d.describe()}")
         if d.reason:
             typer.echo(f"          reason: {d.reason}")
+        if d.kind in od.MANUAL_FIX:
+            typer.echo(f"          fix: {od.MANUAL_FIX[d.kind]}")
         if d.tracker:
             typer.echo(f"          tracker: {d.tracker}")
     if remaining:
@@ -195,6 +210,43 @@ def drift(
                    f"{len(remaining) - auto} need a curator --map OLD=NEW)")
         raise typer.Exit(1)
     typer.echo("no unresolved ontology drift")
+
+
+@app.command("check-terms")
+def check_terms(
+    paths: list[Path] = typer.Argument(None, help="Curated YAMLs (default: the whole corpus)."),
+    oak_config: Path = typer.Option(OAK_CONFIG, "--oak-config"),
+) -> None:
+    """Run only `validate`'s ontology term check, on many files at once.
+
+    Fails on any id or label that is wrong; a plain rename is a warning. Unlike
+    `drift`, it never changes a file.
+    """
+    files = list(paths or corpus_files())
+    problems = validate_mod.term_problems(files, oak_config)
+    for path, (errors, warnings) in problems.items():
+        for warning in warnings:
+            typer.echo(f"WARNING {path}: {warning}")
+        for error in errors:
+            typer.echo(f"ERROR {path}: {error}")
+    failed = sum(bool(errors) for errors, _ in problems.values())
+    typer.echo(f"{len(files) - failed} of {len(files)} file(s) have only valid ontology terms")
+    raise typer.Exit(1 if failed else 0)
+
+
+@app.command("add-taxon")
+def add_taxon(
+    ids: list[str] = typer.Argument(..., help="NCBITaxon ids, e.g. NCBITaxon:9606."),
+    table: Path = typer.Option(Path("curation/conf/taxa.tsv"), "--table"),
+) -> None:
+    """Add species to the table `taxon` is checked against, with the names NCBI gives them."""
+    from genesets_curation import ontology_drift as od
+
+    rows = dict(line.split("\t") for line in table.read_text().splitlines()) if table.exists() else {}
+    rows |= od.fetch_taxa(ids)
+    ordered = sorted(rows.items(), key=lambda row: int(row[0].split(":")[1]))
+    table.write_text("".join(f"{curie}\t{name}\n" for curie, name in ordered))
+    typer.echo(f"wrote {table} ({len(rows)} species)")
 
 
 @app.command()

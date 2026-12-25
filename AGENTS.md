@@ -48,14 +48,14 @@ categories, and the findings. Don't duplicate — extend.
 
 - **Ground in the real membership.** Curate a set from its actual gene list, not
   the cell type's textbook markers. This is what makes `recovery_status` honest.
-- **OLS-verify every ontology id+label and reject obsolete terms.** The validator's
-  4th gate (ontology drift) checks every term for obsolescence, merges and
-  relabels; the `sqlite:obo` builds retain labels for obsolete classes, so
-  id+label validation alone is not enough.
+- **OLS-verify every ontology id+label and reject obsolete terms.** Validation and
+  CI fail any term whose id is not live, or whose label is not the ontology's own
+  label for that id. A mismatch usually means the wrong id: find the right one,
+  and never edit the label to match the id.
 - **GO changes are maintenance, not emergencies.** After a GO release, run
   `just curate-drift`, then `just curate-migrate` for what GO declares
-  (relabels, merges, single `replaced_by`). Obsoletions without a single
-  replacement need a curator `--map OLD=NEW` decision grounded in the members'
+  (plain renames, merges, single `replaced_by`). Label mismatches, and obsoletions
+  without a single replacement, need a curator `--map OLD=NEW` decision grounded in the members'
   annotations. Every change is logged to `curation/ontology_migrations.tsv`.
   Never hand-edit ids to silence the gate.
 - **Evidence snippets are verbatim or absent.** The reference-validator
@@ -135,8 +135,9 @@ see `evals/model_organism_benchmark/README.md` there. Never put them in a `goa_h
   `monarch-initiative/genesets`** (this repo), not to the new
   `monarch-initiative/genesets-rs`; pushes to it print a "repository moved"
   notice but succeed, and PRs land here.
-- CI (`.github/workflows/curation.yml`) validates only the YAMLs a PR changes,
-  with the offline gates. Run the full `genesets-curate validate` locally:
-  term id+label, ontology drift and reference snippets need downloads.
+- CI (`.github/workflows/curation.yml`) validates only the YAMLs a PR changes:
+  the offline gates, and the ontology term gate in a job of its own, which
+  downloads the ontologies the changed files use. Run the full
+  `genesets-curate validate` locally before a PR.
 - The Descartes fetal atlas (`DESCARTES_FETAL_*` sets) is **PMID:33184181**, not
   `32848094` (a Dravet-syndrome paper) — a citation that's easy to get wrong.

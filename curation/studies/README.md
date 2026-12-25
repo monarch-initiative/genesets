@@ -65,11 +65,12 @@ or cite it.
 
 ```bash
 just curate-validate-studies              # schema, cross-references, term labels, quotes
-just curate-validate-studies --offline    # schema and cross-references only (what CI runs)
+just curate-validate-studies --offline    # schema, cross-references and species only
 uv run python scripts/recheck_studies.py  # reprint every figure the rechecks quote
 ```
 
-CI also checks the quotes against the committed reference cache.
+CI runs the offline checks on every record, the term labels on changed records,
+and the quotes against the committed reference cache.
 
 ## Relation to `published_analyses` and PR #1769
 

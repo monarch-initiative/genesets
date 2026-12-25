@@ -9,7 +9,7 @@ LinkML schema at `curation/schema/genesets_interpretation.yaml` and is validated
 with:
 
 - LinkML structural validation;
-- `linkml-term-validator` for ontology IDs and labels;
+- `genesets-curate` for ontology terms: every ID live, every label the ontology's own;
 - `linkml-reference-validator` for cited literature snippets.
 
 ## What A Curated File Contains

@@ -14,7 +14,7 @@ from pathlib import Path
 
 import yaml
 
-from genesets_curation import msigdb_index, ontology_drift, validate
+from genesets_curation import msigdb_index, validate
 
 TARGET_CLASS = "Study"
 SET_ID_LINE = re.compile(r"^gene_set_id:\s*(\S+)", re.MULTILINE)
@@ -110,42 +110,6 @@ def study_errors(study: dict, path: Path, known_sets: Collection[str]) -> list[s
     return errors
 
 
-def asserted_terms(node: object) -> Iterator[tuple[str, str]]:
-    """Every ontology term (id, label) in a record, at any depth.
-
-    Groups and claims have an `id` too; only a CURIE beside a label is a term.
-
-    >>> list(asserted_terms({"id": "cup", "label": "Cup cells", "terms": [{"id": "GO:1", "label": "a"}]}))
-    [('GO:1', 'a')]
-    """
-    if isinstance(node, dict):
-        if "label" in node and ":" in str(node.get("id", "")):
-            yield node["id"], node["label"]
-        for value in node.values():
-            yield from asserted_terms(value)
-    elif isinstance(node, list):
-        for item in node:
-            yield from asserted_terms(item)
-
-
-def term_errors(study: dict, views: dict[str, ontology_drift.OntologyView]) -> list[str]:
-    """Terms whose id is unknown, obsolete or merged, or whose label is not the ontology's.
-
-    >>> view = ontology_drift.FakeView({"GO:1": "angiogenesis"})
-    >>> term_errors({"terms": [{"id": "GO:1", "label": "cell migration"}]}, {"GO": view})
-    ["GO:1 'cell migration': label_changed -> GO:1 'angiogenesis'"]
-    >>> term_errors({"terms": [{"id": "GO:1", "label": "angiogenesis"}]}, {"GO": view})
-    []
-    """
-    errors = []
-    for term_id, label in dict.fromkeys(asserted_terms(study)):
-        view = views.get(term_id.split(":", 1)[0])
-        drift = ontology_drift.classify(term_id, label, view) if view else None
-        if drift:
-            errors.append(drift.describe())
-    return errors
-
-
 def known_gene_sets(curation_dir: Path) -> set[str]:
     """Ids a gene list may name: every indexed MSigDB set, and every set curated here."""
     index = msigdb_index.read_index(Path(curation_dir) / "conf" / "msigdb_set_names.tsv.gz")
@@ -158,37 +122,30 @@ def known_gene_sets(curation_dir: Path) -> set[str]:
 def validate_studies(paths: list[Path], curation_dir: Path, *, offline: bool = False) -> int:
     """Run every check on each record; return the number of records that fail.
 
-    ``offline`` skips term id+label and reference snippets, which may download.
+    ``offline`` skips reference snippets and every ontology term but the species.
     """
     known = known_gene_sets(curation_dir)
-    oak_config = curation_dir / "conf" / "oak_config.yaml"
-    views: dict[str, ontology_drift.OntologyView] = {}
+    problems = validate.term_problems(paths, curation_dir / "conf" / "oak_config.yaml", offline=offline)
     failed = 0
     for path in paths:
         print(f"== {path} ==")
         commands = validate.build_commands(
             path,
             schema=curation_dir / "schema" / "study.yaml",
-            oak_config=oak_config,
             cache_dir=curation_dir / "references_cache",
             ref_config=curation_dir / "conf" / "reference_validator_config.yaml",
             skip_references=False,
             offline=offline,
             target_class=TARGET_CLASS,
         )
-        # linkml-term-validator compares labels only for slots with `bindings`,
-        # which these schemas don't declare; term_errors does that check instead.
-        commands = [command for command in commands if command[0] != "linkml-term-validator"]
         # A record that breaks the schema may lack the fields the other checks read.
         if any(validate.run(command) for command in commands):
             failed += 1
             continue
-        study = yaml.safe_load(path.read_text())
-        errors = study_errors(study, path, known)
-        if not offline:
-            prefixes = {term_id.split(":", 1)[0] for term_id, _ in asserted_terms(study)}
-            views |= ontology_drift.load_views(oak_config, prefixes - set(views))
-            errors += term_errors(study, views)
+        errors, warnings = problems[Path(path)]
+        errors = errors + study_errors(yaml.safe_load(path.read_text()), path, known)
+        for warning in warnings:
+            print(f"  WARNING: {warning}")
         for error in errors:
             print(f"  ERROR: {error}")
         failed += bool(errors)

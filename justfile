@@ -73,7 +73,7 @@ curate-validate-references-offline *files:
       exit 1
     fi
 
-# Offline gates (schema, MSigDB set id, ranking, noise labels, warnings) on the interpretation YAMLs changed since base; what CI runs.
+# Offline gates (schema, species, MSigDB set id, ranking, noise labels, warnings) on the interpretation YAMLs changed since base; what CI runs.
 curate-validate-changed base="origin/main":
     #!/usr/bin/env bash
     set -euo pipefail
@@ -99,13 +99,30 @@ curate-validate-changed base="origin/main":
     fi
     echo "validated ${#files[@]} changed file(s) offline"
 
-# Validate the study records in curation/studies (draft). --offline skips term labels and reference snippets.
+# Validate the study records in curation/studies (draft). --offline skips reference snippets, and term labels other than species.
 curate-validate-studies *args:
     {{gc}} validate-studies {{args}}
 
 # Print the warn-only curation checks (enrichment-only seeds, lone series, note symbols) across the corpus.
 curate-warnings:
     {{gc}} warnings
+
+# Check every ontology id and label, on the files given or the whole corpus.
+curate-check-terms *files:
+    {{gc}} check-terms {{files}}
+
+# The same check on the curated files changed since base; what CI runs.
+curate-check-terms-changed base="origin/main":
+    #!/usr/bin/env bash
+    set -euo pipefail
+    mapfile -t files < <(git diff --name-only --diff-filter=AMR "{{base}}...HEAD" -- \
+      'curation/genesets/*.yaml' 'curation/*/genesets/*.yaml' 'curation/studies/*.yaml')
+    if (( ${#files[@]} == 0 )); then echo "no changed curated YAML"; exit 0; fi
+    {{gc}} check-terms "${files[@]}"
+
+# Add species (e.g. NCBITaxon:9606) to the table `taxon` is checked against, with NCBI's names.
+curate-add-taxon +ids:
+    {{gc}} add-taxon {{ids}}
 
 # Report ontology drift (obsolete / merged / relabelled terms) across the corpus against the current ontologies.
 curate-drift:

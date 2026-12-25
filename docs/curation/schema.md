@@ -32,8 +32,9 @@ single curated interpretation of a non-GO gene set.
 Validation has three layers:
 
 - LinkML structural validation checks required fields and enum values.
-- `linkml-term-validator` checks ontology IDs and labels for GO, CL, UBERON,
-  MONDO, CHEBI, PR, HP, NCBITaxon, EFO, and related prefixes.
+- `genesets-curate validate` checks that every ontology ID is live and every label
+  is the ontology's own, for the prefixes in `curation/conf/oak_config.yaml` and
+  for species.
 - `linkml-reference-validator` checks cited evidence snippets against
   referenced literature when snippets are provided.
 

@@ -149,10 +149,11 @@ many there are, give every noise term an `artifact_cause`, and add a
   Use the OLS MCP (`mcp__claude_ai_OLS__search` / `fetch`). Confirm the id resolves
   to the *exact* label and is **not obsolete**. Never invent ids; if unsure, search
   by label and use the returned id.
-- **Reject obsolete terms.** The validator's 4th gate (ontology drift) fails on
-  obsolete, merged or unknown ids. The `sqlite:obo` builds retain labels for
-  obsolete classes, so an obsolete id paired with its old label passes id+label
-  validation but fails here. When GO changes under existing files, don't
+- **The validator fails any wrong term.** An id that is obsolete, merged or
+  unknown fails, and so does a label that is not the ontology's own for that id.
+  On `label_mismatch`, look up the label you meant and use its id; never edit the
+  label to match the id. A new species needs `just curate-add-taxon NCBITaxon:<id>`,
+  committed with the set. When GO changes under existing files, don't
   hand-edit: `just curate-drift` reports and `just curate-migrate` applies what GO
   declares. For an obsoletion with no single replacement, pick the replacement
   from the members' actual annotations and record it with
@@ -198,8 +199,9 @@ contrasting GO interpretations — e.g. `SERIES:PANCREATIC_ISLET` alpha/beta/del
 ## Validate
 
 ```bash
-# 5 gates: linkml structural, term id+label, reference snippet, obsolescence,
-# ranking (file, checksum, leading edges, directions; ranked entries only)
+# 5 gates: linkml structural, reference snippets, ontology terms (id live, label
+# exact), MSigDB set id, ranking (file, checksum, leading edges, directions;
+# ranked entries only)
 uv run genesets-curate validate curation/genesets/<SET>.yaml   # exit 0 = pass
 ```
 Iterate until exit 0. Validate the whole corpus before a PR with `just curate-validate`.

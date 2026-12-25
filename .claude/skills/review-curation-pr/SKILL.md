@@ -64,14 +64,15 @@ and, where it says so, the set's membership.
 Also check:
 
 8. **Ontology ids current.** Every GO/CL/UBERON/MONDO id resolves to its exact
-   label and is not obsolete or merged (🔴). The validator's drift gate checks
-   this; if you cannot run it, check the ids you know and say which you did not.
+   label and is not obsolete or merged (🔴). The `terms` CI job checks this. It
+   can't tell that a valid term is the wrong one for the note beside it, so
+   check that the two agree.
 9. **No manifest edits** (🟡). `curation/genesets/manifest.tsv` is derived from
    the YAML (`just curate-manifest`) and gitignored; a diff that adds it back
    should drop it.
 10. **Snippets verbatim or absent** (🔴). Every `snippet` has a `reference`, and
     is the paper's exact text. No snippet is better than a paraphrase.
-    CI checks only the offline gates, not snippets, so confirm the PR
+    The `curation` CI jobs don't check snippets, so confirm the PR
     description reports a passing full `genesets-curate validate` (🟡 if absent).
 11. **Gold not refit** (🟡). `category` is the biology; `recovery_status` comes
     from the membership and GOA, not from a tool's output. Notes that justify a
