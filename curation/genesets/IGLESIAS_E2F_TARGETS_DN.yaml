@@ -1,0 +1,148 @@
+gene_set_id: MSIGDB:IGLESIAS_E2F_TARGETS_DN
+gene_set_name: IGLESIAS_E2F_TARGETS_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 13
+description: >-
+  Genes with lower RNA abundance in whole pancreas from 15-day-old mice lacking E2F1 and E2F2 compared
+  with age-matched wild-type mice. The investigators combined RNA from six animals per genotype into two
+  pools of three. The signed supplemental lists use an average change of at least twofold. MSigDB maps
+  17 mouse source accessions to 13 distinct human genes. The published lower-expression table lists V00835 for mouse
+  Mt1. MSigDB uses J00605 for the same mouse gene and maps it to human MT1F.
+series: SERIES:IGLESIAS_E2F_TARGETS
+series_role: lower_in_double_mutant_pancreas
+contexts:
+  - term:
+      id: UBERON:0001264
+      label: pancreas
+    context_type: anatomical_structure
+    role_note: RNA was isolated from whole pancreas of 15-day-old double-mutant mice and wild-type controls.
+      The release maps the original mouse accessions to human genes.
+associations:
+  - term:
+      id: GO:0007586
+      label: digestion
+    aspect: biological_process
+    category: core_process
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      Only CEL has a human GO annotation that propagates to digestion in this arm. PRSS2 is also
+      present, and its lower expression supports reduced exocrine function even though its annotations
+      do not reach this term in the benchmark release. Two mouse Reg-family entries map to REG3A.
+      Changes in cell composition may contribute to the tissue-level RNA signal.
+    evidence:
+      - reference: PMID:15146237
+        reference_title: Diabetes and exocrine pancreatic insufficiency in E2F1/E2F2 double-mutant mice.
+        supports: NEUTRAL
+        evidence_source: MODEL_ORGANISM
+        explanation: >-
+          The lower table lists carboxyl ester lipase at 2.6-fold lower expression and trypsin 2 at 2.5-fold
+          lower. The study identifies exocrine insufficiency as an outcome. Serum amylase was reduced
+          in older mice, outside the age of the array cohort.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.06369699
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 13
+      target_size: 98
+      overlap_genes: [CEL]
+  - term:
+      id: GO:0004252
+      label: serine-type endopeptidase activity
+    aspect: molecular_function
+    category: marker_driven_plausible
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      PRSS2 is the one annotated member. Its lower expression supports loss of a digestive protease transcript.
+      The experiment did not measure conversion of trypsinogen to active trypsin.
+    evidence:
+      - reference: PMID:15146237
+        reference_title: Diabetes and exocrine pancreatic insufficiency in E2F1/E2F2 double-mutant mice.
+        supports: NEUTRAL
+        evidence_source: MODEL_ORGANISM
+        explanation: >-
+          The reduced-expression table places mouse Try2 (accession X04574, mapped to PRSS2) under pancreatic
+          function and reports a 2.5-fold decrease.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.1134944
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 13
+      target_size: 179
+      overlap_genes: [PRSS2]
+published_analyses:
+  - reference: PMID:31432181
+    reference_title: Clinical significance and prospective molecular mechanism of C‑C motif chemokine
+      receptors in patients with early‑stage pancreatic ductal adenocarcinoma after pancreaticoduodenectomy.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: Expression stratified at the median for CCR5 in early-stage pancreatic ductal adenocarcinoma
+      after pancreaticoduodenectomy.
+    annotation_source: MSigDB C2
+    membership_size: 16
+    membership_note: >-
+      Supplementary Data 4 reports 16 tested genes for the CCR5 comparison. The C2 tables for
+      CCR6 and CCR9 (Supplementary Data 6 and 8) list only the UP signature.
+    correction: Reported GSEA FDR q-value
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6775805.1/Supplementary_Data4.pdf#page=54
+    summary: The signature had NES 0.506957 toward high CCR5 expression. The result missed the study thresholds
+      for nominal P and FDR.
+    reported_terms:
+      - reported_label: IGLESIAS_E2F_TARGETS_DN
+        p_value: 0.9400387
+        p_adjust: 0.9699735
+        significant: false
+        authors_stance: reported
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 14
+    membership_note: The worksheet reports 14 tested genes for this 13-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Up, tests the higher direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: IGLESIAS_E2F_TARGETS_DN
+        authors_stance: reported
+        p_value: 0.88956
+        p_adjust: 1
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 14
+    membership_note: The worksheet reports 14 tested genes for this 13-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Dn, tests the lower direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: IGLESIAS_E2F_TARGETS_DN
+        authors_stance: reported
+        p_value: 0.11044
+        p_adjust: 0.82833
