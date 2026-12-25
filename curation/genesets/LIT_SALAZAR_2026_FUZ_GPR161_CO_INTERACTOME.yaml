@@ -1,0 +1,232 @@
+gene_set_id: LIT:SALAZAR_2026_FUZ_GPR161_CO_INTERACTOME
+gene_set_name: SALAZAR_2026_FUZ_GPR161_CO_INTERACTOME
+collection: LIT:AFFINITY_INTERACTOME
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: NA
+n_genes: 159
+description: >-
+  Proteins that co-purified with both GFP-tagged FUZ and GFP-tagged
+  GPR161 overexpressed by lentivirus in HEK293 cells, from Salazar et al.
+  (Proteomics 2026, PMID:42400918,
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC13721140/). The driving
+  hypothesis comes from the authors' earlier work: the planar cell
+  polarity effector FUZ and the ciliary G protein coupled receptor GPR161
+  interact biochemically and genetically in sonic hedgehog signaling during
+  spinal neural tube closure, and the shared interactome should show how.
+  MEMBERSHIP: the Both GPR161 and FUZ sheet of the supporting information
+  workbook, 159 proteins at SAINTexpress FDR 0.05 or better with at least
+  one unique peptide for each bait, matching the 159 in the paper. Current
+  HGNC symbols (ECM29 is ECPAS, ILVBL is HACL2).
+  DESIGN AND BACKGROUND: the shared set is the intersection of two
+  overexpressed-bait interactomes, which by construction keeps the
+  proteins least specific to either bait. Controls were GFP alone and
+  beads alone; a soluble cytosolic GFP does not control for the quality
+  control machinery that handles an overexpressed membrane protein, and
+  GPR161 is a multipass receptor. The authors ran topGO against the whole
+  genome annotation and chose not to correct for multiple testing, using
+  an unadjusted p below 1e-3 instead.
+  INTERPRETATION: the result is the textbook signature of overexpressed
+  membrane-protein turnover. Thirty-four of the 36 proteasome complex
+  proteins in GOA detected with either bait are in the shared set (31
+  core and regulatory subunits with ADRM1, PSME4 and VCP), with the HRD1
+  and gp78 ERAD ligases and their partners (SYVN1, SEL1L, AMFR, AUP1, UBAC2, FAF2,
+  HM13, ERLIN2), the VCP, UFD1 and NPLOC4 extraction complex, the BAG6,
+  GET4 and UBL4A complex that handles mislocalized membrane proteins,
+  calnexin, the UGGT folding sensors and many J-domain chaperones. This is
+  strongly enriched even against the 864 proteins pulled down by either
+  bait, so a background-aware tool will report it too; what it measures is
+  the cell degrading the baits. Cilium is not enriched (7 carriers, two of
+  them proteasome subunits), hedgehog signaling has no carriers at all,
+  and the one candidate validated by co-IP, FKBP8, is itself an ER and
+  mitochondrial chaperone.
+contexts:
+- term:
+    id: PR:000007708
+    label: protein fuzzy
+  context_type: experimental_condition
+  role_note: First bait, FUZ-GFP overexpressed by lentivirus and pulled down with a GFP nanobody.
+- term:
+    id: PR:000001517
+    label: G-protein coupled receptor 161
+  context_type: experimental_condition
+  role_note: Second bait, GPR161-GFP overexpressed the same way; the set is the intersection of the two.
+- term:
+    id: MONDO:0008449
+    label: spina bifida
+  context_type: disease
+  role_note: The authors' motivating phenotype; FUZ and GPR161 variants are linked to neural tube defects.
+associations:
+- term:
+    id: GO:0000502
+    label: proteasome complex
+  seed_source: enrichment_recovered
+  aspect: cellular_component
+  category: nonspecific
+  confidence: high
+  specificity: ubiquitous
+  recovery_status: annotation_supported
+  artifact_cause: screen_or_assay_artifact
+  curator_note: >-
+    The authors' top cellular component result. Thirty-four carriers in
+    current human GOA: the 7 alpha and 7 beta core subunits, all 6 ATPases,
+    PSMD1, PSMD2, PSMD3, PSMD4, PSMD6, PSMD7, PSMD8, PSMD11, PSMD12,
+    PSMD13, PSMD14, ADRM1, PSME4 and VCP. About 76-fold over the genome
+    (p about 1e-58) and 5-fold over the union of both baits' interactors
+    (34 of the 36 carriers detected with either bait). Recruitment of the
+    whole proteasome by two unrelated overexpressed baits points to
+    degradation of the baits, not to a shared signaling function.
+  evidence:
+  - reference: PMID:42400918
+    reference_title: Identification of Novel Interacting Proteins of FUZ and GPR161.
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    snippet: revealed significant enrichment in proteasomal catabolic processes and intracellular trafficking pathways
+    explanation: The authors' abstract result for this set.
+  - reference: PMID:42400918
+    reference_title: Identification of Novel Interacting Proteins of FUZ and GPR161.
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    snippet: were involved in functional processes relevant to protein degradation
+    explanation: All three ontologies give degradation terms at the top.
+- term:
+    id: GO:0036503
+    label: ERAD pathway
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: nonspecific
+  confidence: high
+  specificity: ubiquitous
+  recovery_status: annotation_supported
+  artifact_cause: screen_or_assay_artifact
+  curator_note: >-
+    The authors' STRING ERAD node. Twenty-three carriers: AMFR, AUP1,
+    BAG6, CANX, CLGN, DNAJB12, ECPAS, ERLIN2, FAF2, GET4, HM13, NPLOC4,
+    PSMC6, SEL1L, SGTA, STUB1, SYVN1, UBAC2, UBQLN1, UBQLN2, UFD1, USP19
+    and VCP. About 30-fold over the genome and 2.5-fold over the union of
+    both baits' interactors (p about 5e-6). ER-associated degradation of
+    an overexpressed multipass receptor is expected; nothing in the design
+    separates it from a physiological role.
+  evidence:
+  - reference: PMID:42400918
+    reference_title: Identification of Novel Interacting Proteins of FUZ and GPR161.
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    snippet: Two large nodes within this connectome included the proteasome complex
+    explanation: The proteasome and ERAD nodes of the authors' network.
+- term:
+    id: GO:0071818
+    label: BAT3 complex
+  seed_source: curator_added
+  aspect: cellular_component
+  category: nonspecific
+  confidence: high
+  specificity: ubiquitous
+  recovery_status: annotation_supported
+  artifact_cause: screen_or_assay_artifact
+  curator_note: >-
+    Not named by the authors. All three subunits (BAG6, GET4, UBL4A), with
+    their partner SGTA also a member. This complex captures membrane
+    proteins that fail to insert and hands them to the proteasome; it is
+    one of the clearest markers of overexpressed membrane-protein quality
+    control in a pulldown.
+- term:
+    id: GO:0006457
+    label: protein folding
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: nonspecific
+  confidence: high
+  specificity: ubiquitous
+  recovery_status: annotation_supported
+  artifact_cause: housekeeping_contamination
+  curator_note: >-
+    The authors' chaperone binding results. Twenty carriers, among them
+    CANX, CLGN, UGGT1, SDF2, SDF2L1, MOGS, the J-domain proteins DNAJA2,
+    DNAJA3, DNAJB1, DNAJB2, DNAJB4, DNAJB6, DNAJB11, DNAJB12 and DNAJC7,
+    and FKBP8. About 11-fold over the genome and 2.9-fold over the union of
+    both baits' interactors.
+- term:
+    id: GO:0005929
+    label: cilium
+  seed_source: curator_added
+  aspect: cellular_component
+  category: core_component
+  confidence: low
+  specificity: cell_type_specific
+  recovery_status: membership_gap
+  curator_note: >-
+    The compartment the hypothesis is about, and the place both baits
+    work. Seven carriers (ATXN10, EXOC4, PFKM, PRKAR1A, PRKAR1B, PSMA6,
+    PSMB4), not enriched over the genome (0.96-fold) or over the union of
+    both baits' interactors (p about 0.34); two of the seven are proteasome
+    subunits. The authors' own list of 18 ciliary trafficking proteins was
+    assembled by hand from protein descriptions, not recovered by
+    enrichment. Recorded as the expected biology that the experiment did
+    not capture.
+  evidence:
+  - reference: PMID:42400918
+    reference_title: Identification of Novel Interacting Proteins of FUZ and GPR161.
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    snippet: We identified 18 proteins related to ciliary trafficking, including ARL1, ARL6IP5, BAG6, DNAJB6, EXOC4, FKBP8, IGF2R, KIFC2, KTN1, NUP210, NUP93, PEX1, PRKAR1A, PRKAR1B, PSMD2, RAB14, UGGT1, and VCP, of 32 proteins categorized to trafficking proteins
+    explanation: >-
+      The authors' ciliary list was picked by hand from the trafficking
+      proteins, not recovered by enrichment, and includes quality control
+      proteins (BAG6, PSMD2, UGGT1, VCP) that the GO cilium term does not
+      carry.
+- term:
+    id: GO:0007224
+    label: smoothened signaling pathway
+  seed_source: curator_added
+  aspect: biological_process
+  category: core_process
+  confidence: low
+  specificity: lineage_shared
+  recovery_status: membership_gap
+  curator_note: >-
+    The pathway the study set out to explain. No member carries the term
+    in current human GOA; PRKAR1A and PRKAR1B, known GPR161 partners that
+    tune protein kinase A in hedgehog signaling, are the closest. A tool
+    cannot report it, and the shared interactome does not support it.
+published_analyses:
+- reference: PMID:42400918
+  reference_title: Identification of Novel Interacting Proteins of FUZ and GPR161.
+  analysis_role: original
+  tool: topGO (classic algorithm, Fisher exact test) and STRING
+  method: >-
+    Gene ontology enrichment of the shared, FUZ-only and GPR161-only lists
+    against the org.Hs.eg.db genome annotation, for BP, CC and MF.
+  annotation_source: GO via org.Hs.eg.db
+  membership_size: 159
+  membership_note: Same 159 proteins as this file.
+  correction: none
+  significant_unit: GO terms with unadjusted p below 1e-3
+  data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13721140/
+  summary: >-
+    Figure 2B to 2D. Top terms are proteasomal protein catabolic process,
+    proteasome complex and its subcomplexes, threonine-type endopeptidase
+    activity and chaperone binding. The authors argue that overlapping GO
+    terms are not independent and so apply no multiple testing correction;
+    no background of detected proteins was used.
+  snippet: multiple hypothesis testing correction was not applied
+  reported_terms:
+  - reported_label: proteasome complex
+    term:
+      id: GO:0000502
+      label: proteasome complex
+    significant: true
+    authors_stance: highlighted
+  - reported_label: proteasomal protein catabolic process
+    term:
+      id: GO:0010498
+      label: proteasomal protein catabolic process
+    significant: true
+    authors_stance: highlighted
+  - reported_label: chaperone binding
+    term:
+      id: GO:0051087
+      label: protein-folding chaperone binding
+    significant: true
+    authors_stance: reported
