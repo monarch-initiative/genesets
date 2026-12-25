@@ -1,0 +1,204 @@
+gene_set_id: MSIGDB:HUTTMANN_B_CLL_POOR_SURVIVAL_DN
+gene_set_name: HUTTMANN_B_CLL_POOR_SURVIVAL_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 58
+description: >-
+  Transcripts lower in immunomagnetically purified peripheral-blood B-CLL cells from eight untreated ZAP-70-positive,
+  CD38-positive cases relative to eight double-negative cases. The groups were defined by marker expression.
+  Table 3S supplies 81 microarray probe sets mapping to 58 released genes. Every source probe has the
+  named direction when group means are compared on the deposited MAS 5.0 scale in GSE4392.
+series: SERIES:HUTTMANN_B_CLL_POOR_SURVIVAL
+series_role: lower_in_ZAP70_CD38_double_positive_CLL
+contexts:
+  - term:
+      id: MONDO:0004948
+      label: B-cell chronic lymphocytic leukemia
+    context_type: disease
+    role_note: The array cohort comprised previously untreated B-CLL cases.
+  - term:
+      id: CL:0000236
+      label: B cell
+    context_type: cell_type
+    role_note: The profiled cells were immunomagnetically purified from peripheral blood.
+associations:
+  - term:
+      id: GO:0050864
+      label: regulation of B cell activation
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      BANK1 and MEF2C identify a regulatory component among the lower transcripts. Their lower RNA does
+      not determine net activation in these B-CLL cells.
+    evidence:
+      - reference: PMID:16932341
+        reference_title: Gene expression signatures separate B-cell chronic lymphocytic leukaemia prognostic
+          subgroups defined by ZAP-70 and CD38 expression status.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          BANK1 probe 219667_s_at and MEF2C probe 209199_s_at have double-positive to double-negative
+          mean signal ratios of 0.40 and 0.45 in GSE4392.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.03814423
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 57
+      target_size: 105
+      overlap_genes: [BANK1, MEF2C]
+  - term:
+      id: GO:0030183
+      label: B cell differentiation
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      ADAM10 and TPD52 carry the B cell differentiation annotation. Their presence is consistent
+      with the B-cell lineage of both cohorts. The expression difference does not establish a
+      transition between developmental states.
+    evidence:
+      - reference: PMID:16932341
+        reference_title: Gene expression signatures separate B-cell chronic lymphocytic leukaemia prognostic
+          subgroups defined by ZAP-70 and CD38 expression status.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          In the deposited GSE4392 profiles, the double-positive to double-negative mean ratio was
+          0.49 for ADAM10 (214895_s_at) and 0.33 for TPD52 (201688_s_at).
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.03055885
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 57
+      target_size: 93
+      overlap_genes: [ADAM10, TPD52]
+published_analyses:
+  - reference: DOI:10.4078/jrd.2015.22.5.293
+    reference_title: Tumor Necrosis Factor-α Gene Signature Is Absent in Peripheral Blood Mononuclear
+      Cells of Patients with Granulomatosis Polyangiitis
+    analysis_role: reanalysis
+    tool: Broad GSEA 2.0
+    method: Preranked GSEA of peripheral blood mononuclear cell expression in granulomatosis with polyangiitis
+      and healthy controls.
+    annotation_source: MSigDB C2 v2.5
+    membership_size: 49
+    membership_note: Number of genes tested in Table 2 using the earlier release and the study expression
+      data.
+    correction: Study-reported FDR
+    significance_threshold: 0.05
+    summary: Table 2 lists the lower signature toward healthy controls with NES 2.25.
+    reported_terms:
+      - reported_label: HUTTMANN_B_CLL_POOR_SURVIVAL_DN
+        p_adjust: 0.01
+        authors_stance: reported
+        significant: true
+        note: Nominal P < 0.001.
+  - reference: PMID:28934481
+    reference_title: Automatic identification of informative regions with epigenomic changes associated
+      to hematopoiesis
+    analysis_role: reanalysis
+    method: Enrichment of gene signatures among genes associated with leukemia-altered chromatin determinant
+      regions.
+    annotation_source: MSigDB
+    membership_note: Supplementary Table S10A reports adjusted probabilities by leukemia contrast. It
+      does not give a tested size for this arm.
+    correction: Study-reported multiplicity adjustment
+    significance_threshold: 0.05
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC5716146.1/gkx618_supp.zip
+    summary: The CLL-specific column in worksheet MSigDB gives adjusted P = 0.0023357. The global, AML
+      and MCL adjusted probabilities in the same row are 1, 1 and 1.
+    reported_terms:
+      - reported_label: HUTTMANN_B_CLL_POOR_SURVIVAL_DN
+        p_adjust: 0.00233571273901567
+        significant: true
+        authors_stance: reported
+        note: CLL_0.5.adj column.
+  - reference: PMID:26701728
+    reference_title: CD69 expression potentially predicts response to bendamustine and its modulation
+      by ibrutinib or idelalisib enhances cytotoxic effect in chronic lymphocytic leukemia
+    analysis_role: reanalysis
+    tool: GSEA
+    method: Weighted GSEA with 1,000 gene-set permutations comparing bendamustine-sensitive and resistant
+      CLL cases.
+    annotation_source: MSigDB C2 v2.5
+    membership_note: Figure 1B identifies the arm without reporting its tested size.
+    correction: GSEA FDR
+    significance_threshold: 0.05
+    summary: The authors report enrichment toward bendamustine-sensitive cases. Figure 1B gives NES 2.06
+      and FDR 0.015.
+    reported_terms:
+      - reported_label: HUTTMANN_B_CLL_POOR_SURVIVAL_DN
+        p_adjust: 0.015
+        significant: true
+        authors_stance: highlighted
+  - reference: DOI:10.21203/rs.3.rs-20195/v1
+    reference_title: A genome-wide association study of deviated nasal septum using UK Biobank cohort
+    analysis_role: reanalysis
+    method: Gene set enrichment analysis using UK Biobank association statistics for deviated nasal septum.
+    annotation_source: Gene-set analysis in the Research Square preprint
+    membership_note: Table 2 does not report the tested size of this signature.
+    correction: Study-reported FDR
+    significance_threshold: 0.05
+    summary: Table 2 of the preprint lists this lower arm with a normalized enrichment score of 3.636
+      in a genetic association analysis.
+    reported_terms:
+      - reported_label: HUTTMANN_B_CLL_POOR_SURVIVAL_DN
+        p_value: 0.00015
+        p_adjust: 0.0326
+        significant: true
+        authors_stance: reported
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 59
+    membership_note: The worksheet reports 59 tested genes for this 58-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Up, tests the higher direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: HUTTMANN_B_CLL_POOR_SURVIVAL_DN
+        authors_stance: reported
+        p_value: 0.94711
+        p_adjust: 1
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 59
+    membership_note: The worksheet reports 59 tested genes for this 58-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Dn, tests the lower direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: HUTTMANN_B_CLL_POOR_SURVIVAL_DN
+        authors_stance: reported
+        p_value: 0.0529
+        p_adjust: 0.57183
