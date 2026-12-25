@@ -9,7 +9,7 @@ direction: DN
 n_genes: 495
 description: >-
   Transcripts with lower expression in 45 prostate cancers compared with 13 benign prostate samples. The
-  613 negative Affymetrix probes from Supplementary Table S1 map to 495 distinct human genes in MSigDB
+  613 negative Affymetrix probes include 582 that map to 495 distinct human genes in MSigDB
   v2026.2.Hs. The signature comes from the tissue comparison. The authors also studied SOX4 perturbation
   in a separate cell-line experiment.
 series: SERIES:LIU_PROSTATE_CANCER
@@ -32,9 +32,9 @@ associations:
     recovery_status: annotation_supported
     insight: confirmatory
     curator_note: >-
-      The myosin heavy chain, regulatory light chain and light-chain kinase all have lower RNA abundance
-      in tumors. Smooth muscle in the benign prostate offers a tissue-composition explanation. The profiles
-      cannot tell whether individual smooth muscle cells contract less.
+      MYH11, MYL9 and MYLK encode three parts of the contractile apparatus. Their lower RNA defines a
+      smooth-muscle program in the bulk tissue contrast. A difference in the proportion of smooth muscle
+      between specimens could account for this signal. The arrays did not measure contractility.
     evidence:
       - reference: PMID:16618720
         reference_title: Sex-determining region Y box 4 is a transforming oncogene in human prostate cancer
@@ -90,6 +90,39 @@ associations:
         LAMB1, LAMB2, LAMB3, LGALS1, LMAN1L, LTBP1, MUC4, NCAM1, NDNF, NELL2, NID1, NTN4, PODN, PRELP,
         RARRES2, S100A4, S100A6, SBSPON, SERPINA5, SERPINF1, SMOC1, SPARC, SPON1, SRPX, TGFB1I1, TGFB2,
         TGFB3, TIMP2, TIMP3, VEGFA, WNT2B]
+  - term:
+      id: GO:0031589
+      label: cell-substrate adhesion
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      Lower integrin, laminin and adhesion-complex transcripts include ITGA1, ITGA2, LAMB2, FERMT2 and
+      VCL. They represent cell attachment to the surrounding matrix. The bulk samples can differ in
+      stromal content, and the study did not measure adhesion strength.
+    evidence:
+      - reference: PMID:16618720
+        reference_title: Sex-determining region Y box 4 is a transforming oncogene in human prostate cancer
+          cells.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          The negative section of Supplementary Table S1 includes ITGA1 (226731_at), ITGA2 (227314_at),
+          FERMT2 (209209_s_at), VCL (200931_s_at), LAMB2 (216264_s_at).
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 1.170274e-07
+      p_adjust: 0.002455703
+      overlap: 18
+      query_size: 478
+      target_size: 163
+      overlap_genes: [COL13A1, FBLN5, FERMT2, ITGA1, ITGA2, ITGA8, ITGA9, ITGB6, LAMB1, LAMB2, LAMB3, MUC4,
+        NID1, NTN4, PIK3R1, TNS1, TRIP6, VCL]
 published_analyses:
   - reference: PMID:41179326
     reference_title: Robust Logistic Regression-based Diagnosis Method of Prostate Cancer Using Optimized
@@ -116,14 +149,18 @@ published_analyses:
     analysis_role: reanalysis
     tool: MSigDB gene-set overlap
     method: Investigation of genes selected by a prostate cancer detection framework.
-    summary: Figure 3 reports that nine of the 13 query genes belong to the DN signature. The nominal
-      P is reported as below 0.001.
+    summary: Figure 3 displays nine overlapping genes and a 493-gene signature. The authors separately
+      describe nine of 13 selected query genes in the text.
     data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12314727/
     annotation_source: MSigDB
     reported_terms:
       - reported_label: LIU_PROSTATE_CANCER_DN
         authors_stance: reported
+        p_value: 2.39e-15
         p_adjust: 2.05e-11
+    membership_size: 493
+    membership_note: Figure 3 gives 493 as the signature size and nine as the overlap. The release
+      used here has 495 genes.
     correction: Study-reported FDR
   - reference: PMID:41544081
     reference_title: 'Identification of empagliflozin-related hub genes in atherosclerosis and their correlations
@@ -307,8 +344,8 @@ published_analyses:
     analysis_role: reanalysis
     tool: GSEA
     method: Early-stage pancreatic ductal adenocarcinomas stratified by median CCR5 expression.
-    summary: The CCR5-high table reports NES 1.604265. The signature misses the joint nominal P and FDR
-      criteria.
+    summary: The positive NES (1.604265) places the DN signature on the CCR5-high side. The result misses
+      the joint nominal P and FDR criteria.
     data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6775805.1/Supplementary_Data4.pdf#page=16
     annotation_source: MSigDB
     reported_terms:
@@ -327,8 +364,8 @@ published_analyses:
     analysis_role: reanalysis
     tool: GSEA
     method: Early-stage pancreatic ductal adenocarcinomas stratified by median CCR6 expression.
-    summary: The CCR6-high table reports NES 1.567664. The signature misses the joint nominal P and FDR
-      criteria.
+    summary: The positive NES (1.567664) places the DN signature on the CCR6-high side. The result misses
+      the joint nominal P and FDR criteria.
     data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6775805.1/Supplementary_Data6.pdf#page=14
     annotation_source: MSigDB
     reported_terms:
@@ -347,8 +384,8 @@ published_analyses:
     analysis_role: reanalysis
     tool: GSEA
     method: Early-stage pancreatic ductal adenocarcinomas stratified by median CCR9 expression.
-    summary: The CCR9-high table reports NES 1.227411. The signature misses the joint nominal P and FDR
-      criteria.
+    summary: The positive NES (1.227411) places the DN signature on the CCR9-high side. The result misses
+      the joint nominal P and FDR criteria.
     data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6775805.1/Supplementary_Data8.pdf#page=27
     annotation_source: MSigDB
     reported_terms:
