@@ -1,0 +1,143 @@
+gene_set_id: LIT:SHALAGINOVA_2026_HT_RAT_STRESS_HIPPOCAMPUS_UP
+gene_set_name: SHALAGINOVA_2026_HT_RAT_STRESS_HIPPOCAMPUS_UP
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:10116
+  label: Rattus norvegicus
+direction: UP
+series: SERIES:SHALAGINOVA_2026_HT_RAT_STRESS_HIPPOCAMPUS
+series_role: up
+n_genes: 118
+description: >-
+  Genes higher in the hippocampus of high-threshold (low-excitability, HT)
+  rats 24 h after a 15-day emotional-pain stress protocol than in HT
+  controls (n = 5 a group), from Shalaginova et al. (Int J Mol Sci 2026,
+  PMID:43176133, https://pmc.ncbi.nlm.nih.gov/articles/PMC13859581/). The
+  study tests a stated hypothesis: rat strains bred for contrasting
+  nervous-system excitability respond to the same stress differently. The
+  low-threshold strain had no gene at FDR below 0.05 in either region.
+  MEMBERSHIP: Table S7, hippocampus sheet, HT stress versus control, DESeq2
+  BH-adjusted p below 0.05 with a positive log2 fold change: 129 genes, 118
+  with a symbol (the rest are unnamed Ensembl genes).
+  DESIGN AND BACKGROUND: the authors' enrichment is preranked GSEA on the
+  Wald statistic over the 15,530 tested genes, a sound universe, but its
+  gene-label permutation ignores correlation between genes. With five
+  animals a group, this is how the low-threshold strain has many
+  significant GO terms while no single gene passes FDR. The hits here are
+  strongly biased to highly expressed genes (median baseMean 2,568 against
+  429 for all tested genes).
+  INTERPRETATION: the list is mostly abundant neuronal and synaptic genes
+  (Snap25, Stxbp1, Nsf, Snca, Stmn2, Nefh, Atp1b1, Calm2), while the
+  matching down list is astrocyte, endothelial and pericyte genes. That
+  pattern fits a small shift in tissue make-up or dissection as well as
+  regulation. The authors' deconvolution found no significant shift, but
+  with five animals a group it could miss one. Synapse is 2.8-fold over the
+  genome, 2.2-fold over the tested genes and 1.15-fold over the tested genes
+  of similar expression (baseMean 1,000 or more). The proteostasis reading
+  rests on five chaperones (Dnaja1, Dnaja2, Dnajc5, Dnajc10, Ahsa1).
+contexts:
+- term:
+    id: UBERON:0002421
+    label: hippocampal formation
+  context_type: anatomical_structure
+  role_note: Whole hippocampus, adult male rats, bulk poly(A) RNA-seq, single-end 50 bp.
+associations:
+- term:
+    id: GO:0006457
+    label: protein folding
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: supporting_process
+  confidence: low
+  specificity: broadly_expressed
+  recovery_status: annotation_supported
+  curator_note: >-
+    Five carriers (Dnaja1, Dnaja2, Dnajc5, Dnajc10, Ahsa1), 3.6-fold over
+    the tested genes (p about 0.013) and 2.9-fold over tested genes of
+    similar expression (p about 0.03). Nominal only, but it survives the
+    background checks, unlike synapse.
+  evidence:
+  - reference: PMID:43176133
+    reference_title: Prolonged Stress Reveals Distinct Transcriptional Responses Across Rat Strains Selected for Nervous System Excitability
+    supports: SUPPORT
+    evidence_source: MODEL_ORGANISM
+    snippet: enrichment centered on protein folding
+    explanation: The authors' reading of the HT hippocampus response.
+- term:
+    id: GO:0008021
+    label: synaptic vesicle
+  seed_source: curator_added
+  aspect: cellular_component
+  category: marker_driven_plausible
+  confidence: low
+  specificity: lineage_shared
+  recovery_status: annotation_supported
+  curator_note: >-
+    Twelve carriers, 4.7-fold over the tested genes and 2.2-fold over
+    tested genes of similar expression (p about 0.01). The authors' top
+    positive terms (synaptic vesicle maturation, synaptic vesicle lumen
+    acidification) belong here; they may reflect a slightly more neuronal
+    sample as much as regulation.
+- term:
+    id: GO:0045202
+    label: synapse
+  seed_source: curator_added
+  aspect: cellular_component
+  category: nonspecific
+  confidence: high
+  specificity: lineage_shared
+  recovery_status: annotation_supported
+  artifact_cause: screen_or_assay_artifact
+  curator_note: >-
+    Thirty-four carriers, 2.8-fold over the genome but 1.15-fold over the
+    tested genes of similar expression (p about 0.2). Detection favours
+    abundant neuronal transcripts, so this term mostly measures expression
+    level.
+- term:
+    id: GO:0032400
+    label: melanosome localization
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: false_association
+  confidence: high
+  specificity: broadly_expressed
+  recovery_status: false_association
+  artifact_cause: multifunctional_gene_bias
+  curator_note: >-
+    One of the authors' top positive GSEA terms (NES 2.07). Three carriers
+    here (Map2k1, Rab11a, Rab1a), general trafficking proteins; the rat
+    hippocampus has no melanosomes.
+published_analyses:
+- reference: PMID:43176133
+  reference_title: Prolonged Stress Reveals Distinct Transcriptional Responses Across Rat Strains Selected for Nervous System Excitability
+  analysis_role: original
+  tool: clusterProfiler
+  method: >-
+    Preranked GSEA (fgsea) on the DESeq2 Wald statistic for HT stress
+    versus control in hippocampus, GO biological process from org.Rn.eg.db,
+    over the 15,530 tested genes.
+  annotation_source: GO
+  membership_size: 129
+  membership_note: 129 genes at FDR below 0.05 with positive fold change; this file holds the 118 with symbols.
+  correction: Benjamini-Hochberg
+  significance_threshold: 0.05
+  data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13859581/
+  summary: >-
+    Table S5 NES values: top positive HT hippocampus terms are synaptic
+    vesicle maturation, synaptic vesicle lumen acidification, protein
+    folding, proton transmembrane transport, interferon signalling,
+    pigment granule and melanosome localization, and ER to Golgi transport.
+  snippet: ranked by the DESeq2 Wald statistic
+  reported_terms:
+  - reported_label: protein folding
+    term:
+      id: GO:0006457
+      label: protein folding
+    significant: true
+    authors_stance: highlighted
+  - reported_label: melanosome localization
+    term:
+      id: GO:0032400
+      label: melanosome localization
+    note: Table S5 gives NES values only, so its FDR is not shown.
+    authors_stance: reported
