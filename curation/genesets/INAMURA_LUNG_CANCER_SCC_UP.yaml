@@ -1,0 +1,170 @@
+gene_set_id: MSIGDB:INAMURA_LUNG_CANCER_SCC_UP
+gene_set_name: INAMURA_LUNG_CANCER_SCC_UP
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 13
+description: >-
+  Table 1 transcripts identified as higher in lung squamous cell carcinoma (SCC). Each of the 15 source
+  clones has higher mean log2 RNA signal in SCC than in adenocarcinoma and independently than in normal
+  lung in GSE2088 (48 SCCs, nine adenocarcinomas and 30 normal samples). MSigDB v2026.2.Hs maps the clones
+  to 13 human genes. The independent expression checks establish direction across histologies. The exact
+  comparator used to select Table 1 could not be verified.
+series: SERIES:INAMURA_LUNG_CANCER_SCC
+series_role: higher_in_lung_squamous_cell_carcinoma
+contexts:
+  - term:
+      id: MONDO:0005097
+      label: squamous cell lung carcinoma
+    context_type: disease
+    role_note: The source profiled surgically resected lung squamous cell carcinomas.
+  - term:
+      id: UBERON:0002048
+      label: lung
+    context_type: anatomical_structure
+    role_note: Specimens included squamous carcinomas, adenocarcinomas and normal lung.
+associations:
+  - term:
+      id: GO:0030057
+      label: desmosome
+    aspect: cellular_component
+    category: core_component
+    confidence: high
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      DSC3 and DSG3 encode the two desmosomal cadherins present in the higher arm. Their concordant elevation
+      identifies a squamous epithelial junctional feature in these bulk tumors. Junction number and adhesive
+      function were not measured.
+    evidence:
+      - reference: PMID:16007138
+        reference_title: Two subclasses of lung squamous cell carcinoma with different gene expression
+          profiles and prognosis identified by hierarchical clustering and non-negative matrix factorization.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Independent check of study-matched GSE2088, using the original GPL962 clone accessions. Differences
+          in mean log2 sample-to-reference signal for SCC minus adenocarcinoma and SCC minus normal lung,
+          respectively, were DSC3 (R28481, +1.80 and +1.81), DSG3 (W68630, +2.96 and +3.76).
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.0001904148
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 13
+      target_size: 31
+      overlap_genes: [DSC3, DSG3]
+  - term:
+      id: GO:0045095
+      label: keratin filament
+    aspect: cellular_component
+    category: core_component
+    confidence: high
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      The basal epithelial keratins KRT5 and KRT14 are both in the higher arm. They support a squamous
+      cytoskeletal phenotype across the specimens. The signatures summarize bulk tissue and do not directly
+      measure filaments.
+    evidence:
+      - reference: PMID:16007138
+        reference_title: Two subclasses of lung squamous cell carcinoma with different gene expression
+          profiles and prognosis identified by hierarchical clustering and non-negative matrix factorization.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Independent check of study-matched GSE2088, using the original GPL962 clone accessions. Differences
+          in mean log2 sample-to-reference signal for SCC minus adenocarcinoma and SCC minus normal lung,
+          respectively, were KRT5 (AA160507, +3.38 and +3.05), KRT14 (H44051, +2.91 and +4.45).
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.002645044
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 13
+      target_size: 116
+      overlap_genes: [KRT14, KRT5]
+published_analyses:
+  - reference: PMID:38424363
+    reference_title: Immune microenvironment heterogeneity of concurrent adenocarcinoma and squamous cell
+      carcinoma in multiple primary lung cancers
+    analysis_role: reanalysis
+    tool: GSVA
+    method: Gene set scores compared between concurrent squamous and adenocarcinoma lesions. The authors
+      screened 7,233 curated sets using nominal P < 0.05.
+    annotation_source: MSigDB C2
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10904822/#Fig4
+    summary: Figure 4 and the Results report higher scores in squamous lesions (P = 0.020). The published
+      result supersedes the earlier preprint value.
+    membership_note: The authors name this set without giving the number of genes tested.
+    reported_terms:
+      - reported_label: INAMURA_LUNG_CANCER_SCC_UP
+        authors_stance: reported
+        p_value: 0.02
+        significant: true
+  - reference: DOI:10.48676/unibo/amsdottorato/8812
+    reference_title: Molecular and functional characterization of the interplay between malignant and
+      stromal cells in acute myeloid leukemia and myelodysplastic syndrome
+    analysis_role: reanalysis
+    tool: GSEA
+    method: Signal2Noise ranking of RNA profiles from mouse OP9 stromal cells exposed to control or Dnmt3a
+      knockout hematopoietic progenitors.
+    annotation_source: Broad C2 curated gene sets
+    data_url: https://amsdottorato.unibo.it/8812/1/Corradi_Giulia_Tesi.pdf#page=125
+    summary: Table 14 in this doctoral thesis reports enrichment on the control coculture side with NES
+      −1.73 and FDR 0.19.
+    membership_note: The authors name this set without giving the number of genes tested.
+    reported_terms:
+      - reported_label: INAMURA_LUNG_CANCER_SCC_UP
+        authors_stance: reported
+        p_adjust: 0.19
+        significant: true
+    correction: GSEA false discovery rate
+    significance_threshold: 0.25
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 13
+    membership_note: The worksheet reports 13 tested genes for this 13-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Up, tests the higher direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: INAMURA_LUNG_CANCER_SCC_UP
+        authors_stance: reported
+        p_value: 0.76147
+        p_adjust: 0.96896
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 13
+    membership_note: The worksheet reports 13 tested genes for this 13-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Dn, tests the lower direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: INAMURA_LUNG_CANCER_SCC_UP
+        authors_stance: reported
+        p_value: 0.23854
+        p_adjust: 1
