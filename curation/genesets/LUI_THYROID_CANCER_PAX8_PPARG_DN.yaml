@@ -1,0 +1,206 @@
+gene_set_id: MSIGDB:LUI_THYROID_CANCER_PAX8_PPARG_DN
+gene_set_name: LUI_THYROID_CANCER_PAX8_PPARG_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 46
+description: >-
+  Transcripts with lower expression in four PAX8–PPARG fusion-positive follicular thyroid carcinomas (T1–T4)
+  compared with five fusion-negative carcinomas (T5–T9). Figure 3 displays the top 50 probe rows on each
+  side of the signal-to-noise ranking. The blue block in T1–T4 contains the MSigDB source probes for this
+  arm. Of 48 source probes, 47 carry a symbol, yielding 46 distinct released human genes. The DN card
+  assigns the blue block to the negative tumors. Figure 3 and the fusion-positive to fusion-negative fold
+  changes in Table 1 establish the opposite orientation.
+series: SERIES:LUI_THYROID_CANCER_PAX8_PPARG
+series_role: lower_in_fusion_positive_versus_fusion_negative_follicular_thyroid_carcinoma
+contexts:
+  - term:
+      id: MONDO:0005034
+      label: thyroid gland follicular carcinoma
+    context_type: disease
+    role_note: The investigators compared resected follicular thyroid carcinomas grouped by PAX8–PPARG
+      fusion status.
+associations:
+  - term:
+      id: GO:0022626
+      label: cytosolic ribosome
+    aspect: cellular_component
+    category: core_component
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      Three large-subunit and three small-subunit ribosomal protein genes occur together on the lower-expression
+      side in fusion-positive tumors. Their consistent sign across both subunits and the original protein
+      biosynthesis result make the cytosolic ribosome a characteristic component of this arm. The microarray
+      measures their RNA, so ribosome number and protein synthesis rate remain unmeasured.
+    evidence:
+      - reference: PMID:15608688
+        reference_title: Expression profiling reveals a distinct transcription signature in follicular
+          thyroid carcinomas with a PAX8-PPAR(gamma) fusion oncogene.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Table 1 lists all six ribosomal protein transcripts with fusion-positive to fusion-negative
+          expression ratios below one. The authors group them with the lower-expression protein biosynthesis
+          genes.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 4.152636e-07
+      p_adjust: 0.008713891
+      overlap: 6
+      query_size: 46
+      target_size: 122
+      overlap_genes: [RPL17, RPL18A, RPL21, RPS12, RPS2, RPS5]
+  - term:
+      id: GO:0006413
+      label: translational initiation
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      EIF3F, EIF3K and EIF5 extend the ribosomal signature to translation initiation factors. RPS5 contributes
+      to both annotations. These transcripts support an initiation-factor component of the expression
+      contrast without identifying a particular rate-limiting step.
+    evidence:
+      - reference: PMID:15608688
+        reference_title: Expression profiling reveals a distinct transcription signature in follicular
+          thyroid carcinomas with a PAX8-PPAR(gamma) fusion oncogene.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Table 1 places the three initiation factors, including EIF3F under its historical name EIF3S5,
+          on the lower side together with RPS5.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 2.131294e-05
+      p_adjust: 0.4472308
+      overlap: 4
+      query_size: 46
+      target_size: 69
+      overlap_genes: [EIF3F, EIF3K, EIF5, RPS5]
+published_analyses:
+  - reference: PMID:15608688
+    reference_title: Expression profiling reveals a distinct transcription signature in follicular thyroid
+      carcinomas with a PAX8-PPAR(gamma) fusion oncogene.
+    analysis_role: original
+    tool: GoSurfer
+    method: Pearson chi-square comparisons of GO paths in selected higher- and lower-expression genes.
+    annotation_source: Gene Ontology
+    membership_note: The authors compared the two signed expression groups. Figure 3 shows 50 probes per
+      group. Table 1 lists genes on significant GO paths and does not specify the exact number with usable
+      annotations.
+    data_url: https://doi.org/10.1038/sj.onc.1208135
+    summary: Table 1 groups 11 lower-expression genes under protein biosynthesis. They include ribosomal
+      proteins and initiation factors.
+    reported_terms:
+      - reported_id: '6412'
+        reported_label: Protein biosynthesis
+        term:
+          id: GO:0006412
+          label: translation
+        authors_stance: highlighted
+        significant: true
+        note: Table 1 gives an upper bound of P < 0.01.
+  - reference: PMID:25415051
+    reference_title: RUNX1, a transcription factor mutated in breast cancer, controls the fate of ER-positive
+      mammary luminal cells.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: Gene set enrichment in Runx1-null versus wild-type mouse mammary luminal cells.
+    annotation_source: MSigDB
+    membership_size: 36
+    membership_note: The ortholog-mapped GSEA tested 36 genes.
+    correction: GSEA FDR
+    data_url: https://cdn.elifesciences.org/articles/03881/elife-03881-fig4-data1-v2.xlsx
+    summary: Figure 4 source data 1, worksheet b, places this signature on the wild-type side (NES -0.812557).
+    reported_terms:
+      - reported_label: LUI_THYROID_CANCER_PAX8_PPARG_DN
+        authors_stance: reported
+        p_value: 0.765391
+        p_adjust: 0.99386674
+  - reference: PMID:32381579
+    reference_title: The clinical and biological characteristics of NUP98-KDM5A pediatric acute myeloid
+      leukemia
+    analysis_role: reanalysis
+    tool: GAGE v2.30.0
+    method: Gene-set testing in NUP98–KDM5A pediatric acute myeloid leukemia.
+    annotation_source: MSigDB
+    membership_size: 43
+    membership_note: The supplement gives the number of tested genes for this signature.
+    correction: Study-reported q-value
+    data_url: https://haematologica.org/article/download/9743/72887#page=115
+    summary: Supplemental Table 7 places the signature on the lower-expression side of the NUP98–KDM5A
+      comparison. The mean test statistic is -0.697972763.
+    reported_terms:
+      - reported_label: LUI_THYROID_CANCER_PAX8_PPARG_DN
+        authors_stance: reported
+        p_value: 0.003148971
+        p_adjust: 0.044388111
+  - reference: PMID:32381579
+    reference_title: The clinical and biological characteristics of NUP98-KDM5A pediatric acute myeloid
+      leukemia
+    analysis_role: reanalysis
+    tool: GAGE v2.30.0
+    method: Gene-set testing in NUP98–NSD1 pediatric acute myeloid leukemia.
+    annotation_source: MSigDB
+    membership_size: 43
+    membership_note: The supplement gives the number of tested genes for this signature.
+    correction: Study-reported q-value
+    data_url: https://haematologica.org/article/download/9743/72887#page=131
+    summary: Supplemental Table 9 places the signature on the lower-expression side of the NUP98–NSD1
+      comparison. The mean test statistic is -0.327002275.
+    reported_terms:
+      - reported_label: LUI_THYROID_CANCER_PAX8_PPARG_DN
+        authors_stance: reported
+        p_value: 0.015832026
+        p_adjust: 0.045999801
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 44
+    membership_note: The worksheet reports 44 tested genes for this 46-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Up, tests the higher direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: LUI_THYROID_CANCER_PAX8_PPARG_DN
+        authors_stance: reported
+        p_value: 0.10674
+        p_adjust: 0.33634
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 44
+    membership_note: The worksheet reports 44 tested genes for this 46-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Dn, tests the lower direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: LUI_THYROID_CANCER_PAX8_PPARG_DN
+        authors_stance: reported
+        p_value: 0.89327
+        p_adjust: 1
