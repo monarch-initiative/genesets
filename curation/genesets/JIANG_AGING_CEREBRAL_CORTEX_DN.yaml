@@ -25,23 +25,23 @@ associations:
       label: synaptic vesicle exocytosis
     aspect: biological_process
     category: core_process
-    confidence: high
+    confidence: medium
     specificity: lineage_shared
     seed_source: curator_added
     recovery_status: annotation_supported
     insight: confirmatory
     curator_note: >-
-      SYT1 and CPLX1 link the lower arm to calcium-triggered synaptic vesicle release. The large decrease
-      in SYT1 and the presence of NSF and other trafficking transcripts support a presynaptic component.
-      Release probability was not measured.
+      SYT1 and CPLX1 are the two annotated carriers in the lower arm. Table 2 documents the SYT1
+      decrease, and CPLX1 is present in the released membership. The array measures RNA abundance. It
+      did not measure vesicle release probability.
     evidence:
       - reference: PMID:11172053
         reference_title: The effects of aging on gene expression in the hypothalamus and cortex of mice.
         supports: NEUTRAL
         evidence_source: MODEL_ORGANISM
         explanation: >-
-          Table 2 reports the following decreases in old relative to young tissue for accessions mapped
-          to human SYT1 (D37792, 13.2-fold), NSF (U10120, 10.3-fold).
+          Table 2 reports a 13.2-fold decrease in old relative to young cortex for D37792, the accession
+          mapped to human SYT1.
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
@@ -60,11 +60,11 @@ associations:
     specificity: lineage_shared
     seed_source: curator_added
     recovery_status: annotation_supported
-    insight: mechanistic
+    insight: confirmatory
     curator_note: >-
-      DYNC1H1, DCTN1, TUBB3 and TUBB4B identify microtubule-associated motors and tubulins. Their lower
-      RNA abundance supports a cytoskeletal component in the older cortex. The arrays cannot distinguish
-      changes in structure from changes in tissue composition.
+      The DN arm includes the microtubule motors or motor-associated genes DYNC1H1 and DCTN1 and the
+      tubulin genes TUBB3 and TUBB4B. Their lower bulk RNA levels could reflect cell composition. The
+      arrays do not establish a change in microtubule structure.
     evidence:
       - reference: PMID:11172053
         reference_title: The effects of aging on gene expression in the hypothalamus and cortex of mice.
@@ -92,13 +92,13 @@ published_analyses:
       changes average duplicate array measurements on pooled tissue.
     summary: The study discusses neuronal growth, signaling and changes in cytoskeletal transcripts. These
       are descriptive functional groups. The paper gives no enrichment P values for them.
-    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC29359/
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC29359/#T2
   - reference: PMID:42761712
     reference_title: 'Angiogenesis-RNA modification in diabetic retinopathy: biomarkers and targets.'
     analysis_role: reanalysis
-    tool: GSEA
-    method: Comparison of expression profiles in a combined diabetic retinopathy dataset.
-    annotation_source: MSigDB
+    tool: clusterProfiler GSEA
+    method: Comparison of expression profiles ranked by log fold change in a combined diabetic retinopathy dataset.
+    annotation_source: MSigDB m2.all.v2023.2.Mm.symbols.gmt
     summary: Table 3 gives NES −1.940, adjusted P 0.0296 and q 0.0278 for the DN signature. The reported
       sign follows the retinal study ranking.
     data_url: https://www.sciopen.com/local/article_pdf/10.18240/ijo.2026.10.05.pdf#page=6
@@ -107,10 +107,12 @@ published_analyses:
         authors_stance: reported
         p_value: 0.000313254395236979
         p_adjust: 0.0296025403498945
+        significant: true
     membership_size: 44
     membership_note: The published analysis reports 44 tested genes. The human v2026.2.Hs release contains
       49 genes.
     correction: Study-reported adjusted P
+    significance_threshold: 0.05
   - reference: PMID:32381579
     reference_title: The clinical and biological characteristics of NUP98-KDM5A pediatric acute myeloid
       leukemia
