@@ -1,0 +1,139 @@
+gene_set_id: LIT:MOUSE_POLYDACTYLY
+gene_set_name: MOUSE_POLYDACTYLY
+collection: LIT:GENETIC
+taxon:
+  id: NCBITaxon:10090
+  label: Mus musculus
+direction: NA
+n_genes: 108
+series: SERIES:MOUSE_CILIUM_PHENOTYPE
+series_role: primary_cilium
+description: >-
+  Genes whose mutation MGI records as POLYDACTYLY (MP:0000562), from
+  MGI_GenePheno.rpt, one gene per row; 108 of the 108 resolve to GO Consortium mouse
+  GAF symbols. Paired with LIT_MOUSE_SITUS_INVERSUS.yaml as
+  SERIES:MOUSE_CILIUM_PHENOTYPE, for a reason given below that is about GO rather than
+  about mice.
+  THE MECHANISM. "Extra digits" does not name an organelle, and the enrichment answers
+  with cilium assembly (38 of 386, nominal p ~3e-43) and the smoothened signaling
+  pathway (23 of 97, p ~3e-35). This is the ciliopathy result: Hedgehog signal
+  transduction happens in the primary cilium, GLI processing depends on
+  intraflagellar transport, and a cilium defect therefore reads out as a patterning
+  defect in the limb. Mechanistic, and the reason polydactyly turns up in human
+  ciliopathy syndromes.
+  WHY THE SERIES EXISTS, and it is a point about the ontology. Both poles reach
+  GO:0060271 cilium assembly — this set at 38 of 386 and the situs-inversus set at 17
+  of 386 — but through DIFFERENT biology. Here the cilium is the primary,
+  non-motile, signal-transducing organelle and the downstream term is smoothened
+  signalling. There it is the MOTILE cilium of the left-right organizer and the
+  downstream terms are cilium movement and axoneme assembly. One GO term covers both,
+  so a method that reports "cilium assembly" for either has said something true and
+  has not distinguished a signalling failure from a motility failure. The series is
+  here so the eval can check whether a method resolves that, and the shared term is
+  filed in both files rather than in one.
+  CIRCULARITY, and unlike the pigmentation pole of this batch, this set is CIRCULAR.
+  Embryonic limb morphogenesis shares a PMID for 23 of its 39 testable carriers (59%,
+  92nd percentile of 219 lineage-excluded control terms, matched null p below 0.001),
+  cilium assembly for 15 of 23 (65%, 94th percentile, p=0.029) and the smoothened
+  pathway for 10 of 19 (53%, 79th percentile, p=0.048). The mechanism terms are
+  therefore partly an echo of the phenotype curation: the paper reporting the extra
+  digit is often the paper characterising the cilium. See the term notes.
+  CIRCULARITY TEST, the method for this batch. A phenotype set drawn from a
+  model-organism database can be partly circular with that database's own GO
+  annotations: the same curator reading the same paper may have written both. Each
+  measured term is reported three ways. (1) The raw share of testable members whose
+  GO annotation cites a PMID also cited by their phenotype record. (2) That share's
+  mid-rank percentile among all GO terms with at least 10 testable carriers in this
+  set, EXCLUDING the term's own ancestors and descendants, which would otherwise pad
+  the comparison with same-family terms written from the same papers. (3) An empirical
+  p from a null that resamples carrier sets of the same size matched, gene by gene,
+  on how many phenotype papers each gene has. (3) is the test that matters: a term
+  enriched in a phenotype set preferentially carries much-studied genes, and such a
+  gene shares a paper with almost any annotation it has, so a high percentile alone
+  does not show curator echo. Where the two disagree, the null governs. Terms with
+  fewer than 10 testable carriers are labelled too thin and are not interpreted.
+  MGI_GenePheno.rpt carries a PubMed id per row and the mouse GAF cites PMIDs, so the
+  two join directly with no identifier mapping — simpler than the fly sets, which need
+  an FBrf-to-PMID table. A phenotype row recorded from direct submission rather than a
+  paper is counted as unpublished-only, not as non-shared.
+associations:
+  - term:
+      id: GO:0007224
+      label: smoothened signaling pathway
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    insight: mechanistic
+    curator_note: >-
+      23 of 97 annotated genes, nominal p ~3e-35, with regulation of smoothened
+      signaling pathway (GO:0008589, 23 of 124) alongside. The specific mechanistic
+      claim of this set: digit number is set by a Hedgehog gradient, and the pathway
+      is transduced in the primary cilium, so ciliary and Hedgehog mutants converge on
+      the same phenotype. Mechanistic because "polydactyly" names a count of digits
+      and nothing about morphogen transduction. Circularity is real but the weakest of
+      the three measured here: 10 of 19 testable carriers share a PMID, 53%, the 79th
+      percentile of 223 lineage-excluded control terms with a matched null p of 0.048
+      — just inside significance, so some echo, less than the limb or cilium terms.
+  - term:
+      id: GO:0060271
+      label: cilium assembly
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    insight: mechanistic
+    curator_note: >-
+      38 of 386 annotated genes, nominal p ~3e-43 — the strongest non-limb term, and
+      the shared pole of SERIES:MOUSE_CILIUM_PHENOTYPE. Mechanistic for this set: the
+      primary cilium is where Hedgehog is transduced, so losing the organelle
+      mispatterns the limb. The series caveat applies and is the reason the term is
+      filed in both poles: the situs-inversus set reaches the same id through motile
+      cilia instead, so this term alone cannot tell a signalling defect from a
+      motility defect. Circularity: 15 of 23 testable carriers share a PMID, 65%, the
+      94th percentile of 221 control terms with a matched null p of 0.029, so the
+      overlap exceeds what the carriers' paper counts explain. Note also the 10
+      unpublished-only carriers, phenotypes MGI records without a paper, for which the
+      test cannot speak either way.
+  - term:
+      id: GO:0030326
+      label: embryonic limb morphogenesis
+    aspect: biological_process
+    category: nonspecific
+    confidence: high
+    specificity: lineage_shared
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    artifact_cause: screen_or_assay_artifact
+    insight: confirmatory
+    curator_note: >-
+      44 of 148 annotated genes, nominal p ~2e-73, the strongest term in the set and
+      the least informative: a gene is here because its mutation changed the digits,
+      and this term says the gene shapes the embryonic limb. Maximally circular with
+      it too — 23 of 39 testable carriers share a PMID, 59%, the 92nd percentile of
+      219 control terms with a matched null p below 0.001. Filed nonspecific with
+      artifact_cause screen_or_assay_artifact. Its relatives (appendage morphogenesis
+      46 of 183, limb development 48 of 225, embryonic digit morphogenesis 31 of 75)
+      are the same restatement at other granularities and are not filed separately.
+  - term:
+      id: GO:0021915
+      label: neural tube development
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      28 of 197 annotated genes, nominal p ~3e-36. Filed supporting_process, not
+      nonspecific: neural tube patterning is the other Hedgehog-dependent field in the
+      embryo, so its appearance here is the same mechanism reported in a second
+      tissue rather than noise, and a curator reading the set should see that the
+      ciliary mutants are pleiotropic across Hedgehog-dependent structures. Not
+      mechanistic, because it adds a tissue rather than a mechanism. No circularity
+      figure is quoted: this term was not among those measured.

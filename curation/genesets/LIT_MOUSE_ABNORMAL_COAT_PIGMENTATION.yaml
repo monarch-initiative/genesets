@@ -1,0 +1,130 @@
+gene_set_id: LIT:MOUSE_ABNORMAL_COAT_PIGMENTATION
+gene_set_name: MOUSE_ABNORMAL_COAT_PIGMENTATION
+collection: LIT:GENETIC
+taxon:
+  id: NCBITaxon:10090
+  label: Mus musculus
+direction: NA
+n_genes: 352
+series: SERIES:MOUSE_COAT_PIGMENTATION
+series_role: broad
+description: >-
+  Genes whose mutation MGI records as ABNORMAL COAT/HAIR PIGMENTATION (MP:0002075),
+  from MGI_GenePheno.rpt, one gene per row; 352 of the 352 resolve to GO Consortium
+  mouse GAF symbols. The broad pole of SERIES:MOUSE_COAT_PIGMENTATION;
+  LIT_MOUSE_DILUTED_COAT_COLOR.yaml is the narrow one and carries the batch's
+  mechanistic result.
+  WHAT THE PAIR IS FOR, and this pole is the control half of it. The two sets ask
+  whether a NARROWER phenotype gives a SHARPER mechanism, and the answer here is
+  emphatically yes. "Diluted coat color" (60 genes) returns BLOC complex at 10 of 21,
+  nominal p ~3e-22, and platelet dense granule organization at 11 of 23. This set, six
+  times larger and one level more general, returns the same machinery far more weakly
+  — BLOC complex at 6 of 21 (p ~2e-07), AP-3 adaptor complex binding at 7 of 27 — and
+  its strongest non-pigment terms are cytoplasm (236 of 12,285) and intracellular
+  anatomical structure (295 of 17,954), which say nothing at all. The lesson for
+  anyone choosing a MOD phenotype class is that breadth costs resolution: a 352-gene
+  set drawn from every way a coat can look wrong dilutes the lysosome-related
+  organelle signal with transcription factors, melanocyte-lineage genes, hair-follicle
+  genes and a long tail of pleiotropy.
+  CIRCULARITY: clean, as with the narrow pole. The tautological term (pigmentation,
+  GO:0043473) shares a PMID for 4 of its 19 testable carriers, 21%; that is the 100th
+  percentile of 81 lineage-excluded control terms, but the paper-count-matched null
+  gives p=0.163, so it is not distinguishable from what these genes' paper counts
+  predict, and the set's whole control distribution tops out at 23%. Note the high
+  unpublished-only count here — 11 of the 31 pigmentation carriers have a phenotype
+  record MGI entered without a PubMed id — which is why the testable denominator is 19
+  rather than 31. See LIT_MOUSE_POLYDACTYLY.yaml for the full method note.
+associations:
+  - term:
+      id: GO:0031082
+      label: BLOC complex
+    aspect: cellular_component
+    category: core_component
+    confidence: medium
+    specificity: ubiquitous
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    insight: mechanistic
+    curator_note: >-
+      6 of 21 annotated genes, nominal p ~2e-07, with AP-3 adaptor complex binding
+      (GO:0035651, 7 of 27) alongside. The same lysosome-related organelle machinery
+      the narrow pole recovers, and the reason both poles are curated rather than one:
+      the mechanism survives generalisation but weakens sharply, from p ~3e-22 to
+      ~2e-07 on the same term. Filed medium confidence for that reason. Circularity is
+      VACUOUS here — 6 closure carriers, 0 testable, 4 unpublished-only — so the test
+      cannot speak, which is itself informative: most BLOC annotation in this
+      membership comes from records with no citable paper.
+  - term:
+      id: GO:0006582
+      label: melanin metabolic process
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: cell_type_specific
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      9 of 13 annotated genes, nominal p ~5e-15, with melanin biosynthetic process
+      (GO:0042438, 8 of 11) beneath it. Confirmatory, not mechanistic: unlike the
+      trafficking result, pigment chemistry is exactly what a reader would predict from
+      "abnormal coat pigmentation", and recovering the enzymes tells us nothing the
+      phenotype did not. Recorded because a method SHOULD find it, and because the
+      contrast with the BLOC terms is the point of the set — the obvious biology and
+      the non-obvious biology are both present, at similar strength, and only one is
+      informative.
+  - term:
+      id: GO:0030318
+      label: melanocyte differentiation
+    aspect: biological_process
+    category: supporting_process
+    confidence: high
+    specificity: cell_type_specific
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      10 of 22 annotated genes, nominal p ~5e-14, with pigment cell differentiation
+      (GO:0050931, 12 of 32) above it. Filed supporting_process: a coat can be
+      mispigmented because the melanocyte never arrived or never differentiated, which
+      is a genuinely separable route from a defect in the organelle, and this term
+      distinguishes it. Not mechanistic — lineage failure is among the first things a
+      reader would guess.
+  - term:
+      id: GO:0043473
+      label: pigmentation
+    aspect: biological_process
+    category: nonspecific
+    confidence: high
+    specificity: cell_type_specific
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    artifact_cause: screen_or_assay_artifact
+    insight: confirmatory
+    curator_note: >-
+      31 of 113 annotated genes, nominal p ~8e-33, and the restatement of the
+      selection criterion. Filed nonspecific with artifact_cause
+      screen_or_assay_artifact. Tautological but NOT circular (21% of 19 testable,
+      100th percentile, matched null p=0.163), the same dissociation the narrow pole
+      and the fly eye-colour set both show. Developmental pigmentation (19 of 52) and
+      cellular pigmentation (16 of 60) are the same restatement and are not filed
+      separately.
+  - term:
+      id: GO:0005737
+      label: cytoplasm
+    aspect: cellular_component
+    category: nonspecific
+    confidence: high
+    specificity: ubiquitous
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    artifact_cause: overly_general_term
+    insight: confirmatory
+    curator_note: >-
+      236 of 12,285 annotated genes, nominal p ~2e-18, and the THIRD strongest term in
+      the whole set. Recorded because it is the clearest possible illustration of what
+      set size does: at 352 members, a near-root cellular component outranks every
+      trafficking term, and intracellular anatomical structure (295 of 17,954),
+      cellular anatomical structure (338 of 23,068) and organelle (275 of 16,661) sit
+      alongside it. None says anything. Any method reporting these for this set is
+      reporting membership size.
