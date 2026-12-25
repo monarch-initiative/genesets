@@ -6,16 +6,40 @@ taxon:
   id: NCBITaxon:9606
   label: Homo sapiens
 direction: UP
-n_genes: 183
+n_genes: 179
 description: >-
-  Platelet transcripts more abundant in the combined hospitalized cohort with COVID-19 than in
-  healthy donors. The comparison measures relative RNA abundance in platelet preparations.
+  Platelet transcripts more abundant in ten hospitalized patients with COVID-19 (four ICU and
+  six non-ICU) than in five healthy donors. The UP list includes ubiquitination and respiratory
+  chain assembly genes.
 series: SERIES:MANNE_COVID19_COMBINED_COHORT_VS_HEALTHY_DONOR_PLATELETS
 series_role: higher in platelets from the combined hospitalized cohort
 associations:
 - term:
-    id: GO:0007015
-    label: actin filament organization
+    id: GO:0016567
+    label: protein ubiquitination
+  aspect: biological_process
+  category: core_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: >-
+    Six higher-abundance transcripts are annotated to protein ubiquitination, including CISH,
+    FBXO32 and RNF144A. This gives the study’s ubiquitination finding support in the UP list.
+    The RNA comparison did not measure protein ubiquitination rates.
+  evidence:
+  - reference: PMID:32573711
+    reference_title: Platelet gene expression and function in patients with COVID-19.
+    evidence_source: HUMAN_CLINICAL
+    supports: SUPPORT
+    explanation: >-
+      The combined-cohort workbook (mmc3.xlsx), sheet COVID vs Healthy, reports log2FoldChange
+      above 2 and padj below 0.05 for these transcripts. Manne et al. identified ubiquitination
+      in their analysis of the full differential list.
+- term:
+    id: GO:0033108
+    label: mitochondrial respiratory chain complex assembly
   aspect: biological_process
   category: supporting_process
   confidence: medium
@@ -24,15 +48,63 @@ associations:
   recovery_status: annotation_supported
   insight: confirmatory
   curator_note: >-
-    MSRB2 and TPM2 account for the higher actin-filament organization transcripts. Other actin
-    regulators occur in the lower arm. The profile describes remodeling of the RNA repertoire
-    without assigning a direction to filament assembly.
+    NDUFS8, UQCC3 and UQCC5 are annotated to respiratory chain complex assembly. Their higher
+    RNA abundance identifies a mitochondrial component of the response. These three transcripts
+    alone cannot establish a defect in respiratory function.
   evidence:
   - reference: PMID:32573711
     reference_title: Platelet gene expression and function in patients with COVID-19.
     evidence_source: HUMAN_CLINICAL
     supports: SUPPORT
     explanation: >-
-      These members have positive fold changes in the sequenced platelet samples from the
-      patient group relative to donors. The authors assessed platelet function in separate
-      experiments.
+      The combined-cohort workbook (mmc3.xlsx), sheet COVID vs Healthy, reports log2FoldChange
+      above 2 and padj below 0.05 for these transcripts. The workbook lists UQCC5 under its
+      earlier symbol SMIM4. The authors reported a mitochondrial pathway finding across the full
+      differential comparison.
+- term:
+    id: GO:0019882
+    label: antigen processing and presentation
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  specificity: lineage_shared
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: >-
+    TAPBP is the only UP member annotated to antigen processing and presentation. Its RNA
+    supports a single-marker interpretation. This arm provides little evidence about the
+    presentation capacity of the platelets.
+  evidence:
+  - reference: PMID:32573711
+    reference_title: Platelet gene expression and function in patients with COVID-19.
+    evidence_source: HUMAN_CLINICAL
+    supports: SUPPORT
+    explanation: >-
+      The combined-cohort workbook (mmc3.xlsx), sheet COVID vs Healthy, reports a positive
+      log2FoldChange above 2 and padj below 0.05 for TAPBP. The pathway analysis described by
+      the authors combined both directions.
+- term:
+    id: GO:0007015
+    label: actin filament organization
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: >-
+    Only MSRB2 and TPM2 are annotated to actin filament organization among the 179
+    higher-abundance transcripts. These two members provide limited support for an actin-related
+    component. The experiment gives no direction for actin filament assembly in the patient
+    platelets.
+  evidence:
+  - reference: PMID:32573711
+    reference_title: Platelet gene expression and function in patients with COVID-19.
+    evidence_source: HUMAN_CLINICAL
+    supports: SUPPORT
+    explanation: >-
+      The combined-cohort workbook (mmc3.xlsx), sheet COVID vs Healthy, reports log2FoldChange
+      above 2 and padj below 0.05 for these transcripts. Filament assembly was not measured by
+      RNA sequencing.
