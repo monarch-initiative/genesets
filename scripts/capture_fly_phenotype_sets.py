@@ -50,6 +50,14 @@ directory in genesets-rs (prepare_go_eval.py with the fly GAF, GO releases/2026-
 
 Without ``--closure`` the script emits only the GMT, which is how the committed
 membership in model_organism_members.gmt is regenerated.
+
+Two correctness notes, both found while checking this script rather than assumed.
+The GAF 2.2 qualifier column reads ``NOT|involved_in`` rather than a bare ``NOT``,
+so a filter testing equality keeps every negative annotation as a positive one;
+the fly GAF has 913 such rows. And ``paper_matched_null`` must order every
+collection it draws from explicitly: built from an unsorted set, its strata made
+the sequence of ``rng.sample`` calls depend on Python's per-process string hashing,
+so the same data and seed gave p-values differing by about +/-0.03 between runs.
 """
 
 from __future__ import annotations
@@ -161,7 +169,10 @@ def read_gaf(path):
             if line.startswith("!"):
                 continue
             f = line.rstrip("\n").split("\t")
-            if len(f) < 15 or f[3] == "NOT":
+            if len(f) < 15 or "NOT" in f[3]:
+                # GAF 2.2 writes the qualifier as "NOT|involved_in", never a bare
+                # "NOT", so an equality test here silently keeps every negative
+                # annotation as a positive one. The fly GAF has 913 such rows.
                 continue
             sym, term, refs, code = f[2], f[4], f[5], f[6]
             symbols.add(sym)
@@ -206,13 +217,22 @@ def paper_matched_null(members, carriers, cited, fbrf2pmid, trials=2000, seed=0)
     """
     pool = collections.defaultdict(list)
     shared_flag: dict[str, bool] = {}
-    for gene, fbrfs in members.items():
+    for gene in sorted(members):
         ann = cited.get(gene, {})
         if not ann:
             continue
-        pmids = {fbrf2pmid[r] for r in fbrfs if r in fbrf2pmid}
+        pmids = {fbrf2pmid[r] for r in members[gene] if r in fbrf2pmid}
         pool[len(pmids)].append(gene)
         shared_flag[gene] = bool(pmids & set().union(*ann.values()))
+    # DETERMINISM. `carriers` arrives as a set, and iterating a set of strings
+    # follows Python's per-process string hashing, so building the strata from it
+    # unsorted made the order of rng.sample calls -- and therefore the p-value --
+    # vary between runs of the same data with the same seed, by about +/-0.03.
+    # Every collection this function draws from is ordered explicitly for that
+    # reason; do not replace these with set iteration.
+    carriers = sorted(carriers)
+    for k in pool:
+        pool[k].sort()
     want = collections.Counter(
         len({fbrf2pmid[r] for r in members[g] if r in fbrf2pmid}) for g in carriers)
     if any(len(pool.get(k, ())) < v for k, v in want.items()):
@@ -221,7 +241,7 @@ def paper_matched_null(members, carriers, cited, fbrf2pmid, trials=2000, seed=0)
     rng = random.Random(seed)
     at_least = 0
     for _ in range(trials):
-        drawn = [g for k, v in want.items() for g in rng.sample(pool[k], v)]
+        drawn = [g for k in sorted(want) for g in rng.sample(pool[k], want[k])]
         if sum(1 for g in drawn if shared_flag[g]) / len(drawn) >= observed:
             at_least += 1
     return at_least / trials
