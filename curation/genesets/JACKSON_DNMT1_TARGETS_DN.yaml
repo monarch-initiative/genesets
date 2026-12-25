@@ -1,0 +1,168 @@
+gene_set_id: MSIGDB:JACKSON_DNMT1_TARGETS_DN
+gene_set_name: JACKSON_DNMT1_TARGETS_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 22
+description: >-
+  Transcripts with lower expression following loss of Dnmt1 in cultured mouse embryonic fibroblasts. MSigDB
+  selects the at least twofold decreased expression entries from Table 2 of Jackson-Grusby et al. The
+  27 source probe IDs map to 22 distinct human genes in v2026.2.Hs. The measurements are RNA abundances.
+series: SERIES:JACKSON_DNMT1_TARGETS
+series_role: lower_after_dnmt1_loss
+contexts:
+  - term:
+      id: CL:0000057
+      label: fibroblast
+    context_type: cell_type
+    role_note: The RNA comparison used cultured mouse embryonic fibroblasts.
+  - term:
+      id: PR:000006606
+      label: DNA (cytosine-5)-methyltransferase 1
+    context_type: genetic_perturbation
+    role_note: Dnmt1 loss is the initiating perturbation. The arrays assay changes in RNA abundance.
+associations:
+  - term:
+      id: GO:0071514
+      label: genomic imprinting
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      IGF2 supplies the annotated overlap. H19, PEG3 and GRB10 are additional imprinted loci in the lower
+      expression arm. Their abundance supports dysregulation of imprinted transcripts, while the array
+      cannot establish parent-of-origin expression at any individual locus.
+    evidence:
+      - reference: PMID:11137995
+        reference_title: Loss of genomic methylation causes p53-dependent apoptosis and epigenetic deregulation.
+        supports: NEUTRAL
+        evidence_source: MODEL_ORGANISM
+        explanation: >-
+          The study describes oligonucleotide array profiling of fibroblasts after Dnmt1 loss. The MSigDB
+          mapping of the decreased Table 2 transcripts includes IGF2 (u71085-2_f_at), H19 (X58196_f_at),
+          PEG3 (Msa.2991.0_s_at), GRB10 (Msa.1529.0_at).
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.01183873
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 21
+      target_size: 11
+      overlap_genes: [IGF2]
+  - term:
+      id: GO:0005581
+      label: collagen trimer
+    aspect: cellular_component
+    category: core_component
+    confidence: high
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: mechanistic
+    curator_note: >-
+      COL6A1 and COL6A2 encode type VI collagen chains. COL9A1 and COL11A1 extend the pattern to other
+      collagen types. The coordinated decrease identifies a fibroblast matrix component without measuring
+      collagen deposition or assembled trimers.
+    evidence:
+      - reference: PMID:11137995
+        reference_title: Loss of genomic methylation causes p53-dependent apoptosis and epigenetic deregulation.
+        supports: NEUTRAL
+        evidence_source: MODEL_ORGANISM
+        explanation: >-
+          The study describes oligonucleotide array profiling of fibroblasts after Dnmt1 loss. The MSigDB
+          mapping of the decreased Table 2 transcripts includes COL6A1 (x66405_s_at), COL6A2 (x65582_s_at),
+          COL9A1 (Msa.1356.0_f_at), COL11A1 (D38162_s_at).
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 1.603315e-07
+      p_adjust: 0.003364397
+      overlap: 4
+      query_size: 21
+      target_size: 46
+      overlap_genes: [COL11A1, COL6A1, COL6A2, COL9A1]
+published_analyses:
+  - reference: PMID:25415051
+    reference_title: RUNX1, a transcription factor mutated in breast cancer, controls the fate of ER-positive
+      mammary luminal cells.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: Expression in Runx1-null versus wild-type mammary luminal cells.
+    annotation_source: MSigDB C2 CGP v3.1
+    data_url: https://cdn.elifesciences.org/articles/03881/elife-03881-fig4-data1-v2.xlsx
+    membership_note: Worksheet b reports 25 assayed genes from an older MSigDB collection.
+    summary: The Runx1-WT worksheet lists NES -1.1414045, nominal P 0.29113925 and FDR 0.6060066. The
+      result exceeds the 0.25 FDR cutoff.
+    reported_terms:
+      - reported_label: JACKSON_DNMT1_TARGETS_DN
+        authors_stance: reported
+        p_value: 0.29113925
+        p_adjust: 0.6060066
+        significant: false
+    membership_size: 25
+    correction: GSEA FDR
+    significance_threshold: 0.25
+  - reference: PMID:32381579
+    reference_title: The clinical and biological characteristics of NUP98-KDM5A pediatric acute myeloid
+      leukemia
+    analysis_role: reanalysis
+    tool: GAGE v2.30.0
+    method: Pediatric acute myeloid leukemia with NUP98-NSD1, supplementary Table 9 of downregulated gene
+      sets.
+    annotation_source: MSigDB
+    data_url: https://haematologica.org/article/download/9743/72887#page=130
+    membership_note: The historical expression analysis tested 23 genes. The current human set contains
+      22 unique symbols.
+    summary: Table 9 reports statistic -0.376168907, nominal P 0.005880264 and q 0.019510452.
+    reported_terms:
+      - reported_label: JACKSON_DNMT1_TARGETS_DN
+        authors_stance: reported
+        p_value: 0.005880264
+        p_adjust: 0.019510452
+    membership_size: 23
+    correction: GAGE q-value
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 21
+    membership_note: The worksheet reports 21 tested genes for this 22-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Up, tests the higher direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: JACKSON_DNMT1_TARGETS_DN
+        authors_stance: reported
+        p_value: 0.00217
+        p_adjust: 0.02473
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 21
+    membership_note: The worksheet reports 21 tested genes for this 22-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Dn, tests the lower direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: JACKSON_DNMT1_TARGETS_DN
+        authors_stance: reported
+        p_value: 0.99783
+        p_adjust: 1

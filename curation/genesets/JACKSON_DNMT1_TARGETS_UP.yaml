@@ -1,0 +1,200 @@
+gene_set_id: MSIGDB:JACKSON_DNMT1_TARGETS_UP
+gene_set_name: JACKSON_DNMT1_TARGETS_UP
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 81
+description: >-
+  Transcripts with higher expression following loss of Dnmt1 in cultured mouse embryonic fibroblasts.
+  MSigDB selects the at least twofold increased expression entries from Table 2 of Jackson-Grusby et al.
+  The 95 source probe IDs map to 81 distinct human genes in v2026.2.Hs. The measurements are RNA abundances.
+series: SERIES:JACKSON_DNMT1_TARGETS
+series_role: higher_after_dnmt1_loss
+contexts:
+  - term:
+      id: CL:0000057
+      label: fibroblast
+    context_type: cell_type
+    role_note: The RNA comparison used cultured mouse embryonic fibroblasts.
+  - term:
+      id: PR:000006606
+      label: DNA (cytosine-5)-methyltransferase 1
+    context_type: genetic_perturbation
+    role_note: Dnmt1 loss is the initiating perturbation. The arrays assay changes in RNA abundance.
+associations:
+  - term:
+      id: GO:0000077
+      label: DNA damage checkpoint signaling
+    aspect: biological_process
+    category: core_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      CDKN1A, CHEK1, MRE11 and RPA2 support a checkpoint response. The authors report cell-cycle dysregulation
+      and p53-dependent death. Increased RNA abundance does not directly establish checkpoint activation
+      or place each transcript under p53 control.
+    evidence:
+      - reference: PMID:11137995
+        reference_title: Loss of genomic methylation causes p53-dependent apoptosis and epigenetic deregulation.
+        supports: NEUTRAL
+        evidence_source: MODEL_ORGANISM
+        explanation: >-
+          The study describes oligonucleotide array profiling of fibroblasts after Dnmt1 loss. The MSigDB
+          mapping of the increased Table 2 transcripts includes CDKN1A (u09507_f_at), CHEK1 (AF016583_at),
+          MRE11 (u58987_s_at), RPA2 (D00812_s_at).
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.0005675039
+      p_adjust: 1.0
+      overlap: 4
+      query_size: 80
+      target_size: 92
+      overlap_genes: [CDKN1A, CHEK1, MRE11, RPA2]
+  - term:
+      id: GO:0008083
+      label: growth factor activity
+    aspect: molecular_function
+    category: supporting_process
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: mechanistic
+    curator_note: >-
+      CSF1, EREG and PDGFA contribute ligands to the growth factor and receptor signaling changes reported
+      in the fibroblasts. Their transcripts identify a potential change in extracellular signaling. The
+      experiment did not assay ligand secretion.
+    evidence:
+      - reference: PMID:11137995
+        reference_title: Loss of genomic methylation causes p53-dependent apoptosis and epigenetic deregulation.
+        supports: NEUTRAL
+        evidence_source: MODEL_ORGANISM
+        explanation: >-
+          The study describes oligonucleotide array profiling of fibroblasts after Dnmt1 loss. The MSigDB
+          mapping of the increased Table 2 transcripts includes CSF1 (m21952_s_at), EREG (D30782_s_at),
+          PDGFA (M29464_s_at).
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.0197741
+      p_adjust: 1.0
+      overlap: 3
+      query_size: 80
+      target_size: 139
+      overlap_genes: [CSF1, EREG, PDGFA]
+published_analyses:
+  - reference: PMID:42230995
+    reference_title: DREAM repressive activity links somatic mutation, lifespan and disease
+    analysis_role: reanalysis
+    tool: Pathway activity regression
+    method: The authors used expression of the UP set to represent DNMT1-related activity in cross-species
+      liver analyses of maximum lifespan.
+    annotation_source: MSigDB
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13367291/#F8
+    membership_note: Methods give 81 genes in the MSigDB input set.
+    summary: Extended Data Figure 2 compares pathway coefficients and the DREAM coefficient after controlling
+      for other pathway scores, including the DNMT1 score. The set is used as an expression score in regression.
+    reported_terms:
+      - reported_label: JACKSON_DNMT1_TARGETS_UP
+        authors_stance: reported
+    membership_size: 81
+  - reference: PMID:25415051
+    reference_title: RUNX1, a transcription factor mutated in breast cancer, controls the fate of ER-positive
+      mammary luminal cells.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: Expression in Runx1-null versus wild-type mammary luminal cells.
+    annotation_source: MSigDB C2 CGP v3.1
+    data_url: https://cdn.elifesciences.org/articles/03881/elife-03881-fig4-data1-v2.xlsx
+    membership_note: Worksheet a reports 72 assayed genes from an older MSigDB collection.
+    summary: The Runx1-null worksheet lists NES 0.76537883, nominal P 0.928125 and FDR 1. The result exceeds
+      the 0.25 FDR cutoff.
+    reported_terms:
+      - reported_label: JACKSON_DNMT1_TARGETS_UP
+        authors_stance: reported
+        p_value: 0.928125
+        p_adjust: 1
+        significant: false
+    membership_size: 72
+    correction: GSEA FDR
+    significance_threshold: 0.25
+  - reference: PMID:32381579
+    reference_title: The clinical and biological characteristics of NUP98-KDM5A pediatric acute myeloid
+      leukemia
+    analysis_role: reanalysis
+    tool: GAGE v2.30.0
+    method: Pediatric acute myeloid leukemia with NUP98-NSD1, supplementary Table 9 of downregulated gene
+      sets.
+    annotation_source: MSigDB
+    data_url: https://haematologica.org/article/download/9743/72887#page=125
+    membership_note: The historical expression analysis tested 74 genes. The current human set contains
+      81 unique symbols.
+    summary: Table 9 reports statistic -0.638327918, nominal P 7.30E-06 and q 5.24E-05.
+    reported_terms:
+      - reported_label: JACKSON_DNMT1_TARGETS_UP
+        authors_stance: reported
+        p_value: 7.3e-06
+        p_adjust: 5.24e-05
+    membership_size: 74
+    correction: GAGE q-value
+  - reference: PMID:30518876
+    reference_title: Obesity-associated inflammation promotes angiogenesis and breast cancer via angiopoietin-like
+      4
+    analysis_role: reanalysis
+    tool: GSEA
+    method: Comparison by ANGPTL4 expression in breast tumors.
+    annotation_source: MSigDB
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6440811.1/NIHMS1512660-supplement-2.pdf#page=13
+    membership_note: Supplementary Table S1 lists the name and scores without a tested membership count.
+    summary: The authors list the UP set in the ANGPTL4-high tertile, with NES -1.445621 and FDR 0.14490116.
+      The table uses negative scores for this side of the contrast.
+    reported_terms:
+      - reported_label: JACKSON_DNMT1_TARGETS_UP
+        authors_stance: reported
+        p_adjust: 0.14490116
+    correction: GSEA FDR
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 81
+    membership_note: The worksheet reports 81 tested genes for this 81-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Up, tests the higher direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: JACKSON_DNMT1_TARGETS_UP
+        authors_stance: reported
+        p_value: 0.04175
+        p_adjust: 0.18964
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 81
+    membership_note: The worksheet reports 81 tested genes for this 81-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Dn, tests the lower direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: JACKSON_DNMT1_TARGETS_UP
+        authors_stance: reported
+        p_value: 0.95825
+        p_adjust: 1
