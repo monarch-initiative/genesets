@@ -26,15 +26,16 @@ associations:
       label: actin cytoskeleton
     aspect: cellular_component
     category: core_component
-    confidence: high
+    confidence: medium
     specificity: broadly_expressed
     seed_source: curator_added
     recovery_status: annotation_supported
     insight: confirmatory
     curator_note: >-
-      ACTA2, ACTG2, ACTN1, ACTN4 and MYLK are among the 49 annotated members. Transcripts for structural
-      and contractile elements distinguish the PBSHMS line. The array does not establish the organization
-      of actin in individual cells.
+      ACTA2, ACTG2, ACTN1, ACTN4 and MYLK are among the 49 annotated UP genes. The structural and
+      contractile transcripts identify an actin component in this pair of arrays. One array per cell
+      line limits confidence in generalizing the difference, and expression does not measure actin
+      organization in individual cells.
     evidence:
       - reference: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE98980
         reference_title: Transcriptome differences during blebbishield emergency program and between cell
@@ -89,6 +90,41 @@ associations:
       query_size: 373
       target_size: 116
       overlap_genes: [EPPK1, KRT16, KRT17, KRT7, KRT80]
+  - term:
+      id: GO:0007155
+      label: cell adhesion
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      The authors identified adhesion among their higher-expression groups in Figure 3D. CDH2, DSG2,
+      ITGAV and ITGB1 are among the annotated UP members. This pair of arrays supports an
+      adhesion-related transcriptional component. No adhesion assay was performed in this comparison.
+    evidence:
+      - reference: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE98980
+        reference_title: Transcriptome differences during blebbishield emergency program and between cell
+          lines that differ in tumorigenecity
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          The GSE98980 PBSHMS (GSM2629592) to parental RT4P (GSM2629587) log2 signal ratios include CDH2
+          (ILMN_1779228, +2.78), ITGAV (ILMN_2169439, +0.86), ITGB1 (ILMN_1714820, +0.73), and ITGB1
+          (ILMN_2383934, +0.83).
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 3.963877e-05
+      p_adjust: 0.83178
+      overlap: 33
+      query_size: 373
+      target_size: 807
+      overlap_genes: [ACTB, ACTN1, ADAM9, ANXA2, ATP2A2, BSG, CCN1, CD151, CDH2, CTNNB1, CTTN, CYFIP2,
+      DLC1, DSG2, EGFR, FAT1, FLRT3, ITGAV, ITGB1, JUP, KITLG, LAMA5, OLR1, PALLD, PCDH7, PDLIM5,
+      PLXNB2, RAC1, SPOCK1, THBS1, VCL, VMP1, ZYX]
 published_analyses:
   - reference: PMID:28855211
     reference_title: The Blebbishield Emergency Program Overrides Chromosomal Instability and Phagocytosis
@@ -269,7 +305,7 @@ published_analyses:
       Small-Molecule Reactivator.
     analysis_role: reanalysis
     tool: GSEA
-    method: Gene set enrichment analysis of the expression contrast in NUGC-3 xenografts sampled 24h hours
+    method: Gene set enrichment analysis of the expression contrast in NUGC-3 xenografts sampled 24 hours
       after daily rezatapopt dose 4, compared with vehicle.
     annotation_source: MSigDB C2
     membership_size: 27
