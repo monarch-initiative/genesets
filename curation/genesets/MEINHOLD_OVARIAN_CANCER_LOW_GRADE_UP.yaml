@@ -6,33 +6,41 @@ taxon:
   id: NCBITaxon:9606
   label: Homo sapiens
 direction: UP
-n_genes: 15
+n_genes: 12
 description: >-
   Genes with higher RNA expression in the combined low-malignant-potential and grade 1 serous
   ovarian tumor group than in grade 2 or 3 invasive tumors. This is the grouped expression
   comparison from Table 2.
 series: SERIES:MEINHOLD_OVARIAN_CANCER_LOW_GRADE
 series_role: higher in borderline or grade 1 serous tumors
+contexts:
+- term:
+    id: UBERON:0000992
+    label: ovary
+  context_type: anatomical_structure
+  role_note: The comparison concerns serous ovarian tumors across histologic grades.
 associations:
 - term:
     id: GO:0008285
     label: negative regulation of cell population proliferation
   aspect: biological_process
-  category: core_process
+  category: marker_driven_plausible
   confidence: medium
   specificity: broadly_expressed
   seed_source: curator_added
   recovery_status: annotation_supported
   insight: confirmatory
   curator_note: >-
-    CDKN1A is the sole annotated inhibitor of cell population proliferation in the released
-    positive arm. The authors measured higher p21 in the low-grade group. This single gene
-    supports a specific aspect of their low-grade expression profile.
+    CDKN1A, which encodes p21, is the only one of the 12 released UP members annotated to
+    negative regulation of cell population proliferation. It supports a growth-inhibitor
+    interpretation for this marker. Its expression alone cannot establish the proliferation rate
+    of these tumors.
   evidence:
   - reference: PMID:15558012
     reference_title: Molecular and prognostic distinction between serous ovarian carcinomas of varying grade and malignant potential.
     evidence_source: HUMAN_CLINICAL
     supports: SUPPORT
     explanation: >-
-      The paper places the growth inhibitor p21 among the features of borderline and grade 1
-      tumors and contrasts that finding with expression of cycling genes in the higher grades.
+      MSigDB assigns CDKN1A to the higher-expression LMP/G1 column of Table 2. The study
+      abstract also reports high p21/WAF1 in a majority of borderline and grade 1 tumors.
+      Neither observation directly measures the rate of proliferation.
