@@ -32,9 +32,9 @@ associations:
     recovery_status: annotation_supported
     insight: confirmatory
     curator_note: >-
-      Several higher transcripts encode chaperonins or their partners, including TCP1, CCT2, CCT3, CCT8
-      and HSPE1. Karlsson et al. independently identified protein folding among the enriched categories
-      in the stimulated wild-type cells. The authors found the clearest enrichment at the early time point.
+      TCP1, CCT2, CCT3 and CCT8 encode chaperonin subunits. BAG2 and HSPE1 also participate in
+      chaperone-assisted folding. Together these higher transcripts support one protein-folding
+      interpretation for the UP arm.
     evidence:
       - reference: PMID:15769904
         reference_title: Gene expression profiling demonstrates that TGF-beta1 signals exclusively through
@@ -64,9 +64,9 @@ associations:
     recovery_status: annotation_supported
     insight: confirmatory
     curator_note: >-
-      EIF2S1, EIF2S2, EIF3A, EIF3B and EIF5 represent distinct parts of the translation initiation machinery.
-      The RNA levels support regulation of this machinery. Translation rates were outside the scope of
-      the array.
+      EIF2S1, EIF2S2, EIF3A, EIF3B and EIF5 represent several parts of the translation initiation
+      machinery. Their higher transcripts support a change in the machinery available for protein
+      synthesis alongside the folding program. The arrays did not measure translation rates.
     evidence:
       - reference: PMID:15769904
         reference_title: Gene expression profiling demonstrates that TGF-beta1 signals exclusively through
@@ -85,6 +85,40 @@ associations:
       query_size: 121
       target_size: 51
       overlap_genes: [EIF2B3, EIF2S1, EIF2S2, EIF3A, EIF3B, EIF4G1, EIF5]
+  - term:
+      id: GO:0071560
+      label: cellular response to transforming growth factor beta stimulus
+    aspect: biological_process
+    category: core_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      PTK2, ZMIZ1 and ZYX carry this response annotation. CCN2 and PMEPA1 also have higher expression
+      in stimulated wild-type fibroblasts than in unstimulated Alk5-null fibroblasts, although they
+      fall outside this GOA overlap. The comparison combines treatment and genotype. It cannot identify
+      direct SMAD targets or isolate the effect of treatment in wild-type cells.
+    evidence:
+      - reference: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE1742
+        reference_title: TGFbeta signalling in fibroblasts.
+        supports: NEUTRAL
+        evidence_source: MODEL_ORGANISM
+        explanation: >-
+          Subtracting the mean log2 test/reference ratio in the four null arrays from the mean in the six
+          stimulated wild-type arrays gives +0.835 for AW536852 (PTK2), +0.681 for AI842011 (ZMIZ1)
+          and +2.135 for AW555565 (ZYX). The corresponding differences for AI851778 (CCN2) and
+          AW557419 (PMEPA1) are +3.615 and +3.095. Each array used a common wild-type reference.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.04169214
+      p_adjust: 1.0
+      overlap: 3
+      query_size: 121
+      target_size: 123
+      overlap_genes: [PTK2, ZMIZ1, ZYX]
 published_analyses:
   - reference: PMID:15769904
     reference_title: Gene expression profiling demonstrates that TGF-beta1 signals exclusively through
@@ -200,7 +234,7 @@ published_analyses:
     correction: GSEA FDR
   - reference: PMID:30518876
     reference_title: Obesity-associated inflammation promotes angiogenesis and breast cancer via angiopoietin-like
-      4
+      4.
     analysis_role: reanalysis
     tool: GSEA
     method: Breast tumors stratified by growth-factor expression tertiles.
