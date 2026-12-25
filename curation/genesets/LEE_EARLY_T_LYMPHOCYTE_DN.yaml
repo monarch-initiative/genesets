@@ -1,0 +1,273 @@
+gene_set_id: MSIGDB:LEE_EARLY_T_LYMPHOCYTE_DN
+gene_set_name: LEE_EARLY_T_LYMPHOCYTE_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 56
+description: >-
+  Genes with lower expression in human fetal intrathymic T progenitors and double-positive thymocytes
+  relative to CD4 single-positive thymocytes and naive cord and adult blood CD4 T cells. Lee et al. grouped
+  five developmental stages with a self-organizing map. MSigDB maps the 76 cluster C6 probes to 56 human
+  genes.
+series: SERIES:LEE_EARLY_T_LYMPHOCYTE
+series_role: lower_in_early_versus_later_CD4_T_cell_stages
+contexts:
+  - term:
+      id: CL:0000624
+      label: CD4-positive, alpha-beta T cell
+    context_type: cell_type
+    role_note: The study follows human CD4 T-cell maturation from fetal thymus to naive cord and adult
+      blood CD4 cells. The early group also includes double-positive thymocytes.
+associations:
+  - term:
+      id: GO:0072678
+      label: T cell migration
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      The late-stage arm includes S1PR1 and GPR183, two receptors annotated for T-cell migration. CCR7
+      also belongs to this arm. These expression changes are consistent with acquisition of migratory
+      capacity in maturing cells. Cell movement was not assayed.
+    evidence:
+      - reference: PMID:15210650
+        reference_title: Gene expression profiles during human CD4+ T cell differentiation.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          The GSE1460 stage means give early-minus-late differences in deposited signal of S1PR1 (204642_at,
+          -2.43), GPR183 (205419_at, -3.34). Each stage was weighted equally and the stromal controls
+          were excluded.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.00283255
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 53
+      target_size: 29
+      overlap_genes: [GPR183, S1PR1]
+  - term:
+      id: GO:0042612
+      label: MHC class I protein complex
+    aspect: cellular_component
+    category: marker_driven_plausible
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      The later-stage populations express more transcripts mapping to HLA-A, HLA-B and HLA-E, the heavy
+      chains of class I MHC molecules. The measurements do not establish surface protein abundance or
+      peptide presentation.
+    evidence:
+      - reference: PMID:15210650
+        reference_title: Gene expression profiles during human CD4+ T cell differentiation.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          The GSE1460 stage means give early-minus-late differences in deposited signal of HLA-A (213932_x_at,
+          -1.77), HLA-B (208729_x_at, -2.65), HLA-E (200904_at, -2.98). Each stage was weighted equally
+          and the stromal controls were excluded.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 1.91437e-07
+      p_adjust: 0.004017114
+      overlap: 3
+      query_size: 53
+      target_size: 5
+      overlap_genes: [HLA-A, HLA-B, HLA-E]
+published_analyses:
+  - reference: PMID:15210650
+    reference_title: Gene expression profiles during human CD4+ T cell differentiation.
+    analysis_role: original
+    method: Affymetrix HG-U133A/B expression profiling and self-organizing map clustering of five purified
+      developmental populations.
+    membership_note: MSigDB identifies supplementary Table 3-2S, cluster C6, with 76 released probe IDs.
+      The Hs release maps these IDs to 56 genes.
+    summary: The expression pattern is lower in the two early thymocyte populations than in the three
+      later populations. Stromal cultures provided a separate tissue control. All release probes have
+      the expected sign in the deposited stage means.
+    data_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE1460
+  - reference: PMID:28706887
+    reference_title: Associations between gene expression profiles of invasive breast cancer and Breast
+      Imaging Reporting and Data System MRI lexicon
+    analysis_role: reanalysis
+    tool: GSEA
+    annotation_source: MSigDB
+    method: Expression-defined groups of invasive breast cancers with matched MRI.
+    summary: The positive-score supplement reports NES 0.51548606.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC5507787.1/astr-93-18-s003.pdf#page=55
+    reported_terms:
+      - reported_label: LEE_EARLY_T_LYMPHOCYTE_DN
+        authors_stance: reported
+        p_value: 0.9367589
+        p_adjust: 0.9846702
+        significant: false
+    membership_size: 23
+    membership_note: This analysis used a signature version with 23 tested genes.
+    correction: GSEA FDR
+  - reference: PMID:32381579
+    reference_title: The clinical and biological characteristics of NUP98-KDM5A pediatric acute myeloid
+      leukemia
+    analysis_role: reanalysis
+    tool: GAGE v2.30.0
+    annotation_source: MSigDB
+    method: Gene-set testing in NUP98-NSD1 pediatric acute myeloid leukemia.
+    summary: Supplementary Table 9 groups the signature with downregulated gene sets and reports statistic
+      -1.082518197.
+    data_url: https://haematologica.org/article/download/9743/72887#page=121
+    reported_terms:
+      - reported_label: LEE_EARLY_T_LYMPHOCYTE_DN
+        authors_stance: reported
+        p_value: 3.74e-13
+        p_adjust: 1.18e-11
+    membership_size: 54
+    membership_note: This analysis used a signature version with 54 tested genes.
+    correction: GAGE q-value
+  - reference: PMID:31432181
+    reference_title: Clinical significance and prospective molecular mechanism of C‑C motif chemokine
+      receptors in patients with early‑stage pancreatic ductal adenocarcinoma after pancreaticoduodenectomy.
+    analysis_role: reanalysis
+    tool: GSEA
+    annotation_source: MSigDB
+    method: Early-stage pancreatic ductal adenocarcinomas grouped by median CCR5 expression.
+    summary: The CCR5-high table reports NES 1.898886 and nominal P 0.00811359.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6775805.1/Supplementary_Data4.pdf#page=6
+    reported_terms:
+      - reported_label: LEE_EARLY_T_LYMPHOCYTE_DN
+        authors_stance: reported
+        p_value: 0.00811359
+        p_adjust: 0.051510327
+        significant: true
+    membership_size: 54
+    membership_note: This analysis used a signature version with 54 tested genes.
+    correction: GSEA FDR < 0.25 and nominal P < 0.05
+  - reference: PMID:31432181
+    reference_title: Clinical significance and prospective molecular mechanism of C‑C motif chemokine
+      receptors in patients with early‑stage pancreatic ductal adenocarcinoma after pancreaticoduodenectomy.
+    analysis_role: reanalysis
+    tool: GSEA
+    annotation_source: MSigDB
+    method: Early-stage pancreatic ductal adenocarcinomas grouped by median CCR6 expression.
+    summary: The CCR6-high table reports NES 2.00704 and nominal P <0.001.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6775805.1/Supplementary_Data6.pdf#page=1
+    reported_terms:
+      - reported_label: LEE_EARLY_T_LYMPHOCYTE_DN
+        authors_stance: reported
+        p_adjust: 0.05989
+        significant: true
+    membership_size: 54
+    membership_note: This analysis used a signature version with 54 tested genes.
+    correction: GSEA FDR < 0.25 and nominal P < 0.05
+  - reference: PMID:31432181
+    reference_title: Clinical significance and prospective molecular mechanism of C‑C motif chemokine
+      receptors in patients with early‑stage pancreatic ductal adenocarcinoma after pancreaticoduodenectomy.
+    analysis_role: reanalysis
+    tool: GSEA
+    annotation_source: MSigDB
+    method: Early-stage pancreatic ductal adenocarcinomas grouped by median CCR9 expression.
+    summary: The CCR9-high table reports NES 2.019495 and nominal P <0.001.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6775805.1/Supplementary_Data8.pdf#page=1
+    reported_terms:
+      - reported_label: LEE_EARLY_T_LYMPHOCYTE_DN
+        authors_stance: reported
+        p_adjust: 0.081451
+        significant: true
+    membership_size: 54
+    membership_note: This analysis used a signature version with 54 tested genes.
+    correction: GSEA FDR < 0.25 and nominal P < 0.05
+  - reference: PMID:25415051
+    reference_title: RUNX1, a transcription factor mutated in breast cancer, controls the fate of ER-positive
+      mammary luminal cells.
+    analysis_role: reanalysis
+    tool: GSEA
+    annotation_source: MSigDB
+    method: Runx1-null versus wild-type mouse mammary luminal cells.
+    summary: The Runx1-null worksheet reports NES 0.921375.
+    data_url: https://cdn.elifesciences.org/articles/03881/elife-03881-fig4-data1-v2.xlsx
+    reported_terms:
+      - reported_label: LEE_EARLY_T_LYMPHOCYTE_DN
+        authors_stance: reported
+        p_value: 0.58
+        p_adjust: 0.94405997
+        significant: false
+    membership_size: 36
+    membership_note: This analysis used a signature version with 36 tested genes.
+    correction: GSEA FDR
+  - reference: PMID:27347385
+    reference_title: A cross-package Bioconductor workflow for analysing methylation array data
+    analysis_role: reanalysis
+    tool: missMethyl gsameth
+    annotation_source: MSigDB
+    method: CpG-aware gene set testing of differential methylation in naive versus regulatory T cells.
+    summary: The version 3 workflow reports that 25 of 57 genes in this signature overlap genes with differentially
+      methylated CpG sites. This test measures methylation and gives no expression direction.
+    data_url: https://f1000research.com/articles/5-1281/v3
+    reported_terms:
+      - reported_label: LEE_EARLY_T_LYMPHOCYTE_DN
+        authors_stance: reported
+        p_value: 8.25660086765e-13
+        p_adjust: 3.90124390997e-10
+    membership_size: 57
+    membership_note: This analysis used a signature version with 57 tested genes.
+    correction: Workflow-reported FDR
+  - reference: PMID:27494826
+    reference_title: Gene Expression Profiling in Blood Provides Reproducible Molecular Insights into
+      Asthma Control.
+    analysis_role: reanalysis
+    tool: GSEA
+    annotation_source: MSigDB
+    method: Replicated blood gene expression signatures associated with asthma control.
+    summary: The authors identify the DN signature among the C2 CGP sets enriched during optimal asthma
+      control.
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5394783/
+    reported_terms:
+      - reported_label: LEE_EARLY_T_LYMPHOCYTE_DN
+        authors_stance: reported
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 58
+    membership_note: The worksheet reports 58 tested genes for this 56-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Up, tests the higher direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: LEE_EARLY_T_LYMPHOCYTE_DN
+        authors_stance: reported
+        p_value: 0.0021
+        p_adjust: 0.02411
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 58
+    membership_note: The worksheet reports 58 tested genes for this 56-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Dn, tests the lower direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: LEE_EARLY_T_LYMPHOCYTE_DN
+        authors_stance: reported
+        p_value: 0.9979
+        p_adjust: 1
