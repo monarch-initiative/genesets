@@ -1,0 +1,131 @@
+gene_set_id: LIT:STEIGMEYER_2026_GCPII_INHIBITION_MACAQUE_ERC_UP
+gene_set_name: STEIGMEYER_2026_GCPII_INHIBITION_MACAQUE_ERC_UP
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9544
+  label: Macaca mulatta
+direction: UP
+series: SERIES:STEIGMEYER_2026_GCPII_INHIBITION_MACAQUE_ERC
+series_role: up
+n_genes: 749
+description: >-
+  Entorhinal cortex proteins with a higher mean label-free intensity in aged
+  rhesus macaques given the GCPII inhibitor 2-MPPA daily for six months
+  (n = 4) than in vehicle-treated animals (n = 4), from Steigmeyer et al.
+  (Acta Neuropathol Commun 2026, PMID:43229322,
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC13894872/). The study tests a
+  stated hypothesis: GCPII inhibition raises NAAG signalling through mGluR3
+  and so protects the vulnerable association cortices.
+  MEMBERSHIP: Supplementary Material 10, ERC sheet (Perseus output, 1,297
+  quantified protein groups). The authors put every protein with a positive
+  t-test difference into the GO analysis, ranked by difference times
+  -log10 p (Supplementary Material 11, 753 mapped). This file holds those
+  proteins by gene symbol, 749 after dropping LOC identifiers and an
+  unnamed group. No protein passes FDR (lowest q value 0.26); only eight
+  meet the authors' own p below 0.05 and two-fold cut.
+  DESIGN AND BACKGROUND: PANTHER overrepresentation against all 21,893
+  macaque genes, which ignores the ranking and treats every detectable
+  brain protein as a hit. Synapse is 3.5-fold over the genome here and
+  4.0-fold in the down list too, which shows the term reflects what mass
+  spectrometry detects in cortex, not the drug. Against the 1,253 quantified
+  proteins, synapse falls to 0.96-fold.
+  INTERPRETATION: the highlighted protein deneddylation result is seven
+  signalosome subunits (COPS2, COPS3, COPS4, COPS5, COPS7A, COPS8,
+  GPS1) out of eight quantified, which against the quantified proteins is
+  1.5-fold (p about 0.10) when 60 percent of all proteins lean up. The amyloid
+  fibril terms are prefoldin and chaperone proteins (PFDN2, PFDN5, PFDN6,
+  VBP1, CRYAB) plus APOE, also not enriched over what was detected.
+contexts:
+- term:
+    id: UBERON:0002728
+    label: entorhinal cortex
+  context_type: anatomical_structure
+  role_note: Frozen postmortem blocks from aged macaques (21 to 29 years, six female); bulk tissue, label-free LC-MS/MS.
+associations:
+- term:
+    id: GO:0000338
+    label: protein deneddylation
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: nonspecific
+  confidence: high
+  specificity: broadly_expressed
+  recovery_status: annotation_supported
+  artifact_cause: screen_or_assay_artifact
+  curator_note: >-
+    Seven carriers, all signalosome subunits, 16.7-fold over the genome
+    but 1.5-fold over the quantified proteins (p about 0.10). The
+    signalosome is an abundant complex that is detected whole; the genome
+    background turns its detection into an enrichment.
+  evidence:
+  - reference: PMID:43229322
+    reference_title: Region-specific proteomic analysis of aging rhesus macaques following chronic glutamate-carboxypeptidase-II (GCPII) inhibition elucidates potential treatment strategies for sporadic Alzheimer's disease
+    supports: SUPPORT
+    evidence_source: MODEL_ORGANISM
+    snippet: By enhancing protein deneddylation, 2-MPPA may serve to protect against neurodegeneration by acting on this pathway
+    explanation: The authors' reading of their top up term.
+- term:
+    id: GO:1905907
+    label: negative regulation of amyloid fibril formation
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: nonspecific
+  confidence: high
+  specificity: broadly_expressed
+  recovery_status: annotation_supported
+  artifact_cause: screen_or_assay_artifact
+  curator_note: >-
+    Six carriers (APOE, CRYAB and the prefoldin subunits PFDN2, PFDN5, PFDN6
+    and VBP1), 13-fold over the genome and 1.4-fold over the quantified
+    proteins (p about 0.15). These are abundant chaperones, so the term says
+    nothing about amyloid handling after treatment.
+- term:
+    id: GO:0045202
+    label: synapse
+  seed_source: curator_added
+  aspect: cellular_component
+  category: nonspecific
+  confidence: high
+  specificity: lineage_shared
+  recovery_status: annotation_supported
+  artifact_cause: screen_or_assay_artifact
+  curator_note: >-
+    Added as the control for the background problem: 224 carriers, 3.5-fold
+    over the genome and 0.96-fold over the quantified proteins. The down
+    list is just as enriched over the genome, so synaptic terms in either
+    direction, including the authors' synaptic vesicle localization,
+    measure cortical tissue, not the drug.
+published_analyses:
+- reference: PMID:43229322
+  reference_title: Region-specific proteomic analysis of aging rhesus macaques following chronic glutamate-carboxypeptidase-II (GCPII) inhibition elucidates potential treatment strategies for sporadic Alzheimer's disease
+  analysis_role: original
+  tool: PANTHER
+  method: >-
+    PANTHER overrepresentation (Fisher, Bonferroni) on geneontology.org with
+    GO biological process complete, all proteins with a positive treatment
+    difference as input and all Macaca mulatta genes as reference.
+  annotation_source: GO
+  membership_size: 753
+  membership_note: 753 mapped by PANTHER; this file holds 749 gene symbols.
+  correction: Bonferroni
+  significance_threshold: 0.05
+  data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13894872/
+  summary: >-
+    Supplementary Material 11 and Fig. 4a: top up terms in ERC include
+    regulation of Golgi inheritance, protein deneddylation, tubulin complex
+    assembly, negative regulation of amyloid fibril formation and synaptic
+    vesicle localization.
+  snippet: Protein lists generated from label-free quantification were sorted by values of
+  reported_terms:
+  - reported_label: protein deneddylation
+    term:
+      id: GO:0000338
+      label: protein deneddylation
+    significant: true
+    authors_stance: highlighted
+  - reported_label: negative regulation of amyloid fibril formation
+    term:
+      id: GO:1905907
+      label: negative regulation of amyloid fibril formation
+    significant: true
+    authors_stance: highlighted
