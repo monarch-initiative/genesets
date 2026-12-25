@@ -1,0 +1,135 @@
+gene_set_id: LIT:LEITZ_2026_IPF_SERUM_PROTEOME_UP
+gene_set_name: LEITZ_2026_IPF_SERUM_PROTEOME_UP
+collection: LIT:DISEASE_ACTIVITY
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+series: SERIES:LEITZ_2026_IPF_SERUM_PROTEOME
+series_role: up
+n_genes: 39
+description: >-
+  Serum proteins higher in men with newly diagnosed idiopathic pulmonary
+  fibrosis (IPF, n = 58, before antifibrotic therapy) than in controls (n =
+  18), by LC-MS/MS, from Leitz et al. (Respir Res 2026, PMID:43140157,
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC13839804/). The study asks how
+  pirfenidone and nintedanib change the serum proteome; the treatment
+  effects came to three proteins each, so the disease contrast carries the
+  paper.
+  MEMBERSHIP: Additional file 1, limma IPF baseline versus control, FDR
+  below 0.05 and absolute log2 fold change above 0.15: 48 protein groups on
+  39 genes (several immunoglobulin groups share a gene).
+  DESIGN AND BACKGROUND: the controls were men with pulmonary hamartoma,
+  and 8 of 18 were current smokers against 4 of 58 patients; the model
+  adjusted for age only. Pathway analysis was GSEA on Reactome and GO with
+  the quantified proteins as the universe, which is the right choice.
+  INTERPRETATION: 28 of the 39 genes are immunoglobulin chains, mostly
+  variable segments. In Reactome these chains sit inside "Leishmania
+  parasite growth and survival", "FCGR dependent phagocytosis" and
+  "classical antibody-mediated complement activation", which is why those
+  terms top the up direction. They describe more serum antibody, not
+  parasites or phagocytosis. The non-antibody part (SFTPB, BPIFB1, A2M,
+  ECM1, FBLN1, EFEMP1, VWF) is the lung epithelial and matrix leak the
+  authors describe.
+contexts:
+- term:
+    id: UBERON:0001977
+    label: blood serum
+  context_type: anatomical_structure
+  role_note: Biobank serum, DIA LC-MS/MS, 617 protein groups on 502 proteins quantified.
+- term:
+    id: MONDO:0800504
+    label: idiopathic pulmonary fibrosis
+  context_type: disease
+  role_note: Newly diagnosed, before pirfenidone or nintedanib; all male.
+associations:
+- term:
+    id: GO:0003823
+    label: antigen binding
+  seed_source: curator_added
+  aspect: molecular_function
+  category: core_process
+  confidence: high
+  specificity: lineage_shared
+  recovery_status: annotation_supported
+  curator_note: >-
+    Twenty-five carriers, the immunoglobulin chains: 2.2-fold over the
+    quantified proteins (p about 1e-6) and about 64-fold over the genome.
+    The real content of the list.
+  evidence:
+  - reference: PMID:43140157
+    reference_title: Comparative serum proteomics of idiopathic pulmonary fibrosis patients treated with pirfenidone or nintedanib
+    supports: SUPPORT
+    evidence_source: HUMAN_CLINICAL
+    snippet: Further we found a stringent upregulation of immunoglobulin light chains in IPF patients, representing a uniform, coordinated enhancement of B cell derived protein production
+    explanation: The authors' own reading of the immunoglobulin rise.
+- term:
+    id: GO:0019814
+    label: immunoglobulin complex
+  seed_source: curator_added
+  aspect: cellular_component
+  category: core_component
+  confidence: high
+  specificity: lineage_shared
+  recovery_status: annotation_gap
+  curator_note: >-
+    Fifteen carriers, 1.8-fold over the quantified proteins (p about 8e-3).
+    Fewer than the 28 immunoglobulin genes in the list: many variable
+    segments carry antigen binding but not this component.
+- term:
+    id: GO:0006958
+    label: complement activation, classical pathway
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: false_association
+  confidence: high
+  specificity: lineage_shared
+  recovery_status: false_association
+  artifact_cause: multifunctional_gene_bias
+  curator_note: >-
+    The authors' Reactome term "classical antibody-mediated complement
+    activation" (45 members, up). In GO only IGHA1 carries the
+    classical-pathway term here, and no complement protein rose. The
+    Reactome version is antibody chains listed as pathway members.
+- term:
+    id: GO:0007596
+    label: blood coagulation
+  seed_source: curator_added
+  aspect: biological_process
+  category: nonspecific
+  confidence: low
+  specificity: broadly_expressed
+  recovery_status: annotation_supported
+  artifact_cause: overly_general_term
+  curator_note: >-
+    Two carriers (VWF, A2M), not enriched against the quantified proteins
+    (p about 0.9) though 7-fold over the genome; a reminder that serum
+    lists always look like blood proteins against a genome background.
+published_analyses:
+- reference: PMID:43140157
+  reference_title: Comparative serum proteomics of idiopathic pulmonary fibrosis patients treated with pirfenidone or nintedanib
+  analysis_role: original
+  tool: clusterProfiler
+  method: >-
+    Preranked GSEA on limma statistics for IPF baseline versus control,
+    Reactome and GO, with the quantified proteins as the universe.
+  annotation_source: Reactome
+  membership_size: 48
+  membership_note: 48 protein groups; this file holds their 39 genes.
+  correction: FDR
+  significance_threshold: 0.05
+  data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13839804/
+  summary: >-
+    Additional file 2: up in IPF, anti-inflammatory response favouring
+    Leishmania parasite infection, Leishmania parasite growth and survival,
+    classical antibody-mediated complement activation, FCGR dependent
+    phagocytosis and FCGR activation, all with 42 to 45 members and driven
+    by immunoglobulin chains.
+  snippet: Comparison of IPF patients with healthy controls identified 126 protein groups with statistically significant differential abundance
+  reported_terms:
+  - reported_label: Classical antibody-mediated complement activation
+    term:
+      id: GO:0006958
+      label: complement activation, classical pathway
+    significant: true
+    authors_stance: reported
