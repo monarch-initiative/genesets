@@ -1,0 +1,150 @@
+gene_set_id: MSIGDB:HUMMEL_BURKITTS_LYMPHOMA_UP
+gene_set_name: HUMMEL_BURKITTS_LYMPHOMA_UP
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 42
+description: >-
+  Transcripts higher in the molecular Burkitt lymphoma classifier relative to other aggressive mature
+  B-cell lymphomas. MSigDB maps 50 source probes from Supplementary Table 5.3.1S to 42 distinct genes.
+  In GSE4475 all 50 probes have the named direction when the eight diagnostic core cases are compared
+  with 164 morphology-defined diffuse large B-cell lymphomas. All 50 have the same direction in a separate
+  test-set comparison of 16 histologically atypical Burkitt lymphomas with 85 diffuse large B-cell lymphomas.
+  Both MPI-223 profiles were omitted because they span the training and test groups.
+series: SERIES:HUMMEL_BURKITTS_LYMPHOMA
+series_role: higher_in_molecular_Burkitt_lymphoma
+contexts:
+  - term:
+      id: MONDO:0007243
+      label: Burkitt lymphoma
+    context_type: disease
+    role_note: The RNA profiles came from diagnostic biopsies of aggressive mature B-cell lymphomas, including
+      the study’s Burkitt core group.
+  - term:
+      id: CL:0000236
+      label: B cell
+    context_type: cell_type
+    role_note: The profiled tumors were mature B-cell lymphomas.
+associations:
+  - term:
+      id: GO:0030098
+      label: lymphocyte differentiation
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      LEF1 and TCF3 give this arm a lymphoid transcription-factor signal. The two groups were both aggressive
+      B-cell lymphomas, so these markers cannot establish that the tumors differed in their rate of differentiation.
+    evidence:
+      - reference: PMID:16760442
+        reference_title: A biologic definition of Burkitt's lymphoma from transcriptional and genomic
+          profiling.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          The GSE4475 test-set arrays show higher mean signals for LEF1 probe 221558_s_at and TCF3 probe
+          209153_s_at in histologically atypical Burkitt cases than in diffuse large B-cell lymphoma.
+          The differences are 1.62 and 1.29 on the deposited array scale.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.06925982
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 39
+      target_size: 215
+      overlap_genes: [LEF1, TCF3]
+  - term:
+      id: GO:0005874
+      label: microtubule
+    aspect: cellular_component
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      TUBA1A, TUBB2A and TUBB2B encode alpha- and beta-tubulins. Their higher RNA supports a cytoskeletal
+      component in the classifier. The microarrays measured neither spindle abundance nor mitotic rate.
+    evidence:
+      - reference: PMID:16760442
+        reference_title: A biologic definition of Burkitt's lymphoma from transcriptional and genomic
+          profiling.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          The held-out morphologic comparison in GSE4475 gives higher expression for the mapped tubulin
+          probes 209118_s_at, 204141_at and 214023_x_at. Their group mean differences are 0.76, 1.92 and
+          1.66 on the deposited scale.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.006613439
+      p_adjust: 1.0
+      overlap: 4
+      query_size: 39
+      target_size: 375
+      overlap_genes: [TCP1, TUBA1A, TUBB2A, TUBB2B]
+published_analyses:
+  - reference: PMID:31780653
+    reference_title: Dissection of gene expression datasets into clinically relevant interaction signatures
+      via high-dimensional correlation maximization.
+    analysis_role: reanalysis
+    method: Enrichment of prior gene expression signatures in a ranking by gene strength for component
+      k = 11. The authors used permutation tests.
+    annotation_source: Published gene expression signatures
+    membership_note: The authors name this MSigDB arm. They do not give its tested gene count alongside
+      the result.
+    summary: The authors report enrichment score 0.741 for this arm and permutation P ≤ 0.001. They interpret
+      the paired scores as a Burkitt-like expression profile in a subset of diffuse large B-cell lymphoma
+      samples.
+    reported_terms:
+      - reported_label: HUMMEL_BURKITTS_LYMPHOMA_UP
+        significant: true
+        authors_stance: highlighted
+        note: Enrichment score 0.741. Permutation P was reported as an upper bound.
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 41
+    membership_note: The worksheet reports 41 tested genes for this 42-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Up, tests the higher direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: HUMMEL_BURKITTS_LYMPHOMA_UP
+        authors_stance: reported
+        p_value: 0.57341
+        p_adjust: 0.85256
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 41
+    membership_note: The worksheet reports 41 tested genes for this 42-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Dn, tests the lower direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: HUMMEL_BURKITTS_LYMPHOMA_UP
+        authors_stance: reported
+        p_value: 0.4266
+        p_adjust: 1
