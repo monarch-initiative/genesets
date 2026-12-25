@@ -92,6 +92,16 @@ def read_gaf(path):
                 continue
             marker, sym, term, refs, code = f[1], f[2], f[4], f[5], f[6]
             symbols.add(sym)
+            # PREFER THE GENE-LEVEL SYMBOL. The mouse GAF carries isoform rows whose
+            # DB_Object_Symbol is a label like "mMITF/iso:M" alongside the gene's own
+            # "Mitf" row, under the SAME marker id. A plain assignment keeps whichever
+            # row comes last, so for the 579 markers that have both, the gene symbol
+            # was being overwritten by the isoform label -- putting a pseudo-symbol in
+            # the membership that matches only the few isoform-level annotations and
+            # so drops out of every carrier count. No marker is isoform-only, checked
+            # over the whole file, so skipping these never loses a gene.
+            if "/iso:" in sym:
+                continue
             id2sym[marker] = sym
             codes[sym][term].add(code)
             pmids = {p[len("PMID:"):] for p in refs.split("|") if p.startswith("PMID:")}

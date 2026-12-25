@@ -6,13 +6,21 @@ taxon:
   label: Mus musculus
 direction: NA
 n_genes: 60
-series: SERIES:MOUSE_COAT_PIGMENTATION
-series_role: specific
 description: >-
   Genes whose mutation MGI records as DILUTED COAT COLOR (MP:0000371), from
-  MGI_GenePheno.rpt, one gene per row. The narrow pole of
-  SERIES:MOUSE_COAT_PIGMENTATION; LIT_MOUSE_ABNORMAL_COAT_PIGMENTATION.yaml is the
-  broad one. 60 of the 60 genes resolve to GO Consortium mouse GAF symbols.
+  MGI_GenePheno.rpt, one gene per row; 60 of the 60 genes resolve to GO Consortium
+  mouse GAF symbols.
+  RELATION TO LIT_MOUSE_ABNORMAL_COAT_PIGMENTATION.yaml, which is NOT a series and is
+  deliberately not filed as one. The two are compared throughout these notes because
+  the comparison is informative, but they are not contrasting poles of one axis:
+  both resolve to pigmentation, so under the rule in curation/README.md ("sets that
+  resolve to the same program are not a series") the fields are left blank. Nor are
+  they nested, which is worth stating because it is the natural assumption: only 26
+  of these 60 genes are in the 352-gene class, 43%, and the 34 that are not include
+  Hps1, Hps3, Hps4, Ap3d1, Bloc1s3 and Mlph — the core of the
+  lysosome-related-organelle machinery. So the sharper mechanism here is not merely
+  the broad set's signal concentrated; it rests substantially on genes the broad
+  class does not contain.
   WHY THIS SET IS HERE. It is the sharpest mechanistic result in the mouse batch and
   the cross-species test of a finding curated independently in fly. "Diluted coat
   color" names a shade, and the enrichment answers with the machinery that builds
@@ -33,7 +41,7 @@ description: >-
   same papers.
   CIRCULARITY, and this set is CLEAN, which doubles the cross-species point. The
   tautological term (melanosome organization, GO:0032438) shares a PMID for 4 of its
-  13 testable carriers, 31%; that is the 100th percentile of 87 lineage-excluded
+  13 testable carriers, 31%; that is the 100th percentile of 107 lineage-excluded
   control terms, but the paper-count-matched null gives p=0.352, so it is NOT
   distinguishable from what these genes' paper counts predict — the whole set is
   low-circularity, its control distribution topping out at 38%. The mechanism terms
@@ -114,15 +122,32 @@ associations:
     insight: mechanistic
     curator_note: >-
       9 of 198 annotated genes, nominal p ~4e-10, with vesicle transport along
-      microtubule (GO:0047496, 7 of 49) beneath it. Recorded because it is the second,
-      independent half of melanosome biology: the organelle must be built (AP-3, BLOC)
-      and then moved to the keratinocyte, and a defect in either dilutes the coat.
-      Filed supporting_process rather than core_process because the carriers overlap
-      the biogenesis set and because the classical dilution trio — dilute (Myo5a),
-      ashen (Rab27a) and leaden (Mlph) — is an ACTIN-based transport step, so a
-      microtubule term is adjacent to rather than identical with the expected
-      mechanism. Worth flagging as a case where GO's granularity and the genetics do
-      not line up neatly.
+      microtubule (GO:0047496, 7 of 49) beneath it. The long-range half of melanosome
+      delivery: the organelle is carried along microtubules before being handed to the
+      actin cortex. Filed supporting_process rather than core_process because the
+      carriers overlap the biogenesis set and because the classical dilution trio
+      acts at the actin step rather than this one — see melanosome localization
+      (GO:0032400) above, which is the term that carries it.
+  - term:
+      id: GO:0032400
+      label: melanosome localization
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: cell_type_specific
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    insight: mechanistic
+    curator_note: >-
+      7 of 20 annotated genes, nominal p ~1e-14, with melanosome transport
+      (GO:0032402, 5 of 15) beneath it. THE CLASSICAL DILUTION MECHANISM, and it is
+      recovered rather than absent: the carriers are Mlph (leaden), Myo5a (dilute)
+      and Rab27a (ashen) — the tripartite complex that tethers a melanosome to the
+      actin cortex for transfer to the keratinocyte — plus Bloc1s3, Bloc1s5, Bloc1s6
+      and Vps33a. Mechanistic, and the second of the two independent routes a coat
+      can be diluted: build the organelle wrongly (AP-3, BLOC) or fail to deliver it.
+      Filed because the set's own genetics names this step, and because GO does carry
+      it at the right granularity — the enrichment finds it without help.
   - term:
       id: GO:0032438
       label: melanosome organization
@@ -155,8 +180,8 @@ associations:
     artifact_cause: overly_general_term
     insight: confirmatory
     curator_note: >-
-      37 of 2,527 annotated genes, nominal p ~6e-24. True of a large fraction of the
+      38 of 2,527 annotated genes, nominal p ~4e-25. True of a large fraction of the
       genome and says nothing beyond what the specific trafficking terms above already
       say. Recorded so a method reporting it in place of BLOC or AP-3 is penalised;
-      cytoplasmic vesicle (36 of 2,370) and intracellular vesicle (36 of 2,379) are
+      cytoplasmic vesicle (37 of 2,370) and intracellular vesicle (37 of 2,379) are
       the same defect and are not filed separately.
