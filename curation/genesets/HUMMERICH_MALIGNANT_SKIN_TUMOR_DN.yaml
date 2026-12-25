@@ -1,0 +1,165 @@
+gene_set_id: MSIGDB:HUMMERICH_MALIGNANT_SKIN_TUMOR_DN
+gene_set_name: HUMMERICH_MALIGNANT_SKIN_TUMOR_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 20
+description: >-
+  Genes with lower RNA abundance in bulk mouse cutaneous squamous cell carcinoma than in normal dorsal
+  skin from mice matched for age and sex. Hummerich Table 1b supplies 20 mouse source symbols. MSigDB
+  maps them to 20 distinct human genes. DMBA and TPA define the two-stage tumor model. The comparison
+  is between tissues.
+series: SERIES:HUMMERICH_MALIGNANT_SKIN_TUMOR
+series_role: lower_in_mouse_cutaneous_squamous_cell_carcinoma
+contexts:
+  - term:
+      id: UBERON:0002097
+      label: skin of body
+    context_type: anatomical_structure
+    role_note: The carcinomas and reference skin came from the mouse back.
+  - term:
+      id: CHEBI:254496
+      label: 7,12-dimethyltetraphene
+    context_type: chemical_perturbagen
+    role_note: DMBA was the initiating agent in the mouse skin tumor model.
+  - term:
+      id: CHEBI:37537
+      label: phorbol 13-acetate 12-myristate
+    context_type: chemical_perturbagen
+    role_note: TPA was the promoting agent in the same model. The reference was normal dorsal skin.
+associations:
+  - term:
+      id: GO:0005865
+      label: striated muscle thin filament
+    aspect: cellular_component
+    category: core_component
+    confidence: high
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      TNNC2, TNNI2 and TNNT3 represent all three fast skeletal troponin subunits and define a coherent
+      thin-filament signal. Differences in tissue composition could account for their lower abundance.
+    evidence:
+      - reference: PMID:16247483
+        reference_title: Identification of novel tumour-associated genes differentially expressed in the
+          process of squamous cell cancer development.
+        supports: NEUTRAL
+        evidence_source: MODEL_ORGANISM
+        explanation: >-
+          Tnnc2, Tnni2 and Tnnt3 all occur in the lower carcinoma arm of Table 1b. Their transcripts were
+          measured in bulk tissue.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 1.422364e-06
+      p_adjust: 0.02984689
+      overlap: 3
+      query_size: 20
+      target_size: 22
+      overlap_genes: [TNNC2, TNNI2, TNNT3]
+  - term:
+      id: GO:0005859
+      label: muscle myosin complex
+    aspect: cellular_component
+    category: supporting_process
+    confidence: high
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      MYH2, MYH8 and MYL11 identify a corresponding thick-filament component. Bulk RNA cannot establish
+      loss of contractility within the malignant epithelium.
+    evidence:
+      - reference: PMID:16247483
+        reference_title: Identification of novel tumour-associated genes differentially expressed in the
+          process of squamous cell cancer development.
+        supports: NEUTRAL
+        evidence_source: MODEL_ORGANISM
+        explanation: >-
+          The lower carcinoma list includes Myh2, Myh8 and Mylpf. The latter maps to human MYL11 in this
+          release.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 5.192666e-07
+      p_adjust: 0.01089629
+      overlap: 3
+      query_size: 20
+      target_size: 16
+      overlap_genes: [MYH2, MYH8, MYL11]
+published_analyses:
+  - reference: PMID:37895296
+    reference_title: Loss of the KN Motif and AnKyrin Repeat Domain 1 (KANK1) Leads to Lymphoid Compartment
+      Dysregulation in Murine Model
+    analysis_role: reanalysis
+    method: Pathway enrichment of the proteins differing between Kank1 knockout and wild-type mouse bone
+      marrow. The study identified 14 differentially abundant proteins from four mice per genotype.
+    annotation_source: Published pathway and signature collections displayed in Figure 2e
+    membership_note: The study plots fold enrichment and overlap with the altered proteins. It does not
+      give the size of the tested Hummerich set.
+    summary: Figure 2e lists this arm among the enriched sets. The authors discuss muscle contraction
+      and solid-tumor signatures together.
+    reported_terms:
+      - reported_label: HUMMERICH_MALIGNANT_SKIN_TUMOR_DN
+        authors_stance: reported
+  - reference: PMID:33816234
+    reference_title: FAT3 Mutation Is Associated With Tumor Mutation Burden and Poor Prognosis in Esophageal
+      Cancer
+    analysis_role: reanalysis
+    tool: GSEA 4.0.3
+    method: Gene set enrichment analysis of TCGA esophageal cancer RNA profiles grouped by FAT3 mutation
+      status, using 1,000 permutations.
+    annotation_source: MSigDB C2 v7.1
+    membership_note: Figure 4C identifies the named arm without a tested gene count.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC8018597.1/fonc-11-603660-g004.jpg
+    summary: The lower skin tumor signature was enriched toward FAT3-mutant esophageal cancers. Figure
+      4C reports NES 1.91 and nominal P < 0.001.
+    reported_terms:
+      - reported_label: HUMMERICH_MALIGNANT_SKIN_TUMOR_DN
+        significant: true
+        authors_stance: highlighted
+        note: Nominal P was reported as a bound. The figure does not give an adjusted P value.
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 20
+    membership_note: The worksheet reports 20 tested genes for this 20-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Up, tests the higher direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: HUMMERICH_MALIGNANT_SKIN_TUMOR_DN
+        authors_stance: reported
+        p_value: 0.11915
+        p_adjust: 0.35762
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 20
+    membership_note: The worksheet reports 20 tested genes for this 20-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Dn, tests the lower direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: HUMMERICH_MALIGNANT_SKIN_TUMOR_DN
+        authors_stance: reported
+        p_value: 0.88086
+        p_adjust: 1
