@@ -1,0 +1,153 @@
+gene_set_id: MSIGDB:KORKOLA_CHORIOCARCINOMA_UP
+gene_set_name: KORKOLA_CHORIOCARCINOMA_UP
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 6
+description: >-
+  Chromosome 12p transcripts expressed more highly in adult male germ cell tumors classified as choriocarcinoma
+  than in five normal testis samples. Korkola et al. compared tissue RNA profiles using Affymetrix arrays.
+  Supplementary Table 3 reports positive average relative expression for all six released probes. Five
+  meet the authors’ maxT threshold of 0.05. The sixth, an array control for GAPDH, has maxT 0.1342.
+series: SERIES:KORKOLA_CHORIOCARCINOMA
+series_role: higher_in_choriocarcinoma
+contexts:
+  - term:
+      id: MONDO:0005207
+      label: choriocarcinoma
+    context_type: disease
+    role_note: The tumor specimens were classified as choriocarcinoma in this adult male germ cell tumor
+      series.
+  - term:
+      id: UBERON:0000473
+      label: testis
+    context_type: anatomical_structure
+    role_note: Five normal testis samples supplied the comparison group for the histology-specific expression
+      analysis.
+associations:
+  - term:
+      id: GO:0005996
+      label: monosaccharide metabolic process
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      SLC2A3 encodes a glucose transporter and TPI1 encodes a glycolytic enzyme. GAPDH is the third annotated
+      member, although the control probe that represents it falls above the study’s maxT cutoff. The two
+      independently supported transcripts indicate a carbohydrate-metabolism theme within the six-gene
+      regional list. The tissue RNA measurements do not quantify glucose consumption.
+    evidence:
+      - reference: PMID:16424014
+        reference_title: Down-regulation of stem cell genes, including those in a 200-kb gene cluster
+          at 12p13.31, is associated with in vivo differentiation of human male germ cell tumors.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Supplementary Table 3 reports positive choriocarcinoma average relative expression for SLC2A3
+          (202499_s_at, +5.6504) and TPI1 (213011_s_at, +0.9859), with maxT 0.0043 and 0.0476, respectively.
+          The GAPDH control has a positive estimate and maxT 0.1342.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 7.227609e-06
+      p_adjust: 0.1516642
+      overlap: 3
+      query_size: 6
+      target_size: 140
+      overlap_genes: [GAPDH, SLC2A3, TPI1]
+  - term:
+      id: GO:0055056
+      label: D-glucose transmembrane transporter activity
+    aspect: molecular_function
+    category: marker_driven_plausible
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      SLC2A3 is the only member with this molecular-function annotation. The authors identify its product
+      GLUT3 among the chromosome 12p transcripts elevated across germ cell tumor histologies. The observation
+      concerns the transporter transcript in tissue; the study did not test transport rates in this comparison.
+    evidence:
+      - reference: PMID:16424014
+        reference_title: Down-regulation of stem cell genes, including those in a 200-kb gene cluster
+          at 12p13.31, is associated with in vivo differentiation of human male germ cell tumors.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          The primary paper singles out GLUT3. Its probe 202499_s_at has a positive choriocarcinoma contrast
+          and maxT 0.0043 in Supplementary Table 3.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.007088891
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 6
+      target_size: 23
+      overlap_genes: [SLC2A3]
+published_analyses:
+  - reference: PMID:38229689
+    reference_title: Analysis of Immune and Prognostic-Related lncRNA PRKCQ-AS1 for Predicting Prognosis
+      and Regulating Effect in Sepsis
+    analysis_role: reanalysis
+    tool: GSVA and limma
+    method: Sample-level GSVA scores in GSE95233 were compared between the sepsis and control groups using
+      limma.
+    annotation_source: MSigDB C2 v7.4
+    correction: Study-reported FDR
+    significance_threshold: 0.05
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10790647/#t0003
+    summary: Table 3 places the set in the down-regulation group (logFC −0.7116). It meets the study thresholds
+      for absolute log2 fold change, nominal P and FDR.
+    reported_terms:
+      - reported_label: KORKOLA_CHORIOCARCINOMA_UP
+        authors_stance: reported
+        p_value: 1.65e-13
+        p_adjust: 6.37e-12
+        significant: true
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 6
+    membership_note: The worksheet reports 6 tested genes for this 6-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Up, tests the higher direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: KORKOLA_CHORIOCARCINOMA_UP
+        authors_stance: reported
+        p_value: 0.00307
+        p_adjust: 0.03216
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 6
+    membership_note: The worksheet reports 6 tested genes for this 6-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Dn, tests the lower direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: KORKOLA_CHORIOCARCINOMA_UP
+        authors_stance: reported
+        p_value: 0.99693
+        p_adjust: 1
