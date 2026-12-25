@@ -1,0 +1,448 @@
+gene_set_id: MSIGDB:LIM_MAMMARY_STEM_CELL_DN
+gene_set_name: LIM_MAMMARY_STEM_CELL_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 417
+description: >-
+  Transcripts lower in the sorted basal mammary epithelial population enriched for stem cells than in
+  each of the two luminal populations, progenitor and mature. The basal fraction includes differentiated
+  myoepithelial cells. The conserved signature required concordant human and mouse RNA changes. MSigDB
+  maps 428 mouse probes to 417 distinct human genes.
+series: SERIES:LIM_MAMMARY_STEM_CELL
+series_role: lower_in_basal_masc_enriched_versus_both_luminal_populations
+contexts:
+  - term:
+      id: CL:0002327
+      label: mammary gland epithelial cell
+    context_type: cell_type
+    role_note: The sorted basal epithelial fraction contained stem cells, likely progenitors and mature
+      myoepithelial cells. Luminal progenitors and mature luminal cells supplied the two separate epithelial
+      comparators.
+  - term:
+      id: UBERON:0001911
+      label: mammary gland
+    context_type: anatomical_structure
+    role_note: The transcriptional comparison identified concordant changes in the sorted human and mouse
+      mammary gland populations.
+associations:
+  - term:
+      id: GO:0005923
+      label: bicellular tight junction
+    aspect: cellular_component
+    category: core_process
+    confidence: high
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      Several claudins, cingulin and tight junction protein 3 mark the lower abundance of luminal junction
+      components in the sorted basal population. The arrays compare RNA and do not measure barrier permeability.
+    evidence:
+      - reference: PMID:20346151
+        reference_title: Transcriptome analyses of mouse and human mammary cell subpopulations reveal
+          multiple conserved genes and pathways.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Supplementary Table 1 reports lower CGN, CLDN3 and TJP3 in both species. The human and mouse
+          log fold changes for CLDN3 are −3.66 and −2.82.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 1.69968e-07
+      p_adjust: 0.003566609
+      overlap: 15
+      query_size: 412
+      target_size: 134
+      overlap_genes: [CGN, CGNL1, CLDN1, CLDN3, CLDN4, CLDN7, CLDN8, CRB3, EPCAM, ILDR1, LSR, MARVELD3,
+        PRKCZ, TJP3, WNK4]
+  - term:
+      id: GO:0004925
+      label: prolactin receptor activity
+    aspect: molecular_function
+    category: marker_driven_plausible
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      PRLR alone accounts for this receptor activity. Lower expression supports a hormone-receptor marker
+      in the two luminal comparators. The assay did not measure prolactin binding or downstream signaling.
+    evidence:
+      - reference: PMID:20346151
+        reference_title: Transcriptome analyses of mouse and human mammary cell subpopulations reveal
+          multiple conserved genes and pathways.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Supplementary Table 1 places PRLR in the lower group in both species (human −2.77 and mouse
+          −3.18 log fold change).
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.04199858
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 412
+      target_size: 2
+      overlap_genes: [PRLR]
+published_analyses:
+  - reference: PMID:20346151
+    reference_title: Transcriptome analyses of mouse and human mammary cell subpopulations reveal multiple
+      conserved genes and pathways
+    analysis_role: original
+    tool: Ingenuity Pathway Analysis
+    method: Canonical pathway overlays for genes conserved between the human and mouse basal mammary epithelial
+      populations.
+    annotation_source: Ingenuity canonical pathways
+    membership_note: The original analysis uses the combined directions of the basal population signature.
+      It does not provide separate arm-specific tests.
+    summary: Figure 5 highlights signaling involving ephrin receptors, integrins, interleukin-8, p53 and
+      Wnt in the combined basal signature.
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC2879567/#F5
+    reported_terms:
+      - reported_label: ephrin receptor signaling
+        authors_stance: highlighted
+      - reported_label: integrin signaling
+        authors_stance: highlighted
+      - reported_label: interleukin-8 signaling
+        authors_stance: highlighted
+      - reported_label: p53 signaling
+        authors_stance: highlighted
+      - reported_label: Wnt/β-catenin signaling
+        authors_stance: highlighted
+  - reference: PMID:29333246
+    reference_title: Easy and efficient ensemble gene set testing with EGSEA
+    analysis_role: reanalysis
+    tool: EGSEA
+    method: Combined RNA-seq ensemble comparison across basal, luminal progenitor and mature luminal mouse
+      mammary populations.
+    annotation_source: MSigDB
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5747338/
+    summary: The combined C2 analysis places this arm at rank 2. Figure 2 shows the expression patterns
+      for each pairwise contrast.
+    reported_terms:
+      - reported_label: LIM_MAMMARY_STEM_CELL_DN
+        authors_stance: reported
+        p_adjust: 6.082053e-43
+    correction: Study-reported adjusted P
+  - reference: PMID:27508061
+    reference_title: 'From reads to genes to pathways: differential expression analysis of RNA-Seq experiments
+      using Rsubread and the edgeR quasi-likelihood pipeline'
+    analysis_role: reanalysis
+    tool: limma camera
+    method: Basal versus luminal mammary epithelium from virgin mice. The test used intergene correlation
+      0.01.
+    annotation_source: MSigDB
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4934518/
+    summary: The printed camera output places this set on the luminal side.
+    reported_terms:
+      - reported_label: LIM_MAMMARY_STEM_CELL_DN
+        authors_stance: reported
+        p_value: 2.2e-19
+        p_adjust: 2.7e-16
+    membership_size: 664
+    membership_note: The historical analysis reports 664 genes or mapped features for its version of the
+      signature.
+    correction: CAMERA FDR
+  - reference: PMID:27441086
+    reference_title: RNA-seq analysis is easy as 1-2-3 with limma, Glimma and edgeR
+    analysis_role: reanalysis
+    tool: limma camera
+    method: Mouse mammary epithelial RNA-seq comparing basal with luminal progenitor cells, with intergene
+      correlation 0.01.
+    annotation_source: MSigDB
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4937821/
+    summary: The printed output puts this set on the luminal progenitor side.
+    reported_terms:
+      - reported_label: LIM_MAMMARY_STEM_CELL_DN
+        authors_stance: reported
+        p_value: 1.57e-15
+        p_adjust: 3.71e-12
+    membership_size: 630
+    membership_note: The historical analysis reports 630 genes or mapped features for its version of the
+      signature.
+    correction: CAMERA FDR
+  - reference: PMID:27441086
+    reference_title: RNA-seq analysis is easy as 1-2-3 with limma, Glimma and edgeR
+    analysis_role: reanalysis
+    tool: limma camera
+    method: Mouse mammary epithelial RNA-seq comparing basal with mature luminal cells, with intergene
+      correlation 0.01.
+    annotation_source: MSigDB
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4937821/
+    summary: The printed output puts this set on the mature luminal side.
+    reported_terms:
+      - reported_label: LIM_MAMMARY_STEM_CELL_DN
+        authors_stance: reported
+        p_value: 5.13e-19
+        p_adjust: 1.21e-15
+    membership_size: 630
+    membership_note: The historical analysis reports 630 genes or mapped features for its version of the
+      signature.
+    correction: CAMERA FDR
+  - reference: PMID:29346386
+    reference_title: Histological subtypes of mouse mammary tumors reveal conserved relationships to human
+      cancers
+    analysis_role: reanalysis
+    tool: GSEA
+    method: Mouse squamous versus EMT mammary tumors.
+    annotation_source: MSigDB
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5773092/
+    summary: Supplementary Figure S9A. Higher in squamous tumors. Reported NES was 1.78.
+    reported_terms:
+      - reported_label: LIM_MAMMARY_STEM_CELL_DN
+        authors_stance: reported
+        p_value: 0.0009
+        p_adjust: 0.29
+    correction: GSEA FDR
+  - reference: PMID:29346386
+    reference_title: Histological subtypes of mouse mammary tumors reveal conserved relationships to human
+      cancers
+    analysis_role: reanalysis
+    tool: GSEA
+    method: Human mesenchymal versus non-squamous cluster tumors.
+    annotation_source: MSigDB
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5773092/
+    summary: Supplementary Figure S17C. Lower in the mesenchymal cluster. Reported NES was -2.12.
+    reported_terms:
+      - reported_label: LIM_MAMMARY_STEM_CELL_DN
+        authors_stance: reported
+        p_value: 0.0
+        p_adjust: 0.0
+    correction: GSEA FDR
+  - reference: PMID:26814435
+    reference_title: Common and distinct features of mammary tumors driven by Pten-deletion or activating
+      Pik3ca mutation
+    analysis_role: reanalysis
+    tool: GSEA
+    method: Comparison of signature enrichment profiles in mouse mammary tumors with activating Pik3ca
+      mutation or Pten deletion.
+    annotation_source: MSigDB
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC4891026.1/oncotarget-07-9060-s001.pdf
+    summary: Supplemental Table S1 reports scores of 2.23 in the H1047R column and 2 in the PTEN column.
+    reported_terms:
+      - reported_label: LIM_MAMMARY_STEM_CELL_DN
+        authors_stance: reported
+  - reference: PMID:35459280
+    reference_title: Characterization of transcriptome diversity and in vitro behavior of primary human
+      high-risk breast cells
+    analysis_role: reanalysis
+    tool: GSEA
+    method: Primary ipsilateral high-risk breast cells from individuals exposed or unexposed to neoadjuvant
+      chemotherapy.
+    annotation_source: MSigDB
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9033878/
+    summary: Figure 4 places the set on the unexposed side.
+    reported_terms:
+      - reported_label: LIM_MAMMARY_STEM_CELL_DN
+        authors_stance: reported
+  - reference: PMID:41160600
+    reference_title: p53 regulates the expression of histone modifiers to restrict stemness and maintain
+      differentiated luminal identity in breast cancer
+    analysis_role: reanalysis
+    tool: Gene set enrichment analysis
+    method: Genes ranked by relative expression between wild-type and p53 knockout MCF7 cells.
+    annotation_source: MSigDB
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12595495/#fig04
+    summary: Figure 4G tests the lower basal population signature. Dataset S7 supplies the underlying
+      expression comparisons.
+    reported_terms:
+      - reported_label: LIM_MAMMARY_STEM_CELL_DN
+        authors_stance: reported
+  - reference: PMID:34130646
+    reference_title: Alternative splicing associated with cancer stemness in kidney renal clear cell carcinoma
+    analysis_role: reanalysis
+    tool: Gene set enrichment
+    method: Genes with alternative splicing in renal clear cell carcinoma.
+    annotation_source: MSigDB
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8204412/
+    summary: Figure 1e identifies an overlap with the DN set. The analysis concerns splicing rather than
+      the original signed RNA measurements.
+    reported_terms:
+      - reported_label: LIM_MAMMARY_STEM_CELL_DN
+        authors_stance: reported
+  - reference: PMID:29906450
+    reference_title: Inactivation of CDK12 delineates a distinct immunogenic class of advanced prostate
+      cancer
+    analysis_role: reanalysis
+    tool: Random-Set analysis
+    method: Signature analysis in advanced prostate cancer.
+    annotation_source: MSigDB
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6084431/
+    summary: Figure S4I used an intersection of this DN set with the Lien metaplastic-versus-ductal DN
+      signature. It does not give a score for the complete Lim set.
+    reported_terms:
+      - reported_label: LIM_MAMMARY_STEM_CELL_DN
+        authors_stance: reported
+  - reference: PMID:25519355
+    reference_title: Pathway-based analysis of rare and common variants to test for association with blood
+      pressure
+    analysis_role: reanalysis
+    tool: GSEA
+    method: Rare and common chromosome 3 variants associated with mean arterial pressure.
+    annotation_source: MSigDB
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4143690/#T2
+    summary: The chromosome-restricted analysis in Table 2 lists this set among ten results, with FDR
+      0.992. Reported NES was 1.203.
+    reported_terms:
+      - reported_label: LIM_MAMMARY_STEM_CELL_DN
+        authors_stance: reported
+        p_adjust: 0.992
+    membership_size: 21
+    membership_note: The historical analysis reports 21 genes or mapped features for its version of the
+      signature.
+    correction: GSEA FDR
+  - reference: PMID:31088422
+    reference_title: Clinical implications of a novel prognostic factor AIFM3 in breast cancer patients
+    analysis_role: reanalysis
+    tool: GSEA
+    method: Breast cancer expression grouped by AIFM3 expression.
+    annotation_source: MSigDB
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6518782/#Tab3
+    summary: Table 3 places the set on the AIFM3-high side. Reported NES was 2.226.
+    reported_terms:
+      - reported_label: LIM_MAMMARY_STEM_CELL_DN
+        authors_stance: reported
+        p_value: 0.0
+        p_adjust: 0.008
+    correction: GSEA FDR
+  - reference: PMID:39789034
+    reference_title: Unveiling the molecular mechanisms of recurrent miscarriage through endoplasmic reticulum
+      stress related gene expression
+    analysis_role: reanalysis
+    tool: GSEA
+    method: High- versus low-risk recurrent miscarriage samples.
+    annotation_source: MSigDB
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11717954/#Tab2
+    summary: The table gives adjusted P 0.0254 and a separate q value of 0.0194. Reported NES was 1.93.
+    reported_terms:
+      - reported_label: LIM_MAMMARY_STEM_CELL_DN
+        authors_stance: reported
+        p_value: 0.00277
+        p_adjust: 0.0254
+    membership_size: 376
+    membership_note: The historical analysis reports 376 genes or mapped features for its version of the
+      signature.
+    correction: Study-reported adjusted P
+  - reference: PMID:28706887
+    reference_title: Associations between gene expression profiles of invasive breast cancer and Breast
+      Imaging Reporting and Data System MRI lexicon
+    analysis_role: reanalysis
+    tool: Broad GSEA
+    method: Expression-defined groups of invasive breast tumors with matched MRI.
+    annotation_source: MSigDB
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC5507787.1/astr-93-18-s003.pdf#page=3
+    summary: Supplementary Data 3 reports a positive score. Both the FDR and the alternative nominal P
+      criterion were missed. Reported NES was 1.4867389.
+    reported_terms:
+      - reported_label: LIM_MAMMARY_STEM_CELL_DN
+        authors_stance: reported
+        p_value: 0.08172043
+        p_adjust: 0.9537953
+        significant: false
+    membership_size: 153
+    membership_note: The historical analysis reports 153 genes or mapped features for its version of the
+      signature.
+    correction: GSEA FDR. Authors also considered nominal P < 0.01 when no set passed FDR.
+    significance_threshold: 0.25
+  - reference: PMID:32381579
+    reference_title: The clinical and biological characteristics of NUP98-KDM5A pediatric acute myeloid
+      leukemia
+    analysis_role: reanalysis
+    tool: GAGE v2.30.0
+    method: Pediatric NUP98-NSD1 AML versus reference AML.
+    annotation_source: MSigDB
+    data_url: https://haematologica.org/article/download/9743/72887#page=120
+    summary: Supplemental Table 8 lists this set on the higher side with mean statistic 0.359087. The
+      paper gives no gene-set significance cutoff.
+    reported_terms:
+      - reported_label: LIM_MAMMARY_STEM_CELL_DN
+        authors_stance: reported
+        p_value: 0.007013
+        p_adjust: 0.059893
+    membership_size: 376
+    membership_note: The historical analysis reports 376 genes or mapped features for its version of the
+      signature.
+    correction: Study-reported q value
+  - reference: PMID:31432181
+    reference_title: Clinical significance and prospective molecular mechanism of C‑C motif chemokine
+      receptors in patients with early‑stage pancreatic ductal adenocarcinoma after pancreaticoduodenectomy.
+    analysis_role: reanalysis
+    tool: Broad GSEA
+    method: Pancreatic adenocarcinomas grouped by median CCR9 expression.
+    annotation_source: MSigDB
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6775805.1/Supplementary_Data8.pdf#page=52
+    summary: The CCR9-high table lists this signature. Reported NES was 0.745249.
+    reported_terms:
+      - reported_label: LIM_MAMMARY_STEM_CELL_DN
+        authors_stance: reported
+        p_value: 0.721649
+        p_adjust: 0.831727
+        significant: false
+    membership_size: 410
+    membership_note: The historical analysis reports 410 genes or mapped features for its version of the
+      signature.
+    correction: GSEA FDR with nominal P < 0.05
+    significance_threshold: 0.25
+  - reference: PMID:25415051
+    reference_title: RUNX1, a transcription factor mutated in breast cancer, controls the fate of ER-positive
+      mammary luminal cells.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: Runx1-null versus wild-type mouse mammary luminal cells.
+    annotation_source: MSigDB
+    data_url: https://cdn.elifesciences.org/articles/03881/elife-03881-fig4-data1-v2.xlsx
+    summary: The wild-type worksheet lists this set. Reported NES was -1.3145161.
+    reported_terms:
+      - reported_label: LIM_MAMMARY_STEM_CELL_DN
+        authors_stance: reported
+        p_value: 0.010765551
+        p_adjust: 0.42234793
+    membership_size: 344
+    membership_note: The historical analysis reports 344 genes or mapped features for its version of the
+      signature.
+    correction: GSEA FDR
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 407
+    membership_note: The worksheet reports 407 tested genes for this 417-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Up, tests the higher direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: LIM_MAMMARY_STEM_CELL_DN
+        authors_stance: reported
+        p_value: 0.47067
+        p_adjust: 0.77897
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 407
+    membership_note: The worksheet reports 407 tested genes for this 417-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Dn, tests the lower direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: LIM_MAMMARY_STEM_CELL_DN
+        authors_stance: reported
+        p_value: 0.52934
+        p_adjust: 1
