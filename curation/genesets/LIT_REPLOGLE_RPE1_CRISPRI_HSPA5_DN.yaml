@@ -12,9 +12,10 @@ description: >-
   expression Z ≤ −1 in 75 filtered cells for 3978_HSPA5_P1P2_ENSG00000044574. The comparator was non-targeting
   RPE1 cells from the same experiment. Membership uses stable Ensembl IDs from the original pseudo-bulk
   matrix and HGNC 2026-10-06. The cutoff selects expression effect sizes without a test of differential
-  significance.
+  significance. The matrix evidence links the source file rpe1_normalized_bulk_01.h5ad. Scores come from
+  X for the indicated obs/gene_transcript row, matched by var/gene_id.
 series: SERIES:REPLOGLE_RPE1_CRISPRI_HSPA5
-series_role: lower after HSPA5 CRISPRi relative to non-targeting RPE1 cells
+series_role: down
 contexts:
 - term:
     id: CL:0002586
@@ -31,39 +32,36 @@ associations:
     id: GO:0006412
     label: translation
   aspect: biological_process
-  category: supporting_process
+  category: nonspecific
   confidence: medium
   specificity: broadly_expressed
   seed_source: curator_added
   recovery_status: annotation_supported
-  insight: confirmatory
   curator_note: >-
     EIF4A1, EIF5A, RPL10A, RPL18A, RPL22L1, RPL23A, RPL7A, RPS15, RPS2, RPS24, RPS26, RPS7, RPSA are
-    the 13 carriers among 107 GOA-mapped genes. Both translation factors and ribosomal protein transcripts
-    fall below the negative cutoff. This supports a translation-related expression change. The normalized
-    RNA values do not quantify protein production.
+    the 13 carriers among 107 GOA-mapped genes. These initiation, elongation and ribosomal transcripts
+    fall, while 29 other translation carriers rise in the higher arm. This broad term describes abundant
+    cellular machinery in both directions. The RNA data do not measure the rate of protein synthesis.
   evidence:
   - reference: PMID:35688146
     reference_title: Mapping information-rich genotype-phenotype landscapes with genome-scale Perturb-seq.
     supports: NEUTRAL
     evidence_source: IN_VITRO
-    explanation: >-
-      The study normalized each measured transcript to the control cells within each gem group before
-      pooling expression by perturbation.
+    explanation: The study normalized each measured transcript to the control cells within each gem group
+      before pooling expression by perturbation.
   - reference: url:https://ndownloader.figshare.com/files/35775512
     reference_title: Replogle et al. normalized RPE1 pseudo-bulk expression matrix
     supports: SUPPORT
     evidence_source: COMPUTATIONAL
-    explanation: >-
-      The 3978_HSPA5_P1P2_ENSG00000044574 row gives these control-normalized scores: EIF4A1 -1.14, EIF5A
-      -1.43, RPL10A -1.09, RPS15 -1.81.
+    explanation: 'The 3978_HSPA5_P1P2_ENSG00000044574 row gives these control-normalized scores: EIF4A1
+      -1.14, EIF5A -1.43, RPL10A -1.09, RPS15 -1.81.'
   - reference: url:https://maayanlab.cloud/Harmonizome/dataset/Replogle+et+al.%2C+Cell%2C+2022+RPE1+Essential+Perturb-seq+Gene+Perturbation+Signatures
     reference_title: Harmonizome RPE1 essential Perturb-seq gene perturbation signatures
     supports: NEUTRAL
     evidence_source: COMPUTATIONAL
-    explanation: >-
-      Harmonizome thresholds signed expression profiles after symbol remapping. This interpretation derives
-      the memberships at the corresponding cutoff from stable gene IDs in the original dataset.
+    explanation: Harmonizome thresholds signed expression profiles after symbol remapping. This interpretation
+      derives the memberships at the corresponding cutoff from stable gene IDs in the original dataset.
+  artifact_cause: overly_general_term
 - term:
     id: GO:0034975
     label: protein folding in endoplasmic reticulum
@@ -74,13 +72,13 @@ associations:
   seed_source: curator_added
   recovery_status: annotation_supported
   curator_note: >-
-    HSPA5 is the sole carrier among 107 GOA-mapped genes. The only ER-folding carrier is the directly
-    targeted chaperone. Its decrease verifies target repression and provides little evidence for a coordinated
-    loss of folding genes in the lower arm.
+    HSPA5 is the sole carrier among 107 GOA-mapped genes. Its negative expression score reads out repression
+    of the directly targeted ER chaperone. This one transcript provides no independent evidence that
+    other ER folding factors decline.
   evidence:
   - reference: url:https://ndownloader.figshare.com/files/35775512
     reference_title: Replogle et al. normalized RPE1 pseudo-bulk expression matrix
     supports: SUPPORT
     evidence_source: COMPUTATIONAL
-    explanation: >-
-      The 3978_HSPA5_P1P2_ENSG00000044574 row gives these control-normalized scores: HSPA5 -1.41.
+    explanation: 'The 3978_HSPA5_P1P2_ENSG00000044574 row gives these control-normalized scores: HSPA5
+      -1.41.'
