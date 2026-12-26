@@ -1,0 +1,92 @@
+gene_set_id: LIT:HWANG_2026_FIREFIGHTER_URINE_POSTFIRE_DN
+gene_set_name: HWANG_2026_FIREFIGHTER_URINE_POSTFIRE_DN
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+series: SERIES:HWANG_2026_FIREFIGHTER_URINE_POSTFIRE
+series_role: down
+n_genes: 32
+description: >-
+  Urine proteins lower in firefighters sampled within 24 h after an
+  emergency fire than in baseline samples, from Hwang et al. (Environ
+  Health 2026, PMID:43230031,
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC13894307/).
+  MEMBERSHIP: Table S2, fold change of 1/1.5 or less and P below 0.05: 32
+  proteins, matching the paper.
+  DESIGN AND BACKGROUND: as for the up list: raw p values despite the
+  stated adjustment, unpaired groups of 20 and 30 samples, post samples
+  taken before baseline ones, ShinyGO against the genome.
+  INTERPRETATION: the authors read this list as immune dysfunction and
+  platelet activation (Reactome immune system, neutrophil degranulation,
+  hemostasis). Against the detected urine proteins only inflammatory
+  response reaches nominal significance (five carriers: ORM1, ORM2, ADM,
+  FOLR2, LRP1; 2.7-fold, p about 0.03), uncorrected and on the two
+  orosomucoids that dominate the list.
+contexts:
+- term:
+    id: UBERON:0001088
+    label: urine
+  context_type: anatomical_structure
+  role_note: Self-collected spot urine, label-free LC-MS/MS; 30 firefighters in Oklahoma, 28 of them men.
+associations:
+- term:
+    id: GO:0006954
+    label: inflammatory response
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  specificity: broadly_expressed
+  recovery_status: annotation_supported
+  curator_note: >-
+    Stands in for the authors' Reactome immune system and neutrophil
+    degranulation. Five carriers (ORM1, ORM2, ADM, FOLR2, LRP1), 7.7-fold
+    over the genome and 2.7-fold over the detected urine proteins (p about
+    0.03), uncorrected.
+  evidence:
+  - reference: PMID:43230031
+    reference_title: Fire-Smoke Induced Protein Alterations in Firefighters' Body Fluids Identify Prognostic Pan-cancer Biomarkers
+    supports: SUPPORT
+    evidence_source: HUMAN_CLINICAL
+    snippet: revealed associations with immune dysfunction, platelet activation, and metabolic regulation
+    explanation: The authors' reading of the down proteins.
+- term:
+    id: GO:0070062
+    label: extracellular exosome
+  seed_source: curator_added
+  aspect: cellular_component
+  category: nonspecific
+  confidence: high
+  specificity: ubiquitous
+  recovery_status: annotation_supported
+  artifact_cause: screen_or_assay_artifact
+  curator_note: >-
+    Fifteen carriers, 4.4-fold over the genome and 0.8-fold over the
+    detected urine proteins.
+published_analyses:
+- reference: PMID:43230031
+  reference_title: Fire-Smoke Induced Protein Alterations in Firefighters' Body Fluids Identify Prognostic Pan-cancer Biomarkers
+  analysis_role: original
+  tool: ShinyGO
+  method: >-
+    ShinyGO Reactome and RGD disease enrichment on the down proteins from
+    urine and serum, against the genome.
+  annotation_source: Reactome
+  membership_size: 32
+  correction: none
+  significance_threshold: 0.05
+  data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13894307/
+  summary: >-
+    Table S5: down proteins enriched for Reactome immune system, innate
+    immune system, metabolism of proteins, neutrophil degranulation,
+    hemostasis and extracellular matrix organization.
+  snippet: using a threshold of at least 1.5-fold change and adjusted p-value
+  reported_terms:
+  - reported_label: Neutrophil degranulation
+    term:
+      id: GO:0006954
+      label: inflammatory response
+    significant: true
+    authors_stance: highlighted
