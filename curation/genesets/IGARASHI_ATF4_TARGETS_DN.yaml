@@ -1,0 +1,113 @@
+gene_set_id: MSIGDB:IGARASHI_ATF4_TARGETS_DN
+gene_set_name: IGARASHI_ATF4_TARGETS_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 98
+description: >-
+  The supplementary expression comparison selected transcripts lower after ATF4 knockdown in A549 cells. The
+  set profiles the knockdown. Cisplatin and etoposide sensitivity and glutathione concentration were tested
+  separately in the study.
+contexts:
+  - term:
+      id: CL:0000082
+      label: epithelial cell of lung
+    context_type: cell_type
+    role_note: MSigDB identifies A549 as the profiled human lung carcinoma line.
+  - term:
+      id: PR:000004400
+      label: cyclic AMP-dependent transcription factor ATF-4
+    context_type: genetic_perturbation
+    role_note: RNA interference reduced ATF4 expression.
+associations:
+  - term:
+      id: GO:0004602
+      label: glutathione peroxidase activity
+    aspect: molecular_function
+    category: supporting_process
+    confidence: low
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      GPX2 and GPX8 connect the lower transcripts to peroxide metabolism. Both carry the glutathione peroxidase
+      annotation in the benchmark. The adjusted P is 1 and two peroxidases do not establish the size of the
+      glutathione pool.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.006098055
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 95
+      target_size: 24
+      overlap_genes: [GPX2, GPX8]
+    evidence:
+      - reference: PMID:17297441
+        reference_title: Clock and ATF4 transcription system regulates drug resistance in human cancer cell
+          lines.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        snippet: genes for glutathione metabolism are generally downregulated by the knockdown of ATF4 expression.
+        explanation: >-
+          The authors describe a glutathione-related group in the array. The released genes supply a narrower
+          two-carrier peroxidase signal.
+  - term:
+      id: GO:0008652
+      label: amino acid biosynthetic process
+    aspect: biological_process
+    category: core_process
+    confidence: medium
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      ASNS and CBS represent distinct amino acid biosynthetic reactions. PHGDH and PSAT1 encode consecutive
+      enzymes of serine synthesis. This multi-enzyme response supports altered expression of amino acid biosynthesis
+      machinery despite an adjusted P of 1.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.0001516369
+      p_adjust: 1.0
+      overlap: 4
+      query_size: 95
+      target_size: 55
+      overlap_genes: [ASNS, CBS, PHGDH, PSAT1]
+  - term:
+      id: GO:0006865
+      label: amino acid transport
+    aspect: biological_process
+    category: supporting_process
+    confidence: low
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      SLC1A4 and the paired transporter subunits SLC3A2 and SLC7A5 connect lower transcripts to amino acid
+      transport. With an adjusted P of 1 this is a limited supporting assignment. Transport flux was not the
+      expression readout.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.002458638
+      p_adjust: 1.0
+      overlap: 4
+      query_size: 95
+      target_size: 115
+      overlap_genes: [SFXN1, SLC1A4, SLC3A2, SLC7A5]
+published_analyses:
+  - reference: PMID:30719230
+    reference_title: ATF4 contributes to autophagy and survival in sunitinib treated brain tumor initiating
+      cells (BTICs).
+    analysis_role: reanalysis
+    tool: GSEA Preranked
+    method: Comparison of ranked microarray expression with the MSigDB ATF4 knockdown signature in the sunitinib
+      study.
+    data_url: https://www.oncotarget.com/article/26569/text/
+    reported_terms:
+      - reported_label: IGARASHI_ATF4_TARGETS_DN
+        authors_stance: reported
