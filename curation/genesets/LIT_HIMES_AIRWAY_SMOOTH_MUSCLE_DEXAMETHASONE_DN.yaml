@@ -7,12 +7,12 @@ taxon:
 direction: DN
 n_genes: 99
 description: >-
-  Himes et al. measured RNA in primary airway smooth muscle cells from four human donors after 18 hours
-  of dexamethasone or vehicle exposure. This arm selects 99 significant Cuffdiff rows with lower expression
-  in dexamethasone-treated cultures. Normalization to HGNC yielded 99 approved symbols. The historical
-  identifier LOC148145 maps by NCBI Gene ID to LINC00906.
+  Himes et al. compared primary airway smooth muscle cultures from four human donors after 18 hours of
+  dexamethasone exposure with matched untreated cultures. The 99 significant Cuffdiff rows with lower
+  expression in the treated cells map to 99 approved human symbols. The historical identifier LOC148145
+  maps by NCBI Gene ID to LINC00906.
 series: SERIES:HIMES_AIRWAY_SMOOTH_MUSCLE_DEXAMETHASONE
-series_role: lower in dexamethasone-treated airway smooth muscle
+series_role: dex_down
 contexts:
 - term:
     id: CL:0000192
@@ -23,7 +23,7 @@ contexts:
     id: CHEBI:41879
     label: dexamethasone
   context_type: chemical_perturbagen
-  role_note: The comparison used dexamethasone alone against its vehicle control.
+  role_note: The released expression table labels the two conditions Dex and Untreated.
 associations:
 - term:
     id: GO:0005125
@@ -36,9 +36,9 @@ associations:
   recovery_status: annotation_supported
   insight: confirmatory
   curator_note: >-
-    GDF15, LIF, TNFRSF11B, TSLP, VEGFA, WNT2 are the 6 carriers among 97 GOA-mapped genes. Several extracellular
-    signals are expressed at lower levels after dexamethasone. The expression change concerns the producing
-    smooth muscle cells and does not quantify the amount of secreted cytokine.
+    GDF15, LIF, TNFRSF11B, TSLP, VEGFA and WNT2 are the six carriers among 97 GOA-mapped genes. Their
+    transcripts were lower in treated smooth muscle cultures. The RNA measurements do not establish a
+    change in secreted cytokine concentrations.
   evidence:
   - reference: PMID:24926665
     reference_title: RNA-Seq transcriptome profiling identifies CRISPLD2 as a glucocorticoid responsive
@@ -46,16 +46,15 @@ associations:
     supports: NEUTRAL
     evidence_source: IN_VITRO
     explanation: >-
-      The study profiled dexamethasone-treated and matched vehicle-treated primary airway smooth muscle
-      cultures.
+      The study profiled dexamethasone exposure in primary human airway smooth muscle. Its subsequent
+      CRISPLD2 knockdown experiment tested cytokine responses separately.
   - &id001
     reference: url:https://ftp.ncbi.nlm.nih.gov/geo/series/GSE52nnn/GSE52778/suppl/GSE52778_Dex_vs_Untreated_gene_exp.diff.gz
     reference_title: GSE52778 signed dexamethasone versus untreated Cuffdiff table
     supports: SUPPORT
     evidence_source: IN_VITRO
-    explanation: >-
-      The table assigns Dex to sample 1 and Untreated to sample 2. Rows have OK status, a significant
-      call and positive log2(Untreated/Dex).
+    explanation: The table assigns Dex to sample 1 and Untreated to sample 2. Rows have OK status, a
+      significant call and positive log2(Untreated/Dex).
 - term:
     id: GO:0006954
     label: inflammatory response
@@ -66,10 +65,9 @@ associations:
   seed_source: curator_added
   recovery_status: annotation_supported
   insight: confirmatory
-  curator_note: >-
-    ADCY1, BDKRB1, BDKRB2, GPR68, HMOX1, TNFAIP6, VCAM1 are the 7 carriers among 97 GOA-mapped genes.
-    The lower-expression arm includes VCAM1, TNFAIP6 and two bradykinin receptors. This supports a change
-    in inflammatory signaling capacity, while the table does not identify a single common activation
+  curator_note: ADCY1, BDKRB1, BDKRB2, GPR68, HMOX1, TNFAIP6, VCAM1 are the 7 carriers among 97 GOA-mapped
+    genes. The lower-expression arm includes VCAM1, TNFAIP6 and two bradykinin receptors. This supports
+    a change in inflammatory signaling capacity, while the table does not identify a single common activation
     state for all seven genes.
   evidence:
   - *id001
