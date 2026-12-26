@@ -1,0 +1,317 @@
+gene_set_id: MSIGDB:LIN_NPAS4_TARGETS_DN
+gene_set_name: LIN_NPAS4_TARGETS_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 72
+description: >-
+  Transcripts classified as lower after Npas4 knockdown in cultured mouse hippocampal neurons relative
+  to control RNAi. The human MSigDB collection maps 89 mouse probes to 72 human genes. The last column
+  of Lin et al.’s Supplemental List supports the named direction for 87 probes. Two released probe assignments
+  disagree with it: 1416395_at (GUK1) and 1426494_at (TRMT10B) are U in the source. Judgments below use
+  the source-confirmed probes. The adjacent activity-response column describes a different contrast.
+series: SERIES:LIN_NPAS4_TARGETS
+series_role: lower_after_Npas4_knockdown_in_hippocampal_neurons
+contexts:
+  - term:
+      id: CL:0000540
+      label: neuron
+    context_type: cell_type
+    role_note: The expression profiles came from cultured mouse hippocampal neurons.
+  - term:
+      id: UBERON:0002421
+      label: hippocampal formation
+    context_type: anatomical_structure
+    role_note: GSE11258 profiles hippocampal cultures under Npas4 knockdown and matched control conditions.
+associations:
+  - term:
+      id: GO:1905704
+      label: positive regulation of inhibitory synapse assembly
+    aspect: biological_process
+    category: core_process
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_gap
+    insight: mechanistic
+    curator_note: >-
+      BDNF is a lower member. Lin et al. found that reducing BDNF attenuated the Npas4-dependent change
+      in inhibitory synaptic input. This supports a contributory role in the study phenotype. Assigning
+      the assembly step specifically is an inference from the synapse measurements. The released human
+      members have no direct or descendant GOA annotation to this exact term in the evaluated release.
+    evidence:
+      - reference: PMID:18815592
+        reference_title: Activity-dependent regulation of inhibitory synapse development by Npas4.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          BDNF probes 1422168_a_at and 1422169_a_at are D after Npas4 knockdown. Figure 5 documents BDNF
+          regulation, and the CA1 recordings in Figure 6 show partial attenuation of the Npas4 effect
+          on inhibitory event frequency when BDNF is reduced.
+  - term:
+      id: GO:0048167
+      label: regulation of synaptic plasticity
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      ARC, SORCS3, SYT7 and VGF support a broader synaptic plasticity program in the lower arm. These
+      transcripts accompany the inhibitory synapse phenotype. The array does not establish a causal contribution
+      for each gene.
+    evidence:
+      - reference: PMID:18815592
+        reference_title: Activity-dependent regulation of inhibitory synapse development by Npas4.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          The authors classify ARC (1418687_at), SORCS3 (1425110_at), SYT7 (1446641_at) and VGF (1436094_at)
+          as D in the Npas4-RNAi column.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.003250607
+      p_adjust: 1.0
+      overlap: 4
+      query_size: 68
+      target_size: 174
+      overlap_genes: [ARC, SORCS3, SYT7, VGF]
+  - term:
+      id: GO:0001228
+      label: DNA-binding transcription activator activity, RNA polymerase II-specific
+    aspect: molecular_function
+    category: supporting_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      The four EGR family members form a coherent set of lower transcriptional activators. All four rise
+      in the activity-response comparison in the adjacent column. The measurements support an activity-responsive
+      transcriptional program downstream of Npas4.
+    evidence:
+      - reference: PMID:18815592
+        reference_title: Activity-dependent regulation of inhibitory synapse development by Npas4.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          EGR1 (1417065_at), EGR2 (1427682_a_at and 1427683_at), EGR3 (1436329_at) and EGR4 (1449977_at)
+          are all U for the activity comparison and D after knockdown.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.07485889
+      p_adjust: 1.0
+      overlap: 4
+      query_size: 68
+      target_size: 454
+      overlap_genes: [EGR1, EGR2, EGR3, EGR4]
+published_analyses:
+  - reference: PMID:18815592
+    reference_title: Activity-dependent regulation of inhibitory synapse development by Npas4.
+    analysis_role: original
+    method: Functional grouping of the mouse microarray probe sets by Lin et al. in their Supplemental
+      List.
+    membership_size: 327
+    membership_note: The paper groups 327 probes representing 270 genes across both knockdown directions.
+      The list also gives a separate call for the response to neuronal activity.
+    summary: The authors organize the responses into 11 categories. Figure 5b summarizes these categories
+      across both arms.
+    reported_terms:
+      - reported_label: Transcription Regulation
+        authors_stance: reported
+      - reported_label: Membrane Proteins/Synaptic Proteins
+        authors_stance: reported
+      - reported_label: Other
+        authors_stance: reported
+    data_url: https://web.archive.org/web/20221017060635id_/http://www.ncbi.nlm.nih.gov/pmc/articles/PMC2637532/bin/NIHMS72048-supplement-figures.pdf
+  - analysis_role: reanalysis
+    tool: GSEA
+    reported_terms:
+      - reported_label: LIN_NPAS4_TARGETS_DN
+        authors_stance: reported
+        p_value: 0.0
+        p_adjust: 0.01639678
+        significant: true
+    reference: PMID:33021523
+    reference_title: SRF Fusions Other Than With RELA Expand the Molecular Definition of SRF-fused Perivascular
+      Tumors.
+    annotation_source: Curated gene sets
+    method: Expression profiles of SRF-fused perivascular tumors compared with the study control cohort.
+    membership_size: 68
+    membership_note: The supplement lists 68 tested genes for this version of the signature.
+    correction: GSEA FDR q < 0.05 and nominal P < 0.005.
+    significance_threshold: 0.05
+    summary: Supplementary Table 2 reports NES 1.8695147 and displays nominal P as zero.
+    data_url: https://cdn-links.lww.com/permalink/pas/b/pas_2020_09_05_karanian_ajsp-d-20-00459_sdc5.pdf#page=1
+  - analysis_role: reanalysis
+    tool: GSEA
+    reported_terms:
+      - reported_label: LIN_NPAS4_TARGETS_DN
+        authors_stance: reported
+        p_value: 0.33730158
+        p_adjust: 0.4687473
+        significant: false
+    reference: PMID:31432181
+    reference_title: Clinical significance and prospective molecular mechanism of C-C motif chemokine
+      receptors in patients with early-stage pancreatic ductal adenocarcinoma after pancreaticoduodenectomy
+    annotation_source: MSigDB C2
+    method: Early-stage pancreatic ductal adenocarcinomas grouped by CCR5 expression after pancreaticoduodenectomy.
+    membership_size: 62
+    membership_note: The CCR5 analysis retained 62 genes from this signature.
+    correction: GSEA FDR < 0.25 and nominal P < 0.05.
+    significance_threshold: 0.25
+    summary: The CCR5-high table gives NES 1.087932. The result does not pass the joint threshold.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6775805.1/Supplementary_Data4.pdf#page=37
+  - analysis_role: reanalysis
+    tool: GSEA
+    reported_terms:
+      - reported_label: LIN_NPAS4_TARGETS_DN
+        authors_stance: reported
+        p_value: 0.116959
+        p_adjust: 0.285565
+        significant: false
+    reference: PMID:31432181
+    reference_title: Clinical significance and prospective molecular mechanism of C-C motif chemokine
+      receptors in patients with early-stage pancreatic ductal adenocarcinoma after pancreaticoduodenectomy
+    annotation_source: MSigDB C2
+    method: Early-stage pancreatic ductal adenocarcinomas grouped by CCR6 expression after pancreaticoduodenectomy.
+    membership_size: 62
+    membership_note: The CCR6 analysis retained 62 genes from this signature.
+    correction: GSEA FDR < 0.25 and nominal P < 0.05.
+    significance_threshold: 0.25
+    summary: The CCR6-high table gives NES 1.337263. The result does not pass the joint threshold.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6775805.1/Supplementary_Data6.pdf#page=26
+  - analysis_role: reanalysis
+    tool: GSEA
+    reported_terms:
+      - reported_label: LIN_NPAS4_TARGETS_DN
+        authors_stance: reported
+        p_value: 0.969574
+        p_adjust: 0.936066
+        significant: false
+    reference: PMID:31432181
+    reference_title: Clinical significance and prospective molecular mechanism of C-C motif chemokine
+      receptors in patients with early-stage pancreatic ductal adenocarcinoma after pancreaticoduodenectomy
+    annotation_source: MSigDB C2
+    method: Early-stage pancreatic ductal adenocarcinomas grouped by CCR9 expression after pancreaticoduodenectomy.
+    membership_size: 62
+    membership_note: The CCR9 analysis retained 62 genes from this signature.
+    correction: GSEA FDR < 0.25 and nominal P < 0.05.
+    significance_threshold: 0.25
+    summary: The CCR9-high table gives NES 0.587712. The result does not pass the joint threshold.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6775805.1/Supplementary_Data8.pdf#page=59
+  - analysis_role: reanalysis
+    tool: GSEA
+    reported_terms:
+      - reported_label: LIN_NPAS4_TARGETS_DN
+        authors_stance: reported
+        p_adjust: 0.0939048
+        significant: true
+    reference: PMID:30518876
+    reference_title: Obesity-associated inflammation promotes angiogenesis and breast cancer via angiopoietin-like
+      4
+    annotation_source: MSigDB
+    method: Basal-like breast tumor expression profiles grouped by growth-factor expression tertiles.
+    correction: GSEA FDR < 0.25.
+    significance_threshold: 0.25
+    summary: Table S1 places the signature in the ANGPTL4-high group with NES -1.56802.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6440811.1/NIHMS1512660-supplement-2.pdf#page=7
+  - analysis_role: reanalysis
+    tool: GSEA
+    reported_terms:
+      - reported_label: LIN_NPAS4_TARGETS_DN
+        authors_stance: reported
+        p_adjust: 0.21915773
+        significant: true
+    reference: PMID:30518876
+    reference_title: Obesity-associated inflammation promotes angiogenesis and breast cancer via angiopoietin-like
+      4
+    annotation_source: MSigDB
+    method: Basal-like breast tumor expression profiles grouped by growth-factor expression tertiles.
+    correction: GSEA FDR < 0.25.
+    significance_threshold: 0.25
+    summary: Table S4 places the signature in the VEGFA-low, ANGPTL4-high group with NES -1.3936143.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6440811.1/NIHMS1512660-supplement-2.pdf#page=41
+  - reference: PMID:39272194
+    reference_title: Single-cell, single-nucleus and xenium-based spatial transcriptomics analyses reveal
+      inflammatory activation and altered cell interactions in the hippocampus in mice with temporal lobe
+      epilepsy
+    analysis_role: reanalysis
+    tool: GSEABase; clusterProfiler for visualization
+    annotation_source: MSigDB.mm 2023.2
+    method: Gene-set analysis of genes ranked by average log fold change in hippocampal neurons from a
+      mouse temporal lobe epilepsy model versus controls.
+    correction: Benjamini–Hochberg FDR < 0.25; 1,000 permutations for enrichment significance.
+    significance_threshold: 0.25
+    summary: Figure 4F displays LIN_NPAS4_TARGETS_DN in the analysis of transcripts elevated in epilepsy.
+      It plots the running enrichment score without an individual numerical q-value.
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11396644/#Fig4
+    reported_terms:
+      - reported_label: LIN_NPAS4_TARGETS_DN
+        authors_stance: reported
+  - reference: PMID:25415051
+    reference_title: RUNX1, a transcription factor mutated in breast cancer, controls the fate of ER-positive
+      mammary luminal cells.
+    analysis_role: reanalysis
+    tool: GSEA
+    annotation_source: MSigDB C2 CGP v3.1
+    method: Gene-set enrichment comparing Runx1-null with wild-type mouse mammary luminal cells.
+    membership_size: 58
+    membership_note: The original worksheet tested 58 genes from its version of the signature.
+    correction: GSEA FDR q ≤ 0.25.
+    significance_threshold: 0.25
+    summary: Figure 4 source data, worksheet a, lists the signature on the Runx1-null side with NES 1.0953108.
+      The reported FDR exceeds the stated cutoff.
+    data_url: https://cdn.elifesciences.org/articles/03881/elife-03881-fig4-data1-v2.xlsx
+    reported_terms:
+      - reported_label: LIN_NPAS4_TARGETS_DN
+        authors_stance: reported
+        p_value: 0.28611112
+        p_adjust: 0.74190867
+        significant: false
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 69
+    membership_note: The worksheet reports 69 tested genes for this 72-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Up, tests the higher direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: LIN_NPAS4_TARGETS_DN
+        authors_stance: reported
+        p_value: 0.69253
+        p_adjust: 0.93458
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 69
+    membership_note: The worksheet reports 69 tested genes for this 72-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Dn, tests the lower direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: LIN_NPAS4_TARGETS_DN
+        authors_stance: reported
+        p_value: 0.30748
+        p_adjust: 1

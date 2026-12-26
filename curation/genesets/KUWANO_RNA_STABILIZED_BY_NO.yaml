@@ -1,0 +1,102 @@
+gene_set_id: MSIGDB:KUWANO_RNA_STABILIZED_BY_NO
+gene_set_name: KUWANO_RNA_STABILIZED_BY_NO
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 7
+description: >-
+  Figure 2A identifies seven transcripts stabilized by nitric oxide in both IMR-90 and NIH 3T3 fibroblasts.
+  Actinomycin D blocked new transcription during the assay. UP describes increased mRNA persistence. MSigDB
+  represents the common genes with seven human symbols.
+contexts:
+  - term:
+      id: CL:0000057
+      label: fibroblast
+    context_type: cell_type
+    role_note: Human IMR-90 and mouse NIH 3T3 fibroblasts independently showed the response.
+  - term:
+      id: CHEBI:16480
+      label: nitric oxide
+    context_type: chemical_perturbagen
+    role_note: The experimental exposure delivered nitric oxide to the fibroblasts.
+  - term:
+      id: CHEBI:27666
+      label: actinomycin D
+    context_type: chemical_perturbagen
+    role_note: Actinomycin D blocked new transcription during the RNA stability assay.
+associations:
+  - term:
+      id: GO:0048255
+      label: mRNA stabilization
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: membership_gap
+    insight: confirmatory
+    curator_note: >-
+      HMOX1, KLF10 and PTGS2 are among the seven experimentally stabilized transcripts. The defining molecules
+      in this list are the RNA substrates. The encoded proteins do not carry the mRNA stabilization annotation
+      in the benchmark. Confidence comes from the transcription-block experiment.
+    evidence:
+      - reference: PMID:19289500
+        reference_title: Analysis of nitric oxide-stabilized mRNAs in human fibroblasts reveals HuR-dependent
+          heme oxygenase 1 upregulation.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        snippet: Among the mRNAs that were stabilized by NO treatment, seven transcripts were found in both
+          IMR-90 and NIH 3T3 cells
+        explanation: >-
+          The seven members were selected by RNA persistence following transcriptional inhibition.
+  - term:
+      id: GO:0071732
+      label: cellular response to nitric oxide
+    aspect: biological_process
+    category: core_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_gap
+    insight: confirmatory
+    curator_note: >-
+      Nitric oxide exposure increased the persistence of HMOX1 and KLF10 transcripts. Both are released members,
+      but the benchmark has no annotated carrier of this cellular response among the seven. The experimental
+      exposure provides the evidence.
+  - term:
+      id: GO:0042167
+      label: heme catabolic process
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: low
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      HMOX1 encodes the heme-degrading enzyme. Its transcript was individually studied, but it is the only
+      heme-catabolism carrier and the adjusted P is 1. The study did not measure a change in heme turnover.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.006115089
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 7
+      target_size: 17
+      overlap_genes: [HMOX1]
+published_analyses:
+  - reference: PMID:41550502
+    reference_title: 'Mitigating psychological stress-induced cardiac injury: The impact of CB2R agonists on
+      endoplasmic reticulum stress and mitophagy.'
+    analysis_role: reanalysis
+    method: The authors applied gene set variation analysis to expression profiles from stress and control
+      groups.
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12808523/
+    reported_terms:
+      - reported_label: KUWANO_RNA_STABILIZED_BY_NO
+        authors_stance: reported
+        note: The Results explicitly identify this signature in the GSVA comparison. No set-specific effect
+          size is given in the text.

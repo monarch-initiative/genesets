@@ -1,0 +1,255 @@
+gene_set_id: MSIGDB:LIN_NPAS4_TARGETS_UP
+gene_set_name: LIN_NPAS4_TARGETS_UP
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 173
+description: >-
+  Transcripts classified as higher after Npas4 knockdown in cultured mouse hippocampal neurons relative
+  to control RNAi. The human MSigDB collection maps 238 mouse probes to 173 human genes. The last column
+  of Lin et al.’s Supplemental List supports the named direction for 236 probes. Two released probe assignments
+  disagree with it: 1416041_at (SGK1) and 1423327_at (RPL39L) are D in the source. Judgments below use
+  the source-confirmed probes. The adjacent activity-response column describes a different contrast.
+series: SERIES:LIN_NPAS4_TARGETS
+series_role: higher_after_Npas4_knockdown_in_hippocampal_neurons
+contexts:
+  - term:
+      id: CL:0000540
+      label: neuron
+    context_type: cell_type
+    role_note: The expression profiles came from cultured mouse hippocampal neurons.
+  - term:
+      id: UBERON:0002421
+      label: hippocampal formation
+    context_type: anatomical_structure
+    role_note: GSE11258 profiles hippocampal cultures under Npas4 knockdown and matched control conditions.
+associations:
+  - term:
+      id: GO:0016197
+      label: endosomal transport
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      The higher transcripts include ESCRT-associated CHMP proteins, the endocytic adaptor EPS15 and the
+      sorting protein VPS26C. They support an endosomal transport component. The study did not measure
+      endosomal traffic in the expression experiment.
+    evidence:
+      - reference: PMID:18815592
+        reference_title: Activity-dependent regulation of inhibitory synapse development by Npas4.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          The Npas4-RNAi column marks CHMP2B (1428252_at, 1428253_at), CHMP4B (1451988_s_at), EPS15 (1419252_at)
+          and VPS26C (1415745_a_at) as U. Their activity-response calls differ.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.1166158
+      p_adjust: 1.0
+      overlap: 5
+      query_size: 170
+      target_size: 294
+      overlap_genes: [CHMP2B, CHMP4B, CHMP7, EPS15, VPS26C]
+  - term:
+      id: GO:0061630
+      label: ubiquitin protein ligase activity
+    aspect: molecular_function
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      Several higher transcripts encode E3 ligases, including NEDD4L, MARCHF8, MARCHF9 and RNF152. The
+      authors identify ubiquitination among the cellular functions affected. The expression data give
+      no ubiquitination rate or substrate specificity.
+    evidence:
+      - reference: PMID:18815592
+        reference_title: Activity-dependent regulation of inhibitory synapse development by Npas4.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          The Supplemental List marks probes for NEDD4L (1441305_at), MARCHF8 (1428385_at), MARCHF9 (1437366_at)
+          and RNF152 (1439887_at) as U after knockdown and D in the separate activity-response column.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.002314478
+      p_adjust: 1.0
+      overlap: 10
+      query_size: 170
+      target_size: 389
+      overlap_genes: [ASB1, LRSAM1, MARCHF8, MARCHF9, MKRN3, NEDD4L, PPP1R11, RBBP6, RNF152, RNF182]
+  - term:
+      id: GO:1902711
+      label: GABA-A receptor complex
+    aspect: cellular_component
+    category: marker_driven_plausible
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      Two receptor beta-subunit genes carry this association. Their higher transcripts coexist with a
+      reduction in functional inhibitory synapses after Npas4 knockdown. The RNA measurements do not establish
+      increased receptor assembly or inhibitory transmission.
+    evidence:
+      - reference: PMID:18815592
+        reference_title: Activity-dependent regulation of inhibitory synapse development by Npas4.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          The RNAi column gives U for GABRB1 probes 1419719_at and 1435095_at and GABRB2 probes 1428203_at,
+          1428204_at and 1429685_at.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.01182295
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 170
+      target_size: 19
+      overlap_genes: [GABRB1, GABRB2]
+published_analyses:
+  - reference: PMID:18815592
+    reference_title: Activity-dependent regulation of inhibitory synapse development by Npas4.
+    analysis_role: original
+    method: Functional grouping of the mouse microarray probe sets by Lin et al. in their Supplemental
+      List.
+    membership_size: 327
+    membership_note: The paper groups 327 probes representing 270 genes across both knockdown directions.
+      The list also gives a separate call for the response to neuronal activity.
+    summary: The authors organize the responses into 11 categories. Figure 5b summarizes these categories
+      across both arms.
+    reported_terms:
+      - reported_label: Ubiquitination
+        authors_stance: reported
+      - reported_label: Cytoskeletal/Trafficking/Intracellular Signaling
+        authors_stance: reported
+      - reported_label: Ion Channels
+        authors_stance: reported
+    data_url: https://web.archive.org/web/20221017060635id_/http://www.ncbi.nlm.nih.gov/pmc/articles/PMC2637532/bin/NIHMS72048-supplement-figures.pdf
+  - analysis_role: reanalysis
+    tool: GSEA
+    reported_terms:
+      - reported_label: LIN_NPAS4_TARGETS_UP
+        authors_stance: reported
+        p_value: 0.28290766
+        p_adjust: 0.4061042
+        significant: false
+    reference: PMID:31432181
+    reference_title: Clinical significance and prospective molecular mechanism of C-C motif chemokine
+      receptors in patients with early-stage pancreatic ductal adenocarcinoma after pancreaticoduodenectomy
+    annotation_source: MSigDB C2
+    method: Early-stage pancreatic ductal adenocarcinomas grouped by CCR5 expression after pancreaticoduodenectomy.
+    membership_size: 147
+    membership_note: The CCR5 analysis retained 147 genes from this signature.
+    correction: GSEA FDR < 0.25 and nominal P < 0.05.
+    significance_threshold: 0.25
+    summary: The CCR5-high table gives NES 1.177169. The result does not pass the joint threshold.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6775805.1/Supplementary_Data4.pdf#page=34
+  - analysis_role: reanalysis
+    tool: GSEA
+    reported_terms:
+      - reported_label: LIN_NPAS4_TARGETS_UP
+        authors_stance: reported
+        p_value: 0.16129
+        p_adjust: 0.321016
+        significant: false
+    reference: PMID:31432181
+    reference_title: Clinical significance and prospective molecular mechanism of C-C motif chemokine
+      receptors in patients with early-stage pancreatic ductal adenocarcinoma after pancreaticoduodenectomy
+    annotation_source: MSigDB C2
+    method: Early-stage pancreatic ductal adenocarcinomas grouped by CCR6 expression after pancreaticoduodenectomy.
+    membership_size: 147
+    membership_note: The CCR6 analysis retained 147 genes from this signature.
+    correction: GSEA FDR < 0.25 and nominal P < 0.05.
+    significance_threshold: 0.25
+    summary: The CCR6-high table gives NES 1.280447. The result does not pass the joint threshold.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6775805.1/Supplementary_Data6.pdf#page=29
+  - analysis_role: reanalysis
+    tool: GSEA
+    reported_terms:
+      - reported_label: LIN_NPAS4_TARGETS_UP
+        authors_stance: reported
+        p_value: 0.671343
+        p_adjust: 0.762127
+        significant: false
+    reference: PMID:31432181
+    reference_title: Clinical significance and prospective molecular mechanism of C-C motif chemokine
+      receptors in patients with early-stage pancreatic ductal adenocarcinoma after pancreaticoduodenectomy
+    annotation_source: MSigDB C2
+    method: Early-stage pancreatic ductal adenocarcinomas grouped by CCR9 expression after pancreaticoduodenectomy.
+    membership_size: 147
+    membership_note: The CCR9 analysis retained 147 genes from this signature.
+    correction: GSEA FDR < 0.25 and nominal P < 0.05.
+    significance_threshold: 0.25
+    summary: The CCR9-high table gives NES 0.832144. The result does not pass the joint threshold.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6775805.1/Supplementary_Data8.pdf#page=50
+  - reference: PMID:25415051
+    reference_title: RUNX1, a transcription factor mutated in breast cancer, controls the fate of ER-positive
+      mammary luminal cells.
+    analysis_role: reanalysis
+    tool: GSEA
+    annotation_source: MSigDB C2 CGP v3.1
+    method: Gene-set enrichment comparing Runx1-null with wild-type mouse mammary luminal cells.
+    membership_size: 118
+    membership_note: The original worksheet tested 118 genes from its version of the signature.
+    correction: GSEA FDR q ≤ 0.25.
+    significance_threshold: 0.25
+    summary: Figure 4 source data, worksheet b, lists the signature on the wild-type side with NES -0.9439442.
+      The reported FDR exceeds the stated cutoff.
+    data_url: https://cdn.elifesciences.org/articles/03881/elife-03881-fig4-data1-v2.xlsx
+    reported_terms:
+      - reported_label: LIN_NPAS4_TARGETS_UP
+        authors_stance: reported
+        p_value: 0.5557103
+        p_adjust: 0.8760284
+        significant: false
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 165
+    membership_note: The worksheet reports 165 tested genes for this 173-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Up, tests the higher direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: LIN_NPAS4_TARGETS_UP
+        authors_stance: reported
+        p_value: 0.76265
+        p_adjust: 0.96896
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 165
+    membership_note: The worksheet reports 165 tested genes for this 173-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Dn, tests the lower direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: LIN_NPAS4_TARGETS_UP
+        authors_stance: reported
+        p_value: 0.23735
+        p_adjust: 1

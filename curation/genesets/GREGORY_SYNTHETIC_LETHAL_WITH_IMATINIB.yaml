@@ -1,0 +1,112 @@
+gene_set_id: MSIGDB:GREGORY_SYNTHETIC_LETHAL_WITH_IMATINIB
+gene_set_name: GREGORY_SYNTHETIC_LETHAL_WITH_IMATINIB
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: NA
+n_genes: 145
+description: >-
+  Table S1 identifies genes whose knockdown sensitized K562 leukemia cells to imatinib in a pooled RNAi screen.
+  Depletion of a targeting hairpin under drug treatment identifies a fitness interaction. The set has no transcript-expression
+  direction.
+contexts:
+  - term:
+      id: CL:0001064
+      label: malignant cell
+    context_type: cell_type
+    role_note: K562 is the chronic myeloid leukemia line profiled in the RNAi screen.
+  - term:
+      id: CHEBI:31690
+      label: imatinib methanesulfonate
+    context_type: chemical_perturbagen
+    role_note: The screen tested loss of fitness during imatinib mesylate exposure.
+associations:
+  - term:
+      id: GO:0007223
+      label: Wnt signaling pathway, calcium modulating pathway
+    aspect: biological_process
+    category: core_process
+    confidence: medium
+    seed_source: curator_added
+    recovery_status: annotation_gap
+    insight: mechanistic
+    curator_note: >-
+      The screen includes FZD8, CALM1 and CAMK2B. The primary study connected the sensitization phenotype to
+      a calcium-dependent Wnt pathway. These members occur in the relevant receptor or calcium signaling systems,
+      but none of the screen hits carries this specific GO term in the benchmark GOA. The curated input is
+      the 145 hits in Table S1. The wider candidate list in Table 1 also includes WNT5A and NFATC1, both absent
+      from this released set.
+    evidence:
+      - reference: PMID:20609354
+        reference_title: Wnt/Ca2+/NFAT signaling maintains survival of Ph+ leukemia cells upon inhibition of
+          Bcr-Abl.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        snippet: This screen identified numerous components of a Wnt/Ca(2+)/NFAT signaling pathway.
+        explanation: >-
+          The authors identified a noncanonical Wnt pathway in their imatinib sensitization screen.
+  - term:
+      id: GO:0097720
+      label: calcineurin-mediated signaling
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      CALM1 encodes calmodulin and is the sole annotated carrier of calcineurin-mediated signaling. The study
+      independently tested NFAT activity after pathway inhibition. This functional evidence supports the assignment
+      despite an adjusted P of 1.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.1448185
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 144
+      target_size: 21
+      overlap_genes: [CALM1]
+    evidence:
+      - reference: PMID:20609354
+        reference_title: Wnt/Ca2+/NFAT signaling maintains survival of Ph+ leukemia cells upon inhibition of
+          Bcr-Abl.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        snippet: inhibition of FZD-8, CaMKII and calcineurin all impair NFAT activity
+        explanation: >-
+          The authors connected calcineurin inhibition to reduced NFAT activity in separate functional experiments.
+  - term:
+      id: GO:0001817
+      label: regulation of cytokine production
+    aspect: biological_process
+    category: supporting_process
+    confidence: low
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      IL4, IL27RA and PRKCQ supply the biological link to cytokine regulation among the 13 annotated hits.
+      The broad term has an adjusted P of 1. The authors measured reduced cytokine output downstream of pathway
+      inhibition, a separate readout from gene-specific sensitization.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.004497281
+      p_adjust: 1.0
+      overlap: 13
+      query_size: 144
+      target_size: 763
+      overlap_genes: [CEACAM1, GAPDH, IFI16, IL27RA, IL4, IRF7, ITCH, LAPTM4B, MORC3, PRKCQ, RARA, SYT11, ZP3]
+    evidence:
+      - reference: PMID:20609354
+        reference_title: Wnt/Ca2+/NFAT signaling maintains survival of Ph+ leukemia cells upon inhibition of
+          Bcr-Abl.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        snippet: FZD-8 knockdown causes impaired NFAT activity and impaired production of NFAT-regulated cytokines
+        explanation: >-
+          The cytokine output was measured downstream of FZD-8 knockdown. The assay does not individually validate
+          every GO-annotated screen hit.

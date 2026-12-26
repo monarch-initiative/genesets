@@ -1,0 +1,218 @@
+gene_set_id: MSIGDB:KASLER_HDAC7_TARGETS_2_DN
+gene_set_name: KASLER_HDAC7_TARGETS_2_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 33
+description: >-
+  Transcripts lower in both Kasler and Verdin expression comparisons in mouse DO11.10 T-cell hybridomas.
+  The first compares the transcriptionally activating HDAC7-VP16 variant with its unstimulated vector
+  control. The second compares the repressive HDAC7-dP variant with its stimulated vector control. All
+  34 mouse accessions have the named sign in both GSE7468 contrasts. They map to 33 distinct human genes
+  in MSigDB. Concordance across the two conditions does not establish a direct HDAC7 target or a thymic
+  selection outcome.
+series: SERIES:KASLER_HDAC7_TARGETS_2
+series_role: lower_in_both_hdac7_variant_comparisons_versus_matched_controls
+contexts:
+  - term:
+      id: CL:0000084
+      label: T cell
+    context_type: cell_type
+    role_note: The expression arrays profiled the mouse DO11.10 T-cell hybridoma.
+associations:
+  - term:
+      id: GO:0042981
+      label: regulation of apoptotic process
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      BBC3 encodes the proapoptotic protein PUMA. GADD45B also links cellular stress to survival decisions.
+      Both RNAs were lower, consistent with an apoptosis-regulatory component in the hybridoma response.
+      The contributors have different biological effects, so the signature alone cannot establish the
+      direction of cell death.
+    evidence:
+      - reference: PMID:17470548
+        reference_title: Histone deacetylase 7 functions as a key regulator of genes involved in both
+          positive and negative selection of thymocytes.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          Kasler and Verdin compared RNA expression after two HDAC7 perturbations in DO11.10 T-cell
+          hybridomas. Each comparison used its matched vector control.
+      - reference: GEO:GSE7468
+        reference_title: Gene Regulation by HDAC7 in Thymic Selection
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          GSE7468 shows the same sign for BBC3 (AF332560, -0.56/-0.44), GADD45B (NM_008655, -0.43/-1.11).
+          Values are differences in mean deposited log ratios versus the matched controls, in activating/repressive
+          variant order.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.06092378
+      p_adjust: 1.0
+      overlap: 5
+      query_size: 33
+      target_size: 1267
+      overlap_genes: [BBC3, GADD45B, GPI, PYCR1, VEGFA]
+  - term:
+      id: GO:0051726
+      label: regulation of cell cycle
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      CDKN1A encodes p21, a cyclin-dependent kinase inhibitor. Its lower RNA accompanies lower GADD45B
+      and CUL7 transcripts. The three members support a cell-cycle regulation component without determining
+      which phase, if any, changed in the cells.
+    evidence:
+      - reference: PMID:17470548
+        reference_title: Histone deacetylase 7 functions as a key regulator of genes involved in both
+          positive and negative selection of thymocytes.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          Kasler and Verdin compared RNA expression after two HDAC7 perturbations in DO11.10 T-cell
+          hybridomas. Each comparison used its matched vector control.
+      - reference: GEO:GSE7468
+        reference_title: Gene Regulation by HDAC7 in Thymic Selection
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          GSE7468 shows the same sign for CDKN1A (AK007630, -0.30/-0.85), GADD45B (NM_008655, -0.43/-1.11),
+          CUL7 (BC019645, -0.41/-0.61). Values are differences in mean deposited log ratios versus the
+          matched controls, in activating/repressive variant order.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.2414123
+      p_adjust: 1.0
+      overlap: 3
+      query_size: 33
+      target_size: 1002
+      overlap_genes: [CDKN1A, CUL7, GADD45B]
+published_analyses:
+  - reference: PMID:25415051
+    reference_title: RUNX1, a transcription factor mutated in breast cancer, controls the fate of ER-positive
+      mammary luminal cells
+    analysis_role: reanalysis
+    tool: GSEA
+    method: Runx1-null versus wild-type mouse mammary luminal cells.
+    annotation_source: MSigDB
+    correction: GSEA FDR q ≤ 0.25.
+    data_url: https://cdn.elifesciences.org/articles/03881/elife-03881-fig4-data1-v2.xlsx
+    summary: Figure 4 source data 1, worksheet b, lists the signature on the wild-type side with NES -0.85829747.
+      Its q-value exceeds the worksheet threshold.
+    reported_terms:
+      - reported_label: KASLER_HDAC7_TARGETS_2_DN
+        authors_stance: reported
+        p_value: 0.68608415
+        p_adjust: 0.9648864
+        significant: false
+    membership_size: 27
+    membership_note: The published analysis tested 27 members. The current mapped human release contains
+      33 genes.
+    significance_threshold: 0.25
+  - reference: PMID:30518876
+    reference_title: Obesity-associated inflammation promotes angiogenesis and breast cancer via angiopoietin-like
+      4
+    analysis_role: reanalysis
+    tool: GSEA
+    method: Basal-like breast tumors grouped by growth-factor expression tertiles.
+    annotation_source: MSigDB
+    correction: GSEA FDR < 0.25.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6440811.1/NIHMS1512660-supplement-2.pdf#page=9
+    summary: Table S1 lists the DN signature in the ANGPTL4-high group with NES -1.5292099. Its q-value
+      is below the authors’ cutoff.
+    reported_terms:
+      - reported_label: KASLER_HDAC7_TARGETS_2_DN
+        authors_stance: reported
+        p_adjust: 0.10496156
+        significant: true
+    significance_threshold: 0.25
+  - reference: PMID:30518876
+    reference_title: Obesity-associated inflammation promotes angiogenesis and breast cancer via angiopoietin-like
+      4
+    analysis_role: reanalysis
+    tool: GSEA
+    method: Basal-like breast tumors grouped by growth-factor expression tertiles.
+    annotation_source: MSigDB
+    correction: GSEA FDR < 0.25.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6440811.1/NIHMS1512660-supplement-2.pdf#page=39
+    summary: Table S4 lists the DN signature in the VEGFA-low, ANGPTL4-high group with NES -1.4403763.
+      Its q-value is below the authors’ cutoff.
+    reported_terms:
+      - reported_label: KASLER_HDAC7_TARGETS_2_DN
+        authors_stance: reported
+        p_adjust: 0.19477569
+        significant: true
+    significance_threshold: 0.25
+  - reference: PMID:32381579
+    reference_title: The clinical and biological characteristics of NUP98-KDM5A pediatric acute myeloid
+      leukemia
+    analysis_role: reanalysis
+    tool: GAGE v2.30.0
+    method: Gene-set testing in NUP98-NSD1 pediatric acute myeloid leukemia.
+    annotation_source: MSigDB
+    correction: GAGE q-value.
+    data_url: https://haematologica.org/article/download/9743/72887#page=132
+    summary: Supplementary Table 9 lists the set on the downregulated side with stat.mean -0.277414105.
+    reported_terms:
+      - reported_label: KASLER_HDAC7_TARGETS_2_DN
+        authors_stance: reported
+        p_value: 0.030493347
+        p_adjust: 0.081754587
+    membership_size: 29
+    membership_note: The published analysis tested 29 members. The current mapped human release contains
+      33 genes.
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 31
+    membership_note: The worksheet reports 31 tested genes for this 33-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Up, tests the higher direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: KASLER_HDAC7_TARGETS_2_DN
+        authors_stance: reported
+        p_value: 0.48627
+        p_adjust: 0.7894
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 31
+    membership_note: The worksheet reports 31 tested genes for this 33-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Dn, tests the lower direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: KASLER_HDAC7_TARGETS_2_DN
+        authors_stance: reported
+        p_value: 0.51374
+        p_adjust: 1

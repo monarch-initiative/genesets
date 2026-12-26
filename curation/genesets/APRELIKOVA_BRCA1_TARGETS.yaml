@@ -1,0 +1,153 @@
+gene_set_id: MSIGDB:APRELIKOVA_BRCA1_TARGETS
+gene_set_name: APRELIKOVA_BRCA1_TARGETS
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 48
+description: >-
+  Mouse embryonic stem cells deficient in Brca1 were compared with wild-type cells. MSigDB maps the lower transcripts
+  from Supplementary Table 1 to human orthologs. Radiation-induced arrest was examined separately from the
+  expression comparison.
+contexts:
+  - term:
+      id: CL:0002322
+      label: embryonic stem cell
+    context_type: cell_type
+    role_note: The microarray compared Brca1-deficient and wild-type mouse embryonic stem cells.
+  - term:
+      id: PR:000004803
+      label: breast cancer type 1 susceptibility protein
+    context_type: genetic_perturbation
+    role_note: The experimental genotype was Brca1 knockout.
+associations:
+  - term:
+      id: GO:0007095
+      label: mitotic G2 DNA damage checkpoint signaling
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    seed_source: curator_added
+    recovery_status: annotation_gap
+    insight: confirmatory
+    curator_note: >-
+      SFN encodes 14-3-3 sigma. The authors linked its lower expression to checkpoint control and separately
+      assessed arrest after irradiation. SFN is present but neither it nor any other released member carries
+      this checkpoint signaling annotation in the benchmark GOA.
+    evidence:
+      - reference: PMID:11384963
+        reference_title: BRCA1 is a selective co-activator of 14-3-3 sigma gene transcription in mouse embryonic
+          stem cells.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        snippet: BRCA1-deficient cells were unable to sustain G(2)/M growth arrest after exposure to ionizing
+          radiation.
+        explanation: >-
+          The irradiation experiment tested sustained arrest in Brca1-deficient mouse cells. SFN is represented
+          in the projected expression list, which measures transcript abundance rather than checkpoint function.
+  - term:
+      id: GO:0007010
+      label: cytoskeleton organization
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      ACTA2, VIM, TPM1 and TUBA1A represent different parts of the cytoskeleton. The paper also identifies
+      cytoskeletal genes among those lower in the knockout. Together these support the component of the expression
+      program despite an adjusted P of 1.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.0001554245
+      p_adjust: 1.0
+      overlap: 11
+      query_size: 48
+      target_size: 1224
+      overlap_genes: [ACTA1, ACTA2, ACTC1, DLG1, KRT8, NEFL, ROCK2, SPTAN1, TPM1, TUBA1A, VIM]
+    evidence:
+      - reference: PMID:11384963
+        reference_title: BRCA1 is a selective co-activator of 14-3-3 sigma gene transcription in mouse embryonic
+          stem cells.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        snippet: stress response genes, cytoskeleton genes
+        explanation: >-
+          The authors identified cytoskeletal genes among the decreased transcripts.
+  - term:
+      id: GO:0006412
+      label: translation
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      EIF2S1 and EIF3C represent initiation, while EPRS1, SARS1 and WARS1 encode aminoacyl-tRNA synthetases.
+      Multiple steps and the source-reported protein synthesis category support this assignment despite an
+      adjusted P of 1. These RNA measurements do not measure protein synthesis rate.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.0003653401
+      p_adjust: 1.0
+      overlap: 6
+      query_size: 48
+      target_size: 387
+      overlap_genes: [DDX3X, EIF2S1, EIF3C, EPRS1, SARS1, WARS1]
+    evidence:
+      - reference: PMID:11384963
+        reference_title: BRCA1 is a selective co-activator of 14-3-3 sigma gene transcription in mouse embryonic
+          stem cells.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        snippet: genes involved in protein synthesis and degradation
+        explanation: >-
+          The authors identified protein synthesis genes among the lower transcripts.
+  - term:
+      id: GO:0008540
+      label: proteasome regulatory particle, base subcomplex
+    aspect: cellular_component
+    category: marker_driven_plausible
+    confidence: low
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      PSMC1 and PSMC2 encode two ATPases of the proteasome regulatory base. The original microarray reported
+      a protein degradation group, but these two carriers have an adjusted P of 1 and do not measure proteasomal
+      activity.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.000388958
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 48
+      target_size: 12
+      overlap_genes: [PSMC1, PSMC2]
+  - term:
+      id: GO:0009408
+      label: response to heat
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: low
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      DNAJA1 and HSP90AA1 encode chaperones, and EIF2S1 also carries the heat-response annotation. These lower
+      transcripts give limited context for the broad stress group reported in the study. No heat challenge
+      was applied and the adjusted P is 1.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.0009834113
+      p_adjust: 1.0
+      overlap: 3
+      query_size: 48
+      target_size: 79
+      overlap_genes: [DNAJA1, EIF2S1, HSP90AA1]

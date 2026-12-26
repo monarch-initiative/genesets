@@ -1,0 +1,109 @@
+gene_set_id: LIT:MATHIOWETZ_HUH7_CRISPR_HIGH_NEUTRAL_LIPID_HITS
+gene_set_name: MATHIOWETZ_HUH7_CRISPR_HIGH_NEUTRAL_LIPID_HITS
+collection: LIT:GENETIC
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: NA
+n_genes: 7
+series: SERIES:MATHIOWETZ_HUH7_CRISPR_NEUTRAL_LIPID
+series_role: knockouts favoring high basal neutral-lipid fluorescence
+description: Mathiowetz et al. measured neutral-lipid fluorescence after pooled gene knockout in Huh7
+  cells. Supplementary Table 1, sheet 2, Huh7_Batch_Basal, retested 857 selected loci in two replicates.
+  We applied Benjamini–Hochberg correction at 5% to all 857 combined casTLE P values before requiring
+  concordant replicate and combined effect signs. The cutoff retained 38 loci (largest selected P
+  = 0.00214). This curator-defined list describes a sorted phenotype. Its members are knockout targets.
+  Positive effects indicate more neutral lipid upon knockout. All 7 selected loci map to distinct
+  approved HGNC symbols. Seven concordant positive hits remained. The highlighted CLCC1 hit was independently
+  validated in this study. Different knockouts can increase stored lipid through distinct mechanisms.
+  The library included genes nominated by the discovery screen, so these hits describe the retested
+  panel.
+contexts:
+- term:
+    id: CL:0000182
+    label: hepatocyte
+  context_type: cell_type
+  role_note: The hepatocytic lineage is represented by a transformed human hepatoma cell line.
+- term:
+    id: EFO:0005384
+    label: HuH-7
+  context_type: cell_line
+  role_note: The Cas9-expressing human Huh7 hepatoma line was screened under basal culture conditions.
+    The authors compared the brightest and dimmest 30% of cells by BODIPY 493/503 fluorescence. The
+    retest library was seeded at 1,000-fold coverage and contains 8,550 targeting guides and 2,000
+    controls. Per-guide cell counts after sorting were unavailable.
+associations:
+- term:
+    id: GO:0019433
+    label: triglyceride catabolic process
+  aspect: biological_process
+  category: core_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: PNPLA2 is the sole GOA carrier of triglyceride catabolic process among the seven hits.
+    ABHD5, a second hit in the brighter gate, coactivates the lipase. Its GOA annotations in this
+    release do not include this term. The paired phenotypes support impaired mobilization of stored
+    triglyceride.
+  evidence:
+  - reference: PMID:41741636
+    reference_title: CLCC1 promotes hepatic neutral lipid flux and nuclear pore complex assembly.
+    evidence_source: IN_VITRO
+    supports: SUPPORT
+    explanation: In Supplementary Table 1, Huh7_Batch_Basal, the combined effects are +2.6 for ABHD5
+      and +1.5 for PNPLA2. Each is positive in both replicates.
+- term:
+    id: GO:0005811
+    label: lipid droplet
+  aspect: cellular_component
+  category: core_component
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: ABHD5 and PNPLA2 carry the lipid-droplet annotation. Their knockouts increased basal
+    neutral-lipid fluorescence, which does not determine subcellular location or lipid species.
+  evidence:
+  - reference: PMID:41741636
+    reference_title: CLCC1 promotes hepatic neutral lipid flux and nuclear pore complex assembly.
+    evidence_source: IN_VITRO
+    supports: SUPPORT
+    explanation: The paper reports that enlarged lipid droplets accumulated following CLCC1 knockout
+      in hepatoma cells. This independent observation concerns a single hit and does not establish
+      the phenotype of the other six.
+- term:
+    id: GO:0051292
+    label: nuclear pore complex assembly
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_gap
+  insight: mechanistic
+  curator_note: Independent experiments on CLCC1 link this hit to nuclear pore biogenesis. None of
+    the seven members carries this term in the pinned human GOA. The staining phenotype alone cannot
+    test nuclear pore assembly.
+  evidence:
+  - reference: PMID:41741636
+    reference_title: CLCC1 promotes hepatic neutral lipid flux and nuclear pore complex assembly.
+    evidence_source: IN_VITRO
+    supports: SUPPORT
+    explanation: The authors identify CLCC1 as a contributor to nuclear pore complex assembly in follow-up
+      experiments. This mechanistic result concerns one knockout and a separately measured phenotype.
+- term:
+    id: GO:1902775
+    label: mitochondrial large ribosomal subunit assembly
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: Both NSUN4 and GTPBP6 carry annotations for mitochondrial large ribosomal subunit
+    assembly. The neutral-lipid screen does not distinguish how disruptions in mitochondrial ribosome
+    biogenesis produce a brighter gate.

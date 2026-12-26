@@ -1,0 +1,128 @@
+gene_set_id: MSIGDB:CHICAS_RB1_TARGETS_LOW_SERUM
+gene_set_name: CHICAS_RB1_TARGETS_LOW_SERUM
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 104
+description: >-
+  The lowserum_shRb_up column in Chicas et al. Table S2 lists transcripts induced by RB1 depletion in low-serum
+  IMR90 fibroblasts. It contains 120 source probes. This contrast measures expression in the quiescence experiment.
+contexts:
+  - term:
+      id: CL:0000057
+      label: fibroblast
+    context_type: cell_type
+    role_note: The low-serum culture comprised human IMR90 lung fibroblasts.
+  - term:
+      id: PR:000013773
+      label: retinoblastoma-associated protein
+    context_type: genetic_perturbation
+    role_note: RB1 was depleted by shRNA under the same low-serum conditions as the comparator.
+associations:
+  - term:
+      id: GO:0006270
+      label: DNA replication initiation
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      CDT1 and four MCM helicase subunits identify replication licensing and initiation as a coherent induced
+      program. The RNA measurements establish increased abundance of replication-factor transcripts in low
+      serum.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 1.68153e-07
+      p_adjust: 0.003528523
+      overlap: 5
+      query_size: 93
+      target_size: 27
+      overlap_genes: [CDT1, MCM3, MCM4, MCM5, MCM6]
+    evidence:
+      - reference: PMID:20385362
+        reference_title: Dissecting the unique role of the retinoblastoma tumor suppressor during cellular
+          senescence.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        snippet: genes that were significantly upregulated by RB loss in senescent, low serum, confluent and
+          growing conditions
+        explanation: >-
+          Table S2 separates these growth conditions. CDT1 and the MCM genes are members specifically of the
+          low-serum list.
+  - term:
+      id: GO:0042555
+      label: MCM complex
+    aspect: cellular_component
+    category: core_component
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      MCM3, MCM4, MCM5 and MCM6 encode four distinct subunits of the replicative helicase. This is a specific
+      complex within the licensing response. Its assembly and chromatin loading were not measured by this contrast.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 1.587641e-07
+      p_adjust: 0.003331505
+      overlap: 4
+      query_size: 93
+      target_size: 11
+      overlap_genes: [MCM3, MCM4, MCM5, MCM6]
+  - term:
+      id: GO:0042776
+      label: proton motive force-driven mitochondrial ATP synthesis
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      ATP5ME, ATP5MF and ATP5MG encode ATP synthase subunits, alongside complex I genes such as NDUFA1 and
+      NDUFB1. Their induction supports a mitochondrial energy-conversion component. The study did not measure
+      ATP production in this signature.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 9.341732e-10
+      p_adjust: 1.960269e-05
+      overlap: 8
+      query_size: 93
+      target_size: 66
+      overlap_genes: [ATP5ME, ATP5MF, ATP5MG, NDUFA1, NDUFA3, NDUFB1, NDUFB2, NDUFB4]
+published_analyses:
+  - reference: PMID:20385362
+    reference_title: Dissecting the unique role of the retinoblastoma tumor suppressor during cellular senescence.
+    analysis_role: original
+    method: GO category analysis of genes affected by RB-family knockdown across growth conditions, Supplementary
+      Table S1.
+    summary: The main text gives condition-specific results for growing and senescent cells. It does not give
+      a low-serum term or P value there.
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC2889489/
+    membership_note: The low-serum shRB-up arm in Supplementary Table S2 contains 120 probes. The current release
+      maps them to 104 genes.
+  - reference: PMID:24030150
+    reference_title: Preclinical screening of histone deacetylase inhibitors combined with ABT-737, rhTRAIL/MD5-1
+      or 5-azacytidine using syngeneic Vk*MYC multiple myeloma.
+    analysis_role: reanalysis
+    method: Gene-set analysis of panobinostat plus 5-azacytidine in U266 myeloma cells.
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3789166/
+    reported_terms:
+      - reported_label: CHICAS_RB1_TARGETS_LOW_SERUM
+        authors_stance: reported
+        note: Table 1b gives the down direction, two-sided P = 0.048 and FDR 0.229.
+        p_value: 0.048
+        p_adjust: 0.229
+    membership_size: 86
+    membership_note: The published analysis used 86 members. This release has 104.

@@ -1,0 +1,183 @@
+gene_set_id: MSIGDB:LUI_THYROID_CANCER_PAX8_PPARG_UP
+gene_set_name: LUI_THYROID_CANCER_PAX8_PPARG_UP
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 46
+description: >-
+  Transcripts with higher expression in four PAX8–PPARG fusion-positive follicular thyroid carcinomas
+  (T1–T4) compared with five fusion-negative carcinomas (T5–T9). Figure 3 displays the top 50 probe rows
+  on each side of the signal-to-noise ranking. The red block in T1–T4 contains the MSigDB source probes
+  for this arm. Of 48 source probes, 47 carry a symbol, yielding 46 distinct released human genes.
+series: SERIES:LUI_THYROID_CANCER_PAX8_PPARG
+series_role: higher_in_fusion_positive_versus_fusion_negative_follicular_thyroid_carcinoma
+contexts:
+  - term:
+      id: MONDO:0005034
+      label: thyroid gland follicular carcinoma
+    context_type: disease
+    role_note: The investigators compared resected follicular thyroid carcinomas grouped by PAX8–PPARG
+      fusion status.
+associations:
+  - term:
+      id: GO:0038023
+      label: signaling receptor activity
+    aspect: molecular_function
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      The fusion-positive tumors express several distinct receptor transcripts more highly, including
+      DDR1, EPOR and IL1R1. Two EPOR probes contribute one member. SLC20A2 is a phosphate transporter
+      included in the GO overlap. The pooled receptor term supports a signaling theme, but these measurements
+      do not establish ligand exposure or receptor activation.
+    evidence:
+      - reference: PMID:15608688
+        reference_title: Expression profiling reveals a distinct transcription signature in follicular
+          thyroid carcinomas with a PAX8-PPAR(gamma) fusion oncogene.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Figure 3 places the DDR1, EPOR and IL1R1 probes on the higher-expression side in the four fusion-positive
+          tumors. The authors also describe signal transduction among highly ranked transcripts.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.1764156
+      p_adjust: 1.0
+      overlap: 6
+      query_size: 45
+      target_size: 1640
+      overlap_genes: [DDR1, EPOR, GABBR2, IL1R1, SLC20A2, TNFRSF10B]
+  - term:
+      id: GO:0030878
+      label: thyroid gland development
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      NKX2-1, labeled TITF1 in the study, accounts for the developmental annotation. Its differential
+      expression in two groups of follicular thyroid carcinoma is compatible with variation in thyroid
+      epithelial identity. One transcript offers limited evidence about a developmental program.
+    evidence:
+      - reference: PMID:15608688
+        reference_title: Expression profiling reveals a distinct transcription signature in follicular
+          thyroid carcinomas with a PAX8-PPAR(gamma) fusion oncogene.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Figure 3 places the TITF1 probe 33754_at in the upper block. The samples are resected follicular
+          thyroid carcinomas in both groups.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.0252126
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 45
+      target_size: 11
+      overlap_genes: [NKX2-1]
+published_analyses:
+  - reference: PMID:15608688
+    reference_title: Expression profiling reveals a distinct transcription signature in follicular thyroid
+      carcinomas with a PAX8-PPAR(gamma) fusion oncogene.
+    analysis_role: original
+    tool: GoSurfer
+    method: Pearson chi-square comparisons of GO paths in selected higher- and lower-expression genes.
+    annotation_source: Gene Ontology
+    membership_note: The authors compared the two signed expression groups. Figure 3 shows 50 probes per
+      group. Table 1 lists genes on significant GO paths and does not specify the exact number with usable
+      annotations.
+    data_url: https://doi.org/10.1038/sj.onc.1208135
+    summary: Table 1 assigns 14 genes to the cell growth and maintenance category on the higher-expression
+      side.
+    reported_terms:
+      - reported_id: '8151'
+        reported_label: Cell growth and/or maintenance
+        authors_stance: highlighted
+        p_value: 0.02
+        significant: true
+        note: The historical GO class is obsolete. Its broad replacement does not preserve this term’s
+          meaning.
+  - reference: PMID:25415051
+    reference_title: RUNX1, a transcription factor mutated in breast cancer, controls the fate of ER-positive
+      mammary luminal cells.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: Gene set enrichment in Runx1-null versus wild-type mouse mammary luminal cells.
+    annotation_source: MSigDB
+    membership_size: 32
+    membership_note: The ortholog-mapped GSEA tested 32 genes.
+    correction: GSEA FDR
+    data_url: https://cdn.elifesciences.org/articles/03881/elife-03881-fig4-data1-v2.xlsx
+    summary: Figure 4 source data 1, worksheet a, places this signature on the Runx1-null side (NES 0.929508).
+    reported_terms:
+      - reported_label: LUI_THYROID_CANCER_PAX8_PPARG_UP
+        authors_stance: reported
+        p_value: 0.5572917
+        p_adjust: 0.93710774
+  - reference: PMID:32381579
+    reference_title: The clinical and biological characteristics of NUP98-KDM5A pediatric acute myeloid
+      leukemia
+    analysis_role: reanalysis
+    tool: GAGE v2.30.0
+    method: Gene-set testing in NUP98–NSD1 pediatric acute myeloid leukemia.
+    annotation_source: MSigDB
+    membership_size: 41
+    membership_note: The supplement gives the number of tested genes for this signature.
+    correction: Study-reported q-value
+    data_url: https://haematologica.org/article/download/9743/72887#page=120
+    summary: Supplemental Table 8 places the signature on the higher-expression side of the NUP98–NSD1
+      comparison. The mean test statistic is 0.386772.
+    reported_terms:
+      - reported_label: LUI_THYROID_CANCER_PAX8_PPARG_UP
+        authors_stance: reported
+        p_value: 0.004254
+        p_adjust: 0.038739
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 45
+    membership_note: The worksheet reports 45 tested genes for this 46-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Up, tests the higher direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: LUI_THYROID_CANCER_PAX8_PPARG_UP
+        authors_stance: reported
+        p_value: 0.33422
+        p_adjust: 0.64544
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 45
+    membership_note: The worksheet reports 45 tested genes for this 46-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Dn, tests the lower direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: LUI_THYROID_CANCER_PAX8_PPARG_UP
+        authors_stance: reported
+        p_value: 0.66579
+        p_adjust: 1

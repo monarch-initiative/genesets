@@ -1,0 +1,158 @@
+gene_set_id: LIT:FLY_MALE_STERILE
+gene_set_name: FLY_MALE_STERILE
+collection: LIT:GENETIC
+taxon:
+  id: NCBITaxon:7227
+  label: Drosophila melanogaster
+direction: NA
+n_genes: 367
+description: >-
+  Genes whose mutation FlyBase curates as MALE STERILE (FBcv:0000370), from the
+  FB2026_04 genotype_phenotype_data file, restricted to single-allele genotypes.
+  MEMBERSHIP CAPTURE: 916 genes carry the phenotype; dropping non-melanogaster and
+  transgene symbols leaves 690, of which 367 are GO Consortium fly GAF symbols and
+  form the scored membership.
+  WHAT THIS SET IS FOR. It was captured expecting a mechanism — "male sterile" does
+  not name the Nebenkern or the actin cones of sperm individualization — and the
+  enrichment does return those. The circularity measurement then showed that nearly
+  every one of them is an echo of the phenotype curation, so the set is recorded as
+  an honest NEGATIVE CONTROL for MOD phenotype sets, and as the contrasting pole to
+  LIT_FLY_ABNORMAL_EYE_COLOR.yaml, which is clean.
+  WHAT IS MEASURED AND WHAT IS HYPOTHESIS, kept apart deliberately. MEASURED: the
+  contrast itself — 79% shared here against 17% for the eye-colour tautology, and
+  control distributions topping out at 83% against 36% — with the lifespan poles also
+  high at 79% and 76%. HYPOTHESIS, not tested here: that the cause is the age and
+  shape of the two literatures, eye-colour genetics having run for a century across
+  many groups with molecular annotation drawn from biochemistry papers distinct from
+  the mutant-isolation papers, while fly spermatogenesis is a modern field in which
+  one paper often reports the sterility and characterises the defective structure.
+  That is the likeliest explanation and it rests on two sets in one species; nothing
+  here establishes it. Testing it would mean relating per-set circularity to the age
+  and reference structure of each phenotype class across many classes and MODs. Until
+  then a curator should treat the male-sterile pattern as the prudent prior for an
+  off-the-shelf MOD phenotype class rather than as a rule, and measure instead of
+  assuming either way.
+  CIRCULARITY TEST, the method for this batch. A phenotype set drawn from a
+  model-organism database can be partly circular with that database's own GO
+  annotations: the same curator reading the same paper may have written both. Each
+  measured term is reported three ways. (1) The raw share of testable members whose
+  GO annotation cites a PMID also cited by their phenotype record. (2) That share's
+  mid-rank percentile among all GO terms with at least 10 testable carriers in this
+  set, EXCLUDING the term's own ancestors and descendants, which would otherwise pad
+  the comparison with same-family terms written from the same papers. (3) An empirical
+  p from a null that resamples carrier sets of the same size matched, gene by gene, on
+  how many phenotype papers each gene has. (3) is the test that matters: a term
+  enriched in a phenotype set preferentially carries much-studied genes, and such a
+  gene shares a paper with almost any annotation it has, so a high percentile alone
+  does not show curator echo. Where the two disagree, the null governs. Terms with
+  fewer than 10 testable carriers are labelled too thin and are not interpreted.
+  REFERENCE PLUMBING, which differs from the worm sets. FlyBase's phenotype file cites
+  FBrf ids while the GO Consortium fly GAF cites PMIDs, so the two cannot be compared
+  directly and the measurement joins them through FlyBase's FBrf-to-PMID table. Over
+  the whole GAF the reference forms are GO_REF (90,409 rows, computational projections
+  citing no paper), PMID (78,842), Reactome (1,420) and DOI (54), so unlike worm a
+  PMID-citing row is the common case. An FBrf with no PMID — FlyBase holds many
+  personal communications — is counted as `unpublished-only` rather than as
+  non-shared, because the test cannot speak for it.
+associations:
+  - term:
+      id: GO:0016007
+      label: mitochondrial derivative
+    aspect: cellular_component
+    category: nonspecific
+    confidence: high
+    specificity: cell_type_specific
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    artifact_cause: screen_or_assay_artifact
+    insight: confirmatory
+    curator_note: >-
+      15 of 26 annotated genes, nominal p ~1e-17 — the Nebenkern, the giant fused
+      mitochondrion that unfurls alongside the fly sperm axoneme and has no counterpart
+      in vertebrate sperm. This was the most promising mechanistic candidate in the set
+      and the measurement withdraws it: 11 of its 14 testable carriers share a PMID
+      with their phenotype record, 79%, the 96th percentile of 497 lineage-excluded
+      control terms (median 18%) with a paper-count-matched null p of 0.004. The
+      overlap exceeds what the carriers' own paper counts explain, so this is curator
+      echo: the paper that reported the sterility is the paper that described the
+      Nebenkern defect. Filed nonspecific with artifact_cause screen_or_assay_artifact.
+      The biology is real and fly-specific; what fails is the claim that enrichment
+      DISCOVERED it here rather than reading back the phenotype curation.
+  - term:
+      id: GO:0007291
+      label: sperm individualization
+    aspect: biological_process
+    category: nonspecific
+    confidence: high
+    specificity: cell_type_specific
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    artifact_cause: screen_or_assay_artifact
+    insight: confirmatory
+    curator_note: >-
+      39 of 60 annotated genes, nominal p ~4e-47. Individualization — the actin-cone
+      machinery that packages a syncytial cyst of 64 spermatids into separate cells —
+      is the other process a reader would not predict from "male sterile". Same
+      verdict and for the same reason: 31 of 39 testable carriers share a PMID, 79%,
+      the 97th percentile of 481 control terms with a null p below 0.001.
+  - term:
+      id: GO:0007283
+      label: spermatogenesis
+    aspect: biological_process
+    category: nonspecific
+    confidence: high
+    specificity: cell_type_specific
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    artifact_cause: screen_or_assay_artifact
+    insight: confirmatory
+    curator_note: >-
+      122 of 313 annotated genes, nominal p ~1e-113, and the restatement of the
+      selection criterion: a gene is in this set because its mutation made males
+      sterile, and this term says the gene makes sperm. 94 of 116 testable carriers
+      share a PMID, 81%, the 98th percentile of 492 control terms with a null p below
+      0.001 — both tautological and maximally circular. Its parents (gamete generation
+      192 of 927, male gamete generation 137 of 353, sexual reproduction 198 of 1,118)
+      are the same restatement at lower resolution and are not filed separately.
+  - term:
+      id: GO:0007140
+      label: male meiotic nuclear division
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: cell_type_specific
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      36 of 68 annotated genes, nominal p ~7e-39. Filed supporting_process rather than
+      nonspecific because meiotic failure is a genuine and separable route to male
+      sterility rather than a synonym for it — a gene can be male-sterile through
+      meiosis, through individualization, or through axoneme assembly, and the term
+      distinguishes which. Not filed mechanistic: a reader told "male sterile" would
+      put meiosis near the top of any guess. MEASURED rather than assumed from the
+      set-level rate: 26 of its 34 testable carriers share a PMID with their phenotype
+      record, 76%, the 96th percentile of 486 lineage-excluded control terms with a
+      paper-count-matched null p of 0.007 — so this term is circular too, on the same
+      evidence as the rest of the set. Its evidence profile is almost purely
+      experimental (IMP on 35 of the 36 carriers), which is why nearly every carrier is
+      testable and why the overlap is so high.
+  - term:
+      id: GO:0001539
+      label: cilium or flagellum-dependent cell motility
+    aspect: biological_process
+    category: nonspecific
+    confidence: high
+    specificity: cell_type_specific
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    artifact_cause: screen_or_assay_artifact
+    insight: confirmatory
+    curator_note: >-
+      22 of 75 annotated genes, nominal p ~2e-17. Recorded because the cilium family
+      is what the control distribution is MADE of in this set: cilium assembly
+      (GO:0060271) and cilium movement (GO:0003341) sit at 15 of 18 testable carriers
+      sharing a paper, 83%, the top of the whole distribution. A term cannot be read
+      as exceptional against a background its own relatives define, which is why the
+      percentile here is computed with each term's lineage excluded, and why the
+      matched null rather than the percentile is the test.

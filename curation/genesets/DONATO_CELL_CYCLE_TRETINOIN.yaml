@@ -1,0 +1,114 @@
+gene_set_id: MSIGDB:DONATO_CELL_CYCLE_TRETINOIN
+gene_set_name: DONATO_CELL_CYCLE_TRETINOIN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 6
+description: >-
+  The MSigDB v2026.2.Hs record supplies the six members and identifies Table 1 of Donato et al. as their source.
+  They were induced by tretinoin in MCF-7 human mammary carcinoma cells and selected for cell-cycle regulation.
+  The primary abstract names BTG2 and TOB1 and reports a promoter assay for BTG2.
+contexts:
+  - term:
+      id: CL:0002327
+      label: mammary gland epithelial cell
+    context_type: cell_type
+    role_note: The study used human MCF-7 mammary carcinoma cells.
+  - term:
+      id: CHEBI:15367
+      label: all-trans-retinoic acid
+    context_type: chemical_perturbagen
+    role_note: The treatment was all-trans retinoic acid (tretinoin).
+associations:
+  - term:
+      id: GO:0008285
+      label: negative regulation of cell population proliferation
+    aspect: biological_process
+    category: core_process
+    confidence: medium
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      BTG2 and TOB1 are antiproliferative family members induced in the experiment. ABI1 also carries the annotation.
+      The adjusted P is 1. Independent growth-arrest and promoter assays support the interpretation for BTG2.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.0004617581
+      p_adjust: 1.0
+      overlap: 3
+      query_size: 6
+      target_size: 566
+      overlap_genes: [ABI1, BTG2, TOB1]
+    evidence:
+      - reference: PMID:17234770
+        reference_title: 'Suppression of mammary carcinoma cell growth by retinoic acid: the cell cycle control
+          gene Btg2 is a direct target for retinoic acid receptor signaling.'
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        snippet: the antiproliferative activity of RA in MCF-7 cells is mediated, at least in part, by Btg2
+        explanation: >-
+          BTG2 provides the functional link between induction by retinoic acid and growth arrest.
+  - term:
+      id: GO:0071300
+      label: cellular response to retinoic acid
+    aspect: biological_process
+    category: core_process
+    confidence: medium
+    seed_source: curator_added
+    recovery_status: annotation_gap
+    insight: confirmatory
+    curator_note: >-
+      BTG2 and TOB1 occur in the retinoic acid induction experiment. The paper established a retinoid-responsive
+      BTG2 promoter. None of the six released genes carries the cellular response term in the benchmark GOA.
+    evidence:
+      - reference: PMID:17234770
+        reference_title: 'Suppression of mammary carcinoma cell growth by retinoic acid: the cell cycle control
+          gene Btg2 is a direct target for retinoic acid receptor signaling.'
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        snippet: can drive RA-induced activation of a reporter gene
+        explanation: >-
+          The BTG2 promoter element conferred retinoic acid responsiveness in a reporter assay.
+  - term:
+      id: GO:0051726
+      label: regulation of cell cycle
+    aspect: biological_process
+    category: supporting_process
+    confidence: low
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      MSigDB selected the six genes for cell-cycle regulation. ATR is the only member carrying this broad term
+      in the benchmark GOA. The adjusted P is 1. The selection criterion is the reason for retaining the term
+      at low confidence. The experiment did not establish an ATR-dependent checkpoint.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.2724166
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 6
+      target_size: 1002
+      overlap_genes: [ATR]
+published_analyses:
+  - reference: PMID:26451820
+    reference_title: An Independent Filter for Gene Set Testing Based on Spectral Enrichment.
+    analysis_role: reanalysis
+    tool: Gene set enrichment test with independent filtering
+    method: Table 2 reports the BiKE carotid plaque cohort results for 14 MSigDB C2 v4.0 signatures retained
+      by spectral gene set filtering.
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4666312/
+    reported_terms:
+      - reported_label: DONATO_CELL_CYCLE_TRETINOIN
+        authors_stance: reported
+        p_value: 0.865
+        p_adjust: 0.98
+        significant: false
+        note: The unfiltered q-value was 0.98. Both spectral-filtered q-values were 0.932. Filter retention
+          did not imply significant enrichment.

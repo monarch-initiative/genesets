@@ -1,0 +1,138 @@
+gene_set_id: MSIGDB:HU_GENOTOXIC_DAMAGE_4HR
+gene_set_name: HU_GENOTOXIC_DAMAGE_4HR
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: NA
+n_genes: 36
+description: >-
+  MSigDB selects the genes most consistently regulated at four hours across six separate exposures in mouse
+  L5178Y lymphoma cells. Hu et al. tested cisplatin, methyl methanesulfonate, mitomycin C, paclitaxel, hydroxyurea
+  and etoposide. The source distinguishes direct and indirect genotoxins. This common-response set has no uniform
+  sign assigned by MSigDB.
+contexts:
+  - term:
+      id: CL:0001064
+      label: malignant cell
+    context_type: cell_type
+    role_note: The study treated mouse L5178Y TK(+/−) lymphoma cells. MSigDB projects their transcripts to
+      human symbols.
+  - term:
+      id: CHEBI:27899
+      label: cisplatin
+    context_type: chemical_perturbagen
+    role_note: Cisplatin was one of six separate exposures.
+  - term:
+      id: CHEBI:25255
+      label: methyl methanesulfonate
+    context_type: chemical_perturbagen
+    role_note: A separate four-hour treatment in the genotoxin panel.
+  - term:
+      id: CHEBI:27504
+      label: mitomycin C
+    context_type: chemical_perturbagen
+    role_note: A separate four-hour treatment in the genotoxin panel.
+  - term:
+      id: CHEBI:45863
+      label: paclitaxel
+    context_type: chemical_perturbagen
+    role_note: A separate four-hour treatment in the genotoxin panel.
+  - term:
+      id: CHEBI:44423
+      label: hydroxyurea
+    context_type: chemical_perturbagen
+    role_note: A separate four-hour treatment in the genotoxin panel.
+  - term:
+      id: CHEBI:4911
+      label: etoposide
+    context_type: chemical_perturbagen
+    role_note: A separate four-hour treatment in the genotoxin panel.
+associations:
+  - term:
+      id: GO:0006974
+      label: DNA damage response
+    aspect: biological_process
+    category: core_process
+    confidence: medium
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      H2AX and KIF22 carry the DNA damage response annotation. The adjusted P is 1. The common-response design
+      across six genotoxic exposures and the chromosome damage endpoint establish the biological context. The
+      expression assay does not measure phosphorylation of H2AX.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.3908572
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 35
+      target_size: 745
+      overlap_genes: [H2AX, KIF22]
+    evidence:
+      - reference: PMID:15120960
+        reference_title: Identification of a gene expression profile that discriminates indirect-acting genotoxins
+          from direct-acting genotoxins.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        snippet: gene expression changes as well as micronuclei (MN) in L5178Y TK(+/-) mouse lymphoma cells
+          treated with six compounds
+        explanation: >-
+          The authors independently assayed chromosome damage in the expression-profiling model.
+  - term:
+      id: GO:0007059
+      label: chromosome segregation
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      KIF22 and NEK2 represent spindle-associated functions, PTTG1 encodes securin, and PRC1 functions at the
+      spindle midzone. Distinct parts of the segregation apparatus occur among the common responders. The array
+      does not establish a uniform segregation defect across treatments.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 1.613454e-05
+      p_adjust: 0.3385672
+      overlap: 6
+      query_size: 35
+      target_size: 306
+      overlap_genes: [CDT1, KIF22, MAPRE1, NEK2, PRC1, PTTG1]
+  - term:
+      id: GO:0006270
+      label: DNA replication initiation
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: low
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      CDT1 and ORC5 connect two released genes to origin licensing and initiation. Their adjusted P is 1. This
+      gives limited evidence about replication initiation across the six exposures.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.001077552
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 35
+      target_size: 27
+      overlap_genes: [CDT1, ORC5]
+published_analyses:
+  - reference: PMID:34899826
+    reference_title: Identification and Validation of a Tumor Microenvironment-Related Gene Signature in Hepatocellular
+      Carcinoma Prognosis.
+    analysis_role: reanalysis
+    tool: Gene set variation analysis
+    method: Expression-based pathway activity scoring across tumor risk groups in Figure 6.
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8662347/
+    reported_terms:
+      - reported_label: HU_GENOTOXIC_DAMAGE_4HR
+        authors_stance: reported
+        note: The authors report a higher score for this four-hour signature in the higher-risk group.
