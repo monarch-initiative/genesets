@@ -1,0 +1,86 @@
+gene_set_id: LIT:ZHAO_2026_IL2Q4WKS_AD_CSF_DN
+gene_set_name: ZHAO_2026_IL2Q4WKS_AD_CSF_DN
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+series: SERIES:ZHAO_2026_IL2Q4WKS_AD_CSF
+series_role: down
+n_genes: 232
+description: >-
+  CSF proteins that fell more from baseline to week 22 with low-dose
+  interleukin-2 every four weeks (n = 9) than with placebo (n = 18) in
+  Alzheimer's disease, from Zhao et al. (Alzheimers Dement 2026,
+  PMID:43230932, https://pmc.ncbi.nlm.nih.gov/articles/PMC13897726/).
+  MEMBERSHIP: Table S2, CSF, IL2q4wks versus placebo, the authors' nominal
+  DA flag (p below 0.05 and absolute log2 fold change above 0.3) with a
+  negative fold change: 232 of 282 flagged proteins. No protein passes FDR
+  (the lowest is above 0.7).
+  DESIGN AND BACKGROUND: limma adjusted for age, sex and APOE4. The
+  authors' treatment label permutation gives a null median of 213 flagged
+  proteins against 282 observed (empirical p about 0.25). The whole CSF
+  profile leans down in this arm (68 percent of analytes with a negative t),
+  so a down list four times the size of the up list is expected.
+  INTERPRETATION: a benchmark for a list that should give little after a
+  proper background. Against the 5,416 analytes, immune response is
+  0.86-fold and apoptotic process 1.26-fold (p about 0.26). Nucleus is
+  1.4-fold, and the narrow IL-1 and pyroptosis terms keep three or four
+  carriers (IL1B, IRAK4, PLCB1; CASP8, GZMB, MEFV, APIP).
+contexts:
+- term:
+    id: UBERON:0001359
+    label: cerebrospinal fluid
+  context_type: anatomical_structure
+  role_note: Change from baseline to week 22, Olink Explore proximity extension assay.
+- term:
+    id: MONDO:0004975
+    label: Alzheimer disease
+  context_type: disease
+  role_note: Mild to moderate AD in a randomized placebo-controlled phase 2a trial.
+associations:
+- term:
+    id: GO:0006955
+    label: immune response
+  seed_source: curator_added
+  aspect: biological_process
+  category: nonspecific
+  confidence: high
+  specificity: broadly_expressed
+  recovery_status: annotation_supported
+  artifact_cause: overly_general_term
+  curator_note: >-
+    Eighteen carriers, 0.86-fold over the measured analytes and 1.1-fold
+    over the genome. The immune reading does not come from the down list as
+    a whole.
+- term:
+    id: GO:0070269
+    label: pyroptotic inflammatory response
+  seed_source: curator_added
+  aspect: biological_process
+  category: supporting_process
+  confidence: low
+  specificity: lineage_shared
+  recovery_status: annotation_supported
+  curator_note: >-
+    Four carriers (CASP8, GZMB, MEFV, APIP), 6.2-fold over the measured
+    analytes (p about 0.003), uncorrected.
+published_analyses:
+- reference: PMID:43230932
+  reference_title: Interleukin-2 dosing frequency shapes plasma and cerebrospinal fluid proteomic responses in Alzheimer's disease
+  analysis_role: original
+  tool: limma
+  method: >-
+    limma on change from baseline, IL2q4wks versus placebo, adjusted for
+    age, sex and APOE4; nominal DA at p below 0.05 and absolute log2 fold
+    change above 0.3. Pathway analysis was run on the focused subset (see
+    ZHAO_2026_IL2Q4WKS_AD_CSF_FOCUSED), not on this list.
+  annotation_source: GO
+  membership_size: 232
+  correction: none
+  significance_threshold: 0.05
+  data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13897726/
+  summary: >-
+    Table S2: 282 nominal CSF DA proteins in this arm (232 down, 50 up);
+    Table S9: the count is within the permutation null.
+  snippet: No analytes met the predefined false discovery rate

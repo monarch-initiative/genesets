@@ -1,0 +1,148 @@
+gene_set_id: LIT:ZHAO_2026_IL2Q4WKS_AD_CSF_FOCUSED
+gene_set_name: ZHAO_2026_IL2Q4WKS_AD_CSF_FOCUSED
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: NA
+series: SERIES:ZHAO_2026_IL2Q4WKS_AD_CSF
+series_role: focused
+n_genes: 159
+description: >-
+  CSF proteins that the authors used for GO overrepresentation after
+  low-dose interleukin-2 every four weeks in Alzheimer's disease, from a
+  randomized phase 2a trial (IL-2 every four weeks n = 9, placebo n = 18;
+  change from baseline to week 22, Olink Explore 5,416 analytes), Zhao et
+  al. (Alzheimers Dement 2026, PMID:43230932,
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC13897726/). The trial tests a
+  stated hypothesis: low-dose IL-2 expands regulatory T cells and dampens
+  neuroinflammation.
+  MEMBERSHIP: the "focused" subset: nominal DA proteins (p below 0.05,
+  absolute log2 fold change above 0.3, no FDR) whose change correlated, in
+  the same nine treated patients, with a favourable change in CSF
+  amyloid-beta 42, NfL or GFAP. The paper reports 170; Table S12 lists the
+  159 with snRNA-seq annotation, held here. 147 are lower and 12 higher
+  after treatment.
+  DESIGN AND BACKGROUND: no analyte passes FDR, and the authors' own label
+  permutation (Table S9) finds 282 nominal CSF DA proteins against a null
+  median of 213 (empirical p about 0.25), so the starting list is
+  compatible with chance. The subset is then selected on correlation with
+  biomarkers in the same patients. ORA used ConsensusPathDB, whose default
+  universe is the genome, not the 5,416 measured analytes. GSEA was run
+  only on the terms ORA picked, and the authors say it was not an
+  independent test.
+  INTERPRETATION: the headline that all 70 enriched pathways have negative
+  NES follows from the selection and from a global shift: 68 percent of
+  all 5,416 CSF analytes have a negative t statistic in this arm (median
+  log2 fold change -0.14). Against the measured panel, immune response as
+  a whole is flat (0.98-fold), while two narrow terms hold on three or four
+  proteins each (IL1B, IRAK4, PLCB1; CASP8, GZMB, MEFV, APIP). The subset
+  leans nuclear (1.5-fold over the panel), which in CSF can reflect cell
+  breakdown as much as signalling.
+contexts:
+- term:
+    id: UBERON:0001359
+    label: cerebrospinal fluid
+  context_type: anatomical_structure
+  role_note: Change from baseline to week 22, Olink Explore proximity extension assay.
+- term:
+    id: MONDO:0004975
+    label: Alzheimer disease
+  context_type: disease
+  role_note: Mild to moderate AD in a randomized placebo-controlled phase 2a trial.
+associations:
+- term:
+    id: GO:0070498
+    label: interleukin-1-mediated signaling pathway
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: supporting_process
+  confidence: low
+  specificity: lineage_shared
+  recovery_status: annotation_supported
+  curator_note: >-
+    Three carriers (IL1B, IRAK4, PLCB1), 12.8-fold over the 5,416 measured
+    analytes (p about 0.001). It survives the panel background, but rests
+    on three proteins chosen from a list that is consistent with chance.
+  evidence:
+  - reference: PMID:43230932
+    reference_title: Interleukin-2 dosing frequency shapes plasma and cerebrospinal fluid proteomic responses in Alzheimer's disease
+    supports: SUPPORT
+    evidence_source: HUMAN_CLINICAL
+    snippet: approximately 60% of these enriched pathways in IL2q4wks arm were associated with innate immune activation
+    explanation: The authors' immune reading of the focused subset, which includes the IL-1 terms.
+- term:
+    id: GO:0070269
+    label: pyroptotic inflammatory response
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: supporting_process
+  confidence: low
+  specificity: lineage_shared
+  recovery_status: annotation_supported
+  curator_note: >-
+    The authors' pyroptosis. Four carriers (CASP8, GZMB, MEFV, APIP), 9.1-fold
+    over the measured analytes (p about 0.001); same caveat as the interleukin-1 term.
+- term:
+    id: GO:0006955
+    label: immune response
+  seed_source: curator_added
+  aspect: biological_process
+  category: nonspecific
+  confidence: high
+  specificity: broadly_expressed
+  recovery_status: annotation_supported
+  artifact_cause: overly_general_term
+  curator_note: >-
+    Added to test the claim that most enriched pathways are immune: 14
+    carriers, 0.98-fold over the measured analytes. The Olink panel is
+    already rich in immune proteins, so a genome background makes immune
+    terms look enriched.
+- term:
+    id: GO:0005634
+    label: nucleus
+  seed_source: curator_added
+  aspect: cellular_component
+  category: nonspecific
+  confidence: medium
+  specificity: ubiquitous
+  recovery_status: annotation_supported
+  artifact_cause: screen_or_assay_artifact
+  curator_note: >-
+    Eighty carriers, 1.5-fold over the measured analytes (p about 2e-5).
+    Intracellular proteins in CSF track cell breakdown and sample handling,
+    so a fall in them is weak evidence about signalling.
+published_analyses:
+- reference: PMID:43230932
+  reference_title: Interleukin-2 dosing frequency shapes plasma and cerebrospinal fluid proteomic responses in Alzheimer's disease
+  analysis_role: original
+  tool: ConsensusPathDB
+  method: >-
+    Hypergeometric ORA (ConsensusPathDB release 35) of the focused subset
+    against GO BP and MF, retained at p below 0.03 and q below 0.1; GSEA on
+    all 5,416 analytes only to give each retained term a direction.
+  annotation_source: GO
+  membership_size: 170
+  membership_note: 170 focused proteins; Table S12 lists the 159 held here.
+  correction: FDR
+  significance_threshold: 0.1
+  data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13897726/
+  summary: >-
+    Tables S14 and S16: 70 GO terms in three categories (immune and
+    inflammation, cell communication, apoptosis and stress), all with
+    negative NES, led by interleukin-1-mediated signaling, regulation of
+    interleukin-1 production, cellular defense response and pyroptosis.
+  snippet: ConsensusPathDB (Release 35) was used to perform hypergeometric tests
+  reported_terms:
+  - reported_label: interleukin-1-mediated signaling pathway
+    term:
+      id: GO:0070498
+      label: interleukin-1-mediated signaling pathway
+    significant: true
+    authors_stance: highlighted
+  - reported_label: pyroptosis
+    term:
+      id: GO:0070269
+      label: pyroptotic inflammatory response
+    significant: true
+    authors_stance: highlighted
