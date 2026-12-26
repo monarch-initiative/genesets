@@ -1,0 +1,103 @@
+gene_set_id: MSIGDB:LOPEZ_MBD_TARGETS_IMPRINTED_AND_X_LINKED
+gene_set_name: LOPEZ_MBD_TARGETS_IMPRINTED_AND_X_LINKED
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 17
+description: >-
+  MSigDB selects the X-linked and imprinted transcripts in Supplementary Table 2 that increased after combined
+  depletion of MeCP2, MBD1 and MBD2 in HeLa cells. The list contains targets released from repression. The
+  source reports loss of promoter occupancy without a change in DNA methylation.
+contexts:
+  - term:
+      id: CL:0002535
+      label: epithelial cell of cervix
+    context_type: cell_type
+    role_note: HeLa is a human cervical carcinoma cell line.
+  - term:
+      id: PR:000010214
+      label: methyl-CpG-binding domain protein 1
+    context_type: genetic_perturbation
+    role_note: MBD1 was depleted together with MBD2 and MeCP2.
+  - term:
+      id: PR:000010215
+      label: methyl-CpG-binding domain protein 2
+    context_type: genetic_perturbation
+    role_note: MBD2 was one of the three depleted readers.
+  - term:
+      id: PR:000010277
+      label: methyl-CpG-binding protein 2
+    context_type: genetic_perturbation
+    role_note: MeCP2 was the third depleted reader.
+associations:
+  - term:
+      id: GO:0045814
+      label: negative regulation of gene expression, epigenetic
+    aspect: biological_process
+    category: core_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: membership_gap
+    insight: confirmatory
+    curator_note: >-
+      IGF2, MEG3 and GPC3 are among the released target transcripts. The source establishes repression through
+      methyl-CpG readers and experimentally distinguishes loss of occupancy from demethylation. The proteins
+      that were depleted are outside this target list, leaving no annotated carrier of the specific silencing
+      term.
+    evidence:
+      - reference: PMID:18223687
+        reference_title: Unmasking of epigenetically silenced candidate tumor suppressor genes by removal of
+          methyl-CpG-binding domain proteins.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        snippet: release of gene silencing associated with a loss of MBD occupancy
+        explanation: >-
+          The authors established a reader-dependent mechanism for reactivation in HeLa cells. The X-linked
+          and imprinted subset comes from Supplementary Table 2.
+  - term:
+      id: GO:0071514
+      label: genomic imprinting
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: low
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      IGF2 and MEG3 represent imprinted loci in the set. IGF2 alone carries the genomic imprinting annotation.
+      The selection of imprinted genes does not establish that parental allelic expression changed in these
+      cells. The adjusted P is 1.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.009031601
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 16
+      target_size: 11
+      overlap_genes: [IGF2]
+  - term:
+      id: GO:0009060
+      label: aerobic respiration
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: low
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      IDH3G, PDHA1 and SDHD encode mitochondrial metabolic proteins. Their shared annotation describes part
+      of this locus-selected list. The array did not assay respiration and adjusted P is 1.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.0004352539
+      p_adjust: 1.0
+      overlap: 3
+      query_size: 16
+      target_size: 185
+      overlap_genes: [IDH3G, PDHA1, SDHD]
