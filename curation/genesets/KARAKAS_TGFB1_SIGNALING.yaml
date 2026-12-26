@@ -8,9 +8,9 @@ taxon:
 direction: UP
 n_genes: 18
 description: >-
-  The released Table 1 subset contains transcripts induced by TGF-beta1 in both parental and p21-null MCF-10A
-  mammary epithelial cells. The paper distinguishes this shared response from the genotype-specific proliferative
-  response it investigated in the p21-null cells.
+  MSigDB identifies the shared induced subset of Table 1 from TGF-beta1 treatment in both parental and p21-null
+  MCF-10A mammary epithelial cells. The source paper studied how p21 genotype altered the growth response to
+  TGF-beta1.
 contexts:
   - term:
       id: CL:0002327
@@ -33,9 +33,9 @@ associations:
     recovery_status: annotation_gap
     insight: confirmatory
     curator_note: >-
-      FN1, MMP2 and LOX are among the transcripts the source places in the shared TGF-beta1 response. None
-      of the 18 members carries this cellular response term in the benchmark GOA. Direct stimulation in both
-      genotypes establishes the response at the set level.
+      FN1, MMP2 and LOX are verified members of the MSigDB shared induction list. None of the 18 members carries
+      this cellular response term in the benchmark GOA. High confidence comes from the ligand treatment and
+      the MSigDB selection criterion.
     evidence:
       - reference: PMID:16619041
         reference_title: Interleukin-1 alpha mediates the growth proliferative effects of transforming growth
@@ -45,8 +45,8 @@ associations:
         snippet: growth inhibitory versus growth proliferative response to TGF-beta in the spontaneously immortalized
           human mammary epithelial cell line MCF-10A
         explanation: >-
-          The study establishes the cell and ligand contrast. The MSigDB source assignment specifically selects
-          the shared induced genes from Table 1.
+          The abstract identifies TGF-beta stimulation of the MCF-10A mammary epithelial model and the influence
+          of p21 on the growth response. MSigDB supplies the shared Table 1 subset.
   - term:
       id: GO:0031012
       label: extracellular matrix
@@ -57,9 +57,9 @@ associations:
     recovery_status: annotation_supported
     insight: confirmatory
     curator_note: >-
-      FN1 supplies a matrix scaffold, while LOX and MMP2 participate in matrix modification. These complementary
-      gene products and IGFBP7 support a matrix component despite an adjusted P of 1. Expression alone does
-      not establish deposition or degradation.
+      FN1 supplies a matrix scaffold, and LOX and MMP2 participate in matrix modification. IGFBP7 and CDH2
+      also carry this component annotation. The matrix products form one subset of the shared stimulation response,
+      which supports a secondary assignment at adjusted P of 1.
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
@@ -69,45 +69,3 @@ associations:
       query_size: 18
       target_size: 570
       overlap_genes: [CDH2, FN1, IGFBP7, LOX, MMP2]
-  - term:
-      id: GO:0140014
-      label: mitotic nuclear division
-    aspect: biological_process
-    category: marker_driven_plausible
-    confidence: low
-    seed_source: curator_added
-    recovery_status: annotation_supported
-    curator_note: >-
-      BIRC5, CUL3 and PLK1 carry the mitotic division annotation. The adjusted P is 1 and a common transcriptional
-      change across genotypes cannot establish a common change in proliferation.
-    enrichment_stats:
-      method: fisher
-      p_adjust_method: bonferroni
-      p_value: 0.0004322948
-      p_adjust: 1.0
-      overlap: 3
-      query_size: 18
-      target_size: 163
-      overlap_genes: [BIRC5, CUL3, PLK1]
-published_analyses:
-  - reference: PMID:25881247
-    reference_title: Integrative analysis of survival-associated gene sets in breast cancer.
-    analysis_role: reanalysis
-    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4359519/
-    tool: Gene set activity score
-    method: Survival stratification using the shared TGF-beta1 response in four breast cancer cohorts.
-    summary: The source reports significant survival association in two of the four cohorts.
-    reported_terms:
-      - reported_label: KARAKAS_TGFB1_SIGNALING
-        authors_stance: highlighted
-  - reference: PMID:28287611
-    reference_title: FAM83A is amplified and promotes cancer stem cell-like traits and chemoresistance in pancreatic
-      cancer.
-    analysis_role: reanalysis
-    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5533946/
-    tool: GSEA
-    method: Comparison of the TGF-beta1 response with FAM83A expression in tumor transcriptomes.
-    summary: The authors report a positive association with higher FAM83A expression.
-    reported_terms:
-      - reported_label: KARAKAS_TGFB1_SIGNALING
-        authors_stance: highlighted
