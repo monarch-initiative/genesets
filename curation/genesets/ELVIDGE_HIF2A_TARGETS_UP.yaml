@@ -1,0 +1,87 @@
+gene_set_id: MSIGDB:ELVIDGE_HIF2A_TARGETS_UP
+gene_set_name: ELVIDGE_HIF2A_TARGETS_UP
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 6
+description: >-
+  The set contains six MCF-7 transcripts higher after HIF-2α knockdown. GSE3188 identifies the GPL570 HIF2
+  and OF groups as HIF-2α siRNA and transfection-reagent control, both under hypoxia. All six probe means are
+  higher in HIF2 than in OF. MSigDB selected positive HIF2si fold changes at q < 0.01 in Supplementary Tables
+  3 and 4. The six products do not support a common core mechanism.
+contexts:
+  - term:
+      id: CL:0002327
+      label: mammary gland epithelial cell
+    context_type: cell_type
+    role_note: The source used human MCF-7 breast carcinoma cells.
+  - term:
+      id: PR:000007106
+      label: endothelial PAS domain-containing protein 1
+    context_type: genetic_perturbation
+    role_note: Small interfering RNA depleted HIF-2α, encoded by EPAS1.
+associations:
+  - term:
+      id: GO:0004713
+      label: protein tyrosine kinase activity
+    aspect: molecular_function
+    category: marker_driven_plausible
+    confidence: low
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      Two of six members encode tyrosine kinases. JAK2 is a cytoplasmic kinase and RET a receptor kinase. Both
+      transcripts increased following HIF-2α knockdown, but no kinase activity was measured. This limited overlap
+      has adjusted P of 1.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.0007600975
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 6
+      target_size: 140
+      overlap_genes: [JAK2, RET]
+    evidence:
+      - reference: PMID:16565084
+        reference_title: 'Concordant regulation of gene expression by hypoxia and 2-oxoglutarate-dependent
+          dioxygenase inhibition: the role of HIF-1alpha, HIF-2alpha, and other pathways.'
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        snippet: short interfering RNAs directed against HIF-1alpha and HIF-2alpha
+        explanation: >-
+          The paper describes HIF subunit knockdowns in the MCF-7 expression experiment. It supplies the perturbation
+          context for the two kinase transcripts.
+      - reference: GEO:GSE3188
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          In the processed GPL570 matrix, mean signals across the three OF controls and three HIF2 samples
+          were 50.44 and 64.16 for probe 205842_s_at (JAK2), and 93.30 and 149.95 for 211421_s_at (RET). This
+          supports transcript direction, not kinase activation.
+  - term:
+      id: GO:0030198
+      label: extracellular matrix organization
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: low
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      LOX is the only member annotated to matrix organization. It encodes a collagen-crosslinking enzyme, giving
+      an identifiable function for this one transcript. The adjusted P is 1, and matrix remodeling was not
+      measured.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.06552554
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 6
+      target_size: 218
+      overlap_genes: [LOX]
