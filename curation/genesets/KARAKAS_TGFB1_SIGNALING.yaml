@@ -1,0 +1,113 @@
+gene_set_id: MSIGDB:KARAKAS_TGFB1_SIGNALING
+gene_set_name: KARAKAS_TGFB1_SIGNALING
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 18
+description: >-
+  The released Table 1 subset contains transcripts induced by TGF-beta1 in both parental and p21-null MCF-10A
+  mammary epithelial cells. The paper distinguishes this shared response from the genotype-specific proliferative
+  response it investigated in the p21-null cells.
+contexts:
+  - term:
+      id: CL:0002327
+      label: mammary gland epithelial cell
+    context_type: cell_type
+    role_note: Parental and p21-null MCF-10A human mammary epithelial cells both received TGF-beta1.
+  - term:
+      id: PR:000025927
+      label: TGF-beta 1 isoform 1 mature form (human)
+    context_type: chemical_perturbagen
+    role_note: The treatment was TGF-beta1 ligand in both MCF-10A genotypes.
+associations:
+  - term:
+      id: GO:0071560
+      label: cellular response to transforming growth factor beta stimulus
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    seed_source: curator_added
+    recovery_status: annotation_gap
+    insight: confirmatory
+    curator_note: >-
+      FN1, MMP2 and LOX are among the transcripts the source places in the shared TGF-beta1 response. None
+      of the 18 members carries this cellular response term in the benchmark GOA. Direct stimulation in both
+      genotypes establishes the response at the set level.
+    evidence:
+      - reference: PMID:16619041
+        reference_title: Interleukin-1 alpha mediates the growth proliferative effects of transforming growth
+          factor-beta in p21 null MCF-10A human mammary epithelial cells.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        snippet: growth inhibitory versus growth proliferative response to TGF-beta in the spontaneously immortalized
+          human mammary epithelial cell line MCF-10A
+        explanation: >-
+          The study establishes the cell and ligand contrast. The MSigDB source assignment specifically selects
+          the shared induced genes from Table 1.
+  - term:
+      id: GO:0031012
+      label: extracellular matrix
+    aspect: cellular_component
+    category: supporting_process
+    confidence: medium
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      FN1 supplies a matrix scaffold, while LOX and MMP2 participate in matrix modification. These complementary
+      gene products and IGFBP7 support a matrix component despite an adjusted P of 1. Expression alone does
+      not establish deposition or degradation.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.0001337818
+      p_adjust: 1.0
+      overlap: 5
+      query_size: 18
+      target_size: 570
+      overlap_genes: [CDH2, FN1, IGFBP7, LOX, MMP2]
+  - term:
+      id: GO:0140014
+      label: mitotic nuclear division
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: low
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      BIRC5, CUL3 and PLK1 carry the mitotic division annotation. The adjusted P is 1 and a common transcriptional
+      change across genotypes cannot establish a common change in proliferation.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.0004322948
+      p_adjust: 1.0
+      overlap: 3
+      query_size: 18
+      target_size: 163
+      overlap_genes: [BIRC5, CUL3, PLK1]
+published_analyses:
+  - reference: PMID:25881247
+    reference_title: Integrative analysis of survival-associated gene sets in breast cancer.
+    analysis_role: reanalysis
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4359519/
+    tool: Gene set activity score
+    method: Survival stratification using the shared TGF-beta1 response in four breast cancer cohorts.
+    summary: The source reports significant survival association in two of the four cohorts.
+    reported_terms:
+      - reported_label: KARAKAS_TGFB1_SIGNALING
+        authors_stance: highlighted
+  - reference: PMID:28287611
+    reference_title: FAM83A is amplified and promotes cancer stem cell-like traits and chemoresistance in pancreatic
+      cancer.
+    analysis_role: reanalysis
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5533946/
+    tool: GSEA
+    method: Comparison of the TGF-beta1 response with FAM83A expression in tumor transcriptomes.
+    summary: The authors report a positive association with higher FAM83A expression.
+    reported_terms:
+      - reported_label: KARAKAS_TGFB1_SIGNALING
+        authors_stance: highlighted
