@@ -1,0 +1,113 @@
+gene_set_id: LIT:WILLIAMS_MYOTUBE_TNFA_24H_UP
+gene_set_name: WILLIAMS_MYOTUBE_TNFA_24H_UP
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 2254
+series: SERIES:WILLIAMS_MYOTUBE_TNFA_24H
+series_role: higher expression after TNF-α relative to untreated myotubes
+description: Williams et al. exposed differentiated human skeletal myotubes to TNF-α for 24 hours.
+  The RNA-seq contrast averages treated minus control expression across passages. Supplementary Data
+  1, TNFa treatment, contains 2,275 higher and 2,247 lower genes at edgeR FDR < 0.01. Of the 2,275
+  higher source rows, 19 lacked an unambiguous mapping to an approved HGNC symbol and 2 redundant
+  mapped rows were collapsed.
+contexts:
+- term:
+    id: CL:0002372
+    label: myotube
+  context_type: cell_type
+  role_note: Primary human skeletal muscle cells were differentiated in culture before treatment.
+    The authors report four biological replicates across two passages (P5 and P6). The RNA model includes
+    a passage-by-treatment group and a two-level replicate block. The donor count was unspecified.
+- term:
+    id: PR:000000134
+    label: tumor necrosis factor
+  context_type: experimental_condition
+  role_note: The myotubes received 10 ng/mL TNF-α for 24 hours.
+associations:
+- term:
+    id: GO:0070098
+    label: chemokine-mediated signaling pathway
+  aspect: biological_process
+  category: core_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: Higher expression of CCL2, CCL5, CCL19 and CXCL10 identifies a chemokine-producing
+    response in myotubes. The experiment did not measure secretion.
+  insight: confirmatory
+  evidence:
+  - reference: PMID:32483258
+    reference_title: Skeletal muscle enhancer interactions identify genes controlling whole-body metabolism.
+    evidence_source: IN_VITRO
+    supports: SUPPORT
+    explanation: The paper reports immune signaling among transcripts induced by TNF-α. Supplementary
+      Data 1 gives the signed chemokine gene results in myotubes.
+    snippet: GO analysis of TNFα upregulated genes returned several terms related to immune signaling
+- term:
+    id: GO:0030595
+    label: leukocyte chemotaxis
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: CCL2, CCL5 and CXCL8 encode signals with leukocyte chemoattractant functions. The
+    cellular source here is muscle, and migration was not assayed.
+  insight: confirmatory
+- term:
+    id: GO:0043123
+    label: positive regulation of canonical NF-kappaB signal transduction
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: BIRC2, BIRC3, RIPK1 and TAB2 link the higher arm to canonical NF-kappaB signaling.
+    The signs describe transcript abundance and do not determine net pathway activity.
+  insight: confirmatory
+- term:
+    id: GO:0060337
+    label: type I interferon-mediated signaling pathway
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: IFNAR1, IFNAR2, STAT1 and STAT2 are higher, consistent with the interferon-associated
+    signaling module reported by the authors. TNF-α was the applied cytokine.
+  insight: confirmatory
+published_analyses:
+- reference: PMID:32483258
+  reference_title: Skeletal muscle enhancer interactions identify genes controlling whole-body metabolism.
+  analysis_role: original
+  tool: camera
+  method: Competitive directional gene set test accounting for inter-gene correlation
+  annotation_source: Gene Ontology
+  membership_note: The authors tested the modeled expression contrast across measured genes, using
+    categories with 10 to 500 genes. These curated lists retain only genes passing the expression
+    FDR cutoff.
+  data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC7264154.1/41467_2020_16537_MOESM5_ESM.xlsx
+  reported_terms:
+  - reported_id: GO:0060337
+    reported_label: type I interferon signaling pathway
+    p_value: 2.41453419519984e-27
+    p_adjust: 6.74006885470799e-24
+    term:
+      id: GO:0060337
+      label: type I interferon-mediated signaling pathway
+    authors_stance: highlighted
+  - reported_id: GO:0030595
+    reported_label: leukocyte chemotaxis
+    p_value: 1.10934007734502e-07
+    p_adjust: 6.70263274731861e-06
+    term:
+      id: GO:0030595
+      label: leukocyte chemotaxis
+    authors_stance: reported
