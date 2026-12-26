@@ -8,9 +8,10 @@ taxon:
 direction: DN
 n_genes: 51
 description: >-
-  The cyclin T1 siRNA column of Supplementary Table 1 identifies lower transcripts in E14 mouse embryonic stem
-  cells. The human release projects the mouse gene list to orthologs. The cyclin T2 knockout mouse is a separate
-  experiment in the study.
+  Kohoutek et al. profiled E14 mouse embryonic stem cells after separate cyclin T1 and cyclin T2 knockdowns.
+  Figure 4 and its accompanying Results report 59 transcripts reduced at least 1.5-fold after cyclin T1 knockdown.
+  MSigDB maps the 59 source identifiers in the CycT1 siRNA arm of Supplementary Table 1 to 51 human symbols.
+  Of these, 50 belong to the benchmark GOA background. SNHG11 is the exception.
 contexts:
   - term:
       id: CL:0002322
@@ -58,15 +59,14 @@ associations:
       id: GO:0060429
       label: epithelium development
     aspect: biological_process
-    category: supporting_process
-    confidence: medium
+    category: marker_driven_plausible
+    confidence: low
     seed_source: curator_added
     recovery_status: annotation_supported
-    insight: confirmatory
     curator_note: >-
-      CLDN4, KRT14, SFN and TACSTD2 encode distinct epithelial junction, keratin and epithelial-associated
-      proteins among the lower transcripts. Those members support an epithelial-development component despite
-      an adjusted P of 1. They do not establish differentiation of the E14 cultures.
+      CLDN4, KRT14, SFN and TACSTD2 identify a small epithelial-associated subset. With an adjusted P of 1
+      and no differentiation assay in the profiled culture, these markers provide limited evidence for epithelium
+      development.
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
@@ -77,22 +77,65 @@ associations:
       target_size: 712
       overlap_genes: [ACADVL, BBS7, CLDN4, KRT14, PTER, SFN, TACSTD2]
   - term:
-      id: GO:0034464
-      label: BBSome
-    aspect: cellular_component
-    category: marker_driven_plausible
+      id: GO:0006631
+      label: fatty acid metabolic process
+    aspect: biological_process
+    category: supporting_process
     confidence: low
     seed_source: curator_added
     recovery_status: annotation_supported
+    insight: confirmatory
     curator_note: >-
-      BBS2 and BBS7 encode two BBSome components in the lower transcript list. Their adjusted P is 1 and the
-      RNA data do not measure ciliary transport.
+      ACADVL encodes a very-long-chain acyl-CoA dehydrogenase. Fatty acid metabolism was one of the original
+      analysis categories, but ACADVL is the single annotated carrier in the projected list and the adjusted
+      P is 1.
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
-      p_value: 0.0001802637
+      p_value: 0.5231084
       p_adjust: 1.0
-      overlap: 2
+      overlap: 1
       query_size: 50
-      target_size: 8
-      overlap_genes: [BBS2, BBS7]
+      target_size: 285
+      overlap_genes: [ACADVL]
+  - term:
+      id: GO:0006006
+      label: glucose metabolic process
+    aspect: biological_process
+    category: supporting_process
+    confidence: low
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      GALM interconverts sugar anomers and is the sole annotated contributor to glucose metabolism. The study
+      reported glucose metabolism among the affected categories. The current overlap has an adjusted P of 1
+      and gives no measure of metabolic flux.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.1993136
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 50
+      target_size: 86
+      overlap_genes: [GALM]
+published_analyses:
+  - reference: PMID:19364821
+    reference_title: Cyclin T2 is essential for mouse embryogenesis.
+    analysis_role: original
+    tool: DAVID
+    annotation_source: KEGG
+    membership_size: 49
+    membership_note: The authors grouped 49 annotated genes from the 59 lower mouse transcripts. The MSigDB
+      human projection contains 51 symbols.
+    method: Figure 4B grouped the annotated genes by pathway after cyclin T1 siRNA in E14 mouse embryonic stem
+      cells.
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC2698739/#f4
+    summary: The authors assigned 22 of 49 annotated genes to fatty acid and glucose metabolism. They also
+      reported cell communication for 39% of annotated genes. These are the historical groupings.
+    reported_terms:
+      - reported_label: fatty acid and glucose metabolism
+        authors_stance: highlighted
+      - reported_label: cell communication
+        authors_stance: highlighted
