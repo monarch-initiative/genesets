@@ -10,7 +10,8 @@ n_genes: 17
 description: >-
   MSigDB selects the X-linked and imprinted transcripts in Supplementary Table 2 that increased after combined
   depletion of MeCP2, MBD1 and MBD2 in HeLa cells. The list contains targets released from repression. The
-  source reports loss of promoter occupancy without a change in DNA methylation.
+  source reports loss of promoter occupancy without a change in DNA methylation. Sixteen of the 17 released
+  symbols are in the scoring background. MEG3 is the exception.
 contexts:
   - term:
       id: CL:0002535
@@ -56,8 +57,8 @@ associations:
         evidence_source: IN_VITRO
         snippet: release of gene silencing associated with a loss of MBD occupancy
         explanation: >-
-          The authors established a reader-dependent mechanism for reactivation in HeLa cells. The X-linked
-          and imprinted subset comes from Supplementary Table 2.
+          The authors connect release of gene silencing to loss of methyl-CpG reader occupancy. MSigDB attributes
+          this specific subset to Supplementary Table 2.
   - term:
       id: GO:0071514
       label: genomic imprinting
@@ -68,9 +69,9 @@ associations:
     seed_source: curator_added
     recovery_status: annotation_supported
     curator_note: >-
-      IGF2 and MEG3 represent imprinted loci in the set. IGF2 alone carries the genomic imprinting annotation.
-      The selection of imprinted genes does not establish that parental allelic expression changed in these
-      cells. The adjusted P is 1.
+      Imprinted loci were a selection criterion for this subset, which includes IGF2 and MEG3. IGF2 is the
+      sole carrier of the genomic imprinting annotation at adjusted P = 1. The study did not measure allelic
+      expression, so the presence of these loci does not establish a change in imprinting.
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
@@ -80,24 +81,3 @@ associations:
       query_size: 16
       target_size: 11
       overlap_genes: [IGF2]
-  - term:
-      id: GO:0009060
-      label: aerobic respiration
-    aspect: biological_process
-    category: marker_driven_plausible
-    confidence: low
-    specificity: broadly_expressed
-    seed_source: curator_added
-    recovery_status: annotation_supported
-    curator_note: >-
-      IDH3G, PDHA1 and SDHD encode mitochondrial metabolic proteins. Their shared annotation describes part
-      of this locus-selected list. The array did not assay respiration and adjusted P is 1.
-    enrichment_stats:
-      method: fisher
-      p_adjust_method: bonferroni
-      p_value: 0.0004352539
-      p_adjust: 1.0
-      overlap: 3
-      query_size: 16
-      target_size: 185
-      overlap_genes: [IDH3G, PDHA1, SDHD]
