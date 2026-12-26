@@ -1,0 +1,149 @@
+gene_set_id: MSIGDB:KASLER_HDAC7_TARGETS_1_DN
+gene_set_name: KASLER_HDAC7_TARGETS_1_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 17
+description: >-
+  Transcripts lower with the activating HDAC7-VP16 variant and higher with the repressive HDAC7-ΔP variant
+  in mouse DO11.10 T-cell hybridomas. The first comparison uses 12 matched unstimulated vector-control
+  arrays and the second uses eight stimulated vector-control arrays. Kasler and Verdin report 18 genes
+  in this quadrant of Figure 1D. All 18 released mouse accessions agree in direction in both GSE7468 comparisons
+  and map to 17 distinct human genes. The two expression responses do not establish physical binding of
+  HDAC7 to a target.
+series: SERIES:KASLER_HDAC7_TARGETS_1
+series_role: lower_with_HDAC7_VP16_and_higher_with_HDAC7_deltaP_vs_matched_controls
+contexts:
+  - term:
+      id: CL:0000084
+      label: T cell
+    context_type: cell_type
+    role_note: The expression arrays profiled the mouse DO11.10 T-cell hybridoma.
+associations:
+  - term:
+      id: GO:0005764
+      label: lysosome
+    aspect: cellular_component
+    category: marker_driven_plausible
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      The lysosomal protease LGMN provides the clearest member-level link. C3 and TRIP10 also carry lysosome
+      annotations. The reciprocal changes in these RNAs do not measure lysosome abundance or protease
+      activity.
+    evidence:
+      - reference: PMID:17470548
+        reference_title: Histone deacetylase 7 functions as a key regulator of genes involved in both
+          positive and negative selection of thymocytes.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          GSE7468 differences in mean deposited log ratios, each relative to its matched control, are
+          LGMN (NM_011175, -0.29/+0.63), TRIP10 (BC003249, -0.21/+0.56). Values follow the order HDAC7-VP16,
+          HDAC7-ΔP.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.0324011
+      p_adjust: 1.0
+      overlap: 3
+      query_size: 17
+      target_size: 816
+      overlap_genes: [C3, LGMN, TRIP10]
+  - term:
+      id: GO:0009749
+      label: response to glucose
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      TXNIP and COL6A3 carry response-to-glucose annotations in this 17-gene arm. TXNIP provides a glucose-responsive
+      marker alongside the released glucose transporter SLC2A1 and hexokinase HK2. The experiment varied
+      HDAC7 activity and did not test a change in extracellular glucose.
+    evidence:
+      - reference: PMID:17470548
+        reference_title: Histone deacetylase 7 functions as a key regulator of genes involved in both
+          positive and negative selection of thymocytes.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          GSE7468 differences in mean deposited log ratios, each relative to its matched control, are
+          TXNIP (NM_023719, -0.61/+0.48), COL6A3 (AF064749, -0.86/+0.94). Values follow the order HDAC7-VP16,
+          HDAC7-ΔP.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.004093577
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 17
+      target_size: 110
+      overlap_genes: [COL6A3, TXNIP]
+published_analyses:
+  - reference: PMID:25415051
+    reference_title: RUNX1, a transcription factor mutated in breast cancer, controls the fate of ER-positive
+      mammary luminal cells
+    analysis_role: reanalysis
+    tool: GSEA
+    method: Runx1-null versus wild-type mouse mammary luminal cells.
+    annotation_source: MSigDB
+    data_url: https://cdn.elifesciences.org/articles/03881/elife-03881-fig4-data1-v2.xlsx
+    summary: Figure 4 source data 1, worksheet b, places this signature on the wild-type side (NES -0.87319154).
+      Its q-value exceeds the study cutoff.
+    reported_terms:
+      - reported_label: KASLER_HDAC7_TARGETS_1_DN
+        authors_stance: reported
+        p_value: 0.63826084
+        p_adjust: 0.95242125
+        significant: false
+    correction: GSEA FDR q ≤ 0.25.
+    membership_size: 16
+    membership_note: The reported mouse analysis tests 16 mapped genes. This arm of the human release
+      has 17 genes.
+    significance_threshold: 0.25
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 17
+    membership_note: The worksheet reports 17 tested genes for this 17-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Up, tests the higher direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: KASLER_HDAC7_TARGETS_1_DN
+        authors_stance: reported
+        p_value: 0.12599
+        p_adjust: 0.37024
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 17
+    membership_note: The worksheet reports 17 tested genes for this 17-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Dn, tests the lower direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: KASLER_HDAC7_TARGETS_1_DN
+        authors_stance: reported
+        p_value: 0.87402
+        p_adjust: 1
