@@ -8,9 +8,10 @@ taxon:
 direction: UP
 n_genes: 46
 description: >-
-  Table 1 cluster 4 comprises transcripts rising progressively from 8 to 48 hours after adipogenic induction
-  with insulin, dexamethasone and isobutylmethylxanthine in 3T3-L1 cells. The study excluded profiles similarly
-  regulated in the trichostatin A comparator. MSigDB maps 58 mouse source identifiers to 46 human genes.
+  Mouse 3T3-L1 preadipocytes received insulin, dexamethasone and isobutylmethylxanthine. The authors excluded
+  expression profiles shared with cells given the induction mixture plus trichostatin A. The MSigDB source
+  card assigns this set to Table 1 cluster 4, identifies the progressive increase from 8 to 48 hours, and maps
+  58 mouse source accessions to 46 human symbols.
 contexts:
   - term:
       id: CL:0002334
@@ -32,6 +33,12 @@ contexts:
       label: 3-isobutyl-1-methylxanthine
     context_type: chemical_perturbagen
     role_note: IBMX was the third component of the induction mixture.
+  - term:
+      id: CHEBI:46024
+      label: trichostatin A
+    context_type: chemical_perturbagen
+    role_note: Only the comparator received trichostatin A with the induction mixture. The authors excluded
+      transcripts with similar profiles in both groups.
 associations:
   - term:
       id: GO:0045444
@@ -44,9 +51,10 @@ associations:
     recovery_status: annotation_gap
     insight: confirmatory
     curator_note: >-
-      ADIPOR2, ANGPTL4 and SREBF1 connect the rising cluster to adipocyte physiology. No member carries fat
-      cell differentiation itself in this GOA release. The time course and the subtraction of profiles shared
-      with the differentiation-inhibited comparator support the call.
+      ZNF385A carries a positive-regulation annotation for fat cell differentiation. ADIPOR2 encodes an adiponectin
+      receptor, ANGPTL4 regulates triglyceride clearance and SREBF1 regulates lipogenic transcription. Their
+      induction and the differentiation-specific filtering support medium confidence. No member carries fat
+      cell differentiation itself in the benchmark GOA closure.
     evidence:
       - reference: PMID:15033539
         reference_title: Microarray analysis of differentiation-specific gene expression during 3T3-L1 adipogenesis.
@@ -54,22 +62,22 @@ associations:
         evidence_source: IN_VITRO
         snippet: regulated only under differentiating conditions
         explanation: >-
-          The source selected time profiles specific to the adipogenic induction comparison. MSigDB identifies
-          the temporal pattern for cluster 4.
+          The authors used the differentiation-inhibited comparator to select expression profiles specific
+          to adipogenic induction.
   - term:
       id: GO:0006629
       label: lipid metabolic process
     aspect: biological_process
     category: supporting_process
-    confidence: medium
+    confidence: low
     specificity: broadly_expressed
     seed_source: curator_added
     recovery_status: annotation_supported
     insight: confirmatory
     curator_note: >-
-      SREBF1 regulates lipid synthesis, ADIPOR2 participates in adiponectin signaling and ST3GAL4 acts on glycoconjugates.
-      These distinct members and the adipogenic time course support a lipid-metabolism component despite an
-      adjusted P of 1.
+      SREBF1 regulates lipogenic transcription, ADIPOR2 mediates adiponectin signaling, DPEP1 converts leukotriene
+      D4 to E4 and ST3GAL4 sialylates glycolipids. These four members support a broad lipid-metabolism interpretation
+      at low confidence. Their functions span distinct processes and the adjusted P is 1.
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
