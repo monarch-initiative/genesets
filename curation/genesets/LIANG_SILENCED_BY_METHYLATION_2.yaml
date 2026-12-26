@@ -34,9 +34,9 @@ associations:
     recovery_status: annotation_supported
     insight: confirmatory
     curator_note: >-
-      IRF7 and STAT1 encode signaling regulators, and OAS1, OAS2 and IFIT1 contribute downstream effectors.
-      Their coordinated induction reproduces the interferon program the authors identified after decitabine.
-      The cultures were treated with a DNA methylation inhibitor.
+      Both the interferon-responsive regulator STAT1 and the transcription factor IRF7 were induced in T24
+      cells. OAS1, OAS2, IFIT1 and MX1 provide evidence of downstream transcriptional responses alongside those
+      regulators. These changes support the interferon program identified by the source paper.
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
@@ -67,8 +67,9 @@ associations:
     recovery_status: annotation_supported
     insight: confirmatory
     curator_note: >-
-      CCL20 and CCL5 accompany CXCL2, CXCL5 and CXCL6. These transcripts encode several chemokines, supporting
-      increased expression of signaling ligands. The array did not measure protein secretion.
+      CCL20, CCL5, CXCL2, CXCL5 and CXCL6 encode chemokines. The sixth GO carrier is C3 through the chemokine
+      activity of its cleavage product C3a. The array measured transcript induction and did not assay secretion
+      or complement cleavage.
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
@@ -82,15 +83,14 @@ associations:
       id: GO:0009410
       label: response to xenobiotic stimulus
     aspect: biological_process
-    category: supporting_process
+    category: nonspecific
     confidence: low
     specificity: broadly_expressed
     seed_source: curator_added
     recovery_status: annotation_supported
-    insight: confirmatory
     curator_note: >-
-      LCN2 and SOD2 carry this broad chemical-response annotation. The source establishes exposure to decitabine,
-      but neither carrier identifies its action on DNA methylation. The adjusted P is 1.
+      LCN2 and SOD2 each respond to diverse stresses. Their overlap with the broad xenobiotic response has
+      adjusted P = 1 and does not distinguish decitabine action in T24 cells.
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
@@ -100,6 +100,7 @@ associations:
       query_size: 55
       target_size: 347
       overlap_genes: [LCN2, SOD2]
+    artifact_cause: multifunctional_gene_bias
 published_analyses:
   - reference: PMID:30037025
     reference_title: The Role of Specific Chemokines in the Amelioration of Colitis by Appendicitis and Appendectomy.
@@ -152,6 +153,11 @@ published_analyses:
     reported_terms:
       - reported_label: LIANG_SILENCED_BY_METHYLATION_2
         authors_stance: reported
-        note: The 35-gene version is in the up direction. The nominal result did not survive FDR correction.
+        note: The authors report the up direction for the 35 genes tested. The nominal result did not survive
+          FDR correction.
         p_value: 0.034
         p_adjust: 0.491
+    membership_size: 35
+    membership_note: Table 1a reports 35 genes for the signature as tested in JJN3 cells. The current MSigDB
+      release has 58 symbols. The table does not identify how many of the differences reflect gene-set version
+      or array coverage.
