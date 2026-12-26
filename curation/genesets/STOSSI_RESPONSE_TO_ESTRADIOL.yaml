@@ -8,11 +8,9 @@ taxon:
 direction: UP
 n_genes: 46
 description: >-
-  Stossi et al. exposed human U2OS osteosarcoma cell lines expressing estrogen receptor alpha or beta
-  to 17beta-estradiol. MSigDB selects induced genes from Table 2 that increased in both receptor backgrounds
-  during the 48-hour experiment. Table 2 required at least twofold induction in one line and at least
-  1.4-fold in the other. Early (4 or 8 hours) and late (24 or 48 hours) patterns could differ by gene
-  and receptor. The 52 released identifiers map to 46 human genes.
+  Human U2OS osteosarcoma cells expressing estrogen receptor alpha or beta were profiled after estradiol
+  exposure. This set captures the induced genes MSigDB assigns to Table 2 of Stossi et al. The 52 released
+  identifiers map to 46 distinct genes. The comparison pools the shared receptor response over time.
 contexts:
 - term:
     id: CL:0001064
@@ -41,10 +39,10 @@ associations:
   recovery_status: annotation_gap
   insight: confirmatory
   curator_note: >-
-    None of the 45 GOA-mapped genes carries this annotation. GREB1 and TFF1 are released downstream readouts.
-    The array was designed around receptor-dependent transcription. Neither experimentally introduced
-    receptor belongs to the released gene list. The target transcripts have no carrier annotation to
-    this signaling term in the pinned GOA.
+    None of the 45 GOA-mapped members carries this term. The selection requires transcriptional induction
+    through both estrogen receptors. This makes receptor signaling the defining process even though the
+    released members, including GREB1 and TFF1, are downstream readouts. The introduced receptors are
+    absent from the list.
   evidence:
   - reference: PMID:15033914
     reference_title: 'Transcriptional profiling of estrogen-regulated gene expression via estrogen receptor
@@ -52,14 +50,19 @@ associations:
     supports: SUPPORT
     evidence_source: IN_VITRO
     explanation: >-
-      Table 2 selects genes induced through both estrogen receptors. Table 3 contains the receptor-selective
-      targets and is outside this set.
+      The study compared U2OS lines expressing each estrogen receptor during estradiol treatment.
   - reference: url:https://www.gsea-msigdb.org/gsea/msigdb/human/geneset/STOSSI_RESPONSE_TO_ESTRADIOL.html
     reference_title: STOSSI_RESPONSE_TO_ESTRADIOL source member table
     supports: NEUTRAL
     evidence_source: COMPUTATIONAL
+    explanation: The released source identifiers map to GREB1 (AB011147), TFF1 (AA314825).
+  - reference: url:https://web.archive.org/web/20230401000000id_/https://academic.oup.com/endo/article-pdf/145/7/3473/10385030/endo3473.pdf
+    reference_title: Stossi et al. primary article, Table 2 and its footnote on pages 3478–3479
+    supports: SUPPORT
+    evidence_source: IN_VITRO
     explanation: >-
-      The released source identifiers map to GREB1 (AB011147), TFF1 (AA314825).
+      Both receptor columns show induction. The table records the early and late expression pattern separately
+      for each receptor.
 - term:
     id: GO:0030334
     label: regulation of cell migration
@@ -71,41 +74,59 @@ associations:
   recovery_status: annotation_supported
   insight: confirmatory
   curator_note: >-
-    AGT, CXCL8, GJA1, IL24, ITGA6, NR4A3, PTGS2 are the 7 carriers among 45 GOA-mapped genes. Migration-related
-    transcripts accompany the hormonal response. Table 2 selects genes induced through both receptors.
-    Their temporal patterns differ, and the separate motility phenotype was receptor-selective.
+    AGT, CXCL8, GJA1, IL24, ITGA6, NR4A3 and PTGS2 are the seven annotated carriers among 45 GOA-mapped
+    genes. This interpretation rests on their RNA induction and migration annotations. The contribution
+    of individual transcripts to migration remains unresolved.
   evidence:
   - reference: PMID:15033914
     reference_title: 'Transcriptional profiling of estrogen-regulated gene expression via estrogen receptor
       (ER) alpha or ERbeta in human osteosarcoma cells: distinct and common target genes for these receptors.'
-    supports: SUPPORT
+    supports: NEUTRAL
     evidence_source: IN_VITRO
     explanation: >-
-      The authors observed estradiol-enhanced motility in the ERβ-expressing cultures.
+      The separate motility assay measured a phenotype in the ERβ line. It did not test whether the shared
+      Table 2 transcripts mediate that phenotype.
   - reference: url:https://www.gsea-msigdb.org/gsea/msigdb/human/geneset/STOSSI_RESPONSE_TO_ESTRADIOL.html
     reference_title: STOSSI_RESPONSE_TO_ESTRADIOL source member table
     supports: NEUTRAL
     evidence_source: COMPUTATIONAL
-    explanation: >-
-      The released source identifiers map to ITGA6 (S66213), NR4A3 (X89894).
+    explanation: The released source identifiers map to ITGA6 (S66213), NR4A3 (X89894).
 - term:
     id: GO:0005125
     label: cytokine activity
   aspect: molecular_function
   category: supporting_process
-  confidence: medium
+  confidence: low
   specificity: broadly_expressed
   seed_source: curator_added
   recovery_status: annotation_supported
   insight: confirmatory
   curator_note: >-
-    BMP6, CXCL8, IL24 are the 3 carriers among 45 GOA-mapped genes. These extracellular signaling transcripts
-    support a cytokine component. Their expression alone does not measure secretion or a responding immune
-    population.
+    BMP6, CXCL8 and IL24 are the three annotated carriers among 45 GOA-mapped genes. They represent a
+    minor extracellular signaling component. The array measured intracellular RNA abundance.
+  evidence:
+  - reference: url:https://www.gsea-msigdb.org/gsea/msigdb/human/geneset/STOSSI_RESPONSE_TO_ESTRADIOL.html
+    reference_title: STOSSI_RESPONSE_TO_ESTRADIOL source member table
+    supports: NEUTRAL
+    evidence_source: COMPUTATIONAL
+    explanation: The released source identifiers map to BMP6 (M60315), CXCL8 (M28130), IL24 (U16261).
+- term:
+    id: GO:0071392
+    label: cellular response to estradiol stimulus
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: >-
+    NRIP1 is the sole carrier among 45 GOA-mapped genes. NRIP1 is a nuclear receptor co-regulator. This
+    stimulus annotation captures a single member of the shared transcriptional response. The separate
+    receptor signaling term describes the experiment’s defining mechanism.
   evidence:
   - reference: url:https://www.gsea-msigdb.org/gsea/msigdb/human/geneset/STOSSI_RESPONSE_TO_ESTRADIOL.html
     reference_title: STOSSI_RESPONSE_TO_ESTRADIOL source member table
     supports: NEUTRAL
     evidence_source: COMPUTATIONAL
     explanation: >-
-      The released source identifiers map to BMP6 (M60315), CXCL8 (M28130), IL24 (U16261).
+      The released source identifiers map to NRIP1 (X84373).
