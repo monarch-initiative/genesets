@@ -7,10 +7,11 @@ taxon:
   label: Homo sapiens
 direction: UP
 n_genes: 48
-description: Mebarki et al. exposed human HepaRG hepatic progenitors to WNT3A and tested dependence on
-  beta-catenin and inhibition by soluble FZD8-CRD. MSigDB selects the induced intersection in Supplementary
-  Table 3G. UP refers to the WNT3A response, with the two blocking comparisons defining membership. The
-  53 source identifiers map to 48 distinct human genes in the release.
+description: Mebarki et al. profiled human HepaRG hepatic progenitors after WNT3A treatment. The released
+  set contains WNT3A-induced transcripts that the authors classified as beta-catenin dependent and FZD8-CRD
+  sensitive in Supplementary Table 3G. The 53 released source identifiers map to 48 distinct human genes.
+  MyGeneSet additionally lists the symbols IMP3, TF and TOX4. Membership and carrier counts here use
+  the MSigDB release.
 contexts:
 - term:
     id: CL:0002195
@@ -34,10 +35,10 @@ associations:
   seed_source: curator_added
   recovery_status: annotation_supported
   insight: confirmatory
-  curator_note: LEF1 is the single annotated carrier among 44 GOA-mapped members. LEF1 is the annotated
-    carrier. The experiment independently selected responses requiring beta-catenin and sensitive to
-    Wnt inhibition. NKD2 and PITX2 are also in the released downstream panel. The selection establishes
-    dependence of the expression response without assigning every gene direct Wnt-pathway membership.
+  curator_note: The WNT3A perturbation and the authors' selection for beta-catenin dependence make canonical
+    Wnt signaling central to this signature. LEF1 is its sole annotated carrier among the 44 GOA-mapped
+    genes, supporting medium confidence. The released panel also contains the WNT3A-responsive transcripts
+    NKD2 and PITX2.
   evidence:
   - reference: PMID:27191501
     reference_title: De novo HAPLN1 expression hallmarks Wnt-induced stem cell and fibrogenic networks
@@ -51,15 +52,17 @@ associations:
       and experimental contrast
     supports: NEUTRAL
     evidence_source: COMPUTATIONAL
-    explanation: >-
-      The released source identifiers include LEF1 (A_24_P20630), PITX2 (A_23_P167367). These mappings
-      establish membership in the experimental subset.
+    explanation: 'The MSigDB record maps these released source probes to their genes: LEF1 (A_24_P20630),
+      NKD2 (A_33_P3252954), PITX2 (A_23_P167367).'
   - reference: url:https://pmc-oa-opendata.s3.amazonaws.com/PMC5129911.1/oncotarget-07-39026-s002.xlsx
     reference_title: Mebarki et al. Supplementary Table 3G
-    supports: SUPPORT
+    supports: NEUTRAL
     evidence_source: IN_VITRO
-    explanation: The HAPLN1 and EPYC rows have Wnt3a/control ratios of 5.26 and 4.17, respectively. The
-      table identifies both as beta-catenin dependent and FZD8-CRD sensitive.
+    explanation: Table 3G reports LEF1 at 2.17-fold with WNT3A versus control. Columns G and H classify
+      its response as beta-catenin dependent and FZD8-CRD sensitive. These are the authors' selection
+      flags. Column E compares WNT3A with control after beta-catenin knockdown, and column F compares
+      WNT3A plus FZD8-CRD with WNT3A alone. Both are marked ns for LEF1. Column F therefore supplies
+      no significant inhibitor effect for this transcript.
 - term:
     id: GO:0030198
     label: extracellular matrix organization
@@ -79,9 +82,18 @@ associations:
       and experimental contrast
     supports: NEUTRAL
     evidence_source: COMPUTATIONAL
-    explanation: >-
-      The released source identifiers include COL3A1 (A_24_P935491), COL5A2 (A_23_P33196), LUM (A_23_P99063).
-      These mappings establish membership in the experimental subset.
+    explanation: Released MSigDB probe mappings include COL3A1 (A_24_P935491), COL5A2 (A_23_P33196),
+      LUM (A_23_P99063), HAPLN1 (A_23_P7727), EPYC (A_23_P87678). HAPLN1 and EPYC are members outside
+      the five annotated carriers for this term.
+  - reference: url:https://pmc-oa-opendata.s3.amazonaws.com/PMC5129911.1/oncotarget-07-39026-s002.xlsx
+    reference_title: Mebarki et al. Supplementary Table 3G
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    explanation: Table 3G reports WNT3A/control ratios of 1.92 for COL3A1, 1.54 for COL5A2 and 2.08 for
+      LUM, three of the annotated matrix carriers. The HAPLN1 and EPYC ratios are 5.26 and 4.17. For
+      both of those genes columns E and F read ns and the authors' classification columns G and H both
+      read yes. These classifications describe how the authors selected the signature. The direct inhibitor
+      comparison supplies no significant effect for either gene.
 - term:
     id: GO:0060485
     label: mesenchyme development
@@ -92,18 +104,18 @@ associations:
   seed_source: curator_added
   recovery_status: annotation_supported
   insight: confirmatory
-  curator_note: LEF1, NOG, PITX2, RBM24, SEMA3C are the 5 annotated carriers among 44 GOA-mapped members.
-    Mesenchymal regulators accompany structural matrix transcripts. The RNA panel captures a change in
-    cell state. Mesenchymal fate for each individual cell cannot be assigned from these data.
+  curator_note: LEF1, NOG, PITX2, RBM24 and SEMA3C carry this term among 44 GOA-mapped members. The induced
+    genes include the transcriptional regulators LEF1 and PITX2 and the BMP antagonist NOG. This developmental
+    component accompanies the matrix response in bulk HepaRG RNA. The experiment does not establish a
+    mesenchymal fate for individual cells.
   evidence:
   - reference: url:https://www.gsea-msigdb.org/gsea/msigdb/human/geneset/MEBARKI_HCC_PROGENITOR_WNT_UP_CTNNB1_DEPENDENT_BLOCKED_BY_FZD8CRD.html
     reference_title: MEBARKI_HCC_PROGENITOR_WNT_UP_CTNNB1_DEPENDENT_BLOCKED_BY_FZD8CRD source membership
       and experimental contrast
     supports: NEUTRAL
     evidence_source: COMPUTATIONAL
-    explanation: >-
-      The released source identifiers include PITX2 (A_23_P167367), NOG (A_33_P3391796). These mappings
-      establish membership in the experimental subset.
+    explanation: The released source identifiers include PITX2 (A_23_P167367), NOG (A_33_P3391796). These
+      mappings establish membership in the experimental subset.
 published_analyses:
 - reference: PMID:27191501
   reference_title: De novo HAPLN1 expression hallmarks Wnt-induced stem cell and fibrogenic networks
