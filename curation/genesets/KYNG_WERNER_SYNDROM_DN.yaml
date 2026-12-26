@@ -1,0 +1,183 @@
+gene_set_id: MSIGDB:KYNG_WERNER_SYNDROM_DN
+gene_set_name: KYNG_WERNER_SYNDROM_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 19
+description: >-
+  Genes with lower RNA abundance in pooled primary skin fibroblasts from four Werner syndrome donors compared
+  with six normal young donors. Kyng Supplementary Table 7 gives signed expression differences relative
+  to the young group. MSigDB additionally requires an absolute difference of at least 0.5 between the
+  Werner syndrome and normal old values. There are 39 source accessions and 19 mapped human genes. All
+  39 DN accessions have negative Werner syndrome fold differences. The exact-source field on the DN card
+  repeats the positive inequality from UP.
+series: SERIES:KYNG_WERNER_SYNDROM
+series_role: lower_in_old_versus_young
+contexts:
+  - term:
+      id: UBERON:0002097
+      label: skin of body
+    context_type: anatomical_structure
+    role_note: Skin fibroblast lines from people with Werner syndrome and normal young and old donors
+      supplied the pooled RNA samples.
+  - term:
+      id: CL:0000057
+      label: fibroblast
+    context_type: cell_type
+    role_note: The Werner syndrome and normal young fibroblast expression profiles form the signed contrast.
+      The old donor profile supplied a separate filter.
+  - term:
+      id: MONDO:0010196
+      label: Werner syndrome
+    context_type: disease
+    role_note: The experimental group comprised primary skin fibroblasts from four people with Werner
+      syndrome.
+associations:
+  - term:
+      id: GO:1901991
+      label: negative regulation of mitotic cell cycle phase transition
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      CLSPN is the strongest of the three lower checkpoint or cell-cycle regulators. PTEN and RGCC have
+      smaller differences. This is a component of the expression signature. The pooled RNA samples give
+      no measurement of the direction of cell-cycle progression.
+    evidence:
+      - reference: PMID:14527998
+        reference_title: Gene expression profiling in Werner syndrome closely resembles that of normal
+          aging.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          Kyng Supplementary Table 7 (https://www.ebi.ac.uk/biostudies/files/S-EPMC218746/pnas_2130723100_0723Table7.xls)
+          gives these signed fold differences for the Werner syndrome group relative to the young group:
+          CLSPN (N72576, -2.94), PTEN (AA026470, -1.45), RGCC (N71488, -1.33). The symbols follow the
+          MSigDB accession mappings.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.0003771744
+      p_adjust: 1.0
+      overlap: 3
+      query_size: 19
+      target_size: 147
+      overlap_genes: [CLSPN, PTEN, RGCC]
+  - term:
+      id: GO:0005794
+      label: Golgi apparatus
+    aspect: cellular_component
+    category: core_component
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      The lower RNAs include COG6, GOLPH3 and GORAB, three distinct Golgi-associated proteins. GOLPH3
+      is higher in normal old cells, whereas COG6 and GORAB are lower in both groups. CLSPN and PMEPA1
+      are also annotated to the Golgi. The coherent group supports a Golgi component, with no direct evidence
+      of an organelle structural or trafficking defect.
+    evidence:
+      - reference: PMID:14527998
+        reference_title: Gene expression profiling in Werner syndrome closely resembles that of normal
+          aging.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          Kyng Supplementary Table 7 (https://www.ebi.ac.uk/biostudies/files/S-EPMC218746/pnas_2130723100_0723Table7.xls)
+          gives these signed fold differences for the Werner syndrome group relative to the young group:
+          CLSPN (N72576, -2.94), COG6 (W67514, -3.33), GOLPH3 (R62968, -2.63), GORAB (T98182, -2.33),
+          PMEPA1 (AA455519, -1.12). The symbols follow the MSigDB accession mappings.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.01563509
+      p_adjust: 1.0
+      overlap: 5
+      query_size: 19
+      target_size: 1578
+      overlap_genes: [CLSPN, COG6, GOLPH3, GORAB, PMEPA1]
+published_analyses:
+  - reference: PMID:25415051
+    reference_title: RUNX1, a transcription factor mutated in breast cancer, controls the fate of ER-positive
+      mammary luminal cells.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: Runx1-null versus wild-type mouse mammary luminal cells.
+    membership_size: 19
+    correction: GSEA FDR
+    membership_note: The published mouse dataset tests 19 mapped members. The human release contains 19
+      genes.
+    data_url: https://cdn.elifesciences.org/articles/03881/elife-03881-fig4-data1-v2.xlsx
+    summary: Figure 4 source data 1, worksheet a (Runx1-null), reports NES 0.90691227.
+    reported_terms:
+      - reported_label: KYNG_WERNER_SYNDROM_DN
+        authors_stance: reported
+        p_value: 0.57537687
+        p_adjust: 0.9571516
+  - reference: PMID:31432181
+    reference_title: Clinical significance and prospective molecular mechanism of C‑C motif chemokine
+      receptors in patients with early‑stage pancreatic ductal adenocarcinoma after pancreaticoduodenectomy.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: Early-stage pancreatic ductal adenocarcinomas grouped by CCR6 expression.
+    annotation_source: MSigDB C2
+    membership_size: 26
+    membership_note: The supplement reports 26 tested members, compared with 19 distinct genes in this
+      release.
+    correction: GSEA FDR
+    significance_threshold: 0.25
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6775805.1/Supplementary_Data6.pdf#page=56
+    summary: Table SV lists NES 0.595525 in the CCR6-high group. The row exceeds the study FDR threshold.
+    reported_terms:
+      - reported_label: KYNG_WERNER_SYNDROM_DN
+        authors_stance: reported
+        p_value: 0.955426
+        p_adjust: 0.921759
+        significant: false
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 18
+    membership_note: The worksheet reports 18 tested genes for this 19-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Up, tests the higher direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: KYNG_WERNER_SYNDROM_DN
+        authors_stance: reported
+        p_value: 0.99351
+        p_adjust: 1
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 18
+    membership_note: The worksheet reports 18 tested genes for this 19-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Dn, tests the lower direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: KYNG_WERNER_SYNDROM_DN
+        authors_stance: reported
+        p_value: 0.00649
+        p_adjust: 0.15615

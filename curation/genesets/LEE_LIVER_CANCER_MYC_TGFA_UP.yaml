@@ -1,0 +1,218 @@
+gene_set_id: MSIGDB:LEE_LIVER_CANCER_MYC_TGFA_UP
+gene_set_name: LEE_LIVER_CANCER_MYC_TGFA_UP
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 61
+description: >-
+  Transcripts higher in hepatocellular carcinomas from Myc/Tgfa double-transgenic mice than in a common
+  wild-type mouse liver reference. GSE1897 contains 18 arrays for nine tumors in this model. The MSigDB
+  source card describes the top 100 mouse entries before conversion to human orthologs. This released
+  arm has 61 distinct human genes. IGF-binding proteins and mu-class glutathione transferases each
+  account for a small part of the higher-expression list. The available evidence does not identify one
+  dominant process across the arm.
+series: SERIES:LEE_LIVER_CANCER_MYC_TGFA
+series_role: higher_in_myc_tgfa_liver_tumors_versus_pooled_wild_type_liver
+contexts:
+  - term:
+      id: UBERON:0002107
+      label: liver
+    context_type: anatomical_structure
+    role_note: The common reference was RNA pooled from ten wild-type mouse livers. Each of the nine tumors
+      was profiled with a dye reversal. The released genes are human orthologs.
+  - term:
+      id: MONDO:0007256
+      label: hepatocellular carcinoma
+    context_type: disease
+    role_note: The profiled tumors came from the Myc/Tgfa double-transgenic mouse model.
+associations:
+  - term:
+      id: GO:0005520
+      label: insulin-like growth factor binding
+    aspect: molecular_function
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      The two IGF-binding proteins have higher transcripts across all nine tumors. Their RNA supports
+      altered expression of proteins controlling ligand availability. The arrays did not measure receptor
+      signaling or the concentration of free ligand.
+    evidence:
+      - reference: PMID:15565109
+        reference_title: Application of comparative functional genomics to identify best-fit mouse models
+          to study human cancer.
+        supports: NEUTRAL
+        evidence_source: MODEL_ORGANISM
+        explanation: >-
+          Lee et al. profiled mouse hepatocellular carcinomas against pooled normal mouse liver. The deposited
+          series identifies the model and dye orientation of each specimen.
+      - reference: GEO:GSE1897
+        reference_title: Mouse Hepatocellular Carcinoma Study
+        supports: NEUTRAL
+        evidence_source: COMPUTATIONAL
+        explanation: >-
+          Mean tumor-to-reference log2 ratios and numbers of specimens with the named sign were IGFBP1
+          (+3.22, 9/9), IGFBP6 (+2.31, 9/9). Each tumor contributes once after orienting the available
+          dye replicates.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.001604754
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 61
+      target_size: 19
+      overlap_genes: [IGFBP1, IGFBP6]
+  - term:
+      id: GO:0004364
+      label: glutathione transferase activity
+    aspect: molecular_function
+    category: marker_driven_plausible
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      Two mu-class glutathione transferases are present in the released human arm. The source mouse array
+      supports a mu-class expression signal. Its exact projection onto individual human paralogs is uncertain.
+    evidence:
+      - reference: GEO:GSE1897
+        reference_title: Mouse Hepatocellular Carcinoma Study
+        supports: NEUTRAL
+        evidence_source: COMPUTATIONAL
+        explanation: >-
+          GPL1529 spots 642296_1 and 651043_1, labelled Gstm1 and Gstm2 on the mouse array, have mean
+          tumor-to-reference log2 ratios of +1.51 and +1.49. Each spot was higher in eight of nine tumors.
+          These mouse family-level checks were excluded from the one-to-one human ortholog totals.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.003483466
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 61
+      target_size: 28
+      overlap_genes: [GSTM1, GSTM2]
+published_analyses:
+  - reference: PMID:30518876
+    reference_title: Obesity-associated inflammation promotes angiogenesis and breast cancer via angiopoietin-like
+      4
+    analysis_role: reanalysis
+    tool: GSEA
+    method: Breast tumors grouped by growth factor expression tertiles.
+    annotation_source: MSigDB
+    summary: Table S1 reports NES -1.3283399 in the ANGPTL4-high comparison.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6440811.1/NIHMS1512660-supplement-2.pdf#page=17
+    reported_terms:
+      - reported_label: LEE_LIVER_CANCER_MYC_TGFA_UP
+        authors_stance: reported
+        p_adjust: 0.21820395
+    correction: GSEA FDR
+  - reference: PMID:25415051
+    reference_title: RUNX1, a transcription factor mutated in breast cancer, controls the fate of ER-positive
+      mammary luminal cells.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: Runx1-null versus wild-type mouse mammary luminal cells.
+    annotation_source: MSigDB
+    summary: The wild-type worksheet reports NES -1.1908497.
+    data_url: https://cdn.elifesciences.org/articles/03881/elife-03881-fig4-data1-v2.xlsx
+    reported_terms:
+      - reported_label: LEE_LIVER_CANCER_MYC_TGFA_UP
+        authors_stance: reported
+        p_value: 0.1901082
+        p_adjust: 0.55262375
+    correction: GSEA FDR
+    membership_size: 54
+    membership_note: The study tested 54 members from its version of the gene set.
+  - reference: PMID:32381579
+    reference_title: The clinical and biological characteristics of NUP98-KDM5A pediatric acute myeloid
+      leukemia
+    analysis_role: reanalysis
+    tool: Gene set enrichment analysis
+    method: Comparison of pediatric NUP98-NSD1 AML with reference AML samples.
+    annotation_source: MSigDB
+    summary: Supplemental Table 9 places this set on the lower side with mean statistic -0.264722961.
+    data_url: https://haematologica.org/article/download/9743/72887#page=132
+    reported_terms:
+      - reported_label: LEE_LIVER_CANCER_MYC_TGFA_UP
+        authors_stance: reported
+        p_value: 0.035942648
+        p_adjust: 0.094098027
+    correction: Study-reported FDR
+    membership_size: 53
+    membership_note: The study tested 53 members from its version of the gene set.
+  - reference: PMID:26473164
+    reference_title: Pigment Epithelium-Derived Factor (PEDF) Inhibits Wnt/β-catenin Signaling in the
+      Liver
+    analysis_role: reanalysis
+    tool: GSEA
+    method: Comparison of PEDF-knockout and wild-type mouse liver.
+    annotation_source: MSigDB
+    summary: Supplementary Table 3 reports a positive NES of 2.911 and printed FDR 0.000.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC4604042.1/NIHMS710632-supplement-01.pdf#page=11
+    reported_terms:
+      - reported_label: LEE_LIVER_CANCER_MYC_TGFA_UP
+        authors_stance: reported
+        p_adjust: 0.0
+    correction: GSEA FDR
+  - reference: PMID:24167653
+    reference_title: Overexpression of HGF Promotes HBV-Induced Hepatocellular Carcinoma Progression and Is an Effective Indicator for Met-Targeting Therapy
+    analysis_role: reanalysis
+    tool: Fisher exact test
+    method: Overlap with the corresponding expression signature of hepatocellular carcinomas in the C3HhHGF
+      mouse cohort.
+    annotation_source: MSigDB
+    summary: 54 of 58 genes from the historical arm mapped to the study platform. The paper reports 33
+      higher genes in common and Fisher P < 2.2e-16.
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3807646/
+    reported_terms:
+      - reported_label: LEE_LIVER_CANCER_MYC_TGFA_UP
+        authors_stance: reported
+        significant: true
+    membership_size: 54
+    membership_note: The study tested 54 members from its version of the gene set.
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 60
+    membership_note: The worksheet reports 60 tested genes for this 61-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Up, tests the higher direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: LEE_LIVER_CANCER_MYC_TGFA_UP
+        authors_stance: reported
+        p_value: 0.22968
+        p_adjust: 0.52585
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 60
+    membership_note: The worksheet reports 60 tested genes for this 61-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Dn, tests the lower direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: LEE_LIVER_CANCER_MYC_TGFA_UP
+        authors_stance: reported
+        p_value: 0.77033
+        p_adjust: 1

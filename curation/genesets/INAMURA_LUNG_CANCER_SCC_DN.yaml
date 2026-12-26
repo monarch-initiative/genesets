@@ -1,0 +1,160 @@
+gene_set_id: MSIGDB:INAMURA_LUNG_CANCER_SCC_DN
+gene_set_name: INAMURA_LUNG_CANCER_SCC_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 14
+description: >-
+  Table 1 transcripts identified as lower in lung squamous cell carcinoma (SCC). Each of the 15 source
+  clones has lower mean log2 RNA signal in SCC than in adenocarcinoma and independently than in normal
+  lung in GSE2088 (48 SCCs, nine adenocarcinomas and 30 normal samples). MSigDB v2026.2.Hs maps the clones
+  to 14 human genes. The independent expression checks establish direction across histologies. The exact
+  comparator used to select Table 1 could not be verified.
+series: SERIES:INAMURA_LUNG_CANCER_SCC
+series_role: lower_in_lung_squamous_cell_carcinoma
+contexts:
+  - term:
+      id: MONDO:0005097
+      label: squamous cell lung carcinoma
+    context_type: disease
+    role_note: The source profiled surgically resected lung squamous cell carcinomas.
+  - term:
+      id: UBERON:0002048
+      label: lung
+    context_type: anatomical_structure
+    role_note: Specimens included squamous carcinomas, adenocarcinomas and normal lung.
+associations:
+  - term:
+      id: GO:0001944
+      label: vasculature development
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: low
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      The lower arm includes CAV1 and NR2F2, which carry vascular development annotations. Differences
+      in vascular or other stromal contributions could explain their depletion in the bulk carcinomas.
+      For CAV1 the SCC difference is small versus adenocarcinoma (−0.27 log2 units) and larger versus
+      normal lung (−2.61). That comparator dependence limits confidence in a vascular interpretation.
+    evidence:
+      - reference: PMID:16007138
+        reference_title: Two subclasses of lung squamous cell carcinoma with different gene expression
+          profiles and prognosis identified by hierarchical clustering and non-negative matrix factorization.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          MSigDB identifies Table 1 of this lung tumor expression study as the source of the signed
+          SCC clone list. The study also reports a separate prognostic subdivision of squamous tumors.
+      - reference: GEO:GSE2088
+        reference_title: Subclassification of lung squamous cell carcinoma
+        supports: NEUTRAL
+        evidence_source: COMPUTATIONAL
+        explanation: >-
+          Independent check of study-matched GSE2088, using the original GPL962 clone accessions. Differences
+          in mean log2 sample-to-reference signal for SCC minus adenocarcinoma and SCC minus normal lung,
+          respectively, were CAV1 (AA487560, -0.27 and -2.61), NR2F2 (AI362029, -0.69 and -1.48).
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.02201104
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 14
+      target_size: 323
+      overlap_genes: [CAV1, NR2F2]
+  - term:
+      id: GO:0031012
+      label: extracellular matrix
+    aspect: cellular_component
+    category: marker_driven_plausible
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      ADAMTS8, ADAMTSL3 and VWF carry extracellular matrix annotations and all three transcripts are lower
+      in the squamous tumors. This supports a tissue-composition interpretation. The arrays do not identify
+      which cells contributed the RNA or measure matrix abundance.
+    evidence:
+      - reference: GEO:GSE2088
+        reference_title: Subclassification of lung squamous cell carcinoma
+        supports: NEUTRAL
+        evidence_source: COMPUTATIONAL
+        explanation: >-
+          Independent check of study-matched GSE2088, using the original GPL962 clone accessions. Differences
+          in mean log2 sample-to-reference signal for SCC minus adenocarcinoma and SCC minus normal lung,
+          respectively, were ADAMTS8 (AA917316, -1.41 and -3.18), ADAMTSL3 (N70193, -0.78 and -2.32),
+          VWF (AA485883, -0.46 and -1.74).
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.007198629
+      p_adjust: 1.0
+      overlap: 3
+      query_size: 14
+      target_size: 570
+      overlap_genes: [ADAMTS8, ADAMTSL3, VWF]
+published_analyses:
+  - reference: PMID:42730163
+    reference_title: A Mitochondrial-Related Gene Signature for Diagnosis and Immune Microenvironment
+      Modulation in Lung Cancer and Venous Thromboembolism
+    analysis_role: reanalysis
+    tool: GSVA
+    method: Single-sample gene set scores compared between 293 lung tumors and 14 adjacent nontumorous
+      samples in GSE30219. The authors selected pathways using nominal P < 0.05 and ranked them by absolute
+      log fold change.
+    annotation_source: MSigDB C2 v2023.2.Hs
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13568737/#T2
+    summary: Table 2 reports lower DN scores in lung tumors, with logFC −0.89554. The dataset includes
+      several lung cancer histologies.
+    membership_note: The authors name this set without giving the number of genes tested.
+    reported_terms:
+      - reported_label: INAMURA_LUNG_CANCER_SCC_DN
+        authors_stance: reported
+        p_value: 1.279898881e-11
+        p_adjust: 9.256228705e-09
+        significant: true
+    correction: Study-reported adjusted P in Table 2.
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 13
+    membership_note: The worksheet reports 13 tested genes for this 14-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Up, tests the higher direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: INAMURA_LUNG_CANCER_SCC_DN
+        authors_stance: reported
+        p_value: 0.06484
+        p_adjust: 0.24972
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 13
+    membership_note: The worksheet reports 13 tested genes for this 14-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Dn, tests the lower direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: INAMURA_LUNG_CANCER_SCC_DN
+        authors_stance: reported
+        p_value: 0.93517
+        p_adjust: 1

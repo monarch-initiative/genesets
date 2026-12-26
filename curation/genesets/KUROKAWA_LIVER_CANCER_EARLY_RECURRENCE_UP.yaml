@@ -1,0 +1,187 @@
+gene_set_id: MSIGDB:KUROKAWA_LIVER_CANCER_EARLY_RECURRENCE_UP
+gene_set_name: KUROKAWA_LIVER_CANCER_EARLY_RECURRENCE_UP
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 12
+description: >-
+  Genes with higher RNA expression at primary hepatocellular carcinoma resection in the 32 patients with
+  intrahepatic recurrence within two years compared with the 28 patients who remained recurrence-free
+  for more than two years. These entries come from the 20-feature classifier selected in the 60-patient
+  training cohort. Another 40 patients formed the validation cohort. All 12 higher accessions map to human
+  genes.
+series: SERIES:KUROKAWA_LIVER_CANCER_EARLY_RECURRENCE
+series_role: higher_in_resected_primary_tumors_with_early_recurrence
+contexts:
+  - term:
+      id: MONDO:0007256
+      label: hepatocellular carcinoma
+    context_type: disease
+    role_note: The expression profiles came from primary hepatocellular carcinomas at surgical resection.
+  - term:
+      id: UBERON:0002107
+      label: liver
+    context_type: anatomical_structure
+    role_note: The outcome was intrahepatic recurrence within two years of resection.
+associations:
+  - term:
+      id: GO:0098609
+      label: cell-cell adhesion
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      ALCAM and CDH1 encode cell surface adhesion proteins. Their higher RNA abundance gives a cell-cell
+      adhesion component to the recurrence classifier. The study did not measure the strength of adhesion.
+    evidence:
+      - reference: PMID:15288478
+        reference_title: Molecular-based prediction of early recurrence in hepatocellular carcinoma.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Table 3 lists higher expression in the early-recurrence group for the accessions mapped to ALCAM
+          (NM_001627, rank 1, P = 0.00214), CDH1 (NM_004360, rank 4, P = 0.00304). The probabilities are
+          transcript-level permutation P values.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.04041208
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 12
+      target_size: 526
+      overlap_genes: [ALCAM, CDH1]
+  - term:
+      id: GO:0000398
+      label: mRNA splicing, via spliceosome
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: mechanistic
+    curator_note: >-
+      DDX39B, PUF60 and USP39 support a spliceosomal RNA-processing component among the higher transcripts.
+      The classifier measured expression. It cannot identify altered splice products or establish a splicing
+      mechanism of recurrence.
+    evidence:
+      - reference: PMID:15288478
+        reference_title: Molecular-based prediction of early recurrence in hepatocellular carcinoma.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Table 3 lists higher expression in the early-recurrence group for the accessions mapped to DDX39B
+          (NM_004640, rank 13, P = 0.00888), PUF60 (NM_014281, rank 9, P = 0.00490), USP39 (NM_006590,
+          rank 19, P = 0.01230). The probabilities are transcript-level permutation P values.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.0005392414
+      p_adjust: 1.0
+      overlap: 3
+      query_size: 12
+      target_size: 271
+      overlap_genes: [DDX39B, PUF60, USP39]
+published_analyses:
+  - reference: PMID:15288478
+    reference_title: Molecular-based prediction of early recurrence in hepatocellular carcinoma.
+    analysis_role: original
+    method: The authors screened expression differences by permutation testing and combined the 20 highest-ranked
+      features in a weighted-voting classifier.
+    membership_note: Table 3 has 12 higher and eight lower accessions. This higher arm maps to 12 human
+      genes in the release.
+    summary: The combined classifier correctly classified 29 of 40 patients in the independent validation
+      cohort. This is a result for the full predictor. The authors did not report accuracy for the individual
+      arms.
+    data_url: https://mhlw-grants.niph.go.jp/system/files/2004/043121/200400679B/200400679B0006.pdf#page=3
+  - reference: PMID:21320499
+    reference_title: Combining Clinical, Pathology, and Gene Expression Data to Predict Recurrence of
+      Hepatocellular Carcinoma
+    analysis_role: reanalysis
+    tool: nearest-template prediction
+    method: Application of published prognostic signatures to expression data from resected hepatocellular
+      carcinomas.
+    annotation_source: MSigDB
+    membership_note: Table 1 groups both Kurokawa arms as a single signature.
+    correction: Sample classification required FDR < 0.05.
+    summary: Table 1 marks the Kurokawa signature NA. Its footnote states that no sample met the confidence
+      threshold for nearest-template classification. This row contains no arm-specific enrichment statistic.
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3081971/#T1
+  - reference: PMID:34534105
+    reference_title: Nucleotide variants in hepatitis B virus preS region predict the recurrence of hepatocellular
+      carcinoma
+    analysis_role: reanalysis
+    annotation_source: MSigDB
+    tool: RNA-seq signature correlation
+    method: Correlation of the higher-expression signature with two patient measures in an independent
+      hepatocellular carcinoma study.
+    summary: The text reports positive correlations of 0.29 and 0.24 for the UP signature, with FDR values
+      of 0.025 and 0.082, respectively. These apply to two distinct tests.
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8507287/
+    reported_terms:
+      - reported_label: KUROKAWA_LIVER_CANCER_EARLY_RECURRENCE_UP
+        authors_stance: reported
+    correction: Study-reported FDR
+  - reference: PMID:25415051
+    reference_title: RUNX1, a transcription factor mutated in breast cancer, controls the fate of ER-positive
+      mammary luminal cells.
+    analysis_role: reanalysis
+    annotation_source: MSigDB
+    tool: GSEA
+    method: Comparison of Runx1-null and wild-type mouse mammary luminal cells.
+    summary: The wild-type worksheet reports NES -1.090915.
+    data_url: https://cdn.elifesciences.org/articles/03881/elife-03881-fig4-data1-v2.xlsx
+    reported_terms:
+      - reported_label: KUROKAWA_LIVER_CANCER_EARLY_RECURRENCE_UP
+        authors_stance: reported
+        p_value: 0.36702126
+        p_adjust: 0.68291223
+    membership_size: 8
+    membership_note: The source tested 8 members of its signature version.
+    correction: GSEA FDR
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 12
+    membership_note: The worksheet reports 12 tested genes for this 12-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Up, tests the higher direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: KUROKAWA_LIVER_CANCER_EARLY_RECURRENCE_UP
+        authors_stance: reported
+        p_value: 0.13692
+        p_adjust: 0.3907
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 12
+    membership_note: The worksheet reports 12 tested genes for this 12-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Dn, tests the lower direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: KUROKAWA_LIVER_CANCER_EARLY_RECURRENCE_UP
+        authors_stance: reported
+        p_value: 0.86309
+        p_adjust: 1
