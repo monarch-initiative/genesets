@@ -1,0 +1,126 @@
+gene_set_id: MSIGDB:BRAUNE_GEIST_20_GENE_NOTCH_SIG_BREAST_CANCER
+gene_set_name: BRAUNE_GEIST_20_GENE_NOTCH_SIG_BREAST_CANCER
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 20
+description: >-
+  Braune et al. selected genes induced in the Jagged1-stimulated versus DAPT-treated contrast at both 8 and
+  72 hours. They refined the list using coherence in breast tumor profiles and tested signature 11 in a panel
+  of 19 breast cancer lines. Figure 3A and Supplementary Table S3 define the 20 members.
+contexts:
+  - term:
+      id: CL:0002327
+      label: mammary gland epithelial cell
+    context_type: cell_type
+    role_note: Six basal-like human breast cancer epithelial cell lines supplied the discovery profiles.
+  - term:
+      id: CHEBI:86193
+      label: DAPT
+    context_type: chemical_perturbagen
+    role_note: DAPT blocked gamma-secretase in the Notch-off condition. Immobilized Jagged1 activated Notch
+      in the opposing condition.
+associations:
+  - term:
+      id: GO:0007219
+      label: Notch signaling pathway
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      HEY1, HEY2 and HEYL encode canonical transcriptional effectors of Notch. NRARP encodes a feedback regulator
+      and JAG1 a ligand. Their induction across the two time points identifies pathway activity in this assay.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 1.251707e-09
+      p_adjust: 2.626583e-05
+      overlap: 5
+      query_size: 20
+      target_size: 49
+      overlap_genes: [HEY1, HEY2, HEYL, JAG1, NRARP]
+    evidence:
+      - reference: PMID:38172915
+        reference_title: Identification of a Notch transcriptomic signature for breast cancer.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        snippet: intersection of upregulated DEGs from the 8- and 72-h timepoints for Notch on vs Notch off
+        explanation: >-
+          This defines the source direction for signature 11. Its validated Notch targets include HEY1, HEY2
+          and HEYL.
+  - term:
+      id: GO:0000122
+      label: negative regulation of transcription by RNA polymerase II
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      The three HEY family members encode transcriptional repressors downstream of Notch. Medium confidence
+      rests on their shared function and the bidirectional perturbation of pathway activity despite adjusted
+      P = 1. The array measured their expression.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.01474157
+      p_adjust: 1.0
+      overlap: 4
+      query_size: 20
+      target_size: 950
+      overlap_genes: [HEY1, HEY2, HEYL, ZNF469]
+  - term:
+      id: GO:0008544
+      label: epidermis development
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: low
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      KRT5 and KRT14 encode basal epithelial keratins. They mark an epithelial differentiation component in
+      a breast carcinoma panel. An epidermal developmental phenotype was not assayed and adjusted P is 1.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.001778117
+      p_adjust: 1.0
+      overlap: 3
+      query_size: 20
+      target_size: 238
+      overlap_genes: [JAG1, KRT14, KRT5]
+published_analyses:
+  - reference: PMID:38172915
+    reference_title: Identification of a Notch transcriptomic signature for breast cancer.
+    analysis_role: original
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10765899/
+    method: Single-sample GSEA in breast cancer patient cohorts, including the PROMIX and BEAUTY cohorts.
+    summary: The paper assessed the signature score by intrinsic subtype and in paired neoadjuvant-treatment
+      samples.
+    reported_terms:
+      - reported_label: 20-gene Notch signature
+        authors_stance: highlighted
+    tool: ssGSEA
+    membership_size: 20
+  - reference: PMID:38172915
+    reference_title: Identification of a Notch transcriptomic signature for breast cancer.
+    analysis_role: original
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10765899/
+    method: GSEA in the 19-cell-line panel and across the 8-hour and 72-hour activation and blockade contrasts.
+    summary: Figure 2F and Supplementary Table S4a compare the candidate signatures on experimental Notch perturbation.
+      Signature 11 performed best across the reported comparisons.
+    reported_terms:
+      - reported_label: 'Signature #11'
+        authors_stance: highlighted
+    tool: GSEA
+    membership_size: 20
