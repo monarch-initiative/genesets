@@ -50,7 +50,8 @@ categories, and the findings. Don't duplicate — extend.
   the cell type's textbook markers. This is what makes `recovery_status` honest.
 - **Every gene list has a source someone can check.** A literature set's description names
   the paper and the exact table, supplement or dataset its genes were taken from. Never
-  write a gene list from memory. Sets without a source are in `curation/unverified/`,
+  write a gene list from memory. Validation fails a set outside MSigDB that has no row in
+  a `*_members.gmt` file. Sets without a source are in `curation/unverified/`,
   which nothing scores; its README says how to bring one back.
 - **OLS-verify every ontology id+label and reject obsolete terms.** Validation and
   CI fail any term whose id is not live, or whose label is not the ontology's own

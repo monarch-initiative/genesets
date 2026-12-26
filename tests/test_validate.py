@@ -211,6 +211,7 @@ def _write(tmp_path, *terms, taxon=("NCBITaxon:9606", "Homo sapiens")):
     interp.taxon = model.Term(*taxon)
     interp.contexts = [model.BiologicalContext(term=model.Term(*term), context_type="cell_type") for term in terms]
     model.dump_interpretation(interp, path)
+    (tmp_path / "lit_members.gmt").write_text(f"{interp.gene_set_name}\tcurated\tNPC1\n")
     return path
 
 
@@ -272,3 +273,32 @@ def test_offline_validation_loads_no_ontology_but_checks_the_species(tmp_path, m
     assert [c[0] for c in calls] == ["linkml-validate"]
     assert code(_write(tmp_path, taxon=("NCBITaxon:9606", "Mus musculus"))) == 1
     assert "consider NCBITaxon:10090 [NCBITaxon:9606 is 'Homo sapiens']" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize(
+    "gene_set_id, members, ranked, fails",
+    [
+        ("LIT:X", {"NPC1"}, False, False),
+        ("LIT:X", None, False, True),
+        ("LIT:X", set(), False, True),
+        ("MYGENESET:X", None, False, True),
+        ("MSIGDB:X", None, False, False),  # its genes are in the MSigDB release
+        ("LIT:X", None, True, False),  # its genes are in the ranking
+    ],
+)
+def test_a_set_outside_msigdb_needs_its_gene_list(gene_set_id, members, ranked, fails):
+    ranking = model.RankedSignature(
+        source="PMID:1", score_type="z_score", signed=True, gene_id_type="HGNC symbol", n_ranked=1, file="x", sha256="0"
+    )
+    interp = model.GeneSetInterpretation(gene_set_id=gene_set_id, gene_set_name="X", ranking=ranking if ranked else None)
+    errors = validate.membership_errors(interp, members)
+    assert len(errors) == fails and all("X has no gene list" in e for e in errors)
+
+
+def test_validation_fails_a_literature_set_without_a_gene_list(tmp_path, monkeypatch, capsys):
+    """31 disease-activity sets were curated this way, most claiming that enrichment recovered their terms."""
+    monkeypatch.setattr(validate, "run", lambda command: 0)
+    path = _write(tmp_path)
+    (tmp_path / "lit_members.gmt").unlink()
+    code = validate.validate_file(path, schema=Path("s"), oak_config=OAK_CONFIG, cache_dir=Path("c"), offline=True)
+    assert code == 1 and "has no gene list" in capsys.readouterr().out

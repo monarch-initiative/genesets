@@ -113,6 +113,21 @@ def offline_memberships(directory: Path) -> dict[str, set[str]]:
     return members
 
 
+def membership_errors(interp, members: set[str] | None) -> list[str]:
+    """A set whose genes aren't in the repo has nothing to be curated from.
+
+    MSigDB's releases hold the membership of an `MSIGDB:` set, and a ranked
+    signature has its ranking. Every other set needs a row, with genes, in a
+    `*_members.gmt` file beside its YAML.
+    """
+    if interp.gene_set_id.startswith("MSIGDB:") or interp.ranking is not None or members:
+        return []
+    return [
+        f"{interp.gene_set_name} has no gene list: add its row to a *_members.gmt file in this directory, taken "
+        "from the table or dataset the description names. A set without a source goes in curation/unverified/"
+    ]
+
+
 def cited_symbols_absent(note: str, members: set[str]) -> list[str]:
     """Gene-like tokens in a note that are not in the membership.
 
@@ -223,7 +238,8 @@ def validate_file(
     """Run each validator; return 0 if all succeed, else the first non-zero code.
 
     ``offline`` runs only the gates that need no download: the schema, the
-    species, the MSigDB set id, the ranking, the noise labels and the warnings.
+    species, the MSigDB set id, the membership, the ranking, the noise labels
+    and the warnings.
     It skips the other ontology terms, the citations and the reference
     snippets, which need ontologies, PubMed and papers.
     """
@@ -270,13 +286,16 @@ def validate_file(
     errors, id_warnings = set_id_problems(interp.gene_set_id, interp.msigdb_release, read_index(msigdb_index))
     for warning in id_warnings:
         print(f"  WARNING: {warning}")
+    directory = Path(path).parent
+    memberships = offline_memberships(directory)
+    print("$ membership check (a set outside MSigDB has its genes in a *_members.gmt file)")
+    errors += membership_errors(interp, memberships.get(interp.gene_set_name))
     print("$ ranking check (file, checksum, leading edges, directions)")
     errors += ranking_errors(interp, Path(path).parent)
     print("$ noise-label check (artifact_cause, hit_adjudication)")
     errors += noise_label_errors(interp)
     print("$ curation warnings (enrichment-only seeds, lone series, note symbols)")
-    directory = Path(path).parent
-    for warning in curation_warnings(interp, series_counts(directory), offline_memberships(directory)):
+    for warning in curation_warnings(interp, series_counts(directory), memberships):
         print(f"  WARNING: {warning}")
     for error in errors:
         print(f"  ERROR: {error}")

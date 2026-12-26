@@ -46,6 +46,8 @@ How to get the membership:
   `set_id` MUST equal the YAML `gene_set_name`. Name the table, supplement or
   dataset the genes came from in the `description`, with any filter you applied,
   so the list can be rebuilt. No source, no set: never assemble genes from memory.
+  Validation fails a `LIT:` set with no GMT row. Check MSigDB first: when it has
+  the paper's list, curate that set under its `MSIGDB:` id instead.
 
 Every gene symbol you write in a note must be in the membership, spelled as it
 is there (`NPC1`, not `NPCA1`; current HGNC, not an old alias), unless the note
@@ -124,6 +126,8 @@ many there are, give every noise term an `artifact_cause`, and add a
 2. **`recovery_status` — grounded in the actual membership** (orthogonal to
    category). Name the specific present/absent genes in the `curator_note`:
    - `annotation_supported` — carrier genes are in the set; enrichment recovers it.
+     Look the carriers up in GOA and name them. A gene famous for a process often
+     lacks the term: FN1 has no `extracellular matrix organization` annotation.
    - `annotation_gap` — relevant genes ARE in the set but GO annotation is too
      shallow. The gap is GO's (a GO-annotation curation target). `seed_source: curator_added`.
    - `membership_gap` — the carrier genes are NOT in the set (legacy/incomplete

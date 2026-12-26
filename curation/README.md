@@ -24,6 +24,8 @@ future curated gene set browser.
   every set name in the MSigDB releases the corpus uses. Validation fails an `MSIGDB:` id that is
   not in it, because a set that does not exist has no membership to curate from. Adding a curated
   set needs no change here; a new MSigDB release is added with `just curate-msigdb-index v2026.2.Hs`.
+- `genesets/*_members.gmt` - the genes of every set that isn't in MSigDB. Validation fails such a set
+  when it has no row here, because nothing in its file could then be checked.
 - `ontology_migrations.tsv` - audit log of every ontology-drift migration (see "Ontology drift").
 - `genesets/manifest.tsv` - index of curated sets (id, collection, biological context term, series, series_role). Derived from the YAML by `just curate-manifest`; gitignored, never edited by hand.
 - `genesets/<SET>.yaml` - one interpretation per gene set or ranked signature.
@@ -182,21 +184,21 @@ Most sets are MSigDB (`MSIGDB:` ids). A second source is **literature-defined**
 gene sets (`LIT:` ids, `collection: LIT:DISEASE_ACTIVITY`) taken directly from a
 defining paper, where the paper is simultaneously the identity, the membership,
 and the evidence. These capture the **biological activity** of a disease or cell
-state — the active program a state exhibits (e.g. disease-associated microglia,
-neurotoxic A1 reactive astrocytes, the SenMayo senescence/SASP panel) — as
-opposed to the mutated **drivers** of a disease (PanelApp/OMIM-style causal
+state — the active program a state exhibits (e.g. the type I interferon score, or
+retinal detachment by severity) — as opposed to the mutated **drivers** of a disease (PanelApp/OMIM-style causal
 panels, and the `C5:HPO` phenotype gene sets here).
 
-The two need opposite `recovery_status` defaults. In a **driver/causal** panel
-the disease's active process is usually an `annotation_gap` (the driver genes
-are not annotated to the downstream process they enact). In an **activity**
-signature the perturbed processes are `annotation_supported` (the
-differentially-expressed genes *are* the readout and carry those GO
-annotations), and any driver/risk gene that rides along is at most
-`marker_driven_plausible`. A hand-curated activity panel may also legitimately
-carry no `nonspecific` housekeeping term at all — e.g. SenMayo contains no
-ribosomal-protein genes, so `translation` is not even an enrichment artefact
-for it.
+The two usually differ in `recovery_status`. In a **driver/causal** panel the
+disease's active process is often an `annotation_gap` (the driver genes are not
+annotated to the downstream process they enact). In an **activity** signature the
+perturbed processes are often `annotation_supported` (the differentially-expressed
+genes *are* the readout), and any driver/risk gene that rides along is at most
+`marker_driven_plausible`. **These are expectations, never defaults.** Set
+`recovery_status` from the set's own genes and their GOA annotations. SenMayo
+(`SAUL_SEN_MAYO`) was first curated from the expectation, without its gene list, and
+three of its five "supported" terms were wrong: one member carries `cellular
+senescence`, because the authors left out CDKN2A and CDKN1A by design. A
+hand-curated panel may also legitimately carry no `nonspecific` housekeeping term.
 
 A third literature collection, `LIT:PERTURBATION`, is the `LIT:` analogue of
 MSigDB's `C2:CGP`: the transcriptional **readout of a deliberate perturbation**
@@ -258,10 +260,9 @@ acute-phase response. Eval: `evals/model_organism_benchmark/` in genesets-rs.
 
 ## Pairs and series
 Related signatures are linked with two optional fields: `series` (a shared id,
-e.g. `SERIES:MICROGLIA_ACTIVATION`) and `series_role` (this set's pole or
-position, e.g. `baseline` vs `activated`). One key groups contrasts (DAM vs
-homeostatic microglia; A1 neurotoxic vs A2 reparative astrocytes), directional
-up/down pairs (`DANG_MYC_TARGETS_UP`/`_DN`), and ordered series — so the eval
+e.g. `SERIES:PANCREATIC_ISLET`) and `series_role` (this set's pole or
+position, e.g. `alpha` vs `beta`). One key groups contrasts (alpha, beta and delta
+cells; central vs peripheral myelinating glia), directional up/down pairs (`DANG_MYC_TARGETS_UP`/`_DN`), and ordered series — so the eval
 can check that opposite poles of one axis resolve to *contrasting* GO
 interpretations (a shared term being core-up on one pole and absent or
 down on the other). `series_role` is free text because the meaningful poles
@@ -521,4 +522,4 @@ change.
 ## Domain & Multi-Species Sub-Corpora
 - [`curation/cgsa/`](cgsa/README.md) — Curated GO interpretations for the Hu et al. 2024 Nature Methods LLM gene set evaluation panel (`evals/cgsa/` in genesets-rs).
 - [`curation/plants/`](plants/README.md) — Plant gene sets: five potato leaf expression sets.
-- [`curation/unverified/`](unverified/README.md) — Not part of the gold standard. Sets whose gene lists can't be traced to a source, kept until someone finds one. Nothing here is scored or validated.
+- [`curation/unverified/`](unverified/README.md) — Not part of the gold standard. Sets with no gene list, or one that can't be traced to a source, kept until someone finds it. Nothing here is scored or validated.

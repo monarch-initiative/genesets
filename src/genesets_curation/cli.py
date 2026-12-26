@@ -60,7 +60,7 @@ def validate(
     skip_references: bool = typer.Option(False, "--skip-references", help="Skip the snippet check. PMIDs and titles are still checked."),
     offline: bool = typer.Option(
         False, "--offline",
-        help="Only the gates that need no download: schema, species, MSigDB set id, ranking, noise labels, warnings.",
+        help="Only the gates that need no download: schema, species, MSigDB set id, membership, ranking, noise labels, warnings.",
     ),
     msigdb_index: Path = typer.Option(Path("curation/conf/msigdb_set_names.tsv.gz"), "--msigdb-index"),
 ) -> None:

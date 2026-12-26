@@ -30,7 +30,7 @@ curation/
                     lit_members.gmt / model_organism_members.gmt memberships
   plants/           plant interpretations (potato)
   cgsa/             interpretations of the cGSA LLM-benchmark panel
-  unverified/       sets whose gene lists have no traceable source; never scored
+  unverified/       sets with no gene list, or an untraceable one; never scored
   rankings/         ranked-signature recipes (and the few committed .rnk.gz)
   schema/           the LinkML schema (genesets_interpretation.yaml)
   conf/             OAK and reference-validator configuration
