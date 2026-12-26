@@ -18,12 +18,20 @@ future curated gene set browser.
 
 ## Layout
 - `schema/genesets_interpretation.yaml` - LinkML schema (source of truth).
-- `conf/` - OAK adapters and reference-validator config.
+- `conf/` - the ontologies terms are checked against (`oak_config.yaml`), the species table
+  (`taxa.tsv`, filled from NCBI by `just curate-add-taxon NCBITaxon:<id>`), the
+  reference-validator config, and `msigdb_set_names.tsv.gz`, the index of
+  every set name in the MSigDB releases the corpus uses. Validation fails an `MSIGDB:` id that is
+  not in it, because a set that does not exist has no membership to curate from. Adding a curated
+  set needs no change here; a new MSigDB release is added with `just curate-msigdb-index v2026.2.Hs`.
+- `genesets/*_members.gmt` - the genes of every set that isn't in MSigDB. Validation fails such a set
+  when it has no row here, because nothing in its file could then be checked.
 - `ontology_migrations.tsv` - audit log of every ontology-drift migration (see "Ontology drift").
 - `genesets/manifest.tsv` - index of curated sets (id, collection, biological context term, series, series_role). Derived from the YAML by `just curate-manifest`; gitignored, never edited by hand.
 - `genesets/<SET>.yaml` - one interpretation per gene set or ranked signature.
+- `studies/<PMID>.yaml` - draft: one record per paper, with its experiments, gene lists, enrichment
+  analyses and claims, and an assessment of rigor at each level. See [`studies/README.md`](studies/README.md).
 - `rankings/<NAME>.rnk.gz` - scores of ranked signatures (gzipped `gene`/`score` TSV).
-- `cache/` - committed ontology label cache (written by linkml-term-validator).
 - `references_cache/` - committed cache of the papers quoted by snippets, one markdown file
   per reference (title, abstract and PMC full text where open access). The
   reference validator checks snippets against these files and never re-fetches
@@ -176,21 +184,21 @@ Most sets are MSigDB (`MSIGDB:` ids). A second source is **literature-defined**
 gene sets (`LIT:` ids, `collection: LIT:DISEASE_ACTIVITY`) taken directly from a
 defining paper, where the paper is simultaneously the identity, the membership,
 and the evidence. These capture the **biological activity** of a disease or cell
-state — the active program a state exhibits (e.g. disease-associated microglia,
-neurotoxic A1 reactive astrocytes, the SenMayo senescence/SASP panel) — as
-opposed to the mutated **drivers** of a disease (PanelApp/OMIM-style causal
+state — the active program a state exhibits (e.g. the type I interferon score, or
+retinal detachment by severity) — as opposed to the mutated **drivers** of a disease (PanelApp/OMIM-style causal
 panels, and the `C5:HPO` phenotype gene sets here).
 
-The two need opposite `recovery_status` defaults. In a **driver/causal** panel
-the disease's active process is usually an `annotation_gap` (the driver genes
-are not annotated to the downstream process they enact). In an **activity**
-signature the perturbed processes are `annotation_supported` (the
-differentially-expressed genes *are* the readout and carry those GO
-annotations), and any driver/risk gene that rides along is at most
-`marker_driven_plausible`. A hand-curated activity panel may also legitimately
-carry no `nonspecific` housekeeping term at all — e.g. SenMayo contains no
-ribosomal-protein genes, so `translation` is not even an enrichment artefact
-for it.
+The two usually differ in `recovery_status`. In a **driver/causal** panel the
+disease's active process is often an `annotation_gap` (the driver genes are not
+annotated to the downstream process they enact). In an **activity** signature the
+perturbed processes are often `annotation_supported` (the differentially-expressed
+genes *are* the readout), and any driver/risk gene that rides along is at most
+`marker_driven_plausible`. **These are expectations, never defaults.** Set
+`recovery_status` from the set's own genes and their GOA annotations. SenMayo
+(`SAUL_SEN_MAYO`) was first curated from the expectation, without its gene list, and
+three of its five "supported" terms were wrong: one member carries `cellular
+senescence`, because the authors left out CDKN2A and CDKN1A by design. A
+hand-curated panel may also legitimately carry no `nonspecific` housekeeping term.
 
 A third literature collection, `LIT:PERTURBATION`, is the `LIT:` analogue of
 MSigDB's `C2:CGP`: the transcriptional **readout of a deliberate perturbation**
@@ -252,10 +260,9 @@ acute-phase response. Eval: `evals/model_organism_benchmark/` in genesets-rs.
 
 ## Pairs and series
 Related signatures are linked with two optional fields: `series` (a shared id,
-e.g. `SERIES:MICROGLIA_ACTIVATION`) and `series_role` (this set's pole or
-position, e.g. `baseline` vs `activated`). One key groups contrasts (DAM vs
-homeostatic microglia; A1 neurotoxic vs A2 reparative astrocytes), directional
-up/down pairs (`DANG_MYC_TARGETS_UP`/`_DN`), and ordered series — so the eval
+e.g. `SERIES:PANCREATIC_ISLET`) and `series_role` (this set's pole or
+position, e.g. `alpha` vs `beta`). One key groups contrasts (alpha, beta and delta
+cells; central vs peripheral myelinating glia), directional up/down pairs (`DANG_MYC_TARGETS_UP`/`_DN`), and ordered series — so the eval
 can check that opposite poles of one axis resolve to *contrasting* GO
 interpretations (a shared term being core-up on one pole and absent or
 down on the other). `series_role` is free text because the meaningful poles
@@ -282,6 +289,14 @@ on at least one association, when a verified PMID exists. An item with a
 verified `reference` and no `snippet` is fine; a snippet is added only when
 retrieved verbatim. Never cite a PMID you have not resolved.
 
+Every PMID needs the paper's title in `reference_title`, unless it has a
+`snippet`. Validation compares the title with PubMed's, ignoring case,
+punctuation and markup, and fails when they differ: a PMID is an opaque number,
+and a wrong one looks as good as a right one. When they differ, find out which is
+wrong. Usually it is the PMID. A PMID mentioned only in a description or note
+gets a warning, because nothing beside it can be checked. DOIs, GEO accessions
+and URLs are not checked. `just curate-check-citations` runs this check alone.
+
 ## Published analyses (prior enrichment results)
 
 `evidence` records the mechanisms a paper asserts. `published_analyses`
@@ -304,7 +319,7 @@ multifunctionality correction), whether each was `significant`, and the
 older GO releases cite ids that have since been renamed or retired, so
 `reported_id` and `reported_label` are copied as printed and not validated;
 `term` is the curator's mapping to a current GO term, which goes through the
-id+label gate and the ontology-drift gate (and is rewritten by
+ontology term gate (and is rewritten by
 `just curate-migrate` like any other term; the `reported_*` lines are never
 touched). Leave `term` out when nothing current fits.
 
@@ -456,23 +471,34 @@ example.
 GO and the other cited ontologies change underneath the gold standard. Each
 change costs something different. An obsolete term can never be recovered, because GOA stops
 annotating to it, so a core term that went obsolete silently lowers recall. A
-merged id stops resolving. A relabel passes the term-validator, which accepts
-synonyms, but leaves the file out of date. The repo treats these changes as routine
+merged id stops resolving. The repo treats these changes as routine
 maintenance with an audit trail, not as surprise build failures:
 
-- **Gate.** `curate validate`'s drift check (gate 4) classifies every context and
-  association term against the current OAK ontology. Obsolete, merged and
-  unknown ids are errors; a relabel of a live term is a warning, so a GO rename
-  never breaks the build. Each message names its fix.
+- **Gate.** `curate validate` compares every ontology term in a file, species and
+  contexts included, with the current ontology. The id must be live and the
+  label must be the ontology's own. An obsolete, merged or unknown id is an
+  error. So is a label that isn't the id's (`label_mismatch`), and a term whose
+  prefix has no ontology configured. The one warning is a plain rename, where
+  the ontology keeps the old label as an exact synonym (`label_changed`). Each
+  message names its fix. `just curate-check-terms` runs this gate alone over the
+  whole corpus, and CI's `identifiers` job runs it on the files a PR changes.
 - **Report.** `just curate-drift` scans the whole corpus, prints each ontology's
   version, and exits 1 while anything is unresolved (usable as a CI check).
+- **Label mismatches.** A label that isn't the id's means the wrong id, or a rename
+  that changed the meaning ("receptor complex" became "signaling receptor
+  complex"). GO keeps no exact synonym for about half of its renames, so this
+  comes up after some releases. Find out which it is. For a wrong id, map to the
+  right one; for a rename that still fits, confirm it by mapping the id to
+  itself: `genesets-curate drift FILE --map GO:1=GO:1 --note "why"`.
+  `curate-migrate` never touches a mismatch, because giving a wrong id its own
+  label would hide the mistake.
 - **Migrate.** `just curate-migrate` rewrites what the ontology itself declares:
-  relabels, merges (alt ids → primary) and obsoletions with exactly one live
+  plain renames, merges (alt ids → primary) and obsoletions with exactly one live
   `replaced_by`. Only the term's `id:`/`label:` lines change, and each rewrite is
   re-read and verified. A fix whose target is already asserted in the same file
   is held back as `needs_review` so associations are never silently duplicated.
 - **Curator decisions.** An obsoletion with only `consider` suggestions or no
-  replacement needs a curator:
+  replacement needs a curator, as a label mismatch does:
   `genesets-curate drift FILE --map OLD=NEW --note "why"`. Choose
   from the members' actual annotations, then update the `curator_note`.
 - **Audit log.** Every applied change is appended to
@@ -495,4 +521,5 @@ change.
 
 ## Domain & Multi-Species Sub-Corpora
 - [`curation/cgsa/`](cgsa/README.md) — Curated GO interpretations for the Hu et al. 2024 Nature Methods LLM gene set evaluation panel (`evals/cgsa/` in genesets-rs).
-- [`curation/plants/`](plants/README.md) — Multi-species plant GO-interpretation gold standard (30 gene sets across 6 vascular plant species) spanning *Arabidopsis thaliana* (`NCBITaxon:3702`) and five DOE/BER bioenergy & oilseed species (*Populus trichocarpa* `NCBITaxon:3694`, *Panicum virgatum* `NCBITaxon:38727`, *Sorghum bicolor* `NCBITaxon:4558`, *Thlaspi arvense* `NCBITaxon:13288`, and *Brachypodium distachyon* `NCBITaxon:15368`), paired with the multi-species GOA evidence variant benchmark in [`evals/plants/`](https://github.com/monarch-initiative/genesets-rs/tree/main/evals/plants/README.md).
+- [`curation/plants/`](plants/README.md) — Plant gene sets: five potato leaf expression sets.
+- [`curation/unverified/`](unverified/README.md) — Not part of the gold standard. Sets with no gene list, or one that can't be traced to a source, kept until someone finds it. Nothing here is scored or validated.

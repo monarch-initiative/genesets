@@ -34,27 +34,38 @@ curate-validate: curate-build-rankings
       printf 'FAILED (%d):\n' "${#failed[@]}"; printf '  %s\n' "${failed[@]}"; exit 1; \
     fi
 
+# Add MSigDB releases (e.g. v2026.2.Hs) to the index of real set names that validation checks ids against.
+curate-msigdb-index +releases:
+    {{gc}} msigdb-index {{releases}}
+
 # Add --force to rebuild an entry on purpose; validation never rewrites a committed one.
 # Cache one cited reference (e.g. PMID:12345678) into curation/references_cache/; commit the new file.
 curate-fetch-reference id *args:
     uv run linkml-reference-validator cache reference "{{id}}" \
       --cache-dir curation/references_cache --config curation/conf/reference_validator_config.yaml {{args}}
 
-# Takes interpretation YAMLs (default: all of curation/genesets). Fails if validation leaves a new or changed
+# Takes interpretation YAMLs (default: all of curation/genesets, and the study records). Fails if validation leaves a new or changed
 # file in curation/references_cache/, i.e. a cited reference whose cache entry was not committed.
 # Check every evidence snippet against the committed reference cache, offline (what CI runs).
 curate-validate-references-offline *files:
     #!/usr/bin/env bash
     set -euo pipefail
     files=({{files}})
-    if (( ${#files[@]} == 0 )); then files=(curation/genesets/*.yaml); fi
+    studies=()
+    if (( ${#files[@]} == 0 )); then files=(curation/genesets/*.yaml); studies=(curation/studies/*.yaml); fi
     # Every reference quoted by a snippet must have a committed cache entry; check that first.
-    {{gc}} check-reference-cache "${files[@]}" \
+    {{gc}} check-reference-cache "${files[@]}" "${studies[@]}" \
       --cache-dir curation/references_cache --ref-config curation/conf/reference_validator_config.yaml
     uv run linkml-reference-validator validate data "${files[@]}" \
       --schema {{curation_schema}} --target-class GeneSetInterpretation \
       --cache-dir curation/references_cache --config curation/conf/reference_validator_config.yaml \
       --no-full-text
+    if (( ${#studies[@]} )); then
+      uv run linkml-reference-validator validate data "${studies[@]}" \
+        --schema curation/schema/study.yaml --target-class Study \
+        --cache-dir curation/references_cache --config curation/conf/reference_validator_config.yaml \
+        --no-full-text
+    fi
     changed=$(git status --porcelain --untracked-files=all -- curation/references_cache)
     if [[ -n "$changed" ]]; then
       echo "ERROR: validation wrote to curation/references_cache/; commit the cache file for each newly cited reference:"
@@ -62,7 +73,7 @@ curate-validate-references-offline *files:
       exit 1
     fi
 
-# Offline gates (schema, ranking, noise labels, warnings) on the interpretation YAMLs changed since base; what CI runs.
+# Offline gates (schema, species, MSigDB set id, membership, ranking, noise labels, warnings) on the interpretation YAMLs changed since base; what CI runs.
 curate-validate-changed base="origin/main":
     #!/usr/bin/env bash
     set -euo pipefail
@@ -88,9 +99,37 @@ curate-validate-changed base="origin/main":
     fi
     echo "validated ${#files[@]} changed file(s) offline"
 
+# Validate the study records in curation/studies (draft). --offline skips snippets, citations, and term labels other than species.
+curate-validate-studies *args:
+    {{gc}} validate-studies {{args}}
+
 # Print the warn-only curation checks (enrichment-only seeds, lone series, note symbols) across the corpus.
 curate-warnings:
     {{gc}} warnings
+
+# Check every ontology id and label, on the files given or the whole corpus.
+curate-check-terms *files:
+    {{gc}} check-terms {{files}}
+
+# Check that every cited PMID is the paper its title names, on the files given or the whole corpus.
+curate-check-citations *files:
+    {{gc}} check-citations {{files}}
+
+# Both checks on the curated files changed since base; what CI runs.
+curate-check-identifiers-changed base="origin/main":
+    #!/usr/bin/env bash
+    set -euo pipefail
+    mapfile -t files < <(git diff --name-only --diff-filter=AMR "{{base}}...HEAD" -- \
+      'curation/genesets/*.yaml' 'curation/*/genesets/*.yaml' 'curation/studies/*.yaml')
+    if (( ${#files[@]} == 0 )); then echo "no changed curated YAML"; exit 0; fi
+    failed=0
+    {{gc}} check-terms "${files[@]}" || failed=1
+    {{gc}} check-citations "${files[@]}" || failed=1
+    exit $failed
+
+# Add species (e.g. NCBITaxon:9606) to the table `taxon` is checked against, with NCBI's names.
+curate-add-taxon +ids:
+    {{gc}} add-taxon {{ids}}
 
 # Report ontology drift (obsolete / merged / relabelled terms) across the corpus against the current ontologies.
 curate-drift:
@@ -117,7 +156,7 @@ curate-report out="curation/report.tsv":
 curate-validate-plants:
     for f in curation/plants/genesets/*.yaml; do \
       echo "== $f =="; \
-      {{gc}} validate "$f" --skip-references || exit 1; \
+      {{gc}} validate "$f" || exit 1; \
     done
 
 # Build the precision/recall report over all curated plant interpretations.

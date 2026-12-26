@@ -3,12 +3,10 @@ from pathlib import Path
 
 import pytest
 
-from genesets_curation import model, validate
+from genesets_curation import citations, model, ontology_drift, validate
 
 
-def test_drift_scan_covers_contexts_and_associations_but_not_taxon(tmp_path):
-    from genesets_curation import ontology_drift
-
+def test_every_ontology_term_in_a_file_is_scanned(tmp_path):
     interp = model.GeneSetInterpretation(
         gene_set_id="LIT:X",
         gene_set_name="X",
@@ -33,60 +31,30 @@ def test_drift_scan_covers_contexts_and_associations_but_not_taxon(tmp_path):
     path = tmp_path / "x.yaml"
     model.dump_interpretation(interp, path)
     terms = dict(ontology_drift.asserted_terms(path))
-    assert terms == {"MONDO:0004976": "amyotrophic lateral sclerosis",
+    assert terms == {"NCBITaxon:9606": "Homo sapiens", "MONDO:0004976": "amyotrophic lateral sclerosis",
                      "GO:0006909": "phagocytosis", "GO:0005764": "lysosome"}
-    assert "NCBITaxon" in ontology_drift.SKIP_PREFIXES
+
+
+def _commands(**options):
+    return validate.build_commands(Path("f.yaml"), schema=Path("s.yaml"), cache_dir=Path("rc"),
+                                   **{"skip_references": False, **options})
 
 
 def test_build_commands():
-    cmds = validate.build_commands(
-        Path("f.yaml"),
-        schema=Path("s.yaml"),
-        oak_config=Path("oak.yaml"),
-        cache_dir=Path("rc"),
-        skip_references=False,
-    )
-    names = [c[0] for c in cmds]
-    assert names == ["linkml-validate", "linkml-term-validator", "linkml-reference-validator"]
+    cmds = _commands()
+    assert [c[0] for c in cmds] == ["linkml-validate", "linkml-reference-validator"]
     assert "--target-class" in cmds[0] and "GeneSetInterpretation" in cmds[0]
-    assert "validate-data" in cmds[1] and "--labels" in cmds[1]
-    assert cmds[2][:3] == ["linkml-reference-validator", "validate", "data"]
+    assert cmds[1][:3] == ["linkml-reference-validator", "validate", "data"]
 
 
 def test_ref_config_is_wired_into_reference_command():
-    cmds = validate.build_commands(
-        Path("f.yaml"),
-        schema=Path("s.yaml"),
-        oak_config=Path("oak.yaml"),
-        cache_dir=Path("rc"),
-        skip_references=False,
-        ref_config=Path("ref.yaml"),
-    )
-    assert "--config" in cmds[2]
-    assert cmds[2][cmds[2].index("--config") + 1] == "ref.yaml"
+    reference_command = _commands(ref_config=Path("ref.yaml"))[1]
+    assert reference_command[reference_command.index("--config") + 1] == "ref.yaml"
 
 
-def test_skip_references_drops_third_command():
-    cmds = validate.build_commands(
-        Path("f.yaml"),
-        schema=Path("s.yaml"),
-        oak_config=Path("oak.yaml"),
-        cache_dir=Path("rc"),
-        skip_references=True,
-    )
-    assert len(cmds) == 2
-
-
-def test_offline_keeps_only_the_schema_check():
-    cmds = validate.build_commands(
-        Path("f.yaml"),
-        schema=Path("s.yaml"),
-        oak_config=Path("oak.yaml"),
-        cache_dir=Path("rc"),
-        skip_references=False,
-        offline=True,
-    )
-    assert [c[0] for c in cmds] == ["linkml-validate"]
+@pytest.mark.parametrize("option", ["skip_references", "offline"])
+def test_only_the_schema_check_remains(option):
+    assert [c[0] for c in _commands(**{option: True})] == ["linkml-validate"]
 
 
 def _assoc(term_id, label, category=None, artifact_cause=None):
@@ -226,7 +194,8 @@ def test_validate_file_stays_warn_only(tmp_path, monkeypatch, capsys):
     import subprocess
 
     monkeypatch.setattr(validate.subprocess, "run", lambda cmd: subprocess.CompletedProcess(cmd, 0))
-    monkeypatch.setattr(validate, "ontology_drift_errors", lambda path, oak: ([], []))
+    monkeypatch.setattr(validate, "term_problems", lambda paths, oak, offline: {p: ([], []) for p in paths})
+    monkeypatch.setattr(citations, "check_files", lambda paths: {p: ([], []) for p in paths})
     path = tmp_path / "X.yaml"
     model.dump_interpretation(_warn_interp([_warn_assoc(note="NPCA1 carries it")], series="SERIES:LONE"), path)
     (tmp_path / "lit_members.gmt").write_text("X\tcurated\tNPC1\n")
@@ -236,19 +205,100 @@ def test_validate_file_stays_warn_only(tmp_path, monkeypatch, capsys):
     assert out.count("WARNING:") == 3
 
 
-def test_validate_file_offline_skips_drift(tmp_path, monkeypatch, capsys):
+def _write(tmp_path, *terms, taxon=("NCBITaxon:9606", "Homo sapiens")):
+    path = tmp_path / "X.yaml"
+    interp = _warn_interp([_warn_assoc(note="no symbols")])
+    interp.taxon = model.Term(*taxon)
+    interp.contexts = [model.BiologicalContext(term=model.Term(*term), context_type="cell_type") for term in terms]
+    model.dump_interpretation(interp, path)
+    (tmp_path / "lit_members.gmt").write_text(f"{interp.gene_set_name}\tcurated\tNPC1\n")
+    return path
+
+
+OAK_CONFIG = Path(__file__).resolve().parents[1] / "curation" / "conf" / "oak_config.yaml"
+
+
+@pytest.fixture
+def small_ontologies(monkeypatch):
+    """Stand in for the downloaded ontologies: every configured prefix sees the same few terms."""
+    table = ontology_drift.TableView(
+        {"CL:1": "T cell", "CL:2": "B cell", "GO:0042632": "cholesterol homeostasis"}, exact={"CL:1": ["T lymphocyte"]}
+    )
+    monkeypatch.setattr(ontology_drift, "OakView", lambda adapter: table)
+
+
+@pytest.mark.parametrize(
+    "term, level, message",
+    [
+        (("CL:1", "T cell"), None, None),
+        (("CL:1", "T lymphocyte"), "warning", "label_changed -> CL:1 'T cell'"),
+        (("CL:1", "B cell"), "error", "label_mismatch; consider CL:2 [CL:1 is 'T cell']"),
+        (("CL:1", "zzz nonsense"), "error", "label_mismatch [CL:1 is 'T cell']"),
+        (("CL:404", "T cell"), "error", "missing"),
+        (("XYZ:1", "T cell"), "error", "no ontology is configured for this prefix"),
+    ],
+)
+def test_term_problems(tmp_path, small_ontologies, term, level, message):
+    path = _write(tmp_path, term)
+    errors, warnings = validate.term_problems([path], OAK_CONFIG)[path]
+    assert (len(errors), len(warnings)) == (level == "error", level == "warning")
+    if level:
+        assert message in (errors + warnings)[0]
+
+
+def test_a_wrong_label_fails_validation(tmp_path, monkeypatch, small_ontologies, capsys):
+    import subprocess
+
+    monkeypatch.setattr(validate.subprocess, "run", lambda cmd: subprocess.CompletedProcess(cmd, 0))
+    path = _write(tmp_path, ("CL:1", "B cell"))
+    assert validate.validate_file(path, schema=Path("s"), oak_config=OAK_CONFIG, cache_dir=Path("c")) == 1
+    assert "ERROR: CL:1 'B cell': label_mismatch" in capsys.readouterr().out
+
+
+def test_offline_validation_loads_no_ontology_but_checks_the_species(tmp_path, monkeypatch, capsys):
     import subprocess
 
     calls = []
     monkeypatch.setattr(validate.subprocess, "run", lambda cmd: calls.append(cmd) or subprocess.CompletedProcess(cmd, 0))
 
-    def no_drift(path, oak):
+    def no_download(adapter):
         raise AssertionError("offline validation must not load ontologies")
 
-    monkeypatch.setattr(validate, "ontology_drift_errors", no_drift)
-    path = tmp_path / "X.yaml"
-    model.dump_interpretation(_warn_interp([_warn_assoc(note="no symbols")]), path)
-    code = validate.validate_file(path, schema=Path("s"), oak_config=Path("o"), cache_dir=Path("c"), offline=True)
-    assert code == 0
+    monkeypatch.setattr(ontology_drift, "OakView", no_download)
+
+    def code(path):
+        return validate.validate_file(path, schema=Path("s"), oak_config=OAK_CONFIG, cache_dir=Path("c"), offline=True)
+
+    assert code(_write(tmp_path, ("CL:1", "not checked offline"))) == 0
     assert [c[0] for c in calls] == ["linkml-validate"]
-    assert "offline: skipped" in capsys.readouterr().out
+    assert code(_write(tmp_path, taxon=("NCBITaxon:9606", "Mus musculus"))) == 1
+    assert "consider NCBITaxon:10090 [NCBITaxon:9606 is 'Homo sapiens']" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize(
+    "gene_set_id, members, ranked, fails",
+    [
+        ("LIT:X", {"NPC1"}, False, False),
+        ("LIT:X", None, False, True),
+        ("LIT:X", set(), False, True),
+        ("MYGENESET:X", None, False, True),
+        ("MSIGDB:X", None, False, False),  # its genes are in the MSigDB release
+        ("LIT:X", None, True, False),  # its genes are in the ranking
+    ],
+)
+def test_a_set_outside_msigdb_needs_its_gene_list(gene_set_id, members, ranked, fails):
+    ranking = model.RankedSignature(
+        source="PMID:1", score_type="z_score", signed=True, gene_id_type="HGNC symbol", n_ranked=1, file="x", sha256="0"
+    )
+    interp = model.GeneSetInterpretation(gene_set_id=gene_set_id, gene_set_name="X", ranking=ranking if ranked else None)
+    errors = validate.membership_errors(interp, members)
+    assert len(errors) == fails and all("X has no gene list" in e for e in errors)
+
+
+def test_validation_fails_a_literature_set_without_a_gene_list(tmp_path, monkeypatch, capsys):
+    """31 disease-activity sets were curated this way, most claiming that enrichment recovered their terms."""
+    monkeypatch.setattr(validate, "run", lambda command: 0)
+    path = _write(tmp_path)
+    (tmp_path / "lit_members.gmt").unlink()
+    code = validate.validate_file(path, schema=Path("s"), oak_config=OAK_CONFIG, cache_dir=Path("c"), offline=True)
+    assert code == 1 and "has no gene list" in capsys.readouterr().out

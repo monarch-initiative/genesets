@@ -1,0 +1,269 @@
+"""Recompute the numbers quoted by the `recheck` blocks in curation/studies/.
+
+    uv run python scripts/recheck_studies.py            # every study
+    uv run python scripts/recheck_studies.py PMID:15516835
+
+One function per study. Each downloads the paper's own deposited data (cached in
+.cache/rechecks/) and prints the figures its record quotes, so a reader can
+check a finding without trusting whoever wrote it.
+"""
+
+from __future__ import annotations
+
+import csv
+import gzip
+import io
+import json
+import sys
+import urllib.request
+import zipfile
+from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
+from math import comb, exp, lgamma, log2
+from pathlib import Path
+from statistics import mean, median
+
+import openpyxl
+
+CACHE = Path(".cache/rechecks")
+PMC = "https://pmc-oa-opendata.s3.amazonaws.com"
+GO_RELEASE = "https://release.geneontology.org/2026-08-05"
+MSIGDB_SET = "https://www.gsea-msigdb.org/gsea/msigdb/human/download_geneset.jsp?geneSetName={}&fileType=json"
+SOURCES = {
+    "gse837": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSEnnn/GSE837/matrix/GSE837_series_matrix.txt.gz",
+    "u95": "https://data.broadinstitute.org/gsea-msigdb/msigdb/annotations/human/Human_AFFY_HG_U95_MSigDB.v2026.2.Hs.chip",
+    "pgf_dn": MSIGDB_SET.format("PGF_UP.V1_DN"),
+    "pgf_up": MSIGDB_SET.format("PGF_UP.V1_UP"),
+    "kidder": f"{PMC}/PMC13204277.1/brainsci-16-00521-s001.zip",
+    "kin_expression": f"{PMC}/PMC6198379.1/12864_2018_5146_MOESM2_ESM.xlsx",
+    "kin_go": f"{PMC}/PMC6198379.1/12864_2018_5146_MOESM3_ESM.xlsx",
+    "kin_clusters": f"{PMC}/PMC6198379.1/12864_2018_5146_MOESM5_ESM.xlsx",
+    "go": f"{GO_RELEASE}/ontology/go-basic.obo",
+    "dicty_gaf": f"{GO_RELEASE}/annotations/gaf/DICDI-mod.gaf.gz",
+}
+
+
+def fetch(*names: str) -> list[bytes]:
+    """The named sources, downloaded in parallel on first use."""
+
+    def one(name: str) -> bytes:
+        path = CACHE / name
+        if not path.exists():
+            request = urllib.request.Request(SOURCES[name], headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(request, timeout=120) as response:
+                content = response.read()
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(content)
+        return path.read_bytes()
+
+    with ThreadPoolExecutor(4) as pool:
+        return list(pool.map(one, names))
+
+
+def benjamini_hochberg(p_values: list[float]) -> list[float]:
+    order = sorted(range(len(p_values)), key=p_values.__getitem__)
+    adjusted, running = [0.0] * len(p_values), 1.0
+    for rank in range(len(order), 0, -1):
+        i = order[rank - 1]
+        running = min(running, p_values[i] * len(order) / rank)
+        adjusted[i] = running
+    return adjusted
+
+
+def binomial_p(k: int, n: int, p: float) -> float:
+    """Two-sided exact binomial test, summing outcomes no likelier than k."""
+    density = [comb(n, i) * p**i * (1 - p) ** (n - i) for i in range(n + 1)]
+    return min(1.0, sum(d for d in density if d <= density[k] * (1 + 1e-7)))
+
+
+def fisher_p(k: int, term: int, query: int, universe: int) -> float:
+    """One-sided over-representation p."""
+
+    def log_comb(a: int, b: int) -> float:
+        return lgamma(a + 1) - lgamma(b + 1) - lgamma(a - b + 1)
+
+    total = log_comb(universe, query)
+    return sum(
+        exp(log_comb(term, i) + log_comb(universe - term, query - i) - total)
+        for i in range(k, min(term, query) + 1)
+    )
+
+
+def pgf_donor_sex() -> None:
+    """GSE837: is MSigDB's PGF set a PlGF response or a difference between donors?"""
+    matrix, chip, dn, up = fetch("gse837", "u95", "pgf_dn", "pgf_up")
+    symbol = {row[0]: row[1] for row in csv.reader(io.StringIO(chip.decode()), delimiter="\t")}
+    probes: dict[str, list[float]] = {}
+    in_table = False
+    for row in csv.reader(io.StringIO(gzip.decompress(matrix).decode()), delimiter="\t"):
+        if not row:
+            continue
+        if row[0] == "!Sample_title":
+            # "#19 (isolate V rich media control)": the arrays are not in numeric order.
+            column = {int(title.split()[0][1:]): i for i, title in enumerate(row[1:])}
+        elif row[0] == "ID_REF":
+            in_table = True
+        elif row[0].startswith("!series_matrix_table_end"):
+            break
+        elif in_table:
+            probes[row[0]] = [float(value) for value in row[1:]]
+
+    plgf, matched = [20, 22, 24, 26, 28, 30], [19, 21, 23, 25, 27, 29]
+    vegf_controls, untreated = [1, 3, 5, 7, 9, 11, 13, 15, 17], [31, 32, 33]
+    controls = matched + vegf_controls + untreated
+    rps4y1 = probes["41214_at"]
+    for label, arrays in (("PlGF", plgf), ("matched controls", matched), ("all controls", controls)):
+        print(f"  arrays from male donors, {label}: {sum(rps4y1[column[a]] > 500 for a in arrays)}/{len(arrays)}")
+
+    logged = {probe: [log2(max(value, 16)) for value in values] for probe, values in probes.items()}
+
+    def shift(probe: str, treated: list[int], control: list[int]) -> float:
+        values = logged[probe]
+        return mean(values[column[a]] for a in treated) - mean(values[column[a]] for a in control)
+
+    for label, content, sign in (("DN", dn, -1), ("UP", up, 1)):
+        (members,) = (set(entry["geneSymbols"]) for entry in json.loads(content).values())
+        print(f"  {label}: sex-linked members {sorted(members & {'XIST', 'DDX3Y', 'RPS4Y1', 'TMSB4Y', 'USP9Y', 'KDM5D'})}")
+        best: dict[str, str] = {}
+        for probe in logged:
+            gene = symbol.get(probe)
+            if gene in members:
+                pooled = sign * shift(probe, plgf, controls)
+                if gene not in best or pooled > sign * shift(best[gene], plgf, controls):
+                    best[gene] = probe
+        pooled = median(sign * shift(p, plgf, controls) for p in best.values())
+        paired = median(sign * shift(p, plgf, matched) for p in best.values())
+        print(f"  {label}: median log2 change, {len(best)} genes: {pooled:.2f} against all controls, "
+              f"{paired:.2f} against the same donors' controls")
+        for name, control in (("matched controls", matched), ("PlGF and VEGF controls pooled", matched + vegf_controls)):
+            top: list[str] = []
+            for probe in sorted(logged, key=lambda p: -sign * shift(p, plgf, control)):
+                gene = symbol.get(probe)
+                if gene and gene not in top:
+                    top.append(gene)
+                if len(top) == 200:
+                    break
+            print(f"  {label}: top 200 by difference of means with {name}: {len(set(top) & members)} of {len(members)} members")
+
+
+def kidder_common_variants() -> None:
+    """Kidder 2026: how common are the shared variants, and what do the binomial tests compare?"""
+    (archive,) = fetch("kidder")
+    with zipfile.ZipFile(io.BytesIO(archive)) as supplement:
+        sheet = openpyxl.load_workbook(io.BytesIO(supplement.read("TableS4.xlsx")), read_only=True).worksheets[0]
+        rows = list(sheet.iter_rows(values_only=True))
+        table_s11 = openpyxl.load_workbook(io.BytesIO(supplement.read("TableS11.xlsx")), read_only=True).worksheets[0]
+        reported = {row[5] for row in table_s11.iter_rows(min_row=4, values_only=True) if row[0]}
+    variants = [dict(zip(rows[2], row)) for row in rows[3:] if row[0]]
+    frequency = [v["FREQ.GNOMAD"] for v in variants if isinstance(v["FREQ.GNOMAD"], float | int)]
+    print(f"  {len(variants)} variants, {len(frequency)} with a gnomAD allele frequency: "
+          f"min {min(frequency):.2f}, median {median(frequency):.2f}, {sum(f >= 0.3 for f in frequency)} at 0.30 or more")
+
+    for label, freq, p_column in (
+        ("gnomAD", "FREQ.GNOMAD", "UNADJUSTED.PVAL.EXACT.BINOMIAL.TEST.GNOMAD"),
+        ("Epi25", "FREQ.GGE", "UNADJUSTED.PVAL.EXACT.BINOMIAL.TEST.GGE.REF"),
+    ):
+        # Two variants list several alternate alleles ("2,6"), so their allele count is ambiguous.
+        usable = [v for v in variants if isinstance(v[freq], float | int) and isinstance(v["ALTERNATE.ALLELE.COUNTS"], int)]
+        same = sum(
+            abs(binomial_p(v["N.SAMPLES"], 10, v[freq]) - v[p_column]) <= 1e-3 * v[p_column] for v in usable
+        )
+        print(f"  {label}: {same} of {len(usable)} printed p-values equal carriers out of 10 patients against the allele frequency")
+        raw = [binomial_p(v["ALTERNATE.ALLELE.COUNTS"], v["ALLELE.NUMBER"], v[freq]) for v in usable]
+        kept = [v["GENE"] for v, q in zip(usable, benjamini_hochberg(raw)) if q < 0.05]
+        print(f"  {label}: alleles against allele frequency, FDR < 0.05: {kept}")
+        if label == "Epi25":
+            for v, p, q in zip(usable, raw, benjamini_hochberg(raw)):
+                if v["GENE"] in reported:
+                    print(f"    Table S11 {v['GENE']}: {v['ALTERNATE.ALLELE.COUNTS']}/{v['ALLELE.NUMBER']} alleles, "
+                          f"Epi25 {v[freq]:.3f}, gnomAD {v['FREQ.GNOMAD']:.3f}, p {p:.2g}, FDR {q:.2g}")
+
+
+def kin_go_correction() -> None:
+    """Kin 2018: which reported GO terms survive correction, and a background of tested genes?"""
+    go_tables, expression, clusters, obo, gaf = fetch("kin_go", "kin_expression", "kin_clusters", "go", "dicty_gaf")
+    tables = openpyxl.load_workbook(io.BytesIO(go_tables), read_only=True)
+    shown = ("small GTPase mediated", "taxis", "GTP binding", "positive regulation of proteasomal ubiquitin-dependent",
+             "extracellular matrix org", "autophagosome assembly", "pre-autophagosomal structure", "macroautophagy",
+             "cell adhesion", "carbohydrate metabolic process", "lipid binding", "actin cytoskeleton", "macropinocytosis")
+    for sheet in tables.worksheets[1:]:
+        rows = [row for row in sheet.iter_rows(min_row=2, values_only=True) if row[0]]
+        p_values = [float(str(row[5]).replace("<", "")) for row in rows]
+        adjusted = benjamini_hochberg(p_values)
+        print(f"  {sheet.title}: {len(rows)} terms, {sum(p < 0.01 for p in p_values)} at raw p < 0.01, "
+              f"{sum(q < 0.05 for q in adjusted)} at FDR < 0.05")
+        for row, p, q in zip(rows, p_values, adjusted):
+            if p < 0.01 and row[1].startswith(shown):
+                print(f"    {row[0]} {row[1]}: p {p:.2g}, FDR {q:.2g}")
+
+    parents: dict[str, set[str]] = defaultdict(set)
+    for line in obo.decode().split("[Typedef]")[0].splitlines():
+        if line.startswith("id: GO:"):
+            term = line[4:]
+        elif line.startswith("is_a: "):
+            parents[term].add(line[6:16])
+        elif line.startswith("relationship: part_of "):
+            parents[term].add(line[22:32])
+    closure: dict[str, set[str]] = {}
+
+    def ancestors(term: str) -> set[str]:
+        if term not in closure:
+            closure[term] = {term}.union(*(ancestors(parent) for parent in parents[term]))
+        return closure[term]
+
+    annotated: dict[str, set[str]] = defaultdict(set)
+    for line in gzip.decompress(gaf).decode().splitlines():
+        if line.startswith("!"):
+            continue
+        columns = line.split("\t")
+        if columns[8] == "P" and columns[6] != "ND" and "NOT" not in columns[3]:
+            for key in {columns[1], columns[2], *columns[10].split("|")}:
+                annotated[key] |= ancestors(columns[4])
+
+    def genes(content: bytes, sheet: str) -> dict[str, set[str]]:
+        rows = openpyxl.load_workbook(io.BytesIO(content), read_only=True)[sheet].iter_rows(min_row=2, values_only=True)
+        found = {row[0]: annotated.get(row[0]) or annotated.get(row[1]) for row in rows if row[0]}
+        return {gene: terms for gene, terms in found.items() if terms}
+
+    def ids(content: bytes, sheet: str) -> set[str]:
+        rows = openpyxl.load_workbook(io.BytesIO(content), read_only=True)[sheet].iter_rows(min_row=2, values_only=True)
+        return {row[0] for row in rows if row[0]}
+
+    print(f"  {len(ids(expression, 'edgeR_results'))} of {len(ids(expression, 'TPM'))} genes were tested for expression")
+    for prefix, sheet in (("cup", "Cup"), ("st", "Stalk"), ("sp", "Spore"), ("veg", "Vegetative")):
+        carriers = {
+            gene.strip()
+            for aspect in ("BP", "MF", "CC")
+            for row in tables[f"{prefix}_{aspect}"].iter_rows(min_row=2, values_only=True)
+            for gene in str(row[9] or "").split(";")
+            if gene.strip()
+        }
+        print(f"  {sheet}: {len(carriers & ids(clusters, sheet))} of {len(carriers)} carriers in the GO tables are in the deposited list")
+
+    all_genes, tested = genes(expression, "TPM"), genes(expression, "edgeR_results")
+    for sheet, term, label in (
+        ("Cup", "GO:0007264", "small GTPase-mediated signal transduction"),
+        ("Stalk", "GO:0030198", "extracellular matrix organization"),
+        ("Stalk", "GO:0000045", "autophagosome assembly"),
+    ):
+        members = genes(clusters, sheet)
+        for name, background in (("all annotated genes", all_genes), ("genes tested for expression", tested)):
+            query = [gene for gene in members if gene in background]
+            carriers = sum(term in background[gene] for gene in query)
+            total = sum(term in terms for terms in background.values())
+            n_terms = len(set().union(*background.values()))
+            p = fisher_p(carriers, total, len(query), len(background))
+            print(f"  {sheet}, {label}, background {name}: {carriers}/{len(query)} against {total}/{len(background)}, "
+                  f"p {p:.2g}, Bonferroni over {n_terms} terms {min(1, p * n_terms):.2g}")
+
+
+STUDIES = {
+    "PMID:15516835": pgf_donor_sex,
+    "PMID:30348074": kin_go_correction,
+    "PMID:42192833": kidder_common_variants,
+}
+
+if __name__ == "__main__":
+    for study in sys.argv[1:] or STUDIES:
+        print(study)
+        STUDIES[study]()
