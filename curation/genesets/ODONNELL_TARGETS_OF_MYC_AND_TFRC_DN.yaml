@@ -9,7 +9,9 @@ direction: DN
 n_genes: 46
 description: >-
   Human transcripts higher with MYC expression and lower after transferrin receptor knockdown in
-  P493-6 B cells. The DN designation follows the knockdown column of supplementary Table 7B.
+  P493-6 B cells. The DN designation follows the knockdown column of supplementary Table 7B. The
+  human MSigDB release contains 46 distinct symbols. MyGeneSet maps the source probes to 48
+  symbols.
 series: SERIES:ODONNELL_TARGETS_OF_MYC_AND_TFRC
 series_role: higher with MYC and lower with TFRC knockdown
 associations:
@@ -24,31 +26,34 @@ associations:
   recovery_status: annotation_supported
   insight: confirmatory
   curator_note: >-
-    Sixteen lower members are annotated to the mitotic cell cycle. Cyclin, kinase and mitotic
-    regulator transcripts rise in the MYC comparison and fall after receptor depletion. The
-    study observed G1 arrest after knockdown, which can change the proportion of cycling cells.
+    Sixteen lower members have annotations to the mitotic cell cycle or a descendant term,
+    including AURKA, CCNA2, CDC20 and CDK1. Their transcripts rose with MYC and fell after
+    receptor depletion. The G1 accumulation after knockdown could reduce the fraction of cells
+    expressing mitotic genes.
   evidence:
   - reference: PMID:16508012
     reference_title: Activation of transferrin receptor 1 by c-Myc enhances cellular proliferation and tumorigenesis.
     evidence_source: IN_VITRO
     supports: SUPPORT
     explanation: >-
-      Table 7B lists CDC20 probe 202870_s_at at +2.80 with MYC and −3.29 after TFRC knockdown.
-      The paper reports reduced proliferation and G1 arrest after receptor inhibition.
+      Table 7B gives CDC20 probe 202870_s_at a fold change of +2.80 with MYC and −3.29 after
+      TFRC knockdown. Figure 3B reports slower proliferation. Figure 3E reports 79.18% of
+      TFRC1-negative cells and 55.72% of TFRC1-positive cells in G1.
 - term:
     id: GO:0006826
     label: iron ion transport
   aspect: biological_process
   category: supporting_process
-  confidence: medium
+  confidence: low
   specificity: lineage_shared
   seed_source: curator_added
   recovery_status: annotation_supported
   insight: confirmatory
   curator_note: >-
-    TFRC is the sole annotated iron-transport member on this side. Higher receptor RNA with MYC
-    agrees with the authors’ binding evidence at the TFRC locus. Its decrease in the knockdown
-    arm is expected from the experimental design.
+    TFRC is the only lower member annotated to iron ion transport or a descendant term. Its
+    decrease is a positive control for knockdown of the receptor. The MYC comparison and the
+    separate binding experiment support regulation at the TFRC locus. These observations do not
+    measure iron flux.
   evidence:
   - reference: PMID:16508012
     reference_title: Activation of transferrin receptor 1 by c-Myc enhances cellular proliferation and tumorigenesis.
@@ -57,3 +62,27 @@ associations:
     explanation: >-
       Table 7B reports TFRC probe 237215_s_at at +5.62 with MYC and −8.38 after TFRC knockdown.
       Chromatin immunoprecipitation supplied separate evidence of MYC binding to TFRC.
+- term:
+    id: GO:0006633
+    label: fatty acid biosynthetic process
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: lineage_shared
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: >-
+    ACACA and SCD are the two lower members annotated to fatty acid biosynthesis or a descendant
+    term. They encode enzymes involved in malonyl-CoA formation and fatty acid desaturation.
+    Both RNAs rose with MYC and fell after receptor knockdown. The study did not measure fatty
+    acid synthesis in these comparisons.
+  evidence:
+  - reference: PMID:16508012
+    reference_title: Activation of transferrin receptor 1 by c-Myc enhances cellular proliferation and tumorigenesis.
+    evidence_source: IN_VITRO
+    supports: NEUTRAL
+    explanation: >-
+      Supplementary Table 7B gives ACACA (214358_at) fold changes of +6.17 with MYC and −2.22
+      with TFRC knockdown. SCD (211708_s_at) changed by +302.73 and −3.28, respectively. Human
+      GOA supplies the functional assignments.
