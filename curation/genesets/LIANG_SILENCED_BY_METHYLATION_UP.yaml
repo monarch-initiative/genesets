@@ -1,0 +1,194 @@
+gene_set_id: MSIGDB:LIANG_SILENCED_BY_METHYLATION_UP
+gene_set_name: LIANG_SILENCED_BY_METHYLATION_UP
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 33
+description: >-
+  Transcripts with higher expression in human LD419 fibroblasts eight days after decitabine treatment
+  than in untreated LD419 cells. Liang et al. selected expression changes of at least fourfold on microarrays.
+  Duplicate arrays used the same RNA sample. The article text counts 34 induced transcripts. The released
+  33 probes match the 33 higher rows in the archived table.
+series: SERIES:LIANG_SILENCED_BY_METHYLATION
+series_role: higher_in_decitabine_treated_versus_untreated_ld419
+contexts:
+  - term:
+      id: CL:0000057
+      label: fibroblast
+    context_type: cell_type
+    role_note: Liang et al. sampled the nontumorigenic human LD419 fibroblast strain.
+  - term:
+      id: CHEBI:749378
+      label: decitabine
+    context_type: chemical_perturbagen
+    role_note: The source comparison measures RNA eight days after drug treatment.
+associations:
+  - term:
+      id: GO:0045095
+      label: keratin filament
+    aspect: cellular_component
+    category: core_component
+    confidence: high
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      KRT7, KRT8, KRT17 and KRT19 show a coherent keratin transcript response. The authors drew attention
+      to cytokeratins because their induction was unusual in these fibroblasts. The experiment measured
+      RNA abundance and did not establish a change of cell identity.
+    evidence:
+      - reference: PMID:11861364
+        reference_title: Analysis of gene induction in human fibroblasts and bladder cancer cells exposed
+          to the methylation inhibitor 5-aza-2'-deoxycytidine.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          Table 1 lists eight-day mean fold increases for KRT7 (11.9), KRT8 (29), KRT17 (19), KRT19 (7.1).
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 3.362542e-05
+      p_adjust: 0.7055957
+      overlap: 4
+      query_size: 31
+      target_size: 116
+      overlap_genes: [KRT17, KRT19, KRT7, KRT8]
+  - term:
+      id: GO:0031012
+      label: extracellular matrix
+    aspect: cellular_component
+    category: marker_driven_plausible
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      Seven annotated members include the matrix constituents LAMC2 and MFAP5, the protease MMP3 and the
+      inhibitor TIMP3. Their higher RNA identifies a matrix-associated part of the response. Matrix deposition
+      and net protease activity were not measured.
+    evidence:
+      - reference: PMID:11861364
+        reference_title: Analysis of gene induction in human fibroblasts and bladder cancer cells exposed
+          to the methylation inhibitor 5-aza-2'-deoxycytidine.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          Table 1 lists eight-day mean fold increases for LAMC2 (6.5), MFAP5 (11.5), MMP3 (9.6), TIMP3
+          (4.8).
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 2.582843e-05
+      p_adjust: 0.5419837
+      overlap: 7
+      query_size: 31
+      target_size: 570
+      overlap_genes: [ANXA8, CHI3L1, LAMC2, MFAP5, MMP3, SRGN, TIMP3]
+published_analyses:
+  - reference: PMID:11861364
+    reference_title: Analysis of gene induction in human fibroblasts and bladder cancer cells exposed
+      to the methylation inhibitor 5-aza-2'-deoxycytidine.
+    analysis_role: original
+    method: Functional grouping of the signed LD419 microarray rows in Table 1, eight days after treatment.
+    membership_size: 33
+    membership_note: The article text counts 34 induced transcripts. The released 33 probes match the
+      33 higher rows in the archived table.
+    data_url: https://web.archive.org/web/20210921113102id_/https://cancerres.aacrjournals.org/content/62/4/961.figures-only#table-1
+    summary: The authors described induction of cytokeratin transcripts in fibroblasts.
+    reported_terms:
+      - reported_label: Cytokeratin
+        authors_stance: reported
+      - reported_label: Genes inducible by interferon
+        authors_stance: reported
+  - reference: PMID:25415051
+    reference_title: RUNX1, a transcription factor mutated in breast cancer, controls the fate of ER-positive
+      mammary luminal cells.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: Runx1-null versus wild-type mouse mammary luminal cells.
+    annotation_source: MSigDB C2 CGP v3.1
+    membership_size: 23
+    membership_note: 23 genes were tested after mapping to the expression data.
+    data_url: https://cdn.elifesciences.org/articles/03881/elife-03881-fig4-data1-v2.xlsx
+    correction: GSEA FDR
+    significance_threshold: 0.25
+    summary: Figure 4 source data 1 lists this set on the wild-type side (NES -1.05057). It missed the
+      declared FDR cutoff.
+    reported_terms:
+      - reported_label: LIANG_SILENCED_BY_METHYLATION_UP
+        authors_stance: reported
+        p_value: 0.38917089
+        p_adjust: 0.7348389
+        significant: false
+  - reference: PMID:26473164
+    reference_title: Pigment Epithelium-Derived Factor (PEDF) Inhibits Wnt/β-catenin Signaling in the
+      Liver
+    analysis_role: reanalysis
+    tool: GSEA
+    method: PEDF-knockout versus wild-type mouse liver expression.
+    annotation_source: MSigDB chemical and genetic perturbations
+    correction: GSEA FDR
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4604042/
+    summary: Supplementary Table 3 lists the UP signature among sets enriched in knockout liver (NES 2.045).
+    reported_terms:
+      - reported_label: LIANG_SILENCED_BY_METHYLATION_UP
+        authors_stance: reported
+        p_adjust: 0.002
+        significant: true
+  - reference: PMID:40332083
+    reference_title: Transcriptomic Profile of Human Osteoblast-like Cells Grown on Trabecular Titanium
+    analysis_role: reanalysis
+    tool: GSEA 4.2.1
+    method: Weighted GSEA with Signal2Noise ranking and 1,000 permutations. Compared human osteoblast-like
+      cells grown within a titanium scaffold with cells grown outside a filled scaffold.
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12026869/#ijms-26-03598-f005
+    correction: Benjamini-Hochberg as reported
+    significance_threshold: 0.25
+    summary: Figure 5A reports negative enrichment within the scaffold. Figure 5C shows KRT17, TIMP3,
+      ANXA3, KRT7, H19 and KRT8. Supplementary Figure S3 shows the subsequent Reactome pathway analysis.
+    reported_terms:
+      - reported_label: LIANG_SILENCED_BY_METHYLATION_UP
+        authors_stance: reported
+        significant: true
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 30
+    membership_note: The worksheet reports 30 tested genes for this 33-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Up, tests the higher direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: LIANG_SILENCED_BY_METHYLATION_UP
+        authors_stance: reported
+        p_value: 0.34615
+        p_adjust: 0.65811
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 30
+    membership_note: The worksheet reports 30 tested genes for this 33-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Dn, tests the lower direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: LIANG_SILENCED_BY_METHYLATION_UP
+        authors_stance: reported
+        p_value: 0.65386
+        p_adjust: 1
