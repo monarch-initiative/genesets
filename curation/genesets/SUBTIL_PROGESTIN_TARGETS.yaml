@@ -26,59 +26,6 @@ contexts:
   role_note: Promegestone (R5020), a synthetic progesterone-receptor agonist.
 associations:
 - term:
-    id: GO:0032570
-    label: response to progesterone
-  aspect: biological_process
-  category: core_process
-  confidence: medium
-  specificity: lineage_shared
-  seed_source: curator_added
-  recovery_status: annotation_gap
-  insight: confirmatory
-  curator_note: None of the 36 GOA-mapped members carries this term. The stimulus was a synthetic progestin.
-    The induced transcripts DUSP1 and IL6ST link the panel to a progesterone-like response. Annotations
-    to this exact term are absent despite the hormone-response measurements.
-  evidence:
-  - reference: PMID:18378698
-    reference_title: Progesterone induction of the 11beta-hydroxysteroid dehydrogenase type 2 promoter
-      in breast cancer cells involves coordinated recruitment of STAT5A and progesterone receptor to
-      a distal enhancer and polymerase tracking.
-    supports: SUPPORT
-    evidence_source: IN_VITRO
-    explanation: The results accompanying Figure 6 identify DUSP1 and IL6ST among the hormone-induced
-      genes in the progestin expression experiment.
-  - reference: url:https://www.gsea-msigdb.org/gsea/msigdb/human/geneset/SUBTIL_PROGESTIN_TARGETS.html
-    reference_title: SUBTIL_PROGESTIN_TARGETS source membership
-    supports: NEUTRAL
-    evidence_source: COMPUTATIONAL
-    explanation: The released Table 1S subset includes DUSP1 (NM_004417), IL6ST (NM_002184).
-  - reference: url:https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE9286
-    reference_title: GSE9286 six-hour T47D-MTVL progestin and vehicle expression measurements
-    supports: SUPPORT
-    evidence_source: IN_VITRO
-    explanation: GSM235073 and GSM235074 versus GSM235065 and GSM235071 give mean log2 differences of
-      +1.88 for DUSP1 and +2.10 for IL6ST. The same no-inhibitor comparison gives -1.74 for AR. These
-      are descriptive contrasts.
-- term:
-    id: GO:0048545
-    label: response to steroid hormone
-  aspect: biological_process
-  category: supporting_process
-  confidence: medium
-  specificity: broadly_expressed
-  seed_source: curator_added
-  recovery_status: annotation_supported
-  insight: confirmatory
-  curator_note: 4 of the 36 GOA-mapped members carry this term (AR, CCND1, DUSP1, JUN). Steroid-responsive
-    transcripts include the phosphatase DUSP1 and the transcription factor JUN, which provides a broader
-    annotation for this hormone-response panel.
-  evidence:
-  - reference: url:https://www.gsea-msigdb.org/gsea/msigdb/human/geneset/SUBTIL_PROGESTIN_TARGETS.html
-    reference_title: SUBTIL_PROGESTIN_TARGETS source membership
-    supports: NEUTRAL
-    evidence_source: COMPUTATIONAL
-    explanation: The released Table 1S subset includes DUSP1 (NM_004417), JUN (NM_002228), CCND1 (NM_053056).
-- term:
     id: GO:0051726
     label: regulation of cell cycle
   aspect: biological_process
@@ -100,6 +47,28 @@ associations:
     explanation: The released Table 1S subset includes CCND1 (NM_053056), CDKN1C (NM_000076), GADD45A
       (NM_001924).
 - term:
+    id: GO:0007173
+    label: epidermal growth factor receptor signaling pathway
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: enrichment_recovered
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: 'Five of 36 mapped genes carry this term: BCAR1, EGF, GRB2, SOS1 and TGFA. Both ligand
+    transcripts (EGF and TGFA) and the intracellular adaptor GRB2 and exchange factor SOS1 rise after
+    progestin exposure. This supports a transcriptional change across multiple components of growth factor
+    signaling. Receptor activation was not measured in this RNA comparison.'
+  evidence:
+  - reference: url:https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE9286
+    reference_title: GSE9286 six-hour T47D-MTVL progestin and vehicle expression measurements
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    explanation: The six-hour R5020 versus vehicle mean log2 differences in the deposited matrix are
+      BCAR1 +1.48, EGF +0.84, GRB2 +1.06, SOS1 +1.18, TGFA +0.81. Two samples per arm were compared without
+      AG490.
+- term:
     id: GO:0000165
     label: MAPK cascade
   aspect: biological_process
@@ -109,12 +78,65 @@ associations:
   seed_source: curator_added
   recovery_status: annotation_supported
   insight: confirmatory
-  curator_note: 4 of the 36 GOA-mapped members carry this term (EGF, JUN, MAP3K3, MAP4K5). MAP3K3 and
-    MAP4K5 link the released transcripts to MAP kinase signaling. RNA abundance alone cannot establish
-    kinase activation.
+  curator_note: EGF, JUN, MAP3K3 and MAP4K5 are the four carriers among 36 mapped members. MAP3K3 and
+    MAP4K5 are the two kinase carriers. Changes in their transcripts do not establish the phosphorylation
+    state of the cascade.
   evidence:
   - reference: url:https://www.gsea-msigdb.org/gsea/msigdb/human/geneset/SUBTIL_PROGESTIN_TARGETS.html
     reference_title: SUBTIL_PROGESTIN_TARGETS source membership
     supports: NEUTRAL
     evidence_source: COMPUTATIONAL
     explanation: The released Table 1S subset includes MAP3K3 (NM_002401), MAP4K5 (NM_006575), JUN (NM_002228).
+- term:
+    id: GO:0032570
+    label: response to progesterone
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  specificity: lineage_shared
+  seed_source: curator_added
+  recovery_status: annotation_gap
+  insight: confirmatory
+  curator_note: None of the 36 mapped genes carries this exact term. The GEO comparison records DUSP1
+    and IL6ST induction by the progesterone-receptor agonist R5020 in T47D-MTVL cells. These measured
+    responses support a progestin-response interpretation for specific members. The experiment used a
+    synthetic agonist, which limits inference to progesterone itself.
+  evidence:
+  - reference: PMID:18378698
+    reference_title: Progesterone induction of the 11beta-hydroxysteroid dehydrogenase type 2 promoter
+      in breast cancer cells involves coordinated recruitment of STAT5A and progesterone receptor to
+      a distal enhancer and polymerase tracking.
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    explanation: The source study examined progestin-regulated transcription in human breast cancer cells.
+      GSE9286 supplies the quantitative evidence for the released transcripts.
+  - reference: url:https://www.gsea-msigdb.org/gsea/msigdb/human/geneset/SUBTIL_PROGESTIN_TARGETS.html
+    reference_title: SUBTIL_PROGESTIN_TARGETS source membership
+    supports: NEUTRAL
+    evidence_source: COMPUTATIONAL
+    explanation: The released Table 1S subset includes DUSP1 (NM_004417), IL6ST (NM_002184).
+  - reference: url:https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE9286
+    reference_title: GSE9286 six-hour T47D-MTVL progestin and vehicle expression measurements
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    explanation: GSM235073 and GSM235074 versus GSM235065 and GSM235071 give mean log2 differences of
+      +1.88 for DUSP1 and +2.10 for IL6ST. The same no-inhibitor comparison gives -1.74 for AR. These
+      are descriptive contrasts.
+- term:
+    id: GO:0048545
+    label: response to steroid hormone
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: AR, CCND1, DUSP1 and JUN are the four carriers among 36 mapped members. Their steroid-response
+    annotations provide context for the R5020 exposure. The set includes both induced and repressed transcripts.
+  evidence:
+  - reference: url:https://www.gsea-msigdb.org/gsea/msigdb/human/geneset/SUBTIL_PROGESTIN_TARGETS.html
+    reference_title: SUBTIL_PROGESTIN_TARGETS source membership
+    supports: NEUTRAL
+    evidence_source: COMPUTATIONAL
+    explanation: The released Table 1S subset includes DUSP1 (NM_004417), JUN (NM_002228), CCND1 (NM_053056).
