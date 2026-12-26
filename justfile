@@ -62,7 +62,7 @@ curate-validate-references-offline *files:
       exit 1
     fi
 
-# Offline gates (schema, ranking, noise labels, warnings) on the interpretation YAMLs changed since base; what CI runs.
+# Offline gates (schema, ranking, published analyses, noise labels, warnings) on the interpretation YAMLs changed since base; what CI runs.
 curate-validate-changed base="origin/main":
     #!/usr/bin/env bash
     set -euo pipefail

@@ -174,7 +174,12 @@ If the defining paper, or a later paper, ran enrichment on the set, record
 each run under `published_analyses`, one entry per paper and setting: tool,
 annotation source and date, membership size and how it differs from yours,
 correction, threshold, number significant, and the terms the argument rests
-on (`reported_terms`, with `authors_stance`). Copy `reported_id` and
+on (`reported_terms`, with `authors_stance`). Always set `correction_status`
+(`corrected` / `uncorrected` / `not_stated`) and `flaws`, from the paper's
+methods and result tables: check the correction, the background, the input
+list, pooled directions, loci or gene clusters, and terms resting on one to
+three genes. Use `none_identified` when you checked and found nothing; leave
+either field out only when you could not read the paper. Copy `reported_id` and
 `reported_label` as printed; map each to a current, OLS-verified, non-obsolete
 GO `term`, or leave the mapping out. Fetch deposited result tables when
 available (`data_url`) and take stats from them rather than from prose. This

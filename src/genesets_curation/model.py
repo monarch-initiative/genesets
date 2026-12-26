@@ -123,7 +123,9 @@ class PublishedAnalysis:
     membership_size: int | None = None
     membership_note: str | None = None
     correction: str | None = None
+    correction_status: str | None = None
     significance_threshold: float | None = None
+    flaws: list[str] = field(default_factory=list)
     n_significant: int | None = None
     significant_unit: str | None = None
     data_url: str | None = None

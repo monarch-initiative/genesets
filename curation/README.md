@@ -290,7 +290,8 @@ defining paper's own run (`analysis_role: original`) and later reanalyses by
 others (`reanalysis`). Each entry gives the reference, tool, method,
 `annotation_source` and `annotation_date`, the `membership_size` it ran on
 with a `membership_note` relating it to this entry's membership, the
-`correction` and `significance_threshold`, `n_significant` with its
+`correction`, `correction_status` and `significance_threshold`, the `flaws` in
+how it was run, `n_significant` with its
 `significant_unit` (GO terms, or PANTHER's groups of related terms), a
 `data_url` for deposited inputs or results, a `summary`, and an optional
 verbatim `snippet`, which the reference validator checks like an evidence
@@ -307,6 +308,47 @@ older GO releases cite ids that have since been renamed or retired, so
 id+label gate and the ontology-drift gate (and is rewritten by
 `just curate-migrate` like any other term; the `reported_*` lines are never
 touched). Leave `term` out when nothing current fits.
+
+**Correction status.** `correction` is free text. `correction_status` codes
+what the paper's significance calls rest on:
+
+| `correction_status` | meaning |
+|---|---|
+| `corrected` | adjusted p-values, FDR or q-values |
+| `uncorrected` | raw p-values, even if adjusted values are printed beside them |
+| `not_stated` | the curator checked, and the paper does not say |
+| (absent) | not curated yet; never read it as "no correction" |
+
+`significance_threshold` is on the same scale: an adjusted cutoff when
+`corrected`, a raw p-value cutoff when `uncorrected`.
+
+**Flaws.** `flaws` lists problems with how the authors ran the analysis. Code
+one only when the methods or the result tables show it:
+
+| `flaws` value | meaning |
+|---|---|
+| `no_multiple_testing_correction` | significance called on raw p-values; always paired with `correction_status: uncorrected` |
+| `inappropriate_background` | the universe includes genes that could not have been selected, e.g. the whole genome for a detected proteome |
+| `background_not_reported` | the paper does not say what the universe was |
+| `no_length_or_bias_correction` | the list visibly favors long or highly expressed genes and the test ignores it; RNA-seq input alone is not enough |
+| `input_differs_from_published_list` | the analysis ran on a different list from the one the paper presents |
+| `direction_pooled` | genes changing in opposite directions tested as one list |
+| `locus_or_cluster_not_collapsed` | genes from one locus or gene cluster counted as independent hits |
+| `terms_driven_by_few_genes` | highlighted terms rest on one to three genes |
+| `selection_filter_drives_result` | the filter that built the list favors a gene class whatever the biology |
+| `circular_selection` | the list was chosen using the annotations it is tested against |
+| `outdated_annotations` | the annotation release was already years old |
+| `direct_annotations_only` | annotations not propagated to parent terms |
+| `redundant_terms_counted_separately` | overlapping terms presented as separate findings |
+| `tool_or_settings_not_reported` | the tool, library or settings are missing |
+| `none_identified` | checked against this list, nothing found; never combined with another value |
+
+A flaw describes the analysis. Why one enriched term is noise for the set is
+that association's `artifact_cause`; an analysis with a poor background can
+still report terms that are real. Problems with the study or the gene list
+itself (no control group, a list cut at nominal p) go in the `description`.
+`LIT_KIDDER_2026_REFRACTORY_GGE_SHARED_VARIANTS` is the worked example: one run
+with no stated correction and one called on raw p-values.
 
 Keep one entry per paper and setting: the same list analysed with all GO
 annotations and with PAN-GO alone is two entries. Record membership

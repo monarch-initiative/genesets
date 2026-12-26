@@ -176,12 +176,32 @@ classes:
       correction:
         description: >-
           Multiple-testing or bias correction applied, e.g. "Benjamini-Hochberg
-          FDR", "multifunctionality-corrected FDR (Ballouz et al. 2017)".
+          FDR", "multifunctionality-corrected FDR (Ballouz et al. 2017)". Free
+          text; `correction_status` is the coded field.
+      correction_status:
+        range: CorrectionStatusEnum
+        description: >-
+          Whether the paper's significance calls rest on values corrected for
+          multiple testing. Leave it out when the paper has not been checked;
+          an absent value means not curated, never "no correction".
       significance_threshold:
         range: float
         minimum_value: 0.0
         maximum_value: 1.0
-        description: The adjusted p-value or FDR cut-off the paper used.
+        description: >-
+          The p-value, adjusted p-value or FDR cut-off the paper used. Read it
+          with `correction_status`: an adjusted cut-off when `corrected`, a raw
+          p-value cut-off when `uncorrected`. Entries without a
+          `correction_status` give the adjusted cut-off.
+      flaws:
+        range: AnalysisFlawEnum
+        multivalued: true
+        description: >-
+          Problems with how the authors ran the analysis, coded from the
+          paper's methods and result tables. Leave it out when the analysis has
+          not been checked; use `none_identified` when it has and nothing was
+          found. Why one enriched term is noise for this set is the
+          association's `artifact_cause`, not a flaw here.
       n_significant:
         range: integer
         minimum_value: 0
@@ -554,6 +574,93 @@ enums:
         description: The analysis in the paper that defined the gene list.
       reanalysis:
         description: A later analysis of the same (or a close variant) list by others.
+
+  CorrectionStatusEnum:
+    description: >-
+      What a paper's significance calls rest on. No value on an analysis means
+      the curator has not checked.
+    permissible_values:
+      corrected:
+        description: >-
+          Adjusted p-values, FDR or q-values, by any method. Includes papers
+          that also require a raw p-value cut-off.
+      uncorrected:
+        description: >-
+          Raw p-values. Includes papers that print adjusted values but call
+          significance on the raw ones.
+      not_stated:
+        description: The curator checked, and the paper does not say.
+
+  AnalysisFlawEnum:
+    description: >-
+      Problems with how a paper ran an enrichment analysis. Each value
+      describes what the authors did or left out, and needs support in the
+      paper or its result tables. Flaws of the study itself (no control group,
+      a gene list cut at a nominal p-value) are not listed here. Wijesooriya et
+      al. 2022 (PMID:35263338) survey how common the main ones are.
+    permissible_values:
+      no_multiple_testing_correction:
+        description: >-
+          Terms were called significant on raw p-values. Always paired with
+          `correction_status: uncorrected`.
+      inappropriate_background:
+        description: >-
+          The universe includes genes that could not have been selected, e.g.
+          the whole genome for a detected proteome, a targeted panel or genes
+          expressed in one tissue (Timmons et al. 2015, PMID:26346307). For a
+          ranked analysis, the ranking includes genes with no usable
+          measurement.
+      background_not_reported:
+        description: The paper does not say what the universe was.
+      no_length_or_bias_correction:
+        description: >-
+          The list favors long or highly expressed genes and the test ignores
+          it (Young et al. 2010, PMID:20132535). Needs evidence that the bias
+          is in this list, such as the authors' own length-corrected run or a
+          list dominated by very long genes; RNA-seq input alone is not enough.
+      input_differs_from_published_list:
+        description: >-
+          The analysis ran on a different list from the one the paper presents
+          as its result. Symbol updates and unmapped identifiers do not count.
+      direction_pooled:
+        description: >-
+          Genes changing in opposite directions were tested as one list (Hong
+          et al. 2014, PMID:24352673).
+      locus_or_cluster_not_collapsed:
+        description: >-
+          Several neighboring or paralogous genes from one locus or gene
+          cluster were counted as independent hits, and a reported term rests
+          on them.
+      terms_driven_by_few_genes:
+        description: Terms the paper highlights rest on one to three genes of the list.
+      selection_filter_drives_result:
+        description: >-
+          The filter that built the list favors a gene class whatever the
+          biology, and the reported terms follow from it, e.g. a common-variant
+          filter that enriches olfactory receptors.
+      circular_selection:
+        description: The list was chosen using the annotations it was then tested against.
+      outdated_annotations:
+        description: >-
+          The annotation release was already years old when the analysis was
+          run or published (Wadi et al. 2016, PMID:27575621).
+      direct_annotations_only:
+        description: >-
+          Annotations were not propagated to parent terms, so general terms
+          were tested on their direct annotations alone, e.g. DAVID's
+          GOTERM_BP_DIRECT.
+      redundant_terms_counted_separately:
+        description: >-
+          Overlapping parent and child terms, or terms with nearly the same
+          genes, are presented as separate findings.
+      tool_or_settings_not_reported:
+        description: >-
+          The tool, gene set library or settings needed to repeat the analysis
+          are not given. A missing universe is `background_not_reported`.
+      none_identified:
+        description: >-
+          The curator checked the analysis against this list and found none.
+          Never combined with another value.
 
   AuthorsStanceEnum:
     description: How a paper treated a term its enrichment analysis returned.

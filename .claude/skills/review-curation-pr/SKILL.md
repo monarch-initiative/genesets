@@ -82,6 +82,12 @@ Also check:
     (not a bot-check or landing page). The `references` CI check enforces the
     file's presence. Check that the cache files are for the cited papers, but do
     not read the cache diff line by line; it is fetched text, not curation.
+13. **Published analyses coded** (🟡). Each `published_analyses` entry the diff
+    adds has a `correction_status` and `flaws` (`none_identified` if checked and
+    clean), and its `summary`, `method` or notes, or the set's `description`,
+    say what supports each flaw. A blank `correction` is not evidence of
+    `uncorrected`. Do not ask for the fields on older entries the diff leaves
+    alone.
 
 ## Scope of the review
 

@@ -2,8 +2,11 @@ from collections import Counter
 from pathlib import Path
 
 import pytest
+import yaml
 
 from genesets_curation import model, validate
+
+SCHEMA = Path(__file__).resolve().parents[1] / "curation" / "schema" / "genesets_interpretation.yaml"
 
 
 def test_drift_scan_covers_contexts_and_associations_but_not_taxon(tmp_path):
@@ -109,6 +112,57 @@ def test_noise_label_errors_artifact_cause_only_on_noise():
     )
     errors = validate.noise_label_errors(interp)
     assert len(errors) == 1 and errors[0].startswith("GO:0001764")
+
+
+def _with_analysis(correction_status=None, flaws=()):
+    return model.GeneSetInterpretation(
+        gene_set_id="LIT:X",
+        gene_set_name="X",
+        published_analyses=[
+            model.PublishedAnalysis(
+                reference="PMID:1",
+                analysis_role="original",
+                correction_status=correction_status,
+                flaws=list(flaws),
+            )
+        ],
+    )
+
+
+@pytest.mark.parametrize(
+    "correction_status, flaws",
+    [
+        (None, []),
+        ("corrected", ["none_identified"]),
+        ("not_stated", ["background_not_reported", "direction_pooled"]),
+        ("uncorrected", ["no_multiple_testing_correction"]),
+    ],
+)
+def test_published_analysis_errors_accepts_consistent_coding(correction_status, flaws):
+    assert validate.published_analysis_errors(_with_analysis(correction_status, flaws)) == []
+
+
+@pytest.mark.parametrize(
+    "correction_status, flaws, message",
+    [
+        ("uncorrected", [], "flaws needs no_multiple_testing_correction"),
+        ("uncorrected", ["none_identified"], "flaws needs no_multiple_testing_correction"),
+        ("corrected", ["no_multiple_testing_correction"], "needs correction_status: uncorrected"),
+        (None, ["no_multiple_testing_correction"], "needs correction_status: uncorrected"),
+        ("corrected", ["none_identified", "direction_pooled"], "can't be combined"),
+        ("corrected", ["direction_pooled", "direction_pooled"], "repeated flaws: direction_pooled"),
+    ],
+)
+def test_published_analysis_errors_rejects_contradictions(correction_status, flaws, message):
+    (error,) = validate.published_analysis_errors(_with_analysis(correction_status, flaws))
+    assert message in error and "PMID:1" in error
+
+
+def test_flaw_values_named_in_the_validator_are_in_the_schema():
+    schema = yaml.safe_load(SCHEMA.read_text())
+    flaws = schema["enums"]["AnalysisFlawEnum"]["permissible_values"]
+    assert {validate.UNCORRECTED_FLAW, "none_identified"} <= set(flaws)
+    assert "uncorrected" in schema["enums"]["CorrectionStatusEnum"]["permissible_values"]
 
 
 def test_noise_label_errors_adjudicated_set_needs_every_category():

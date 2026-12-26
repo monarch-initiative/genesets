@@ -190,13 +190,21 @@ published_analyses:
   analysis_role: original
   tool: DAVID v6.8
   method: Modified Fisher exact test (EASE) on GOTERM_BP_DIRECT, KEGG and UniProt tissue, against the whole mouse genome
-  annotation_source: DAVID 6.8 knowledgebase (GO direct annotations)
+  annotation_source: >-
+    DAVID 6.8 knowledgebase (GO direct annotations), the version before the
+    DAVID 2021 update (PMID:35325185)
   membership_size: 717
   membership_note: >-
     DAVID mapped 717 of the authors' 923 up-regulated genes for GO
     biological process; this file has 921 symbols from the same table.
   correction: Benjamini-Hochberg
+  correction_status: corrected
   significance_threshold: 0.05
+  flaws:
+    - inappropriate_background
+    - no_length_or_bias_correction
+    - outdated_annotations
+    - direct_annotations_only
   n_significant: 13
   significant_unit: GO biological process terms in Dataset EV8b
   data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13503937/
@@ -274,10 +282,14 @@ published_analyses:
   annotation_source: GOseq and GOglm default GO annotations
   membership_size: 923
   membership_note: The authors' up-regulated list; exact input not given.
+  correction_status: not_stated
+  flaws:
+    - background_not_reported
   n_significant: 0
   significant_unit: GO terms from the standard analysis that remained
   data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13503937/
   summary: >-
     The authors state that length-adjusted analyses eliminated the
-    enrichments seen with DAVID. Tables for this analysis are not given.
+    enrichments seen with DAVID. Tables for this analysis are not given, and
+    neither are its background and multiple-testing correction.
   snippet: To correct for gene length bias in GO enrichment analysis
