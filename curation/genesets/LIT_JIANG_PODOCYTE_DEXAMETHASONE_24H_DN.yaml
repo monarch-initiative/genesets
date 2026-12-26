@@ -1,0 +1,93 @@
+gene_set_id: LIT:JIANG_PODOCYTE_DEXAMETHASONE_24H_DN
+gene_set_name: JIANG_PODOCYTE_DEXAMETHASONE_24H_DN
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 1032
+series: SERIES:JIANG_PODOCYTE_DEXAMETHASONE_24H
+series_role: lower expression after dexamethasone, including inflammatory mediators
+description: Jiang et al. compared dexamethasone with vehicle in differentiated human podocytes. Supplementary
+  Table 1 contains 2,276 genes passing edgeR FDR <0.05 across three paired cell lines. The sign of
+  the pooled logFC gives 1,203 positive and 1,073 negative rows; the three line-specific logFC columns
+  describe variation between lines. Of 1,073 qualifying rows for this arm, 39 lacked an unambiguous
+  approved HGNC mapping and 2 redundant mappings were collapsed.
+contexts:
+- term:
+    id: CL:0000653
+    label: podocyte
+  context_type: cell_type
+  role_note: Three conditionally immortalized human podocyte lines from independent healthy donors
+    were differentiated before treatment. The analysis pairs each line with its own vehicle control.
+- term:
+    id: CHEBI:41879
+    label: dexamethasone
+  context_type: chemical_perturbagen
+  role_note: Differentiated cultures received 0.1 µM dexamethasone for 24 hours. The comparator received
+    PBS vehicle.
+associations:
+- term:
+    id: GO:0006954
+    label: inflammatory response
+  aspect: biological_process
+  category: core_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: Lower CCL2, IL6, NFKB1 and IRAK2 support repression of an inflammatory transcriptional
+    program in cultured podocytes.
+  evidence:
+  - reference: PMID:27774996
+    reference_title: RNA sequencing analysis of human podocytes reveals glucocorticoid regulated gene
+      networks targeting non-immune pathways.
+    evidence_source: IN_VITRO
+    supports: SUPPORT
+    explanation: The authors identify negative signed changes in multiple pro-inflammatory cytokines
+      in the repressed clusters. Supplementary Table 1 gives the per-gene contrast.
+- term:
+    id: GO:0019221
+    label: cytokine-mediated signaling pathway
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: CXCL12, IL11, IL23A and TNF support the cytokine-signaling component. The readout
+    measures RNA and does not establish cytokine secretion.
+- term:
+    id: GO:0007254
+    label: JNK cascade
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: MAP3K12, MAPK10 and JUN support a JNK-associated transcriptional component. The sign
+    gives no direct measure of kinase activity.
+published_analyses:
+- reference: PMID:27774996
+  reference_title: RNA sequencing analysis of human podocytes reveals glucocorticoid regulated gene
+    networks targeting non-immune pathways.
+  analysis_role: original
+  tool: dEnricher (dnet)
+  annotation_source: Gene Ontology
+  membership_note: The seven expression clusters in Figure 2 were analyzed separately. The Results
+    highlight terms across clusters 1–4, which partition the repressed genes.
+  reported_terms:
+  - reported_label: JNK cascade
+    authors_stance: highlighted
+    term:
+      id: GO:0007254
+      label: JNK cascade
+  - reported_label: inflammatory responses
+    authors_stance: highlighted
+    term:
+      id: GO:0006954
+      label: inflammatory response
