@@ -1,0 +1,98 @@
+gene_set_id: MSIGDB:DORMOY_ELAVL1_TARGETS
+gene_set_name: DORMOY_ELAVL1_TARGETS
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 18
+description: >-
+  Figure 3A supplies 18 human genes with lower RNA levels in HeLa cervical carcinoma cells after ELAVL1 knockdown.
+  The authors investigated how the RNA-binding protein HuR maintains beta-actin mRNA and the actin cytoskeleton.
+contexts:
+  - term:
+      id: CL:0001064
+      label: malignant cell
+    context_type: cell_type
+    role_note: The RNA interference experiment used the human cervical carcinoma line HeLa.
+  - term:
+      id: PR:000007016
+      label: ELAV-like protein 1
+    context_type: genetic_perturbation
+    role_note: RNA interference depleted HuR, the ELAVL1 protein.
+associations:
+  - term:
+      id: GO:0048255
+      label: mRNA stabilization
+    aspect: biological_process
+    category: core_process
+    confidence: medium
+    seed_source: curator_added
+    recovery_status: annotation_gap
+    insight: mechanistic
+    curator_note: >-
+      ACTB is present as the stabilized RNA substrate. The paper directly tested its dependence on HuR. The
+      benchmark assigns no member the activity of stabilizing mRNA, so recovery of this mechanism from gene-product
+      annotations misses the substrate relationship.
+    evidence:
+      - reference: PMID:17548472
+        reference_title: The RNA-binding protein HuR promotes cell migration and cell invasion by stabilizing
+          the beta-actin mRNA in a U-rich-element-dependent manner.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        snippet: HuR stabilizes the beta-actin mRNA by associating with a uridine-rich element
+        explanation: >-
+          The binding and stability experiments establish how HuR regulates ACTB mRNA.
+  - term:
+      id: GO:0030036
+      label: actin cytoskeleton organization
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      ACTB is the only annotated carrier. The independent observation of impaired stress fiber organization
+      after HuR depletion gives biological support despite an adjusted P of 1.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.3890757
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 18
+      target_size: 524
+      overlap_genes: [ACTB]
+    evidence:
+      - reference: PMID:17548472
+        reference_title: The RNA-binding protein HuR promotes cell migration and cell invasion by stabilizing
+          the beta-actin mRNA in a U-rich-element-dependent manner.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        snippet: these defects correlate with a loss of the actin stress fiber network
+        explanation: >-
+          The source relates HuR depletion to disruption of the stress fiber network.
+  - term:
+      id: GO:0000082
+      label: G1/S transition of mitotic cell cycle
+    aspect: biological_process
+    category: supporting_process
+    confidence: high
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      CCNA2 and CCND3 occur with CDK2, CDKN3 and the replication-initiation kinase CDC7. The lower expression
+      of regulators at the G1/S transition defines a cell-cycle component. The expression data do not establish
+      arrest at that boundary.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 4.35562e-09
+      p_adjust: 9.139832e-05
+      overlap: 5
+      query_size: 18
+      target_size: 70
+      overlap_genes: [CCNA2, CCND3, CDC7, CDK2, CDKN3]
