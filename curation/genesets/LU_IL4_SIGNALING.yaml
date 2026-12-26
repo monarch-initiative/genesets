@@ -10,7 +10,8 @@ n_genes: 91
 description: >-
   MSigDB assigns Supplementary Table 1 to genes induced in peripheral B lymphocytes after four hours of IL-4
   exposure. Lu et al. also compared IL-4 signaling between lymphoma subtypes. The released signature describes
-  the normal B-cell stimulation arm.
+  the normal B-cell stimulation arm. The 97 source identifiers on the MSigDB card map to 91 distinct human
+  symbols, matching the release GMT.
 contexts:
   - term:
       id: CL:0000236
@@ -28,13 +29,14 @@ associations:
       label: cellular response to interleukin-4
     aspect: biological_process
     category: core_process
-    confidence: high
+    confidence: medium
     seed_source: curator_added
     recovery_status: annotation_supported
     insight: confirmatory
     curator_note: >-
-      IL4R and XBP1 carry the cellular response term. The adjusted P is 1. High confidence comes from the explicit
-      four-hour IL-4 stimulation of peripheral B cells and induction of the released transcripts in that comparison.
+      IL4R encodes the receptor for the applied cytokine. XBP1 is the other annotated carrier among the induced
+      transcripts. The adjusted P is 1. The four-hour stimulation of peripheral B cells and induction of IL4R
+      support medium confidence.
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
@@ -50,10 +52,9 @@ associations:
           in germinal center B-cell-like and activated B-cell-like diffuse large-cell lymphomas.
         supports: SUPPORT
         evidence_source: IN_VITRO
-        snippet: IL-4 target genes such as BCL6 and HGAL
         explanation: >-
-          The paper identifies BCL6 and HGAL (GCSAM) as IL-4-responsive genes. MSigDB specifies the peripheral
-          B-cell arm and its four-hour harvest.
+          Lu et al. is the source study. MSigDB identifies Supplementary Table 1 as the four-hour induction
+          list for peripheral B cells.
   - term:
       id: GO:0019221
       label: cytokine-mediated signaling pathway
@@ -86,9 +87,10 @@ associations:
     recovery_status: annotation_supported
     insight: confirmatory
     curator_note: >-
-      BATF and IRF8 contribute regulatory factors, CD79B a B-cell receptor component and CD86 a costimulatory
-      molecule. Their distinct roles support an activation-related subset despite an adjusted P of 1. The array
-      does not establish cell division.
+      CD79B encodes a B-cell receptor subunit and CD86 a costimulatory molecule. BATF and IRF8 add transcriptional
+      regulators. These distinct roles among the induced members support an activation-related subset at medium
+      confidence. No enrichment survives correction, and cell division was not measured in this expression
+      contrast.
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
@@ -110,3 +112,7 @@ published_analyses:
       - reported_label: LU_IL4_SIGNALING
         authors_stance: reported
         note: The Results identify the IL-4 signature among those enriched in gliosarcoma.
+    snippet: LU_IL4_SIGNALING and COATES_MACROPHAGE_M1_VS_ M2_UP, were enriched in the GS samples compared
+      to the GBM samples.
+    summary: The authors report enrichment of this signature in gliosarcoma samples compared with glioblastoma
+      samples.
