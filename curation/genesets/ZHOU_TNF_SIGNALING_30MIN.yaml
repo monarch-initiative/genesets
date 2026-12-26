@@ -21,21 +21,28 @@ contexts:
   role_note: HeLa human cervical carcinoma cells after 30 minutes of TNF stimulation.
 associations:
 - term:
-    id: GO:0140110
-    label: transcription regulator activity
-  aspect: molecular_function
+    id: GO:0071356
+    label: cellular response to tumor necrosis factor
+  aspect: biological_process
   category: core_process
   confidence: medium
   specificity: broadly_expressed
   seed_source: curator_added
-  recovery_status: annotation_supported
+  recovery_status: annotation_gap
   insight: confirmatory
   curator_note: >-
-    10 of the 52 GOA-mapped members carry this term (ATF4, CTNNB1, EGR1, HMGA1, HNRNPU, JUNB, KLF10, PHB1,
-    PIR, TMF1). EGR1 and JUNB occur with other regulators of transcription in the early RNA response.
-    This supports a regulatory component of the time-defined signature. The array does not establish binding
-    to downstream promoters.
+    Increased RNA following TNF exposure defines the 30-minute panel. Its members include EGR1, JUNB,
+    CXCL1, PTGS2, TNFAIP3 and NFKBIA, but NFKBIA alone among the 52 GOA-mapped members carries the cellular
+    TNF-response term. A single carrier captures little of the response observed in HeLa. Induction under
+    these conditions does not establish that each product mediates TNF signaling.
   evidence:
+  - reference: url:https://www.gsea-msigdb.org/gsea/msigdb/human/geneset/ZHOU_TNF_SIGNALING_30MIN.html
+    reference_title: ZHOU_TNF_SIGNALING_30MIN source membership
+    supports: NEUTRAL
+    evidence_source: COMPUTATIONAL
+    explanation: >-
+      MSigDB identifies Table 1 as the source of transcripts upregulated in TNF-stimulated HeLa cells
+      at 30 minutes.
   - reference: PMID:12673210
     reference_title: Identification of NF-kappa B-regulated genes induced by TNFalpha utilizing expression
       profiling and RNA interference.
@@ -44,21 +51,42 @@ associations:
     explanation: >-
       The paper title identifies TNF-induced genes studied using expression profiling and RNA interference.
       The MSigDB record specifies the induced 30-minute subset.
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human UniProt GO annotations, GO release 2026-08-05
+    supports: SUPPORT
+    evidence_source: COMPUTATIONAL
+    explanation: >-
+      NFKBIA has a direct IDA annotation to GO:0033209 that propagates to cellular response to tumor necrosis
+      factor. No other released member carries the latter term after propagation.
+- term:
+    id: GO:0140110
+    label: transcription regulator activity
+  aspect: molecular_function
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: >-
+    10 of the 52 GOA-mapped members carry this term (ATF4, CTNNB1, EGR1, HMGA1, HNRNPU, JUNB, KLF10, PHB1,
+    PIR, TMF1). The immediate-early transcription factors EGR1 and JUNB are part of this response. The
+    expression array measures their increased RNA abundance and provides no promoter-binding readout.
+  evidence:
   - reference: url:https://www.gsea-msigdb.org/gsea/msigdb/human/geneset/ZHOU_TNF_SIGNALING_30MIN.html
     reference_title: ZHOU_TNF_SIGNALING_30MIN source membership
     supports: NEUTRAL
     evidence_source: COMPUTATIONAL
     explanation: >-
-      The released Table 1 subset includes ATF4 (AA600217), CTNNB1 (AA442092), EGR1 (AA486533), HMGA1
-      (AA448261), HNRNPU (T97593), JUNB (N94468), KLF10 (AA045731), PHB1 (AA055656), PIR (H69335), TMF1
-      (AA252318).
-  - reference: url:https://www.nature.com/articles/1206262/tables/1
-    reference_title: Zhou et al., Table 1
-    supports: NEUTRAL
-    evidence_source: IN_VITRO
+      The released 30-minute expression set includes ATF4, CTNNB1, EGR1, HMGA1, HNRNPU, JUNB, KLF10, PHB1,
+      PIR, TMF1.
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human UniProt GO annotations, GO release 2026-08-05
+    supports: SUPPORT
+    evidence_source: COMPUTATIONAL
     explanation: >-
-      The table groups transcripts higher in TNF-stimulated HeLa cells at 30 minutes than in unstimulated
-      cells. The released members and GOA assignments establish which carry transcription-regulator annotations.
+      After propagation, the intersection of the GO term with the released genes is ATF4, CTNNB1, EGR1,
+      HMGA1, HNRNPU, JUNB, KLF10, PHB1, PIR, TMF1.
 - term:
     id: GO:0043124
     label: negative regulation of canonical NF-kappaB signal transduction
@@ -79,7 +107,13 @@ associations:
     supports: NEUTRAL
     evidence_source: COMPUTATIONAL
     explanation: >-
-      The released Table 1 subset includes NFKBIA (W55872), TNFAIP3 (AA476272).
+      The released 30-minute expression set includes NFKBIA, TNFAIP3.
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human UniProt GO annotations, GO release 2026-08-05
+    supports: SUPPORT
+    evidence_source: COMPUTATIONAL
+    explanation: >-
+      After propagation, the intersection of the GO term with the released genes is NFKBIA, TNFAIP3.
 - term:
     id: GO:0006954
     label: inflammatory response
@@ -100,7 +134,15 @@ associations:
     supports: NEUTRAL
     evidence_source: COMPUTATIONAL
     explanation: >-
-      The released Table 1 subset includes CXCL1 (W46900), IFI27 (AA157813), PRDX5 (N91311).
+      The released 30-minute expression set includes CXCL1, IFI27, PRDX5.
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human UniProt GO annotations, GO release 2026-08-05
+    supports: SUPPORT
+    evidence_source: COMPUTATIONAL
+    explanation: >-
+      After propagation, the intersection of the GO term with the released genes is CXCL1, IFI27, PRDX5.
+      PRDX5 has a direct TAS annotation. IFI27 carries GO:0070269 by IDA, which propagates to inflammatory
+      response.
 - term:
     id: GO:0042981
     label: regulation of apoptotic process
@@ -122,7 +164,13 @@ associations:
     supports: NEUTRAL
     evidence_source: COMPUTATIONAL
     explanation: >-
-      The released Table 1 subset includes ACKR3 (N53172), ATF4 (AA600217), CTNNB1 (AA442092), DUSP1 (AA149095),
-      EGR1 (AA486533), HSPB1 (N70878), MAP2K1 (R44740), NDUFA13 (W44860), PHB1 (AA055656), PRDX2 (H68845),
-      PRDX5 (N91311), PTGS2 (AA644211), PTMS (R11526), SIGMAR1 (W47485), TMBIM6 (AA629591), TNFAIP3 (AA476272),
-      TRAP1 (AA497020).
+      The released 30-minute expression set includes ACKR3, ATF4, CTNNB1, DUSP1, EGR1, HSPB1, MAP2K1,
+      NDUFA13, PHB1, PRDX2, PRDX5, PTGS2, PTMS, SIGMAR1, TMBIM6, TNFAIP3, TRAP1.
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human UniProt GO annotations, GO release 2026-08-05
+    supports: SUPPORT
+    evidence_source: COMPUTATIONAL
+    explanation: >-
+      After propagation, the intersection of the GO term with the released genes is ACKR3, ATF4, CTNNB1,
+      DUSP1, EGR1, HSPB1, MAP2K1, NDUFA13, PHB1, PRDX2, PRDX5, PTGS2, PTMS, SIGMAR1, TMBIM6, TNFAIP3,
+      TRAP1.
