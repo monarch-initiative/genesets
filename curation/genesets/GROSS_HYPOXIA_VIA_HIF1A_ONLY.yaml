@@ -8,10 +8,12 @@ taxon:
 direction: UP
 n_genes: 8
 description: >-
-  Supplementary Table 6 reports induction by hypoxia relative to normoxia within each RNAi arm of mouse SEND
-  endothelial cells. Each of the eight human-mapped transcripts rose more than twofold in hypoxic control cells.
-  HIF-1α knockdown attenuated this oxygen response for all eight, whereas Net knockdown preserved induction.
-  UP refers to hypoxic induction. Nine mouse source accessions map to eight human symbols.
+  Gross et al. measured hypoxia relative to normoxia within each RNAi arm of mouse SEND endothelial cells.
+  MSigDB lists nine accessions in Supplementary Table 6. Eight have human symbols and form the released set.
+  Each of those eight had greater than twofold hypoxic induction under control RNAi and weaker induction after
+  HIF-1α depletion. The ninth, NM_011033 (mouse Pabpc2), lacks a human mapping on the card and shows the opposite
+  dependency, with 1.17-fold under control RNAi and 2.30-fold under HIF-1α RNAi. UP denotes hypoxic induction
+  of the eight represented genes.
 contexts:
   - term:
       id: CL:0000115
@@ -28,16 +30,15 @@ associations:
       id: GO:0071456
       label: cellular response to hypoxia
     aspect: biological_process
-    category: core_process
-    confidence: medium
+    category: marker_driven_plausible
+    confidence: low
     specificity: broadly_expressed
     seed_source: curator_added
     recovery_status: annotation_supported
-    insight: confirmatory
     curator_note: >-
-      CITED2 carries the cellular response annotation. In Table 6 its hypoxia-to-normoxia fold change is 2.32
-      under control RNAi and 1.53 under HIF-1α RNAi. The direct oxygen comparison and its attenuation support
-      medium confidence despite only one annotated carrier and adjusted P of 1.
+      CITED2 is the sole member annotated to cellular response to hypoxia in the benchmark. Its hypoxia-to-normoxia
+      ratio fell from 2.32 under control RNAi to 1.53 after HIF-1α depletion. This annotation identifies the
+      measured stimulus and one carrier. The adjusted P is 1.
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
@@ -53,10 +54,10 @@ associations:
           to hypoxia and regulates HIF-1 alpha.
         supports: SUPPORT
         evidence_source: IN_VITRO
-        snippet: We identified about 190 genes that are regulated by HIF-1alpha in hypoxia
+        snippet: when we compare the genes induced by hypoxia that require either Net or HIF-1alpha
         explanation: >-
-          The paper establishes the HIF-1α-dependent expression response. Supplementary Table 6 provides paired
-          oxygen contrasts for CITED2 and the other released transcripts.
+          Supplementary Table 6 lists hypoxia-to-normoxia ratios separately for each RNAi condition. Row NM_010828
+          (Cited2) gives 2.3198 in the siLuc control and 1.5273 under siHIF-1α. The source spreadsheet is https://static-content.springer.com/esm/art%3A10.1038%2Fsj.onc.1210736/MediaObjects/41388_2008_BF1210736_MOESM17_ESM.xls
   - term:
       id: GO:0140110
       label: transcription regulator activity
@@ -68,9 +69,10 @@ associations:
     recovery_status: annotation_supported
     insight: confirmatory
     curator_note: >-
-      BHLHE40 and MAFF are DNA-binding regulators, while CITED2 and SRA1 contribute coregulatory functions.
-      Four of the eight members have this activity, which supports a regulatory subset despite an adjusted
-      P of 1. Their expression does not identify downstream targets.
+      BHLHE40 and MAFF are DNA-binding regulators. CITED2 and SRA1 have coregulatory roles. All four remain
+      annotated to this term when contributes_to annotations are excluded. Their distinct roles support a regulatory
+      subset at medium confidence despite an adjusted P of 1. Downstream target expression was not assigned
+      to any regulator by this assay.
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
@@ -90,8 +92,9 @@ associations:
     seed_source: curator_added
     recovery_status: annotation_supported
     curator_note: >-
-      AGL encodes a glycogen debranching enzyme. It is the only glycogen catabolism carrier, and the adjusted
-      P is 1. These transcripts do not measure glycogen flux.
+      AGL encodes the glycogen debranching enzyme. Its transcript provides a specific link to glycogen breakdown.
+      AGL is the sole carrier, the adjusted P is 1, and the oxygen-response assay did not measure glycogen
+      flux.
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
