@@ -1,0 +1,299 @@
+study_id: PMID:30348074
+title: >-
+  Cell-type specific RNA-Seq reveals novel roles and regulatory programs for terminally differentiated
+  Dictyostelium cells.
+year: 2018
+publication_status:
+  status: current
+  checked_on: "2026-12-24"
+provenance:
+  assessor: ai_agent
+  assessed_on: "2026-12-24"
+  checklist_version: "0.1"
+  sources_read: [full_text, supplement]
+  review_status: draft
+summary: >-
+  RNA-Seq of purified cup, stalk, spore and vegetative cells, with GO enrichment of each cell type's genes.
+  The GO tests use raw p-values, but the authors deposited every term with its counts, so the effect of
+  that can be measured. The two headline results hold: GTPase signaling in cup cells and matrix building in
+  stalk cells. Autophagy in stalk cells has an FDR of 0.078, and no spore term reaches 0.05.
+experiments:
+  - id: purified_cell_types
+    description: RNA-Seq of cup, stalk and spore cells purified from fruiting bodies, and of vegetative amoebae.
+    taxon:
+      id: NCBITaxon:44689
+      label: Dictyostelium discoideum
+    assay: bulk_rna_seq
+    platform: Illumina NextSeq 500
+    replicate_unit: independent cell isolation
+    design: Unpaired. Each cell type is compared with the others pooled.
+    groups:
+      - id: cup
+        label: Cup cells, sorted by a YFP reporter
+        n_samples: 3
+        n_replicates: 3
+      - id: stalk
+        label: Stalk cells
+        n_samples: 3
+        n_replicates: 3
+      - id: spore
+        label: Spores
+        n_samples: 3
+        n_replicates: 3
+      - id: vegetative
+        label: Vegetative amoebae
+        n_samples: 2
+        n_replicates: 2
+        note: The text says three isolates; the deposited expression table has two.
+    assessments:
+      - item: comparison_group
+        finding: ok
+      - item: independent_replication
+        finding: ok
+        quotes:
+          - reference: PMID:30348074
+            snippet: RNA was purified from three independent isolates of cup cells, spores, stalks and vegetative cells
+      - item: group_balance
+        finding: problem
+        effect: unknown
+        acknowledged_by_authors: true
+        note: >-
+          Cup cells alone were sorted by FACS and extracted with TRIzol, so processing can't be separated from
+          cell type in any cup comparison. The authors looked for an effect in how the samples cluster.
+        quotes:
+          - reference: PMID:30348074
+            snippet: >-
+              We found no evidence that the use of two different techniques for isolating RNA introduced
+              systematic biases in downstream RNA-Seq analyses
+gene_lists:
+  - id: cup_genes
+    gene_sets: ["LIT:DICTY_CUP_CELL"]
+    made_by: authors
+    experiment: purified_cell_types
+    test_groups: [cup]
+    reference_groups: [stalk, spore]
+    direction: UP
+    selection: edgeR, more than 2-fold higher at FDR < 0.05, and in the matching k-means cluster
+    n_genes: 737
+    universe: Genes with a summed TPM of at least 3 across samples
+    n_universe: 7749
+    assessments:
+      - item: error_rate_control
+        finding: ok
+        quotes:
+          - reference: PMID:30348074
+            snippet: to determine the number of differentially expressed genes in each cell type with FDR < 0.05
+      - item: selection_independence
+        finding: ok
+        note: The cell types were separated physically, not by clustering the expression data under test.
+  - id: stalk_genes
+    gene_sets: ["LIT:DICTY_STALK_CELL"]
+    made_by: authors
+    experiment: purified_cell_types
+    test_groups: [stalk]
+    reference_groups: [cup, spore]
+    direction: UP
+    selection: As for cup_genes
+    n_genes: 751
+    universe: As for cup_genes
+    n_universe: 7749
+    assessments:
+      - item: error_rate_control
+        finding: ok
+        note: As for cup_genes.
+      - item: selection_independence
+        finding: ok
+        note: As for cup_genes.
+  - id: spore_genes
+    gene_sets: ["LIT:DICTY_SPORE_CELL"]
+    made_by: authors
+    experiment: purified_cell_types
+    test_groups: [spore]
+    reference_groups: [cup, stalk]
+    direction: UP
+    selection: As for cup_genes
+    n_genes: 787
+    universe: As for cup_genes
+    n_universe: 7749
+    assessments:
+      - item: error_rate_control
+        finding: ok
+        note: As for cup_genes.
+      - item: selection_independence
+        finding: ok
+        note: As for cup_genes.
+  - id: vegetative_genes
+    gene_sets: ["LIT:DICTY_VEGETATIVE_CELL"]
+    made_by: authors
+    experiment: purified_cell_types
+    test_groups: [vegetative]
+    reference_groups: [cup, stalk, spore]
+    direction: UP
+    selection: As for cup_genes
+    n_genes: 1585
+    universe: As for cup_genes
+    n_universe: 7749
+    assessments:
+      - item: error_rate_control
+        finding: ok
+        note: As for cup_genes.
+      - item: selection_independence
+        finding: ok
+        note: As for cup_genes.
+enrichment_analyses:
+  - id: topgo
+    gene_lists: [cup_genes, stalk_genes, spore_genes, vegetative_genes]
+    tool: topGO
+    method: Fisher's exact test, classic algorithm, each GO aspect separately
+    annotation_source: dictyBase GO annotations
+    background: All genes with a GO annotation in the aspect (7,506 for biological process)
+    n_background: 7506
+    cutoff: raw p < 0.01 in the figure
+    assessments:
+      - item: input_list
+        finding: ok
+        note: All but one or two of each table's several hundred carrier genes are in the deposited list.
+      - item: direction_separated
+        finding: ok
+      - item: background
+        finding: problem
+        effect: none
+        note: >-
+          Of 13,243 genes, 7,749 were expressed enough to be tested, so an unexpressed gene could never have
+          been selected. Rerun against the tested genes, the headline terms still pass.
+        quotes:
+          - reference: PMID:30348074
+            snippet: genes with the sum of TPM values in all samples less than 3 are filtered out
+      - item: multiple_testing
+        finding: problem
+        effect: weakens
+        note: >-
+          Of the biological process terms at raw p < 0.01, 5 of 33 pass an FDR of 0.05 for cup cells, 2 of 22
+          for stalk cells and none of 63 for spores.
+        quotes:
+          - reference: PMID:30348074
+            snippet: Single, double and triple asterisks signify p-values smaller than 0.01
+      - item: annotation_currency
+        finding: not_reported
+        note: The annotation file's date is not given.
+      - item: annotation_propagation
+        finding: ok
+      - item: redundancy
+        finding: ok
+        quotes:
+          - reference: PMID:30348074
+            snippet: Here we show hierarchy-representative GO terms that are enriched in each set of cell-type specific genes
+      - item: settings_reported
+        finding: ok
+claims:
+  - id: cup_gtpase_signaling
+    statement: Genes for small GTPase signaling are unexpectedly prominent in cup cells.
+    quote:
+      reference: PMID:30348074
+      snippet: the unexpected prominence of GTPase mediated signalling in cup cells
+    terms:
+      - id: GO:0007264
+        label: small GTPase-mediated signal transduction
+    rests_on: [topgo]
+    strength: descriptive
+    other_support: same_data
+    recheck:
+      outcome: holds
+      method: >-
+        Applied Benjamini-Hochberg to the authors' own table, then reran the test with 2026 annotations against
+        the genes tested for expression.
+      result: >-
+        FDR 6.2e-07 in the authors' table. Rerun, 23 of 387 list genes against 96 of 4,520 tested genes, p 3.6e-06,
+        0.012 after Bonferroni.
+      script: scripts/recheck_studies.py
+      checked_on: "2026-12-24"
+    assessments:
+      - item: term_selection
+        finding: ok
+        note: The highlighted term is the top one, and the full tables are deposited.
+  - id: cup_chemotaxis
+    statement: Cup cells are highly active in signaling and chemotaxis.
+    quote:
+      reference: PMID:30348074
+      snippet: implying high signalling and chemotactic activities in cup cells at late development
+    terms:
+      - id: GO:0042330
+        label: taxis
+    rests_on: [topgo]
+    strength: functional
+    other_support: prior_literature
+    recheck:
+      outcome: weakened
+      method: Applied Benjamini-Hochberg to the authors' own table.
+      result: The signaling half holds (see cup_gtpase_signaling). Taxis does not, with raw p 0.0023 and FDR 0.28.
+      script: scripts/recheck_studies.py
+      checked_on: "2026-12-24"
+    assessments:
+      - item: claim_strength
+        finding: problem
+        effect: weakens
+        note: Activity is inferred from transcript levels. No motility or signaling assay was done on cup cells.
+  - id: stalk_matrix
+    statement: Stalk cells express genes that build the extracellular matrix and cell wall.
+    quote:
+      reference: PMID:30348074
+      snippet: while autophagy and cell wall synthesis associated transcripts are the hallmark of stalk cells
+    terms:
+      - id: GO:0030198
+        label: extracellular matrix organization
+    rests_on: [topgo]
+    strength: descriptive
+    other_support: same_data
+    recheck:
+      outcome: holds
+      method: As for cup_gtpase_signaling.
+      result: >-
+        FDR 1.8e-11 in the authors' table. Rerun, 19 of 337 list genes against 35 of 4,520 tested genes, 1.1e-09
+        after Bonferroni.
+      script: scripts/recheck_studies.py
+      checked_on: "2026-12-24"
+  - id: stalk_autophagy
+    statement: Autophagy genes are a hallmark of stalk cells.
+    quote:
+      reference: PMID:30348074
+      snippet: while autophagy and cell wall synthesis associated transcripts are the hallmark of stalk cells
+    terms:
+      - id: GO:0000045
+        label: autophagosome assembly
+    rests_on: [topgo]
+    strength: descriptive
+    other_support: same_data
+    recheck:
+      outcome: weakened
+      method: As for cup_gtpase_signaling. The paper's KEGG analysis, which also reports autophagy, was not rechecked.
+      result: >-
+        FDR 0.078 in the authors' table. Rerun, 9 of 337 list genes against 31 of 4,520 tested genes, p 3.0e-04, not
+        significant after Bonferroni.
+      script: scripts/recheck_studies.py
+      checked_on: "2026-12-24"
+  - id: spore_functions
+    statement: Spores are enriched for cell adhesion, carbohydrate metabolism, lipid binding and the actin cytoskeleton.
+    quote:
+      reference: PMID:30348074
+      snippet: Spores show enrichment of GO BP terms such as
+    terms:
+      - id: GO:0007155
+        label: cell adhesion
+      - id: GO:0005975
+        label: carbohydrate metabolic process
+      - id: GO:0008289
+        label: lipid binding
+      - id: GO:0015629
+        label: actin cytoskeleton
+    rests_on: [topgo]
+    strength: descriptive
+    other_support: same_data
+    recheck:
+      outcome: does_not_hold
+      method: >-
+        Applied Benjamini-Hochberg to the authors' own tables. The paper's KEGG analysis, which reports sugar and
+        sphingolipid pathways in spores, was not rechecked.
+      result: >-
+        No spore term in any aspect reaches an FDR of 0.05. The four named have FDR 0.11, 0.12, 0.73 and 0.28.
+      script: scripts/recheck_studies.py
+      checked_on: "2026-12-24"

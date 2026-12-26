@@ -5,6 +5,7 @@ from __future__ import annotations
 import re
 import subprocess
 from collections import Counter
+from collections.abc import Iterable
 from pathlib import Path
 
 from genesets_curation.metrics import effective_recovery_status
@@ -12,32 +13,39 @@ from genesets_curation.metrics import effective_recovery_status
 TARGET_CLASS = "GeneSetInterpretation"
 
 
-def ontology_drift_errors(path: Path, oak_config: Path) -> tuple[list[str], list[str]]:
-    """Return (errors, warnings) for ontology drift in one interpretation.
+def term_problems(
+    paths: Iterable[Path], oak_config: Path, *, offline: bool = False
+) -> dict[Path, tuple[list[str], list[str]]]:
+    """(errors, warnings) from checking every ontology term in each file, by path.
 
-    The term-validator checks id+label but NOT obsolescence (the OAK sqlite
-    builds keep labels for obsolete classes, so an obsolete id with its old
-    label still passes), and it accepts synonyms, so a GO relabel passes
-    silently. Every obsolete, merged or unknown id is an error, because GOA
-    never annotates to it and the term could never be recovered. A relabelled
-    live term is only a warning, so a routine GO rename does not break the
-    build. Each message names the fix (`just curate-migrate`, or a curator
-    `--map` decision).
+    A term passes when its id is live and its label is the ontology's current
+    one. The only warning is a plain rename, where the ontology keeps the
+    asserted label as an exact synonym, so a routine GO release does not break
+    the build. Everything else is an error, a label that does not belong to the
+    id above all: it means the wrong term, or a rename that changed the meaning.
+
+    ``offline`` checks what is committed: the species, and that every prefix
+    has an ontology configured.
     """
     from genesets_curation import ontology_drift as od
 
-    prefixes = {tid.split(":", 1)[0] for tid, _ in od.asserted_terms(path)}
-    drifts = od.scan([Path(path)], od.load_views(oak_config, prefixes))
-    errors, warnings = [], []
-    for d in drifts:
-        if d.kind == "label_changed":
-            warnings.append(f"{d.describe()} (fix: just curate-migrate)")
-        elif d.auto_fixable:
-            errors.append(f"{d.describe()} (fix: just curate-migrate)")
+    paths = [Path(p) for p in paths]
+    prefixes = {tid.split(":", 1)[0] for path in paths for tid, _ in od.asserted_terms(path)}
+    views = od.load_views(oak_config, prefixes, offline=offline)
+    configured = od.configured_prefixes(oak_config)
+    problems: dict[Path, tuple[list[str], list[str]]] = {path: ([], []) for path in paths}
+    for drift in od.scan(paths, views):
+        if offline and drift.kind == "unverifiable" and drift.term_id.split(":", 1)[0] in configured:
+            continue
+        errors, warnings = problems[Path(drift.file)]
+        reason = f" [{drift.reason}]" if drift.reason else ""
+        if drift.kind == "label_changed":
+            warnings.append(f"{drift.describe()} (fix: just curate-migrate)")
+        elif drift.auto_fixable:
+            errors.append(f"{drift.describe()} (fix: just curate-migrate){reason}")
         else:
-            hint = "curator decision: genesets-curate drift --map OLD=NEW"
-            errors.append(f"{d.describe()} ({hint}){' reason: ' + d.reason if d.reason else ''}")
-    return errors, warnings
+            errors.append(f"{drift.describe()}{reason} (fix: {od.MANUAL_FIX[drift.kind]})")
+    return problems
 
 
 NOISE_CATEGORIES = {"nonspecific", "false_association"}
@@ -105,6 +113,21 @@ def offline_memberships(directory: Path) -> dict[str, set[str]]:
     return members
 
 
+def membership_errors(interp, members: set[str] | None) -> list[str]:
+    """A set whose genes aren't in the repo has nothing to be curated from.
+
+    MSigDB's releases hold the membership of an `MSIGDB:` set, and a ranked
+    signature has its ranking. Every other set needs a row, with genes, in a
+    `*_members.gmt` file beside its YAML.
+    """
+    if interp.gene_set_id.startswith("MSIGDB:") or interp.ranking is not None or members:
+        return []
+    return [
+        f"{interp.gene_set_name} has no gene list: add its row to a *_members.gmt file in this directory, taken "
+        "from the table or dataset the description names. A set without a source goes in curation/unverified/"
+    ]
+
+
 def cited_symbols_absent(note: str, members: set[str]) -> list[str]:
     """Gene-like tokens in a note that are not in the membership.
 
@@ -159,48 +182,46 @@ def build_commands(
     path: Path,
     *,
     schema: Path,
-    oak_config: Path,
     cache_dir: Path,
     skip_references: bool,
     ref_config: Path | None = None,
     offline: bool = False,
+    target_class: str = TARGET_CLASS,
 ) -> list[list[str]]:
     """The external validator commands for one file.
 
-    ``offline`` keeps only the structural (schema) check: the term and
-    reference validators fetch ontologies and papers.
+    ``offline`` keeps only the structural (schema) check: the reference
+    validator may fetch papers. Ontology terms are checked by `term_problems`,
+    not by linkml-term-validator, which compares labels only on slots that
+    declare `bindings`; these schemas declare none, so it passed any label.
     """
     structural = [
         "linkml-validate",
         "--schema", str(schema),
-        "--target-class", TARGET_CLASS,
+        "--target-class", target_class,
         str(path),
     ]
     if offline:
         return [structural]
-    commands = [
-        structural,
-        [
-            "linkml-term-validator",
-            "validate-data", str(path),
-            "-s", str(schema),
-            "-t", TARGET_CLASS,
-            "--labels",
-            "-c", str(oak_config),
-        ],
-    ]
+    commands = [structural]
     if not skip_references:
         reference_command = [
             "linkml-reference-validator",
             "validate", "data", str(path),
             "--schema", str(schema),
-            "--target-class", TARGET_CLASS,
+            "--target-class", target_class,
             "--cache-dir", str(cache_dir),
         ]
         if ref_config is not None:
             reference_command += ["--config", str(ref_config)]
         commands.append(reference_command)
     return commands
+
+
+def run(command: list[str]) -> int:
+    """Echo and run one validator; return its exit code."""
+    print(f"$ {' '.join(command)}", flush=True)
+    return subprocess.run(command).returncode
 
 
 def validate_file(
@@ -212,50 +233,69 @@ def validate_file(
     skip_references: bool = False,
     ref_config: Path | None = None,
     offline: bool = False,
+    msigdb_index: Path = Path("curation/conf/msigdb_set_names.tsv.gz"),
 ) -> int:
     """Run each validator; return 0 if all succeed, else the first non-zero code.
 
     ``offline`` runs only the gates that need no download: the schema, the
-    ranking, the noise labels and the warnings. It skips term id+label,
-    reference snippets and ontology drift, which fetch ontologies and papers.
+    species, the MSigDB set id, the membership, the ranking, the noise labels
+    and the warnings.
+    It skips the other ontology terms, the citations and the reference
+    snippets, which need ontologies, PubMed and papers.
     """
     for command in build_commands(
         path,
         schema=schema,
-        oak_config=oak_config,
         cache_dir=cache_dir,
         skip_references=skip_references,
         ref_config=ref_config,
         offline=offline,
     ):
-        print(f"$ {' '.join(command)}")
-        completed = subprocess.run(command)
-        if completed.returncode != 0:
-            return completed.returncode
+        if code := run(command):
+            return code
 
     if offline:
-        print("$ offline: skipped term id+label, reference snippets and ontology drift")
-    else:
-        print("$ ontology drift check (obsolete / merged / relabelled terms)")
-        drift_errors, drift_warnings = ontology_drift_errors(path, oak_config)
-        for warning in drift_warnings:
+        print("$ offline: skipped reference snippets, citations, and every ontology term but the species")
+    print("$ ontology term check (every id live, every label the ontology's own)")
+    term_errors, term_warnings = term_problems([path], oak_config, offline=offline)[Path(path)]
+    for warning in term_warnings:
+        print(f"  WARNING: {warning}")
+    for error in term_errors:
+        print(f"  ERROR: {error}")
+    if term_errors:
+        return 1
+
+    if not offline:
+        from genesets_curation.citations import check_files
+
+        print("$ citation check (each PMID is the paper its title names)")
+        citation_errors, citation_warnings = check_files([path])[Path(path)]
+        for warning in citation_warnings:
             print(f"  WARNING: {warning}")
-        if drift_errors:
-            for error in drift_errors:
-                print(f"  ERROR: {error}")
+        for error in citation_errors:
+            print(f"  ERROR: {error}")
+        if citation_errors:
             return 1
 
-    print("$ ranking check (file, checksum, leading edges, directions)")
     from genesets_curation import model
+    from genesets_curation.msigdb_index import read_index, set_id_problems
     from genesets_curation.ranking import ranking_errors
 
     interp = model.load_interpretation(path)
-    errors = ranking_errors(interp, Path(path).parent)
+    print("$ set id check (an MSIGDB: id names a set in an MSigDB release)")
+    errors, id_warnings = set_id_problems(interp.gene_set_id, interp.msigdb_release, read_index(msigdb_index))
+    for warning in id_warnings:
+        print(f"  WARNING: {warning}")
+    directory = Path(path).parent
+    memberships = offline_memberships(directory)
+    print("$ membership check (a set outside MSigDB has its genes in a *_members.gmt file)")
+    errors += membership_errors(interp, memberships.get(interp.gene_set_name))
+    print("$ ranking check (file, checksum, leading edges, directions)")
+    errors += ranking_errors(interp, Path(path).parent)
     print("$ noise-label check (artifact_cause, hit_adjudication)")
     errors += noise_label_errors(interp)
     print("$ curation warnings (enrichment-only seeds, lone series, note symbols)")
-    directory = Path(path).parent
-    for warning in curation_warnings(interp, series_counts(directory), offline_memberships(directory)):
+    for warning in curation_warnings(interp, series_counts(directory), memberships):
         print(f"  WARNING: {warning}")
     for error in errors:
         print(f"  ERROR: {error}")

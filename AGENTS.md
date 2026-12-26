@@ -48,16 +48,25 @@ categories, and the findings. Don't duplicate — extend.
 
 - **Ground in the real membership.** Curate a set from its actual gene list, not
   the cell type's textbook markers. This is what makes `recovery_status` honest.
-- **OLS-verify every ontology id+label and reject obsolete terms.** The validator's
-  4th gate (ontology drift) checks every term for obsolescence, merges and
-  relabels; the `sqlite:obo` builds retain labels for obsolete classes, so
-  id+label validation alone is not enough.
+- **Every gene list has a source someone can check.** A literature set's description names
+  the paper and the exact table, supplement or dataset its genes were taken from. Never
+  write a gene list from memory. Validation fails a set outside MSigDB that has no row in
+  a `*_members.gmt` file. Sets without a source are in `curation/unverified/`,
+  which nothing scores; its README says how to bring one back.
+- **OLS-verify every ontology id+label and reject obsolete terms.** Validation and
+  CI fail any term whose id is not live, or whose label is not the ontology's own
+  label for that id. A mismatch usually means the wrong id: find the right one,
+  and never edit the label to match the id.
 - **GO changes are maintenance, not emergencies.** After a GO release, run
   `just curate-drift`, then `just curate-migrate` for what GO declares
-  (relabels, merges, single `replaced_by`). Obsoletions without a single
-  replacement need a curator `--map OLD=NEW` decision grounded in the members'
+  (plain renames, merges, single `replaced_by`). Label mismatches, and obsoletions
+  without a single replacement, need a curator `--map OLD=NEW` decision grounded in the members'
   annotations. Every change is logged to `curation/ontology_migrations.tsv`.
   Never hand-edit ids to silence the gate.
+- **A PMID is cited with the title of the paper you read.** Validation and CI ask
+  PubMed for each PMID's title and fail when it isn't the `reference_title` beside
+  it. Look a PMID up; never write one from memory. If they disagree, cite the paper
+  you meant, or drop the citation. A PMID only in a description gets a warning.
 - **Evidence snippets are verbatim or absent.** The reference-validator
   substring-checks every `snippet` against the cited paper. Never fabricate a
   quote, a gene, or a PMID.
@@ -135,8 +144,9 @@ see `evals/model_organism_benchmark/README.md` there. Never put them in a `goa_h
   `monarch-initiative/genesets`** (this repo), not to the new
   `monarch-initiative/genesets-rs`; pushes to it print a "repository moved"
   notice but succeed, and PRs land here.
-- CI (`.github/workflows/curation.yml`) validates only the YAMLs a PR changes,
-  with the offline gates. Run the full `genesets-curate validate` locally:
-  term id+label, ontology drift and reference snippets need downloads.
+- CI (`.github/workflows/curation.yml`) validates only the YAMLs a PR changes:
+  the offline gates, and in a job of its own the ontology term and citation
+  gates, which need the network. Run the full
+  `genesets-curate validate` locally before a PR.
 - The Descartes fetal atlas (`DESCARTES_FETAL_*` sets) is **PMID:33184181**, not
   `32848094` (a Dravet-syndrome paper) — a citation that's easy to get wrong.
