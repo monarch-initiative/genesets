@@ -1,0 +1,88 @@
+gene_set_id: MSIGDB:GOBERT_CORE_OLIGODENDROCYTE_DIFFERENTIATION
+gene_set_name: GOBERT_CORE_OLIGODENDROCYTE_DIFFERENTIATION
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: NA
+n_genes: 42
+description: >-
+  Gobert et al. profiled mouse Oli-neu cells at the process-forming stage after PD174265, dexamethasone or
+  retinoic acid treatment. Figure 3E defines the 10-hour intersection by magnitude of regulation. Table 1 records
+  induction and reduction. MSigDB calls the list upregulated, but cites the entire table and releases 42 human
+  symbols without a signed measurement. NA preserves the source selection.
+contexts:
+  - term:
+      id: CL:0002453
+      label: oligodendrocyte precursor cell
+    context_type: cell_type
+    role_note: Mouse Oli-neu cells model oligodendrocyte precursors. The human release maps the mouse array
+      identifiers to orthologs.
+  - term:
+      id: CHEBI:41879
+      label: dexamethasone
+    context_type: chemical_perturbagen
+    role_note: Dexamethasone was one of three separate differentiation treatments, alongside PD174265 and retinoic
+      acid.
+  - term:
+      id: CHEBI:6067
+      label: isotretinoin
+    context_type: chemical_perturbagen
+    role_note: MSigDB identifies the retinoic acid arm as isotretinoin. The paper describes retinoic acid.
+      PD174265 was a separate ErbB inhibitor arm.
+associations:
+  - term:
+      id: GO:0048709
+      label: oligodendrocyte differentiation
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    seed_source: curator_added
+    recovery_status: annotation_gap
+    insight: confirmatory
+    curator_note: >-
+      MBP, UGT8 and NDRG1 link the released genes to acquisition of myelin-related functions. The differentiation
+      experiment establishes the cell-state transition. None of the projected members carries this exact lineage
+      differentiation term in the benchmark GOA.
+    evidence:
+      - reference: PMID:19139271
+        reference_title: Convergent functional genomics of oligodendrocyte differentiation identifies multiple
+          autoinhibitory signaling circuits.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        snippet: mouse Oli-neu cells as they differentiate into process-forming and myelin basic protein-producing
+          cells
+        explanation: >-
+          The source directly documents the differentiation of the profiled precursor model.
+  - term:
+      id: GO:0042552
+      label: myelination
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      MBP encodes a myelin structural protein and UGT8 contributes to myelin lipid synthesis. NDRG1 also carries
+      the term. Their roles and the study’s separate measurement of myelin basic protein support myelination-related
+      expression at an adjusted P of 1. Axon ensheathment was not the ten-hour assay.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.0008797406
+      p_adjust: 1.0
+      overlap: 3
+      query_size: 42
+      target_size: 87
+      overlap_genes: [MBP, NDRG1, UGT8]
+    evidence:
+      - reference: PMID:19139271
+        reference_title: Convergent functional genomics of oligodendrocyte differentiation identifies multiple
+          autoinhibitory signaling circuits.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        snippet: myelin basic protein-producing cells
+        explanation: >-
+          The study reports myelin basic protein production in differentiating Oli-neu cultures.
