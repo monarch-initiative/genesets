@@ -1,0 +1,89 @@
+gene_set_id: LIT:GILBERT_CHONDROCYTE_MIR199A5P_INHIBITION_24H_DN
+gene_set_name: GILBERT_CHONDROCYTE_MIR199A5P_INHIBITION_24H_DN
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 111
+series: SERIES:GILBERT_CHONDROCYTE_MIR199A5P_INHIBITION_24H
+series_role: lower expression after miR-199a-5p inhibition relative to control hairpin
+description: 'Gilbert et al. compared primary human articular chondrocytes 24 hours after miR-199a-5p
+  inhibition with cells receiving control hairpin #2. The donor-adjusted DESeq2 contrast in Table
+  S9, mir199aInhibitionvsCtrl, gives 133 higher and 113 lower genes at adjusted P ≤ 0.05. Of the 113
+  lower source rows, 2 lacked an unambiguous mapping to an approved HGNC symbol. The 1.5-fold lines
+  in the volcano plot were not an additional filter for the published counts.'
+contexts:
+- term:
+    id: CL:1001607
+    label: articular chondrocyte
+  context_type: cell_type
+  role_note: Primary cells came from macroscopically normal knee cartilage of four donors undergoing
+    joint replacement for osteoarthritis.
+- term:
+    id: CHEBI:76720
+    label: antisense oligonucleotide
+  context_type: chemical_perturbagen
+  role_note: The named miR-199a-5p hairpin inhibitor and negative-control hairpin were applied at
+    100 nM.
+associations:
+- term:
+    id: GO:0030198
+    label: extracellular matrix organization
+  aspect: biological_process
+  category: core_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: Lower COL9A2 and COL9A3 are accompanied by reduced COMP and TNXB. This arm captures
+    diminished expression of matrix-organizing genes in the same contrast that raises collagenases.
+  insight: confirmatory
+  evidence:
+  - reference: PMID:39314058
+    reference_title: Comparative transcriptomic analysis of articular cartilage of post-traumatic
+      osteoarthritis models.
+    evidence_source: IN_VITRO
+    supports: SUPPORT
+    explanation: The authors report lower COMP in chondrocytes after inhibition. The signed mir199aInhibitionvsCtrl
+      sheet also places COL9A2 and COL9A3 in the lower arm.
+- term:
+    id: GO:0031012
+    label: extracellular matrix
+  aspect: cellular_component
+  category: core_component
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: ACAN and HSPG2 encode extracellular proteoglycans. COL6A1 and COMP extend the lower
+    transcript set to other structural matrix constituents.
+  insight: confirmatory
+- term:
+    id: GO:0007059
+    label: chromosome segregation
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: CENPF and MKI67 are the two annotated carriers of chromosome segregation here. Lower
+    expression is compatible with a change in the proportion of cycling cells.
+published_analyses:
+- reference: PMID:39314058
+  reference_title: Comparative transcriptomic analysis of articular cartilage of post-traumatic osteoarthritis
+    models.
+  analysis_role: original
+  tool: GOseq 1.48.0
+  annotation_source: Reactome pathways
+  method: Pathway enrichment on direction-specific significant transcripts
+  membership_size: 113
+  membership_note: The original signed source list precedes HGNC normalization.
+  correction: Benjamini-Hochberg
+  significance_threshold: 0.05
+  data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11524441.1/dmm-17-050583-TableS10.xlsx
+  reported_terms:
+  - reported_label: ECM proteoglycans
+    p_adjust: 0.009915562570681553
+    authors_stance: reported

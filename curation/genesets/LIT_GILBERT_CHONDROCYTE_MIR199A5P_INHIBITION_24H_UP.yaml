@@ -1,0 +1,126 @@
+gene_set_id: LIT:GILBERT_CHONDROCYTE_MIR199A5P_INHIBITION_24H_UP
+gene_set_name: GILBERT_CHONDROCYTE_MIR199A5P_INHIBITION_24H_UP
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 129
+series: SERIES:GILBERT_CHONDROCYTE_MIR199A5P_INHIBITION_24H
+series_role: higher expression after miR-199a-5p inhibition relative to control hairpin
+description: 'Gilbert et al. compared primary human articular chondrocytes 24 hours after miR-199a-5p
+  inhibition with cells receiving control hairpin #2. The donor-adjusted DESeq2 contrast in Table
+  S9, mir199aInhibitionvsCtrl, gives 133 higher and 113 lower genes at adjusted P ≤ 0.05. Of the 133
+  higher source rows, 3 lacked an unambiguous mapping to an approved HGNC symbol and 1 redundant mapped
+  row was collapsed. The 1.5-fold lines in the volcano plot were not an additional filter for the
+  published counts.'
+contexts:
+- term:
+    id: CL:1001607
+    label: articular chondrocyte
+  context_type: cell_type
+  role_note: Primary cells came from macroscopically normal knee cartilage of four donors undergoing
+    joint replacement for osteoarthritis.
+- term:
+    id: CHEBI:76720
+    label: antisense oligonucleotide
+  context_type: chemical_perturbagen
+  role_note: The named miR-199a-5p hairpin inhibitor and negative-control hairpin were applied at
+    100 nM.
+associations:
+- term:
+    id: GO:0030574
+    label: collagen catabolic process
+  aspect: biological_process
+  category: core_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: MMP1 and MMP13 encode collagenases. Higher MMP3 reinforces the matrix-remodeling interpretation.
+    All three have collagen catabolism annotations. The RNA measurement does not establish protease
+    activity.
+  insight: confirmatory
+  evidence:
+  - reference: PMID:39314058
+    reference_title: Comparative transcriptomic analysis of articular cartilage of post-traumatic
+      osteoarthritis models.
+    evidence_source: IN_VITRO
+    supports: SUPPORT
+    explanation: The authors report higher MMP1 and MMP13 in the primary chondrocyte contrast. Table
+      S9 gives positive log fold changes for both proteases.
+- term:
+    id: GO:0030198
+    label: extracellular matrix organization
+  aspect: biological_process
+  category: core_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: MMP1 and MMP13 occur alongside the extracellular matrix genes NTN4 and POSTN. Matrix
+    remodeling includes both proteolysis and changes in matrix composition.
+  insight: confirmatory
+- term:
+    id: GO:0051216
+    label: cartilage development
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  specificity: lineage_shared
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: BMP2 is the single cartilage development carrier in the higher arm. Its induction
+    is consistent with altered maturation, but cannot establish a developmental transition in the
+    cultured cells.
+- term:
+    id: GO:0000077
+    label: DNA damage checkpoint signaling
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: Higher CDKN1A, RPS27L and TRIAP1 connect the response to checkpoint regulation. These
+    transcripts alone cannot identify DNA damage or senescence.
+  insight: confirmatory
+- term:
+    id: GO:0007166
+    label: cell surface receptor signaling pathway
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: CELSR1, ECE1 and SOS2 rise after inhibition and carry cell surface receptor signaling
+    annotations. The authors tested their 3′ UTRs in a separate chondrosarcoma reporter assay. Seed-site
+    mutation eliminated repression by the miRNA mimic there. The primary chondrocyte RNA contrast
+    alone cannot establish direct binding.
+  insight: mechanistic
+  evidence:
+  - reference: PMID:39314058
+    reference_title: Comparative transcriptomic analysis of articular cartilage of post-traumatic
+      osteoarthritis models.
+    evidence_source: IN_VITRO
+    supports: SUPPORT
+    explanation: Figure 4D reports reporter assays of wild-type and mutated miRNA binding sites in
+      SW1353 cells. Table S9 reports the primary chondrocyte RNA results.
+published_analyses:
+- reference: PMID:39314058
+  reference_title: Comparative transcriptomic analysis of articular cartilage of post-traumatic osteoarthritis
+    models.
+  analysis_role: original
+  tool: GOseq 1.48.0
+  annotation_source: Reactome pathways
+  method: Pathway enrichment on direction-specific significant transcripts
+  membership_size: 133
+  membership_note: The original signed source list precedes HGNC normalization.
+  correction: Benjamini-Hochberg
+  significance_threshold: 0.05
+  data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11524441.1/dmm-17-050583-TableS10.xlsx
+  reported_terms:
+  - reported_label: Extracellular matrix organization
+    p_adjust: 0.006629622307627806
+    authors_stance: highlighted
