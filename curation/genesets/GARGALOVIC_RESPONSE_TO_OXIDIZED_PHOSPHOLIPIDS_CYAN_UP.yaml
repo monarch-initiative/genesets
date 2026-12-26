@@ -8,35 +8,38 @@ taxon:
 direction: UP
 n_genes: 17
 description: >-
-  Gargalovic et al. profiled human aortic endothelial cells after four hours of oxidized PAPC exposure. This
-  list selects the induced cyan-module probes in Supplementary Table 1 at a fold change of at least 1.5. The
-  human release contains 17 symbols and 16 occur in the scoring background.
+  MSigDB selects cyan-module probes induced at least 1.5-fold by oxidized PAPC in human aortic endothelial
+  cells from Supplementary Table 1. The 17 mapped genes share a coexpression pattern. Their products include
+  the proteases ADAM17 and PSEN1, the glutathione reductase GSR and the amino acid transporter SLC7A1. These
+  functions describe subsets of the module. The membership gives no clear common effector process. Sixteen
+  symbols occur in the scoring background.
 contexts:
   - term:
       id: CL:0002544
       label: aortic endothelial cell
     context_type: cell_type
-    role_note: Primary human aortic endothelial cultures came from twelve donors.
+    role_note: The authors profiled primary aortic endothelial cells from 12 human donors.
   - term:
       id: CHEBI:64482
       label: phosphatidylcholine
     context_type: chemical_perturbagen
-    role_note: The chemical class denotes the parent phosphatidylcholine. The test material was oxidized PAPC,
-      a mixture, compared with unoxidized PAPC.
+    role_note: The ChEBI term identifies the parent phosphatidylcholine class. The MSigDB record specifies
+      oxidized PAPC as the exposure.
 associations:
   - term:
       id: GO:0033993
       label: response to lipid
     aspect: biological_process
-    category: core_process
-    confidence: medium
+    category: marker_driven_plausible
+    confidence: low
     specificity: broadly_expressed
     seed_source: curator_added
     recovery_status: annotation_supported
     insight: confirmatory
     curator_note: >-
-      The oxidized lipid exposure defines the contrast, and ADAM17 and PTGER4 carry lipid-response annotations.
-      Medium confidence reflects the measured induction under the lipid challenge. Adjusted P is 1.
+      ADAM17 and PTGER4 are the two annotated lipid-response members. Lipid exposure defines how the induced
+      subset was selected. These two genes give limited evidence for a shared response mechanism, and adjusted
+      P is 1.
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
@@ -50,12 +53,17 @@ associations:
       - reference: PMID:16912112
         reference_title: Identification of inflammatory gene modules based on variations of human endothelial
           cell responses to oxidized lipids.
-        supports: SUPPORT
+        supports: NEUTRAL
         evidence_source: IN_VITRO
         snippet: genes were regulated by oxidized phospholipids
         explanation: >-
-          The authors profiled the endothelial response. The induced cyan subset is defined in Supplementary
-          Table 1.
+          The abstract describes the exposure used to elicit the endothelial RNA response.
+      - reference: https://www.gsea-msigdb.org/gsea/msigdb/human/geneset/GARGALOVIC_RESPONSE_TO_OXIDIZED_PHOSPHOLIPIDS_CYAN_UP.html
+        reference_title: MSigDB gene set GARGALOVIC_RESPONSE_TO_OXIDIZED_PHOSPHOLIPIDS_CYAN_UP
+        supports: SUPPORT
+        evidence_source: OTHER
+        explanation: >-
+          The record identifies the cyan-module and fold-change filters and supplies the source-to-symbol mapping.
   - term:
       id: GO:0016485
       label: protein processing
@@ -109,6 +117,7 @@ associations:
       query_size: 16
       target_size: 49
       overlap_genes: [ADAM17, PSEN1]
+    insight: confirmatory
   - term:
       id: GO:0006749
       label: glutathione metabolic process
@@ -130,6 +139,7 @@ associations:
       query_size: 16
       target_size: 55
       overlap_genes: [GSR]
+    insight: confirmatory
 published_analyses:
   - reference: PMID:16912112
     reference_title: Identification of inflammatory gene modules based on variations of human endothelial cell
