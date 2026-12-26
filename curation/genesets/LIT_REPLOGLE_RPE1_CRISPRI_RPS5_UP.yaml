@@ -12,9 +12,9 @@ description: >-
   expression Z ≥ +1 in 16 filtered cells for 7527_RPS5_P1P2_ENSG00000083845. The comparator was non-targeting
   RPE1 cells from the same experiment. Membership uses stable Ensembl IDs from the original pseudo-bulk
   matrix and HGNC 2026-10-06. The cutoff selects expression effect sizes without a test of differential
-  significance.
+  significance. GLMN appears in the secondary UP list. Its primary score of +0.05 falls below this cutoff.
 series: SERIES:REPLOGLE_RPE1_CRISPRI_RPS5
-series_role: higher after RPS5 CRISPRi relative to non-targeting RPE1 cells
+series_role: up
 contexts:
 - term:
     id: CL:0002586
@@ -37,36 +37,32 @@ associations:
   seed_source: curator_added
   recovery_status: annotation_supported
   insight: confirmatory
-  curator_note: >-
-    AEN, CDKN1A, MDM2, PDK2, PHLDA3, PLK2, PLK3, RPS27L, SESN2, TRIAP1 are the 10 carriers among 339
-    GOA-mapped genes. Several p53-associated feedback and effector transcripts increase after small-subunit
-    perturbation. Relative transcript abundance in 16 cells cannot establish p53 stabilization or the
-    fraction undergoing arrest.
+  curator_note: AEN, CDKN1A, MDM2, PDK2, PHLDA3, PLK2, PLK3, RPS27L, SESN2, TRIAP1 are the 10 carriers
+    among 339 GOA-mapped genes. Several p53-associated feedback and effector transcripts increase after
+    small-subunit perturbation. Relative transcript abundance in 16 cells cannot establish p53 stabilization
+    or the fraction undergoing arrest.
   evidence:
   - reference: PMID:35688146
     reference_title: Mapping information-rich genotype-phenotype landscapes with genome-scale Perturb-seq.
     supports: NEUTRAL
     evidence_source: IN_VITRO
-    explanation: >-
-      The study normalized each measured transcript to the control cells within each gem group before
-      pooling expression by perturbation.
+    explanation: The study normalized each measured transcript to the control cells within each gem group
+      before pooling expression by perturbation.
   - reference: url:https://ndownloader.figshare.com/files/35775512
     reference_title: Replogle et al. normalized RPE1 pseudo-bulk expression matrix
     supports: SUPPORT
     evidence_source: COMPUTATIONAL
-    explanation: >-
-      The 7527_RPS5_P1P2_ENSG00000083845 row gives these control-normalized scores: AEN +1.10, CDKN1A
-      +4.72, MDM2 +3.33, RPS27L +2.60.
+    explanation: 'The 7527_RPS5_P1P2_ENSG00000083845 row gives these control-normalized scores: AEN +1.10,
+      CDKN1A +4.72, MDM2 +3.33, RPS27L +2.60.'
   - reference: url:https://maayanlab.cloud/Harmonizome/dataset/Replogle+et+al.%2C+Cell%2C+2022+RPE1+Essential+Perturb-seq+Gene+Perturbation+Signatures
     reference_title: Harmonizome RPE1 essential Perturb-seq gene perturbation signatures
     supports: NEUTRAL
     evidence_source: COMPUTATIONAL
-    explanation: >-
-      Harmonizome thresholds signed expression profiles after symbol remapping. This interpretation derives
-      the memberships at the corresponding cutoff from stable gene IDs in the original dataset.
+    explanation: Harmonizome thresholds signed expression profiles after symbol remapping. This interpretation
+      derives the memberships at the corresponding cutoff from stable gene IDs in the original dataset.
 - term:
-    id: GO:0030198
-    label: extracellular matrix organization
+    id: GO:2000134
+    label: negative regulation of G1/S transition of mitotic cell cycle
   aspect: biological_process
   category: supporting_process
   confidence: medium
@@ -75,15 +71,36 @@ associations:
   recovery_status: annotation_supported
   insight: confirmatory
   curator_note: >-
-    APLP1, APP, CCDC80, COL4A5, COL5A2, CYP1B1, EFEMP2, ITGA2, ITGB1, LAMC1, MMP2, P4HA1, PLOD2, SULF1,
-    TGFB2, TGFBI are the 16 carriers among 339 GOA-mapped genes. The higher arm includes integrins, collagen
-    transcripts and matrix-modifying enzymes. This identifies a shift in the RNA profile. Extracellular
-    matrix deposition was not assayed.
+    CCL2, CDKN1A, CDKN2B, PKD2, PLK3, RPS27L, TRIAP1 are the 7 carriers among 339 GOA-mapped genes. Induction
+    of the cyclin-dependent kinase inhibitors CDKN1A and CDKN2B accompanies increased checkpoint-related
+    transcripts after knockdown of the small-subunit target. These normalized RNA measurements support expression of cell-cycle inhibitors.
+    Cell-cycle phase and the fraction of arrested cells were not measured in this comparison.
   evidence:
   - reference: url:https://ndownloader.figshare.com/files/35775512
     reference_title: Replogle et al. normalized RPE1 pseudo-bulk expression matrix
     supports: SUPPORT
     evidence_source: COMPUTATIONAL
     explanation: >-
-      The 7527_RPS5_P1P2_ENSG00000083845 row gives these control-normalized scores: COL4A5 +2.46, ITGB1
-      +1.98, PLOD2 +1.42, TGFBI +1.34.
+      The RPS5 perturbation row in the normalized RPE1 matrix gives these scores: CDKN1A +4.72, CDKN2B
+      +1.94, PLK3 +1.21, RPS27L +2.60.
+- term:
+    id: GO:0030198
+    label: extracellular matrix organization
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: >-
+    APLP1, APP, CCDC80, COL4A5, COL5A2, CYP1B1, EFEMP2, ITGA2, ITGB1, LAMC1, MMP2, P4HA1, PLOD2, SULF1,
+    TGFB2, TGFBI are the 16 carriers among 339 GOA-mapped genes. The collagens, integrins and matrix-modifying
+    enzymes form a secondary expression pattern. Their contributions to matrix assembly after knockdown of the small-subunit target
+    are unresolved in this 16-cell RNA profile.
+  evidence:
+  - reference: url:https://ndownloader.figshare.com/files/35775512
+    reference_title: Replogle et al. normalized RPE1 pseudo-bulk expression matrix
+    supports: SUPPORT
+    evidence_source: COMPUTATIONAL
+    explanation: 'The 7527_RPS5_P1P2_ENSG00000083845 row gives these control-normalized scores: COL4A5
+      +2.46, ITGB1 +1.98, PLOD2 +1.42, TGFBI +1.34.'
