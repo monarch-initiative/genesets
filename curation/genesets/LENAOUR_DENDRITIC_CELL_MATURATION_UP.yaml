@@ -1,0 +1,301 @@
+gene_set_id: MSIGDB:LENAOUR_DENDRITIC_CELL_MATURATION_UP
+gene_set_name: LENAOUR_DENDRITIC_CELL_MATURATION_UP
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 115
+description: >-
+  Transcripts Le Naour et al. grouped as higher during differentiation of human blood monocytes into immature
+  dendritic cells (day 7 versus day 1) or subsequent maturation (day 14 versus day 7). Of the 119 released
+  probe identifiers, 118 match Table I after normalization. The remaining UP probe maps to FCGR2A, while
+  Table I lists a different accession for Fc-gamma RIIb3. It contributes to none of the judgments below.
+  Eleven Table I rows rise early and fall later.
+series: SERIES:LENAOUR_DENDRITIC_CELL_MATURATION
+series_role: higher_during_monocyte_differentiation_or_dendritic_cell_maturation
+contexts:
+  - term:
+      id: CL:0000576
+      label: monocyte
+    context_type: cell_type
+    role_note: Circulating human CD14-positive monocytes provided the day 1 reference.
+  - term:
+      id: CL:0011031
+      label: monocyte-derived dendritic cell
+    context_type: cell_type
+    role_note: The authors profiled immature cells on day 7 and mature cells on day 14.
+associations:
+  - term:
+      id: GO:0042613
+      label: MHC class II protein complex
+    aspect: cellular_component
+    category: core_component
+    confidence: high
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      The higher arm contains alpha and beta chains of both HLA-DP and HLA-DQ, together with CD74. The
+      main increase occurred as monocytes differentiated into immature dendritic cells.
+    evidence:
+      - reference: PMID:11279020
+        reference_title: Profiling changes in gene expression during differentiation and maturation of
+          monocyte-derived dendritic cells using both oligonucleotide microarrays and proteomics.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          Table I reports day 7 increases over monocytes for HLA-DQA1 (8.8-fold), HLA-DPB1 (8.3-fold),
+          HLA-DQB1 (3.8-fold) and HLA-DPA1 (3.3-fold). The authors marked all four unchanged from day
+          7 to day 14.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 3.908255e-08
+      p_adjust: 0.0008201082
+      overlap: 5
+      query_size: 115
+      target_size: 17
+      overlap_genes: [CD74, HLA-DPA1, HLA-DPB1, HLA-DQA1, HLA-DQB1]
+  - term:
+      id: GO:0005504
+      label: fatty acid binding
+    aspect: molecular_function
+    category: supporting_process
+    confidence: high
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: mechanistic
+    curator_note: >-
+      Three dedicated fatty acid binding proteins increased at the transcript level. FABP4 and FABP5 also
+      increased in the protein analysis of the same cells. This agreement supports a change in fatty acid
+      binding protein abundance.
+    evidence:
+      - reference: PMID:11279020
+        reference_title: Profiling changes in gene expression during differentiation and maturation of
+          monocyte-derived dendritic cells using both oligonucleotide microarrays and proteomics.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          Table I reports higher day 7 RNA for FABP4 (approximately 25.2-fold), FABP3 (4.8-fold) and FABP5
+          (3.8-fold). FABP4 increased a further twofold at day 14. Table III identifies FABP4 and FABP5
+          among the increased protein spots.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 3.338878e-07
+      p_adjust: 0.007006301
+      overlap: 6
+      query_size: 115
+      target_size: 47
+      overlap_genes: [APOC1, CRABP2, FABP3, FABP4, FABP5, PPARG]
+published_analyses:
+  - reference: PMID:11279020
+    reference_title: Profiling changes in gene expression during differentiation and maturation of monocyte-derived
+      dendritic cells using both oligonucleotide microarrays and proteomics.
+    analysis_role: original
+    method: Functional grouping by the authors of transcripts that changed during either stage.
+    data_url: https://doi.org/10.1074/jbc.M100156200
+    summary: Table I. The authors group higher RNA transcripts by function and discuss agreement between
+      the RNA and protein measurements for FABP4 and FABP5.
+    reported_terms:
+      - reported_label: Cell surface proteins
+        authors_stance: reported
+      - reported_label: Metabolism/enzymes
+        authors_stance: reported
+  - reference: PMID:26473164
+    reference_title: Pigment Epithelium-Derived Factor (PEDF) Inhibits Wnt/β-catenin Signaling in the
+      Liver
+    analysis_role: reanalysis
+    tool: GSEA
+    annotation_source: Curated chemical and genetic perturbation signatures
+    method: Ranked expression changes in livers from PEDF knockout mice relative to wild type.
+    correction: GSEA FDR q ≤ 0.05 and nominal P < 0.05. The displayed higher-arm list was truncated at
+      FDR < 0.005.
+    significance_threshold: 0.05
+    summary: Supplementary Table 3 includes this signature in the higher group with NES 2.226 and FDR
+      q = 0.001.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC4604042.1/NIHMS710632-supplement-01.pdf#page=12
+    reported_terms:
+      - reported_label: LENAOUR_DENDRITIC_CELL_MATURATION_UP
+        authors_stance: reported
+        p_adjust: 0.001
+        significant: true
+  - reference: PMID:33685280
+    reference_title: Genome-wide association study identifies candidate loci associated with chronic pain
+      and postherpetic neuralgia
+    analysis_role: reanalysis
+    tool: MAGMA v1.06 in FUMA v1.3.3
+    annotation_source: MSigDB
+    method: Gene-set association in the dominant genetic model comparing all chronic pain patients with
+      controls.
+    correction: Bonferroni correction across gene sets.
+    membership_size: 111
+    membership_note: Table 4 reports 111 tested genes for the 115-gene release signature.
+    summary: The set ranked sixth in the dominant model (beta = 0.252, SE = 0.0754). Its adjusted P was
+      1.
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8822450/
+    reported_terms:
+      - reported_label: LENAOUR_DENDRITIC_CELL_MATURATION_UP
+        authors_stance: reported
+        p_value: 0.00042167
+        p_adjust: 1.0
+        significant: false
+  - analysis_role: reanalysis
+    tool: GSEA
+    reported_terms:
+      - reported_label: LENAOUR_DENDRITIC_CELL_MATURATION_UP
+        authors_stance: reported
+        p_value: 0.016096579
+        p_adjust: 0.0978107
+        significant: true
+    reference: PMID:31432181
+    reference_title: Clinical significance and prospective molecular mechanism of C-C motif chemokine
+      receptors in patients with early-stage pancreatic ductal adenocarcinoma after pancreaticoduodenectomy
+    annotation_source: MSigDB C2
+    method: Early-stage pancreatic ductal adenocarcinomas grouped by CCR5 expression after pancreaticoduodenectomy.
+    membership_size: 113
+    membership_note: The CCR5 analysis retained 113 genes from this signature.
+    correction: GSEA FDR < 0.25 and nominal P < 0.05.
+    significance_threshold: 0.25
+    summary: The CCR5-high table gives NES 1.721657. The result passes both thresholds.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6775805.1/Supplementary_Data4.pdf#page=8
+  - analysis_role: reanalysis
+    tool: GSEA
+    reported_terms:
+      - reported_label: LENAOUR_DENDRITIC_CELL_MATURATION_UP
+        authors_stance: reported
+        p_value: 0.041584
+        p_adjust: 0.160886
+        significant: true
+    reference: PMID:31432181
+    reference_title: Clinical significance and prospective molecular mechanism of C-C motif chemokine
+      receptors in patients with early-stage pancreatic ductal adenocarcinoma after pancreaticoduodenectomy
+    annotation_source: MSigDB C2
+    method: Early-stage pancreatic ductal adenocarcinomas grouped by CCR6 expression after pancreaticoduodenectomy.
+    membership_size: 113
+    membership_note: The CCR6 analysis retained 113 genes from this signature.
+    correction: GSEA FDR < 0.25 and nominal P < 0.05.
+    significance_threshold: 0.25
+    summary: The CCR6-high table gives NES 1.580819. The result passes both thresholds.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6775805.1/Supplementary_Data6.pdf#page=13
+  - analysis_role: reanalysis
+    tool: GSEA
+    reported_terms:
+      - reported_label: LENAOUR_DENDRITIC_CELL_MATURATION_UP
+        authors_stance: reported
+        p_value: 0.078125
+        p_adjust: 0.352667
+        significant: false
+    reference: PMID:31432181
+    reference_title: Clinical significance and prospective molecular mechanism of C-C motif chemokine
+      receptors in patients with early-stage pancreatic ductal adenocarcinoma after pancreaticoduodenectomy
+    annotation_source: MSigDB C2
+    method: Early-stage pancreatic ductal adenocarcinomas grouped by CCR9 expression after pancreaticoduodenectomy.
+    membership_size: 113
+    membership_note: The CCR9 analysis retained 113 genes from this signature.
+    correction: GSEA FDR < 0.25 and nominal P < 0.05.
+    significance_threshold: 0.25
+    summary: The CCR9-high table gives NES 1.471992. The result does not pass the joint threshold.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6775805.1/Supplementary_Data8.pdf#page=13
+  - analysis_role: reanalysis
+    tool: GSEA
+    reported_terms:
+      - reported_label: LENAOUR_DENDRITIC_CELL_MATURATION_UP
+        authors_stance: reported
+        p_adjust: 0.16625588
+        significant: true
+    reference: PMID:30518876
+    reference_title: Obesity-associated inflammation promotes angiogenesis and breast cancer via angiopoietin-like
+      4
+    annotation_source: MSigDB
+    method: Basal-like breast tumor expression profiles grouped by growth-factor expression tertiles.
+    correction: GSEA FDR < 0.25.
+    significance_threshold: 0.25
+    summary: >-
+      The authors label the negative-NES end of this comparison as enrichment in the ANGPTL4-high
+      group. Table S1 reports NES -1.4093765 for this signature.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6440811.1/NIHMS1512660-supplement-2.pdf#page=14
+  - analysis_role: reanalysis
+    tool: GSEA
+    reported_terms:
+      - reported_label: LENAOUR_DENDRITIC_CELL_MATURATION_UP
+        authors_stance: reported
+        p_adjust: 0.1815102
+        significant: true
+    reference: PMID:30518876
+    reference_title: Obesity-associated inflammation promotes angiogenesis and breast cancer via angiopoietin-like
+      4
+    annotation_source: MSigDB
+    method: Basal-like breast tumor expression profiles grouped by growth-factor expression tertiles.
+    correction: GSEA FDR < 0.25.
+    significance_threshold: 0.25
+    summary: >-
+      The authors label the negative-NES end of this comparison as enrichment in the VEGFA-low, ANGPTL4-high
+      group. Table S4 reports NES -1.4686137 for this signature.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6440811.1/NIHMS1512660-supplement-2.pdf#page=38
+  - reference: PMID:25415051
+    reference_title: RUNX1, a transcription factor mutated in breast cancer, controls the fate of ER-positive
+      mammary luminal cells.
+    analysis_role: reanalysis
+    tool: GSEA
+    annotation_source: MSigDB C2 CGP v3.1
+    method: Gene-set enrichment comparing Runx1-null with wild-type mouse mammary luminal cells.
+    membership_size: 94
+    membership_note: The original worksheet tested 94 genes from its version of the signature.
+    correction: GSEA FDR q ≤ 0.25.
+    significance_threshold: 0.25
+    summary: Figure 4 source data, worksheet b, lists the signature on the wild-type side with NES -1.1986352.
+      The reported FDR exceeds the stated cutoff.
+    data_url: https://cdn.elifesciences.org/articles/03881/elife-03881-fig4-data1-v2.xlsx
+    reported_terms:
+      - reported_label: LENAOUR_DENDRITIC_CELL_MATURATION_UP
+        authors_stance: reported
+        p_value: 0.14985591
+        p_adjust: 0.54839724
+        significant: false
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 114
+    membership_note: The worksheet reports 114 tested genes for this 115-gene released signature.
+    correction: >-
+      The DCIS workbook reports FDR for each gene-set test. The paper gives a 10% FDR threshold
+      for individual genes and specifies no cutoff for these pathway tests.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Up, tests the higher direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: LENAOUR_DENDRITIC_CELL_MATURATION_UP
+        authors_stance: reported
+        p_value: 2.0e-05
+        p_adjust: 0.00068
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 114
+    membership_note: The worksheet reports 114 tested genes for this 115-gene released signature.
+    correction: >-
+      The DCIS workbook reports FDR for each gene-set test. The paper gives a 10% FDR threshold
+      for individual genes and specifies no cutoff for these pathway tests.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Dn, tests the lower direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: LENAOUR_DENDRITIC_CELL_MATURATION_UP
+        authors_stance: reported
+        p_value: 0.99998
+        p_adjust: 1
