@@ -8,9 +8,12 @@ taxon:
 direction: UP
 n_genes: 16
 description: >-
-  MSigDB maps the induced rat FE-8 fibroblast transcripts in Lund Table 2 to human symbols. The card labels
-  the treatment azacitidine. The paper identifies the demethylating drug as 5-aza-2-deoxycytidine, or decitabine.
-  The study also investigated MEK inhibition in a separate comparison.
+  The MSigDB card attributes 16 rat FE-8 fibroblast probes to Lund Table 2. In GSE4427 every one has higher
+  signal in both decitabine-treated FE-8 samples than in the FE-8 control. The card calls the drug azacitidine,
+  while the paper and GEO identify decitabine. The authors linked repression of selected loci, including CLU,
+  SDC4 and TIMP2, to oncogenic RAS–MEK/ERK signaling and methylation using U0126 and decitabine. The deposited
+  arrays establish the decitabine response for all 16 probes. H3-3B is the only released human symbol outside
+  the scoring background.
 contexts:
   - term:
       id: CL:0000057
@@ -43,10 +46,27 @@ associations:
         reference_title: Oncogenic HRAS suppresses clusterin expression through promoter hypermethylation.
         supports: SUPPORT
         evidence_source: IN_VITRO
-        snippet: within the clusterin promoter and within a CpG island of the Mmp2 promoter by bisulphite sequencing
+        snippet: Hypermethylation of putative regulatory elements in HRAS-transformed cells as compared to
+          immortalized fibroblasts was detected within a CpG island 14.5 kb upstream of clusterin
         explanation: >-
-          The clusterin promoter observation directly supports methylation-dependent repression at the CLU
-          locus.
+          The authors verified methylation at the clusterin locus in the transformed fibroblasts and identified
+          CLU among the MEK/ERK-dependent targets.
+      - reference: PMID:16568090
+        reference_title: Oncogenic HRAS suppresses clusterin expression through promoter hypermethylation.
+        snippet: the demethylating agent 5-Aza-2-deoxycytidine and with the MEK1,2 inhibitor U0126
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          The defining study identifies the demethylating agent as decitabine and documents the MEK inhibitor
+          used to assess pathway dependence.
+      - reference: GEO:GSE4427
+        reference_title: Methylation induced by the RAS oncogene
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          For the CLU probe M64733mRNA_s_at the deposited signal rises from 2136 in the FE-8 control (GSM99624)
+          to 3799 and 3293 after decitabine (GSM99625 and GSM99626). All 16 MSigDB probe identifiers follow
+          that direction. The series contains no U0126 arm.
   - term:
       id: GO:0030155
       label: regulation of cell adhesion
@@ -73,12 +93,11 @@ associations:
       id: GO:0006596
       label: polyamine biosynthetic process
     aspect: biological_process
-    category: supporting_process
+    category: marker_driven_plausible
     confidence: low
     specificity: broadly_expressed
     seed_source: curator_added
     recovery_status: annotation_supported
-    insight: confirmatory
     curator_note: >-
       ODC1 and AMD1 supply precursors for polyamine synthesis. They provide a small, functionally related subset
       with weak statistical support. The source expression comparison does not establish increased polyamine
