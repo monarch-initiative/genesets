@@ -1,0 +1,163 @@
+gene_set_id: LIT:FLY_ABNORMAL_EYE_COLOR
+gene_set_name: FLY_ABNORMAL_EYE_COLOR
+collection: LIT:GENETIC
+taxon:
+  id: NCBITaxon:7227
+  label: Drosophila melanogaster
+direction: NA
+n_genes: 67
+description: >-
+  Genes whose mutation FlyBase curates as ABNORMAL EYE COLOR (FBcv:0000355), from the
+  FB2026_04 genotype_phenotype_data file, restricted to single-allele genotypes so
+  each phenotype is attributable to one gene. This is the oldest phenotype class in
+  animal genetics — white was the first Drosophila mutant described — and it is the
+  best case in this batch for the question the corpus exists to ask, because the
+  mechanism behind eye colour is not named by the phenotype. A substantial minority
+  of these genes are not pigment enzymes at all but the trafficking machinery that
+  builds the pigment granule, a lysosome-related organelle — 10 of the 67 carry
+  vacuolar transport — with the remainder spanning the pigment-biosynthetic enzymes
+  and a tail of genes in other processes.
+  MEMBERSHIP CAPTURE, and the raw count is misleading. 584 genes carry this phenotype
+  in FB2026_04. 391 of them are OTHER DROSOPHILA SPECIES (FlyBase writes these
+  Dafs\w, Dame\cn, Dalb\bw and so on) — the classical interspecies eye-colour mutants
+  FlyBase catalogues — and are dropped, leaving 193 melanogaster genes. Of those, 126
+  resolve to no GO Consortium fly GAF symbol, and their names say largely why:
+  Darkened-eye, Washed-eye, Salmon, Pigmentless, strain designations such as C42,
+  S16.6 and W143, and enhancer-screen isolates such as E(w[a])705 are characteristic
+  of classical mutations never mapped to a molecular product. All 126 do have a
+  FlyBase FBgn gene record, so what is established is that they carry no GO
+  annotation, not that they could never carry one; this capture does not separate
+  uncloned genes from merely unannotated ones. The scored membership is the
+  remaining 67. All
+  eleven classic eye-colour loci (w, bw, st, cn, v, ry, g, rb, cm, lt, pn) are in it.
+  (rb is ruby; ru is roughoid, a rough-eye gene, and is not in this membership.)
+  CIRCULARITY, and this set is the CLEAN one. Of the 12 testable members carrying
+  compound eye pigmentation (GO:0048072), only 2 share a PMID between the phenotype
+  record and the GO annotation — 17%, the 71st percentile of 79 lineage-excluded
+  control terms (median 10%) with a paper-count-matched null p of 0.200, so not
+  distinguishable from what these genes' paper counts predict. The whole set behaves
+  that way: its control distribution tops out at 36%, against 83% for the male-sterile
+  set in the same batch. See LIT_FLY_MALE_STERILE.yaml for the contrast and what it
+  implies about when a MOD phenotype set is safe to score.
+  All circularity figures here are measured on the SCORED membership; see
+  LIT_FLY_MALE_STERILE.yaml for the full method note.
+associations:
+  - term:
+      id: GO:0030123
+      label: AP-3 adaptor complex
+    aspect: cellular_component
+    category: core_component
+    confidence: high
+    specificity: ubiquitous
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    insight: mechanistic
+    curator_note: >-
+      THE RESULT OF THIS SET: all 4 genes GO annotates to the fly AP-3 adaptor
+      complex are in the membership, 4 of 4, nominal p ~5e-10. They are garnet (g),
+      ruby (rb), carmine (cm) and orange (or) — four classical eye-colour mutants,
+      named for their pigment, that turned out to be the four subunits of a
+      housekeeping vesicle-coat adaptor. Mechanistic in the strict sense: "abnormal
+      eye color" entails nothing about adaptor-mediated cargo sorting, and a reader
+      given only the phenotype would not predict it. Circularity CANNOT be quoted at
+      n=4, but the direction is worth recording because it is the opposite of this
+      batch's other sets: 4 testable, ZERO sharing a PMID with the phenotype record.
+      The AP-3 annotation was written from biochemistry and cell biology, not from
+      the papers that scored the eye colour.
+  - term:
+      id: GO:0007034
+      label: vacuolar transport
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: ubiquitous
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    insight: mechanistic
+    curator_note: >-
+      10 of 72 annotated genes, nominal p ~2e-12, and the process form of the same
+      finding. The carriers are Uvrag, VhaAC39-1, Vps16A, car, cm, dor, g, lt, or and
+      p — i.e. HOPS/CORVET (Vps16A, car = carnation/Vps33A, dor = deep orange/Vps18,
+      lt = light/Vps41), AP-3 (cm, g, or), a V-ATPase subunit and pink (p). The
+      pigment granule is a lysosome-related organelle, so the genes that fill it are
+      the genes that build lysosomes; this is why mutating a trafficking gene changes
+      eye colour without the gene having anything to do with pigment chemistry.
+      Lysosomal transport (GO:0007041, 7 of 32) and protein localization to lysosome
+      (GO:0061462, 5 of 9) are the same signal at different granularity. Circularity
+      is too thin to quote (7 testable, 2 shared), in the same clean direction.
+  - term:
+      id: GO:0048757
+      label: pigment granule maturation
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: cell_type_specific
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    insight: mechanistic
+    curator_note: >-
+      6 of 7 annotated genes, nominal p ~8e-14 — the term is almost wholly contained
+      in this membership. Carriers Rab32, ca, car, g, p and rb. This sits between the
+      tautological pigmentation terms and the trafficking mechanism: it names pigment,
+      so it is not independent of the phenotype, but "maturation" is the organelle
+      biogenesis claim rather than a restatement of colour. Filed mechanistic for that
+      reason, with the caveat that a reader could argue it merely restates the
+      phenotype at one remove. Circularity too thin (6 testable) but again 0 shared.
+  - term:
+      id: GO:0019889
+      label: pteridine metabolic process
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: cell_type_specific
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      4 of 4 annotated genes, nominal p ~5e-10. The drosopterin branch — Drosophila
+      eyes carry two pigment classes, brown ommochromes and red pteridines, and this
+      is the biosynthetic arm of the second. Confirmatory rather than mechanistic:
+      unlike the trafficking result, a pigment-biosynthesis term is what a reader
+      would predict from "abnormal eye color", and it recovers the enzymes rather
+      than telling us anything the phenotype did not.
+  - term:
+      id: GO:0048072
+      label: compound eye pigmentation
+    aspect: biological_process
+    category: nonspecific
+    confidence: high
+    specificity: cell_type_specific
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    artifact_cause: screen_or_assay_artifact
+    insight: confirmatory
+    curator_note: >-
+      12 of 14 annotated genes, nominal p ~7e-27, and the restatement of the
+      selection criterion: a gene is in this set because its mutation changed eye
+      colour, and this term says the gene pigments the compound eye. Filed nonspecific
+      with artifact_cause screen_or_assay_artifact on the same grounds as
+      determination of adult lifespan in the lifespan sets, so that a method cannot
+      score it as recovered biology. Note that its circularity is LOW (2 of 12
+      testable, 17%, null p=0.200) — being tautological and being circular are
+      different properties, and this term is the first and not the second. The whole
+      pigmentation family above it (GO:0043473 25 of 78, GO:0048066, GO:0048069) is
+      the same restatement at lower resolution.
+  - term:
+      id: GO:0007220
+      label: Notch receptor processing
+    aspect: biological_process
+    category: nonspecific
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    artifact_cause: multifunctional_gene_bias
+    insight: confirmatory
+    curator_note: >-
+      6 of 15 annotated genes, nominal p ~6e-11, and a trap worth recording. Notch
+      has nothing to do with eye colour; the term enriches because proteolytic
+      activation of Notch happens in the endosome, so the same HOPS and AP-3 genes
+      that build the pigment granule also carry Notch-processing annotations. It is
+      true of the genes and false of the phenotype. Filed nonspecific with
+      artifact_cause multifunctional_gene_bias: the signal is carried by the
+      trafficking genes' second job, not by this set's biology.
