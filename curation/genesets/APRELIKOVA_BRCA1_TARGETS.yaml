@@ -27,7 +27,7 @@ associations:
       id: GO:0007095
       label: mitotic G2 DNA damage checkpoint signaling
     aspect: biological_process
-    category: core_process
+    category: supporting_process
     confidence: medium
     seed_source: curator_added
     recovery_status: annotation_gap
@@ -45,8 +45,8 @@ associations:
         snippet: BRCA1-deficient cells were unable to sustain G(2)/M growth arrest after exposure to ionizing
           radiation.
         explanation: >-
-          The arrest experiment tests checkpoint function. The transcript list contains the checkpoint regulator
-          SFN.
+          The irradiation experiment tested sustained arrest in Brca1-deficient mouse cells. SFN is represented
+          in the projected expression list, which measures transcript abundance rather than checkpoint function.
   - term:
       id: GO:0007010
       label: cytoskeleton organization
@@ -69,6 +69,15 @@ associations:
       query_size: 48
       target_size: 1224
       overlap_genes: [ACTA1, ACTA2, ACTC1, DLG1, KRT8, NEFL, ROCK2, SPTAN1, TPM1, TUBA1A, VIM]
+    evidence:
+      - reference: PMID:11384963
+        reference_title: BRCA1 is a selective co-activator of 14-3-3 sigma gene transcription in mouse embryonic
+          stem cells.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        snippet: stress response genes, cytoskeleton genes
+        explanation: >-
+          The authors identified cytoskeletal genes among the decreased transcripts.
   - term:
       id: GO:0006412
       label: translation
@@ -91,3 +100,54 @@ associations:
       query_size: 48
       target_size: 387
       overlap_genes: [DDX3X, EIF2S1, EIF3C, EPRS1, SARS1, WARS1]
+    evidence:
+      - reference: PMID:11384963
+        reference_title: BRCA1 is a selective co-activator of 14-3-3 sigma gene transcription in mouse embryonic
+          stem cells.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        snippet: genes involved in protein synthesis and degradation
+        explanation: >-
+          The authors identified protein synthesis genes among the lower transcripts.
+  - term:
+      id: GO:0008540
+      label: proteasome regulatory particle, base subcomplex
+    aspect: cellular_component
+    category: marker_driven_plausible
+    confidence: low
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      PSMC1 and PSMC2 encode two ATPases of the proteasome regulatory base. The original microarray reported
+      a protein degradation group, but these two carriers have an adjusted P of 1 and do not measure proteasomal
+      activity.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.000388958
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 48
+      target_size: 12
+      overlap_genes: [PSMC1, PSMC2]
+  - term:
+      id: GO:0009408
+      label: response to heat
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: low
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      DNAJA1 and HSP90AA1 encode chaperones, and EIF2S1 also carries the heat-response annotation. These lower
+      transcripts give limited context for the broad stress group reported in the study. No heat challenge
+      was applied and the adjusted P is 1.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.0009834113
+      p_adjust: 1.0
+      overlap: 3
+      query_size: 48
+      target_size: 79
+      overlap_genes: [DNAJA1, EIF2S1, HSP90AA1]
