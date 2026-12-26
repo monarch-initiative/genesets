@@ -1,0 +1,230 @@
+gene_set_id: MSIGDB:LIU_CMYB_TARGETS_UP
+gene_set_name: LIU_CMYB_TARGETS_UP
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 162
+description: >-
+  Transcripts higher in human MCF-7 breast carcinoma cells expressing native cellular MYB relative to
+  matched vector controls. The Table S1 selection uses an average cMyb/control ratio at least 2. All 177
+  released Affymetrix probes meet that cutoff in the two GSE2815 replicates, and 162 distinct human genes
+  are mapped in this MSigDB release. The expression contrast measures responsiveness and does not establish
+  direct MYB binding.
+series: SERIES:LIU_CMYB_TARGETS
+series_role: higher_with_native_cellular_MYB_versus_control_in_MCF7
+contexts:
+  - term:
+      id: MONDO:0004989
+      label: breast carcinoma
+    context_type: disease
+    role_note: Liu et al. profiled the human MCF-7 breast carcinoma cell line.
+associations:
+  - term:
+      id: GO:0010038
+      label: response to metal ion
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      Four metallothionein genes contribute to this association. The mapped probes have the Affymetrix
+      x_at designation, so related transcripts can contribute to their signals. This supports a metallothionein-family
+      expression response. The study did not manipulate or measure metal concentrations.
+    evidence:
+      - reference: PMID:16205643
+        reference_title: Oncogenic mutations cause dramatic, qualitative changes in the transcriptional
+          activity of c-Myb.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          The two matched GSE2815 replicates give mean cellular MYB/control ratios of 4.11 for MT1F (217165_x_at),
+          7.40 for MT1H (211456_x_at), 4.68 for MT1X (208581_x_at), 2.86 for MT2A (212185_x_at).
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.0437167
+      p_adjust: 1.0
+      overlap: 6
+      query_size: 160
+      target_size: 310
+      overlap_genes: [ASS1, IMPA2, MT1F, MT1H, MT1X, MT2A]
+  - term:
+      id: GO:0005764
+      label: lysosome
+    aspect: cellular_component
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      The higher RNAs include the lysosomal hydrolases AGA and IDS and the lysosomal membrane transporter
+      CTNS. This supports a lysosomal component in the expression response. The array does not establish
+      changes in lysosome abundance or activity.
+    evidence:
+      - reference: PMID:16205643
+        reference_title: Oncogenic mutations cause dramatic, qualitative changes in the transcriptional
+          activity of c-Myb.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          The two matched GSE2815 replicates give mean cellular MYB/control ratios of 20.05 for AGA (204333_s_at),
+          2.51 for IDS (212221_x_at), 2.67 for CTNS (36566_at).
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.003110613
+      p_adjust: 1.0
+      overlap: 15
+      query_size: 160
+      target_size: 816
+      overlap_genes: [AGA, CTNS, CXCR4, ECE1, FABP5, IDS, LITAF, LNPEP, MARCHF3, MMD, PYGB, SERPINA3,
+        SLC31A2, SPG11, TSPAN1]
+published_analyses:
+  - reference: PMID:25415051
+    reference_title: RUNX1, a transcription factor mutated in breast cancer, controls the fate of ER-positive
+      mammary luminal cells
+    analysis_role: reanalysis
+    tool: GSEA
+    method: Runx1-null versus wild-type mouse mammary luminal cells.
+    annotation_source: MSigDB
+    correction: GSEA FDR q ≤ 0.25.
+    data_url: https://cdn.elifesciences.org/articles/03881/elife-03881-fig4-data1-v2.xlsx
+    summary: Figure 4 source data 1, worksheet b, lists the signature on the wild-type side (NES -0.7275539).
+      Its q-value is 1.
+    reported_terms:
+      - reported_label: LIU_CMYB_TARGETS_UP
+        authors_stance: reported
+        p_value: 0.96428573
+        p_adjust: 1
+        significant: false
+    membership_size: 134
+    membership_note: The study reports 134 background or tested members of this signature. The current
+      release maps 162 genes.
+    significance_threshold: 0.25
+  - reference: PMID:28706887
+    reference_title: Associations between gene expression profiles of invasive breast cancer and Breast
+      Imaging Reporting and Data System MRI lexicon
+    analysis_role: reanalysis
+    tool: GSEA
+    method: Expression-defined subgroups of invasive breast tumors with matched MRI.
+    annotation_source: MSigDB v5.2
+    correction: GSEA FDR < 0.25, with nominal P < 0.01 used when no gene sets meet the FDR cutoff.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC5507787.1/astr-93-18-s003.pdf#page=18
+    summary: Supplementary Data 3 reports NES 1.1165624. The result falls outside both stated thresholds.
+    reported_terms:
+      - reported_label: LIU_CMYB_TARGETS_UP
+        authors_stance: reported
+        p_value: 0.2994012
+        p_adjust: 0.8755932
+        significant: false
+    membership_size: 57
+    membership_note: The study reports 57 background or tested members of this signature. The current
+      release maps 162 genes.
+    significance_threshold: 0.25
+  - reference: PMID:31877778
+    reference_title: N-Terminal Truncated Myb with New Transcriptional Activity Produced Through Use of
+      an Alternative MYB Promoter in Salivary Gland Adenoid Cystic Carcinoma
+    analysis_role: reanalysis
+    tool: clusterProfiler v3.10.1
+    method: Over-representation analysis of higher RNA in SW620 colorectal carcinoma cells expressing
+      the naturally occurring N-terminally truncated MYB isoform relative to empty vector.
+    annotation_source: MSigDB C2
+    correction: Table S3 reports p.adjust and qvalue separately. The recorded adjusted P is the p.adjust
+      column.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC7016764.1/cancers-12-00045-s001.zip
+    summary: Table S3 row 3 reports overlap of 19/371 upregulated genes, against 165/21105 in the background.
+      Figure 6 includes the signature among sets enriched in both isoform analyses.
+    reported_terms:
+      - reported_label: LIU_CMYB_TARGETS_UP
+        authors_stance: reported
+        p_value: 1.04752558131233e-10
+        p_adjust: 1.47740084475416e-07
+        significant: true
+    membership_size: 165
+    membership_note: The study reports 165 background or tested members of this signature. The current
+      release maps 162 genes.
+  - reference: PMID:31877778
+    reference_title: N-Terminal Truncated Myb with New Transcriptional Activity Produced Through Use of
+      an Alternative MYB Promoter in Salivary Gland Adenoid Cystic Carcinoma
+    analysis_role: reanalysis
+    tool: clusterProfiler v3.10.1
+    method: Over-representation analysis of higher RNA in SW620 colorectal carcinoma cells expressing
+      the full-length MYB relative to empty vector.
+    annotation_source: MSigDB C2
+    correction: Table S3 reports p.adjust and qvalue separately. The recorded adjusted P is the p.adjust
+      column.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC7016764.1/cancers-12-00045-s001.zip
+    summary: Table S3 row 426 reports overlap of 20/218 upregulated genes, against 165/21105 in the background.
+      Figure 6 includes the signature among sets enriched in both isoform analyses.
+    reported_terms:
+      - reported_label: LIU_CMYB_TARGETS_UP
+        authors_stance: reported
+        p_value: 5.89934019792181e-16
+        p_adjust: 1.48486392781692e-12
+        significant: true
+    membership_size: 165
+    membership_note: The study reports 165 background or tested members of this signature. The current
+      release maps 162 genes.
+  - reference: PMID:35900472
+    reference_title: Proliferation and self-renewal are differentially sensitive to NRASG12V oncogene
+      levels in an acute myeloid leukemia cell line
+    analysis_role: reanalysis
+    tool: GSEA v4.1.0
+    method: Comparison of moderate versus absent NRAS G12V expression in the B11 acute myeloid leukemia
+      line.
+    annotation_source: MSigDB v7.2
+    correction: GSEA FDR q-value.
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9633370/#T1
+    summary: Table 1 lists the signature among sets enriched with moderate NRAS G12V (NES 1.64). The table
+      prints the nominal P as 0.00.
+    reported_terms:
+      - reported_label: LIU_CMYB_TARGETS_UP
+        authors_stance: reported
+        p_adjust: 0.01
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 161
+    membership_note: The worksheet reports 161 tested genes for this 162-gene released signature.
+    correction: The workbook reports FDR per gene set. The study gives a 10% FDR threshold for individual
+      genes and specifies no cutoff for these pathway rows.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Up, tests the higher direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: LIU_CMYB_TARGETS_UP
+        authors_stance: reported
+        p_value: 0.93397
+        p_adjust: 1
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 161
+    membership_note: The worksheet reports 161 tested genes for this 162-gene released signature.
+    correction: The workbook reports FDR per gene set. The study gives a 10% FDR threshold for individual
+      genes and specifies no cutoff for these pathway rows.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Dn, tests the lower direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: LIU_CMYB_TARGETS_UP
+        authors_stance: reported
+        p_value: 0.06604
+        p_adjust: 0.64149
