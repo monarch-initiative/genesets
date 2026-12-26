@@ -1,0 +1,91 @@
+gene_set_id: MSIGDB:ELVIDGE_HIF2A_TARGETS_UP
+gene_set_name: ELVIDGE_HIF2A_TARGETS_UP
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 6
+description: >-
+  MSigDB selects six increased transcripts from the HIF2si column of Supplementary Tables 3 and 4 at q < 0.01.
+  In GSE3188, MCF-7 mammary carcinoma cells exposed to HIF-2α siRNA were compared with transfection-reagent
+  controls under the same hypoxic conditions. UP describes the knockdown contrast.
+contexts:
+  - term:
+      id: CL:0002327
+      label: mammary gland epithelial cell
+    context_type: cell_type
+    role_note: The source used human MCF-7 breast carcinoma cells.
+  - term:
+      id: PR:000007106
+      label: endothelial PAS domain-containing protein 1
+    context_type: genetic_perturbation
+    role_note: Small interfering RNA depleted HIF-2α, encoded by EPAS1.
+associations:
+  - term:
+      id: GO:0071456
+      label: cellular response to hypoxia
+    aspect: biological_process
+    category: core_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_gap
+    insight: confirmatory
+    curator_note: >-
+      MSigDB maps LOX and JAK2 to the positive HIF2si expression contrast in the oxygen-response experiment.
+      None of the six encoded proteins carries cellular response to hypoxia in the benchmark. The experimental
+      design motivates this term, with no inference of direct HIF-2α binding.
+    evidence:
+      - reference: PMID:16565084
+        reference_title: 'Concordant regulation of gene expression by hypoxia and 2-oxoglutarate-dependent
+          dioxygenase inhibition: the role of HIF-1alpha, HIF-2alpha, and other pathways.'
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        snippet: By using short interfering RNA-based suppression of HIF-alpha subunits
+        explanation: >-
+          The study used knockdown to distinguish HIF-dependent expression responses. GSE3188 documents the
+          hypoxic HIF-2α and control arms, and the MSigDB card specifies the HIF2si column.
+  - term:
+      id: GO:0004713
+      label: protein tyrosine kinase activity
+    aspect: molecular_function
+    category: marker_driven_plausible
+    confidence: low
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      JAK2 and RET encode a cytoplasmic kinase and a receptor kinase, respectively. The adjusted P is 1. Their
+      higher transcript levels yield a limited kinase signature without a measurement of enzyme activity.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.0007600975
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 6
+      target_size: 140
+      overlap_genes: [JAK2, RET]
+  - term:
+      id: GO:0030198
+      label: extracellular matrix organization
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: low
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      LOX encodes a matrix crosslinking enzyme. It is the sole carrier of matrix organization, with adjusted
+      P of 1. The six-gene subset provides no measure of matrix remodeling.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.06552554
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 6
+      target_size: 218
+      overlap_genes: [LOX]
