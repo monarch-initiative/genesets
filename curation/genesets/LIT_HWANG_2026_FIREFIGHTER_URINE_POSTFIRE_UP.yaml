@@ -1,0 +1,125 @@
+gene_set_id: LIT:HWANG_2026_FIREFIGHTER_URINE_POSTFIRE_UP
+gene_set_name: HWANG_2026_FIREFIGHTER_URINE_POSTFIRE_UP
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+series: SERIES:HWANG_2026_FIREFIGHTER_URINE_POSTFIRE
+series_role: up
+n_genes: 43
+description: >-
+  Urine proteins higher in firefighters sampled within 24 h after an
+  emergency fire than in baseline samples taken after at least seven days
+  without fire activity, from Hwang et al. (Environ Health 2026,
+  PMID:43230031, https://pmc.ncbi.nlm.nih.gov/articles/PMC13894307/). The
+  study asks whether fire-smoke exposure leaves a proteomic signature
+  linked to cancer risk.
+  MEMBERSHIP: Table S2 (1,077 urine protein groups, label-free LC-MS/MS),
+  post versus pre fold change of 1.5 or more and P below 0.05: 43
+  proteins, matching the paper's count.
+  DESIGN AND BACKGROUND: the paper says the cut was an adjusted p value,
+  but the table's P column reproduces the 43 and 32 only as raw p values;
+  after BH correction over the 939 tested proteins, one protein passes. The
+  comparison is 20 post samples against 30 baseline samples: 20
+  firefighters gave paired pre and post urine and 10 gave baseline only.
+  The paper does not say whether its test used the pairing. Post samples
+  were collected first, within 24 h of a fire, and baselines later.
+  Enrichment ran in ShinyGO against the genome,
+  on up and down lists merged in the main analysis.
+  INTERPRETATION: against the 1,064 urine proteins detected, nothing
+  tested here is enriched. Basement membrane (COL4A5, LAMA4, LAMC1), which
+  carries the authors' small cell lung cancer and pathways in cancer hits,
+  is 12-fold over the genome and 2.2-fold over detected proteins (p about
+  0.15); extracellular exosome drops from 7.4-fold to 1.3-fold. Several
+  hits are skin proteins (KRT5, KRT31, DSG3), likely from self-collected
+  urine.
+contexts:
+- term:
+    id: UBERON:0001088
+    label: urine
+  context_type: anatomical_structure
+  role_note: Self-collected spot urine, label-free LC-MS/MS; 30 firefighters in Oklahoma, 28 of them men.
+associations:
+- term:
+    id: GO:0005604
+    label: basement membrane
+  seed_source: enrichment_recovered
+  aspect: cellular_component
+  category: nonspecific
+  confidence: high
+  specificity: broadly_expressed
+  recovery_status: annotation_supported
+  artifact_cause: screen_or_assay_artifact
+  curator_note: >-
+    Stands in for the authors' KEGG small cell lung cancer, ECM-receptor
+    interaction and pathways in cancer hits, which share COL4A5, LAMA4 and
+    LAMC1. Twelve-fold over the genome but 2.2-fold over the detected urine
+    proteins (p about 0.15). Kidney basement membrane proteins are normal
+    urine constituents; they say nothing about cancer.
+  evidence:
+  - reference: PMID:43230031
+    reference_title: Fire-Smoke Induced Protein Alterations in Firefighters' Body Fluids Identify Prognostic Pan-cancer Biomarkers
+    supports: SUPPORT
+    evidence_source: HUMAN_CLINICAL
+    snippet: small cell lung cancer, ECM-receptor interactions
+    explanation: The authors' top enriched pathways for the high-confidence urine proteins.
+- term:
+    id: GO:0070062
+    label: extracellular exosome
+  seed_source: curator_added
+  aspect: cellular_component
+  category: nonspecific
+  confidence: high
+  specificity: ubiquitous
+  recovery_status: annotation_supported
+  artifact_cause: screen_or_assay_artifact
+  curator_note: >-
+    Added as the background control: 33 carriers, 7.4-fold over the genome
+    and 1.3-fold over the detected urine proteins. Most urine proteins carry
+    this term, so a genome background turns any urine list into an
+    enrichment.
+- term:
+    id: GO:0007596
+    label: blood coagulation
+  seed_source: curator_added
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  specificity: lineage_shared
+  recovery_status: annotation_supported
+  curator_note: >-
+    Three carriers (FGG, SERPIND1, VWF), the authors' complement and
+    coagulation cascades. 1.9-fold over detected urine proteins (p about
+    0.2); not enriched once the background is right.
+published_analyses:
+- reference: PMID:43230031
+  reference_title: Fire-Smoke Induced Protein Alterations in Firefighters' Body Fluids Identify Prognostic Pan-cancer Biomarkers
+  analysis_role: original
+  tool: ShinyGO
+  method: >-
+    ShinyGO KEGG, Reactome and RGD disease enrichment on up and down urine
+    and serum lists, then on the 47 urine and 7 serum proteins detected in
+    at least 70 percent of samples, against the genome.
+  annotation_source: KEGG
+  membership_size: 43
+  correction: none
+  significance_threshold: 0.05
+  data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13894307/
+  summary: >-
+    Tables S4 and S6: up proteins enriched for ECM-receptor interaction,
+    human papillomavirus infection, pathways in cancer, focal adhesion,
+    PI3K-Akt signalling, complement and coagulation cascades, and small
+    cell lung cancer.
+  snippet: using a threshold of at least 1.5-fold change and adjusted p-value
+  reported_terms:
+  - reported_label: ECM-receptor interaction
+    reported_id: hsa04512
+    significant: true
+    authors_stance: highlighted
+    note: KEGG pathway with no matching GO term; the basement membrane association stands in for its three carriers.
+  - reported_label: Small cell lung cancer
+    reported_id: hsa05222
+    significant: true
+    authors_stance: highlighted
+    note: KEGG disease pathway with no GO equivalent, carried by the same basement membrane proteins.
