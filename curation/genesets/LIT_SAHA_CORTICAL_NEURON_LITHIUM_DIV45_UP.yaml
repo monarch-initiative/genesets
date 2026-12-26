@@ -1,0 +1,98 @@
+gene_set_id: LIT:SAHA_CORTICAL_NEURON_LITHIUM_DIV45_UP
+gene_set_name: SAHA_CORTICAL_NEURON_LITHIUM_DIV45_UP
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 315
+series: SERIES:SAHA_CORTICAL_NEURON_LITHIUM_DIV45
+series_role: higher expression after lithium treatment, including ER proteostasis genes
+description: Saha et al. compared DIV45 cortical neurons exposed to lithium chloride from DIV35 with
+  untreated cultures. Supplementary Table S1, worksheets 1 and 2, gives signed DESeq2 estimates. The
+  text reports 335 higher and 361 lower genes; the workbook contains 334 and 360 gene rows. We applied
+  the stated absolute log2 fold change >0.2, nominal P <0.05 and adjusted P <0.05. Four higher rows
+  and one lower row lack an adjusted P value. Of 330 qualifying rows for this arm, 15 lacked an unambiguous
+  approved HGNC mapping and 0 redundant mappings were collapsed.
+contexts:
+- term:
+    id: CL:0010012
+    label: cerebral cortex neuron
+  context_type: cell_type
+  role_note: D149 human iPSC-derived cortical neurons were cultured to day 45. The cultures represent
+    one control iPSC line.
+- term:
+    id: CHEBI:48607
+    label: lithium chloride
+  context_type: chemical_perturbagen
+  role_note: The neuronal cultures received 1 mM lithium chloride during the final ten days of differentiation,
+    with untreated D149 cultures as controls.
+associations:
+- term:
+    id: GO:0034976
+    label: response to endoplasmic reticulum stress
+  aspect: biological_process
+  category: core_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: ATF4 and XBP1 occur with stress-responsive ER chaperones and quality-control genes,
+    including HERPUD1 and HSPA5. These transcripts support an ER stress response; the signature does
+    not measure unfolded-protein load.
+  evidence:
+  - reference: PMID:38056909
+    reference_title: IMPA1 dependent regulation of phosphatidylinositol 4,5-bisphosphate and calcium
+      signalling by lithium.
+    evidence_source: IN_VITRO
+    supports: SUPPORT
+    explanation: Table S1 sheet 1 gives positive signed expression changes in proteostasis genes.
+      The authors independently tabulate protein processing in the endoplasmic reticulum in the higher-arm
+      KEGG results (sheet 4).
+- term:
+    id: GO:0006457
+    label: protein folding
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: Higher ERP29, PDIA4 and PPIB support a protein-folding component within the lithium
+    response.
+- term:
+    id: GO:0072331
+    label: signal transduction by p53 class mediator
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: Higher CDKN1A, RPS27L and SESN2 support a p53-associated transcriptional response.
+    The contrast does not establish p53 activation.
+published_analyses:
+- reference: PMID:38056909
+  reference_title: IMPA1 dependent regulation of phosphatidylinositol 4,5-bisphosphate and calcium
+    signalling by lithium.
+  analysis_role: original
+  tool: DAVID
+  annotation_source: KEGG_PATHWAY
+  correction: Benjamini (as labelled in the worksheet)
+  data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC10700560.1/LSA-2023-02425_TableS1.xlsx
+  membership_note: Table S1, sheet 4 uses the authors’ directional list before the finite-adjusted-P
+    and HGNC checks used here.
+  reported_terms:
+  - reported_id: hsa04141
+    reported_label: Protein processing in endoplasmic reticulum
+    p_value: 1.43374350658833e-05
+    p_adjust: 0.000822012943777314
+    authors_stance: reported
+  - reported_id: hsa04115
+    reported_label: p53 signaling pathway
+    p_value: 1.14335499728991e-05
+    p_adjust: 0.000822012943777314
+    authors_stance: reported

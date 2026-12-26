@@ -1,0 +1,97 @@
+gene_set_id: LIT:SAHA_CORTICAL_NEURON_LITHIUM_DIV45_DN
+gene_set_name: SAHA_CORTICAL_NEURON_LITHIUM_DIV45_DN
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 330
+series: SERIES:SAHA_CORTICAL_NEURON_LITHIUM_DIV45
+series_role: lower expression after lithium treatment, including synaptic receptors and calcium channels
+description: Saha et al. compared DIV45 cortical neurons exposed to lithium chloride from DIV35 with
+  untreated cultures. Supplementary Table S1, worksheets 1 and 2, gives signed DESeq2 estimates. The
+  text reports 335 higher and 361 lower genes; the workbook contains 334 and 360 gene rows. We applied
+  the stated absolute log2 fold change >0.2, nominal P <0.05 and adjusted P <0.05. Four higher rows
+  and one lower row lack an adjusted P value. Of 359 qualifying rows for this arm, 29 lacked an unambiguous
+  approved HGNC mapping and 0 redundant mappings were collapsed.
+contexts:
+- term:
+    id: CL:0010012
+    label: cerebral cortex neuron
+  context_type: cell_type
+  role_note: D149 human iPSC-derived cortical neurons were cultured to day 45. The cultures represent
+    one control iPSC line.
+- term:
+    id: CHEBI:48607
+    label: lithium chloride
+  context_type: chemical_perturbagen
+  role_note: The neuronal cultures received 1 mM lithium chloride during the final ten days of differentiation,
+    with untreated D149 cultures as controls.
+associations:
+- term:
+    id: GO:0007268
+    label: chemical synaptic transmission
+  aspect: biological_process
+  category: core_process
+  confidence: medium
+  specificity: lineage_shared
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: Lower glutamate and GABA receptor transcripts, including GRIA1, GRIN1, GRIN2B and
+    GABRB2, accompany lower SYN2. Both sides of chemical synapses contribute to the signature.
+  evidence:
+  - reference: PMID:38056909
+    reference_title: IMPA1 dependent regulation of phosphatidylinositol 4,5-bisphosphate and calcium
+      signalling by lithium.
+    evidence_source: IN_VITRO
+    supports: SUPPORT
+    explanation: Figure 6 and Table S1 sheets 2 and 5 document downregulated neurotransmission-related
+      genes. Figure 6C tests selected calcium-channel transcripts separately by qPCR.
+- term:
+    id: GO:0070588
+    label: calcium ion transmembrane transport
+  aspect: biological_process
+  category: core_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: CACNA1B, CACNA1C and CACNA1D encode voltage-gated calcium channel subunits. ITPR2
+    and RYR2 extend the lower-expression program to calcium release from intracellular stores. The
+    signed RNA data are distinct from the study’s calcium-imaging measurements.
+- term:
+    id: GO:0098978
+    label: glutamatergic synapse
+  aspect: cellular_component
+  category: core_component
+  confidence: medium
+  specificity: lineage_shared
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: GRIA1, GRM3, GRM5 and the scaffold DLG2 localize part of the response to glutamatergic
+    synapses. The bulk contrast cannot determine synapse number.
+published_analyses:
+- reference: PMID:38056909
+  reference_title: IMPA1 dependent regulation of phosphatidylinositol 4,5-bisphosphate and calcium
+    signalling by lithium.
+  analysis_role: original
+  tool: DAVID
+  annotation_source: KEGG_PATHWAY
+  correction: Benjamini (as labelled in the worksheet)
+  data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC10700560.1/LSA-2023-02425_TableS1.xlsx
+  membership_note: Table S1, sheet 5 uses the authors’ directional list before the finite-adjusted-P
+    and HGNC checks used here.
+  reported_terms:
+  - reported_id: hsa04724
+    reported_label: Glutamatergic synapse
+    p_value: 1.73329361319217e-11
+    p_adjust: 2.65193922818402e-09
+    authors_stance: highlighted
+  - reported_id: hsa04020
+    reported_label: Calcium signaling pathway
+    p_value: 1.07702747601012e-08
+    p_adjust: 8.23926019147746e-07
+    authors_stance: highlighted
