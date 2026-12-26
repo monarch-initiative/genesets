@@ -33,9 +33,10 @@ associations:
     recovery_status: annotation_supported
     insight: confirmatory
     curator_note: >-
-      CDX2, NODAL, TET1 and MMP2 carry embryo development annotations. Developmental signaling groups were
-      prominent in the original analysis of the reduced transcripts. These independent roles and the reported
-      grouping support the assignment despite an adjusted P of 1.
+      The lower transcripts include the developmental transcription factor CDX2, the ligand NODAL, the chromatin
+      regulator TET1 and the protease MMP2. These distinct roles and the developmental signaling groups in
+      Figure 4B support the embryo-development interpretation. The adjusted P of 1 provides no independent
+      enrichment support.
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
@@ -53,8 +54,8 @@ associations:
         snippet: these different P-TEFb complexes regulate subsets of distinct genes that are important for
           embryonic development
         explanation: >-
-          Figure 4B groups the embryonic stem cell knockdown targets by pathway. The separate knockout tests
-          developmental viability.
+          The abstract links the cyclin-dependent gene subsets to embryonic development. The detailed pathway
+          grouping is recorded under published analyses.
   - term:
       id: GO:0038092
       label: nodal signaling pathway
@@ -81,14 +82,13 @@ associations:
       id: GO:0034243
       label: regulation of transcription elongation by RNA polymerase II
     aspect: biological_process
-    category: marker_driven_plausible
+    category: false_association
     confidence: low
     seed_source: curator_added
     recovery_status: annotation_supported
     curator_note: >-
-      CCNT2, the siRNA target, is itself the sole carrier for regulation of elongation. The adjusted P is 1.
-      Its lower transcript identifies the perturbation but gives little evidence about the elongation activities
-      of the other gene products.
+      CCNT2 is the only annotated carrier, and lower Ccnt2 expression is expected from the siRNA design. This
+      self-hit cannot establish a downstream elongation program among the affected transcripts.
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
@@ -98,6 +98,29 @@ associations:
       query_size: 58
       target_size: 91
       overlap_genes: [CCNT2]
+    artifact_cause: screen_or_assay_artifact
+  - term:
+      id: GO:0072521
+      label: purine-containing compound metabolic process
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: low
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      NT5E and SLC4A7 are the two carriers for purine-containing compound metabolism. NT5E directly connects
+      the reduced set to extracellular nucleotide metabolism. The broad historical DAVID grouping includes
+      glucose metabolism as well. The adjusted P of 1 supplies little support for a general purine metabolic
+      change.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.4209321
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 58
+      target_size: 479
+      overlap_genes: [NT5E, SLC4A7]
 published_analyses:
   - reference: PMID:19364821
     reference_title: Cyclin T2 is essential for mouse embryogenesis.
@@ -110,7 +133,9 @@ published_analyses:
     method: The authors grouped the annotated genes affected by cyclin T2 depletion in E14 cells by pathway.
     data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC2698739/#f4
     summary: Fourteen of 43 genes were assigned to purine and glucose metabolism. The authors assigned 58%
-      to early embryogenesis-related pathways including TGF-beta, Notch, Wnt and autophagy.
+      to early embryogenesis-related pathways including TGF-beta, Notch, Wnt and autophagy. Among the projected
+      genes, DCXR is the sole annotated carrier for glucose metabolic process. The original combined count
+      cannot be read as a count of current human GOA carriers.
     reported_terms:
       - reported_label: purine and glucose metabolism
         authors_stance: highlighted
