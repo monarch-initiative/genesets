@@ -282,6 +282,11 @@ on at least one association, when a verified PMID exists. An item with a
 verified `reference` and no `snippet` is fine; a snippet is added only when
 retrieved verbatim. Never cite a PMID you have not resolved.
 
+Which members carry a term in GOA is computed, not cited: `recovery_status`
+records it and the curator note names the carriers, so it needs no evidence
+item. Do not cite a GO annotation release (a GAF or GPAD file) as evidence;
+`genesets-curate validate` rejects one.
+
 ## Published analyses (prior enrichment results)
 
 `evidence` records the mechanisms a paper asserts. `published_analyses`

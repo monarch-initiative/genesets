@@ -61,6 +61,9 @@ categories, and the findings. Don't duplicate — extend.
 - **Evidence snippets are verbatim or absent.** The reference-validator
   substring-checks every `snippet` against the cited paper. Never fabricate a
   quote, a gene, or a PMID.
+- **Never cite the GO annotation release as evidence.** GOA carriers are
+  computed; `recovery_status` and the curator note record them. Validation
+  rejects a GAF or GPAD file as an evidence `reference`.
 - **The reference cache is committed; never hand-edit it.** Every reference a
   set quotes with a `snippet` must have a file in `curation/references_cache/`,
   committed in the same PR; a reference cited without a snippet needs none. Validation creates the file for a newly cited reference (or run
