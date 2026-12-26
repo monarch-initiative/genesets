@@ -1,0 +1,89 @@
+gene_set_id: MSIGDB:KREPPEL_CD99_TARGETS_DN
+gene_set_name: KREPPEL_CD99_TARGETS_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 7
+description: >-
+  The downregulated entries from Table 1 describe the transcriptional response to CD99 knockdown in Ewing sarcoma
+  cells. Seven human genes map from eight source accessions.
+contexts:
+  - term:
+      id: CL:0001064
+      label: malignant cell
+    context_type: cell_type
+    role_note: The study used cell lines from the Ewing sarcoma family of tumors.
+  - term:
+      id: PR:000001312
+      label: CD99 molecule
+    context_type: genetic_perturbation
+    role_note: RNA interference reduced expression of the cell-surface protein CD99.
+associations:
+  - term:
+      id: GO:0030336
+      label: negative regulation of cell migration
+    aspect: biological_process
+    category: core_process
+    confidence: medium
+    seed_source: curator_added
+    recovery_status: membership_gap
+    insight: confirmatory
+    curator_note: >-
+      The study linked the reduction in migration to KCMF1, a transcript induced by CD99 silencing. KCMF1 is
+      absent from this downregulated arm and none of its seven members carries the term in the benchmark GOA.
+      The migration assays support the process for the perturbation while the released arm cannot recover that
+      effector.
+    evidence:
+      - reference: PMID:16314831
+        reference_title: Suppression of KCMF1 by constitutive high CD99 expression is involved in the migratory
+          ability of Ewing's sarcoma cells.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        snippet: Cells forced to express ectopic KCMF1 showed a similar reduction in migratory ability as CD99
+          silenced ESFT cells.
+        explanation: >-
+          The KCMF1 perturbation in the study links migration to the opposite expression response.
+  - term:
+      id: GO:0043066
+      label: negative regulation of apoptotic process
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: low
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      BCL2L2 and HIPK3 link the decreased transcripts to restraint of apoptosis. The corrected P is 1. These
+      two genes do not establish that apoptosis caused the growth response to CD99 knockdown.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.02723682
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 7
+      target_size: 746
+      overlap_genes: [BCL2L2, HIPK3]
+  - term:
+      id: GO:0045944
+      label: positive regulation of transcription by RNA polymerase II
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: low
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      EBF1 and KMT2A identify a sequence-specific transcription factor and a chromatin regulator with lower
+      transcripts. Their shared annotation has an adjusted P of 1. The data give no direct readout of their
+      downstream transcriptional activity.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.06110765
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 7
+      target_size: 1158
+      overlap_genes: [EBF1, KMT2A]
