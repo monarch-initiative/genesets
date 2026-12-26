@@ -27,15 +27,15 @@ associations:
       id: GO:0008191
       label: metalloendopeptidase inhibitor activity
     aspect: molecular_function
-    category: supporting_process
+    category: core_process
     confidence: high
     seed_source: curator_added
     recovery_status: annotation_supported
     insight: mechanistic
     curator_note: >-
-      RECK and TIMP3 are the two annotated inhibitors. The adjusted P is 1. The authors separately measured
-      both inhibitors after miR-21 suppression and observed reduced metalloproteinase activity. These experiments
-      support the molecular function within this mixed-direction list.
+      RECK and TIMP3 are the two annotated metalloprotease inhibitors. Their adjusted P is 1. Independent measurements
+      after miR-21 inhibition showed increased abundance of both inhibitors and reduced metalloproteinase activity.
+      This tested molecular mechanism is central to the study interpretation.
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
@@ -57,15 +57,15 @@ associations:
       id: GO:0030336
       label: negative regulation of cell migration
     aspect: biological_process
-    category: core_process
-    confidence: medium
+    category: supporting_process
+    confidence: low
     seed_source: curator_added
     recovery_status: annotation_supported
     insight: confirmatory
     curator_note: >-
-      RECK, EPHA4, LIMCH1 and TPM1 occur within the annotated migration regulators. Independent migration assays
-      after miR-21 suppression support the biological interpretation despite an adjusted P of 1. This mixed
-      list does not establish a common direction for every regulator.
+      RECK, EPHA4, LIMCH1 and TPM1 carry the migration-suppressor annotation within a mixed-direction transcript
+      list. The adjusted P is 1. The cell migration phenotype supports a downstream connection but does not
+      determine the contribution or regulatory direction of all eight carriers.
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
@@ -105,6 +105,36 @@ associations:
       query_size: 285
       target_size: 545
       overlap_genes: [APAF1, ATF2, BMPR2, CUL3, DDX3X, LONRF2, PARP1, PDCD4, RRAGC, TGFB2, TGFBR2, TOP2A, VPS54]
+    evidence:
+      - reference: PMID:18591254
+        reference_title: MicroRNA 21 promotes glioma invasion by targeting matrix metalloproteinase regulators.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        snippet: miR-21 regulates multiple genes associated with glioma cell apoptosis, migration, and invasiveness
+        explanation: >-
+          The authors identify genes associated with apoptosis. APAF1 and PDCD4 are both present in the released
+          list.
+  - term:
+      id: GO:0048514
+      label: blood vessel morphogenesis
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: low
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      APOLD1, ITGB8, RECK and TGFBR2 contribute vascular annotations. The adjusted P is 1 across the mixed
+      release. The original enrichment concerned the downregulated subset, and the A172 cells themselves were
+      assayed for expression and motility rather than vessel formation.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.00661788
+      p_adjust: 1.0
+      overlap: 10
+      query_size: 285
+      target_size: 269
+      overlap_genes: [APOLD1, EIF2AK3, ITGB8, MEIS1, PKD2, RECK, SLC31A1, SRPK2, TGFB2, TGFBR2]
 published_analyses:
   - reference: PMID:18591254
     reference_title: MicroRNA 21 promotes glioma invasion by targeting matrix metalloproteinase regulators.
@@ -119,6 +149,9 @@ published_analyses:
         authors_stance: highlighted
       - reported_label: blood vessel morphogenesis
         authors_stance: highlighted
+    summary: In the Results section on mRNA profiling, Figure 2 reports enrichment of blood vessel morphogenesis
+      among transcripts decreased by anti-miR-21. GO categories were tested by direction, while this release
+      includes both arms.
   - reference: PMID:25724525
     reference_title: A Phase I/II Study of the mTOR Inhibitor Everolimus in Combination with HyperCVAD Chemotherapy
       in Patients with Relapsed/Refractory Acute Lymphoblastic Leukemia.
