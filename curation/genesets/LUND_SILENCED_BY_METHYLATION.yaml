@@ -1,0 +1,94 @@
+gene_set_id: MSIGDB:LUND_SILENCED_BY_METHYLATION
+gene_set_name: LUND_SILENCED_BY_METHYLATION
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 16
+description: >-
+  MSigDB maps the induced rat FE-8 fibroblast transcripts in Lund Table 2 to human symbols. The card labels
+  the treatment azacitidine. The paper identifies the demethylating drug as 5-aza-2-deoxycytidine, or decitabine.
+  The study also investigated MEK inhibition in a separate comparison.
+contexts:
+  - term:
+      id: CL:0000057
+      label: fibroblast
+    context_type: cell_type
+    role_note: FE-8 is an HRAS-transformed rat fibroblast line.
+  - term:
+      id: CHEBI:749378
+      label: decitabine
+    context_type: chemical_perturbagen
+    role_note: The primary study identifies the agent as 5-aza-2-deoxycytidine (decitabine).
+associations:
+  - term:
+      id: GO:0044027
+      label: negative regulation of gene expression via chromosomal CpG island methylation
+    aspect: biological_process
+    category: core_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: membership_gap
+    insight: confirmatory
+    curator_note: >-
+      CLU is an induced member whose promoter hypermethylation was verified by bisulfite sequencing in the
+      transformed fibroblasts. The signature contains re-expressed substrates of repression, with no member
+      annotated as a mediator of silencing by promoter CpG methylation. CLU provides locus-specific evidence
+      at medium confidence without extending that evidence to every member.
+    evidence:
+      - reference: PMID:16568090
+        reference_title: Oncogenic HRAS suppresses clusterin expression through promoter hypermethylation.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        snippet: within the clusterin promoter and within a CpG island of the Mmp2 promoter by bisulphite sequencing
+        explanation: >-
+          The clusterin promoter observation directly supports methylation-dependent repression at the CLU
+          locus.
+  - term:
+      id: GO:0030155
+      label: regulation of cell adhesion
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: low
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      SDC4 encodes a cell-surface proteoglycan involved in adhesion and NOTCH1 also carries this annotation.
+      The source confirmed SDC4 re-expression. The adjusted P is 1 and the list does not establish an adhesion
+      phenotype.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.1051706
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 15
+      target_size: 721
+      overlap_genes: [NOTCH1, SDC4]
+  - term:
+      id: GO:0006596
+      label: polyamine biosynthetic process
+    aspect: biological_process
+    category: supporting_process
+    confidence: low
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      ODC1 and AMD1 supply precursors for polyamine synthesis. They provide a small, functionally related subset
+      with weak statistical support. The source expression comparison does not establish increased polyamine
+      production.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 3.661893e-05
+      p_adjust: 0.7684116
+      overlap: 2
+      query_size: 15
+      target_size: 12
+      overlap_genes: [AMD1, ODC1]
