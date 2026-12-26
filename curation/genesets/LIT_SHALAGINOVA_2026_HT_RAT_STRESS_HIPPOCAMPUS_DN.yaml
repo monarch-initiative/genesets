@@ -1,0 +1,91 @@
+gene_set_id: LIT:SHALAGINOVA_2026_HT_RAT_STRESS_HIPPOCAMPUS_DN
+gene_set_name: SHALAGINOVA_2026_HT_RAT_STRESS_HIPPOCAMPUS_DN
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:10116
+  label: Rattus norvegicus
+direction: DN
+series: SERIES:SHALAGINOVA_2026_HT_RAT_STRESS_HIPPOCAMPUS
+series_role: down
+n_genes: 55
+description: >-
+  Genes lower in the hippocampus of high-threshold (HT) rats 24 h after a
+  15-day emotional-pain stress protocol than in HT controls (n = 5 a
+  group), from Shalaginova et al. (Int J Mol Sci 2026, PMID:43176133,
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC13859581/).
+  MEMBERSHIP: Table S7, hippocampus sheet, HT stress versus control, DESeq2
+  BH-adjusted p below 0.05 with a negative log2 fold change: 59 genes, 55
+  with a symbol.
+  DESIGN AND BACKGROUND: as for the up list; preranked GSEA over the tested
+  genes, gene-label permutation, five animals a group.
+  INTERPRETATION: the list is largely astrocyte genes (Cldn10, Ntsr2,
+  Npas3, Fgfr3, Cst3, Npc2, Maob), endothelial genes (Flt1, S1pr1) and the
+  pericyte receptor Pdgfrb, alongside P2rx7, the top hit. Set against the
+  neuronal up list this looks like a neuron to glia and vessel axis. The
+  authors' most negative HT hippocampus terms in Table S5 are kidney and
+  bone terms (glomerular epithelium development, podocyte differentiation,
+  bone resorption, regulation of tissue remodeling), which in hippocampus
+  can only be vascular and mural genes carrying organ-specific labels.
+contexts:
+- term:
+    id: UBERON:0002421
+    label: hippocampal formation
+  context_type: anatomical_structure
+  role_note: Whole hippocampus, adult male rats, bulk poly(A) RNA-seq, single-end 50 bp.
+associations:
+- term:
+    id: GO:0001525
+    label: angiogenesis
+  seed_source: curator_added
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  specificity: lineage_shared
+  recovery_status: annotation_supported
+  curator_note: >-
+    Three carriers (Flt1, Pdgfrb, S1pr1), 3.1-fold over the tested genes
+    (p about 0.07). These are vessel and pericyte markers; the term marks
+    which cells the down list comes from rather than new vessel growth.
+- term:
+    id: GO:0072112
+    label: podocyte differentiation
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: false_association
+  confidence: high
+  specificity: cell_type_specific
+  recovery_status: false_association
+  artifact_cause: wrong_biology
+  curator_note: >-
+    One of the authors' most negative HT hippocampus GSEA terms (NES -2.19)
+    in Table S5. No carrier is in this list; the term comes from the whole
+    ranking, where vascular and mural genes share annotations with kidney
+    development. Podocytes are kidney cells.
+published_analyses:
+- reference: PMID:43176133
+  reference_title: Prolonged Stress Reveals Distinct Transcriptional Responses Across Rat Strains Selected for Nervous System Excitability
+  analysis_role: original
+  tool: clusterProfiler
+  method: >-
+    Preranked GSEA (fgsea) on the DESeq2 Wald statistic for HT stress
+    versus control in hippocampus, GO biological process from org.Rn.eg.db,
+    over the 15,530 tested genes.
+  annotation_source: GO
+  membership_size: 59
+  membership_note: 59 genes at FDR below 0.05 with negative fold change; this file holds the 55 with symbols.
+  correction: Benjamini-Hochberg
+  significance_threshold: 0.05
+  data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13859581/
+  summary: >-
+    Table S5 NES values: most negative HT hippocampus terms are glomerular
+    epithelium development, glomerular epithelial cell differentiation,
+    podocyte differentiation, renal filtration cell differentiation,
+    positive regulation of vascular permeability and bone resorption.
+  snippet: ranked by the DESeq2 Wald statistic
+  reported_terms:
+  - reported_label: podocyte differentiation
+    term:
+      id: GO:0072112
+      label: podocyte differentiation
+    note: Table S5 gives NES values only, so its FDR is not shown.
+    authors_stance: reported
