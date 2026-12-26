@@ -8,17 +8,17 @@ taxon:
 direction: NA
 n_genes: 72
 description: >-
-  Table 3 of Jain et al. identifies abnormally regulated transcripts after CD40L and IL-4 stimulation in XHM-ED
-  B cells. The source compares the 6- and 24-hour responses with time zero in each group. The set includes
-  distinct patterns of impaired regulation, so it has no common direction. Of 72 released symbols, 71 occur
-  in the background.
+  MSigDB identifies Table 3 of Jain et al. as the source for transcripts abnormally regulated after CD40L and
+  IL-4 stimulation of B cells from patients with hypomorphic IKBKG variants. The MSigDB selection specifies
+  abnormal regulation without a uniform sign, so direction is NA. Of 72 released symbols, 71 occur in the scoring
+  background.
 contexts:
   - term:
       id: CL:0000236
       label: B cell
     context_type: cell_type
-    role_note: The authors compared B cells from patients with NEMO-associated XHM-ED with CD40L-deficient
-      XHM comparison cells stimulated ex vivo.
+    role_note: The source study profiled B cells from patients with NEMO-associated X-linked hyper-IgM syndrome
+      with ectodermal dysplasia.
   - term:
       id: PR:000001391
       label: interleukin-4
@@ -34,16 +34,16 @@ associations:
       id: GO:0043122
       label: regulation of canonical NF-kappaB signal transduction
     aspect: biological_process
-    category: core_process
-    confidence: medium
+    category: marker_driven_plausible
+    confidence: low
     specificity: broadly_expressed
     seed_source: curator_added
     recovery_status: annotation_supported
     insight: confirmatory
     curator_note: >-
-      The NEMO-dependent response to CD40L and IL-4 defines the RNA comparison. The study assayed p65 and c-Rel
-      activation separately. SPHK2, TICAM1 and VEGFA carry regulatory annotations, without establishing direct
-      c-Rel targeting. The signaling assays support medium confidence despite adjusted P of 1.
+      SPHK2, TICAM1 and VEGFA carry annotations to regulation of canonical NF-kappaB signaling. The signature
+      measures downstream transcript responses to stimulation. These three members give limited support for
+      a pathway-regulatory role across the gene list.
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
@@ -57,26 +57,33 @@ associations:
       - reference: PMID:15578091
         reference_title: Specific NEMO mutations impair CD40-mediated c-Rel activation and B cell terminal
           differentiation.
-        supports: SUPPORT
+        supports: NEUTRAL
         evidence_source: IN_VITRO
         snippet: patient B cells stimulated with CD40 ligand are impaired in both p65 and c-Rel activation
         explanation: >-
-          The authors measured NF-kappaB subunit activation and compared the RNA responses of the patient groups
-          to CD40L and IL-4.
+          The source measured p65 and c-Rel activation in patient B cells. This result places the RNA signature
+          in its signaling context.
+      - reference: https://www.gsea-msigdb.org/gsea/msigdb/human/geneset/JAIN_NFKB_SIGNALING.html
+        reference_title: MSigDB gene set JAIN_NFKB_SIGNALING
+        supports: SUPPORT
+        evidence_source: OTHER
+        explanation: >-
+          MSigDB specifies the stimulated patient B-cell population and identifies Table 3. It groups abnormally
+          regulated transcripts without specifying a common direction.
   - term:
       id: GO:0006302
       label: double-strand break repair
     aspect: biological_process
     category: supporting_process
-    confidence: medium
+    confidence: low
     specificity: broadly_expressed
     seed_source: curator_added
     recovery_status: annotation_supported
     insight: confirmatory
     curator_note: >-
-      MRE11 and RAD50 are partners in DNA-break processing, and LIG4 encodes the ligase for classical end joining.
-      The study relates altered repair-gene expression to defective class switching. These distinct repair
-      functions support medium confidence despite adjusted P of 1.
+      LIG3, LIG4, MRE11, POLA1 and RAD50 are the members annotated to double-strand break repair. They include
+      a ligase for classical end joining and two partners in DNA-end processing. The transcript list establishes
+      altered expression of repair genes. It does not measure repair activity.
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
@@ -96,8 +103,8 @@ associations:
     seed_source: curator_added
     recovery_status: annotation_supported
     curator_note: >-
-      LIG4 is the only annotated isotype-switching carrier. The source measured a class-switch defect in the
-      patient B cells. The RNA list alone gives limited coverage of that process, with adjusted P of 1.
+      LIG4 is the only annotated isotype-switching member. The paper reports defective class switching in patient
+      B cells. One carrier gives limited coverage of that phenotype in this RNA signature.
     enrichment_stats:
       method: fisher
       p_adjust_method: bonferroni
