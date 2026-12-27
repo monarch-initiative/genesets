@@ -6,7 +6,7 @@ taxon:
   label: Homo sapiens
 direction: DN
 series: SERIES:ATLAS_36509_MCF7HER2_PANOBINOSTAT
-series_role: lower RNA, including estrogen-response and collagen-organization transcripts
+series_role: lower RNA, including chromatin regulators, mitotic cell-cycle genes and estrogen-response transcripts
 n_genes: 841
 description: MCF7her2 breast carcinoma cells showed 841 genes with lower RNA for 50 nM LBH589 (panobinostat)
   for 24 h versus DMSO. This comparison is restricted to the MCF7her2 line. Membership comes from E-GEOD-36509_A-AFFY-141-analytics.tsv,
@@ -75,9 +75,9 @@ associations:
   seed_source: curator_added
   recovery_status: annotation_supported
   insight: confirmatory
-  curator_note: The lower arm includes collagen processing and organization factors, including SERPINH1 and
-    CRTAP. This component concerns matrix-associated transcription. Pinned human GOA annotates 6 of 793 mapped
-    members to this term or a descendant (ADAMTS19, CRTAP, CYP1B1, LOXL1, PXDN, SERPINH1).
+  curator_note: SERPINH1 and CRTAP, which participate in collagen maturation, have lower RNA after panobinostat
+    treatment. All six collagen fibril organization carriers among 793 GOA-mapped lower genes are ADAMTS19,
+    CRTAP, CYP1B1, LOXL1, PXDN and SERPINH1. The array did not measure fibril assembly.
   evidence:
   - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-36509/E-GEOD-36509_A-AFFY-141-analytics.tsv
     reference_title: E-GEOD-36509 signed differential expression
@@ -90,3 +90,63 @@ associations:
     evidence_source: COMPUTATIONAL
     supports: NEUTRAL
     explanation: Carrier membership for GO:0030199 uses human GOA propagated through the 2026-07-26 GO hierarchy.
+- term:
+    id: GO:0006325
+    label: chromatin organization
+  aspect: biological_process
+  category: core_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: The lower RNAs include chromatin remodelers ARID1A, CHD3 and SMARCB1 alongside the acetyltransferases
+    KAT2A and CREBBP. The coordinated change across distinct chromatin regulators is a central feature of
+    this expression response to panobinostat. Chromatin structure and histone acetylation were not measured
+    by this array. The 71 annotated carriers among 793 GOA-mapped lower genes are ARB2A, ARID1A, ARID1B, ARID2,
+    BAZ1A, BAZ2B, BICRAL, BPTF, CENPV, CHD3, CHRAC1, CREBBP, CTCF, DTX3L, EPC1, EPC2, ESR1, EYA2, H2AC21,
+    H2AC4, H2BC14, HCFC1, HDGF, HMGB1, HMGB2, ING3, INO80D, JADE2, JAK2, KAT2A, KAT6B, KAT7, KDM3B, KMT5B,
+    LMNB1, MACROH2A2, MCRS1, MSL1, MYC, MYD88, NBN, NR5A2, NSD1, NSD2, PBRM1, PCGF5, PER2, PHF19, PHF2, PHIP,
+    PRMT2, RNF169, SCMH1, SETD7, SGF29, SLF2, SMARCB1, SMYD2, TADA2A, TASOR, TDRD3, TDRD5, TET2, TFDP1, TNRC18,
+    TP53, ZBTB1, ZCWPW1, ZMYND11, ZNF618 and ZZZ3.
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-36509/E-GEOD-36509_A-AFFY-141-analytics.tsv
+    reference_title: E-GEOD-36509 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The released g3_g1 rows include CREBBP (probe 7999044, log2 fold change -1.2, adjusted P
+      1.352e-05), CHD3 (probe 8004699, log2 fold change -1.3, adjusted P 5.242e-06) and SMARCB1 (probe 8071768,
+      log2 fold change -1.3, adjusted P 7.952e-06).
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: Carrier membership uses the human GOA propagated through the 2026-07-26 hierarchy.
+- term:
+    id: GO:0000278
+    label: mitotic cell cycle
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: Lower FOXM1, CCND1 and KIF15 transcripts link cell-cycle regulation and mitotic machinery
+    in the MCF7her2 response. Transcript abundance does not establish arrest or identify a cell-cycle phase.
+    The 24 annotated carriers among 793 GOA-mapped lower genes are ANK3, CCND1, CCNG1, CHMP4C, CUL1, CUL7,
+    FOXM1, INPPL1, KANSL1, KIF15, MCPH1, MYB, MYC, NBN, NEK6, NUMA1, PBRM1, PLCB1, SNX33, STAG1, STAG2, TP53,
+    TPD52L1 and TUBE1.
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-36509/E-GEOD-36509_A-AFFY-141-analytics.tsv
+    reference_title: E-GEOD-36509 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The released g3_g1 rows include FOXM1 (probe 7960340, log2 fold change -1.1, adjusted P 1.113e-05),
+      CCND1 (probe 7942123, log2 fold change -2, adjusted P 5.263e-07) and KIF15 (probe 8079237, log2 fold
+      change -1, adjusted P 0.0001604).
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: Carrier membership uses the human GOA propagated through the 2026-07-26 hierarchy.
