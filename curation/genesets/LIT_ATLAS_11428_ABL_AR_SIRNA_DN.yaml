@@ -6,7 +6,7 @@ taxon:
   label: Homo sapiens
 direction: DN
 series: SERIES:ATLAS_11428_ABL_AR_SIRNA
-series_role: lower RNA, including AR and chromosome-segregation transcripts
+series_role: lower RNA, including the targeted receptor and mitotic cell-cycle transcripts
 n_genes: 53
 description: abl prostate cancer cells showed 53 genes with lower RNA for androgen receptor siRNA versus control
   siRNA in abl cells. The receptor transcript falls by 2.0 log2. Membership comes from E-GEOD-11428_A-AFFY-44-analytics.tsv,
@@ -56,14 +56,6 @@ associations:
     supports: NEUTRAL
     explanation: The XML designates g5 as test (3 assay identifiers) and g7 as reference (3) for 'abl; androgen
       receptor siRNA' vs 'abl; control'. The IDF records the cell and perturbation metadata (https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-11428/E-GEOD-11428.idf.txt).
-  - reference: PMID:19632176
-    reference_title: Androgen receptor regulates a distinct transcription program in androgen-independent
-      prostate cancer.
-    evidence_source: IN_VITRO
-    supports: NEUTRAL
-    snippet: AR silencing decreases abl cell proliferation
-    explanation: The source study describes a proliferation response to receptor depletion in abl. The Atlas
-      comparison measures RNA abundance.
 - term:
     id: GO:0007059
     label: chromosome segregation
@@ -91,3 +83,42 @@ associations:
     evidence_source: COMPUTATIONAL
     supports: NEUTRAL
     explanation: Carrier membership for GO:0007059 uses human GOA propagated through the 2026-07-26 GO hierarchy.
+  - reference: PMID:19632176
+    reference_title: Androgen receptor regulates a distinct transcription program in androgen-independent
+      prostate cancer.
+    evidence_source: IN_VITRO
+    supports: NEUTRAL
+    snippet: AR silencing decreases abl cell proliferation
+    explanation: The authors report a proliferation phenotype after androgen receptor depletion in abl cells.
+      This is context for the lower mitotic transcripts. The signed array rows establish their direction and
+      the GO annotations identify the chromosome-segregation carriers.
+- term:
+    id: GO:0000278
+    label: mitotic cell cycle
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: 'Eleven of 49 mapped lower genes carry mitotic cell-cycle annotations: BUB3, CCNB1, CDC20,
+    CDKN1A, KIF20A, KIF4A, NDC80, NUF2, PBK, RACGAP1, UBE2C. Six also carry chromosome-segregation annotations.
+    The five additional genes include CDC20 and UBE2C, which contribute to cell-cycle progression, and the
+    cytokinesis motor KIF20A. These lower transcripts support a broader mitotic response to receptor depletion.
+    The array measures RNA abundance and leaves cell-cycle phase unresolved.'
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-11428/E-GEOD-11428_A-AFFY-44-analytics.tsv
+    reference_title: E-GEOD-11428 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The released g7_g5 rows for the five additional carriers are CDC20 (probe 202870_s_at, log2
+      fold change -1.3, adjusted P 0.011198), CDKN1A (probe 202284_s_at, log2 fold change -1.2, adjusted P
+      0.0033241), KIF20A (probe 218755_at, log2 fold change -1.3, adjusted P 0.0079619), PBK (probe 219148_at,
+      log2 fold change -1.3, adjusted P 0.008142), UBE2C (probe 202954_at, log2 fold change -1.0, adjusted
+      P 0.004339).
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: Carrier counts use the human GOA annotations propagated through the 2026-07-26 GO hierarchy.
