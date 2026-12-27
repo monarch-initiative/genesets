@@ -7,15 +7,16 @@ taxon:
 direction: DN
 n_genes: 316
 series: SERIES:ATLAS_13487_A375_INDUCIBLE_BRAF_KD
-series_role: lower chemokine and amino acid transporter transcripts
+series_role: lower ERK feedback regulators, chemokines and amino acid transport and biosynthesis transcripts
 description: 'Hoeflich et al. profiled A375 melanoma cells bearing doxycycline-inducible BRAF shRNA. Expression
   Atlas contrast E-GEOD-13487 g3_g1 compares doxycycline induction of BRAF shRNA versus the same construct
-  without doxycycline. Test group g1 and reference group g3 contain 3 and 3 arrays, respectively. Doxycycline
-  exposure and hairpin induction co-vary in this comparison. This arm contains 316 genes with adjusted P <
-  0.05 and log2 fold change ≤ −1. Atlas used limma 3.28.21. Probe-level thresholds were applied to released
-  values before symbol collapse. Ensembl IDs were mapped to unique approved HGNC symbols with exact approved
-  gene names used only for unmapped IDs. Ambiguous mappings and genes crossing both signed cutoffs were excluded.
-  Data credit: Hoeflich et al. and EMBL-EBI Expression Atlas (CC BY 4.0). Signed table: https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-13487/E-GEOD-13487_A-AFFY-44-analytics.tsv'
+  without doxycycline. Test group g1 and reference group g3 contain 3 and 3 arrays, respectively. GEO series
+  GSE13487 cites PMID 19276360 and documents 48 hours of induction. Doxycycline exposure and hairpin induction
+  co-vary. This arm contains 316 genes with adjusted P < 0.05 and log2 fold change ≤ −1. Atlas used limma 3.28.21.
+  Probe-level thresholds were applied to released values before symbol collapse. Ensembl IDs were mapped to
+  unique approved HGNC symbols with exact approved gene names used only for unmapped IDs. Ambiguous mappings
+  and genes crossing both signed cutoffs were excluded. Data credit: Hoeflich et al. and EMBL-EBI Expression
+  Atlas (CC BY 4.0). Signed table: https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-13487/E-GEOD-13487_A-AFFY-44-analytics.tsv'
 contexts:
 - term:
     id: EFO:0002103
@@ -29,6 +30,32 @@ contexts:
   role_note: doxycycline induction of BRAF shRNA versus the same construct without doxycycline.
 associations:
 - term:
+    id: GO:0070372
+    label: regulation of ERK1 and ERK2 cascade
+  aspect: biological_process
+  category: core_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: 'Twelve of 316 lower transcripts carry this annotation: DUSP6, ERRFI1, FN1, IL1A, INHBA, ITGB3,
+    NOX4, SPRY2, SPRY4, TLR4, TRPV4 and VEGFA. The phosphatase DUSP6 and feedback regulators ERRFI1, SPRY2
+    and SPRY4 decrease together after hairpin induction. Their expression links this arm to regulation of the
+    RAF–MEK–ERK pathway targeted by the experiment. The array does not measure kinase activity, and the regulatory
+    genes have differing effects on signaling.'
+  insight: confirmatory
+  evidence:
+  - reference: PMID:19276360
+    reference_title: Antitumor efficacy of the novel RAF inhibitor GDC-0879 is predicted by BRAFV600E mutational
+      status and sustained extracellular signal-regulated kinase/mitogen-activated protein kinase pathway suppression.
+    evidence_source: IN_VITRO
+    supports: NEUTRAL
+    explanation: The cached paper describes ERK phosphorylation as a biomarker in the RAF inhibitor study.
+      GEO series GSE13487 documents the separate inducible hairpin experiment. Its signed transcript measurements
+      support the feedback interpretation.
+    snippet: phosphorylation as biomarkers to explore the relationship between tumor outcome and pharmacodynamic
+      inhibition of the RAF-MEK-ERK pathway.
+- term:
     id: GO:0008009
     label: chemokine activity
   aspect: molecular_function
@@ -37,18 +64,8 @@ associations:
   specificity: broadly_expressed
   seed_source: curator_added
   recovery_status: annotation_supported
-  curator_note: 4 of 316 members carry this propagated GOA annotation. The carriers are CXCL1, CXCL2, CXCL3,
-    CXCL8. Four CXC chemokine transcripts fall together after induction. Their related functions make this
-    a focused marker of chemokine expression. Secretion was not assayed. The evidence comes from the named
-    transcripts. The term did not pass the corrected enrichment cutoff.
-  evidence:
-  - reference: PMID:19276360
-    reference_title: Antitumor efficacy of the novel RAF inhibitor GDC-0879 is predicted by BRAFV600E mutational
-      status and sustained extracellular signal-regulated kinase/mitogen-activated protein kinase pathway suppression.
-    evidence_source: IN_VITRO
-    supports: NEUTRAL
-    explanation: The reference identifies the source study. The direction and the annotated overlap come from
-      the signed Atlas contrast.
+  curator_note: CXCL1, CXCL2, CXCL3 and CXCL8 are the four annotated members among 316 lower transcripts. These
+    related chemokine transcripts decrease together after induction. The array leaves ligand secretion unresolved.
 - term:
     id: GO:0006865
     label: amino acid transport
@@ -58,8 +75,19 @@ associations:
   specificity: broadly_expressed
   seed_source: curator_added
   recovery_status: annotation_supported
-  curator_note: 8 of 316 members carry this propagated GOA annotation. The carriers are SLC1A1, SLC1A5, SLC38A1,
-    SLC6A15, SLC6A9, SLC7A1, SLC7A11, SLC7A5. Several transporter families for different amino acids show lower
-    expression. Uptake and exchange rates remain unmeasured. The evidence comes from the named transcripts.
-    The term did not pass the corrected enrichment cutoff.
+  curator_note: Eight of 316 lower transcripts carry this annotation. SLC1A1, SLC1A5, SLC38A1, SLC6A15, SLC6A9,
+    SLC7A1, SLC7A11 and SLC7A5 span several amino acid transporter families. Their coordinated decrease supports
+    a transport-related expression response. Uptake and exchange rates were unmeasured.
   insight: confirmatory
+- term:
+    id: GO:0006564
+    label: L-serine biosynthetic process
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: PHGDH, PSAT1 and PSPH are the three annotated members among the 316 lower transcripts. They
+    encode consecutive steps in serine synthesis. Their common direction supports a focused biosynthetic signature,
+    with serine flux unresolved.
