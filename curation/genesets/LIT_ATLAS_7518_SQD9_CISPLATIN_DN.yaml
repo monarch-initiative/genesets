@@ -7,16 +7,17 @@ taxon:
 direction: DN
 n_genes: 3330
 series: SERIES:ATLAS_7518_SQD9_CISPLATIN
-series_role: lower transcripts, including those annotated to oxidative phosphorylation
+series_role: lower ER stress-response and mitochondrial transcripts
 description: 'Schmit et al. profiled SQD9 head and neck squamous carcinoma cells. Expression Atlas contrast
-  E-MTAB-7518 g4_g3 compares 100 µM cisplatin for 24 hours versus untreated cells in the control hairpin background.
-  Test g3 and reference g4 contain 4 and 4 RNA-seq assay identifiers, respectively. The XML labels the control
-  background scrambled siRNA. The submitted study description identifies stable shRNA controls. This arm contains
-  3330 genes with adjusted P < 0.05 and log2 fold change ≤ −1. Atlas used DESeq2 1.10.1. The curator filtered
-  the released rounded values, mapped Ensembl IDs to unique approved HGNC symbols and used an exact approved
-  symbol in the Gene Name column only for unmapped IDs. Ambiguous mappings and symbols passing both signs
-  were excluded. Each retained symbol counts once. Data credit: EMBL-EBI Expression Atlas (CC BY 4.0), reanalysis
-  of the cited study. Signed table: https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-7518/E-MTAB-7518-analytics.tsv'
+  E-MTAB-7518 g4_g3 compares 100 µM cisplatin for 24 hours versus untreated cells in the control hairpin
+  background. Test g3 and reference g4 contain 4 and 4 RNA-seq assay identifiers, respectively. The XML labels
+  the control background scrambled siRNA. The submitted study description identifies stable shRNA controls.
+  Schmit et al. call this control shCTL. This arm contains 3330 genes with adjusted P < 0.05 and log2 fold
+  change ≤ −1. Atlas used DESeq2 1.10.1. The curator filtered the released rounded values, mapped Ensembl
+  IDs to unique approved HGNC symbols and used an exact approved symbol in the Gene Name column only for
+  unmapped IDs. Ambiguous mappings and symbols passing both signs were excluded. Each retained symbol counts
+  once. Data credit: EMBL-EBI Expression Atlas (CC BY 4.0), reanalysis of the cited study. Signed table:
+  https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-7518/E-MTAB-7518-analytics.tsv'
 contexts:
 - term:
     id: CL:0000066
@@ -43,6 +44,29 @@ associations:
     reference_title: Characterization of the role of TMEM45A in cancer cell sensitivity to cisplatin.
     evidence_source: IN_VITRO
     supports: NEUTRAL
-    explanation: The citation identifies the source experiment. The term and its direction were judged from
-      the signed Atlas membership and the annotated genes in this arm.
-    snippet: https://www.ebi.ac.uk/arrayexpress/experiments/E-MTAB-7518
+    explanation: The source distinguishes the control hairpin used here from the separate TMEM45A knockdown.
+      The process interpretation and transcript direction come from the Atlas drug contrast.
+    snippet: expressing shRNA control (shCTL) or shRNA targeting the mRNA of TMEM45A
+- term:
+    id: GO:0034976
+    label: response to endoplasmic reticulum stress
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: 61 lower transcripts carry the propagated annotation, compared with 33 expected in the evaluation
+    background. ATF6 and EIF2AK3 encode sensors, CANX and DNAJB9 participate in folding, and EDEM1 and EDEM3
+    support disposal of misfolded proteins. Their RNA abundance identifies a stress-response gene program.
+    The contrast does not measure sensor activation or splicing.
+  evidence:
+  - reference: PMID:31801939
+    reference_title: Characterization of the role of TMEM45A in cancer cell sensitivity to cisplatin.
+    evidence_source: IN_VITRO
+    supports: NEUTRAL
+    explanation: The paper measured a splicing response during cisplatin exposure. This establishes ER stress
+      as relevant to the experiment. The lower transcript abundance of the annotated subset does not establish
+      reduced pathway activity.
+    snippet: An increase in XBP1 splicing in the presence of cisplatin was observed in both cell lines
