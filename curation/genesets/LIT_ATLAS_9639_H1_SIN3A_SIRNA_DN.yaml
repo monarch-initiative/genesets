@@ -6,7 +6,7 @@ taxon:
   label: Homo sapiens
 direction: DN
 series: SERIES:ATLAS_9639_H1_SIN3A_SIRNA
-series_role: lower RNA, including matrix and chromatin regulator transcripts
+series_role: lower RNA, including matrix constituents and the targeted SIN3A transcript
 n_genes: 539
 description: H1 human embryonic stem cells had 539 genes with lower RNA after SIN3A siRNA versus scrambled
   siRNA in embryonic stem cells. SIN3A RNA is lower by 1.9 log2. The XML assigns both groups to the embryonic
@@ -60,9 +60,11 @@ associations:
       embryonic stem cells for activation during differentiation.
     evidence_source: IN_VITRO
     supports: NEUTRAL
-    snippet: experiments in ESCs and FOXK1/2 siRNA experiments in differentiating NPCs (E-MTAB-9639)
-    explanation: The passage identifies the source study or its experimental context. Direction and membership
-      use the signed Atlas table.
+    snippet: FOXK1/K2 and SIN3A siRNA RNA-seq experiments in ESCs and FOXK1/2 siRNA experiments in differentiating
+      NPCs (E-MTAB-9639)
+    explanation: The data-availability statement identifies the SIN3A siRNA RNA-seq experiment in embryonic
+      stem cells under E-MTAB-9639. The Atlas configuration and signed table specify the comparison and
+      its direction.
   - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
     reference_title: Human GOA, 2026-08-05
     evidence_source: COMPUTATIONAL
@@ -72,19 +74,27 @@ associations:
     id: GO:0006338
     label: chromatin remodeling
   aspect: biological_process
-  category: supporting_process
-  confidence: medium
+  category: marker_driven_plausible
+  confidence: low
   specificity: broadly_expressed
   seed_source: curator_added
   recovery_status: annotation_supported
-  insight: confirmatory
-  curator_note: 'The targeted SIN3A transcript is among several chromatin-remodeling carriers. The expression
-    difference identifies putative regulators without measuring chromatin occupancy. Of 482 members in
-    the human GOA background, 6 carry this term directly or through a descendant: APOBEC3C, APOBEC3F,
-    PIWIL2, SIN3A, TGM2, TNRC18.'
+  curator_note: 'SIN3A, the siRNA target, falls by 1.9 log2. Of 482 GOA-mapped lower transcripts, six
+    carry the chromatin remodeling annotation: APOBEC3C, APOBEC3F, PIWIL2, SIN3A, TGM2 and TNRC18. The
+    target itself motivates this low-confidence interpretation. The other five carriers have varied functions,
+    and their RNA levels provide limited evidence for coordinated remodeling.'
   evidence:
   - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-9639/E-MTAB-9639-analytics.tsv
     reference_title: E-MTAB-9639 signed differential expression
     evidence_source: COMPUTATIONAL
     supports: NEUTRAL
     explanation: The released g1_g5 table gives SIN3A a test-versus-reference log2 fold change of -1.9.
+  - reference: PMID:33434264
+    reference_title: The forkhead transcription factor FOXK2 premarks lineage-specific genes in human
+      embryonic stem cells for activation during differentiation.
+    evidence_source: IN_VITRO
+    supports: NEUTRAL
+    snippet: FOXK2 and SIN3A are associated with active chromatin regions.
+    explanation: The paper describes a chromatin-binding result for FOXK2 and SIN3A. It gives context
+      for the targeted regulator. The signed RNA comparison does not measure binding at the loci of the
+      other five carriers.
