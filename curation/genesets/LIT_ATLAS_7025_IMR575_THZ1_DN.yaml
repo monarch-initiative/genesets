@@ -7,7 +7,7 @@ taxon:
 direction: DN
 n_genes: 2100
 series: SERIES:ATLAS_7025_IMR575_THZ1
-series_role: lower repair and transcription regulator RNAs
+series_role: lower DNA repair transcripts
 description: 'IMR-5/75 human neuroblastoma cells treated with 35 nM THZ1 for ten hours versus untreated
   cells. The IDF reports four biological replicates per group. In Expression Atlas contrast g4_g3, the
   test group has 16 assay identifiers and the reference group has 16. Atlas released signed log2 fold
@@ -17,13 +17,22 @@ description: 'IMR-5/75 human neuroblastoma cells treated with 35 nM THZ1 for ten
   symbols passing both directions are excluded. Repeated symbols within each arm count once. The DN arm
   contains 2100 unique genes. Study credit: Decaesteker and colleagues (E-MTAB-7025). Reanalysis: EMBL-EBI
   Expression Atlas (CC BY 4.0). Signed table: https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-7025/E-MTAB-7025-analytics.tsv.
-  Study design: https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-7025/E-MTAB-7025.idf.txt.'
+  Study design: https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-7025/E-MTAB-7025.idf.txt.
+  Atlas assigns g3 (THZ1) to the test group and g4 (untreated) to the reference. For this arm 2364 rows
+  passed the signed cutoffs. Mapping excluded 264 rows, collapsed 0 repeated symbols and removed 0 symbols
+  shared between directions. Contrast configuration: https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-7025/E-MTAB-7025-configuration.xml.
+  Analytics table SHA-256: e6585ff62fb6bcf7dd25d0277f91fa165224693a9e33d37e7f28f49dd0556ac7.'
 contexts:
 - term:
     id: MONDO:0005072
     label: neuroblastoma
   context_type: disease
   role_note: IMR-5/75 neuroblastoma cells.
+- term:
+    id: CHEBI:230500
+    label: THZ1
+  context_type: chemical_perturbagen
+  role_note: 35 nM THZ1 for ten hours in IMR-5/75 cells.
 associations:
 - term:
     id: GO:0006281
@@ -34,39 +43,32 @@ associations:
   specificity: broadly_expressed
   seed_source: curator_added
   recovery_status: annotation_supported
-  curator_note: 73 of 2100 arm members carry the propagated human GOA annotation. The fixed background
-    contains 439 annotated genes among 19412, with 1684 arm members represented. Carriers include APEX1,
-    APEX2, APTX, BRCA1, BRCA2. Base excision, strand-break repair and recombination factors decline together,
-    identifying a DNA maintenance response.
+  curator_note: 73 of the 1684 represented arm members carry the propagated human GOA annotation, compared
+    with 439 of 19412 background genes. Carriers include APEX1, APEX2, APTX, BRCA1, BRCA2. Base excision,
+    strand-break repair and recombination factors decline together, identifying a DNA maintenance response.
   insight: confirmatory
   evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-7025/E-MTAB-7025-configuration.xml
+    reference_title: https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-7025/E-MTAB-7025-configuration.xml
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    snippet: '''THZ1 (35 nanomolar)'' vs ''none'''
+    explanation: The Atlas configuration identifies treated and reference groups for the signed contrast.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-7025/E-MTAB-7025.idf.txt
+    reference_title: https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-7025/E-MTAB-7025.idf.txt
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    snippet: THZ1 (35 nM), UT (untreated) or combination treatment in the neuroblastoma cell line IMR-5/75.
+      Analysis was performed 10h upon treament.
+    explanation: The submitted protocol identifies the compound, concentration, cell line and exposure
+      time.
   - reference: PMID:30451831
     reference_title: TBX2 is a neuroblastoma core regulatory circuitry component enhancing MYCN/FOXM1
       reactivation of DREAM targets.
     supports: NEUTRAL
     evidence_source: IN_VITRO
-    explanation: The authors deposited the treatment study under E-MTAB-7025 and studied transcriptional
-      responses in neuroblastoma cells. The signed Atlas contrast and annotations of its mapped genes
-      support the carrier interpretation.
-- term:
-    id: GO:0003700
-    label: DNA-binding transcription factor activity
-  aspect: molecular_function
-  category: supporting_process
-  confidence: medium
-  specificity: broadly_expressed
-  seed_source: curator_added
-  recovery_status: annotation_supported
-  curator_note: 168 of 2100 arm members carry the propagated human GOA annotation. The fixed background
-    contains 1450 annotated genes among 19412, with 1684 arm members represented. Carriers include CREB1,
-    DACH1, E2F1, CIC. Transcription factors from several families decrease alongside repair-related RNA.
-  insight: confirmatory
-  evidence:
-  - reference: PMID:30451831
-    reference_title: TBX2 is a neuroblastoma core regulatory circuitry component enhancing MYCN/FOXM1
-      reactivation of DREAM targets.
-    supports: NEUTRAL
-    evidence_source: IN_VITRO
-    explanation: The authors deposited the treatment study under E-MTAB-7025 and studied transcriptional
-      responses in neuroblastoma cells. The signed Atlas contrast and annotations of its mapped genes
-      support the carrier interpretation.
+    explanation: The authors describe expression profiling of this cell line after ten hours of treatment.
+      The contrast configuration identifies the single-agent comparison. This paper supplies experimental
+      context.
+    snippet: gene expression profiling after a 10 h treatment with 35 nM THZ1 and 1 µM JQ1 in cell line
+      IMR-5/75.
