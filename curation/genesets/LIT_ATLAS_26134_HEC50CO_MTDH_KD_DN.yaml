@@ -7,7 +7,7 @@ taxon:
 direction: DN
 n_genes: 51
 series: SERIES:ATLAS_26134_HEC50CO_MTDH_KD
-series_role: lower extracellular matrix-associated genes
+series_role: lower transcripts after MTDH knockdown
 description: Stable MTDH shRNA knockdown in Hec50co human endometrial cancer cells was compared with control
   cells. The Atlas comparison isolates the stable knockdown condition. Atlas contrast g2_g1 has 3 test
   and 3 reference assay identifiers. Expression Atlas released signed log2 fold changes and adjusted p-values
@@ -15,7 +15,9 @@ description: Stable MTDH shRNA knockdown in Hec50co human endometrial cancer cel
   log2 fold change ≥1 for UP or ≤−1 for DN. Ensembl IDs map to unique approved HGNC symbols, falling back
   to the exact approved gene name only for an unmapped ID. Ambiguous and unresolved identifiers are excluded,
   duplicates within an arm count once, and symbols passing both signs are removed. The DN arm contains
-  51 unique approved genes. Meng X and colleagues, E-GEOD-26134. Reanalysis by EMBL-EBI Expression Atlas
+  51 unique approved genes. MTDH itself is lower after knockdown (reported log2 fold change −1.8,
+  adjusted p = 2.46 × 10⁻⁵), consistent with the direction specified in the experimental design.
+  Meng X and colleagues, E-GEOD-26134. Reanalysis by EMBL-EBI Expression Atlas
   (CC BY 4.0). Signed table https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-26134/E-GEOD-26134_A-AFFY-141-analytics.tsv.
   Protocol https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-26134/E-GEOD-26134.idf.txt.
 contexts:
@@ -29,20 +31,33 @@ associations:
     id: GO:0031012
     label: extracellular matrix
   aspect: cellular_component
-  category: supporting_process
-  confidence: medium
+  category: marker_driven_plausible
+  confidence: low
   specificity: broadly_expressed
   seed_source: curator_added
   recovery_status: annotation_supported
   curator_note: 5 of 51 arm members carry the propagated human GO annotation, including LGALS1, MMP7,
     SERPINA1, SLPI, TGM2. Galectin, a metalloproteinase, protease inhibitors and a transglutaminase contribute
     to the extracellular signature.
-  insight: confirmatory
   evidence:
   - reference: PMID:21687633
     reference_title: Knockdown of MTDH sensitizes endometrial cancer cells to cell death induction by
       death receptor ligand TRAIL and HDAC inhibitor LBH589 co-treatment.
     supports: NEUTRAL
     evidence_source: IN_VITRO
-    explanation: Experimental context comes from the study record. The signed Atlas contrast establishes
-      RNA direction and mapped GOA carriers support the functional interpretation.
+    explanation: Meng and colleagues identified galectin-1 as a downstream gene of metadherin.
+      In the Atlas contrast, LGALS1, MMP7, SERPINA1, SLPI and TGM2 carry the extracellular matrix
+      annotation. Their lower transcript abundance supports a limited interpretation.
+- term:
+    id: GO:0016324
+    label: apical plasma membrane
+  aspect: cellular_component
+  category: marker_driven_plausible
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: Eight of the 51 downregulated genes encode proteins annotated to the apical plasma
+    membrane. They include CEACAM6, MAL2, MARVELD2 and UPK1B, as well as CA12, MTDH, SCNN1A and
+    SLC15A1. Their localization identifies an epithelial feature of this arm. The experiment
+    measured RNA abundance and leaves changes in cell polarity unresolved.
