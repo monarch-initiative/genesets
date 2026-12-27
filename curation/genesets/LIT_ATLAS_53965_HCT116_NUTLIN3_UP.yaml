@@ -7,15 +7,16 @@ taxon:
 direction: UP
 n_genes: 106
 series: SERIES:ATLAS_53965_HCT116_NUTLIN3
-series_role: higher growth-inhibitory transcripts
+series_role: higher p53-signaling and growth-regulatory transcripts
 description: Human HCT116 colorectal carcinoma cells received 10 µM Nutlin-3 or DMSO for 12 hours. Atlas
   contrast g2_g1 has 3 test and 3 reference assay identifiers. Expression Atlas released signed log2 fold
   changes and adjusted p-values from limma (published Benjamini–Hochberg adjusted p-values). Membership
   uses adjusted p < 0.05 and reported log2 fold change ≥1 for UP or ≤−1 for DN. Ensembl IDs map to unique
   approved HGNC symbols, falling back to the exact approved gene name only for an unmapped ID. Ambiguous
   and unresolved identifiers are excluded, duplicates within an arm count once, and symbols passing both
-  signs are removed. The UP arm contains 106 unique approved genes. Allen MA and colleagues, E-GEOD-53965.
-  Reanalysis by EMBL-EBI Expression Atlas (CC BY 4.0). Signed table https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-53965/E-GEOD-53965_A-AFFY-141-analytics.tsv.
+  signs are removed. The UP arm contains 106 unique approved genes. Allen MA and colleagues (PMID:24867637), E-GEOD-53965.
+  Reanalysis by EMBL-EBI Expression Atlas (PMID:41370097, CC BY 4.0). Signed table https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-53965/E-GEOD-53965_A-AFFY-141-analytics.tsv.
+  Design https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-53965/E-GEOD-53965-configuration.xml.
   Protocol https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-53965/E-GEOD-53965.idf.txt.
 contexts:
 - term:
@@ -23,6 +24,17 @@ contexts:
     label: colorectal carcinoma
   context_type: disease
   role_note: HCT116 colorectal carcinoma cells.
+- term:
+    id: EFO:0002824
+    label: HCT116
+  context_type: cell_line
+  role_note: Human colorectal carcinoma cell line used for the RNA microarrays.
+- term:
+    id: CHEBI:46742
+    label: Nutlin-3
+  context_type: chemical_perturbagen
+  role_note: Nutlin-3 inhibits MDM2 and activates p53. The treated group received 10 µM for 12 hours
+    and the reference group received DMSO.
 associations:
 - term:
     id: GO:0008285
@@ -34,7 +46,9 @@ associations:
   seed_source: curator_added
   recovery_status: annotation_supported
   curator_note: 9 of 106 arm members carry the propagated human GO annotation, including BTG2, CDKN1A,
-    FBXW7, PDCD4. Growth-restraining regulators contribute to the higher RNA response to Nutlin-3.
+    FBXW7 and PDCD4. Increased CDKN1A and BTG2 connect the arm to cell-cycle restraint. This is
+    one outcome of the broader p53 response, which also includes feedback and stress signaling.
+    The microarray measures transcript abundance.
   insight: confirmatory
   evidence:
   - reference: PMID:24867637
@@ -42,5 +56,43 @@ associations:
       unexpected regulatory mechanisms.
     supports: NEUTRAL
     evidence_source: IN_VITRO
-    explanation: Experimental context comes from the study record. The signed Atlas contrast establishes
-      RNA direction and mapped GOA carriers support the functional interpretation.
+    explanation: Allen and colleagues studied the transcriptional response to p53 activation by
+      Nutlin-3. The Atlas microarray places CDKN1A, BTG2 and PDCD4 in the higher arm at 12 hours.
+- term:
+    id: GO:0072331
+    label: signal transduction by p53 class mediator
+  aspect: biological_process
+  category: core_process
+  confidence: high
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: Nine of 106 UP genes carry this annotation (72 of 19,412 background genes). They are
+    ACER2, CDKN1A, DDIT4, MDM2, PHLDA3, PLK2, PLK3, RPS27L and SESN2. Higher MDM2 and CDKN1A
+    transcripts link p53 feedback and cell-cycle control in the response to MDM2 inhibition.
+    Direct transcriptional targeting of each gene cannot be inferred from these steady-state RNAs.
+  insight: confirmatory
+- term:
+    id: GO:0097193
+    label: intrinsic apoptotic signaling pathway
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: CDKN1A, DDIT4, PHLDA3, RPS27L and TNFRSF10B are the five UP members annotated
+    to intrinsic apoptotic signaling. Their higher RNA abundance identifies a subset of
+    death-signaling transcripts. The assay leaves the extent of apoptosis unresolved.
+- term:
+    id: GO:0030330
+    label: DNA damage response, signal transduction by p53 class mediator
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: Seven UP members carry this annotation, including MDM2, CDKN1A, PLK2, PLK3
+    and SESN2. All seven also carry the broader p53 signaling term. This overlap describes
+    genes shared with damage signaling. DNA lesions were outside the scope of the RNA assay.

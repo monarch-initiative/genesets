@@ -7,15 +7,16 @@ taxon:
 direction: DN
 n_genes: 191
 series: SERIES:ATLAS_53965_HCT116_NUTLIN3
-series_role: lower replication transcripts
+series_role: lower DNA replication, chromosome segregation and repair transcripts
 description: Human HCT116 colorectal carcinoma cells received 10 µM Nutlin-3 or DMSO for 12 hours. Atlas
   contrast g2_g1 has 3 test and 3 reference assay identifiers. Expression Atlas released signed log2 fold
   changes and adjusted p-values from limma (published Benjamini–Hochberg adjusted p-values). Membership
   uses adjusted p < 0.05 and reported log2 fold change ≥1 for UP or ≤−1 for DN. Ensembl IDs map to unique
   approved HGNC symbols, falling back to the exact approved gene name only for an unmapped ID. Ambiguous
   and unresolved identifiers are excluded, duplicates within an arm count once, and symbols passing both
-  signs are removed. The DN arm contains 191 unique approved genes. Allen MA and colleagues, E-GEOD-53965.
-  Reanalysis by EMBL-EBI Expression Atlas (CC BY 4.0). Signed table https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-53965/E-GEOD-53965_A-AFFY-141-analytics.tsv.
+  signs are removed. The DN arm contains 191 unique approved genes. Allen MA and colleagues (PMID:24867637), E-GEOD-53965.
+  Reanalysis by EMBL-EBI Expression Atlas (PMID:41370097, CC BY 4.0). Signed table https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-53965/E-GEOD-53965_A-AFFY-141-analytics.tsv.
+  Design https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-53965/E-GEOD-53965-configuration.xml.
   Protocol https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-53965/E-GEOD-53965.idf.txt.
 contexts:
 - term:
@@ -23,6 +24,17 @@ contexts:
     label: colorectal carcinoma
   context_type: disease
   role_note: HCT116 colorectal carcinoma cells.
+- term:
+    id: EFO:0002824
+    label: HCT116
+  context_type: cell_line
+  role_note: Human colorectal carcinoma cell line used for the RNA microarrays.
+- term:
+    id: CHEBI:46742
+    label: Nutlin-3
+  context_type: chemical_perturbagen
+  role_note: Nutlin-3 inhibits MDM2 and activates p53. The treated group received 10 µM for 12 hours
+    and the reference group received DMSO.
 associations:
 - term:
     id: GO:0006260
@@ -42,5 +54,33 @@ associations:
       unexpected regulatory mechanisms.
     supports: NEUTRAL
     evidence_source: IN_VITRO
-    explanation: Experimental context comes from the study record. The signed Atlas contrast establishes
-      RNA direction and mapped GOA carriers support the functional interpretation.
+    explanation: Allen and colleagues studied p53-regulated transcription after MDM2 inhibition.
+      The Atlas comparison places CDC6, CDT1 and other replication transcripts in the lower arm
+      after 12 hours of Nutlin-3 treatment.
+- term:
+    id: GO:0007059
+    label: chromosome segregation
+  aspect: biological_process
+  category: core_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: 42 of the 191 lower genes carry this annotation. CENPE, NDC80, NUF2, SKA1 and
+    SKA3 encode kinetochore or spindle attachment factors, and ESPL1 encodes separase. This
+    group identifies a mitotic component alongside the replication program.
+  insight: confirmatory
+- term:
+    id: GO:0006281
+    label: DNA repair
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: 46 of the 191 lower genes carry this annotation. BRCA1, BRCA2 and RAD51 link
+    the set to homologous recombination, FANCA and FANCB to interstrand cross-link repair, and
+    MSH2 and MSH6 to mismatch repair. The contrast measures lower expression of repair genes.
+    Repair capacity was outside the scope of the assay.
+  insight: confirmatory
