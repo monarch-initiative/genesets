@@ -6,7 +6,7 @@ taxon:
   label: Homo sapiens
 direction: DN
 series: SERIES:ATLAS_31782_MCF7_JMJD6_KD
-series_role: lower RNA, including replication and splicing-associated transcripts
+series_role: lower RNA, including DNA replication, cell-cycle checkpoint and kinetochore transcripts
 n_genes: 136
 description: MCF-7 breast cancer cells showed 136 genes with lower RNA for JMJD6 siRNA versus scrambled siRNA
   in MCF-7. The JMJD6 transcript falls by 1.8 log2. Membership comes from E-GEOD-31782_A-AFFY-44-analytics.tsv,
@@ -68,26 +68,40 @@ associations:
     snippet: siRNA-mediated knockdown of JMJD6 in MCF-7 and MDA-MB231
     explanation: The paper identifies the knockdown in MCF-7 cells.
 - term:
-    id: GO:0043484
-    label: regulation of RNA splicing
+    id: GO:0000278
+    label: mitotic cell cycle
   aspect: biological_process
-  category: marker_driven_plausible
-  confidence: low
+  category: supporting_process
+  confidence: medium
   specificity: broadly_expressed
   seed_source: curator_added
   recovery_status: annotation_supported
-  curator_note: One of the two splicing-regulation carriers is the siRNA target itself. SRSF1 also falls.
-    This RNA profile leaves splice-isoform usage unresolved. Pinned human GOA annotates 2 of 133 mapped members
-    to this term or a descendant (JMJD6, SRSF1).
+  insight: confirmatory
+  curator_note: Fifteen of 133 GOA-mapped lower genes carry mitotic cell-cycle annotations. Eleven are outside
+    the curated DNA replication group. These include the cyclin CCNE2, checkpoint kinase WEE1 and kinetochore
+    components KNL1, SKA3 and SPC25. Their lower RNA supports a broader cell-cycle response. The array does
+    not resolve the distribution of cells across phases. The 15 carriers are CCNE2, CDK2, CHEK1, FOXM1, GINS1,
+    KNL1, MCPH1, MYBL1, NCAPH, SKA3, SKP2, SPC25, SPDL1, WDHD1 and WEE1.
   evidence:
   - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-31782/E-GEOD-31782_A-AFFY-44-analytics.tsv
     reference_title: E-GEOD-31782 signed differential expression
     evidence_source: COMPUTATIONAL
     supports: NEUTRAL
-    explanation: The released g5_g1 rows include JMJD6 (probe 212723_at, log2 fold change -1.8, adjusted P
-      0.002118), SRSF1 (probe 227164_at, log2 fold change -1, adjusted P 0.0049808).
+    explanation: The released g5_g1 rows include CCNE2 (probe 205034_at, log2 fold change -1.1, adjusted P
+      0.0089803), WEE1 (probe 212533_at, log2 fold change -1.1, adjusted P 0.00053902), KNL1 (probe 228323_at,
+      log2 fold change -1.0, adjusted P 0.0030564), SKA3 (probe 227165_at, log2 fold change -1.1, adjusted
+      P 0.015092), SPC25 (probe 209891_at, log2 fold change -1.0, adjusted P 0.019309).
   - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
     reference_title: Human GOA, 2026-08-05
     evidence_source: COMPUTATIONAL
     supports: NEUTRAL
-    explanation: Carrier membership for GO:0043484 uses human GOA propagated through the 2026-07-26 GO hierarchy.
+    explanation: The mapped members carry mitotic cell-cycle annotations directly or via the 2026-07-26 GO
+      hierarchy.
+  - reference: PMID:22621393
+    reference_title: JMJD6 is a driver of cellular proliferation and motility and a marker of poor prognosis
+      in breast cancer.
+    evidence_source: IN_VITRO
+    supports: NEUTRAL
+    snippet: loss of proliferation in MCF-7 and MDA MB231 cells
+    explanation: The authors separately measured a proliferation phenotype after JMJD6 knockdown. The Atlas
+      probe-level contrast supplies the direction and membership for these transcripts.
