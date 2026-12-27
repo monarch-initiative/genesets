@@ -6,15 +6,16 @@ taxon:
   label: Homo sapiens
 direction: DN
 series: SERIES:ATLAS_7216_L36PL_JQ1_24H
-series_role: lower RNA, including matrix constituents and protease transcripts
+series_role: lower RNA, including matrix constituents, proteases and epithelial keratins
 n_genes: 661
 description: L3.6pl pancreatic adenosquamous carcinoma cells had 661 genes with lower RNA after 100 nM
-  JQ1 versus 0.01% DMSO at 24 h. Both groups were sampled at 24 h in the same line. Membership comes from
-  the E-MTAB-7216-analytics.tsv differential table, contrast g2_g1, deposited by Johnsen, Hamdan and Henck
-  and reanalyzed by EMBL-EBI Expression Atlas (CC BY 4.0). Curator cutoffs on the released columns were
-  adjusted P < 0.05 and log2 fold change ≤ −1. Ensembl IDs map to unique approved HGNC symbols, with exact
-  approved names as fallback for unmapped IDs. Ambiguous mappings and symbols meeting both signs are excluded
-  and symbols are counted once.
+  JQ1 versus 0.01% DMSO at 24 h. Atlas analyzed the 24 h comparison with DESeq2 1.22.1. The design assigns
+  JQ1 to test group g1 and DMSO to reference group g2. Membership comes from the E-MTAB-7216-analytics.tsv
+  differential table, contrast g2_g1, deposited by Johnsen, Hamdan and Henck and reanalyzed by EMBL-EBI
+  Expression Atlas (CC BY 4.0). Curator cutoffs on the released columns were adjusted P < 0.05 and log2
+  fold change ≤ −1. Ensembl IDs map to unique approved HGNC symbols, with exact approved names as fallback
+  for unmapped IDs. Ambiguous mappings and symbols meeting both signs are excluded and symbols are counted
+  once.
 contexts:
 - term:
     id: CL:0000066
@@ -78,3 +79,23 @@ associations:
     evidence_source: COMPUTATIONAL
     supports: NEUTRAL
     explanation: The released g2_g1 table gives MMP10 a test-versus-reference log2 fold change of -2.2.
+- term:
+    id: GO:0030216
+    label: keratinocyte differentiation
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: lineage_shared
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: KRT4, KRT5 and KRT6A accompany the differentiation-associated genes CSTA and KDF1 in the
+    lower arm. These five of 563 GOA-mapped members carry the keratinocyte differentiation term. In this
+    pancreatic adenosquamous line, they indicate a lower squamous epithelial transcript signature. Cell
+    differentiation was not measured.
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-7216/E-MTAB-7216-analytics.tsv
+    reference_title: E-MTAB-7216 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The signed g2_g1 table gives KRT6A a JQ1-versus-DMSO log2 fold change of -4.5.
