@@ -6,7 +6,7 @@ taxon:
   label: Homo sapiens
 direction: DN
 series: SERIES:ATLAS_51704_AGS_GATA6_SIRNA
-series_role: lower RNA, including GATA6 and matrix-associated transcripts
+series_role: lower RNA, including epithelial markers, inflammatory transcripts and matrix-associated genes
 n_genes: 85
 description: AGS gastric carcinoma cells showed 85 genes with lower RNA for GATA6 siRNA versus control. The
   targeted GATA6 probe is lower by 1.3 log2. Membership comes from E-GEOD-51704_A-AFFY-44-analytics.tsv, contrast
@@ -36,9 +36,9 @@ associations:
   seed_source: curator_added
   recovery_status: annotation_supported
   insight: confirmatory
-  curator_note: The lower transcription-factor group includes the targeted GATA6 together with GATA5 and nuclear
-    receptors. The expression data cannot establish a direct regulatory relationship. Pinned human GOA annotates
-    6 of 79 mapped members to this term or a descendant (CEBPA, ESRRG, GATA5, GATA6, MECOM, NR5A2).
+  curator_note: Lower GATA6 RNA is a readout of depletion of the siRNA target. GATA5 also falls, by 1.1 log2.
+    Its co-decrease does not establish cross-regulation between the two factors. The six annotated transcription
+    factors among 79 mapped lower genes are CEBPA, ESRRG, GATA5, GATA6, MECOM and NR5A2.
   evidence:
   - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-51704/E-GEOD-51704_A-AFFY-44-analytics.tsv
     reference_title: E-GEOD-51704 signed differential expression
@@ -60,12 +60,11 @@ associations:
   - reference: PMID:25053715
     reference_title: Regulatory crosstalk between lineage-survival oncogenes KLF5, GATA4 and GATA6 cooperatively
       promotes gastric cancer development.
-    evidence_source: IN_VITRO
+    evidence_source: OTHER
     supports: NEUTRAL
-    snippet: Three transcription factors, KLF5, GATA4 and GATA6, have been previously reported to exhibit
-      genomic amplification in GC.
-    explanation: The abstract identifies the transcription factors studied in gastric cancer. The E-GEOD-51704
-      IDF lists this publication as PMID 25053715. The Atlas design specifies the AGS GATA6 siRNA comparison.
+    explanation: The E-GEOD-51704 investigation description identifies this paper as the source study (PMID
+      25053715). The signed Atlas table provides the expression measurements and the pinned GOA provides the
+      term annotations.
 - term:
     id: GO:0030198
     label: extracellular matrix organization
@@ -91,3 +90,52 @@ associations:
     evidence_source: COMPUTATIONAL
     supports: NEUTRAL
     explanation: Carrier membership for GO:0030198 uses human GOA propagated through the 2026-07-26 GO hierarchy.
+- term:
+    id: GO:0030855
+    label: epithelial cell differentiation
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: lineage_shared
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: 'Five of the 79 GOA-mapped lower genes carry epithelial differentiation annotations: GATA5,
+    GATA6, KRT20, NR5A2 and PI3. The targeted GATA6 is one of the five. TFF1, REG4, MUC13 and LGALS4 also
+    have lower RNA. The coordinated decrease in epithelial markers supports a lineage-associated transcriptional
+    response. The assay does not measure a change in cell identity.'
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-51704/E-GEOD-51704_A-AFFY-44-analytics.tsv
+    reference_title: E-GEOD-51704 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The released g4_g2 rows include KRT20 (probe 213953_at, log2 fold change -1.6, adjusted P
+      0.001021) and REG4 (probe 223447_at, log2 fold change -2.5, adjusted P 2.923e-06).
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: Carrier membership uses the 2026-07-26 GO hierarchy with the pinned human GOA.
+- term:
+    id: GO:0006954
+    label: inflammatory response
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: 'Seven of 79 GOA-mapped lower genes carry inflammatory response annotations: C2CD4A, CD83,
+    GSDME, IL33, S100A12, S100A8 and S100A9. The measurement is RNA abundance in the AGS cell line.'
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-51704/E-GEOD-51704_A-AFFY-44-analytics.tsv
+    reference_title: E-GEOD-51704 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The released g4_g2 rows include S100A9 (probe 203535_at, log2 fold change -3.4, adjusted
+      P 5.947e-05) and IL33 (probe 209821_at, log2 fold change -1.8, adjusted P 0.001927).
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: Carrier membership uses the 2026-07-26 GO hierarchy with the pinned human GOA.
