@@ -7,10 +7,10 @@ taxon:
 direction: DN
 n_genes: 15
 series: SERIES:ATLAS_10311_OSTEOBLAST_DEX_2H
-series_role: lower expression of differentiation-associated regulators
+series_role: lower cytokine and STAT pathway regulator transcripts
 description: Primary human trabecular osteoblasts received 100 nM dexamethasone or vehicle for two
-  hours. In Atlas contrast g5_g3, the three treated arrays and the three vehicle arrays all come from
-  HOb514. Expression Atlas released signed log2 fold changes and adjusted p-values from limma (published
+  hours. In Atlas contrast g5_g3, this arm contains transcripts lower in dexamethasone-treated cells
+  (g3) than in vehicle controls (g5). All six arrays come from HOb514, with three per group. Expression Atlas released signed log2 fold changes and adjusted p-values from limma (published
   Benjamini–Hochberg adjusted p-values). Membership uses adjusted p < 0.05 and reported log2 fold change
   ≥1 for UP or ≤−1 for DN. Ensembl IDs map to unique approved HGNC symbols, falling back to the exact
   approved gene name only for an unmapped ID. Ambiguous and unresolved identifiers are excluded,
@@ -18,6 +18,10 @@ description: Primary human trabecular osteoblasts received 100 nM dexamethasone 
   15 unique approved genes. Grundberg E and colleagues, E-GEOD-10311. Reanalysis by EMBL-EBI Expression
   Atlas (CC BY 4.0). Signed table
   https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-10311/E-GEOD-10311_A-AFFY-44-analytics.tsv.
+  The SHA-256 digest of the signed table is
+  230c050c7cd5a608f064ce9e4c96289864b1eae17bfa0c800c180600d608bed1.
+  Assay groups and contrast direction are defined in
+  https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-10311/E-GEOD-10311-configuration.xml.
   Protocol
   https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-10311/E-GEOD-10311.idf.txt.
 contexts:
@@ -26,25 +30,43 @@ contexts:
     label: osteoblast
   context_type: cell_type
   role_note: Primary human trabecular osteoblasts.
+- term:
+    id: CHEBI:41879
+    label: dexamethasone
+  context_type: experimental_condition
+  role_note: Exposure to 100 nM dexamethasone for two hours, compared with matched vehicle.
 associations:
 - term:
     id: GO:0030154
     label: cell differentiation
   aspect: biological_process
-  category: supporting_process
-  confidence: medium
+  category: marker_driven_plausible
+  confidence: low
   specificity: broadly_expressed
   seed_source: curator_added
   recovery_status: annotation_supported
-  curator_note: 6 of 15 arm members carry the propagated human GO annotation, including DLX2, DUSP6, HES1,
-    SOCS3. Several lineage and signalling regulators are lower in the short exposure. RNA measurements
+  curator_note: 6 of 15 arm members carry the propagated human GO annotation, namely DLX2, DUSP6, HES1,
+    IL6, LIF and SOCS3. Several lineage and signalling regulators are lower in the short exposure. RNA measurements
     alone do not establish a change in differentiation state.
-  insight: confirmatory
   evidence:
   - reference: PMID:18334548
     reference_title: Systematic assessment of the human osteoblast transcriptome in resting and induced
       primary cells.
     supports: NEUTRAL
     evidence_source: IN_VITRO
-    explanation: Experimental context comes from the study record. The signed Atlas contrast establishes
-      RNA direction and mapped GOA carriers support the functional interpretation.
+    explanation: Grundberg and colleagues profiled primary human osteoblasts after stimulation. Expression
+      direction comes from the Atlas g5_g3 table. Carrier counts use the propagated human GOA
+      annotations from the GO release of 2026-08-05.
+- term:
+    id: GO:1904892
+    label: regulation of receptor signaling pathway via STAT
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: Five of 15 lower transcripts carry this propagated annotation. They include the cytokines
+    IL6 and LIF, the feedback regulator SOCS3, and the regulators BCL3 and HES1. The coordinated
+    change in ligand and regulator transcripts leaves the net effect on STAT activity unresolved.
+  insight: confirmatory
