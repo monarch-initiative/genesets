@@ -28,6 +28,11 @@ contexts:
     label: fibroblast
   context_type: cell_type
   role_note: IMR-90 human lung fibroblasts.
+- term:
+    id: PR:O00311
+    label: cell division cycle 7-related protein kinase (human)
+  context_type: genetic_perturbation
+  role_note: CDC7 siRNA versus non-targeting siRNA in IMR-90 fibroblasts.
 associations:
 - term:
     id: GO:0008285
@@ -38,14 +43,34 @@ associations:
   specificity: broadly_expressed
   seed_source: curator_added
   recovery_status: annotation_supported
-  curator_note: 11 of 147 arm members carry the propagated human GO annotation, including BTG2, CDKN2B,
-    KLF4, KLF9, NDRG1. The higher arm contains multiple regulators annotated to restraint of population
-    growth.
+  curator_note: Several genes with annotated roles in limiting population growth have higher RNA
+    abundance in the knockdown arm. Of the 147 arm members, 135 occur in the human GOA background. The
+    11 genes annotated to this term or its descendants are BMP2, BTG2, CDKN2B, IFIT3, KLF11, KLF4, KLF9,
+    NDRG1, NPM1, PTHLH, and SCG2.
   insight: confirmatory
   evidence:
   - reference: PMID:20729811
     reference_title: Molecular architecture of the DNA replication origin activation checkpoint.
     supports: NEUTRAL
     evidence_source: IN_VITRO
-    explanation: Experimental context comes from the study record. The signed Atlas contrast establishes
-      RNA direction and mapped GOA carriers support the functional interpretation.
+    explanation: Tudzarova and colleagues studied the replication-initiation checkpoint after CDC7
+      depletion in fibroblasts. The E-MEXP-2115 study record identifies this paper by its PMID. The
+      Atlas table supplies the expression estimates for this contrast.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MEXP-2115/E-MEXP-2115_A-AFFY-44-analytics.tsv
+    reference_title: E-MEXP-2115 signed differential expression
+    supports: NEUTRAL
+    evidence_source: COMPUTATIONAL
+    explanation: The released g2_g1 estimate for BTG2 is +1.6 log2 fold change (adjusted p = 3.58e-09)
+      in CDC7 knockdown versus control fibroblasts.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MEXP-2115/E-MEXP-2115-configuration.xml
+    reference_title: E-MEXP-2115 assay groups and contrast
+    supports: NEUTRAL
+    evidence_source: COMPUTATIONAL
+    explanation: For g2_g1 the configuration assigns five CDC7 siRNA arrays to the test group (g1) and
+      five control siRNA arrays to the reference group (g2).
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    supports: NEUTRAL
+    evidence_source: COMPUTATIONAL
+    explanation: Carrier lists use human GOA annotations in the scoring background, propagated through
+      the 2026-07-26 Gene Ontology hierarchy.
