@@ -14,7 +14,10 @@ description: NB4 acute promyelocytic leukemia cells showed 1632 genes with lower
   and reanalyzed by EMBL-EBI Expression Atlas (CC BY 4.0). Atlas used DESeq2 1.22.1 at the gene level. Rows
   with adjusted P < 0.05 and log2 fold change ≤ −1 were mapped to unique approved HGNC symbols using Ensembl
   gene IDs and exact approved gene names for unmapped IDs. Unresolved or ambiguous rows were discarded. Each
-  symbol is counted once, and symbols passing both signs were excluded.
+  symbol is counted once, and symbols passing both signs were excluded. The released table measures CRLS1
+  at log2 fold change −0.5 (adjusted P 0.00256), LPCAT1 at −0.8, LPCAT4 at −0.9 and LCLAT1 at −0.3. All four
+  pass the adjusted P cutoff and fall short of the required twofold decrease. None of the 1,194 GOA-mapped
+  lower members carries the cardiolipin biosynthesis annotation or a descendant.
 contexts:
 - term:
     id: CL:0000836
@@ -95,42 +98,3 @@ associations:
     evidence_source: COMPUTATIONAL
     supports: NEUTRAL
     explanation: Carrier membership for GO:0022617 uses human GOA propagated through the 2026-07-26 GO hierarchy.
-- term:
-    id: GO:0032049
-    label: cardiolipin biosynthetic process
-  aspect: biological_process
-  category: marker_driven_plausible
-  confidence: low
-  specificity: broadly_expressed
-  seed_source: curator_added
-  recovery_status: membership_gap
-  curator_note: Cardiolipin synthesis is relevant to the defining study. CRLS1 is absent from the signed membership,
-    and none of the 1194 GOA-mapped lower members carries this process or a descendant. The differential expression
-    arm therefore lacks direct gene-level coverage of the source study’s lipid finding.
-  evidence:
-  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-10267/E-MTAB-10267-analytics.tsv
-    reference_title: E-MTAB-10267 signed differential expression
-    evidence_source: COMPUTATIONAL
-    supports: NEUTRAL
-    explanation: The signed g3_g4 table reports CRLS1 at log2 fold change -0.5 and adjusted P 0.00256.
-  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
-    reference_title: Human GOA, 2026-08-05
-    evidence_source: COMPUTATIONAL
-    supports: NEUTRAL
-    explanation: Carrier membership for GO:0032049 uses human GOA propagated through the 2026-07-26 GO hierarchy.
-  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-10267/E-MTAB-10267-configuration.xml
-    reference_title: E-MTAB-10267 assay groups
-    evidence_source: COMPUTATIONAL
-    supports: NEUTRAL
-    explanation: The XML designates g4 as test (3 assay identifiers) and g3 as reference (3) for 'retinoic
-      acid' vs 'dimethyl sulfoxide' in 'none'. The study design and sample metadata document the comparison
-      (https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-10267/E-MTAB-10267.idf.txt).
-  - reference: PMID:35013142
-    reference_title: Role of cardiolipins, mitochondria, and autophagy in the differentiation process activated
-      by all-trans retinoic acid in acute promyelocytic leukemia.
-    evidence_source: IN_VITRO
-    supports: NEUTRAL
-    explanation: The paper reports lower amounts of cardiolipins following ATRA exposure. This is an independent
-      lipid measurement.
-    snippet: exposure of the APL-derived NB4 cell-line to ATRA causes an early reduction in the amounts of
-      cardiolipins
