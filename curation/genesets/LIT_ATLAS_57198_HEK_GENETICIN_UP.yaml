@@ -8,12 +8,14 @@ direction: UP
 n_genes: 32
 description: 'Transcripts with higher RNA abundance in cultured human embryonic kidney cells identified as HEK wild-type
   for 16 micromolar geneticin versus no geneticin for 32 hours. Both groups received the same saponin-containing medium.
-  The design assigns four biological replicates per group. Heithem Boukari deposited the study. EMBL-EBI Expression
-  Atlas reanalyzed the microarray data (E-GEOD-57198, g1_g2, limma 3.28.21, probe-level Benjamini–Hochberg adjusted
-  P values, CC BY 4.0). Curator-defined membership uses the released probe-level adjusted P < 0.05 and log2 fold change
-  ≥ +1. Ensembl identifiers map to unique approved HGNC symbols. An exact approved gene name supplies the symbol only
-  for an unmapped identifier. Ambiguous or opposite-sign symbols are excluded and each symbol counts once. Source
-  table: https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-57198/E-GEOD-57198_A-AFFY-141-analytics.tsv#g1_g2'
+  The design assigns four biological replicates per group. The investigator reported 705 genes using fold change >
+  1.2 and corrected P < 0.05. The stricter Atlas-derived sets here use a twofold cutoff. PubMed links the HEK array
+  to GEO GSE57198, the secondary accession in the Atlas investigator record. Heithem Boukari deposited the study.
+  EMBL-EBI Expression Atlas reanalyzed the microarray data (E-GEOD-57198, g1_g2, limma 3.28.21, probe-level Benjamini–Hochberg
+  adjusted P values, CC BY 4.0). Curator-defined membership uses the released probe-level adjusted P < 0.05 and log2
+  fold change ≥ +1. Ensembl identifiers map to unique approved HGNC symbols. An exact approved gene name supplies
+  the symbol only for an unmapped identifier. Ambiguous or opposite-sign symbols are excluded and each symbol counts
+  once. Source table: https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-57198/E-GEOD-57198_A-AFFY-141-analytics.tsv#g1_g2'
 series: SERIES:ATLAS_57198_HEK_GENETICIN
 series_role: higher in geneticin-treated cells, including chaperones and ER stress-associated transcripts
 contexts:
@@ -38,7 +40,8 @@ associations:
   recovery_status: annotation_supported
   curator_note: 11 of 32 members carry this human GOA annotation (7 directly and 4 through more specific terms). Examples
     include HSPA1L, DNAJB1, HSPA5, CHORDC1, HSPH1. Released log2 fold changes include HSPA1L (+2.1), DNAJB1 (+1.7).
-    Multiple heat shock and DnaJ-family chaperones exemplify the higher folding-associated response.
+    The higher arm includes several chaperone families. HSPA1L, HSPA5 and SDF2L1 also carry direct GOA annotations
+    for protein refolding.
   insight: confirmatory
   evidence:
   - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-57198/E-GEOD-57198-configuration.xml
@@ -60,6 +63,13 @@ associations:
     evidence_source: IN_VITRO
     snippet: "HEK\thttp://www.ebi.ac.uk/efo/EFO_0001182"
     explanation: The sample annotation supplies the HEK cell line identifier for this experiment.
+  - reference: url:https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=25973683&rettype=medline&retmode=text
+    reference_title: PubMed MEDLINE record for PMID:25973683
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    snippet: SI  - GEO/GSE57198
+    explanation: PubMed indexes GSE57198 as an associated data accession for this paper. The investigator record identifies
+      it as the HEK array study.
   - reference: PMID:25973683
     reference_title: XBP1 mitigates aminoglycoside-induced endoplasmic reticulum stress and neuronal cell death.
     supports: NEUTRAL
@@ -73,6 +83,12 @@ associations:
     snippet: values adjusted using Benjamini & Hochberg (1995)
     explanation: The Atlas methods document the multiplicity correction underlying the released adjusted P values.
       The fold-change cutoff is the curator’s membership rule.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-57198/E-GEOD-57198.idf.txt
+    reference_title: E-GEOD-57198 Expression Atlas investigator record
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    snippet: GSE57198
+    explanation: The deposited record maps the Atlas experiment to GEO GSE57198.
   - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-57198/E-GEOD-57198_A-AFFY-141-analytics.tsv
     reference_title: E-GEOD-57198 signed differential expression
     supports: NEUTRAL
@@ -80,16 +96,16 @@ associations:
     explanation: The released g1_g2 columns give the signed expression values for this association, including HSPA1L
       (+2.1), DNAJB1 (+1.7). GOA supplies the term annotations.
 - term:
-    id: GO:0034976
-    label: response to endoplasmic reticulum stress
+    id: GO:0030968
+    label: endoplasmic reticulum unfolded protein response
   aspect: biological_process
   category: supporting_process
   confidence: medium
   seed_source: curator_added
   recovery_status: annotation_supported
-  curator_note: 4 of 32 members carry a direct human GOA annotation to this term. The annotated members are HSPA5,
-    PDIA4, DNAJC3, HERPUD1. Released log2 fold changes include HSPA5 (+1.4), PDIA4 (+1.3). These ER chaperone and
-    quality-control genes locate part of the response in the secretory pathway.
+  curator_note: 3 of 32 members carry a direct human GOA annotation to this term. The annotated members are HSPA5,
+    DNAJC3, HERPUD1. Released log2 fold changes include HSPA5 (+1.4), DNAJC3 (+1.1). These three higher RNAs identify
+    an ER unfolded protein response within the broader folding signature. The array measures transcript abundance.
   insight: confirmatory
   evidence:
   - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-57198/E-GEOD-57198-configuration.xml
@@ -98,9 +114,16 @@ associations:
     evidence_source: IN_VITRO
     snippet: '''16 micromolar; geneticin'' vs ''none'''
     explanation: The Atlas design assigns the test and reference assays for g1_g2.
+  - reference: PMID:25973683
+    reference_title: XBP1 mitigates aminoglycoside-induced endoplasmic reticulum stress and neuronal cell death.
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    snippet: Quantitative PCR confirmed induction of UPR markers
+    explanation: The abstract reports an independent marker assay in the broader study. Atlas supplies the signed
+      expression measurements for the three named transcripts.
   - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-57198/E-GEOD-57198_A-AFFY-141-analytics.tsv
     reference_title: E-GEOD-57198 signed differential expression
     supports: NEUTRAL
     evidence_source: COMPUTATIONAL
     explanation: The released g1_g2 columns give the signed expression values for this association, including HSPA5
-      (+1.4), PDIA4 (+1.3). GOA supplies the term annotations.
+      (+1.4), DNAJC3 (+1.1). GOA supplies the term annotations.
