@@ -7,7 +7,8 @@ taxon:
 direction: DN
 n_genes: 85
 series: SERIES:ATLAS_45757_L36PL_CI1040_24H
-series_role: Lower transcripts include ERBB ligands and cell migration regulators.
+series_role: Lower transcripts include ERK feedback regulators, ERBB ligands and genes associated with
+  cell migration.
 description: L3.6pl pancreatic cancer cells were compared after 24 hours of CI-1040 or vehicle exposure.
   Published microarray methods specify 2 µmol/L CI-1040 and DMSO. The deposited protocol and configuration
   give 2 mM. Methods https://aacrjournals.org/mcr/article/10/12/1607/89102/Analysis-of-mRNA-Profiles-after-MEK1-2-Inhibition.
@@ -70,7 +71,8 @@ associations:
   recovery_status: annotation_supported
   curator_note: 14 of 85 arm members carry the propagated human GO annotation, including FERMT1, HBEGF,
     ITGA2, LAMB1, LAMC2, VEGFA. Adhesion and growth-factor genes contribute to the migration-associated
-    annotation.
+    annotation. The RNA changes identify a migration-associated group. The experiment did not measure
+    cell movement.
   insight: confirmatory
   evidence:
   - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-45757/E-GEOD-45757_A-AFFY-37-analytics.tsv
@@ -116,3 +118,26 @@ associations:
     evidence_source: IN_VITRO
     explanation: The cited study supplies context for the perturbation. The Atlas table and propagated
       GO annotations establish the signed member counts.
+- term:
+    id: GO:0070373
+    label: negative regulation of ERK1 and ERK2 cascade
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: 'Five of 85 lower transcripts carry the negative ERK cascade regulation annotation: DUSP4,
+    DUSP6, SPRED2, SPRY1 and SPRY2. The phosphatases and feedback inhibitors show coordinated lower expression
+    after MEK inhibition. This supports a transcriptional feedback response. Kinase activity was outside
+    the scope of the microarray.'
+  insight: mechanistic
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-45757/E-GEOD-45757_A-AFFY-37-analytics.tsv
+    reference_title: E-GEOD-45757 signed differential expression table, contrast g19_g18
+    supports: NEUTRAL
+    evidence_source: COMPUTATIONAL
+    explanation: The g19_g18 table reports DUSP4 (ENSG00000120875, log2 fold change -2.2, adjusted p 9e-07)
+      and DUSP6 (ENSG00000139318, log2 fold change -3.5, adjusted p 1.44e-06). Counts use human GOA propagated
+      with GO releases/2026-07-26. The same contrast also reports SPRED2 (ENSG00000198369, log2 fold change
+      -1.2, adjusted p 1.33e-05) and SPRY1 (ENSG00000164056, log2 fold change -1.3, adjusted p 0.000222),
+      and SPRY2 (ENSG00000136158, log2 fold change -1.5, adjusted p 6.42e-05).
