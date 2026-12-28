@@ -1,0 +1,70 @@
+gene_set_id: LIT:ATLAS_57198_HEK_GENETICIN_DN
+gene_set_name: ATLAS_57198_HEK_GENETICIN_DN
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 12
+description: 'Transcripts with lower RNA abundance in cultured human embryonic kidney cells identified as HEK wild-type
+  for 16 micromolar geneticin versus no geneticin for 32 hours. Both groups received the same saponin-containing medium.
+  The design assigns four biological replicates per group. Heithem Boukari deposited the study. EMBL-EBI Expression
+  Atlas reanalyzed the microarray data (E-GEOD-57198, g1_g2, limma 3.28.21, probe-level Benjamini–Hochberg adjusted
+  P values, CC BY 4.0). Curator-defined membership uses the released probe-level adjusted P < 0.05 and log2 fold change
+  ≤ −1. Ensembl identifiers map to unique approved HGNC symbols. An exact approved gene name supplies the symbol only
+  for an unmapped identifier. Ambiguous or opposite-sign symbols are excluded and each symbol counts once. Source
+  table: https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-57198/E-GEOD-57198_A-AFFY-141-analytics.tsv#g1_g2'
+series: SERIES:ATLAS_57198_HEK_GENETICIN
+series_role: lower in geneticin-treated cells, including amino acid transporter transcripts
+contexts:
+- context_type: cell_line
+  term:
+    id: EFO:0001182
+    label: HEK293
+  role_note: The deposited sample table labels these cells HEK and explicitly maps them to EFO:0001182.
+- context_type: chemical_perturbagen
+  term:
+    id: CHEBI:42768
+    label: geneticin
+  role_note: The investigator specifies 16 micromolar geneticin in the treated group.
+associations:
+- term:
+    id: GO:0003333
+    label: amino acid transmembrane transport
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: 2 of 12 members carry this human GOA annotation (1 directly and 1 through more specific terms). The
+    annotated members are SLC7A11, SLC6A9. Released log2 fold changes include SLC7A11 (−1.5), SLC6A9 (−1.4). The cystine/glutamate
+    transporter subunit and glycine transporter account for this feature of the small lower arm. Transport flux was
+    not assayed.
+  insight: confirmatory
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-57198/E-GEOD-57198-configuration.xml
+    reference_title: E-GEOD-57198 Expression Atlas design XML
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    snippet: '''16 micromolar; geneticin'' vs ''none'''
+    explanation: The Atlas design assigns the test and reference assays for g1_g2.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-57198/E-GEOD-57198.idf.txt
+    reference_title: E-GEOD-57198 Expression Atlas investigator record
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    snippet: Cells were incubated in F10 medium with 15 ug/mL saponin in the presence or abscence of geneticin (16
+      uM) for 32 h.
+    explanation: The investigator protocol gives the shared medium and duration, with geneticin as the varying factor.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-57198/E-GEOD-57198-analysis-methods.tsv
+    reference_title: E-GEOD-57198 Expression Atlas analysis methods
+    supports: NEUTRAL
+    evidence_source: COMPUTATIONAL
+    snippet: values adjusted using Benjamini & Hochberg (1995)
+    explanation: The Atlas methods document the multiplicity correction underlying the released adjusted P values.
+      The fold-change cutoff is the curator’s membership rule.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-57198/E-GEOD-57198_A-AFFY-141-analytics.tsv
+    reference_title: E-GEOD-57198 signed differential expression
+    supports: NEUTRAL
+    evidence_source: COMPUTATIONAL
+    explanation: The released g1_g2 columns give the signed expression values for this association, including SLC7A11
+      (−1.5), SLC6A9 (−1.4). GOA supplies the term annotations.
