@@ -6,7 +6,7 @@ taxon:
   label: Homo sapiens
 direction: DN
 series: SERIES:ATLAS_49644_H358_TGFB_3W
-series_role: lower RNA, including epithelial junction transcripts
+series_role: lower RNA, including tight-junction proteins and cadherin-based adherens junctions
 n_genes: 1014
 description: NCI-H358 lung carcinoma cells showed 1014 genes with lower RNA for three weeks of TGF-beta exposure
   versus parental control. The IDF specifies three weeks of exposure in this line and a switch to cytokine-free
@@ -65,41 +65,40 @@ associations:
     explanation: For contrast g1_g6, the numerator is g6 (test, 3 assay identifiers) and the denominator is
       g1 (reference, 3). The signed comparison is 'TGFb-induced epithelial-mesenchymal transition' vs 'normal'
       in 'NCI-H358'. The study design and sample metadata document the comparison (https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-49644/E-GEOD-49644.idf.txt).
-  - reference: PMID:25379179
-    reference_title: Metabolic and transcriptional profiling reveals pyruvate dehydrogenase kinase 4 as a
-      mediator of epithelial-mesenchymal transition and drug resistance in tumor cells.
-    evidence_source: IN_VITRO
-    supports: NEUTRAL
-    explanation: The authors link PDK4 expression to their transition model. The signed Atlas table supplies
-      the NCI-H358-specific comparison.
-    snippet: reduced expression of pyruvate dehydrogenase kinase 4 (PDK4)
 - term:
-    id: GO:0030855
-    label: epithelial cell differentiation
-  aspect: biological_process
-  category: supporting_process
+    id: GO:0005912
+    label: adherens junction
+  aspect: cellular_component
+  category: core_component
   confidence: medium
   specificity: lineage_shared
   seed_source: curator_added
   recovery_status: annotation_supported
   insight: confirmatory
-  curator_note: Epithelial differentiation genes also have lower RNA. This broader lineage signal complements
-    the junction markers. Pinned human GOA annotates 48 of 940 mapped members to this term or a descendant
-    (ABCA12, ASAH1, BCR, CCDC88C, CCNO, CDH3, CLDN1, CLDN3, CPT1A, EFNA5, EHF, EPHA2, EREG, EVPL, EXPH5, EZR,
-    GRHL2, HPSE, IRF6, ITGA2, JAG2, KDF1, KRT15, KRT19, KRT4, KRT7, LTA4H, MARVELD2, MYO6, NHERF1, NR5A2,
-    OVOL1, OVOL2, PDE2A, PLAAT3, PLS1, PPARG, PTK6, RAB25, SCEL, SPINK5, SPINT2, ST14, SYNE4, TDRD7, TJP3,
-    WFDC2, WNT7B).
+  curator_note: Classical cadherin and junction-associated transcripts decrease after prolonged exposure.
+    CDH1 and CDH3 encode cadherins, and JUP and PLEKHA7 encode associated junction proteins. These RNA measurements
+    leave junction architecture unresolved. Pinned human GOA annotates 27 of 940 mapped members to this term
+    or a descendant (CDC42EP4, CDH1, CDH3, CEACAM1, CELSR1, CELSR2, CXADR, DAG1, DLG3, EFNA5, EZR, FAT2, FRMD4B,
+    JUP, KRT18, LAMA3, LLGL2, LYN, MPP7, PDLIM1, PDLIM2, PDLIM5, PKP2, PKP3, PLEKHA7, SHROOM2, SHROOM3).
   evidence:
   - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-49644/E-GEOD-49644_A-AFFY-44-analytics.tsv
     reference_title: E-GEOD-49644 signed differential expression
     evidence_source: COMPUTATIONAL
     supports: NEUTRAL
-    explanation: The released g1_g6 rows include ABCA12 (probe 215465_at, log2 fold change -1.9, adjusted
-      P 3.679e-05), ASAH1 (probe 213702_x_at, log2 fold change -1.4, adjusted P 1.2581e-06), BCR (probe 202315_s_at,
-      log2 fold change -1.5, adjusted P 4.5288e-07), CCDC88C (probe 227228_s_at, log2 fold change -1.6, adjusted
-      P 6.869e-06).
+    explanation: The released g1_g6 rows include CDH1 (probe 201131_s_at, log2 fold change -3.9, adjusted
+      P 6.7821e-09), CDH3 (probe 203256_at, log2 fold change -2.4, adjusted P 7.5242e-08), JUP (probe 201015_s_at,
+      log2 fold change -1, adjusted P 4.1637e-06), PLEKHA7 (probe 228450_at, log2 fold change -2.9, adjusted
+      P 3.8473e-08).
   - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
     reference_title: Human GOA, 2026-08-05
     evidence_source: COMPUTATIONAL
     supports: NEUTRAL
-    explanation: Carrier membership for GO:0030855 uses human GOA propagated through the 2026-07-26 GO hierarchy.
+    explanation: Carrier membership for GO:0005912 uses human GOA propagated through the 2026-07-26 GO hierarchy.
+  - reference: PMID:25379179
+    reference_title: Metabolic and transcriptional profiling reveals pyruvate dehydrogenase kinase 4 as a
+      mediator of epithelial-mesenchymal transition and drug resistance in tumor cells.
+    evidence_source: IN_VITRO
+    supports: NEUTRAL
+    explanation: The paper reports lower E-cadherin expression in the transition model. The signed Atlas CDH1
+      probe establishes the direction within NCI-H358.
+    snippet: we detected decreased expression of the epithelial marker E-cadherin

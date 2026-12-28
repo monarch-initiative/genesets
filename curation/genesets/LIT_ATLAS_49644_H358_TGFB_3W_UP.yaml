@@ -6,16 +6,15 @@ taxon:
   label: Homo sapiens
 direction: UP
 series: SERIES:ATLAS_49644_H358_TGFB_3W
-series_role: higher RNA, including mesenchymal transition and collagen assembly transcripts
+series_role: higher RNA, including mesenchymal transition and matrix remodeling transcripts
 n_genes: 743
 description: NCI-H358 lung carcinoma cells showed 743 genes with higher RNA for three weeks of TGF-beta exposure
   versus parental control. The IDF specifies three weeks of exposure in this line and a switch to cytokine-free
-  medium the day before harvest. PDK4 and CDH1 are lower in the released data. Membership comes from E-GEOD-49644_A-AFFY-44-analytics.tsv,
-  contrast g1_g6, deposited by Sun and colleagues and reanalyzed by EMBL-EBI Expression Atlas (CC BY 4.0).
-  Atlas used limma 3.28.21 at the probe level. Rows with adjusted P < 0.05 and log2 fold change ≥ +1 were
-  mapped to unique approved HGNC symbols using Ensembl gene IDs and exact approved gene names for unmapped
-  IDs. Unresolved or ambiguous rows were discarded. Each symbol is counted once, and symbols passing both
-  signs were excluded.
+  medium the day before harvest. Membership comes from E-GEOD-49644_A-AFFY-44-analytics.tsv, contrast g1_g6,
+  deposited by Sun and colleagues and reanalyzed by EMBL-EBI Expression Atlas (CC BY 4.0). Atlas used limma
+  3.28.21 at the probe level. Rows with adjusted P < 0.05 and log2 fold change ≥ +1 were mapped to unique
+  approved HGNC symbols using Ensembl gene IDs and exact approved gene names for unmapped IDs. Unresolved
+  or ambiguous rows were discarded. Each symbol is counted once, and symbols passing both signs were excluded.
 contexts:
 - term:
     id: CL:0000082
@@ -39,7 +38,7 @@ associations:
   seed_source: curator_added
   recovery_status: annotation_supported
   insight: confirmatory
-  curator_note: The higher genes include a transcriptional regulator of epithelial plasticity and additional
+  curator_note: The higher genes include SNAI2, a transcriptional regulator of epithelial plasticity and additional
     mesenchymal transition factors after prolonged cytokine exposure. Pinned human GOA annotates 7 of 679
     mapped members to this term or a descendant (EPB41L5, MSX1, NOG, SNAI2, TGFB1, TGFB2, WNT5A).
   evidence:
@@ -67,9 +66,9 @@ associations:
       mediator of epithelial-mesenchymal transition and drug resistance in tumor cells.
     evidence_source: IN_VITRO
     supports: NEUTRAL
-    explanation: The authors link PDK4 expression to their transition model. The signed Atlas table supplies
-      the NCI-H358-specific comparison.
-    snippet: reduced expression of pyruvate dehydrogenase kinase 4 (PDK4)
+    explanation: The paper describes the prolonged exposure used to study the transition. The signed Atlas
+      comparison identifies the higher transition transcripts in NCI-H358.
+    snippet: We cultured cells with continuous exposure to TGFβ for 3 weeks
 - term:
     id: GO:0030199
     label: collagen fibril organization
@@ -98,3 +97,34 @@ associations:
     evidence_source: COMPUTATIONAL
     supports: NEUTRAL
     explanation: Carrier membership for GO:0030199 uses human GOA propagated through the 2026-07-26 GO hierarchy.
+- term:
+    id: GO:0030198
+    label: extracellular matrix organization
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: The higher transcripts extend beyond fibrillar collagens to matrix glycoproteins and extracellular
+    proteases. Their expression is consistent with matrix remodeling during the transition. The array leaves
+    deposited matrix and protease activity unresolved. Pinned human GOA annotates 40 of 679 mapped members
+    to this term or a descendant (ADAMTS1, ADAMTS15, ADAMTS3, ADAMTS6, APLP1, CCDC80, COL12A1, COL15A1, COL16A1,
+    COL1A1, COL27A1, COL3A1, COL4A6, COL5A2, COL7A1, CREB3L1, EFEMP2, FBLN1, FBN1, FLRT2, HMCN1, ITGB1, LOX,
+    LOXL1, LOXL4, LUM, MATN2, MATN3, MMP16, MMP8, MMP9, P3H4, PAPLN, PLOD1, POSTN, QSOX1, RECK, SERPINH1,
+    TGFB1, TGFB2).
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-49644/E-GEOD-49644_A-AFFY-44-analytics.tsv
+    reference_title: E-GEOD-49644 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The released g1_g6 rows include FBN1 (probe 202766_s_at, log2 fold change +2.7, adjusted
+      P 4.8927e-08), POSTN (probe 210809_s_at, log2 fold change +3.1, adjusted P 2.8134e-05), MMP9 (probe
+      203936_s_at, log2 fold change +3.3, adjusted P 2.8996e-08), ADAMTS1 (probe 222162_s_at, log2 fold change
+      +2.3, adjusted P 8.3505e-08), PLOD1 (probe 200827_at, log2 fold change +1.4, adjusted P 8.4889e-06).
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: Carrier membership for GO:0030198 uses human GOA propagated through the 2026-07-26 GO hierarchy.
