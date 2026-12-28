@@ -7,18 +7,20 @@ taxon:
 direction: DN
 n_genes: 761
 series: SERIES:ATLAS_30531_A375_MLN4924_24H
-series_role: A group encoding midbody-associated proteins has lower RNA abundance at 24 hours.
+series_role: Lower transcripts span mitotic progression, including cyclins, spindle-checkpoint proteins
+  and machinery for cytokinesis.
 description: The deposited study exposed A375 melanoma cells to 650 nM MLN4924 or DMSO for 24 hours. Atlas
-  contrast g3_g8 compares test group g8 (MLN4924; 650 nM (unit from the deposited IDF); 24 hour, 3 assays)
-  with reference group g3 (DMSO; ; 24 hour, 3 assays). Expression Atlas released signed log2 fold changes
-  and adjusted p-values from limma (published Benjamini–Hochberg adjusted p-values). Membership uses adjusted
-  p < 0.05 and reported log2 fold change ≥1 for UP or ≤−1 for DN. Ensembl IDs map to unique approved HGNC
-  symbols, falling back to the exact approved gene name only for an unmapped ID. Ambiguous and unresolved
-  identifiers are excluded, duplicates within an arm count once, and symbols passing both signs are removed.
-  The DN arm contains 761 unique approved genes. Dataset submitted by Bernard and colleagues, E-GEOD-30531.
-  Reanalysis by EMBL-EBI Expression Atlas (CC BY 4.0). Signed table https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-30531/E-GEOD-30531_A-AFFY-44-analytics.tsv.
+  contrast g3_g8 compares test group g8 (MLN4924; 650 nM; 24 hour, 3 assays) with reference group g3 (DMSO,
+  24 hours, 3 assays). Expression Atlas released signed log2 fold changes and adjusted p-values from limma
+  (published Benjamini–Hochberg adjusted p-values). Membership uses adjusted p < 0.05 and reported log2
+  fold change ≥1 for UP or ≤−1 for DN. Ensembl IDs map to unique approved HGNC symbols, falling back to
+  the exact approved gene name only for an unmapped ID. Ambiguous and unresolved identifiers are excluded,
+  duplicates within an arm count once, and symbols passing both signs are removed. The DN arm contains
+  761 unique approved genes. Dataset submitted by Bernard and colleagues, E-GEOD-30531. Reanalysis by
+  EMBL-EBI Expression Atlas (CC BY 4.0). Signed table https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-30531/E-GEOD-30531_A-AFFY-44-analytics.tsv.
   Protocol https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-30531/E-GEOD-30531.idf.txt.
   Configuration https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-30531/E-GEOD-30531-configuration.xml.
+  The dose follows the study protocol. The Atlas configuration mislabels its unit as millimolar.
 contexts:
 - term:
     id: MONDO:0005105
@@ -34,9 +36,10 @@ associations:
   confidence: low
   seed_source: curator_added
   recovery_status: annotation_supported
-  curator_note: 25 of 761 arm members carry the propagated human GO annotation, including ANLN, KIF14,
-    KIF20A, ECT2, INCENP. The arm includes several proteins associated with the midbody during cell division.
-    Localization comes from GO annotation.
+  curator_note: '25 of 761 DN members carry this propagated GO annotation: ANLN, ASPM, AURKA, CDCA8, CDK1,
+    CENPE, CENPF, CHMP2A, CNTRL, ECT2, INCENP, KIF13A, KIF14, KIF20A, KIF4A, MYH10, NEK2, PLK1, PSRC1,
+    PTCH1, SCCPDH, SEPTIN6, SHCBP1, SVIL, TRIOBP. ANLN organizes the contractile ring, ECT2 helps position
+    the cleavage furrow, and KIF20A participates in central spindle organization during cytokinesis.'
   evidence:
   - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-30531/E-GEOD-30531_A-AFFY-44-analytics.tsv
     reference_title: E-GEOD-30531 signed differential expression table, contrast g3_g8
@@ -46,3 +49,36 @@ associations:
       -1.5, adjusted p 9.43e-10) and KIF14 (ENSG00000118193, log2 fold change -1.7, adjusted p 7.23e-10).
       Signed table https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-30531/E-GEOD-30531_A-AFFY-44-analytics.tsv.
       The carrier count uses propagated human GOA with GO releases/2026-07-26.
+  - reference: PMID:21873567
+    reference_title: Quantitative proteomic analysis of cellular protein modulation upon inhibition of
+      the NEDD8-activating enzyme by MLN4924.
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    explanation: The published study describes MLN4924 treatment of A375 melanoma cells and identifies
+      the drug target as the NEDD8-activating enzyme. The signed Atlas table supplies the RNA changes
+      and their direction.
+  insight: confirmatory
+  specificity: broadly_expressed
+- term:
+    id: GO:0000278
+    label: mitotic cell cycle
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: '39 of 761 DN members carry this propagated GO annotation: ANK3, ANLN, ATM, AURKA, BUB1,
+    CCNB1, CCNB2, CCNG2, CDC25B, CDCA8, CDK1, CDKN1B, CENPA, CENPE, CENPF, CHMP2A, DLGAP5, ECT2, GPSM2,
+    INCENP, KIF11, KIF14, KIF18A, KIF20A, KIF4A, KNL1, MYH10, NEK2, NES, NUF2, PLK1, PSRC1, RTKN, SEPTIN6,
+    SPC25, TTK, TUBA1A, UBE2C, UBXN2B. The lower transcripts span mitotic entry, spindle-checkpoint control
+    and division of the cell. This program covers a subset of a large, heterogeneous arm.'
+  insight: confirmatory
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-30531/E-GEOD-30531_A-AFFY-44-analytics.tsv
+    reference_title: E-GEOD-30531 signed differential expression table, contrast g3_g8
+    supports: NEUTRAL
+    evidence_source: COMPUTATIONAL
+    explanation: The g3_g8 table reports CCNB1 (ENSG00000134057, log2 fold change -1.8, adjusted p 2.96e-10)
+      and BUB1 (ENSG00000169679, log2 fold change -2.1, adjusted p 1.01e-09). Counts use human GOA propagated
+      with GO releases/2026-07-26.
+  specificity: broadly_expressed
