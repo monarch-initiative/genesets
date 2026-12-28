@@ -7,7 +7,7 @@ taxon:
 direction: DN
 n_genes: 613
 series: SERIES:ATLAS_3672_IMR5_JQ1
-series_role: lower neuropeptide signaling transcripts
+series_role: lower transcripts including a small neuropeptide subset
 description: 'Henssen et al. profiled IMR-5 neuroblastoma cells. Expression Atlas E-MTAB-3672 contrast g3_g1
   compares 500 nM JQ1 with DMSO in IMR-5 cells. Test group g1 and reference group g3 contain 3 and 3 arrays,
   respectively. This arm contains 613 genes with adjusted P < 0.05 and log2 fold change ≤ −1. Atlas used limma
@@ -31,20 +31,36 @@ associations:
     id: GO:0007218
     label: neuropeptide signaling pathway
   aspect: biological_process
-  category: supporting_process
-  confidence: medium
+  category: marker_driven_plausible
+  confidence: low
   specificity: broadly_expressed
   seed_source: curator_added
   recovery_status: annotation_supported
-  curator_note: Seven lower transcripts are annotated to neuropeptide signaling. GAL and PYY encode peptides,
-    and MCHR1, NPY1R and SSTR2 encode neuropeptide receptors. Both peptide ligands and receptors are represented.
-    Their identities support this interpretation despite the lack of significant enrichment. Signaling activity
-    was not measured.
+  curator_note: Pinned human GOA annotates seven of 569 mapped lower genes to neuropeptide signaling or a descendant.
+    They are GAL, GPR83, MCHR1, NPY1R, NXPH2, PYY and SSTR2. The peptide genes GAL and PYY accompany receptors
+    including MCHR1, NPY1R and SSTR2. These seven genes form a minor subset of the 613 lower transcripts. The
+    term missed the enrichment cutoff, and the array did not measure signaling activity.
   insight: confirmatory
   evidence:
   - reference: PMID:26631615
     reference_title: Targeting MYCN-Driven Transcription By BET-Bromodomain Inhibition.
     evidence_source: IN_VITRO
     supports: NEUTRAL
-    explanation: The neuroblastoma study is the source of the arrays. The peptide and receptor genes come from
-      the signed Atlas JQ1 contrast.
+    explanation: The cached abstract emphasizes OTX015. The JQ1 comparison and its direction come from the
+      Atlas design and signed expression data. The abstract provides study context only.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-3672/E-MTAB-3672-configuration.xml
+    reference_title: E-MTAB-3672 assay groups
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The g3_g1 configuration specifies g1 as test (500 nM JQ1) and g3 as reference (DMSO). Each
+      group contains three IMR-5 arrays.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-3672/E-MTAB-3672_A-AFFY-44-analytics.tsv
+    reference_title: E-MTAB-3672 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The g3_g1 row for GAL, probe 214240_at, has log2 fold change -1.4 and adjusted P 1.2529e-06.
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The named carriers are annotated to GO:0007218 or its descendants in the 2026-07-26 GO hierarchy.
