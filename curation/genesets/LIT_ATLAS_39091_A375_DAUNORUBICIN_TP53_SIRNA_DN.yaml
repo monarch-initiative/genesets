@@ -6,7 +6,7 @@ taxon:
   label: Homo sapiens
 direction: DN
 series: SERIES:ATLAS_39091_A375_DAUNORUBICIN_TP53_SIRNA
-series_role: lower RNA, including spindle and cytokinesis regulators
+series_role: lower mitotic cell-cycle transcripts, including spindle and cytokinesis regulators
 n_genes: 143
 description: The signed comparison of 100 nM daunorubicin versus 0.065% DMSO for 26 hours, both after TP53
   siRNA in A375 melanoma cells identified 143 genes with lower RNA abundance in the test group. The pinned
@@ -69,6 +69,15 @@ associations:
     explanation: For contrast g9_g10, the numerator is g10 (test, 3 assay identifiers) and the denominator
       is g9 (reference, 3). The Atlas comparison is 'Daunorubicin; 100 nanomolar' vs 'DMSO; 0.065 percent'
       in 'p53'. The study design and sample metadata document the comparison (https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-39091/E-GEOD-39091.idf.txt).
+  - reference: PMID:23100467
+    reference_title: Novel DNA damage checkpoints mediating cell death induced by the NEDD8-activating enzyme
+      inhibitor MLN4924.
+    evidence_source: IN_VITRO
+    supports: NEUTRAL
+    snippet: identify genes and pathways that affect the lethality of MLN4924 in melanoma cells
+    explanation: Gemma identifies this paper as the study associated with GSE39091. The abstract describes
+      a melanoma MLN4924 screen. The deposited Atlas comparison supplies the separate daunorubicin expression
+      data.
 - term:
     id: GO:0032465
     label: regulation of cytokinesis
@@ -96,3 +105,34 @@ associations:
     evidence_source: COMPUTATIONAL
     supports: NEUTRAL
     explanation: Carrier membership for GO:0032465 uses human GOA propagated through the 2026-07-26 GO hierarchy.
+- term:
+    id: GO:0000278
+    label: mitotic cell cycle
+  aspect: biological_process
+  category: core_process
+  confidence: high
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: One fifth of the mapped lower-arm genes encode mitotic cell-cycle proteins, spanning cyclins,
+    checkpoint control, spindle organization and mitotic exit. This coordinated reduction in RNA is the central
+    mitotic signature in the lower arm. The array does not measure the fraction of cells in each phase. Pinned
+    human GOA annotates 26 of 130 mapped members to this term or a descendant (AURKA, BIRC5, BUB1, CCNB1,
+    CCNB2, CCNF, CCNG2, CDC20, CDCA8, CENPA, CENPE, CENPF, CKS2, DLGAP5, GPSM2, INCENP, KAT5, KIF14, KIF20A,
+    NES, PLK1, PPP5C, PSRC1, SMC3, UBE2C, VCP).
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-39091/E-GEOD-39091_A-AFFY-44-analytics.tsv
+    reference_title: E-GEOD-39091 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The released g9_g10 rows include PLK1 (probe 202240_at, log2 fold change -2.8, adjusted P
+      0.0019622), CCNB1 (probe 214710_s_at, log2 fold change -1.8, adjusted P 0.00049234), BUB1 (probe 209642_at,
+      log2 fold change -1.3, adjusted P 0.0056856), CDC20 (probe 202870_s_at, log2 fold change -1.7, adjusted
+      P 0.00034699), UBE2C (probe 202954_at, log2 fold change -1.2, adjusted P 0.00065183).
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The mitotic cell cycle carrier count uses pinned GOA and the 2026-07-26 GO hierarchy. It
+      includes all 11 mitotic spindle organization carriers in the lower arm.
