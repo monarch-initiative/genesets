@@ -1,0 +1,79 @@
+gene_set_id: LIT:ATLAS_43498_A549_H2AX_KD_VP16_UP
+gene_set_name: ATLAS_43498_A549_H2AX_KD_VP16_UP
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+series: SERIES:ATLAS_43498_A549_H2AX_KD_VP16
+series_role: higher RNA, including the single translation marker RPL17
+n_genes: 14
+description: A549 lung carcinoma cells showed 14 genes with higher RNA for H2AX knockdown versus control after
+  shared VP-16 treatment. The study metadata specify harvest 48 hours after VP-16 exposure in both groups.
+  H2AX misses the signed membership thresholds. Membership comes from E-GEOD-43498_A-AFFY-141-analytics.tsv,
+  contrast g2_g1, deposited by Lu and colleagues and reanalyzed by EMBL-EBI Expression Atlas (CC BY 4.0).
+  Atlas used limma 3.28.21 at the probe level. Rows with adjusted P < 0.05 and log2 fold change ≥ +1 were
+  mapped to unique approved HGNC symbols using Ensembl gene IDs and exact approved gene names for unmapped
+  IDs. Unresolved or ambiguous rows were discarded. Each symbol is counted once, and symbols passing both
+  signs were excluded.
+contexts:
+- term:
+    id: CL:0000066
+    label: epithelial cell
+  context_type: cell_type
+  role_note: The sample metadata identify A549 lung carcinoma cells in both groups. This ontology term records
+    the lineage represented by the model.
+- term:
+    id: PR:P16104
+    label: histone H2AX (human)
+  context_type: genetic_perturbation
+  role_note: H2AX knockdown versus control after shared VP-16 treatment.
+associations:
+- term:
+    id: GO:0002181
+    label: cytoplasmic translation
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: RPL17 is the sole higher member carrying this translation annotation. The higher list contains
+    many noncoding RNAs and pseudogenes. This single ribosomal transcript gives little evidence about translation
+    as a process. Pinned human GOA annotates 1 of 1 mapped members to this term or a descendant (RPL17).
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-43498/E-GEOD-43498_A-AFFY-141-analytics.tsv
+    reference_title: E-GEOD-43498 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The released g2_g1 rows include RPL17 (probe 7894430, log2 fold change +1.2, adjusted P 0.015479).
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: Carrier membership for GO:0002181 uses human GOA propagated through the 2026-07-26 GO hierarchy.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-43498/E-GEOD-43498-configuration.xml
+    reference_title: E-GEOD-43498 assay groups
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The XML designates g1 as test (3 assay identifiers) and g2 as reference (3) for 'H2AX knockdown'
+      vs 'control'. The study design and sample metadata document the comparison (https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-43498/E-GEOD-43498.idf.txt).
+  - reference: PMID:23793869
+    reference_title: Genome-wide transcriptional analysis of apoptosis-related genes and pathways regulated
+      by H2AX in lung cancer A549 cells.
+    evidence_source: IN_VITRO
+    supports: NEUTRAL
+    explanation: The paper reports a broader expression list. These signed arms use the thresholds applied
+      to the released Atlas reanalysis.
+    snippet: H2AX knockdown in A549 cells affected expression of 3,461 genes
+published_analyses:
+- reference: PMID:23793869
+  reference_title: Genome-wide transcriptional analysis of apoptosis-related genes and pathways regulated
+    by H2AX in lung cancer A549 cells.
+  analysis_role: original
+  method: GO and pathway analysis of differentially expressed genes in the source study.
+  membership_size: 3461
+  membership_note: The authors reported 1,435 higher and 2,026 lower genes. Their pooled analysis used a broader
+    list than the two Atlas arms.
+  summary: The authors identified MAPK signaling and apoptosis among the pathways associated with H2AX knockdown
+    in A549 cells.
