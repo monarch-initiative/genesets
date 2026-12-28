@@ -1,0 +1,106 @@
+gene_set_id: LIT:ATLAS_2447_HELA_CONTINUOUS_CORTISOL_100NG_DN
+gene_set_name: ATLAS_2447_HELA_CONTINUOUS_CORTISOL_100NG_DN
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+series: SERIES:ATLAS_2447_HELA_CONTINUOUS_CORTISOL_100NG
+series_role: lower RNA, including glucocorticoid-associated transcripts and chromosome segregation factors
+n_genes: 120
+description: The signed comparison of Continuous 100 ng/mL cortisol versus untreated cells in HeLa cervical
+  carcinoma cells identified 120 genes with lower RNA abundance in the test group. The 200 ng/mL and pulsatile
+  groups have separate contrasts. The higher arm includes FKBP5, but neither signed arm has an annotation
+  to the exact cortisol response term in pinned GOA. Membership comes from E-MEXP-2447_A-AFFY-44-analytics.tsv,
+  contrast g1_g4, deposited by Zeef and colleagues and reanalyzed by EMBL-EBI Expression Atlas (CC BY 4.0).
+  Atlas used limma 3.28.21 at the probe level. Rows with adjusted P < 0.05 and log2 fold change ≤ −1 were
+  mapped to unique approved HGNC symbols using Ensembl gene IDs and exact approved gene names for unmapped
+  IDs. Unresolved or ambiguous rows were discarded. Each symbol is counted once, and symbols passing both
+  signs were excluded.
+contexts:
+- term:
+    id: CL:0002535
+    label: epithelial cell of cervix
+  context_type: cell_type
+  role_note: This term records the lineage of the HeLa cervical carcinoma cells in both Atlas assay groups.
+- term:
+    id: CHEBI:17650
+    label: cortisol
+  context_type: chemical_perturbagen
+  role_note: Continuous 100 ng/mL cortisol versus untreated cells.
+associations:
+- term:
+    id: GO:0051384
+    label: response to glucocorticoid
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: Three lower transcripts have annotations to response to glucocorticoid. Their abundance in
+    the treated samples does not establish direct glucocorticoid receptor regulation. Pinned human GOA annotates
+    3 of 108 mapped members to this term or a descendant (AQP1, BCHE, BMP6).
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MEXP-2447/E-MEXP-2447_A-AFFY-44-analytics.tsv
+    reference_title: E-MEXP-2447 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The released g1_g4 rows include BCHE (probe 205433_at, log2 fold change -1.4, adjusted P
+      0.00060927), BMP6 (probe 206176_at, log2 fold change -1.1, adjusted P 0.00039056), AQP1 (probe 209047_at,
+      log2 fold change -1, adjusted P 0.0041271).
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: Carrier membership for GO:0051384 uses human GOA propagated through the 2026-07-26 GO hierarchy.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MEXP-2447/E-MEXP-2447-configuration.xml
+    reference_title: E-MEXP-2447 assay groups
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: For contrast g1_g4, the numerator is g4 (test, 3 assay identifiers) and the denominator is
+      g1 (reference, 3). The Atlas comparison is '100 nanogram per milliliter cortisol' vs 'none'. The study
+      design and sample metadata document the comparison (https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MEXP-2447/E-MEXP-2447.idf.txt).
+  - reference: PMID:21267416
+    reference_title: Ultradian cortisol pulsatility encodes a distinct, biologically important signal.
+    evidence_source: IN_VITRO
+    supports: NEUTRAL
+    snippet: deliver ultradian pulsed or continuous cortisol to cells
+    explanation: The study compared delivery patterns. The Atlas assay groups select continuous 100 ng/mL
+      treatment and untreated cells.
+- term:
+    id: GO:0007059
+    label: chromosome segregation
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: A centromeric histone, spindle regulators and mitotic kinesins have lower RNA during continuous
+    cortisol treatment. The array leaves cell-cycle phase unresolved. Pinned human GOA annotates 10 of 108
+    mapped members to this term or a descendant (CENPA, DLGAP5, GEM, KIF14, KIF18A, MKI67, MTCL1, PLK1, SACK1D,
+    SPDL1).
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MEXP-2447/E-MEXP-2447_A-AFFY-44-analytics.tsv
+    reference_title: E-MEXP-2447 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The released g1_g4 rows include CENPA (probe 204962_s_at, log2 fold change -1.1, adjusted
+      P 0.0037912), SPDL1 (probe 221685_s_at, log2 fold change -1, adjusted P 0.0011525), KIF14 (probe 236641_at,
+      log2 fold change -1, adjusted P 0.002376), PLK1 (probe 202240_at, log2 fold change -1, adjusted P 0.012015).
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: Carrier membership for GO:0007059 uses human GOA propagated through the 2026-07-26 GO hierarchy.
+published_analyses:
+- reference: PMID:21267416
+  reference_title: Ultradian cortisol pulsatility encodes a distinct, biologically important signal.
+  analysis_role: original
+  tool: DAVID
+  annotation_source: Gene Ontology
+  membership_note: The authors compared pulsatile and continuous 100 ng/mL delivery in their pooled analysis.
+    This Atlas pair compares continuous 100 ng/mL cortisol with untreated cells.
+  summary: The authors reported cell adhesion and mitotic cell cycle in the delivery-pattern comparison.
