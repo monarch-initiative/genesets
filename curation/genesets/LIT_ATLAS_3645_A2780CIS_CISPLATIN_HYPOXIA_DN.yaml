@@ -7,7 +7,8 @@ taxon:
 direction: DN
 n_genes: 575
 series: SERIES:ATLAS_3645_A2780CIS_CISPLATIN_HYPOXIA
-series_role: The lower transcripts include numerous centromere, spindle checkpoint and segregation components.
+series_role: The lower transcripts include centromere proteins, spindle checkpoint genes and cyclins involved
+  in mitotic progression under fixed hypoxia.
 description: Cisplatin-resistant A2780cis ovarian carcinoma cells received cisplatin for 72 hours at 0.5%
   oxygen. The reference consists of untreated A2780cis cells under the same hypoxia. Atlas contrast g7_g5
   compares test group g5 (A2780cis; Cisplatin; Hypoxia, 3 assays) with reference group g7 (A2780cis; Hypoxia;
@@ -20,6 +21,7 @@ description: Cisplatin-resistant A2780cis ovarian carcinoma cells received cispl
   Expression Atlas (CC BY 4.0). Signed table https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-3645/E-MTAB-3645_A-AFFY-141-analytics.tsv.
   Protocol https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-3645/E-MTAB-3645.idf.txt.
   Configuration https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-3645/E-MTAB-3645-configuration.xml.
+  The original microarray study is McEvoy et al., PMID:26205780 (https://doi.org/10.1186/s12885-015-1539-8).
 contexts:
 - term:
     id: MONDO:0005140
@@ -52,5 +54,27 @@ associations:
     reference_title: Identifying novel hypoxia-associated markers of chemoresistance in ovarian cancer.
     supports: NEUTRAL
     evidence_source: IN_VITRO
-    explanation: The study provides the biological context for this comparison. Direction and carrier
-      membership come from the signed Atlas table and the GO annotations cited above.
+    explanation: McEvoy and colleagues compared expression in resistant A2780cis cells with and without
+      cisplatin under hypoxia as part of their oxygen and drug experiment. The drug-specific sign and
+      gene-level statistics here come from the Atlas reanalysis of E-MTAB-3645.
+- term:
+    id: GO:0000278
+    label: mitotic cell cycle
+  aspect: biological_process
+  category: core_process
+  confidence: medium
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: 95 of 575 lower transcripts carry the propagated human mitotic cell cycle annotation.
+    CCNA2, CCNB1 and CDK1 link the response to mitotic progression, alongside checkpoint kinases BUB1
+    and BUB1B and the mitotic exit regulator CDC20. The reduced expression spans more than chromosome
+    segregation alone.
+  insight: confirmatory
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-3645/E-MTAB-3645_A-AFFY-141-analytics.tsv
+    reference_title: E-MTAB-3645 signed differential expression table, contrast g7_g5
+    supports: NEUTRAL
+    evidence_source: COMPUTATIONAL
+    explanation: The g7_g5 table reports BUB1B (ENSG00000156970, log2 fold change -3, adjusted p 1.19e-07)
+      and CDC20 (ENSG00000117399, log2 fold change -1.7, adjusted p 2.65e-06). Counts use human GOA propagated
+      with GO releases/2026-07-26.
