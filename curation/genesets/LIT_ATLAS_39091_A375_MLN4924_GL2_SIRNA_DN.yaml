@@ -6,7 +6,7 @@ taxon:
   label: Homo sapiens
 direction: DN
 series: SERIES:ATLAS_39091_A375_MLN4924_GL2_SIRNA
-series_role: lower RNA, including spindle and DNA replication factors
+series_role: lower RNA for mitotic cell cycle, spindle organization and DNA replication
 n_genes: 533
 description: The signed comparison of 650 nM MLN4924 versus 0.065% DMSO for 26 hours, both after GL2 control
   siRNA in A375 melanoma cells identified 533 genes with lower RNA abundance in the test group. GO has no
@@ -64,6 +64,14 @@ associations:
     explanation: For contrast g14_g7, the numerator is g7 (test, 3 assay identifiers) and the denominator
       is g14 (reference, 3). The Atlas comparison is 'MLN4924; 650 nanomolar' vs 'DMSO; 0.065 percent' in
       'GL2'. The study design and sample metadata document the comparison (https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-39091/E-GEOD-39091.idf.txt).
+  - reference: PMID:23100467
+    reference_title: Novel DNA damage checkpoints mediating cell death induced by the NEDD8-activating enzyme
+      inhibitor MLN4924.
+    evidence_source: IN_VITRO
+    supports: NEUTRAL
+    snippet: identify genes and pathways that affect the lethality of MLN4924 in melanoma cells
+    explanation: Blank et al. studied determinants of drug sensitivity in melanoma. The signed transcript
+      measurements for this GL2 arm come from the Atlas contrast.
 - term:
     id: GO:0006260
     label: DNA replication
@@ -74,9 +82,10 @@ associations:
   seed_source: curator_added
   recovery_status: annotation_supported
   insight: confirmatory
-  curator_note: Helicase and replication-control transcripts also decline. The paired expression arms do not
-    directly measure rereplication. Pinned human GOA annotates 14 of 508 mapped members to this term or a
-    descendant (BRCA2, CDK1, CHEK1, DBF4, FAM111A, GEN1, GINS2, MCM10, MCM4, MCM6, MCM8, PTMS, RFC4, SLFN11).
+  curator_note: Lower transcripts include the replication helicase subunits MCM4 and MCM6, the initiation
+    factor DBF4 and the checkpoint kinase CHEK1. The paired expression arms do not directly measure rereplication.
+    Pinned human GOA annotates 14 of 508 mapped members to this term or a descendant (BRCA2, CDK1, CHEK1,
+    DBF4, FAM111A, GEN1, GINS2, MCM10, MCM4, MCM6, MCM8, PTMS, RFC4, SLFN11).
   evidence:
   - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-39091/E-GEOD-39091_A-AFFY-44-analytics.tsv
     reference_title: E-GEOD-39091 signed differential expression
@@ -91,3 +100,35 @@ associations:
     evidence_source: COMPUTATIONAL
     supports: NEUTRAL
     explanation: Carrier membership for GO:0006260 uses human GOA propagated through the 2026-07-26 GO hierarchy.
+- term:
+    id: GO:0000278
+    label: mitotic cell cycle
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: The lower arm includes cyclins, checkpoint regulators and mitotic-exit factors in addition
+    to the spindle components. The 23 spindle-organization carriers are a subset of this broader group. Cell-cycle
+    phase was not measured by this array. Pinned human GOA annotates 66 of 508 mapped members to this term
+    or a descendant (ANK3, ANLN, AURKA, AURKB, BIRC5, BRCA2, BUB1, BUB1B, CCNA2, CCNB1, CCNB2, CCNF, CDC20,
+    CDC25B, CDCA8, CDK1, CENPA, CENPE, CENPF, CEP55, CHEK1, CKS2, DBF4, DLGAP5, E2F8, ECT2, FOXM1, GPSM2,
+    INCENP, IQGAP3, KIF11, KIF14, KIF15, KIF18A, KIF18B, KIF20A, KIF23, KIF2C, KIF4A, KIFC1, KNL1, MCM4, MCM6,
+    NCAPD2, NCAPG, NCAPH, NDC80, NEK2, NES, NUF2, PBK, PLK1, PSRC1, RACGAP1, RTKN, SAPCD2, SKA2, SMC4, SPC24,
+    SPC25, STIL, TACC3, TPX2, TTK, TUBA1A, UBE2C).
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-39091/E-GEOD-39091_A-AFFY-44-analytics.tsv
+    reference_title: E-GEOD-39091 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The released g14_g7 rows include CDK1 (probe 203213_at, log2 fold change -1.6, adjusted P
+      6.888e-05), CCNB1 (probe 214710_s_at, log2 fold change -2.1, adjusted P 2.9388e-05), CDC20 (probe 202870_s_at,
+      log2 fold change -2.2, adjusted P 0.00050616), UBE2C (probe 202954_at, log2 fold change -1.9, adjusted
+      P 0.00020549).
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: Carrier membership for GO:0000278 uses human GOA propagated through the 2026-07-26 GO hierarchy.
