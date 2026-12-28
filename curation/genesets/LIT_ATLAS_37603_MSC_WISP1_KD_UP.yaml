@@ -6,11 +6,12 @@ taxon:
   label: Homo sapiens
 direction: UP
 series: SERIES:ATLAS_37603_MSC_WISP1_KD
-series_role: higher RNA, including chemokines and apoptosis-associated transcripts
+series_role: higher RNA, including transcripts associated with the type I interferon response, chemokines
+  and extrinsic apoptosis
 n_genes: 252
 description: In human mesenchymal stromal cells, 252 genes had higher RNA abundance in the comparison of WISP1
-  knockdown versus scrambled oligonucleotide. The target is listed under its approved symbol CCN4 in the lower
-  arm. Membership comes from E-GEOD-37603_A-AFFY-44-analytics.tsv, contrast g2_g1, deposited by Katrin Schlegelmilch
+  knockdown versus scrambled oligonucleotide. The higher arm includes a type I interferon response signature.
+  Membership comes from E-GEOD-37603_A-AFFY-44-analytics.tsv, contrast g2_g1, deposited by Katrin Schlegelmilch
   and colleagues and reanalyzed by EMBL-EBI Expression Atlas (CC BY 4.0). Atlas used limma 3.28.21 at the
   probe level. Rows with adjusted P < 0.05 and log2 fold change ≥ +1 were mapped to unique approved HGNC symbols
   using Ensembl gene IDs and exact approved gene names for unmapped IDs. Unresolved or ambiguous rows were
@@ -22,6 +23,34 @@ contexts:
   context_type: cell_type
   role_note: The Atlas comparison uses human mesenchymal stromal cells.
 associations:
+- term:
+    id: GO:0034340
+    label: response to type I interferon
+  aspect: biological_process
+  category: core_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: The knockdown arm contains a coordinated interferon-responsive expression program. Human GOA
+    assigns 11 of 241 mapped members to this term or a descendant (IFI27, IFIT1, IFITM1, IFNB1, IRF7, ISG15,
+    MX1, OAS1, OAS2, OAS3, OASL). The assignment comes from the signed RNA data and the member annotations.
+    The experiment compared two oligonucleotide treatments and did not test interferon dependence.
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-37603/E-GEOD-37603_A-AFFY-44-analytics.tsv
+    reference_title: E-GEOD-37603 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The released g2_g1 rows include OAS1 (probe 202869_at, log2 fold change +3.1, adjusted P
+      0.00055825), MX1 (probe 202086_at, log2 fold change +2.9, adjusted P 0.0016591), IFIT1 (probe 203153_at,
+      log2 fold change +2.1, adjusted P 0.0013756), ISG15 (probe 205483_s_at, log2 fold change +1.4, adjusted
+      P 0.0033472).
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: Carrier membership for GO:0034340 uses human GOA propagated through the 2026-07-26 GO hierarchy.
 - term:
     id: GO:0008009
     label: chemokine activity
@@ -64,10 +93,10 @@ associations:
   specificity: broadly_expressed
   seed_source: curator_added
   recovery_status: annotation_supported
-  curator_note: TNFSF10 encodes the TRAIL ligand. It is one of only three annotated members of this arm. The
-    higher transcripts are consistent with death-receptor signaling, although the expression contrast does
-    not measure receptor activation. Pinned human GOA annotates 3 of 241 mapped members to this term or a
-    descendant (IFI27, JAK2, TNFSF10).
+  curator_note: IFI27 carries both this annotation and the type I interferon response annotation. TNFSF10
+    encodes the TRAIL ligand and is an extrinsic-apoptosis carrier here. Neither transcript establishes receptor
+    activation. Pinned human GOA annotates 3 of 241 mapped members to this term or a descendant (IFI27, JAK2,
+    TNFSF10).
   evidence:
   - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-37603/E-GEOD-37603_A-AFFY-44-analytics.tsv
     reference_title: E-GEOD-37603 signed differential expression
