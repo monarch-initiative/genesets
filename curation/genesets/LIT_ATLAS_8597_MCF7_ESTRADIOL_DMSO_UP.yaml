@@ -14,7 +14,7 @@ description: 'Transcripts with higher RNA abundance in human MCF-7 breast cancer
   symbols. An exact approved gene name supplies the symbol only for an unmapped identifier. Ambiguous or opposite-sign
   symbols are excluded and each symbol counts once. Source table: https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-8597/E-GEOD-8597_A-AFFY-44-analytics.tsv#g2_g1'
 series: SERIES:ATLAS_8597_MCF7_ESTRADIOL_DMSO
-series_role: higher in estradiol-exposed MCF-7 cells, including replication and estrogen-responsive transcripts
+series_role: higher in estradiol-exposed MCF-7 cells, including DNA replication and mitotic transcripts
 contexts:
 - context_type: cell_line
   term:
@@ -55,13 +55,6 @@ associations:
       nM).
     explanation: The investigator identifies the exposure and harvest time. The design holds DMSO constant in this
       pair.
-  - reference: PMID:17986456
-    reference_title: Mechanisms of primary and secondary estrogen target gene regulation in breast cancer cells.
-    supports: NEUTRAL
-    evidence_source: IN_VITRO
-    snippet: Secondary estrogen targets were particularly enriched
-    explanation: The authors discuss secondary estrogen targets across the factorial study. This pair alone cannot
-      classify individual transcripts as primary or secondary.
   - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-8597/E-GEOD-8597-analysis-methods.tsv
     reference_title: E-GEOD-8597 Expression Atlas analysis methods
     supports: NEUTRAL
@@ -100,3 +93,29 @@ associations:
     evidence_source: COMPUTATIONAL
     explanation: The released g2_g1 columns give the signed expression values for this association, including CCNA2
       (+1.5), PCNA (+1.4). GOA supplies the term annotations.
+- term:
+    id: GO:0140014
+    label: mitotic nuclear division
+  aspect: biological_process
+  category: supporting_process
+  confidence: high
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: 36 of 306 members carry human GOA annotations to more specific terms. Examples include CENPI, KNL1,
+    NUF2, AURKB. Released log2 fold changes include CENPI (+2.1), KNL1 (+1.8). Centromere and kinetochore transcripts
+    rise with the mitotic kinase AURKB. Only CDT1 also belongs to the DNA replication annotation count for this arm.
+    RNA abundance alone cannot give the fraction of cells in mitosis.
+  insight: confirmatory
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-8597/E-GEOD-8597-configuration.xml
+    reference_title: E-GEOD-8597 Expression Atlas design XML
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    snippet: '''DMSO control; 17beta-estradiol'' vs ''DMSO control; control (ethanol vehicle)'''
+    explanation: The Atlas design assigns the test and reference assays for g2_g1.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-8597/E-GEOD-8597_A-AFFY-44-analytics.tsv
+    reference_title: E-GEOD-8597 signed differential expression
+    supports: NEUTRAL
+    evidence_source: COMPUTATIONAL
+    explanation: The released g2_g1 columns give the signed expression values for this association, including CENPI
+      (+2.1), KNL1 (+1.8). GOA supplies the term annotations.
