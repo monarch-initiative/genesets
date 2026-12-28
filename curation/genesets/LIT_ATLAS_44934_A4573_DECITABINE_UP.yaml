@@ -7,15 +7,17 @@ taxon:
 direction: UP
 n_genes: 176
 series: SERIES:ATLAS_44934_A4573_DECITABINE
-series_role: Higher germ-cell-associated chromosome segregation and histone transcripts in A4573 cells.
+series_role: Higher expression of germline-associated genes, including factors involved in meiosis and
+  piRNA processing.
 description: A4573 Ewing sarcoma cells received 5-aza-2'-deoxycytidine (decitabine) or no drug. This pair
-  measures transcript abundance within the A4573 line. Atlas contrast g3_g1 compares test group g1 (3
-  assays) with reference group g3 (3 assays). Expression Atlas released signed log2 fold changes and adjusted
-  p-values from limma (published Benjamini–Hochberg adjusted p-values). Membership uses adjusted p < 0.05
-  and reported log2 fold change ≥1 for UP or ≤−1 for DN. Ensembl IDs map to unique approved HGNC symbols,
-  falling back to the exact approved gene name only for an unmapped ID. Ambiguous and unresolved identifiers
-  are excluded, duplicates within an arm count once, and symbols passing both signs are removed. The UP
-  arm contains 176 unique approved genes. Barnes and colleagues, E-GEOD-44934. Reanalysis by EMBL-EBI
+  measures transcript abundance within the A4573 line. Atlas contrast g3_g1 compares decitabine-treated
+  A4573 cells in test group g1 (3 assays) with untreated A4573 cells in reference group g3 (3 assays).
+  Expression Atlas released signed log2 fold changes and adjusted p-values from limma (published Benjamini–Hochberg
+  adjusted p-values). Membership uses adjusted p < 0.05 and reported log2 fold change ≥1 for UP or ≤−1
+  for DN. Ensembl IDs map to unique approved HGNC symbols, falling back to the exact approved gene name
+  only for an unmapped ID. Ambiguous and unresolved identifiers are excluded, duplicates within an arm
+  count once, and symbols passing both signs are removed. The UP arm contains 176 unique approved genes.
+  Nestheide and colleagues studied decitabine in Ewing sarcoma (PMID:23508900). Reanalysis by EMBL-EBI
   Expression Atlas (CC BY 4.0). Signed table https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-44934/E-GEOD-44934_A-AFFY-141-analytics.tsv.
   Protocol https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-44934/E-GEOD-44934.idf.txt.
   Configuration https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-44934/E-GEOD-44934-configuration.xml.
@@ -48,6 +50,26 @@ associations:
       1, adjusted p 0.0233) and HORMAD1 (ENSG00000143452, log2 fold change 3.5, adjusted p 0.00794). Signed
       table https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-44934/E-GEOD-44934_A-AFFY-141-analytics.tsv.
       The carrier count uses propagated human GOA with GO releases/2026-07-26.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-44934/E-GEOD-44934-configuration.xml
+    reference_title: E-GEOD-44934 Atlas design XML
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    explanation: Contrast g3_g1 defines g1 as the decitabine test group and g3 as its untreated A4573
+      reference.
+    snippet: '''5-Aza-deoxycytidine'' vs ''none'' in ''A4573'''
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-44934/E-GEOD-44934.idf.txt
+    reference_title: E-GEOD-44934 investigator record
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    explanation: The study record describes DNA methyltransferase inhibition and genome-wide expression
+      profiling in Ewing sarcoma.
+  - reference: PMID:23508900
+    reference_title: Pharmacologic inhibition of epigenetic modification reveals targets of aberrant promoter
+      methylation in Ewing sarcoma.
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    explanation: The primary study compared decitabine-treated and untreated Ewing sarcoma cell lines.
+      The Atlas table provides the A4573-specific membership.
 - term:
     id: GO:0006334
     label: nucleosome assembly
@@ -58,7 +80,8 @@ associations:
   recovery_status: annotation_supported
   curator_note: 5 of 176 arm members carry the propagated human GO annotation, including H1-1, H1-6, H2BC1,
     H2BC14. Higher histone transcripts suggest a small chromatin-related subset within a heterogeneous
-    response.
+    response. Three of 133 lower transcripts also carry the nucleosome assembly annotation, so the two
+    arms show mixed histone-related expression.
   evidence:
   - reference: PMID:41370097
     reference_title: 'Expression Atlas in 2026: enabling FAIR and open expression data through community
@@ -68,4 +91,47 @@ associations:
     explanation: The deposited E-GEOD-44934 g3_g1 table reports H1-1 (ENSG00000124610, log2 fold change
       4.6, adjusted p 0.000845) and H1-6 (ENSG00000187475, log2 fold change 3.2, adjusted p 0.00361).
       Signed table https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-44934/E-GEOD-44934_A-AFFY-141-analytics.tsv.
+      The carrier count uses propagated human GOA with GO releases/2026-07-26.
+- term:
+    id: GO:0007283
+    label: spermatogenesis
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: 23 of 176 higher transcripts carry the spermatogenesis annotation. BRDT, DMC1, SYCP3 and
+    TEX11 include meiotic chromatin and recombination factors. Their expression identifies a germline-associated
+    transcriptional program in these sarcoma cells. The experiment measured RNA and cannot establish germ-cell
+    differentiation.
+  evidence:
+  - reference: PMID:41370097
+    reference_title: 'Expression Atlas in 2026: enabling FAIR and open expression data through community
+      collaboration and integration.'
+    supports: NEUTRAL
+    evidence_source: COMPUTATIONAL
+    explanation: The deposited E-GEOD-44934 g3_g1 table reports BRDT (ENSG00000137948, log2 fold change
+      3, adjusted p 0.00664) and SYCP3 (ENSG00000139351, log2 fold change 1.6, adjusted p 0.0377). Signed
+      table https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-44934/E-GEOD-44934_A-AFFY-141-analytics.tsv.
+      The carrier count uses propagated human GOA with GO releases/2026-07-26.
+- term:
+    id: GO:0034587
+    label: piRNA processing
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: Eight of 176 higher transcripts encode factors annotated to piRNA processing. FKBP6, GTSF1,
+    MAEL, PIWIL4, PNLDC1, TDRD1, TDRD12 and TDRD9 account for this subset. The array measured these transcripts.
+    Establishing piRNA production or transposon repression would require a separate assay.
+  evidence:
+  - reference: PMID:41370097
+    reference_title: 'Expression Atlas in 2026: enabling FAIR and open expression data through community
+      collaboration and integration.'
+    supports: NEUTRAL
+    evidence_source: COMPUTATIONAL
+    explanation: The deposited E-GEOD-44934 g3_g1 table reports PIWIL4 (ENSG00000134627, log2 fold change
+      1.7, adjusted p 0.0473) and PNLDC1 (ENSG00000146453, log2 fold change 3, adjusted p 0.00548). Signed
+      table https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-44934/E-GEOD-44934_A-AFFY-141-analytics.tsv.
       The carrier count uses propagated human GOA with GO releases/2026-07-26.
