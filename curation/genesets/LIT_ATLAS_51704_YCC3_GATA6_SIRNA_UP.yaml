@@ -14,7 +14,8 @@ description: The signed comparison of GATA6 siRNA versus control RNA in YCC3 gas
   by Deng, Chia and Tan and reanalyzed by EMBL-EBI Expression Atlas (CC BY 4.0). Atlas used limma 3.28.21
   at the probe level. Rows with adjusted P < 0.05 and log2 fold change ≥ +1 were mapped to unique approved
   HGNC symbols using Ensembl gene IDs and exact approved gene names for unmapped IDs. Unresolved or ambiguous
-  rows were discarded. Each symbol is counted once, and symbols passing both signs were excluded.
+  rows were discarded. Each symbol is counted once, and symbols passing both signs were excluded. MMP7 and
+  MMP10 are higher, while MMP1 is lower in the paired arm.
 contexts:
 - term:
     id: CL:0000066
@@ -36,16 +37,17 @@ associations:
   specificity: broadly_expressed
   seed_source: curator_added
   recovery_status: annotation_supported
-  curator_note: Two matrix metalloprotease genes are higher in the treated gastric carcinoma cells. These
-    two transcripts support a limited protease interpretation without measuring enzyme activation. Pinned
-    human GOA annotates 2 of 22 mapped members to this term or a descendant (MMP10, MMP7).
+  curator_note: MMP7 and MMP10 are the only two of 22 mapped higher members annotated to metalloendopeptidase
+    activity in pinned human GOA. In the paired lower arm, interstitial collagenase also changes, in the opposite
+    direction. The RNA data do not measure protease activation.
   evidence:
   - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-51704/E-GEOD-51704_A-AFFY-44-analytics.tsv
     reference_title: E-GEOD-51704 signed differential expression
     evidence_source: COMPUTATIONAL
     supports: NEUTRAL
     explanation: The released g12_g8 rows include MMP7 (probe 204259_at, log2 fold change +1.8, adjusted P
-      2.2323e-05), MMP10 (probe 205680_at, log2 fold change +1.1, adjusted P 0.00096942).
+      2.2323e-05), MMP10 (probe 205680_at, log2 fold change +1.1, adjusted P 0.00096942). In the paired lower
+      list, MMP1 (probe 204475_at) has log2 fold change -1.5 and adjusted P 0.00016054.
   - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
     reference_title: Human GOA, 2026-08-05
     evidence_source: COMPUTATIONAL
@@ -63,6 +65,7 @@ associations:
       promotes gastric cancer development.
     evidence_source: IN_VITRO
     supports: NEUTRAL
-    snippet: KLF5/GATA4/GATA6 genomic binding sites in GC cell lines
-    explanation: Source study for this experiment. The Atlas assay groups and signed table establish membership
-      and direction in this arm.
+    snippet: Depletion and overexpression of these factors, singly or in combination
+    explanation: The cached abstract describes depletion experiments in the source study. The Atlas assay
+      groups identify YCC3, GATA6 siRNA and the control. Gene-level directions come from the signed Atlas
+      table.
