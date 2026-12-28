@@ -15,11 +15,8 @@ description: Brachmann and colleagues treated human A2058 melanoma cells with BK
   Membership requires adjusted p < 0.05 and signed log2 fold change ≥1 for UP or ≤−1 for DN. Ensembl gene
   IDs map to unique approved HGNC symbols. An unmapped ID can use an exact approved gene name. Ambiguous
   or unresolved IDs are excluded, duplicate symbols are counted once, and symbols meeting both directions
-  are excluded. This arm contains 157 genes with higher RNA abundance after BKM120. GO:0009410 (response
-  to xenobiotic stimulus) captures the treatment context at low specificity. No member of either arm carries
-  the more specific GO:0097327 (response to antineoplastic agent) in the propagated human GOA release
-  used here. Study PMID:22653967. Atlas reanalysis by EMBL-EBI Expression Atlas (CC BY 4.0). Protocol
-  https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-33643/E-GEOD-33643.idf.txt.
+  are excluded. This arm contains 157 genes with higher RNA abundance after BKM120. Study PMID:22653967.
+  Atlas reanalysis by EMBL-EBI Expression Atlas (CC BY 4.0). Protocol https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-33643/E-GEOD-33643.idf.txt.
   Design https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-33643/E-GEOD-33643-configuration.xml.
   Methods https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-33643/E-GEOD-33643-analysis-methods.tsv.
   Signed table https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-33643/E-GEOD-33643_A-AFFY-44-analytics.tsv.
@@ -45,8 +42,8 @@ associations:
   recovery_status: annotation_supported
   curator_note: 11 of 157 arm members carry this propagated human GO annotation. Examples include DNAH5,
     DNAI4, KIF20A, KIZ, BBS2. Axonemal dynein genes rise alongside a mitotic kinesin and a centrosomal
-    protein. The expression data establish a cytoskeletal response. Tubulin binding was measured separately
-    in the source study.
+    protein. These RNA changes provide transcriptional evidence for the annotated subset. The array did
+    not measure microtubule dynamics.
   evidence:
   - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-33643/E-GEOD-33643_A-AFFY-44-analytics.tsv
     reference_title: Expression Atlas E-GEOD-33643 signed differential expression, g7_g6
@@ -66,8 +63,8 @@ associations:
       across a broad range of concentrations.
     supports: NEUTRAL
     evidence_source: IN_VITRO
-    explanation: Brachmann and colleagues report mitotic transcriptional changes and a separate tubulin-binding
-      assay at high inhibitor concentrations. The Atlas table supplies the signed A2058 gene rows.
+    explanation: The abstract links high-concentration BKM120 exposure to altered microtubule dynamics.
+      The signed Atlas rows supply the evidence for increased RNA abundance in A2058.
   insight: confirmatory
 - term:
     id: GO:0006979
@@ -96,6 +93,30 @@ associations:
     explanation: 7 of 157 UP members map to this term after propagation through GO releases/2026-07-26.
   insight: confirmatory
 - term:
+    id: GO:0032007
+    label: negative regulation of TOR signaling
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: DEPTOR is the only one of 157 UP members annotated to this term. Its higher RNA abundance
+    identifies a single inhibitory regulator in the response. Kinase activity and the direction of downstream
+    signaling were not measured by this array.
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-33643/E-GEOD-33643_A-AFFY-44-analytics.tsv
+    reference_title: Expression Atlas E-GEOD-33643 signed differential expression, g7_g6
+    supports: SUPPORT
+    evidence_source: COMPUTATIONAL
+    explanation: The signed row for the drug-treated group versus DMSO is DEPTOR (ENSG00000155792, log2
+      fold change 1.2, adjusted p 0.000256).
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human UniProt GO annotations, 2026-08-05 release
+    supports: SUPPORT
+    evidence_source: COMPUTATIONAL
+    explanation: The 2026-08-05 human GOA release annotates DEPTOR to negative regulation of TOR signaling.
+      Propagation through GO releases/2026-07-26 yields one carrier among the 157 higher transcripts.
+- term:
     id: GO:0009410
     label: response to xenobiotic stimulus
   aspect: biological_process
@@ -105,7 +126,8 @@ associations:
   recovery_status: annotation_supported
   curator_note: 3 of 157 arm members carry this propagated human GO annotation. The annotated members
     are FOSB, HTR2B, TXNIP. The broad xenobiotic-response term applies to the chemical exposure. Its carriers
-    provide limited specificity for the named inhibitor.
+    provide limited specificity for the named inhibitor. No arm member carries the narrower response-to-antineoplastic-agent
+    annotation (GO:0097327) after propagation of human GOA (2026-08-05) through GO (2026-07-26).
   evidence:
   - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-33643/E-GEOD-33643_A-AFFY-44-analytics.tsv
     reference_title: Expression Atlas E-GEOD-33643 signed differential expression, g7_g6
