@@ -8,9 +8,9 @@ direction: DN
 series: SERIES:ATLAS_1509_HCT116_SIN3A_SIN3B_SHRNA
 series_role: lower RNA, including sterol regulators and glycolytic enzymes
 n_genes: 37
-description: The signed comparison of Combined SIN3A and SIN3B shRNA knockdown versus scrambled control in
-  HCT116 colorectal carcinoma cells identified 37 genes with lower RNA abundance in the test group. Both SIN3
-  paralogs were targeted. Neither transcript passes the signed cutoffs. This contrast does not independently
+description: The signed comparison of combined SIN3A and SIN3B shRNA knockdown versus scrambled control in
+  HCT116 colorectal carcinoma cells identified 37 genes with lower RNA abundance in the test group. Neither
+  SIN3A nor SIN3B reaches the signed expression cutoffs in either arm. This contrast does not independently
   estimate the effect of either knockdown. Membership comes from E-MEXP-1509_A-AFFY-37-analytics.tsv, contrast
   g1_g2, deposited by Elzi and colleagues and reanalyzed by EMBL-EBI Expression Atlas (CC BY 4.0). Atlas used
   limma 3.28.21 at the probe level. Rows with adjusted P < 0.05 and log2 fold change ≤ −1 were mapped to unique
@@ -42,9 +42,9 @@ associations:
   specificity: broadly_expressed
   seed_source: curator_added
   recovery_status: annotation_supported
-  curator_note: The two INSIG transcripts are lower. Their encoded proteins regulate sterol synthesis, so
-    the sign of their RNA changes alone does not determine the direction of sterol production. Pinned human
-    GOA annotates 2 of 37 mapped members to this term or a descendant (INSIG1, INSIG2).
+  curator_note: INSIG1 and INSIG2 encode sterol regulators. They are the only two of the 37 mapped lower members
+    directly annotated to cholesterol biosynthetic process. Their lower RNA leaves the direction of cholesterol
+    production unresolved.
   evidence:
   - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MEXP-1509/E-MEXP-1509_A-AFFY-37-analytics.tsv
     reference_title: E-MEXP-1509 signed differential expression
@@ -56,7 +56,9 @@ associations:
     reference_title: Human GOA, 2026-08-05
     evidence_source: COMPUTATIONAL
     supports: NEUTRAL
-    explanation: Carrier membership for GO:0006695 uses human GOA propagated through the 2026-07-26 GO hierarchy.
+    explanation: The pinned human GAF directly assigns both INSIG1 and INSIG2 to GO:0006695 with IDA and IBA
+      evidence. Only INSIG1 also carries GO:0045541 (negative regulation of cholesterol biosynthetic process),
+      a subtype of GO:0045540.
   - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MEXP-1509/E-MEXP-1509-configuration.xml
     reference_title: E-MEXP-1509 assay groups
     evidence_source: COMPUTATIONAL
@@ -68,9 +70,10 @@ associations:
     reference_title: Zbtb4 represses transcription of P21CIP1 and controls the cellular response to p53 activation.
     evidence_source: IN_VITRO
     supports: NEUTRAL
-    snippet: associates with the Sin3/histone deacetylase co-repressor
-    explanation: The paper describes the corepressor in the study. Atlas identifies the combined knockdown
-      and its comparator.
+    snippet: Zbtb4, a transcriptional repressor protein, associates with the Sin3/histone deacetylase co-repressor
+    explanation: Weber and colleagues describe the association of Zbtb4 with the Sin3 corepressor. The Atlas
+      assay-group configuration identifies the combined SIN3A and SIN3B knockdown and scrambled control. The
+      signed Atlas table supplies the RNA measurements.
 - term:
     id: GO:0006096
     label: glycolytic process
