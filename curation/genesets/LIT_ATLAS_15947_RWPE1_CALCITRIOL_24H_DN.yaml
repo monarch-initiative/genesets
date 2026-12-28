@@ -7,7 +7,7 @@ taxon:
 direction: DN
 n_genes: 20
 series: SERIES:ATLAS_15947_RWPE1_CALCITRIOL_24H
-series_role: Lower transcripts include matrix-associated proteins and soluble extracellular signals.
+series_role: lower RNA for extracellular matrix proteins and several interferon-response genes
 description: RWPE1 prostate epithelial cells were exposed to 100 nM calcitriol or 0.1% ethanol vehicle
   for 24 hours. The source describes four assays per group. Atlas contrast g6_g3 compares test group g3
   (24 hour; 1,25-dihydroxyvitamin D3, 4 assays) with reference group g6 (24 hour; none, 4 assays). Expression
@@ -59,14 +59,13 @@ associations:
     id: GO:0005576
     label: extracellular region
   aspect: cellular_component
-  category: supporting_process
+  category: nonspecific
   confidence: medium
   seed_source: curator_added
   recovery_status: annotation_supported
-  curator_note: 14 of 20 arm members carry the propagated human GO annotation, including CCL2, CXCL14,
-    EDN1, IGFBP3, SPINK6. Secreted chemokines and other extracellular signals also fall. The contrast
-    measures RNA abundance.
-  insight: confirmatory
+  curator_note: 14 of 20 arm members carry this broad localization annotation, including CCL2, CXCL14,
+    EDN1, IGFBP3 and SPINK6. It groups matrix proteins and soluble signals without identifying a shared
+    biological response.
   evidence:
   - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-15947/E-GEOD-15947_A-AFFY-44-analytics.tsv
     reference_title: E-GEOD-15947 signed differential expression table, contrast g6_g3
@@ -83,3 +82,24 @@ associations:
     evidence_source: IN_VITRO
     explanation: The study provides the biological context for this comparison. Direction and carrier
       membership come from the signed Atlas table and the GO annotations cited above.
+  artifact_cause: overly_general_term
+- term:
+    id: GO:0034340
+    label: response to type I interferon
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: 'Three of 20 members carry this annotation in human GOA: MX1 directly, and IFNK and OAS2
+    through type I interferon-mediated signaling pathway. Their lower transcript abundance is consistent
+    with an interferon-response component. The assay measured RNA after calcitriol treatment and did not
+    measure interferon signaling activity.'
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-15947/E-GEOD-15947_A-AFFY-44-analytics.tsv
+    reference_title: E-GEOD-15947 signed differential expression table, contrast g6_g3
+    supports: NEUTRAL
+    evidence_source: COMPUTATIONAL
+    explanation: The g6_g3 table reports MX1 (ENSG00000157601, log2 fold change -1, adjusted p 0.0323)
+      and OAS2 (ENSG00000111335, log2 fold change -1, adjusted p 0.0219). Counts use human GOA propagated
+      with GO releases/2026-07-26.
