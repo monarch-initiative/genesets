@@ -6,10 +6,10 @@ taxon:
   label: Homo sapiens
 direction: DN
 series: SERIES:ATLAS_2680_HSPC_AK2_SHRNA9
-series_role: lower RNA, including erythroid differentiation and heme synthesis transcripts
+series_role: lower RNA, including erythroid, heme synthesis and mitotic cell-cycle transcripts
 n_genes: 239
-description: Sorted human cord-blood hematopoietic progenitors showed 239 genes with lower RNA for AK2 shRNA
-  9 versus control shRNA after three days of OP9-Delta1 culture. The IDF specifies sorted GFP-positive progenitors.
+description: After three days of OP9-Delta1 culture, 239 genes had lower RNA levels in sorted cord-blood progenitors
+  expressing AK2 shRNA 9 than in those expressing control shRNA. The IDF specifies sorted GFP-positive progenitors.
   AK2 RNA is lower in the released contrast. Membership comes from E-MTAB-2680_A-AFFY-44-analytics.tsv, contrast
   g1_g3, deposited by Cagnard, Cavazzana and colleagues and reanalyzed by EMBL-EBI Expression Atlas (CC BY
   4.0). Atlas used limma 3.28.21 at the probe level. Rows with adjusted P < 0.05 and log2 fold change ≤ −1
@@ -57,14 +57,6 @@ associations:
     explanation: For contrast g1_g3, the numerator is g3 (test, 4 assay identifiers) and the denominator is
       g1 (reference, 4). The signed comparison is 'AK2 shRNA 9' vs 'control shRNA'. The study design and sample
       metadata document the comparison (https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-2680/E-MTAB-2680.idf.txt).
-  - reference: PMID:26270350
-    reference_title: AK2 deficiency compromises the mitochondrial energy metabolism required for differentiation
-      of human neutrophil and lymphoid lineages.
-    evidence_source: IN_VITRO
-    supports: NEUTRAL
-    explanation: The source study measured consequences of AK2 depletion in progenitors. The sorted cultures
-      and the signed expression values here come from the Atlas release.
-    snippet: AK2-knocked-down progenitor cells have poor proliferative and survival capacities
 - term:
     id: GO:0006783
     label: heme biosynthetic process
@@ -92,6 +84,42 @@ associations:
     evidence_source: COMPUTATIONAL
     supports: NEUTRAL
     explanation: Carrier membership for GO:0006783 uses human GOA propagated through the 2026-07-26 GO hierarchy.
+- term:
+    id: GO:0000278
+    label: mitotic cell cycle
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: Fifteen of 226 GOA-mapped lower genes carry the mitotic cell cycle term or a descendant (BIRC5,
+    CDC27, CDC7, E2F8, EXOC6, GEM, KIF14, KIF4A, KNL1, MCM3, NCAPG, NEK2, PBK, TRIM36, TUBB2A). Lower transcripts
+    include replication and chromosome-segregation factors. The expression measurements leave the fraction
+    of cycling cells unresolved.
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-2680/E-MTAB-2680_A-AFFY-44-analytics.tsv
+    reference_title: E-MTAB-2680 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The signed g1_g3 rows include MCM3 (probe 201555_at, log2 fold change -1.6, adjusted P 0.0005249),
+      BIRC5 (probe 202095_s_at, log2 fold change -1.6, adjusted P 0.0063919), KIF14 (probe 236641_at, log2
+      fold change -1.2, adjusted P 0.0025019), NCAPG (probe 218662_s_at, log2 fold change -1, adjusted P 0.0027014).
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: Human GOA annotations propagated through the 2026-07-26 GO hierarchy identify the mitotic
+      cell cycle carriers.
+  - reference: PMID:26270350
+    reference_title: AK2 deficiency compromises the mitochondrial energy metabolism required for differentiation
+      of human neutrophil and lymphoid lineages.
+    evidence_source: IN_VITRO
+    supports: NEUTRAL
+    explanation: The source study reports cell-cycle changes in the progenitor knockdown experiment. The signed
+      Atlas contrast supplies the lower transcripts for hairpin 9.
+    snippet: the cell cycle is significantly altered in shAK2-transduced cells
 published_analyses:
 - reference: PMID:26270350
   reference_title: AK2 deficiency compromises the mitochondrial energy metabolism required for differentiation
