@@ -10,8 +10,8 @@ series: SERIES:ATLAS_4883_MACROPHAGE_SIMVASTATIN_24H
 series_role: Transcripts for cholesterol biosynthesis enzymes increase after 24 hours.
 description: The investigators exposed human monocyte-derived macrophages to simvastatin for 24 hours
   and compared transcript levels with the common untreated harvest group. Atlas contrast g1_g3 compares
-  test group g3 (simvastatin; 24 hour, 3 assays) with reference group g1 (control; , 3 assays). Expression
-  Atlas released signed log2 fold changes and adjusted p-values from limma (published Benjamini–Hochberg
+  test group g3 (simvastatin; 24 hour, 3 assays) with reference group g1 (untreated control, 3 assays).
+  Expression Atlas released signed log2 fold changes and adjusted p-values from limma (published Benjamini–Hochberg
   adjusted p-values). Membership uses adjusted p < 0.05 and reported log2 fold change ≥1 for UP or ≤−1
   for DN. Ensembl IDs map to unique approved HGNC symbols, falling back to the exact approved gene name
   only for an unmapped ID. Ambiguous and unresolved identifiers are excluded, duplicates within an arm
@@ -25,7 +25,8 @@ contexts:
     id: CL:0000235
     label: macrophage
   context_type: cell_type
-  role_note: Human monocyte-derived macrophages.
+  role_note: The deposited protocol describes pooled monocytes and reports over 95% macrophages by morphology
+    and CD68 staining after seven days of culture.
 associations:
 - term:
     id: GO:0006695
@@ -37,7 +38,8 @@ associations:
   recovery_status: annotation_supported
   curator_note: '5 of 38 arm members carry the propagated human GO annotation: DHCR7, HMGCR, HMGCS1, MSMO1,
     SQLE. The response includes early mevalonate-pathway enzymes and downstream sterol enzymes. The increases
-    describe transcript abundance.'
+    describe transcript abundance. ERG28 is also in the UP arm but lacks this propagated annotation in
+    the GOA release used.'
   insight: confirmatory
   evidence:
   - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-4883/E-GEOD-4883_A-AFFY-44-analytics.tsv
@@ -48,3 +50,41 @@ associations:
       1.5, adjusted p 7.34e-08) and HMGCR (ENSG00000113161, log2 fold change 1.1, adjusted p 5.07e-07).
       Signed table https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-4883/E-GEOD-4883_A-AFFY-44-analytics.tsv.
       The carrier count uses propagated human GOA with GO releases/2026-07-26.
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: GOA human annotations, release 2026-08-05
+    supports: NEUTRAL
+    evidence_source: COMPUTATIONAL
+    explanation: Counts intersect the signed arm with human gene annotations after propagation through
+      GO releases/2026-07-26.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-4883/E-GEOD-4883-configuration.xml
+    reference_title: E-GEOD-4883 assay groups and contrasts
+    supports: NEUTRAL
+    evidence_source: COMPUTATIONAL
+    explanation: Contrast g1_g3 assigns simvastatin at 24 hours to test group g3 and the common untreated
+      control to reference group g1, with three assays in each.
+  specificity: broadly_expressed
+- term:
+    id: GO:0042632
+    label: cholesterol homeostasis
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: Two of 38 UP genes, LDLR and TMEM97, carry the cholesterol homeostasis annotation. These
+    two genes extend the sterol interpretation beyond the five annotated biosynthesis carriers.
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-4883/E-GEOD-4883_A-AFFY-44-analytics.tsv
+    reference_title: E-GEOD-4883 signed differential expression table, contrast g1_g3
+    supports: NEUTRAL
+    evidence_source: COMPUTATIONAL
+    explanation: The g1_g3 table reports LDLR (ENSG00000130164, log2 fold change 1.2, adjusted p 3.01e-07)
+      and TMEM97 (ENSG00000109084, log2 fold change 1.7, adjusted p 7.35e-08). Counts use human GOA propagated
+      with GO releases/2026-07-26.
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: GOA human annotations, release 2026-08-05
+    supports: NEUTRAL
+    evidence_source: COMPUTATIONAL
+    explanation: Counts intersect the signed arm with human gene annotations after propagation through
+      GO releases/2026-07-26.
+  specificity: broadly_expressed

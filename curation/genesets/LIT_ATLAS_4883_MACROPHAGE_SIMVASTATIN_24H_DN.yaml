@@ -7,11 +7,12 @@ taxon:
 direction: DN
 n_genes: 147
 series: SERIES:ATLAS_4883_MACROPHAGE_SIMVASTATIN_24H
-series_role: Chemokine and other inflammatory-response transcripts decrease at 24 hours.
+series_role: Cell-cycle transcripts, lymphocyte-associated transcripts and a group of inflammatory chemokines
+  are lower after 24 hours of simvastatin in the bulk culture.
 description: The investigators exposed human monocyte-derived macrophages to simvastatin for 24 hours
   and compared transcript levels with the common untreated harvest group. Atlas contrast g1_g3 compares
-  test group g3 (simvastatin; 24 hour, 3 assays) with reference group g1 (control; , 3 assays). Expression
-  Atlas released signed log2 fold changes and adjusted p-values from limma (published Benjamini–Hochberg
+  test group g3 (simvastatin; 24 hour, 3 assays) with reference group g1 (untreated control, 3 assays).
+  Expression Atlas released signed log2 fold changes and adjusted p-values from limma (published Benjamini–Hochberg
   adjusted p-values). Membership uses adjusted p < 0.05 and reported log2 fold change ≥1 for UP or ≤−1
   for DN. Ensembl IDs map to unique approved HGNC symbols, falling back to the exact approved gene name
   only for an unmapped ID. Ambiguous and unresolved identifiers are excluded, duplicates within an arm
@@ -25,7 +26,10 @@ contexts:
     id: CL:0000235
     label: macrophage
   context_type: cell_type
-  role_note: Human monocyte-derived macrophages.
+  role_note: The deposited protocol describes pooled monocytes and reports over 95% macrophages by morphology
+    and CD68 staining after seven days of culture. The bulk DN arm includes T-cell receptor and cytotoxic
+    lymphocyte transcripts. Residual lymphocytes could contribute to these signals. Their cellular origin
+    and the contribution of changes in cell proportions cannot be resolved from this assay.
 associations:
 - term:
     id: GO:0006954
@@ -35,9 +39,9 @@ associations:
   confidence: medium
   seed_source: curator_added
   recovery_status: annotation_supported
-  curator_note: 16 of 147 arm members carry the propagated human GO annotation, including CCL2, CCL4,
-    CCL5, CCL8, IL1RN, VCAM1. Lower RNA levels span several CC chemokines and additional inflammatory-response
-    genes.
+  curator_note: 'Sixteen of 147 DN members carry the inflammatory response annotation: AIM2, CCL2, CCL4,
+    CCL5, CCL8, CCR7, F3, GZMA, GZMB, HMGB2, IFNG, IL1RN, IL2RA, TNFAIP6, TNFSF4, VCAM1. The CC chemokines
+    are one component of the broader bulk response.'
   insight: confirmatory
   evidence:
   - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-4883/E-GEOD-4883_A-AFFY-44-analytics.tsv
@@ -48,3 +52,71 @@ associations:
       -1.5, adjusted p 9.83e-08) and CCL4 (ENSG00000275302, log2 fold change -2, adjusted p 2.38e-08).
       Signed table https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-4883/E-GEOD-4883_A-AFFY-44-analytics.tsv.
       The carrier count uses propagated human GOA with GO releases/2026-07-26.
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: GOA human annotations, release 2026-08-05
+    supports: NEUTRAL
+    evidence_source: COMPUTATIONAL
+    explanation: Counts intersect the signed arm with human gene annotations after propagation through
+      GO releases/2026-07-26.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-4883/E-GEOD-4883-configuration.xml
+    reference_title: E-GEOD-4883 assay groups and contrasts
+    supports: NEUTRAL
+    evidence_source: COMPUTATIONAL
+    explanation: Contrast g1_g3 assigns simvastatin at 24 hours to test group g3 and the common untreated
+      control to reference group g1, with three assays in each.
+  specificity: broadly_expressed
+- term:
+    id: GO:0007049
+    label: cell cycle
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: '27 of 147 DN members carry the propagated annotation: ASPM, BUB1B, CCNA2, CCND1, CDC20,
+    CENPU, CEP55, CYP27B1, DLGAP5, EDN1, GEM, GINS1, KIF11, KIF14, KIF15, MAD2L1, MCM6, NCAPG, NCAPH,
+    NDC80, NUF2, PBK, PCLAF, PCNA, TOP2A, TTK, ZWINT. The group includes DNA replication and mitosis genes.'
+  insight: confirmatory
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-4883/E-GEOD-4883_A-AFFY-44-analytics.tsv
+    reference_title: E-GEOD-4883 signed differential expression table, contrast g1_g3
+    supports: NEUTRAL
+    evidence_source: COMPUTATIONAL
+    explanation: The g1_g3 table reports CCNA2 (ENSG00000145386, log2 fold change -1, adjusted p 3.24e-06)
+      and MCM6 (ENSG00000076003, log2 fold change -1, adjusted p 2.7e-06). Counts use human GOA propagated
+      with GO releases/2026-07-26.
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: GOA human annotations, release 2026-08-05
+    supports: NEUTRAL
+    evidence_source: COMPUTATIONAL
+    explanation: Counts intersect the signed arm with human gene annotations after propagation through
+      GO releases/2026-07-26.
+  specificity: broadly_expressed
+- term:
+    id: GO:0046649
+    label: lymphocyte activation
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: '23 of 147 DN members carry the propagated annotation: CCR7, CD2, CD38, CD3D, EOMES, ICOS,
+    IRF4, ITK, JAK3, LCK, NCAPH, NKG7, NLRC3, POU2AF1, PRF1, RASGRP1, RSAD2, TNFSF14, TNFSF4, TOX, TRAC,
+    TRBC1, VCAM1. T-cell receptor subunits and lymphocyte signaling genes contribute to this bulk signature.
+    Their presence does not establish drug-induced suppression within macrophages.'
+  insight: confirmatory
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-4883/E-GEOD-4883_A-AFFY-44-analytics.tsv
+    reference_title: E-GEOD-4883 signed differential expression table, contrast g1_g3
+    supports: NEUTRAL
+    evidence_source: COMPUTATIONAL
+    explanation: The g1_g3 table reports CD3D (ENSG00000167286, log2 fold change -1.5, adjusted p 6.39e-08)
+      and TRAC (ENSG00000277734, log2 fold change -1.2, adjusted p 8.09e-07). Counts use human GOA propagated
+      with GO releases/2026-07-26.
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: GOA human annotations, release 2026-08-05
+    supports: NEUTRAL
+    evidence_source: COMPUTATIONAL
+    explanation: Counts intersect the signed arm with human gene annotations after propagation through
+      GO releases/2026-07-26.
+  specificity: lineage_shared
