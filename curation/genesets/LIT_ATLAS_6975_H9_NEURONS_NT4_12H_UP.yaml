@@ -14,7 +14,7 @@ description: 'Transcripts with higher RNA abundance in human H9 embryonic stem c
   unique approved HGNC symbols. An exact approved gene name supplies the symbol only for an unmapped identifier. Ambiguous
   or opposite-sign symbols are excluded and each symbol counts once. Source table: https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-6975/E-MTAB-6975-analytics.tsv#g8_g7'
 series: SERIES:ATLAS_6975_H9_NEURONS_NT4_12H
-series_role: higher in neurotrophin-4-treated neurons, including guidance-associated transcripts
+series_role: Higher transcripts in neurotrophin-4-treated neurons include guidance cues and receptors.
 contexts:
 - context_type: cell_type
   term:
@@ -23,18 +23,42 @@ contexts:
   role_note: The study identifies the differentiated H9-derived culture used in both groups.
 associations:
 - term:
+    id: GO:0007411
+    label: axon guidance
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: 20 of 1111 members carry this human GOA annotation (18 directly and 2 through more specific terms).
+    Examples include SEMA3E, SEMA5A, TENM3, NRP1. Released log2 fold changes include SEMA3E (+3.1), SEMA5A (+3.0).
+    Semaphorins and a neuropilin receptor contribute to the higher guidance-associated transcripts at twelve hours.
+  insight: confirmatory
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-6975/E-MTAB-6975-configuration.xml
+    reference_title: E-MTAB-6975 Expression Atlas design XML
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    snippet: '''neurotrophin-4'' vs ''none'' at ''12 hour'''
+    explanation: Atlas uses g7 as test and g8 as reference for g8_g7.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-6975/E-MTAB-6975-analytics.tsv
+    reference_title: E-MTAB-6975 signed differential expression
+    supports: NEUTRAL
+    evidence_source: COMPUTATIONAL
+    explanation: The released g8_g7 columns give the signed expression values for this association, including SEMA3E
+      (+3.1), SEMA5A (+3.0). GOA supplies the term annotations.
+- term:
     id: GO:0071363
     label: cellular response to growth factor stimulus
   aspect: biological_process
-  category: core_process
-  confidence: high
+  category: nonspecific
+  confidence: medium
   seed_source: curator_added
   recovery_status: annotation_supported
   curator_note: 33 of 1111 members carry this human GOA annotation (6 directly and 27 through more specific terms).
-    Examples include HGF, PDGFRA, SPRY2. Released log2 fold changes include HGF (+3.2), PDGFRA (+2.9). The stimulus
-    was neurotrophin-4. These annotated transcripts are examples of a wider growth-factor response. The data do not
-    establish that the other ligands represented in this list were added.
-  insight: confirmatory
+    Examples include HGF, PDGFRA, SPRY2. Released log2 fold changes include HGF (+3.2), PDGFRA (+2.9). Human GOA links
+    these higher transcripts to responses to several growth factors. The same broad label also occurs among lower
+    transcripts and does not distinguish the two arms. Axon guidance describes a more specific group in UP.
   evidence:
   - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-6975/E-MTAB-6975-configuration.xml
     reference_title: E-MTAB-6975 Expression Atlas design XML
@@ -70,28 +94,3 @@ associations:
     evidence_source: COMPUTATIONAL
     explanation: The released g8_g7 columns give the signed expression values for this association, including HGF
       (+3.2), PDGFRA (+2.9). GOA supplies the term annotations.
-- term:
-    id: GO:0007411
-    label: axon guidance
-  aspect: biological_process
-  category: supporting_process
-  confidence: medium
-  seed_source: curator_added
-  recovery_status: annotation_supported
-  curator_note: 20 of 1111 members carry this human GOA annotation (18 directly and 2 through more specific terms).
-    Examples include SEMA3E, SEMA5A, TENM3, NRP1. Released log2 fold changes include SEMA3E (+3.1), SEMA5A (+3.0).
-    Semaphorins and a neuropilin receptor contribute to the higher guidance-associated transcripts at twelve hours.
-  insight: confirmatory
-  evidence:
-  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-6975/E-MTAB-6975-configuration.xml
-    reference_title: E-MTAB-6975 Expression Atlas design XML
-    supports: NEUTRAL
-    evidence_source: IN_VITRO
-    snippet: '''neurotrophin-4'' vs ''none'' at ''12 hour'''
-    explanation: Atlas uses g7 as test and g8 as reference for g8_g7.
-  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-6975/E-MTAB-6975-analytics.tsv
-    reference_title: E-MTAB-6975 signed differential expression
-    supports: NEUTRAL
-    evidence_source: COMPUTATIONAL
-    explanation: The released g8_g7 columns give the signed expression values for this association, including SEMA3E
-      (+3.1), SEMA5A (+3.0). GOA supplies the term annotations.

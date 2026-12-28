@@ -14,7 +14,7 @@ description: 'Transcripts with lower RNA abundance in human H9 embryonic stem ce
   unique approved HGNC symbols. An exact approved gene name supplies the symbol only for an unmapped identifier. Ambiguous
   or opposite-sign symbols are excluded and each symbol counts once. Source table: https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-6975/E-MTAB-6975-analytics.tsv#g8_g7'
 series: SERIES:ATLAS_6975_H9_NEURONS_NT4_12H
-series_role: lower in neurotrophin-4-treated neurons, including neurotransmitter receptor transcripts
+series_role: Lower transcripts in neurotrophin-4-treated neurons include neurotransmitter receptor subunits.
 contexts:
 - context_type: cell_type
   term:
@@ -23,18 +23,43 @@ contexts:
   role_note: The study identifies the differentiated H9-derived culture used in both groups.
 associations:
 - term:
+    id: GO:0030594
+    label: neurotransmitter receptor activity
+  aspect: molecular_function
+  category: supporting_process
+  confidence: medium
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: 26 of 1142 members carry this human GOA annotation (5 directly and 21 through more specific terms).
+    Examples include GABRB2, GRIN3A, GABRA1, CHRM1. Released log2 fold changes include GABRB2 (−2.8), GRIN3A (−2.6).
+    Both inhibitory and excitatory neurotransmitter receptor subunit RNAs fall. Receptor currents were not measured.
+  insight: confirmatory
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-6975/E-MTAB-6975-configuration.xml
+    reference_title: E-MTAB-6975 Expression Atlas design XML
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    snippet: '''neurotrophin-4'' vs ''none'' at ''12 hour'''
+    explanation: Atlas uses g7 as test and g8 as reference for g8_g7.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-6975/E-MTAB-6975-analytics.tsv
+    reference_title: E-MTAB-6975 signed differential expression
+    supports: NEUTRAL
+    evidence_source: COMPUTATIONAL
+    explanation: The released g8_g7 columns give the signed expression values for this association, including GABRB2
+      (−2.8), GRIN3A (−2.6). GOA supplies the term annotations.
+- term:
     id: GO:0071363
     label: cellular response to growth factor stimulus
   aspect: biological_process
-  category: core_process
-  confidence: high
+  category: nonspecific
+  confidence: medium
   seed_source: curator_added
   recovery_status: annotation_supported
   curator_note: 39 of 1142 members carry this human GOA annotation (3 directly and 36 through more specific terms).
-    Examples include VSTM2A, NRP2, SOSTDC1, NDNF. Released log2 fold changes include VSTM2A (−2.9), NRP2 (−2.4). The
-    lower transcripts are a second component of the response to neurotrophin-4. These growth-factor annotations cover
-    several ligands.
-  insight: confirmatory
+    Examples include VSTM2A, NRP2, SOSTDC1, NDNF. Released log2 fold changes include VSTM2A (−2.9), NRP2 (−2.4). Human
+    GOA links these lower transcripts to responses to several growth factors. The annotation does not establish a
+    neurotrophin-4-specific mechanism. The same broad label occurs in UP, while neurotransmitter receptor transcripts
+    characterize a distinct group in DN.
   evidence:
   - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-6975/E-MTAB-6975-configuration.xml
     reference_title: E-MTAB-6975 Expression Atlas design XML
@@ -70,28 +95,3 @@ associations:
     evidence_source: COMPUTATIONAL
     explanation: The released g8_g7 columns give the signed expression values for this association, including VSTM2A
       (−2.9), NRP2 (−2.4). GOA supplies the term annotations.
-- term:
-    id: GO:0030594
-    label: neurotransmitter receptor activity
-  aspect: molecular_function
-  category: supporting_process
-  confidence: medium
-  seed_source: curator_added
-  recovery_status: annotation_supported
-  curator_note: 26 of 1142 members carry this human GOA annotation (5 directly and 21 through more specific terms).
-    Examples include GABRB2, GRIN3A, GABRA1, CHRM1. Released log2 fold changes include GABRB2 (−2.8), GRIN3A (−2.6).
-    Both inhibitory and excitatory neurotransmitter receptor subunit RNAs fall. Receptor currents were not measured.
-  insight: confirmatory
-  evidence:
-  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-6975/E-MTAB-6975-configuration.xml
-    reference_title: E-MTAB-6975 Expression Atlas design XML
-    supports: NEUTRAL
-    evidence_source: IN_VITRO
-    snippet: '''neurotrophin-4'' vs ''none'' at ''12 hour'''
-    explanation: Atlas uses g7 as test and g8 as reference for g8_g7.
-  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-6975/E-MTAB-6975-analytics.tsv
-    reference_title: E-MTAB-6975 signed differential expression
-    supports: NEUTRAL
-    evidence_source: COMPUTATIONAL
-    explanation: The released g8_g7 columns give the signed expression values for this association, including GABRB2
-      (−2.8), GRIN3A (−2.6). GOA supplies the term annotations.
