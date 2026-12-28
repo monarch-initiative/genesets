@@ -1,0 +1,101 @@
+gene_set_id: LIT:ATLAS_2680_HSPC_AK2_SHRNA1_UP
+gene_set_name: ATLAS_2680_HSPC_AK2_SHRNA1_UP
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+series: SERIES:ATLAS_2680_HSPC_AK2_SHRNA1
+series_role: higher RNA, including survival and receptor transcripts
+n_genes: 27
+description: Sorted human cord-blood hematopoietic progenitors showed 27 genes with higher RNA for AK2 shRNA
+  1 versus control shRNA after three days of OP9-Delta1 culture. The IDF specifies sorted GFP-positive progenitors.
+  AK2 RNA is lower in the released contrast. Membership comes from E-MTAB-2680_A-AFFY-44-analytics.tsv, contrast
+  g1_g2, deposited by Cagnard, Cavazzana and colleagues and reanalyzed by EMBL-EBI Expression Atlas (CC BY
+  4.0). Atlas used limma 3.28.21 at the probe level. Rows with adjusted P < 0.05 and log2 fold change ≥ +1
+  were mapped to unique approved HGNC symbols using Ensembl gene IDs and exact approved gene names for unmapped
+  IDs. Unresolved or ambiguous rows were discarded. Each symbol is counted once, and symbols passing both
+  signs were excluded.
+contexts:
+- term:
+    id: CL:0008001
+    label: hematopoietic precursor cell
+  context_type: cell_type
+  role_note: The ontology term records the lineage represented by the Sorted human cord-blood hematopoietic
+    progenitors in the Atlas contrast.
+associations:
+- term:
+    id: GO:0042981
+    label: regulation of apoptotic process
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: Apoptosis-regulator transcripts rise in the knockdown. They include regulators with different
+    effects, and the array cannot quantify survival. Pinned human GOA annotates 5 of 27 mapped members to
+    this term or a descendant (ADRB1, AXL, BCL2A1, PLK2, SH3RF1).
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-2680/E-MTAB-2680_A-AFFY-44-analytics.tsv
+    reference_title: E-MTAB-2680 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The released g1_g2 rows include BCL2A1 (probe 205681_at, log2 fold change +1.7, adjusted
+      P 0.017938), AXL (probe 202686_s_at, log2 fold change +1.5, adjusted P 0.013373), ADRB1 (probe 229309_at,
+      log2 fold change +1.4, adjusted P 0.047779).
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: Carrier membership for GO:0042981 uses human GOA propagated through the 2026-07-26 GO hierarchy.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-2680/E-MTAB-2680-configuration.xml
+    reference_title: E-MTAB-2680 assay groups
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: For contrast g1_g2, the numerator is g2 (test, 4 assay identifiers) and the denominator is
+      g1 (reference, 4). The signed comparison is 'AK2 shRNA 1' vs 'control shRNA'. The study design and sample
+      metadata document the comparison (https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-2680/E-MTAB-2680.idf.txt).
+  - reference: PMID:26270350
+    reference_title: AK2 deficiency compromises the mitochondrial energy metabolism required for differentiation
+      of human neutrophil and lymphoid lineages.
+    evidence_source: IN_VITRO
+    supports: NEUTRAL
+    explanation: The source study measured consequences of AK2 depletion in progenitors. The sorted cultures
+      and the signed expression values here come from the Atlas release.
+    snippet: AK2-knocked-down progenitor cells have poor proliferative and survival capacities
+- term:
+    id: GO:0038023
+    label: signaling receptor activity
+  aspect: molecular_function
+  category: marker_driven_plausible
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: Several receptor transcripts are higher in the cultured progenitors. This observation does
+    not assign a differentiated lineage. Pinned human GOA annotates 5 of 27 mapped members to this term or
+    a descendant (ADRB1, AXL, LY75, PTPRO, RECK).
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-2680/E-MTAB-2680_A-AFFY-44-analytics.tsv
+    reference_title: E-MTAB-2680 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The released g1_g2 rows include PTPRO (probe 208121_s_at, log2 fold change +1.5, adjusted
+      P 0.0056255), AXL (probe 202686_s_at, log2 fold change +1.5, adjusted P 0.013373), LY75 (probe 205668_at,
+      log2 fold change +1.4, adjusted P 0.041672).
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: Carrier membership for GO:0038023 uses human GOA propagated through the 2026-07-26 GO hierarchy.
+published_analyses:
+- reference: PMID:26270350
+  reference_title: AK2 deficiency compromises the mitochondrial energy metabolism required for differentiation
+    of human neutrophil and lymphoid lineages.
+  analysis_role: original
+  tool: Gene Set Enrichment Analysis
+  annotation_source: MSigDB Reactome pathways
+  membership_note: The study examined two independent AK2 hairpins relative to control. Each curated arm uses
+    the signed Atlas result for one hairpin. The paper reports pathway FDR q < 0.1.
+  summary: The source study identified cell-cycle and metabolic pathways in its analysis of progenitor expression.
