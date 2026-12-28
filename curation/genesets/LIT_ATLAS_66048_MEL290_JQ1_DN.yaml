@@ -8,14 +8,14 @@ direction: DN
 series: SERIES:ATLAS_66048_MEL290_JQ1
 series_role: lower RNA, including replication initiation and fibril organization factors
 n_genes: 575
-description: The signed comparison of JQ1 versus untreated cells in Mel290 uveal melanoma cells identified
-  575 genes with lower RNA abundance in the test group. The pinned GO release has no response-to-JQ1 term.
-  The drug is recorded in the treatment context. The measured response is differential RNA abundance. Membership
-  comes from E-GEOD-66048_A-AFFY-37-analytics.tsv, contrast g14_g16, deposited by Ambrosini, Musi, Sawle and
-  Schwartz and reanalyzed by EMBL-EBI Expression Atlas (CC BY 4.0). Atlas used limma 3.28.21 at the probe
-  level. Rows with adjusted P < 0.05 and log2 fold change ≤ −1 were mapped to unique approved HGNC symbols
-  using Ensembl gene IDs and exact approved gene names for unmapped IDs. Unresolved or ambiguous rows were
-  discarded. Each symbol is counted once, and symbols passing both signs were excluded.
+description: The comparison of JQ1-treated Mel290 cells (g16) with the Atlas reference group (g14, labeled
+  “none”) identified 575 genes with lower RNA abundance in the test group. The pinned GO release has no response-to-JQ1
+  term. The drug is recorded in the treatment context. The measured response is differential RNA abundance.
+  Membership comes from E-GEOD-66048_A-AFFY-37-analytics.tsv, contrast g14_g16, deposited by Ambrosini, Musi,
+  Sawle and Schwartz and reanalyzed by EMBL-EBI Expression Atlas (CC BY 4.0). Atlas used limma 3.28.21 at
+  the probe level. Rows with adjusted P < 0.05 and log2 fold change ≤ −1 were mapped to unique approved HGNC
+  symbols using Ensembl gene IDs and exact approved gene names for unmapped IDs. Unresolved or ambiguous rows
+  were discarded. Each symbol is counted once, and symbols passing both signs were excluded.
 contexts:
 - term:
     id: CL:0000148
@@ -26,7 +26,8 @@ contexts:
     id: CHEBI:137113
     label: JQ1
   context_type: chemical_perturbagen
-  role_note: JQ1 versus untreated cells.
+  role_note: Atlas labels the three g14 control assays “none”. GEO describes GSM1613525–GSM1613527 as untreated.
+    For the microarrays, PMID:26397223 specifies “medium containing 0.2% DMSO or 500 nM JQ1 for 24 hours”.
 associations:
 - term:
     id: GO:0006270
@@ -39,8 +40,9 @@ associations:
   recovery_status: annotation_supported
   insight: confirmatory
   curator_note: Lower RNA spans helicase, origin-firing and polymerase components, identifying a replication-initiation
-    component of the Mel290 response. Pinned human GOA annotates 10 of 567 mapped members to this term or
-    a descendant (CDC45, GINS3, MCM10, MCM3, MCM4, MCM5, MCM6, ORC1, POLA1, POLA2).
+    component of the Mel290 transcriptional response. Replication-origin firing was not measured in the array
+    experiment. Pinned human GOA annotates 10 of 567 mapped members to this term or a descendant (CDC45, GINS3,
+    MCM10, MCM3, MCM4, MCM5, MCM6, ORC1, POLA1, POLA2).
   evidence:
   - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-66048/E-GEOD-66048_A-AFFY-37-analytics.tsv
     reference_title: E-GEOD-66048 signed differential expression
@@ -62,14 +64,6 @@ associations:
     explanation: For contrast g14_g16, the numerator is g16 (test, 3 assay identifiers) and the denominator
       is g14 (reference, 3). The Atlas comparison is 'BRD4 inhibitor JQ1' vs 'none' in 'Mel290'. The study
       design and sample metadata document the comparison (https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-66048/E-GEOD-66048.idf.txt).
-  - reference: PMID:26397223
-    reference_title: BRD4-targeted therapy induces Myc-independent cytotoxicity in Gnaq/11-mutatant uveal
-      melanoma cells.
-    evidence_source: IN_VITRO
-    supports: NEUTRAL
-    snippet: the cell line Mel290 had true MYC amplification.
-    explanation: The paper identifies the MYC-amplified Mel290 line. The Atlas comparison establishes the
-      direction of its transcript changes.
 - term:
     id: GO:0030199
     label: collagen fibril organization
@@ -89,10 +83,10 @@ associations:
     reference_title: E-GEOD-66048 signed differential expression
     evidence_source: COMPUTATIONAL
     supports: NEUTRAL
-    explanation: The released g14_g16 rows include LUM (probe 201744_s_at, log2 fold change -4, adjusted P
-      0.048239), COL5A1 (probe 212488_at, log2 fold change -3.1, adjusted P 0.00045265), LOX (probe 215446_s_at,
-      log2 fold change -2.7, adjusted P 0.0001894), SERPINH1 (probe 207714_s_at, log2 fold change -2.2, adjusted
-      P 4.5761e-05).
+    explanation: The released g14_g16 rows include SERPINH1 (probe 207714_s_at, log2 fold change -2.2, adjusted
+      P 4.5761e-05), LOX (probe 215446_s_at, log2 fold change -2.7, adjusted P 0.0001894), COL5A1 (probe 212488_at,
+      log2 fold change -3.1, adjusted P 0.00045265), LUM (probe 201744_s_at, log2 fold change -4, adjusted
+      P 0.048239).
   - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
     reference_title: Human GOA, 2026-08-05
     evidence_source: COMPUTATIONAL
@@ -105,8 +99,11 @@ published_analyses:
   analysis_role: original
   tool: Ingenuity Pathway Analysis
   method: Pathway enrichment
-  membership_note: The published pathway analysis used differential expression in GNAQ/GNA11-mutant lines.
-    Mel290 was wild type at both loci and had MYC amplification. This Atlas arm contains the Mel290 transcripts
-    that passed the signed expression cutoffs.
+  membership_note: The published pathway analysis used GNAQ/GNA11-mutant lines. Mel290 was wild type at both
+    loci and MYC-amplified. In the viability assay, Mel290 was less sensitive to JQ1 than the mutant lines.
+    In a separate experiment, c-Myc depletion partly inhibited Mel290 proliferation without inducing apoptosis.
+    This Atlas contrast measures RNA abundance in Mel290 after JQ1 exposure.
   summary: The authors reported cell-cycle, apoptosis and DNA damage response genes among JQ1-associated changes
     in their analysis.
+  snippet: the depletion of c-Myc partially inhibited cell proliferation with no induction of apoptosis, similar
+    to JQ1 treatment
