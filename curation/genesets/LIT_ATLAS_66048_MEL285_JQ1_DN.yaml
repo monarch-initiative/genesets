@@ -8,14 +8,14 @@ direction: DN
 series: SERIES:ATLAS_66048_MEL285_JQ1
 series_role: lower RNA, including mitotic and chromosome segregation factors
 n_genes: 292
-description: The signed comparison of JQ1 versus untreated cells in Mel285 uveal melanoma cells identified
-  292 genes with lower RNA abundance in the test group. The pinned GO release has no response-to-JQ1 term.
-  The drug is recorded in the treatment context. The measured response is differential RNA abundance. Membership
-  comes from E-GEOD-66048_A-AFFY-37-analytics.tsv, contrast g15_g8, deposited by Ambrosini, Musi, Sawle and
-  Schwartz and reanalyzed by EMBL-EBI Expression Atlas (CC BY 4.0). Atlas used limma 3.28.21 at the probe
-  level. Rows with adjusted P < 0.05 and log2 fold change ≤ −1 were mapped to unique approved HGNC symbols
-  using Ensembl gene IDs and exact approved gene names for unmapped IDs. Unresolved or ambiguous rows were
-  discarded. Each symbol is counted once, and symbols passing both signs were excluded.
+description: The signed comparison of JQ1-exposed Mel285 uveal melanoma cells with their Atlas reference group
+  (g15, labeled “none”) identified 292 genes with lower RNA abundance in the test group. The pinned GO release
+  has no response-to-JQ1 term. The drug is recorded in the treatment context. The measured response is differential
+  RNA abundance. Membership comes from E-GEOD-66048_A-AFFY-37-analytics.tsv, contrast g15_g8, deposited by
+  Ambrosini, Musi, Sawle and Schwartz and reanalyzed by EMBL-EBI Expression Atlas (CC BY 4.0). Atlas used
+  limma 3.28.21 at the probe level. Rows with adjusted P < 0.05 and log2 fold change ≤ −1 were mapped to unique
+  approved HGNC symbols using Ensembl gene IDs and exact approved gene names for unmapped IDs. Unresolved
+  or ambiguous rows were discarded. Each symbol is counted once, and symbols passing both signs were excluded.
 contexts:
 - term:
     id: CL:0000148
@@ -26,7 +26,9 @@ contexts:
     id: CHEBI:137113
     label: JQ1
   context_type: chemical_perturbagen
-  role_note: JQ1 versus untreated cells.
+  role_note: Atlas compares JQ1 (g8) with the reference labeled “none” (g15). GEO calls all three reference
+    samples untreated (GSM1613531–GSM1613533). The microarray methods in PMID:26397223 specify “medium containing
+    0.2% DMSO or 500 nM JQ1 for 24 hours”. The individual control records do not specify a vehicle.
 associations:
 - term:
     id: GO:0000278
@@ -65,14 +67,6 @@ associations:
     explanation: For contrast g15_g8, the numerator is g8 (test, 3 assay identifiers) and the denominator
       is g15 (reference, 3). The Atlas comparison is 'BRD4 inhibitor JQ1' vs 'none' in 'Mel285'. The study
       design and sample metadata document the comparison (https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-66048/E-GEOD-66048.idf.txt).
-  - reference: PMID:26397223
-    reference_title: BRD4-targeted therapy induces Myc-independent cytotoxicity in Gnaq/11-mutatant uveal
-      melanoma cells.
-    evidence_source: IN_VITRO
-    supports: NEUTRAL
-    snippet: Mel285 and C8161, were the least sensitive to JQ1 with IC50 values well above 2000 nM.
-    explanation: The paper reports low JQ1 sensitivity for Mel285 in a viability assay. The signed Atlas RNA
-      measurements are a separate endpoint.
 - term:
     id: GO:0000070
     label: mitotic sister chromatid segregation
@@ -112,3 +106,4 @@ published_analyses:
     arm contains transcripts that changed in Mel285 after JQ1 exposure.
   summary: The authors reported cell-cycle, apoptosis and DNA damage response genes among JQ1-associated changes
     in their analysis.
+  snippet: Mel285 and C8161, were the least sensitive to JQ1 with IC50 values well above 2000 nM.
