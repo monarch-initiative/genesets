@@ -6,7 +6,7 @@ taxon:
   label: Homo sapiens
 direction: UP
 series: SERIES:ATLAS_11919_GM5659_ASCORBATE
-series_role: higher RNA, including kinetochore and replication-initiation factors
+series_role: higher RNA, including kinetochore and replication-initiation factors and DNA repair transcripts
 n_genes: 187
 description: In primary dermal fibroblasts (GM5659), 187 genes had higher RNA abundance in the comparison
   of 100 µM ascorbic acid versus basal medium for five days. The free ascorbic acid and ascorbic acid 2-phosphate
@@ -67,8 +67,15 @@ associations:
     reference_title: Gene expression profiling reveals new protective roles for vitamin C in human skin cells.
     evidence_source: OTHER
     supports: NEUTRAL
-    explanation: Source publication for the deposited study. Assay assignment and expression direction come
-      from the linked Atlas configuration and results.
+    explanation: The source abstract focuses on the phosphorylated derivative. The free-ascorbate group represented
+      here is identified by the deposited design and the Atlas assay configuration.
+    snippet: a stable vitamin C derivative, ascorbic acid 2-phosphate (AA2P)
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-11919/E-GEOD-11919.idf.txt
+    reference_title: E-GEOD-11919 deposited experiment design
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The study design specifies five days of 100 µM free ascorbic acid or growth medium alone.
+      The three independent experiments include a separate group for each ascorbate formulation.
 - term:
     id: GO:0006270
     label: DNA replication initiation
@@ -96,3 +103,31 @@ associations:
     evidence_source: COMPUTATIONAL
     supports: NEUTRAL
     explanation: Carrier membership for GO:0006270 uses human GOA propagated through the 2026-07-26 GO hierarchy.
+- term:
+    id: GO:0006281
+    label: DNA repair
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: Repair-associated transcripts rise alongside replication and mitotic transcripts. Pinned human
+    GOA annotates 24 of 181 mapped members to DNA repair or a descendant (BARD1, BRIP1, CDC45, CDC7, CDCA5,
+    CDK1, CHEK1, EID3, FANCI, FEN1, H2AX, HELLS, MCM2, MCM5, MCM6, NEIL3, POLE2, RAD51, RAD51AP1, RFC3, RMI2,
+    RRM2, TRIP13, UBE2T). The array measures expression and provides no measurement of repair rate.
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-11919/E-GEOD-11919_A-AFFY-44-analytics.tsv
+    reference_title: E-GEOD-11919 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The released g1_g2 rows include FANCI (probe 213008_at, log2 fold change +1.3, adjusted P
+      4.1928e-05), BRIP1 (probe 235609_at, log2 fold change +1.1, adjusted P 1.5587e-05), RAD51 (probe 205024_s_at,
+      log2 fold change +1.3, adjusted P 0.00010604), BARD1 (probe 205345_at, log2 fold change +1, adjusted
+      P 0.00013818), FEN1 (probe 204767_s_at, log2 fold change +1, adjusted P 0.0001386).
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: Carrier membership for GO:0006281 uses human GOA propagated through the 2026-07-26 GO hierarchy.
