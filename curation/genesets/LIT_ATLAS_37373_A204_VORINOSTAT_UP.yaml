@@ -7,19 +7,21 @@ taxon:
 direction: UP
 n_genes: 1184
 series: SERIES:ATLAS_37373_A204_VORINOSTAT
-series_role: The higher transcripts include a subset encoding fatty acid transport and metabolic enzymes.
+series_role: Higher transcripts include subsets encoding fatty acid metabolic enzymes and chromatin remodeling
+  proteins.
 description: A204 rhabdoid tumor cells received vorinostat (SAHA) or vehicle for 12 hours. The deposited
-  protocol records DMSO, whereas the primary paper's microarray methods name ethanol. Dose units also
-  differ between records, so this curation identifies the comparison by treatment, duration and sample
-  accessions. Primary methods https://pmc.ncbi.nlm.nih.gov/articles/PMC3693872/. Atlas contrast g1_g2
-  compares test group g2 (GSM916926, GSM916925, GSM916924, 3 assays) with reference group g1 (GSM916923,
-  GSM916922, GSM916921, 3 assays). Expression Atlas released signed log2 fold changes and adjusted p-values
-  from limma (published Benjamini–Hochberg adjusted p-values). Membership uses adjusted p < 0.05 and reported
-  log2 fold change ≥1 for UP or ≤−1 for DN. Ensembl IDs map to unique approved HGNC symbols, falling back
-  to the exact approved gene name only for an unmapped ID. Ambiguous and unresolved identifiers are excluded,
-  duplicates within an arm count once, and symbols passing both signs are removed. The UP arm contains
-  1184 unique approved genes. Dataset submitted by Kerl and colleagues, E-GEOD-37373. Reanalysis by EMBL-EBI
-  Expression Atlas (CC BY 4.0). Signed table https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-37373/E-GEOD-37373_A-AFFY-141-analytics.tsv.
+  protocol records DMSO, whereas the primary paper's microarray methods name ethanol. The paper's microarray
+  methods report an amount of 10 μmol SAHA without a treatment volume. The Atlas configuration labels
+  the treatment 10 millimolar. The molar concentration for the microarray samples is unresolved. Primary
+  methods https://pmc.ncbi.nlm.nih.gov/articles/PMC3693872/. Atlas contrast g1_g2 compares test group
+  g2 (GSM916926, GSM916925, GSM916924, 3 assays) with reference group g1 (GSM916923, GSM916922, GSM916921,
+  3 assays). Expression Atlas released signed log2 fold changes and adjusted p-values from limma (published
+  Benjamini–Hochberg adjusted p-values). Membership uses adjusted p < 0.05 and reported log2 fold change
+  ≥1 for UP or ≤−1 for DN. Ensembl IDs map to unique approved HGNC symbols, falling back to the exact
+  approved gene name only for an unmapped ID. Ambiguous and unresolved identifiers are excluded, duplicates
+  within an arm count once, and symbols passing both signs are removed. The UP arm contains 1184 unique
+  approved genes. Dataset submitted by Kerl and colleagues, E-GEOD-37373. Reanalysis by EMBL-EBI Expression
+  Atlas (CC BY 4.0). Signed table https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-37373/E-GEOD-37373_A-AFFY-141-analytics.tsv.
   Protocol https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-37373/E-GEOD-37373.idf.txt.
   Configuration https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-37373/E-GEOD-37373-configuration.xml.
 contexts:
@@ -56,5 +58,27 @@ associations:
       to control growth of rhabdoid tumor cells.
     supports: NEUTRAL
     evidence_source: IN_VITRO
-    explanation: The study provides the biological context for this comparison. Direction and carrier
-      membership come from the signed Atlas table and the GO annotations cited above.
+    explanation: The microarray methods document the stated SAHA amount and ethanol control. The Atlas
+      deposit identifies DMSO as vehicle. The RNA direction comes from the signed Atlas contrast.
+    snippet: A204 cells were treated with 10 μmol SAHA or equal amounts of ethanol (control).
+- term:
+    id: GO:0006338
+    label: chromatin remodeling
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: 25 of 1184 higher transcripts carry the propagated human GO annotation for chromatin remodeling.
+    SMARCA2, ACTL6B and DPF1 encode remodeling complex subunits, while NAP1L2 and NAP1L3 encode nucleosome
+    assembly proteins. Their RNA levels identify a supporting subset. The array did not assay remodeling
+    activity or histone acetylation.
+  insight: confirmatory
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-37373/E-GEOD-37373_A-AFFY-141-analytics.tsv
+    reference_title: E-GEOD-37373 signed differential expression table, contrast g1_g2
+    supports: NEUTRAL
+    evidence_source: COMPUTATIONAL
+    explanation: The g1_g2 table reports SMARCA2 (ENSG00000080503, log2 fold change 1.6, adjusted p 7.14e-07)
+      and ACTL6B (ENSG00000077080, log2 fold change 1.9, adjusted p 3.65e-06). Counts use human GOA propagated
+      with GO releases/2026-07-26.
