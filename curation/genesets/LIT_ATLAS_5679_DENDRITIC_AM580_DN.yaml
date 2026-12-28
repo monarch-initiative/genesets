@@ -9,11 +9,12 @@ n_genes: 96
 description: 'Transcripts with lower RNA abundance in human monocyte-derived dendritic cells for 100 nanomolar AM580
   versus the matched control during differentiation. Monocytes from three donors differentiated over five days. AM580
   or vehicle was added at the start. The investigators identify the Atlas “none” group as the vehicle control. Both
-  groups received differentiation cytokines. Istvan Szatmari deposited the study. EMBL-EBI Expression Atlas reanalyzed
-  the microarray data (E-GEOD-5679, g1_g2, limma 3.28.21, probe-level Benjamini–Hochberg adjusted P values, CC BY
-  4.0). Curator-defined membership uses the released probe-level adjusted P < 0.05 and log2 fold change ≤ −1. Ensembl
-  identifiers map to unique approved HGNC symbols. An exact approved gene name supplies the symbol only for an unmapped
-  identifier. Ambiguous or opposite-sign symbols are excluded and each symbol counts once. Source table: https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-5679/E-GEOD-5679_A-AFFY-44-analytics.tsv#g1_g2'
+  groups received differentiation cytokines. Opposite family members account for the shared lipid-binding annotation,
+  with higher CD1D and lower CD1A. Istvan Szatmari deposited the study. EMBL-EBI Expression Atlas reanalyzed the microarray
+  data (E-GEOD-5679, g1_g2, limma 3.28.21, probe-level Benjamini–Hochberg adjusted P values, CC BY 4.0). Curator-defined
+  membership uses the released probe-level adjusted P < 0.05 and log2 fold change ≤ −1. Ensembl identifiers map to
+  unique approved HGNC symbols. An exact approved gene name supplies the symbol only for an unmapped identifier. Ambiguous
+  or opposite-sign symbols are excluded and each symbol counts once. Source table: https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-5679/E-GEOD-5679_A-AFFY-44-analytics.tsv#g1_g2'
 series: SERIES:ATLAS_5679_DENDRITIC_AM580
 series_role: lower in AM580-treated cells, including CD1A and interleukin-1 receptor transcripts
 contexts:
@@ -32,8 +33,8 @@ associations:
   seed_source: curator_added
   recovery_status: annotation_supported
   curator_note: CD1A is the only annotated member among the 96 transcripts. GOA supports the annotation through a
-    more specific term. Its released log2 fold change is −2.4. CD1A marks the lower arm. A different family member
-    increases under the same treatment. A change in RNA does not measure surface antigen presentation.
+    more specific term. Its released log2 fold change is −2.4. This single inherited annotation has low confidence
+    as a description of the lower arm. The change in RNA does not establish altered surface presentation.
   evidence:
   - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-5679/E-GEOD-5679-configuration.xml
     reference_title: E-GEOD-5679 Expression Atlas design XML
@@ -48,6 +49,14 @@ associations:
     snippet: Cells were obtained from three healthy individuals (three biological replicates) and cells were treated
       with vehicle (DC), 2.5 uM rosiglitazone (DC RSG), 100 nM AM580 (DC AM).
     explanation: The investigator record documents donor replication and the AM580-only and vehicle conditions.
+  - reference: PMID:16982809
+    reference_title: PPARgamma controls CD1d expression by turning on retinoic acid synthesis in developing human
+      dendritic cells.
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    snippet: RARalpha acutely regulates CD1d expression
+    explanation: The primary paper supplies context for regulation of CD1d by this receptor. The signed table supplies
+      the separate observations for CD1D and CD1A.
   - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-5679/E-GEOD-5679_A-AFFY-44-analytics.tsv
     reference_title: E-GEOD-5679 signed differential expression
     supports: NEUTRAL
@@ -80,3 +89,28 @@ associations:
     evidence_source: COMPUTATIONAL
     explanation: The released g1_g2 columns give the signed expression values for this association, including IL1R2
       (−4.3), IL1R1 (−2.5). GOA supplies the term annotations.
+- term:
+    id: GO:0048384
+    label: retinoic acid receptor signaling pathway
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: 2 of 96 members carry a direct human GOA annotation to this term. The annotated members are RXRA,
+    RARA. Released log2 fold changes include RXRA (−1.2), RARA (−1.0). Both receptor transcripts decrease during agonist
+    exposure. RNA abundance alone cannot establish a decrease in receptor activity.
+  insight: confirmatory
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-5679/E-GEOD-5679-configuration.xml
+    reference_title: E-GEOD-5679 Expression Atlas design XML
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    snippet: '''AM580'' vs ''none'''
+    explanation: The Atlas design assigns the test and reference assays for g1_g2.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-5679/E-GEOD-5679_A-AFFY-44-analytics.tsv
+    reference_title: E-GEOD-5679 signed differential expression
+    supports: NEUTRAL
+    evidence_source: COMPUTATIONAL
+    explanation: The released g1_g2 columns give the signed expression values for this association, including RXRA
+      (−1.2), RARA (−1.0). GOA supplies the term annotations.

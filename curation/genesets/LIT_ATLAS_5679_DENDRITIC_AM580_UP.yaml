@@ -9,11 +9,12 @@ n_genes: 184
 description: 'Transcripts with higher RNA abundance in human monocyte-derived dendritic cells for 100 nanomolar AM580
   versus the matched control during differentiation. Monocytes from three donors differentiated over five days. AM580
   or vehicle was added at the start. The investigators identify the Atlas “none” group as the vehicle control. Both
-  groups received differentiation cytokines. Istvan Szatmari deposited the study. EMBL-EBI Expression Atlas reanalyzed
-  the microarray data (E-GEOD-5679, g1_g2, limma 3.28.21, probe-level Benjamini–Hochberg adjusted P values, CC BY
-  4.0). Curator-defined membership uses the released probe-level adjusted P < 0.05 and log2 fold change ≥ +1. Ensembl
-  identifiers map to unique approved HGNC symbols. An exact approved gene name supplies the symbol only for an unmapped
-  identifier. Ambiguous or opposite-sign symbols are excluded and each symbol counts once. Source table: https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-5679/E-GEOD-5679_A-AFFY-44-analytics.tsv#g1_g2'
+  groups received differentiation cytokines. Opposite family members account for the shared lipid-binding annotation,
+  with higher CD1D and lower CD1A. Istvan Szatmari deposited the study. EMBL-EBI Expression Atlas reanalyzed the microarray
+  data (E-GEOD-5679, g1_g2, limma 3.28.21, probe-level Benjamini–Hochberg adjusted P values, CC BY 4.0). Curator-defined
+  membership uses the released probe-level adjusted P < 0.05 and log2 fold change ≥ +1. Ensembl identifiers map to
+  unique approved HGNC symbols. An exact approved gene name supplies the symbol only for an unmapped identifier. Ambiguous
+  or opposite-sign symbols are excluded and each symbol counts once. Source table: https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-5679/E-GEOD-5679_A-AFFY-44-analytics.tsv#g1_g2'
 series: SERIES:ATLAS_5679_DENDRITIC_AM580
 series_role: higher in AM580-treated cells, including CD1D and chemokine transcripts
 contexts:
@@ -32,8 +33,8 @@ associations:
   seed_source: curator_added
   recovery_status: annotation_supported
   curator_note: CD1D is the only annotated member among the 184 transcripts. GOA supports the annotation directly.
-    Its released log2 fold change is +4.4. CD1D supplies the specific lipid-binding marker. Its higher RNA is consistent
-    with the reported CD1d regulation. The publication also assessed responses outside this expression contrast.
+    Its released log2 fold change is +4.4. The direct GOA annotation and the authors’ receptor-dependent CD1d finding
+    support medium confidence for this single marker. Another family member changes in the opposite direction.
   evidence:
   - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-5679/E-GEOD-5679-configuration.xml
     reference_title: E-GEOD-5679 Expression Atlas design XML
@@ -54,8 +55,8 @@ associations:
     supports: NEUTRAL
     evidence_source: IN_VITRO
     snippet: RARalpha acutely regulates CD1d expression
-    explanation: The authors report CD1d expression regulation in the broader dendritic-cell study. The current comparison
-      measures RNA under AM580 alone.
+    explanation: The primary paper supplies context for regulation of CD1d by this receptor. The signed table supplies
+      the separate observations for CD1D and CD1A.
   - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-5679/E-GEOD-5679_A-AFFY-44-analytics.tsv
     reference_title: E-GEOD-5679 signed differential expression
     supports: NEUTRAL
@@ -87,3 +88,27 @@ associations:
     evidence_source: COMPUTATIONAL
     explanation: The released g1_g2 columns give the signed expression values for this association, including CCL2
       (+4.3), CCL24 (+3.1). GOA supplies the term annotations.
+- term:
+    id: GO:0042572
+    label: retinol metabolic process
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: DHRS3 is the only annotated member among the 184 transcripts. GOA supports the annotation directly.
+    Its released log2 fold change is +2.1. This dehydrogenase marks a limited retinol-metabolism component of the
+    agonist response. Its RNA level alone does not establish retinoid flux.
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-5679/E-GEOD-5679-configuration.xml
+    reference_title: E-GEOD-5679 Expression Atlas design XML
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    snippet: '''AM580'' vs ''none'''
+    explanation: The Atlas design assigns the test and reference assays for g1_g2.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-5679/E-GEOD-5679_A-AFFY-44-analytics.tsv
+    reference_title: E-GEOD-5679 signed differential expression
+    supports: NEUTRAL
+    evidence_source: COMPUTATIONAL
+    explanation: The released g1_g2 columns give the signed expression values for this association, including DHRS3
+      (+2.1). GOA supplies the term annotations.
