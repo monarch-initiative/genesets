@@ -10,7 +10,7 @@ series_role: higher RNA, including oxidative stress markers and carbohydrate met
 n_genes: 54
 description: HL60 promyelocytic leukemia cells showed 54 genes with higher RNA for 35 µM eicosapentaenoic
   acid versus ethanol vehicle at twelve hours. The IDF names ethanol in the control medium. Membership comes
-  from E-MEXP-1389_A-AFFY-44-analytics.tsv, contrast g4_g1, deposited by Jakobsen and colleagues and reanalyzed
+  from E-MEXP-1389_A-AFFY-44-analytics.tsv, contrast g4_g1, submitted by Caroline Jakobsen and reanalyzed
   by EMBL-EBI Expression Atlas (CC BY 4.0). Atlas used limma 3.28.21 at the probe level. Rows with adjusted
   P < 0.05 and log2 fold change ≥ +1 were mapped to unique approved HGNC symbols using Ensembl gene IDs and
   exact approved gene names for unmapped IDs. Unresolved or ambiguous rows were discarded. Each symbol is
@@ -59,28 +59,26 @@ associations:
     supports: NEUTRAL
     explanation: For contrast g4_g1, the numerator is g1 (test, 3 assay identifiers) and the denominator is
       g4 (reference, 3). The signed comparison is 'eicosapantaenoic acid; 35 micromolar' at '12 hour' vs 'none;
-      ' at '12 hour'. The study design and sample metadata document the comparison (https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MEXP-1389/E-MEXP-1389.idf.txt).
-  - reference: PMID:19020915
-    reference_title: The antiproliferative effect of EPA in HL60 cells is mediated by alterations in calcium
-      homeostasis.
-    evidence_source: IN_VITRO
+      ' at '12 hour'.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MEXP-1389/E-MEXP-1389.idf.txt
+    reference_title: E-MEXP-1389 investigation description and treatment protocols
     supports: NEUTRAL
-    explanation: The paper reports calcium-homeostasis and ER-related transcriptional changes across the study.
-      The Atlas table supplies the twelve-hour response.
-    snippet: changes in transcripts related to the ER homeostasis, Ca(2+)-homeostasis and cell cycle/apoptosis
+    evidence_source: OTHER
+    explanation: The twelve-hour control protocol specifies ethanol in the medium. The control group labeled
+      “none” in the Atlas configuration therefore received ethanol vehicle. The IDF names Caroline Jakobsen
+      as submitter and lists Slagsvold et al., PMID:19020915, as the associated publication.
 - term:
     id: GO:0005975
     label: carbohydrate metabolic process
   aspect: biological_process
-  category: supporting_process
-  confidence: medium
+  category: marker_driven_plausible
+  confidence: low
   specificity: broadly_expressed
   seed_source: curator_added
   recovery_status: annotation_supported
-  insight: confirmatory
-  curator_note: A glucose transporter and carbohydrate metabolism enzymes have higher RNA after EPA. The assay
-    does not resolve metabolic flux. Pinned human GOA annotates 5 of 51 mapped members to this term or a descendant
-    (GABARAPL1, ME1, PCK2, PGD, SLC2A3).
+  curator_note: Five of 51 GOA-mapped higher transcripts carry this broad term or a descendant. PCK2, ME1
+    and PGD encode enzymes, SLC2A3 encodes a glucose transporter, and GABARAPL1 contributes through its glycophagy
+    annotation. These changes leave carbohydrate flux unresolved.
   evidence:
   - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MEXP-1389/E-MEXP-1389_A-AFFY-44-analytics.tsv
     reference_title: E-MEXP-1389 signed differential expression
@@ -89,7 +87,7 @@ associations:
     explanation: The released g4_g1 rows include PCK2 (probe 202847_at, log2 fold change +1.5, adjusted P
       0.00024055), SLC2A3 (probe 202497_x_at, log2 fold change +1.4, adjusted P 0.0011973), ME1 (probe 204059_s_at,
       log2 fold change +1.4, adjusted P 0.00044102), PGD (probe 201118_at, log2 fold change +1.2, adjusted
-      P 0.0008604).
+      P 0.0008604), GABARAPL1 (probe 208868_s_at, log2 fold change +1, adjusted P 0.011992).
   - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
     reference_title: Human GOA, 2026-08-05
     evidence_source: COMPUTATIONAL
@@ -104,9 +102,9 @@ associations:
   specificity: broadly_expressed
   seed_source: curator_added
   recovery_status: annotation_supported
-  curator_note: The source study addresses calcium homeostasis. The higher list has a single carrier, CCR1,
-    and does not establish the direction of intracellular calcium change. Pinned human GOA annotates 1 of
-    51 mapped members to this term or a descendant (CCR1).
+  curator_note: CCR1 is the only carrier of calcium ion homeostasis among the 51 GOA-mapped higher members.
+    The twelve-hour list at the signed thresholds captures little of the calcium-homeostasis theme reported
+    across the study. This array does not measure calcium concentration.
   evidence:
   - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MEXP-1389/E-MEXP-1389_A-AFFY-44-analytics.tsv
     reference_title: E-MEXP-1389 signed differential expression
