@@ -7,17 +7,17 @@ taxon:
 direction: DN
 n_genes: 307
 series: SERIES:ATLAS_4732_HEK293_TARDBP_KD
-series_role: Lower transcripts encoding a subset of RNA splicing factors
+series_role: lower transcripts including the knockdown target and three other RNA splicing factors
 description: E-MTAB-4732 profiled HEK293 Flp-In T-REx cells 48 hours after transfection with 20 nM TARDBP
   siRNA or a concentration-matched non-targeting siRNA. TARDBP is in the lower arm. Atlas released gene-level
   changes from the 3-prime RNA libraries. These values do not identify particular splicing or polyadenylation
-  events. Atlas contrast g2_g1 has 6 test and 6 reference assay identifiers. Expression Atlas released
-  signed log2 fold changes and adjusted p-values from DESeq2 version 1.10.1. Membership uses adjusted
-  p < 0.05 and reported log2 fold change ≥1 for UP or ≤−1 for DN. Ensembl IDs map to unique approved HGNC
-  symbols, falling back to the exact approved gene name only for an unmapped ID. Ambiguous and unresolved
-  identifiers are excluded, duplicates within an arm count once, and symbols passing both signs are removed.
-  The DN arm contains 307 unique approved genes. Rot G and colleagues, E-MTAB-4732. Reanalysis by EMBL-EBI
-  Expression Atlas (CC BY 4.0). Signed table https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-4732/E-MTAB-4732-analytics.tsv.
+  events. In contrast g2_g1, g1 is the knockdown and g2 is the non-targeting control, with six assay identifiers
+  per group. Expression Atlas released signed log2 fold changes and adjusted p-values from DESeq2 version
+  1.10.1. Membership uses adjusted p < 0.05 and reported log2 fold change ≥1 for UP or ≤−1 for DN. Ensembl
+  IDs map to unique approved HGNC symbols, falling back to the exact approved gene name only for an unmapped
+  ID. Ambiguous and unresolved identifiers are excluded, duplicates within an arm count once, and symbols
+  passing both signs are removed. The DN arm contains 307 unique approved genes. Rot and colleagues (PMID:28467899),
+  E-MTAB-4732. Reanalysis by EMBL-EBI Expression Atlas (CC BY 4.0). Signed table https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-4732/E-MTAB-4732-analytics.tsv.
   Protocol https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-4732/E-MTAB-4732.idf.txt.
   Configuration https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-4732/E-MTAB-4732-configuration.xml.
 contexts:
@@ -26,26 +26,45 @@ contexts:
     label: epithelial cell
   context_type: cell_type
   role_note: HEK293 Flp-In T-REx cells.
+- term:
+    id: PR:000016057
+    label: TAR DNA-binding protein 43
+  context_type: genetic_perturbation
+  role_note: siRNA knockdown of TARDBP in HEK293 Flp-In T-REx cells.
 associations:
 - term:
     id: GO:0008380
     label: RNA splicing
   aspect: biological_process
-  category: supporting_process
-  confidence: medium
+  category: marker_driven_plausible
+  confidence: low
   seed_source: curator_added
   recovery_status: annotation_supported
-  curator_note: '4 of 307 arm members carry the propagated human GO annotation: LSM6, PRPF8, SRRM3, TARDBP.
-    The set includes the knocked-down gene and three additional factors associated with RNA splicing.
-    This is a small expression component. It does not establish changes in splice-site choice or a global
-    loss of splicing.'
-  insight: confirmatory
+  curator_note: Of the 307 DN genes, 298 map to the human GOA background. Four of those carry the RNA
+    splicing annotation. TARDBP is the knockdown target. LSM6, PRPF8 and SRRM3 are the other three carriers.
+    Their lower transcript abundance provides limited evidence for changes in splicing-factor expression.
+    The gene-level comparison does not measure splice-site choice.
   evidence:
   - reference: PMID:28467899
     reference_title: High-Resolution RNA Maps Suggest Common Principles of Splicing and Polyadenylation
       Regulation by TDP-43.
     supports: NEUTRAL
     evidence_source: IN_VITRO
-    explanation: The primary study describes the experimental context. The signed Atlas comparison E-MTAB-4732
-      establishes the RNA direction, and the stated carrier counts use the human GOA annotations propagated
-      with GO releases/2026-07-26.
+    explanation: Rot and colleagues provide the study context for TDP-43 depletion. The Atlas table supplies
+      this gene-level comparison.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-4732/E-MTAB-4732-analytics.tsv
+    reference_title: E-MTAB-4732 differential expression table
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: In g2_g1 the TARDBP row (ENSG00000120948) has log2 fold change -2.6 and adjusted P 3.21269943530325e-78.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-4732/E-MTAB-4732-configuration.xml
+    reference_title: E-MTAB-4732 assay groups
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The configuration assigns knockdown to test group g1 and control to reference group g2.
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA annotations, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The carrier counts for GO:0008380 use this human GOA release and the 2026-07-26 GO hierarchy.
+  specificity: broadly_expressed
