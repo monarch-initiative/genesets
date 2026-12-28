@@ -6,16 +6,17 @@ taxon:
   label: Homo sapiens
 direction: UP
 n_genes: 462
-description: 'Transcripts with higher RNA abundance in human MCF-7 breast cancer cells for 250 µM resveratrol versus
-  0.03% ethanol vehicle at 48 hours. The Atlas group label says millimolar. The investigator record and published
-  abstract both specify micromolar. Three arrays per group represent pooled plate samples. Laura Uribe deposited the
-  study. EMBL-EBI Expression Atlas reanalyzed the microarray data (E-GEOD-25412, g3_g2, limma 3.28.21, probe-level
-  Benjamini–Hochberg adjusted P values, CC BY 4.0). Curator-defined membership uses the released probe-level adjusted
-  P < 0.05 and log2 fold change ≥ +1. Ensembl identifiers map to unique approved HGNC symbols. An exact approved gene
-  name supplies the symbol only for an unmapped identifier. Ambiguous or opposite-sign symbols are excluded and each
-  symbol counts once. Source table: https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-25412/E-GEOD-25412_A-AFFY-141-analytics.tsv#g3_g2'
+description: 'Transcripts with higher RNA abundance in human MCF-7 breast cancer cells for the 250 µM resveratrol
+  group versus the 0.03% ethanol control at 48 hours. The investigator protocol lists 0.3% ethanol in the 250 µM group.
+  Whether this tenfold vehicle difference reflects the actual formulation or a recording error is unresolved. The
+  Atlas group label says millimolar, while the investigator record specifies micromolar. Each group has three arrays
+  from pooled plate samples. Laura Uribe deposited the study. EMBL-EBI Expression Atlas reanalyzed the microarray
+  data (E-GEOD-25412, g3_g2, limma 3.28.21, probe-level Benjamini–Hochberg adjusted P values, CC BY 4.0). Curator-defined
+  membership uses the released probe-level adjusted P < 0.05 and log2 fold change ≥ +1. Ensembl identifiers map to
+  unique approved HGNC symbols. An exact approved gene name supplies the symbol only for an unmapped identifier. Ambiguous
+  or opposite-sign symbols are excluded and each symbol counts once. Source table: https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-25412/E-GEOD-25412_A-AFFY-141-analytics.tsv#g3_g2'
 series: SERIES:ATLAS_25412_MCF7_RESVERATROL_250UM
-series_role: higher in cells exposed to 250 µM resveratrol, including stress-response transcripts
+series_role: higher in the 250 µM group, including stress-response transcripts
 contexts:
 - context_type: cell_line
   term:
@@ -26,7 +27,8 @@ contexts:
   term:
     id: CHEBI:27881
     label: resveratrol
-  role_note: The compound is the treatment in the test group.
+  role_note: The recorded treatment includes resveratrol. The protocol also lists a higher ethanol concentration for
+    this group than for the control.
 associations:
 - term:
     id: GO:0006974
@@ -38,8 +40,8 @@ associations:
   recovery_status: annotation_supported
   curator_note: 22 of 462 members carry this human GOA annotation (13 directly and 9 through more specific terms).
     Examples include PLK3, PPP1R15A, GADD45A, CDKN1A. Released log2 fold changes include PLK3 (+3.2), PPP1R15A (+3.1).
-    Stress-responsive kinase, checkpoint and growth-arrest transcripts rise with exposure. Expression alone cannot
-    establish the presence of DNA lesions.
+    Checkpoint and growth-arrest transcripts were higher in the 250 µM group. The recorded ethanol difference could
+    contribute to this pattern. These RNA measurements establish neither DNA lesions nor a resveratrol-specific effect.
   insight: confirmatory
   evidence:
   - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-25412/E-GEOD-25412-configuration.xml
@@ -47,14 +49,15 @@ associations:
     supports: NEUTRAL
     evidence_source: IN_VITRO
     snippet: '''resveratrol; 250 millimolar'' vs ''vehicle; '''
-    explanation: The Atlas assay groups identify the 250 dose group and vehicle. The investigator and published abstract
-      establish the correct dose unit (µM).
+    explanation: The design assigns the 250 dose group and the vehicle control. The investigator record supplies micromolar
+      units and lists different ethanol concentrations.
   - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-25412/E-GEOD-25412.idf.txt
     reference_title: E-GEOD-25412 Expression Atlas investigator record
     supports: NEUTRAL
     evidence_source: IN_VITRO
     snippet: MCF7 cell lines were treated for a 48 hour period with two concentrations (150 and 250 uM) of resveratrol.
-    explanation: The investigator corrects the units in the Atlas group labels and reports the 48-hour harvest.
+    explanation: The investigator record documents micromolar resveratrol and the 48-hour harvest. The treatment protocol
+      separately specifies the solvent concentrations.
   - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-25412/E-GEOD-25412-analysis-methods.tsv
     reference_title: E-GEOD-25412 Expression Atlas analysis methods
     supports: NEUTRAL
@@ -62,6 +65,13 @@ associations:
     snippet: values adjusted using Benjamini & Hochberg (1995)
     explanation: Atlas documents Benjamini–Hochberg adjustment of the P values. Curators chose the additional absolute
       log2 fold-change threshold of 1 for membership.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-25412/E-GEOD-25412.idf.txt
+    reference_title: E-GEOD-25412 Expression Atlas investigator record
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    snippet: of resveratrol in 0.3 % ethanol)
+    explanation: The investigator protocol gives 0.3% ethanol in the 250 µM treatment and 0.03% in its control. The
+      record does not resolve whether the tenfold difference is a recording error.
   - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-25412/E-GEOD-25412_A-AFFY-141-analytics.tsv
     reference_title: E-GEOD-25412 signed differential expression
     supports: NEUTRAL
@@ -78,10 +88,17 @@ associations:
   recovery_status: annotation_supported
   curator_note: 7 of 462 members carry human GOA annotations to more specific terms. Examples include ATF3, HERPUD1,
     ERO1B, HSPA5. Released log2 fold changes include ATF3 (+3.2), HERPUD1 (+1.9). These folding-stress transcripts
-    form a small subset of the higher arm. The array measures their RNA abundance and does not establish how many
-    cells experienced protein-folding stress.
+    form a small subset of the higher arm. The protocol lists more ethanol in the treated group, which limits attribution
+    of this RNA response to resveratrol.
   insight: confirmatory
   evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-25412/E-GEOD-25412.idf.txt
+    reference_title: E-GEOD-25412 Expression Atlas investigator record
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    snippet: of resveratrol in 0.3 % ethanol)
+    explanation: The investigator protocol gives 0.3% ethanol in the 250 µM treatment and 0.03% in its control. The
+      record does not resolve whether the tenfold difference is a recording error.
   - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-25412/E-GEOD-25412_A-AFFY-141-analytics.tsv
     reference_title: E-GEOD-25412 signed differential expression
     supports: NEUTRAL
