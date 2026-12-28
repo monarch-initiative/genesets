@@ -26,6 +26,12 @@ contexts:
     label: histone acetyltransferase KAT8 (human)
   context_type: genetic_perturbation
   role_note: MOF (KAT8) siRNA versus control siRNA during FOXP3 expression.
+- term:
+    id: PR:Q9BZS1
+    label: forkhead box protein P3 (human)
+  context_type: experimental_condition
+  role_note: FOXP3 expression was induced in both the MOF siRNA and control siRNA groups in the MCF-7 tet-off
+    system.
 associations:
 - term:
     id: GO:0010485
@@ -36,9 +42,10 @@ associations:
   specificity: broadly_expressed
   seed_source: curator_added
   recovery_status: annotation_supported
-  curator_note: The targeted acetyltransferase KAT8 is one of only two annotated lower transcripts. The expression
-    data establish depletion of its RNA and leave histone acetylation unresolved. Pinned human GOA annotates
-    2 of 534 mapped members to this term or a descendant (BRPF3, KAT8).
+  curator_note: KAT8 encodes the catalytic acetyltransferase targeted by siRNA. BRPF3 is a regulatory scaffold
+    in histone acetyltransferase complexes. These are the two lower genes among 534 mapped members annotated
+    to this term or a descendant. All BRPF3 annotations here use the contributes_to qualifier. The lower KAT8
+    RNA confirms target depletion. The array leaves acetylation activity unresolved.
   evidence:
   - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-688/E-MTAB-688_A-AFFY-44-analytics.tsv
     reference_title: E-MTAB-688 signed differential expression
@@ -57,6 +64,20 @@ associations:
     supports: NEUTRAL
     explanation: The XML designates g1 as test (3 assay identifiers) and g3 as reference (3) for 'MOF siRNA'
       vs 'control siRNA' in 'FOXP3 expression'. The IDF records the cell and perturbation metadata (https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-688/E-MTAB-688.idf.txt).
+  - reference: url:https://www.uniprot.org/uniprotkb/Q9ULD4/entry
+    reference_title: UniProtKB Q9ULD4, BRPF3 (human)
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The protein record identifies BRPF3 as a component of histone acetyltransferase complexes.
+      Pinned GOA supplies the contributes_to annotations.
+  - reference: PMID:22152480
+    reference_title: FOXP3 orchestrates H4K16 acetylation and H3K4 trimethylation for activation of multiple
+      genes by recruiting MOF and causing displacement of PLU-1.
+    evidence_source: IN_VITRO
+    supports: NEUTRAL
+    explanation: Katoh and colleagues describe the matching FOXP3-inducible MCF7 experiment comparing MOF
+      RNAi with control RNAi. The deposited IDF leaves its publication field blank. The Atlas configuration
+      and released table identify the comparison and its signed members.
 - term:
     id: GO:0008009
     label: chemokine activity
