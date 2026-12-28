@@ -6,7 +6,7 @@ taxon:
   label: Homo sapiens
 direction: DN
 series: SERIES:ATLAS_6400_A549_PCI2050_2P25UM
-series_role: lower RNA, including ERK pathway and G1/S regulatory transcripts
+series_role: lower RNA, including DNA-binding transcription factors, two ERK phosphatases and cell-cycle regulators
 n_genes: 792
 description: The signed comparison of 2.25 µM PCI-2050 versus 5% mannitol vehicle in A549 lung adenocarcinoma
   cells identified 792 genes with lower RNA abundance in the test group. The 1.25 µM exposure is a separate
@@ -24,6 +24,42 @@ contexts:
   role_note: This term records the lineage of the A549 lung adenocarcinoma cells in both Atlas assay groups.
 associations:
 - term:
+    id: GO:0003700
+    label: DNA-binding transcription factor activity
+  aspect: molecular_function
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: The lower arm includes multiple zinc-finger, homeobox and other DNA-binding transcription
+    factors. This broad change in regulator RNA gives the ERK and cell-cycle subsets their context. RNA abundance
+    does not establish transcript half-life, promoter binding or transcription factor activity. Pinned human
+    GOA annotates 108 of 758 mapped lower genes to this term or a descendant (ADNP, AHR, ALX1, ATF2, BACH1,
+    BCL6, CDC5L, CEBPB, CEBPD, CREBRF, ELF1, ELK4, ETS1, ETV3, FOXA1, FOXN2, FOXQ1, GATA3, GATA6, GLIS2, GRHL3,
+    HBP1, HES1, HHEX, HIVEP1, HOXA1, HOXA3, HOXA5, HSF2, IRX2, ISL2, JDP2, KLF11, KLF13, KLF3, KLF4, KLF9,
+    LHX8, MITF, MYC, MYNN, NACC2, NFIL3, NFXL1, NFYA, NR1D2, NR2C1, NR2F2, NR4A2, OSR2, PLAGL2, PRDM2, RARB,
+    RFX3, RFX7, RREB1, SATB2, SIX4, SOX2, SP4, TCF7L2, TFAP2A, TFAP2C, THAP1, TP63, USF3, WT1, ZBTB11, ZBTB18,
+    ZBTB26, ZBTB34, ZBTB39, ZBTB41, ZBTB6, ZFP1, ZFX, ZHX1, ZNF14, ZNF140, ZNF180, ZNF184, ZNF195, ZNF217,
+    ZNF222, ZNF232, ZNF239, ZNF280C, ZNF280D, ZNF3, ZNF354A, ZNF420, ZNF436, ZNF507, ZNF518B, ZNF557, ZNF565,
+    ZNF566, ZNF567, ZNF57, ZNF627, ZNF644, ZNF776, ZNF823, ZNF879, ZNF92, ZSCAN21, ZSCAN32, ZUP1).
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-6400/E-GEOD-6400_A-AFFY-44-analytics.tsv
+    reference_title: E-GEOD-6400 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The signed rows include KLF3 (probe 225133_at, log2 fold change -3.7, adjusted P 2.6404e-06),
+      HHEX (probe 215933_s_at, log2 fold change -3.6, adjusted P 2.3213e-06), BCL6 (probe 203140_at, log2
+      fold change -3.1, adjusted P 1.5195e-06), ZNF217 (probe 203739_at, log2 fold change -2.5, adjusted P
+      1.043e-05), ZBTB41 (probe 226962_at, log2 fold change -2, adjusted P 6.9367e-05).
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: Human GOA annotations propagated through the 2026-07-26 GO hierarchy establish the carrier
+      count.
+- term:
     id: GO:0070371
     label: ERK1 and ERK2 cascade
   aspect: biological_process
@@ -33,10 +69,10 @@ associations:
   seed_source: curator_added
   recovery_status: annotation_supported
   insight: confirmatory
-  curator_note: Multiple components of the ERK response, including two phosphatases, have lower transcripts
-    after sapphyrin treatment. RNA levels leave the direction of kinase activity unresolved. Pinned human
-    GOA annotates 6 of 758 mapped members to this term or a descendant (DUSP5, DUSP6, EDN1, MYC, ZFP36L1,
-    ZFP36L2).
+  curator_note: DUSP5 and DUSP6 identify a small ERK-associated subset of the broader transcriptional response.
+    Multiple components of the ERK response, including two phosphatases, have lower transcripts after sapphyrin
+    treatment. RNA levels leave the direction of kinase activity unresolved. Pinned human GOA annotates 6
+    of 758 mapped members to this term or a descendant (DUSP5, DUSP6, EDN1, MYC, ZFP36L1, ZFP36L2).
   evidence:
   - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-6400/E-GEOD-6400_A-AFFY-44-analytics.tsv
     reference_title: E-GEOD-6400 signed differential expression
@@ -75,10 +111,10 @@ associations:
   seed_source: curator_added
   recovery_status: annotation_supported
   insight: confirmatory
-  curator_note: Both positive and negative regulators of entry into DNA synthesis are represented in the lower
-    arm. Their expression does not establish cell-cycle arrest. Pinned human GOA annotates 11 of 758 mapped
-    members to this term or a descendant (CCNG1, CCNG2, CCNJ, CDKN1B, DBF4, LATS1, LATS2, MYC, PIAS1, PLK2,
-    SKP2).
+  curator_note: The cell-cycle subset includes the inhibitor CDKN1B and the ubiquitin-ligase component SKP2.
+    Both positive and negative regulators of entry into DNA synthesis are represented in the lower arm. Their
+    expression does not establish cell-cycle arrest. Pinned human GOA annotates 11 of 758 mapped members to
+    this term or a descendant (CCNG1, CCNG2, CCNJ, CDKN1B, DBF4, LATS1, LATS2, MYC, PIAS1, PLK2, SKP2).
   evidence:
   - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-6400/E-GEOD-6400_A-AFFY-44-analytics.tsv
     reference_title: E-GEOD-6400 signed differential expression
