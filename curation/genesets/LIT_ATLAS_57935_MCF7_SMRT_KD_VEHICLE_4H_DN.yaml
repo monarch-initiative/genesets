@@ -7,7 +7,7 @@ taxon:
 direction: DN
 n_genes: 9
 series: SERIES:ATLAS_57935_MCF7_SMRT_KD_VEHICLE_4H
-series_role: lower DNA repair markers after SMRT knockdown
+series_role: lower mitotic cell-cycle transcripts after SMRT knockdown
 description: 'Blackmore et al. profiled MCF-7 breast cancer cells. Expression Atlas E-GEOD-57935 contrast g8_g6
   compares SMRT knockdown with control siRNA in the four-hour vehicle condition. Test group g6 and reference
   group g8 contain 3 and 3 arrays, respectively. This arm contains 9 genes with adjusted P < 0.05 and log2
@@ -22,6 +22,53 @@ contexts:
   context_type: cell_line
   role_note: MCF-7 breast cancer cells.
 associations:
+- term:
+    id: GO:0000278
+    label: mitotic cell cycle
+  aspect: biological_process
+  category: core_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: 'Five of the nine lower transcripts carry a propagated mitotic cell cycle annotation: CENPI,
+    CENPW, DTL, FANCD2 and PBK. The two centromere proteins decrease alongside DTL and PBK in vehicle-treated
+    cells after SMRT knockdown. These coordinated transcript changes support a cell-cycle interpretation. The
+    four-hour array does not measure cell-cycle phase or establish arrest.'
+  evidence:
+  - reference: PMID:24971610
+    reference_title: The SMRT coregulator enhances growth of estrogen receptor-α-positive breast cancer cells
+      by promotion of cell cycle progression and inhibition of apoptosis.
+    evidence_source: IN_VITRO
+    supports: NEUTRAL
+    explanation: The authors describe a cell-cycle phenotype under estradiol stimulation. The vehicle-only
+      contrast uses a different condition and provides transcript-level evidence only.
+    snippet: loss of estradiol-induced progression through the G1/S transition of the cell cycle
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-57935/E-GEOD-57935.idf.txt
+    reference_title: E-GEOD-57935 depositor protocol
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The IDF documents the experimental design and treatment. The configured assay groups and released
+      statistics determine the direction.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-57935/E-GEOD-57935-configuration.xml
+    reference_title: E-GEOD-57935 assay groups
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The configuration specifies test g6 and reference g8 for contrast g8_g6. Exposure, sample
+      identity and background follow the depositor metadata (https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-57935/E-GEOD-57935.idf.txt).
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-57935/E-GEOD-57935_A-AFFY-141-analytics.tsv
+    reference_title: E-GEOD-57935 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: CENPW probe 8121911 has log2 fold change −1 and adjusted P 0.00082814. PBK probe 8149955 has
+      log2 fold change −1.5 and adjusted P 0.0067651 in the same g8_g6 comparison.
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: Carrier membership for GO:0000278 uses the 2026-08-05 human GAF propagated through the 2026-07-26
+      GO hierarchy.
+  insight: confirmatory
 - term:
     id: GO:0006281
     label: DNA repair
@@ -67,3 +114,4 @@ associations:
     supports: NEUTRAL
     explanation: Carrier membership for GO:0006281 uses the 2026-08-05 human GAF propagated through the 2026-07-26
       GO hierarchy.
+  insight: confirmatory
