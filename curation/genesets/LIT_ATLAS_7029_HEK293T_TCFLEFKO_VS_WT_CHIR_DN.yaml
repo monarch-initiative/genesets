@@ -13,7 +13,7 @@ description: 'Transcripts with lower RNA abundance in human HEK293T cells for lo
   identifiers map to unique approved HGNC symbols. An exact approved gene name supplies the symbol only for an unmapped
   identifier. Ambiguous or opposite-sign symbols are excluded and each symbol counts once. Source table: https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-7029/E-MTAB-7029-analytics.tsv#g3_g1'
 series: SERIES:ATLAS_7029_HEK293T_TCFLEFKO_VS_WT_CHIR
-series_role: lower in TCF/LEF-knockout cells under CHIR 99021, including canonical Wnt and cell-cycle regulators
+series_role: lower in TCF/LEF-knockout cells under CHIR 99021, including canonical Wnt pathway transcripts
 contexts:
 - context_type: cell_line
   term:
@@ -34,9 +34,10 @@ associations:
   confidence: high
   seed_source: curator_added
   recovery_status: annotation_supported
-  curator_note: 12 of 1056 members carry a direct human GOA annotation to this term. Examples include TCF7, LEF1,
-    FZD10, AXIN2. Released log2 fold changes include TCF7 (−3.8), LEF1 (−3.4). Two of the targeted transcription factor
-    transcripts and a canonical Wnt feedback regulator are lower under the common drug condition.
+  curator_note: 12 of 1056 members carry a direct human GOA annotation to this term. Examples include SFRP2, FZD10,
+    AXIN2, TCF7, LEF1. Released log2 fold changes include SFRP2 (−4.6), FZD10 (−3.6). TCF7 and LEF1 are two of the
+    targeted genes. The other ten annotated members include the receptor FZD10 and the feedback regulator AXIN2, both
+    lower in knockout cells under the same drug exposure. The comparison measures a genotype difference under treatment.
   insight: confirmatory
   evidence:
   - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-7029/E-MTAB-7029-configuration.xml
@@ -51,6 +52,13 @@ associations:
     evidence_source: IN_VITRO
     snippet: HEK 293T cell clones simultaneously carrying loss-of-function alleles of all four TCF/LEF genes
     explanation: The investigator describes the knockout clones. The configuration identifies the common drug condition.
+  - reference: PMID:30425074
+    reference_title: TCF/LEF dependent and independent transcriptional regulation of Wnt/β-catenin target genes.
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    snippet: HEK 293T cell clones lacking all four TCF/LEF genes
+    explanation: Doumpas and colleagues describe the four-factor knockout in the study abstract. The Atlas configuration
+      gives the direction and shared drug exposure for this RNA comparison.
   - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-7029/E-MTAB-7029-analysis-methods.tsv
     reference_title: E-MTAB-7029 Expression Atlas analysis methods
     supports: NEUTRAL
@@ -61,8 +69,8 @@ associations:
     reference_title: E-MTAB-7029 signed differential expression
     supports: NEUTRAL
     evidence_source: COMPUTATIONAL
-    explanation: The released g3_g1 columns give the signed expression values for this association, including TCF7
-      (−3.8), LEF1 (−3.4). GOA supplies the term annotations.
+    explanation: The released g3_g1 columns give the signed expression values for this association, including SFRP2
+      (−4.6), FZD10 (−3.6). GOA supplies the term annotations.
 - term:
     id: GO:0051726
     label: regulation of cell cycle
@@ -72,9 +80,9 @@ associations:
   seed_source: curator_added
   recovery_status: annotation_supported
   curator_note: 38 of 1056 members carry this human GOA annotation (10 directly and 28 through more specific terms).
-    Examples include CCND1, LEF1, AXIN2, BMP2. Released log2 fold changes include CCND1 (−5.9), LEF1 (−3.4). CCND1
-    and signaling-associated regulators contribute to a lower proliferation-related subset. The expression contrast
-    does not directly measure cell-cycle progression.
+    Examples include CCND1, LEF1, AXIN2, BMP2. Released log2 fold changes include CCND1 (−5.9), LEF1 (−3.4). These
+    38 annotated transcripts make up 3.6% of the lower arm. They include the cyclin gene CCND1. The expression measurements
+    do not determine cell-cycle progression.
   insight: confirmatory
   evidence:
   - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-7029/E-MTAB-7029-configuration.xml
