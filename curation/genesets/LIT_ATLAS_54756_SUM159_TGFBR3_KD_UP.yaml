@@ -15,8 +15,8 @@ description: GSE54756 compares TGFBR3 knockdown with control SUM159 human breast
   Membership uses adjusted p < 0.05 and reported log2 fold change ≥1 for UP or ≤−1 for DN. Ensembl IDs
   map to unique approved HGNC symbols, falling back to the exact approved gene name only for an unmapped
   ID. Ambiguous and unresolved identifiers are excluded, duplicates within an arm count once, and symbols
-  passing both signs are removed. The UP arm contains 35 unique approved genes. Jovanović B and colleagues,
-  E-GEOD-54756. Reanalysis by EMBL-EBI Expression Atlas (CC BY 4.0). Signed table https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-54756/E-GEOD-54756_A-AFFY-141-analytics.tsv.
+  passing both signs are removed. The UP arm contains 35 unique approved genes. Jovanović B and colleagues
+  (PMID:24985072), E-GEOD-54756. Reanalysis by EMBL-EBI Expression Atlas (CC BY 4.0). Signed table https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-54756/E-GEOD-54756_A-AFFY-141-analytics.tsv.
   Protocol https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-54756/E-GEOD-54756.idf.txt.
   Configuration https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-54756/E-GEOD-54756-configuration.xml.
 contexts:
@@ -34,17 +34,33 @@ associations:
   confidence: medium
   seed_source: curator_added
   recovery_status: annotation_supported
-  curator_note: 7 of 35 arm members carry the propagated human GO annotation, including ALCAM, CD9, CDH18,
-    CDH6, CLDN1, ITGA2. Cadherins, an integrin subunit, a junctional protein and other adhesion-related
-    RNAs rise together. Nine other adhesion genes fall, so the contrast points to altered adhesion composition.
-    The array does not establish a net increase in adhesion.
+  curator_note: All seven GO:0007155 carriers in the 35-gene UP arm are ALCAM, CD9, CDH18, CDH6, CLDN1,
+    ITGA2 and NID1. Their increased expression after receptor knockdown implicates cadherins, an integrin
+    subunit, a junctional protein and a basement membrane component. These measurements establish changes
+    in specific adhesion transcripts. They do not measure adhesion strength.
   insight: confirmatory
   evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-54756/E-GEOD-54756_A-AFFY-141-analytics.tsv
+    reference_title: E-GEOD-54756 signed expression table
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: In g2_g1, NID1 probe 7925320 has log2 fold change 1.7 and adjusted P 0.000100316282675068.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-54756/E-GEOD-54756-configuration.xml
+    reference_title: E-GEOD-54756 assay groups
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: Atlas assigns TGFBR3 knockdown to test group g1 and control to reference group g2. Both
+      contain three assay identifiers.
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA release of 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: Carrier counts for GO:0007155 use the human GOA annotations propagated with the GO hierarchy
+      of 2026-07-26.
   - reference: PMID:24985072
     reference_title: Transforming growth factor beta receptor type III is a tumor promoter in mesenchymal-stem
       like triple negative breast cancer.
     supports: NEUTRAL
     evidence_source: IN_VITRO
-    explanation: The primary study describes the experimental context. The signed Atlas comparison E-GEOD-54756
-      establishes the RNA direction, and the stated carrier counts use the human GOA annotations propagated
-      with GO releases/2026-07-26.
+    explanation: PMID:24985072 identifies the SUM159 study and is explicitly listed in the E-GEOD-54756
+      IDF. The signed Atlas table supplies the gene-level comparison.
