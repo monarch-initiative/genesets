@@ -9,7 +9,8 @@ series: SERIES:ATLAS_7328_OVSAHO_CB5083
 series_role: lower RNA, including spindle-associated and growth factor transcripts
 n_genes: 682
 description: OVSAHO ovarian carcinoma cells showed 682 genes with lower RNA for 5 µM CB-5083 versus DMSO in
-  the sensitive parental line. The IDF specifies a six-hour exposure. Membership comes from E-MTAB-7328-analytics.tsv,
+  the sensitive parental line. For g4_g2, Atlas calculates log2 fold change in CB-5083-treated cells (g2,
+  test) relative to DMSO-treated cells (g4, reference) after six hours. Membership comes from E-MTAB-7328-analytics.tsv,
   contrast g4_g2, deposited by Chien and the study team and reanalyzed by EMBL-EBI Expression Atlas (CC BY
   4.0). Atlas used DESeq2 1.10.1 at the gene level. Rows with adjusted P < 0.05 and log2 fold change ≤ −1
   were mapped to unique approved HGNC symbols using Ensembl gene IDs and exact approved gene names for unmapped
@@ -28,15 +29,15 @@ associations:
     label: spindle organization
   aspect: biological_process
   category: supporting_process
-  confidence: medium
+  confidence: low
   specificity: broadly_expressed
   seed_source: curator_added
   recovery_status: annotation_supported
   insight: confirmatory
-  curator_note: The lower arm contains spindle assembly, kinetochore and mitotic kinase transcripts. This
-    is a secondary mitotic expression signal in the sensitive cultures. Pinned human GOA annotates 10 of 460
-    mapped members to this term or a descendant (ASPM, AURKA, CENPE, DLGAP5, FAM110A, KATNAL2, PLK1, SAC3D1,
-    SKA3, TUBB8).
+  curator_note: The lower arm contains spindle assembly, kinetochore and mitotic kinase transcripts. These
+    transcripts represent a small subset of the lower arm. Their RNA levels leave spindle assembly and cell-cycle
+    distribution unresolved. Pinned human GOA annotates 10 of 460 mapped members to this term or a descendant
+    (ASPM, AURKA, CENPE, DLGAP5, FAM110A, KATNAL2, PLK1, SAC3D1, SKA3, TUBB8).
   evidence:
   - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-7328/E-MTAB-7328-analytics.tsv
     reference_title: E-MTAB-7328 signed differential expression
@@ -58,6 +59,13 @@ associations:
     explanation: The XML designates g2 as test (3 assay identifiers) and g4 as reference (3) for 'CB-5083;
       5 micromolar' vs 'dimethyl sulfoxide' in 'sensitive to CB-5083'. The study design and sample metadata
       document the comparison (https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-7328/E-MTAB-7328.idf.txt).
+  - reference: PMID:31358864
+    reference_title: Heterozygous mutations in valosin-containing protein (VCP) and resistance to VCP inhibitors.
+    evidence_source: IN_VITRO
+    supports: NEUTRAL
+    snippet: after treatment with vehicle (DMSO) or CB-5083 (5 µM) for 6 hours
+    explanation: Bastola et al. describe the drug, vehicle and sampling time for their OVSAHO RNA sequencing.
+      Atlas supplies the signed parental-cell comparison.
 - term:
     id: GO:0008083
     label: growth factor activity
@@ -83,3 +91,24 @@ associations:
     evidence_source: COMPUTATIONAL
     supports: NEUTRAL
     explanation: Carrier membership for GO:0008083 uses human GOA propagated through the 2026-07-26 GO hierarchy.
+published_analyses:
+- reference: PMID:31358864
+  reference_title: Heterozygous mutations in valosin-containing protein (VCP) and resistance to VCP inhibitors.
+  analysis_role: original
+  data_url: https://osf.io/uzdbw/
+  tool: Metascape
+  membership_note: The authors identified differentially expressed transcripts at FDR 0.001 and absolute fold
+    change of at least 1.5. Atlas membership here uses adjusted P < 0.05 and absolute log2 fold change of
+    at least 1.
+  summary: Figure 1C reports cell division, Aurora B, PLK1 and DNA replication among processes associated
+    with lower parental-cell transcripts.
+- reference: PMID:31358864
+  reference_title: Heterozygous mutations in valosin-containing protein (VCP) and resistance to VCP inhibitors.
+  analysis_role: original
+  data_url: https://osf.io/uzdbw/
+  tool: GSEA
+  annotation_source: Hallmark gene sets
+  membership_note: The authors analyzed the parental CB-5083 versus DMSO expression contrast. The two Atlas
+    lists here contain only transcripts passing the stated signed thresholds.
+  summary: Figure 2A reports negative enrichment for MYC targets, E2F targets and DNA repair in treated parental
+    cells.

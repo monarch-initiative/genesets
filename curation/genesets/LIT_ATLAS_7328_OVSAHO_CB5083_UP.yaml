@@ -9,7 +9,8 @@ series: SERIES:ATLAS_7328_OVSAHO_CB5083
 series_role: higher RNA, including ER stress and sterol synthesis transcripts
 n_genes: 907
 description: OVSAHO ovarian carcinoma cells showed 907 genes with higher RNA for 5 µM CB-5083 versus DMSO
-  in the sensitive parental line. The IDF specifies a six-hour exposure. Membership comes from E-MTAB-7328-analytics.tsv,
+  in the sensitive parental line. For g4_g2, Atlas calculates log2 fold change in CB-5083-treated cells (g2,
+  test) relative to DMSO-treated cells (g4, reference) after six hours. Membership comes from E-MTAB-7328-analytics.tsv,
   contrast g4_g2, deposited by Chien and the study team and reanalyzed by EMBL-EBI Expression Atlas (CC BY
   4.0). Atlas used DESeq2 1.10.1 at the gene level. Rows with adjusted P < 0.05 and log2 fold change ≥ +1
   were mapped to unique approved HGNC symbols using Ensembl gene IDs and exact approved gene names for unmapped
@@ -59,6 +60,43 @@ associations:
     explanation: The XML designates g2 as test (3 assay identifiers) and g4 as reference (3) for 'CB-5083;
       5 micromolar' vs 'dimethyl sulfoxide' in 'sensitive to CB-5083'. The study design and sample metadata
       document the comparison (https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-7328/E-MTAB-7328.idf.txt).
+  - reference: PMID:31358864
+    reference_title: Heterozygous mutations in valosin-containing protein (VCP) and resistance to VCP inhibitors.
+    evidence_source: IN_VITRO
+    supports: NEUTRAL
+    snippet: after treatment with vehicle (DMSO) or CB-5083 (5 µM) for 6 hours
+    explanation: Bastola et al. describe the drug, vehicle and sampling time for their OVSAHO RNA sequencing.
+      Atlas supplies the signed parental-cell comparison.
+- term:
+    id: GO:0036503
+    label: ERAD pathway
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: Endoplasmic reticulum-associated degradation (ERAD) components have higher RNA after inhibitor
+    exposure. The 15 of 761 mapped UP members annotated to ERAD or a descendant are CALR, DERL2, DERL3, DNAJB9,
+    EDEM1, EDEM2, ERLEC1, HERPUD1, HSP90B1, HSPA5, SEL1L, SELENOS, SYVN1, WFS1 and XBP1. RNA sequencing leaves
+    the rate of protein degradation unresolved.
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-7328/E-MTAB-7328-analytics.tsv
+    reference_title: E-MTAB-7328 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The signed g4_g2 rows include DERL2 (ENSG00000072849, log2 fold change +1.6, adjusted P 1.0659e-65),
+      DERL3 (ENSG00000099958, log2 fold change +3.9, adjusted P 4.3491e-46), EDEM2 (ENSG00000088298, log2
+      fold change +1, adjusted P 1.7203e-20), ERLEC1 (ENSG00000068912, log2 fold change +1.1, adjusted P 9.4861e-25),
+      HERPUD1 (ENSG00000051108, log2 fold change +4.7, adjusted P 0), SEL1L (ENSG00000071537, log2 fold change
+      +2.6, adjusted P 1.9621e-103).
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The carrier list uses human GOA from 2026-08-05 and descendants of GO:0036503 in the 2026-07-26
+      GO hierarchy.
 - term:
     id: GO:0016126
     label: sterol biosynthetic process
@@ -87,3 +125,22 @@ associations:
     evidence_source: COMPUTATIONAL
     supports: NEUTRAL
     explanation: Carrier membership for GO:0016126 uses human GOA propagated through the 2026-07-26 GO hierarchy.
+published_analyses:
+- reference: PMID:31358864
+  reference_title: Heterozygous mutations in valosin-containing protein (VCP) and resistance to VCP inhibitors.
+  analysis_role: original
+  data_url: https://osf.io/uzdbw/
+  tool: Metascape
+  membership_note: The authors identified differentially expressed transcripts at FDR 0.001 and absolute fold
+    change of at least 1.5. Atlas membership here uses adjusted P < 0.05 and absolute log2 fold change of
+    at least 1.
+  summary: Figure 1A highlights ER stress among higher parental-cell transcripts.
+- reference: PMID:31358864
+  reference_title: Heterozygous mutations in valosin-containing protein (VCP) and resistance to VCP inhibitors.
+  analysis_role: original
+  data_url: https://osf.io/uzdbw/
+  tool: GSEA
+  annotation_source: Hallmark gene sets
+  membership_note: The authors analyzed the parental CB-5083 versus DMSO expression contrast. The two Atlas
+    lists here contain only transcripts passing the stated signed thresholds.
+  summary: Figure 2A reports positive enrichment of the unfolded protein response in treated parental cells.
