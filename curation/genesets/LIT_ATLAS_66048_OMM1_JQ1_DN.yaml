@@ -6,7 +6,7 @@ taxon:
   label: Homo sapiens
 direction: DN
 series: SERIES:ATLAS_66048_OMM1_JQ1
-series_role: lower RNA, including replication and chromosome-cohesion factors
+series_role: lower RNA for cell-cycle regulators, spindle factors and replication-initiation machinery
 n_genes: 523
 description: The signed comparison of JQ1 versus no treatment in OMM1 uveal melanoma cells identified 523
   genes with lower RNA abundance in the test group. The GO release has no response term specific to JQ1. The
@@ -28,6 +28,47 @@ contexts:
   context_type: chemical_perturbagen
   role_note: JQ1 versus no treatment.
 associations:
+- term:
+    id: GO:0000278
+    label: mitotic cell cycle
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: FOXM1 and CCNA2 are lower alongside the mitotic kinase AURKB, spindle motor KIF11, checkpoint
+    factor BUB1B and separase ESPL1. These transcripts span several parts of the mitotic cycle beyond replication
+    initiation and sister chromatid cohesion. The expression data alone do not locate cells in a specific
+    phase. Pinned human GOA annotates 53 of 516 mapped lower members to this term or a descendant (ARHGEF2,
+    AURKA, AURKB, BRCA1, BUB1B, CCNA2, CCNE2, CDC23, CDC25A, CDC25B, CDC25C, CDCA8, CENPA, CENPF, CEP55, DBF4,
+    DNA2, E2F3, E2F8, ECT2, ESPL1, FIRRM, FOXM1, GINS1, IQGAP2, KIF11, KIF14, KIF2C, KIFC1, LSM14A, MCM2,
+    MCM4, MCPH1, MELK, MYB, MYBL2, NABP2, NES, NUP62, PLK1, PSRC1, RACGAP1, RAD51, SKP2, SPC25, STAG1, STAG2,
+    TPX2, TUBB4A, TUBGCP3, UBE2C, WDHD1, WEE1).
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-66048/E-GEOD-66048_A-AFFY-37-analytics.tsv
+    reference_title: E-GEOD-66048 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The released g9_g7 rows include FOXM1 (probe 202580_x_at, log2 fold change -1.5, adjusted
+      P 7.8856e-06), CCNA2 (probe 213226_at, log2 fold change -1.4, adjusted P 5.9395e-06), AURKB (probe 209464_at,
+      log2 fold change -1.8, adjusted P 7.3784e-06), KIF11 (probe 204444_at, log2 fold change -1.5, adjusted
+      P 9.7625e-06), BUB1B (probe 203755_at, log2 fold change -1.3, adjusted P 1.3448e-05), ESPL1 (probe 204817_at,
+      log2 fold change -1.4, adjusted P 9.6895e-06).
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The carrier count uses human GOA propagated through the 2026-07-26 GO hierarchy.
+  - reference: PMID:26397223
+    reference_title: BRD4-targeted therapy induces Myc-independent cytotoxicity in Gnaq/11-mutatant uveal
+      melanoma cells.
+    evidence_source: IN_VITRO
+    supports: NEUTRAL
+    snippet: genes modulated by JQ1 involved in the regulation of cell cycle, apoptosis and DNA repair
+    explanation: The paper reports this expression theme across its uveal melanoma study. The individual Atlas
+      comparison establishes which OMM1 transcripts are lower.
 - term:
     id: GO:0006270
     label: DNA replication initiation
@@ -61,14 +102,6 @@ associations:
     explanation: For contrast g9_g7, the numerator is g7 (test, 3 assay identifiers) and the denominator is
       g9 (reference, 3). The Atlas comparison is 'BRD4 inhibitor JQ1' vs 'none' in 'OMM1'. The study design
       and sample metadata document the comparison (https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-66048/E-GEOD-66048.idf.txt).
-  - reference: PMID:26397223
-    reference_title: BRD4-targeted therapy induces Myc-independent cytotoxicity in Gnaq/11-mutatant uveal
-      melanoma cells.
-    evidence_source: IN_VITRO
-    supports: NEUTRAL
-    snippet: the bromodomain and extra-terminal (BET) inhibitor JQ1
-    explanation: Source study for this experiment. The Atlas assay groups and signed table establish membership
-      and direction in this arm.
 - term:
     id: GO:0007062
     label: sister chromatid cohesion
