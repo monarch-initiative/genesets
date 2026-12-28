@@ -6,13 +6,13 @@ taxon:
   label: Homo sapiens
 direction: UP
 n_genes: 1970
-description: 'Transcripts with higher RNA abundance in human OE19 oesophageal adenocarcinoma cells transfected with
-  PPARGC1A siRNA for 500 nM lapatinib versus DMSO for 24 hours after PPARGC1A siRNA. Both groups received the same
-  siRNA 24 hours before drug or vehicle exposure. Atlas lists three assays per condition. Samuel Ogden deposited the
-  study. EMBL-EBI Expression Atlas reanalyzed the RNA-seq data (E-MTAB-10317, g2_g1, DESeq2 version: 1.22.1, CC BY
-  4.0). Curator-defined membership uses the released gene-level adjusted P < 0.05 and log2 fold change ≥ +1. Ensembl
-  identifiers map to unique approved HGNC symbols. An exact approved gene name supplies the symbol only for an unmapped
-  identifier. Ambiguous or opposite-sign symbols are excluded and each symbol counts once. Source table: https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-10317/E-MTAB-10317-analytics.tsv#g2_g1'
+description: 'Transcripts with higher RNA abundance after 24 hours of 500 nM lapatinib versus DMSO in human OE19 oesophageal
+  adenocarcinoma cells. Both groups received PPARGC1A siRNA 24 hours before drug or vehicle exposure. The Atlas design
+  lists three assays per condition. Samuel Ogden deposited the study. EMBL-EBI Expression Atlas reanalyzed the RNA-seq
+  data (E-MTAB-10317, g2_g1, DESeq2 version: 1.22.1, CC BY 4.0). Curator-defined membership uses the released gene-level
+  adjusted P < 0.05 and log2 fold change ≥ +1. Ensembl identifiers map to unique approved HGNC symbols. An exact approved
+  gene name supplies the symbol only for an unmapped identifier. Ambiguous or opposite-sign symbols are excluded and
+  each symbol counts once. Source table: https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-10317/E-MTAB-10317-analytics.tsv#g2_g1'
 series: SERIES:ATLAS_10317_OE19_PPARGC1A_SIRNA_LAPATINIB_24H
 series_role: higher in lapatinib-treated cells, including xenobiotic metabolism transcripts
 contexts:
@@ -28,19 +28,44 @@ contexts:
   role_note: The test condition contains lapatinib and the reference contains DMSO.
 associations:
 - term:
+    id: GO:0006805
+    label: xenobiotic metabolic process
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: 21 of 1970 members carry this human GOA annotation (20 directly and 1 through more specific terms).
+    Examples include SULT2A1, GSTA2, FMO5, CYP1A1. Released log2 fold changes include SULT2A1 (+3.8), GSTA2 (+3.4).
+    The higher transcripts encode enzymes involved in conjugation or oxidation. These annotations do not establish
+    that lapatinib itself is their substrate.
+  insight: confirmatory
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-10317/E-MTAB-10317-configuration.xml
+    reference_title: E-MTAB-10317 Expression Atlas design XML
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    snippet: '''lapatinib; 500 nanomolar'' vs ''none'' in ''PPARGC1A siRNA'''
+    explanation: Atlas uses g1 as test and g2 as reference for g2_g1.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-10317/E-MTAB-10317-analytics.tsv
+    reference_title: E-MTAB-10317 signed differential expression
+    supports: NEUTRAL
+    evidence_source: COMPUTATIONAL
+    explanation: The released g2_g1 columns give the signed expression values for this association, including SULT2A1
+      (+3.8), GSTA2 (+3.4). GOA supplies the term annotations.
+- term:
     id: GO:0036274
     label: response to lapatinib
   aspect: biological_process
-  category: core_process
-  confidence: high
+  category: marker_driven_plausible
+  confidence: low
   seed_source: curator_added
   recovery_status: annotation_gap
-  curator_note: No member of this arm carries the exact term in the pinned human GOA, including annotations to its
-    descendants. The controlled exposure and signed RNA measurements establish the response. Examples include PPARGC1A,
-    SULT2A1, GSTA2. Released log2 fold changes include PPARGC1A (+1.8), SULT2A1 (+3.8). PPARGC1A RNA rises after drug
-    exposure on the common siRNA background. This comparison does not measure knockdown efficacy. The signed drug
-    response also includes enzymes annotated to xenobiotic metabolism.
-  insight: confirmatory
+  curator_note: No signed member in this arm carries this GO term or a descendant in the pinned human GOA. The perturbation
+    defines the treatment label. The following transcripts illustrate the measured expression response. Examples include
+    PPARGC1A, SULT2A1, GSTA2. Released log2 fold changes include PPARGC1A (+1.8), SULT2A1 (+3.8). PPARGC1A RNA rises
+    after drug exposure on the common siRNA background. This comparison does not measure knockdown efficacy. The signed
+    drug response also includes enzymes annotated to xenobiotic metabolism.
   evidence:
   - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-10317/E-MTAB-10317-configuration.xml
     reference_title: E-MTAB-10317 Expression Atlas design XML
@@ -75,29 +100,3 @@ associations:
     explanation: The released g2_g1 columns give the signed expression values for this association, including PPARGC1A
       (+1.8), SULT2A1 (+3.8). The named genes are signed members. The pinned human GOA has no annotated carrier for
       this term in this arm.
-- term:
-    id: GO:0006805
-    label: xenobiotic metabolic process
-  aspect: biological_process
-  category: supporting_process
-  confidence: medium
-  seed_source: curator_added
-  recovery_status: annotation_supported
-  curator_note: 21 of 1970 members carry this human GOA annotation (20 directly and 1 through more specific terms).
-    Examples include SULT2A1, GSTA2, FMO5, CYP1A1. Released log2 fold changes include SULT2A1 (+3.8), GSTA2 (+3.4).
-    The higher transcripts encode enzymes involved in conjugation or oxidation. These annotations do not establish
-    that lapatinib itself is their substrate.
-  insight: confirmatory
-  evidence:
-  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-10317/E-MTAB-10317-configuration.xml
-    reference_title: E-MTAB-10317 Expression Atlas design XML
-    supports: NEUTRAL
-    evidence_source: IN_VITRO
-    snippet: '''lapatinib; 500 nanomolar'' vs ''none'' in ''PPARGC1A siRNA'''
-    explanation: Atlas uses g1 as test and g2 as reference for g2_g1.
-  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-10317/E-MTAB-10317-analytics.tsv
-    reference_title: E-MTAB-10317 signed differential expression
-    supports: NEUTRAL
-    evidence_source: COMPUTATIONAL
-    explanation: The released g2_g1 columns give the signed expression values for this association, including SULT2A1
-      (+3.8), GSTA2 (+3.4). GOA supplies the term annotations.
