@@ -8,14 +8,16 @@ direction: DN
 n_genes: 20
 description: 'Transcripts with lower RNA abundance in HME-CC human mammary epithelial cells for ATM shRNA versus the
   released LacZ control. There are three arrays in each condition. This submission measures the transcriptome component
-  of a study that also generated a separate small-RNA dataset. NIEHS Microarray Core deposited the study. EMBL-EBI
-  Expression Atlas reanalyzed the microarray data (E-GEOD-36082, g1_g2, limma 3.28.21, probe-level Benjamini–Hochberg
-  adjusted P values, CC BY 4.0). Curator-defined membership uses the released probe-level adjusted P < 0.05 and log2
-  fold change ≤ −1. Ensembl identifiers map to unique approved HGNC symbols. An exact approved gene name supplies
-  the symbol only for an unmapped identifier. Ambiguous or opposite-sign symbols are excluded and each symbol counts
-  once. Source table: https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-36082/E-GEOD-36082_A-AGIL-28-analytics.tsv#g1_g2'
+  of a study that also generated a separate small-RNA dataset. Neither thresholded arm contains ATM, TP53 or CDKN1A.
+  The signed lists do not resolve a coordinated DNA-damage checkpoint or cell-cycle expression program. NIEHS Microarray
+  Core deposited the study. EMBL-EBI Expression Atlas reanalyzed the microarray data (E-GEOD-36082, g1_g2, limma 3.28.21,
+  probe-level Benjamini–Hochberg adjusted P values, CC BY 4.0). Curator-defined membership uses the released probe-level
+  adjusted P < 0.05 and log2 fold change ≤ −1. Ensembl identifiers map to unique approved HGNC symbols. An exact approved
+  gene name supplies the symbol only for an unmapped identifier. Ambiguous or opposite-sign symbols are excluded and
+  each symbol counts once. Source table: https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-36082/E-GEOD-36082_A-AGIL-28-analytics.tsv#g1_g2'
 series: SERIES:ATLAS_36082_HMEC_ATM_SHRNA
-series_role: lower in ATM shRNA-expressing cells, including peptidase inhibitor and matrix-associated transcripts
+series_role: lower in ATM shRNA-expressing cells, including the tissue factor pathway inhibitor transcripts TFPI and
+  TFPI2
 contexts:
 - context_type: cell_type
   term:
@@ -27,15 +29,15 @@ associations:
     id: GO:0030414
     label: peptidase inhibitor activity
   aspect: molecular_function
-  category: supporting_process
-  confidence: medium
+  category: marker_driven_plausible
+  confidence: low
   seed_source: curator_added
   recovery_status: annotation_supported
   curator_note: 3 of 20 members carry this human GOA annotation (2 directly and 1 through more specific terms). The
-    annotated members are TFPI2, TFPI, CD109. Released log2 fold changes include TFPI2 (−1.7), TFPI (−1.0). Both tissue
-    factor pathway inhibitor genes occur in the lower set. Their RNA levels support an inhibitor-related subset, without
-    measuring protease activity.
-  insight: confirmatory
+    annotated members are TFPI2, TFPI, CD109. Released log2 fold changes include TFPI2 (−1.7), TFPI (−1.0). TFPI2
+    and TFPI are directly annotated. CD109 has a descendant annotation. TFPI and CD109 lie at the inclusive fold-change
+    cutoff (−1.0). These transcripts mark a small inhibitor-related subset with no direct measurement of protease
+    activity.
   evidence:
   - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-36082/E-GEOD-36082-configuration.xml
     reference_title: E-GEOD-36082 Expression Atlas design XML
@@ -57,6 +59,12 @@ associations:
     snippet: MicroRNA changes were integrated with genome wide gene expression profiles
     explanation: The paper distinguishes gene expression profiling from small RNA sequencing. These sets describe
       the expression array only.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-36082/E-GEOD-36082_A-AGIL-28-analytics.tsv
+    reference_title: E-GEOD-36082 signed differential expression
+    supports: NEUTRAL
+    evidence_source: COMPUTATIONAL
+    explanation: The released g1_g2 columns give the signed expression values for this association, including TFPI2
+      (-1.7), TFPI (-1.0). GOA supplies the term annotations.
 - term:
     id: GO:0031012
     label: extracellular matrix
@@ -68,3 +76,10 @@ associations:
   curator_note: 3 of 20 members carry a direct human GOA annotation to this term. The annotated members are DCN, TFPI2,
     S100A9. Released log2 fold changes include DCN (−2.1), TFPI2 (−1.7). Decorin is a matrix proteoglycan. The other
     two annotated members have different functions, so the matrix assignment is limited.
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-36082/E-GEOD-36082_A-AGIL-28-analytics.tsv
+    reference_title: E-GEOD-36082 signed differential expression
+    supports: NEUTRAL
+    evidence_source: COMPUTATIONAL
+    explanation: The released g1_g2 columns give the signed expression values for this association, including DCN
+      (-2.1), TFPI2 (-1.7). GOA supplies the term annotations.
