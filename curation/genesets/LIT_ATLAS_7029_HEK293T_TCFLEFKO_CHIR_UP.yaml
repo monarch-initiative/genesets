@@ -14,7 +14,7 @@ description: 'Transcripts with higher RNA abundance in human HEK293T cells carry
   gene name supplies the symbol only for an unmapped identifier. Ambiguous or opposite-sign symbols are excluded and
   each symbol counts once. Source table: https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-7029/E-MTAB-7029-analytics.tsv#g4_g1'
 series: SERIES:ATLAS_7029_HEK293T_TCFLEFKO_CHIR
-series_role: higher in inhibitor-treated knockout cells, including glutathione- and stress-associated transcripts
+series_role: higher in CHIR 99021-treated knockout cells, including glutathione- and stress-associated transcripts
 contexts:
 - context_type: cell_line
   term:
@@ -27,6 +27,47 @@ contexts:
     label: CHIR 99021
   role_note: The compound is the treatment in the test group.
 associations:
+- term:
+    id: GO:0033554
+    label: cellular response to stress
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: 3 of 8 members carry human GOA annotations to more specific terms. The annotated members are HMOX1,
+    CHAC1, GADD45A. Released log2 fold changes include HMOX1 (+2.6), CHAC1 (+1.1). GADD45A also rises by +1.1 log2
+    units. These three transcripts rise after drug exposure in cells lacking all four transcription factors. The contrast
+    cannot distinguish direct drug targets, downstream stress signaling, or an off-target effect.
+  insight: confirmatory
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-7029/E-MTAB-7029-configuration.xml
+    reference_title: E-MTAB-7029 Expression Atlas design XML
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    snippet: '''CHIR 99021; 10 micromolar'' vs ''none'' in ''Tcf/Lef knockout of all four isoforms'''
+    explanation: The Atlas design assigns treated and untreated cells from the same quadruple-knockout background.
+      This comparison measures a drug response in the absence of functional TCF/LEF factors. It cannot establish that
+      an individual gene is a direct TCF/LEF-independent target.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-7029/E-MTAB-7029.idf.txt
+    reference_title: E-MTAB-7029 Expression Atlas investigator record
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    snippet: HEK 293T cell clones simultaneously carrying loss-of-function alleles of all four TCF/LEF genes
+    explanation: The investigator identifies the quadruple-knockout background. The design identifies the treated
+      and untreated assay groups.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-7029/E-MTAB-7029-analysis-methods.tsv
+    reference_title: E-MTAB-7029 Expression Atlas analysis methods
+    supports: NEUTRAL
+    evidence_source: COMPUTATIONAL
+    snippet: 'DESeq2 version: 1.10.1'
+    explanation: Atlas identifies the differential-expression software used for the released gene-level statistics.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-7029/E-MTAB-7029-analytics.tsv
+    reference_title: E-MTAB-7029 signed differential expression
+    supports: NEUTRAL
+    evidence_source: COMPUTATIONAL
+    explanation: The released g4_g1 columns give the signed expression values for this association, including HMOX1
+      (+2.6), CHAC1 (+1.1). GOA supplies the term annotations.
 - term:
     id: GO:0006749
     label: glutathione metabolic process
@@ -44,20 +85,9 @@ associations:
     supports: NEUTRAL
     evidence_source: IN_VITRO
     snippet: '''CHIR 99021; 10 micromolar'' vs ''none'' in ''Tcf/Lef knockout of all four isoforms'''
-    explanation: The Atlas design assigns the test and reference assays for g4_g1.
-  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-7029/E-MTAB-7029.idf.txt
-    reference_title: E-MTAB-7029 Expression Atlas investigator record
-    supports: NEUTRAL
-    evidence_source: IN_VITRO
-    snippet: HEK 293T cell clones simultaneously carrying loss-of-function alleles of all four TCF/LEF genes
-    explanation: The investigator identifies the quadruple-knockout background. The design identifies the treated
-      and untreated assay groups.
-  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-7029/E-MTAB-7029-analysis-methods.tsv
-    reference_title: E-MTAB-7029 Expression Atlas analysis methods
-    supports: NEUTRAL
-    evidence_source: COMPUTATIONAL
-    snippet: 'DESeq2 version: 1.10.1'
-    explanation: Atlas identifies the differential-expression software used for the released gene-level statistics.
+    explanation: The Atlas design assigns treated and untreated cells from the same quadruple-knockout background.
+      This comparison measures a drug response in the absence of functional TCF/LEF factors. It cannot establish that
+      an individual gene is a direct TCF/LEF-independent target.
   - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-7029/E-MTAB-7029-analytics.tsv
     reference_title: E-MTAB-7029 signed differential expression
     supports: NEUTRAL
@@ -82,7 +112,9 @@ associations:
     supports: NEUTRAL
     evidence_source: IN_VITRO
     snippet: '''CHIR 99021; 10 micromolar'' vs ''none'' in ''Tcf/Lef knockout of all four isoforms'''
-    explanation: The Atlas design assigns the test and reference assays for g4_g1.
+    explanation: The Atlas design assigns treated and untreated cells from the same quadruple-knockout background.
+      This comparison measures a drug response in the absence of functional TCF/LEF factors. It cannot establish that
+      an individual gene is a direct TCF/LEF-independent target.
   - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-7029/E-MTAB-7029-analytics.tsv
     reference_title: E-MTAB-7029 signed differential expression
     supports: NEUTRAL
