@@ -7,18 +7,22 @@ taxon:
 direction: UP
 n_genes: 127
 series: SERIES:ATLAS_45757_BXPC3_CI1040_24H
-series_role: A subset of the higher transcripts encodes extracellular matrix proteins.
+series_role: Higher transcripts include inflammatory chemokines and a smaller group of type I interferon-response
+  genes.
 description: The study profiled BxPC-3 pancreatic carcinoma cells after 24 hours of exposure to the MEK
-  inhibitor CI-1040 or vehicle. Atlas contrast g5_g4 compares test group g4 (BxPC-3; CI-1040; 2 millimolar,
-  3 assays) with reference group g5 (BxPC-3; vehicle; , 3 assays). Expression Atlas released signed log2
-  fold changes and adjusted p-values from limma (published Benjamini–Hochberg adjusted p-values). Membership
-  uses adjusted p < 0.05 and reported log2 fold change ≥1 for UP or ≤−1 for DN. Ensembl IDs map to unique
-  approved HGNC symbols, falling back to the exact approved gene name only for an unmapped ID. Ambiguous
-  and unresolved identifiers are excluded, duplicates within an arm count once, and symbols passing both
-  signs are removed. The UP arm contains 127 unique approved genes. Dataset submitted by Gysin and colleagues,
-  E-GEOD-45757. Reanalysis by EMBL-EBI Expression Atlas (CC BY 4.0). Signed table https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-45757/E-GEOD-45757_A-AFFY-37-analytics.tsv.
+  inhibitor CI-1040 or vehicle. Atlas contrast g5_g4 compares test group g4 (BxPC-3; CI-1040, 3 assays)
+  with reference group g5 (BxPC-3; vehicle, 3 assays). Expression Atlas released signed log2 fold changes
+  and adjusted p-values from limma (published Benjamini–Hochberg adjusted p-values). Membership uses adjusted
+  p < 0.05 and reported log2 fold change ≥1 for UP or ≤−1 for DN. Ensembl IDs map to unique approved HGNC
+  symbols, falling back to the exact approved gene name only for an unmapped ID. Ambiguous and unresolved
+  identifiers are excluded, duplicates within an arm count once, and symbols passing both signs are removed.
+  The UP arm contains 127 unique approved genes. Dataset submitted by Gysin and colleagues, E-GEOD-45757.
+  Reanalysis by EMBL-EBI Expression Atlas (CC BY 4.0). Signed table https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-45757/E-GEOD-45757_A-AFFY-37-analytics.tsv.
   Protocol https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-45757/E-GEOD-45757.idf.txt.
   Configuration https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-45757/E-GEOD-45757-configuration.xml.
+  The paper’s RNA isolation methods specify 2 µmol/L CI-1040 and DMSO for the microarrays. The Atlas configuration
+  and deposited protocol give 2 millimolar. Group identity and signed membership agree across the design
+  and table. Published methods https://aacrjournals.org/mcr/article/10/12/1607/89102/Analysis-of-mRNA-Profiles-after-MEK1-2-Inhibition.
 contexts:
 - term:
     id: MONDO:0005192
@@ -47,3 +51,42 @@ associations:
       1.1, adjusted p 5.91e-05) and FN1 (ENSG00000115414, log2 fold change 1.2, adjusted p 1.77e-06).
       Signed table https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-45757/E-GEOD-45757_A-AFFY-37-analytics.tsv.
       The carrier count uses propagated human GOA with GO releases/2026-07-26.
+- term:
+    id: GO:0006954
+    label: inflammatory response
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: Sixteen of 127 UP members carry the propagated inflammatory response annotation. CCL5,
+    CCL20, CXCL1, CXCL2, CXCL5, CXCL8 and CXCL10 constitute a distinct group of chemokine transcripts.
+  insight: confirmatory
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-45757/E-GEOD-45757_A-AFFY-37-analytics.tsv
+    reference_title: E-GEOD-45757 Atlas differential expression table
+    supports: NEUTRAL
+    evidence_source: COMPUTATIONAL
+    explanation: The g5_g4 table reports CXCL1 (ENSG00000163739, log2 fold change 1.9, adjusted p 1.69e-06)
+      and CCL20 (ENSG00000115009, log2 fold change 2.8, adjusted p 1.6e-07). Counts use human GOA propagated
+      with GO releases/2026-07-26.
+- term:
+    id: GO:0034340
+    label: response to type I interferon
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: Five of 127 higher transcripts carry the type I interferon response annotation. They are
+    IFI27, IFIT1, OAS1, OAS2 and OAS3. The experiment compared drug and vehicle, and the annotation describes
+    the observed transcriptional response.
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-45757/E-GEOD-45757_A-AFFY-37-analytics.tsv
+    reference_title: E-GEOD-45757 Atlas differential expression table
+    supports: NEUTRAL
+    evidence_source: COMPUTATIONAL
+    explanation: The g5_g4 table reports IFIT1 (ENSG00000185745, log2 fold change 1.1, adjusted p 1.13e-05)
+      and OAS1 (ENSG00000089127, log2 fold change 1.3, adjusted p 1.82e-05). Counts use human GOA propagated
+      with GO releases/2026-07-26.
+  insight: confirmatory
