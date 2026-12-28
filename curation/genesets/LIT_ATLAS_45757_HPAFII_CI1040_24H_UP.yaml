@@ -27,6 +27,11 @@ contexts:
     label: exocrine pancreatic carcinoma
   context_type: disease
   role_note: HPAF-II pancreatic adenocarcinoma cells.
+- term:
+    id: CHEBI:91353
+    label: 2-(2-chloro-4-iodoanilino)-N-(cyclopropylmethoxy)-3,4-difluorobenzamide
+  context_type: chemical_perturbagen
+  role_note: CI-1040 exposure for 24 hours compared with vehicle in HPAF-II cells.
 associations:
 - term:
     id: GO:0006954
@@ -36,9 +41,10 @@ associations:
   confidence: medium
   seed_source: curator_added
   recovery_status: annotation_supported
-  curator_note: 8 of 65 arm members carry the propagated human GO annotation, including CASP1, CASP5,
-    CXCL11, CXCL5, GSDMB. Two chemokines and inflammatory caspases rise in the treated carcinoma cells.
-    This monoculture comparison measures an expression response.
+  curator_note: Eight of 65 higher transcripts carry the propagated inflammatory response annotation.
+    Examples include the caspases CASP1 and CASP5, the chemokines CXCL11 and CXCL5, and the gasdermin
+    GSDMB. The gasdermin is counted through its annotation to pyroptotic inflammatory response. The tumor-cell
+    monoculture assay measured RNA abundance.
   insight: confirmatory
   evidence:
   - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-45757/E-GEOD-45757_A-AFFY-37-analytics.tsv
@@ -56,3 +62,23 @@ associations:
     evidence_source: IN_VITRO
     explanation: The study provides the biological context for this comparison. Direction and carrier
       membership come from the signed Atlas table and the GO annotations cited above.
+- term:
+    id: GO:0007586
+    label: digestion
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: 'Four of 65 higher transcripts carry the digestion annotation: CD36, MUC13, PBLD and SI.
+    These include a mucin and the brush-border enzyme sucrase-isomaltase. This subset records digestive
+    epithelial gene expression in the pancreatic carcinoma cells.'
+  insight: confirmatory
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-45757/E-GEOD-45757_A-AFFY-37-analytics.tsv
+    reference_title: E-GEOD-45757 signed differential expression table, contrast g13_g12
+    supports: NEUTRAL
+    evidence_source: COMPUTATIONAL
+    explanation: The g13_g12 table reports MUC13 (ENSG00000173702, log2 fold change 1, adjusted p 9.87e-07)
+      and SI (ENSG00000090402, log2 fold change 2.4, adjusted p 7.46e-07). Counts use human GOA propagated
+      with GO releases/2026-07-26.
