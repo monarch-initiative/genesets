@@ -32,7 +32,9 @@ contexts:
     id: PR:P04637
     label: cellular tumor antigen p53 (human)
   context_type: genetic_perturbation
-  role_note: 650 nM MLN4924 versus 0.065% DMSO for 26 hours, both after TP53 siRNA.
+  role_note: The study description identifies “after siRNA knock down of p53, CDT1 or BRCA1”. In g11 and g13
+    all six assays record p53 as the RNA interference target. Both groups received p53-directed siRNA, and
+    the contrast measures the difference between drug and vehicle.
 associations:
 - term:
     id: GO:0017147
@@ -44,9 +46,10 @@ associations:
   seed_source: curator_added
   recovery_status: annotation_supported
   insight: confirmatory
-  curator_note: Lower RNA includes two Wnt receptors and an extracellular Wnt modulator. The sign of the RNA
-    change does not determine pathway activity. Pinned human GOA annotates 4 of 623 mapped members to this
-    term or a descendant (FZD8, RECK, ROR1, SFRP1).
+  curator_note: The lower transcripts encode the Wnt-binding receptors FZD8 and ROR1, the extracellular modulator
+    SFRP1, and RECK, the fourth annotated Wnt-binding protein. The sign of the RNA change does not determine
+    pathway activity. Pinned human GOA annotates 4 of 623 mapped members to this term or a descendant (FZD8,
+    RECK, ROR1, SFRP1).
   evidence:
   - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-39091/E-GEOD-39091_A-AFFY-44-analytics.tsv
     reference_title: E-GEOD-39091 signed differential expression
@@ -66,7 +69,26 @@ associations:
     supports: NEUTRAL
     explanation: For contrast g13_g11, the numerator is g11 (test, 3 assay identifiers) and the denominator
       is g13 (reference, 3). The Atlas comparison is 'MLN4924; 650 nanomolar' vs 'DMSO; 0.065 percent' in
-      'p53'. The study design and sample metadata document the comparison (https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-39091/E-GEOD-39091.idf.txt).
+      'p53'.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-39091/E-GEOD-39091.idf.txt
+    reference_title: E-GEOD-39091 study metadata
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The Experiment Description names p53 among the siRNA targets.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-39091/E-GEOD-39091.condensed-sdrf.tsv
+    reference_title: E-GEOD-39091 sample factors
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The RNA interference factor is p53 for GSM956063 through GSM956068, the three reference and
+      three drug assays in this contrast.
+  - reference: PMID:23100467
+    reference_title: Novel DNA damage checkpoints mediating cell death induced by the NEDD8-activating enzyme
+      inhibitor MLN4924.
+    evidence_source: IN_VITRO
+    supports: NEUTRAL
+    snippet: identify genes and pathways that affect the lethality of MLN4924 in melanoma cells
+    explanation: The study concerns drug sensitivity in melanoma. The Atlas metadata supply the siRNA assignment
+      and the signed expression contrast.
 - term:
     id: GO:0050840
     label: extracellular matrix binding
