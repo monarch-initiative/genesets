@@ -7,8 +7,8 @@ taxon:
 direction: UP
 n_genes: 95
 series: SERIES:ATLAS_45757_L36SL_CI1040_24H
-series_role: Higher expression includes antioxidant and heat-shock transcripts as well as four matrix
-  constituents.
+series_role: Higher expression includes small groups of matrix, heat-shock, interferon-response and epithelial
+  keratin transcripts.
 description: L3.6sl pancreatic cancer cells were exposed for 24 hours to the MEK1/2 inhibitor CI-1040
   or the DMSO vehicle. Published microarray methods specify 2 µmol/L CI-1040 and DMSO. The deposited protocol
   and configuration give 2 mM. Methods https://aacrjournals.org/mcr/article/10/12/1607/89102/Analysis-of-mRNA-Profiles-after-MEK1-2-Inhibition.
@@ -59,12 +59,12 @@ associations:
     label: response to oxidative stress
   aspect: biological_process
   category: supporting_process
-  confidence: medium
+  confidence: low
   seed_source: curator_added
   recovery_status: annotation_supported
-  curator_note: '5 of 95 arm members carry the propagated human GO annotation: GPX2, SELENOP, HSPA1A,
-    HSPA1B, SNCA. GPX2 and SELENOP accompany two heat-shock transcripts and SNCA in the higher-expression
-    arm.'
+  curator_note: 'Five of 95 higher-expression genes carry this annotation: GPX2, HSPA1A, HSPA1B, SELENOP
+    and SNCA. Two are closely related heat-shock genes, limiting the independent support for an oxidative-stress
+    response.'
   insight: confirmatory
   evidence:
   - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-45757/E-GEOD-45757_A-AFFY-37-analytics.tsv
@@ -105,3 +105,40 @@ associations:
     evidence_source: IN_VITRO
     explanation: Gysin and colleagues describe transcript profiling of pancreatic cancer cell cultures
       exposed to CI-1040 or DMSO. The Atlas table supplies the signed comparison for this cell line.
+- term:
+    id: GO:0034340
+    label: response to type I interferon
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: IFI27 and IFIT1 are the two annotated members among 95 higher-expression genes. Their
+    expression supports a limited interferon-response signal in the treated culture.
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-45757/E-GEOD-45757_A-AFFY-37-analytics.tsv
+    reference_title: E-GEOD-45757 signed differential expression table, contrast g21_g20
+    supports: NEUTRAL
+    evidence_source: COMPUTATIONAL
+    explanation: 'The g21_g20 table gives the following signed rows for all annotated members: IFI27 (ENSG00000165949,
+      log2 fold change 1.3, adjusted p 1.27e-06), IFIT1 (ENSG00000185745, log2 fold change 1.6, adjusted
+      p 2.12e-07). Counts use human GOA propagated with GO release 2026-07-26.'
+- term:
+    id: GO:0045095
+    label: keratin filament
+  aspect: cellular_component
+  category: marker_driven_plausible
+  confidence: low
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: KRT13, KRT15 and KRT19 are the three keratin filament genes among 95 higher-expression
+    members. Their transcripts mark a small epithelial component of the response.
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-45757/E-GEOD-45757_A-AFFY-37-analytics.tsv
+    reference_title: E-GEOD-45757 signed differential expression table, contrast g21_g20
+    supports: NEUTRAL
+    evidence_source: COMPUTATIONAL
+    explanation: 'The g21_g20 table gives the following signed rows for all annotated members: KRT13 (ENSG00000171401,
+      log2 fold change 4.2, adjusted p 1.05e-08), KRT15 (ENSG00000171346, log2 fold change 3, adjusted
+      p 1.05e-08), KRT19 (ENSG00000171345, log2 fold change 1.1, adjusted p 1.92e-06). Counts use human
+      GOA propagated with GO release 2026-07-26.'
