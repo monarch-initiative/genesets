@@ -7,15 +7,16 @@ taxon:
 direction: UP
 n_genes: 77
 series: SERIES:ATLAS_9273_A375M2_BIRB796
-series_role: Higher selected matrix structural transcripts
+series_role: higher matrix structural transcripts and a pigmentation marker
 description: A375M2 melanoma cells grown in three-dimensional collagen received 10 micromolar BIRB796
-  or DMSO vehicle for 48 hours. Atlas contrast g3_g1 has 4 test and 4 reference assay identifiers. Expression
-  Atlas released signed log2 fold changes and adjusted p-values from DESeq2 version 1.10.1. Membership
-  uses adjusted p < 0.05 and reported log2 fold change ≥1 for UP or ≤−1 for DN. Ensembl IDs map to unique
-  approved HGNC symbols, falling back to the exact approved gene name only for an unmapped ID. Ambiguous
-  and unresolved identifiers are excluded, duplicates within an arm count once, and symbols passing both
-  signs are removed. The UP arm contains 77 unique approved genes. Brábek and colleagues, E-MTAB-9273.
-  Reanalysis by EMBL-EBI Expression Atlas (CC BY 4.0). Signed table https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-9273/E-MTAB-9273-analytics.tsv.
+  or DMSO vehicle for 48 hours. In Atlas contrast g3_g1, g1 comprises four BIRB796 assays and g3 comprises
+  four DMSO controls. Expression Atlas released signed log2 fold changes and adjusted p-values from DESeq2
+  version 1.10.1. Membership uses adjusted p < 0.05 and reported log2 fold change ≥1 for UP or ≤−1 for
+  DN. Ensembl IDs map to unique approved HGNC symbols, falling back to the exact approved gene name only
+  for an unmapped ID. Ambiguous and unresolved identifiers are excluded, duplicates within an arm count
+  once, and symbols passing both signs are removed. The UP arm contains 77 unique approved genes. Čermák
+  and colleagues deposited this experiment as E-MTAB-9273 (PMID 33802847). Reanalysis by EMBL-EBI Expression
+  Atlas (CC BY 4.0). Signed table https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-9273/E-MTAB-9273-analytics.tsv.
   Protocol https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-9273/E-MTAB-9273.idf.txt.
 contexts:
 - term:
@@ -29,13 +30,12 @@ associations:
     label: extracellular matrix structural constituent
   aspect: molecular_function
   category: supporting_process
-  confidence: medium
-  specificity: broadly_expressed
+  confidence: low
   seed_source: curator_added
   recovery_status: annotation_supported
-  curator_note: '4 of 77 arm members carry the propagated human GO annotation: ACAN, LUM, MATN2, PRELP.
-    The four higher structural constituents include proteoglycans and a matrilin. Other matrix constituents
-    occur in the lower arm, indicating changes in composition.'
+  curator_note: ACAN, LUM, MATN2 and PRELP are the four annotated matrix structural constituents among
+    77 higher transcripts. Six structural constituents occur among the 164 lower transcripts and are described
+    in the paired DN record. The two arms contain different matrix components.
   insight: confirmatory
   evidence:
   - reference: PMID:41370097
@@ -45,3 +45,37 @@ associations:
     evidence_source: COMPUTATIONAL
     explanation: E-MTAB-9273 provides the cell and perturbation design. The signed Atlas table establishes
       the transcript direction. Counts use propagated human GOA annotations from GO releases/2026-07-26.
+  - reference: PMID:33802847
+    reference_title: RNA-seq Characterization of Melanoma Phenotype Switch in 3D Collagen after p38 MAPK
+      Inhibitor Treatment.
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    explanation: The authors identify E-MTAB-9273 as the source of the A375M2 inhibitor and vehicle RNA-seq
+      data. Expression Atlas supplies the signed membership used here.
+- term:
+    id: GO:0042438
+    label: melanin biosynthetic process
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: DCT is the only annotated carrier among the 77 higher transcripts. One of the 164 lower
+    transcripts also carries the term. Higher DCT RNA provides a single pigmentation marker. Melanin production
+    was not measured by the RNA-seq contrast.
+  evidence:
+  - reference: PMID:41370097
+    reference_title: 'Expression Atlas in 2026: enabling FAIR and open expression data through community
+      collaboration and integration.'
+    supports: NEUTRAL
+    evidence_source: COMPUTATIONAL
+    explanation: E-MTAB-9273 provides the cell and perturbation design. The signed Atlas table establishes
+      the transcript direction. Counts use propagated human GOA annotations from GO releases/2026-07-26.
+  - reference: PMID:33802847
+    reference_title: RNA-seq Characterization of Melanoma Phenotype Switch in 3D Collagen after p38 MAPK
+      Inhibitor Treatment.
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    explanation: Table 2 reports higher DCT RNA in BIRB796-treated cells. The BIRB796 estimate is the
+      second numeric column. This supports the direction of the marker transcript.
+    snippet: DCT | 3.38 ± 0.09 | 1.37 ± 0.09
