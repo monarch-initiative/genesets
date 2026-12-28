@@ -6,7 +6,7 @@ taxon:
   label: Homo sapiens
 direction: DN
 series: SERIES:ATLAS_7791_COLO320DM_ARID1A_KO
-series_role: lower RNA, including ARID1A and cell-adhesion transcripts
+series_role: lower RNA for Wnt inhibitors, adhesion molecules and the targeted ARID1A transcript
 n_genes: 51
 description: The signed comparison of ARID1A knockout versus wild type under scrambled siRNA in COLO320DM
   colorectal cancer cells identified 51 genes with lower RNA abundance in the test group. The Atlas genotype
@@ -37,9 +37,8 @@ associations:
   specificity: broadly_expressed
   seed_source: curator_added
   recovery_status: annotation_supported
-  curator_note: The transcript corresponding to the deleted BAF subunit is the only lower chromatin-remodeling
-    carrier. The expression profile gives no direct measurement of remodeling activity. Pinned human GOA annotates
-    1 of 50 mapped members to this term or a descendant (ARID1A).
+  curator_note: ARID1A is the only lower member annotated to chromatin remodeling. Its lower RNA is a readout
+    of the targeted subunit. This single carrier supplies no independent evidence of downstream remodeling.
   evidence:
   - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-7791/E-MTAB-7791-analytics.tsv
     reference_title: E-MTAB-7791 signed differential expression
@@ -94,6 +93,33 @@ associations:
     evidence_source: COMPUTATIONAL
     supports: NEUTRAL
     explanation: Carrier membership for GO:0098609 uses human GOA propagated through the 2026-07-26 GO hierarchy.
+- term:
+    id: GO:0030178
+    label: negative regulation of Wnt signaling pathway
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: 'Four of the 50 GOA-mapped lower genes carry this term or a descendant in pinned human GOA:
+    APCDD1, NKD1, NKD2 and NOTUM. Their lower transcripts identify several negative regulators in the knockout
+    response. The RNA comparison leaves net Wnt pathway activity unresolved.'
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-7791/E-MTAB-7791-analytics.tsv
+    reference_title: E-MTAB-7791 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The released g5_g4 table includes APCDD1 (ENSG00000154856, log2 fold change -1.1, adjusted
+      P 1.4206e-41), NKD1 (ENSG00000140807, log2 fold change -1.5, adjusted P 4.3128e-47), NKD2 (ENSG00000145506,
+      log2 fold change -1.1, adjusted P 1.8425e-13), NOTUM (ENSG00000185269, log2 fold change -2.3, adjusted
+      P 5.86e-66).
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The count uses annotations propagated through the 2026-07-26 GO hierarchy for this arm.
 published_analyses:
 - reference: PMID:31217031
   reference_title: ARID1A facilitates KRAS signaling-regulated enhancer activity in an AP1-dependent manner
