@@ -15,7 +15,7 @@ description: 'Transcripts with lower RNA abundance in MDA-MB-231 triple-negative
   name supplies the symbol only for an unmapped identifier. Ambiguous or opposite-sign symbols are excluded and each
   symbol counts once. Source table: https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-21832/E-GEOD-21832_A-AFFY-44-analytics.tsv#g1_g2'
 series: SERIES:ATLAS_21832_MDA231_MIR34A_DMIMIC
-series_role: lower in miR-34a mimic-treated cells, including replication and cell-cycle transcripts
+series_role: lower in miR-34a mimic-treated cells (ten transcripts, including TK1, GINS3, CCNE2 and LEF1)
 contexts:
 - context_type: cell_line
   term:
@@ -28,12 +28,13 @@ associations:
     label: DNA replication
   aspect: biological_process
   category: supporting_process
-  confidence: medium
+  confidence: low
   seed_source: curator_added
   recovery_status: annotation_supported
   curator_note: 2 of 10 members carry this human GOA annotation (1 directly and 1 through more specific terms). The
-    annotated members are TK1, GINS3. Released log2 fold changes include TK1 (−1.0), GINS3 (−1.0). Thymidine kinase
-    and a GINS replication complex subunit form a small replication-associated subset of the ten lower transcripts.
+    annotated members are TK1, GINS3. Released log2 fold changes include TK1 (−1), GINS3 (−1). Thymidine kinase and
+    a GINS complex subunit form a small replication-associated subset. The signed table prints both fold changes as
+    −1, exactly at the inclusive cutoff.
   insight: confirmatory
   evidence:
   - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-21832/E-GEOD-21832-configuration.xml
@@ -62,18 +63,20 @@ associations:
     supports: NEUTRAL
     evidence_source: COMPUTATIONAL
     explanation: The released g1_g2 columns give the signed expression values for this association, including TK1
-      (−1.0), GINS3 (−1.0). GOA supplies the term annotations.
+      (−1), GINS3 (−1). GOA supplies the term annotations.
 - term:
     id: GO:0051726
     label: regulation of cell cycle
   aspect: biological_process
   category: supporting_process
-  confidence: medium
+  confidence: low
   seed_source: curator_added
   recovery_status: annotation_supported
   curator_note: 2 of 10 members carry human GOA annotations to more specific terms. The annotated members are LEF1,
-    CCNE2. Released log2 fold changes include LEF1 (−1.0), CCNE2 (−1.0). The lower arm includes CCNE2 and LEF1. A
-    change in cell-cycle phase distribution cannot be inferred from these transcripts alone.
+    CCNE2. Released log2 fold changes include LEF1 (−1), CCNE2 (−1). CCNE2 is a cyclin annotated to positive regulation
+    of the mitotic transition from the first gap phase into DNA synthesis (GO:1900087). LEF1 is a transcription factor
+    annotated to positive regulation of cell cycle process (GO:0090068). The two signed RNAs do not determine the
+    cell-cycle distribution.
   insight: confirmatory
   evidence:
   - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-21832/E-GEOD-21832-configuration.xml
@@ -87,4 +90,4 @@ associations:
     supports: NEUTRAL
     evidence_source: COMPUTATIONAL
     explanation: The released g1_g2 columns give the signed expression values for this association, including LEF1
-      (−1.0), CCNE2 (−1.0). GOA supplies the term annotations.
+      (−1), CCNE2 (−1). GOA supplies the term annotations.
