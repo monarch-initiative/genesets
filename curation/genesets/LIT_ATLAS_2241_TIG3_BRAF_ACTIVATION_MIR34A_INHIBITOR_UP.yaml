@@ -13,11 +13,11 @@ description: In TIG3 TERT/deltaB-RAF:ER fibroblasts, 800 genes had higher RNA ab
   The deposited protocol describes ethanol vehicle and three days of inducer exposure in the treated group.
   The ligand activates the engineered BRAF fusion. GO has no specific 4-hydroxytamoxifen response term in
   this release, and estrogen signaling would misstate the experimental design. Membership comes from E-MEXP-2241_A-AFFY-44-analytics.tsv,
-  contrast g3_g1, deposited by Vikesaa and colleagues and reanalyzed by EMBL-EBI Expression Atlas (CC BY 4.0).
-  Atlas used limma 3.28.21 at the probe level. Rows with adjusted P < 0.05 and log2 fold change ≥ +1 were
-  mapped to unique approved HGNC symbols using Ensembl gene IDs and exact approved gene names for unmapped
-  IDs. Unresolved or ambiguous rows were discarded. Each symbol is counted once, and symbols passing both
-  signs were excluded.
+  contrast g3_g1, from the experiment of Christoffersen and colleagues. The deposit lists Jonas Vikesaa as
+  submitter. EMBL-EBI Expression Atlas reanalyzed the data (CC BY 4.0). Atlas used limma 3.28.21 at the probe
+  level. Rows with adjusted P < 0.05 and log2 fold change ≥ +1 were mapped to unique approved HGNC symbols
+  using Ensembl gene IDs and exact approved gene names for unmapped IDs. Unresolved or ambiguous rows were
+  discarded. Each symbol is counted once, and symbols passing both signs were excluded.
 contexts:
 - term:
     id: CL:0000057
@@ -66,13 +66,14 @@ associations:
     explanation: For contrast g3_g1, the numerator is g1 (test, 3 assay identifiers) and the denominator is
       g3 (reference, 3). The Atlas comparison is '4-hydroxytamoxifen' vs 'none' in 'miR-34a LNA inhibitor'.
       The study design and sample metadata document the comparison (https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MEXP-2241/E-MEXP-2241.idf.txt).
-  - reference: PMID:20508147
-    reference_title: Signatures of RNA binding proteins globally coupled to effective microRNA target sites.
+  - reference: PMID:19696787
+    reference_title: p53-independent upregulation of miR-34a during oncogene-induced senescence represses
+      MYC.
     supports: NEUTRAL
     evidence_source: IN_VITRO
-    explanation: The IDF lists this study of small-RNA perturbations. The TIG3 induction and inhibitor assignments
-      come from the deposited protocol.
-    snippet: Across a panel of published experiments
+    explanation: Christoffersen and colleagues studied B-RAF activation in human TIG3 fibroblasts. The deposited
+      assay groups and signed Atlas table specify the miR-34a-inhibitor contrast used here.
+    snippet: primary human TIG3 fibroblasts after constitutive activation of B-RAF
 - term:
     id: GO:0090398
     label: cellular senescence
@@ -82,17 +83,19 @@ associations:
   specificity: broadly_expressed
   seed_source: curator_added
   recovery_status: annotation_supported
-  curator_note: The study design addresses oncogene-induced senescence. Increased CDKN2B and several senescence-associated
-    transcripts support that interpretation at marker level. A single expression comparison does not demonstrate
-    durable arrest. Pinned human GOA annotates 5 of 760 mapped members to this term or a descendant (BMAL1,
-    CDKN2B, MAP2K1, STING1, TBX3).
+  curator_note: Increased CDKN2B RNA supports an arrest-associated interpretation. IL1A, IL1B, IL6 and MMP3
+    also rise, consistent with a senescence-associated secretory phenotype. These four genes supply expression
+    context outside the GOA carrier list. The array alone cannot establish a stable arrest or secretion. Pinned
+    human GOA annotates five of 760 mapped members to cellular senescence or a descendant (BMAL1, CDKN2B,
+    MAP2K1, STING1, TBX3).
   evidence:
   - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MEXP-2241/E-MEXP-2241_A-AFFY-44-analytics.tsv
     reference_title: E-MEXP-2241 signed differential expression
     evidence_source: COMPUTATIONAL
     supports: NEUTRAL
-    explanation: The released g3_g1 rows include CDKN2B (probe 236313_at, log2 fold change +3.7, adjusted
-      P 4.7156e-10), MAP2K1 (probe 202670_at, log2 fold change +1, adjusted P 4.742e-07).
+    explanation: 'The released g3_g1 rows give the following higher RNA measurements (log2 fold change, adjusted
+      P): CDKN2B (+3.7, 4.7156e-10), IL1A (+3.7, 6.9971e-10), IL1B (+8.4, 3.609e-12), IL6 (+3.6, 1.2461e-07),
+      MMP3 (+3.3, 1.3475e-10).'
   - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
     reference_title: Human GOA, 2026-08-05
     evidence_source: COMPUTATIONAL
