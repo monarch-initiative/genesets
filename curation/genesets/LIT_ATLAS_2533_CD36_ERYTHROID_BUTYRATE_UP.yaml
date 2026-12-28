@@ -7,7 +7,7 @@ taxon:
 direction: UP
 n_genes: 151
 series: SERIES:ATLAS_2533_CD36_ERYTHROID_BUTYRATE
-series_role: Higher transcripts for cytoskeletal organization
+series_role: Higher after six hours of sodium butyrate, including linker histones and cytoskeletal transcripts
 description: E-MTAB-2533 profiled CD36-positive erythroid cells differentiated from human cord-blood CD34-positive
   cells. Cultures received 1 mM sodium butyrate for six hours or mock treatment. Neither HBG1 nor HBG2
   passes the paired membership thresholds. Atlas contrast g1_g2 has 3 test and 3 reference assay identifiers.
@@ -16,8 +16,9 @@ description: E-MTAB-2533 profiled CD36-positive erythroid cells differentiated f
   for DN. Ensembl IDs map to unique approved HGNC symbols, falling back to the exact approved gene name
   only for an unmapped ID. Ambiguous and unresolved identifiers are excluded, duplicates within an arm
   count once, and symbols passing both signs are removed. The UP arm contains 151 unique approved genes.
-  Makarona K and colleagues, E-MTAB-2533. Reanalysis by EMBL-EBI Expression Atlas (CC BY 4.0). Signed
-  table https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-2533/E-MTAB-2533_A-AFFY-141-analytics.tsv.
+  The IDF publication title and authors match Makarona and colleagues, PMID:24805191 (DOI 10.1182/blood-2014-02-553792).
+  Its PubMed ID field is blank. The IDF protocol and Atlas configuration establish the CD36-positive butyrate
+  contrast. Reanalysis by EMBL-EBI Expression Atlas (CC BY 4.0). Signed table https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-2533/E-MTAB-2533_A-AFFY-141-analytics.tsv.
   Protocol https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-2533/E-MTAB-2533.idf.txt.
   Configuration https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-2533/E-MTAB-2533-configuration.xml.
 contexts:
@@ -41,11 +42,66 @@ associations:
     does not establish a change in cell shape or erythroid maturation stage.
   insight: confirmatory
   evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-2533/E-MTAB-2533_A-AFFY-141-analytics.tsv
+    reference_title: E-MTAB-2533 signed Atlas table
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: In g1_g2, FLNB probe 8080714 has log2 fold change 1 and adjusted P 0.000660287580026924.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-2533/E-MTAB-2533-configuration.xml
+    reference_title: E-MTAB-2533-configuration.xml
+    supports: NEUTRAL
+    evidence_source: COMPUTATIONAL
+    snippet: '''1 millimolar sodium butyrate for 6 hours'' vs ''none'''
+    explanation: The contrast sets treated g2 as test and mock g1 as reference.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-2533/E-MTAB-2533.idf.txt
+    reference_title: E-MTAB-2533.idf.txt
+    supports: NEUTRAL
+    evidence_source: COMPUTATIONAL
+    snippet: Transcriptional profiling of in vitro differentiated CD36+ erythroid cells
+    explanation: The IDF records the sampled cells and the six-hour butyrate treatment.
   - reference: PMID:24805191
     reference_title: Transcriptional and epigenetic basis for restoration of G6PD enzymatic activity in
       human G6PD-deficient cells.
     supports: NEUTRAL
     evidence_source: IN_VITRO
-    explanation: The primary study describes the experimental context. The signed Atlas comparison E-MTAB-2533
-      establishes the RNA direction, and the stated carrier counts use the human GOA annotations propagated
-      with GO releases/2026-07-26.
+    explanation: The publication title and authors recorded in the IDF identify the G6PD study by Makarona
+      and colleagues. The exact transcriptomic contrast and signed measurements are documented in the
+      Atlas records.
+- term:
+    id: GO:0006334
+    label: nucleosome assembly
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: H1-0, H1-1, H1-10 and H1-6 are the four UP members annotated to nucleosome assembly. Their
+    shared linker-histone function gives a specific chromatin component in the higher arm. This family-level
+    RNA signal does not measure the rate of chromatin assembly.
+  insight: confirmatory
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-2533/E-MTAB-2533_A-AFFY-141-analytics.tsv
+    reference_title: E-MTAB-2533 signed Atlas table
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: In g1_g2, H1-0 probe 8072926 has log2 fold change 2.1 and adjusted P 0.00111044079667492.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-2533/E-MTAB-2533-configuration.xml
+    reference_title: E-MTAB-2533-configuration.xml
+    supports: NEUTRAL
+    evidence_source: COMPUTATIONAL
+    snippet: '''1 millimolar sodium butyrate for 6 hours'' vs ''none'''
+    explanation: The contrast sets treated g2 as test and mock g1 as reference.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-2533/E-MTAB-2533.idf.txt
+    reference_title: E-MTAB-2533.idf.txt
+    supports: NEUTRAL
+    evidence_source: COMPUTATIONAL
+    snippet: Transcriptional profiling of in vitro differentiated CD36+ erythroid cells
+    explanation: The IDF records the sampled cells and the six-hour butyrate treatment.
+  - reference: PMID:24805191
+    reference_title: Transcriptional and epigenetic basis for restoration of G6PD enzymatic activity in
+      human G6PD-deficient cells.
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    explanation: The publication title and authors recorded in the IDF identify the G6PD study by Makarona
+      and colleagues. The exact transcriptomic contrast and signed measurements are documented in the
+      Atlas records.
