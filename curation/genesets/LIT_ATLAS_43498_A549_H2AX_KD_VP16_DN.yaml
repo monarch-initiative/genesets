@@ -9,8 +9,8 @@ series: SERIES:ATLAS_43498_A549_H2AX_KD_VP16
 series_role: lower RNA, including interleukin and chemokine transcripts
 n_genes: 23
 description: A549 lung carcinoma cells showed 23 genes with lower RNA for H2AX knockdown versus control after
-  shared VP-16 treatment. The study metadata specify harvest 48 hours after VP-16 exposure in both groups.
-  H2AX misses the signed membership thresholds. Membership comes from E-GEOD-43498_A-AFFY-141-analytics.tsv,
+  etoposide exposure. The study metadata identify the drug as VP-16 and specify harvest 48 hours after treatment
+  in both groups. H2AX misses the signed membership thresholds. Membership comes from E-GEOD-43498_A-AFFY-141-analytics.tsv,
   contrast g2_g1, deposited by Lu and colleagues and reanalyzed by EMBL-EBI Expression Atlas (CC BY 4.0).
   Atlas used limma 3.28.21 at the probe level. Rows with adjusted P < 0.05 and log2 fold change ≤ −1 were
   mapped to unique approved HGNC symbols using Ensembl gene IDs and exact approved gene names for unmapped
@@ -27,7 +27,12 @@ contexts:
     id: PR:P16104
     label: histone H2AX (human)
   context_type: genetic_perturbation
-  role_note: H2AX knockdown versus control after shared VP-16 treatment.
+  role_note: H2AX knockdown versus control after shared etoposide treatment.
+- term:
+    id: CHEBI:4911
+    label: etoposide
+  context_type: chemical_perturbagen
+  role_note: Both the knockdown and control groups received etoposide. H2AX knockdown defines the contrast.
 associations:
 - term:
     id: GO:0005125
@@ -39,10 +44,10 @@ associations:
   seed_source: curator_added
   recovery_status: annotation_supported
   insight: confirmatory
-  curator_note: Multiple interleukin and chemokine transcripts fall in the knockdown cells relative to controls
-    after shared etoposide exposure. This coordinated RNA signal supports cytokine expression as a component
-    of the comparison. Cytokine protein and release were not assayed. Pinned human GOA annotates 6 of 23 mapped
-    members to this term or a descendant (CCL2, CCL20, CXCL1, IL18, IL1A, IL1B).
+  curator_note: Six of the 23 lower genes encode annotated cytokines (CCL2, CCL20, CXCL1, IL1A, IL1B and IL18).
+    Their coordinated decrease supports a cytokine expression component in a heterogeneous list that also
+    includes mitochondrial transcripts COX7B and NDUFAB1 and extracellular proteins IGFBP7, FSTL1 and SERPINE2.
+    The array measured RNA abundance. Cytokine release remains unresolved.
   evidence:
   - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-43498/E-GEOD-43498_A-AFFY-141-analytics.tsv
     reference_title: E-GEOD-43498 signed differential expression
@@ -52,7 +57,8 @@ associations:
       CCL20 (probe 8048864, log2 fold change -1.4, adjusted P 0.01427), CXCL1 (probe 8095697, log2 fold change
       -1.2, adjusted P 0.0048216), IL1A (probe 8054712, log2 fold change -1.1, adjusted P 0.011978), CCL2
       (probe 8006433, log2 fold change -1.1, adjusted P 0.011309), IL18 (probe 7951686, log2 fold change -1,
-      adjusted P 0.023951).
+      adjusted P 0.023951). The source displays IL18 probe 7951686 at exactly −1 log2, which meets the inclusive
+      lower cutoff.
   - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
     reference_title: Human GOA, 2026-08-05
     evidence_source: COMPUTATIONAL

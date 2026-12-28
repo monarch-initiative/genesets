@@ -9,8 +9,8 @@ series: SERIES:ATLAS_43498_A549_H2AX_KD_VP16
 series_role: higher RNA, including the single translation marker RPL17
 n_genes: 14
 description: A549 lung carcinoma cells showed 14 genes with higher RNA for H2AX knockdown versus control after
-  shared VP-16 treatment. The study metadata specify harvest 48 hours after VP-16 exposure in both groups.
-  H2AX misses the signed membership thresholds. Membership comes from E-GEOD-43498_A-AFFY-141-analytics.tsv,
+  etoposide exposure. The study metadata identify the drug as VP-16 and specify harvest 48 hours after treatment
+  in both groups. H2AX misses the signed membership thresholds. Membership comes from E-GEOD-43498_A-AFFY-141-analytics.tsv,
   contrast g2_g1, deposited by Lu and colleagues and reanalyzed by EMBL-EBI Expression Atlas (CC BY 4.0).
   Atlas used limma 3.28.21 at the probe level. Rows with adjusted P < 0.05 and log2 fold change ≥ +1 were
   mapped to unique approved HGNC symbols using Ensembl gene IDs and exact approved gene names for unmapped
@@ -27,7 +27,12 @@ contexts:
     id: PR:P16104
     label: histone H2AX (human)
   context_type: genetic_perturbation
-  role_note: H2AX knockdown versus control after shared VP-16 treatment.
+  role_note: H2AX knockdown versus control after shared etoposide treatment.
+- term:
+    id: CHEBI:4911
+    label: etoposide
+  context_type: chemical_perturbagen
+  role_note: Both the knockdown and control groups received etoposide. H2AX knockdown defines the contrast.
 associations:
 - term:
     id: GO:0002181
@@ -38,9 +43,10 @@ associations:
   specificity: broadly_expressed
   seed_source: curator_added
   recovery_status: annotation_supported
-  curator_note: RPL17 is the sole higher member carrying this translation annotation. The higher list contains
-    many noncoding RNAs and pseudogenes. This single ribosomal transcript gives little evidence about translation
-    as a process. Pinned human GOA annotates 1 of 1 mapped members to this term or a descendant (RPL17).
+  curator_note: RPL17 is the only protein-coding gene among the 14 higher members and the only one mapped
+    in pinned GOA. HGNC classifies the other 13 as nine pseudogenes and four noncoding RNA genes. A single
+    ribosomal transcript supplies a weak marker of translation. These data provide insufficient coverage for
+    a process-wide interpretation of the higher arm.
   evidence:
   - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-43498/E-GEOD-43498_A-AFFY-141-analytics.tsv
     reference_title: E-GEOD-43498 signed differential expression
