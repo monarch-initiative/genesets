@@ -199,7 +199,8 @@ submission (publication, if submission is unknown);
 `no_length_or_bias_correction` needs evidence of the bias, listed with a worked
 example in `curation/README.md`; and `inappropriate_background` needs a known
 universe, so it never goes with `background_not_reported`. Use a single
-`type: none_identified` when you checked and found nothing; leave
+`type: none_identified` when you checked and found nothing, even if
+`correction_status` is `uncorrected`; leave
 either field out only when you could not read the paper. Copy `reported_id` and
 `reported_label` as printed; map each to a current, OLS-verified, non-obsolete
 GO `term`, or leave the mapping out. Fetch deposited result tables when

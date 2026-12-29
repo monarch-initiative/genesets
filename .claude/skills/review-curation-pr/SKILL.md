@@ -93,9 +93,9 @@ Also check:
     `correction` is not evidence of `uncorrected`, and a missing correction
     belongs only in `correction_status`. `outdated_annotations` needs a release
     more than 2 years older than the paper's submission (publication, if
-    submission is unknown). `no_length_or_bias_correction` needs evidence of
-    the bias; RNA-seq input alone is not enough. Do not ask for the fields on older entries the diff leaves
-    alone.
+    submission is unknown). `no_length_or_bias_correction` needs evidence of the
+    bias; RNA-seq input alone is not enough. Do not ask for the fields on older
+    entries the diff leaves alone.
 
 ## Scope of the review
 
