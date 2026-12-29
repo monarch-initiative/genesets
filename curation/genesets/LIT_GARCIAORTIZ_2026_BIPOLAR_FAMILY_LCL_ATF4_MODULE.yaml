@@ -1,0 +1,170 @@
+gene_set_id: LIT:GARCIAORTIZ_2026_BIPOLAR_FAMILY_LCL_ATF4_MODULE
+gene_set_name: GARCIAORTIZ_2026_BIPOLAR_FAMILY_LCL_ATF4_MODULE
+collection: LIT:DISEASE_ACTIVITY
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 25
+description: >-
+  The darkolivegreen4 co-expression module, the module most correlated with
+  bipolar disorder (r = 0.52, p = 0.003) in lymphoblastoid cell lines from
+  eight multiplex families (16 affected, 15 unaffected relatives), from
+  García-Ortiz et al. (Transl Psychiatry 2026, PMID:43199452,
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC13877912/).
+  MEMBERSHIP: Supplementary Table 8, all genes assigned to darkolivegreen4:
+  29 rows, 25 with gene symbols. Table 7 also gives 29 genes; the text says
+  the module has 98 genes, which matches the count of its enriched
+  categories, not its genes.
+  DESIGN AND BACKGROUND: WGCNA on 14,938 filtered genes; modules were tested
+  by over-representation against MSigDB, and terms were then kept only if
+  their gene sets also carried bipolar GWAS signal in MAGMA. That filter asks
+  whether a category's genes carry GWAS risk, which neuronal ion channel
+  sets are known to do, not whether this module is about ion channels.
+  INTERPRETATION: this is the ATF4 amino acid response program: ATF4 itself,
+  its targets PSAT1, CHAC1, SESN2, MTHFD2, SHMT2 and PCK2, four
+  aminoacyl-tRNA synthetases (CARS1, GARS1, IARS1, YARS1) and six amino acid
+  transporters (SLC1A5, SLC3A2, SLC6A9, SLC7A1, SLC7A5, SLC7A11). Against the
+  13,090 named genes tested, amino acid transmembrane transport is 56-fold
+  enriched; monoatomic cation transmembrane transport has only three
+  carriers, all amino acid transporters. The authors' channel reading does
+  not fit these genes. Cell lines can switch this program on when medium
+  runs low, but culture conditions were not tested here.
+contexts:
+- term:
+    id: CL:0000236
+    label: B cell
+  context_type: cell_type
+  role_note: EBV-immortalized lymphoblastoid cell lines from family members.
+- term:
+    id: MONDO:0004985
+    label: bipolar disorder
+  context_type: disease
+  role_note: Affected relatives (bipolar I, bipolar II, schizoaffective manic type, recurrent unipolar depression) against unaffected relatives.
+associations:
+- term:
+    id: GO:0003333
+    label: amino acid transmembrane transport
+  seed_source: curator_added
+  aspect: biological_process
+  category: core_process
+  confidence: high
+  specificity: broadly_expressed
+  recovery_status: annotation_supported
+  curator_note: >-
+    Six carriers (SLC1A5, SLC3A2, SLC6A9, SLC7A1, SLC7A11, SLC7A5),
+    56-fold over the tested genes (p about 8e-10, human GOA). Not among
+    the authors' terms.
+  evidence:
+  - reference: PMID:43199452
+    reference_title: "Family-based RNA sequencing in bipolar disorder points to novel candidate genes and dysregulated pathways."
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    snippet: The top network identified several plasma membrane solute carrier (SLC) members
+    explanation: The authors' own network for this module centres on solute carriers.
+- term:
+    id: GO:0006418
+    label: tRNA aminoacylation for protein translation
+  seed_source: curator_added
+  aspect: biological_process
+  category: core_process
+  confidence: high
+  specificity: ubiquitous
+  recovery_status: annotation_supported
+  curator_note: >-
+    Four carriers (CARS1, GARS1, IARS1, YARS1), 54-fold over the tested
+    genes (p about 8e-7). Synthetase genes are classic ATF4 targets.
+  evidence:
+  - reference: PMID:43199452
+    reference_title: "Family-based RNA sequencing in bipolar disorder points to novel candidate genes and dysregulated pathways."
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    snippet: related to amino acid metabolism and small molecule biochemistry
+    explanation: The authors' network analysis of this module points to amino acid metabolism.
+- term:
+    id: GO:0034198
+    label: cellular response to amino acid starvation
+  seed_source: curator_added
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  recovery_status: annotation_gap
+  curator_note: >-
+    Only ATF4 and SESN2 carry the term (22-fold, p about 0.004), although
+    most of the module is the known ATF4 response to amino acid shortage;
+    the targets are annotated to their enzyme or transport functions
+    instead.
+- term:
+    id: GO:0098655
+    label: monoatomic cation transmembrane transport
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: false_association
+  confidence: medium
+  specificity: broadly_expressed
+  recovery_status: annotation_supported
+  artifact_cause: multifunctional_gene_bias
+  curator_note: >-
+    The authors' top validated term. Here three carriers (SLC6A9, SLC7A1,
+    SLC7A11), all amino acid transporters, 4.2-fold (p about 0.03). The
+    MSigDB cation transport sets count sodium-coupled amino acid
+    transporters, which lets an amino acid response read as ion channel
+    biology.
+  evidence:
+  - reference: PMID:43199452
+    reference_title: "Family-based RNA sequencing in bipolar disorder points to novel candidate genes and dysregulated pathways."
+    supports: REFUTE
+    evidence_source: IN_VITRO
+    snippet: The top network identified several plasma membrane solute carrier (SLC) members
+    explanation: The module's network is of amino acid carriers, not gated channels.
+published_analyses:
+- reference: PMID:43199452
+  reference_title: "Family-based RNA sequencing in bipolar disorder points to novel candidate genes and dysregulated pathways."
+  analysis_role: original
+  tool: clusterProfiler
+  method: >-
+    Over-representation (clusterProfiler enricher) of each bipolar-correlated
+    WGCNA module against MSigDB GO, HPO, Reactome and KEGG sets; terms then
+    filtered by MAGMA gene-set analysis of bipolar GWAS.
+  annotation_source: MSigDB
+  membership_size: 29
+  membership_note: Table 8 lists 29 module genes; the text says 98.
+  correction: Benjamini-Hochberg
+  significance_threshold: 0.05
+  data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13877912/
+  summary: >-
+    Table 9: darkolivegreen4 terms kept after MAGMA include cation
+    transmembrane transporter activity, cation transmembrane transport, ion
+    transmembrane transporter activity, import across plasma membrane, and
+    the HPO term hypoplasia of the corpus callosum.
+  snippet: associated modules from WGCNA were inspected for enriched categories via Over-Representation Analysis (ORA) through the enricher function
+  reported_terms:
+  - reported_label: CATION TRANSMEMBRANE TRANSPORTER ACTIVITY
+    term:
+      id: GO:0008324
+      label: monoatomic cation transmembrane transporter activity
+    p_adjust: 0.00986
+    significant: true
+    authors_stance: highlighted
+    note: Two carriers in current GO (SLC6A9, SLC7A11), 3.3-fold, p about 0.12.
+  - reported_label: CATION TRANSMEMBRANE TRANSPORT
+    term:
+      id: GO:0098655
+      label: monoatomic cation transmembrane transport
+    p_adjust: 0.0372
+    significant: true
+    authors_stance: highlighted
+  - reported_label: HYPOPLASIA OF THE CORPUS CALLOSUM
+    reported_id: HP:0002079
+    p_adjust: 0.00528
+    significant: true
+    authors_stance: highlighted
+    note: A Human Phenotype Ontology term, likely carried by synthetase and serine pathway genes whose loss causes rare brain disorders; not mapped to GO.
+  - reported_label: IMPORT ACROSS PLASMA MEMBRANE
+    term:
+      id: GO:0098739
+      label: import across plasma membrane
+    p_adjust: 2.07e-06
+    significant: true
+    authors_stance: reported
