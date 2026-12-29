@@ -1,0 +1,86 @@
+gene_set_id: MSIGDB:BALDWIN_PRKCI_TARGETS_UP
+gene_set_name: BALDWIN_PRKCI_TARGETS_UP
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 38
+description: >-
+  MSigDB takes the increased transcripts in PRKCI-depleted U87MG glioblastoma cells from Figure 5B. The profiling
+  experiment compared kinase-depleted and untreated cells. Cisplatin was used in follow-up functional tests.
+contexts:
+  - term:
+      id: CL:0001064
+      label: malignant cell
+    context_type: cell_type
+    role_note: MSigDB identifies U87MG as the human glioblastoma line used for this arm.
+  - term:
+      id: PR:000013233
+      label: protein kinase C iota type
+    context_type: genetic_perturbation
+    role_note: RNA interference depleted atypical protein kinase C iota.
+associations:
+  - term:
+      id: GO:1900745
+      label: positive regulation of p38MAPK cascade
+    aspect: biological_process
+    category: core_process
+    confidence: medium
+    seed_source: curator_added
+    recovery_status: annotation_gap
+    insight: mechanistic
+    curator_note: >-
+      GMFB is present and was tested for its ability to augment p38 signaling during cisplatin exposure. Neither
+      GMFB nor another induced member carries the specific positive-regulation term in the benchmark GOA. The
+      independent experiment supplies the evidence for this mechanism.
+    evidence:
+      - reference: PMID:16331246
+        reference_title: Protection of glioblastoma cells from cisplatin cytotoxicity via protein kinase Ciota-mediated
+          attenuation of p38 MAP kinase signaling.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        snippet: Transient overexpression of GMFbeta increased cisplatin-activated p38 MAP kinase signaling
+        explanation: >-
+          The functional test linked GMFB to positive regulation of this pathway after cisplatin challenge.
+  - term:
+      id: GO:0007010
+      label: cytoskeleton organization
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: low
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      MTCL1, RHOB and SLK connect the induced transcripts to microtubule or actin regulation. The adjusted
+      P is 1. The RNA data do not establish a change in cell shape.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.4326894
+      p_adjust: 1.0
+      overlap: 3
+      query_size: 38
+      target_size: 1224
+      overlap_genes: [MTCL1, RHOB, SLK]
+  - term:
+      id: GO:0043408
+      label: regulation of MAPK cascade
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: low
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      PAK2 is the only carrier for this broader MAPK regulation term. Its presence gives limited support at
+      an adjusted P of 1 and does not identify which branch PAK2 regulates in these cells.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.6946007
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 38
+      target_size: 596
+      overlap_genes: [PAK2]

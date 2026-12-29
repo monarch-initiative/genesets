@@ -1,0 +1,230 @@
+gene_set_id: MSIGDB:KYNG_WERNER_SYNDROM_UP
+gene_set_name: KYNG_WERNER_SYNDROM_UP
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 15
+description: >-
+  Genes with higher RNA abundance in pooled primary skin fibroblasts from four Werner syndrome donors
+  compared with six normal young donors. Kyng Supplementary Table 7 gives signed expression differences
+  relative to the young group. MSigDB additionally requires an absolute difference of at least 0.5 between
+  the Werner syndrome and normal old values. There are 25 source accessions and 15 mapped human genes.
+series: SERIES:KYNG_WERNER_SYNDROM
+series_role: higher_in_werner_syndrome_versus_young
+contexts:
+  - term:
+      id: UBERON:0002097
+      label: skin of body
+    context_type: anatomical_structure
+    role_note: Skin fibroblast lines from people with Werner syndrome and normal young and old donors
+      supplied the pooled RNA samples.
+  - term:
+      id: CL:0000057
+      label: fibroblast
+    context_type: cell_type
+    role_note: The Werner syndrome and normal young fibroblast expression profiles form the signed contrast.
+      The old donor profile supplied a separate filter.
+  - term:
+      id: MONDO:0010196
+      label: Werner syndrome
+    context_type: disease
+    role_note: The experimental group comprised primary skin fibroblasts from four people with Werner
+      syndrome.
+associations:
+  - term:
+      id: GO:0005520
+      label: insulin-like growth factor binding
+    aspect: molecular_function
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      IGFBP3 and CCN2 are higher in the Werner syndrome pool and slightly lower in the normal old pool.
+      They support a growth-factor-binding component of this fibroblast contrast. The measurements do
+      not establish ligand occupancy or IGF receptor activity.
+    evidence:
+      - reference: PMID:14527998
+        reference_title: Gene expression profiling in Werner syndrome closely resembles that of normal
+          aging.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          Kyng Supplementary Table 7 (https://www.ebi.ac.uk/biostudies/files/S-EPMC218746/pnas_2130723100_0723Table7.xls)
+          gives these signed fold differences for the Werner syndrome group relative to the young group:
+          CCN2 (AA598794, +2.04), IGFBP3 (AA598601, +1.73). The symbols follow the MSigDB accession mappings.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 9.458023e-05
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 15
+      target_size: 19
+      overlap_genes: [CCN2, IGFBP3]
+  - term:
+      id: GO:0008380
+      label: RNA splicing
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: low
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      FRA10AC1 and RTCB map to different RNA processing functions. The signed differences are +2.18 for
+      FRA10AC1 and only +1.02 for RTCB. The source inclusion rule permits a near-baseline signal in one
+      group if the old and Werner syndrome values are sufficiently separated. Splice isoforms were not
+      measured.
+    evidence:
+      - reference: PMID:14527998
+        reference_title: Gene expression profiling in Werner syndrome closely resembles that of normal
+          aging.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          Kyng Supplementary Table 7 (https://www.ebi.ac.uk/biostudies/files/S-EPMC218746/pnas_2130723100_0723Table7.xls)
+          gives these signed fold differences for the Werner syndrome group relative to the young group:
+          FRA10AC1 (AA045804, +2.18), RTCB (H58119, +1.02). The symbols follow the MSigDB accession mappings.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.02454618
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 15
+      target_size: 319
+      overlap_genes: [FRA10AC1, RTCB]
+published_analyses:
+  - reference: PMID:25415051
+    reference_title: RUNX1, a transcription factor mutated in breast cancer, controls the fate of ER-positive
+      mammary luminal cells.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: Runx1-null versus wild-type mouse mammary luminal cells.
+    membership_size: 14
+    correction: GSEA FDR
+    membership_note: The published mouse dataset tests 14 mapped members. The human release contains 15
+      genes.
+    data_url: https://cdn.elifesciences.org/articles/03881/elife-03881-fig4-data1-v2.xlsx
+    summary: Figure 4 source data 1, worksheet a (Runx1-null), reports NES 1.0449997.
+    reported_terms:
+      - reported_label: KYNG_WERNER_SYNDROM_UP
+        authors_stance: reported
+        p_value: 0.3886256
+        p_adjust: 0.77797294
+  - reference: PMID:31432181
+    reference_title: Clinical significance and prospective molecular mechanism of C‑C motif chemokine
+      receptors in patients with early‑stage pancreatic ductal adenocarcinoma after pancreaticoduodenectomy.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: Early-stage pancreatic ductal adenocarcinomas grouped by CCR6 expression.
+    annotation_source: MSigDB C2
+    membership_size: 19
+    membership_note: The supplement reports 19 tested members, compared with 15 distinct genes in this
+      release.
+    correction: GSEA FDR
+    significance_threshold: 0.25
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6775805.1/Supplementary_Data6.pdf#page=52
+    summary: Table SV lists NES 0.826441 in the CCR6-high group. The row exceeds the study FDR threshold.
+    reported_terms:
+      - reported_label: KYNG_WERNER_SYNDROM_UP
+        authors_stance: reported
+        p_value: 0.688976
+        p_adjust: 0.69152
+        significant: false
+  - reference: PMID:31432181
+    reference_title: Clinical significance and prospective molecular mechanism of C‑C motif chemokine
+      receptors in patients with early‑stage pancreatic ductal adenocarcinoma after pancreaticoduodenectomy.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: Early-stage pancreatic ductal adenocarcinomas grouped by CCR9 expression.
+    annotation_source: MSigDB C2
+    membership_size: 19
+    membership_note: The supplement reports 19 tested members, compared with 15 distinct genes in this
+      release.
+    correction: GSEA FDR
+    significance_threshold: 0.25
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6775805.1/Supplementary_Data8.pdf#page=51
+    summary: Table SVII lists NES 0.835958 in the CCR9-high group. The row exceeds the study FDR threshold.
+    reported_terms:
+      - reported_label: KYNG_WERNER_SYNDROM_UP
+        authors_stance: reported
+        p_value: 0.710173
+        p_adjust: 0.757469
+        significant: false
+  - reference: PMID:24030150
+    reference_title: Preclinical screening of histone deacetylase inhibitors combined with ABT-737, rhTRAIL/MD5-1
+      or 5-azacytidine using syngeneic Vk*MYC multiple myeloma
+    analysis_role: reanalysis
+    tool: CAMERA
+    method: Competitive gene set analysis in U266 myeloma cells after combined panobinostat and 5-AZA
+      treatment.
+    annotation_source: MSigDB
+    membership_size: 20
+    membership_note: Table 1b reports 20 tested genes for the historical UP set.
+    correction: Study-reported FDR
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3789166/#tbl1b
+    summary: Table 1b reports the UP set in the higher direction under the combined treatment.
+    reported_terms:
+      - reported_label: KYNG_WERNER_SYNDROM_UP
+        authors_stance: reported
+        p_value: 0.035
+        p_adjust: 0.206
+  - reference: PMID:31119048
+    reference_title: p53 mutation regulates PKD genes and results in co-occurrence of PKD and tumorigenesis.
+    analysis_role: reanalysis
+    tool: ssGSEA
+    method: Single-sample gene set enrichment of RNA-seq profiles from mouse polycystic kidney disease
+      models.
+    annotation_source: MSigDB C2
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6528458/#TableS2
+    summary: Supplementary Table S2 places the signature in the higher-scoring G3TM PKD column of the
+      comparison with Pkd1/2-deficient kidney models. The table lists set names and directions without
+      numerical set-level statistics.
+    reported_terms:
+      - reported_label: KYNG_WERNER_SYNDROM_UP
+        authors_stance: reported
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 12
+    membership_note: The worksheet reports 12 tested genes for this 15-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Up, tests the higher direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: KYNG_WERNER_SYNDROM_UP
+        authors_stance: reported
+        p_value: 0.57088
+        p_adjust: 0.852
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 12
+    membership_note: The worksheet reports 12 tested genes for this 15-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Dn, tests the lower direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: KYNG_WERNER_SYNDROM_UP
+        authors_stance: reported
+        p_value: 0.42914
+        p_adjust: 1

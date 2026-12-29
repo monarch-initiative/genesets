@@ -1,0 +1,178 @@
+gene_set_id: LIT:TOMBESI_2026_LRRK2_BDNF_DECREASED_BINDING
+gene_set_name: TOMBESI_2026_LRRK2_BDNF_DECREASED_BINDING
+collection: LIT:AFFINITY_INTERACTOME
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+series: SERIES:TOMBESI_2026_LRRK2_BDNF_INTERACTOME
+series_role: binding to LRRK2 decreased after BDNF
+n_genes: 50
+description: >-
+  Proteins whose co-purification with GFP-tagged LRRK2 fell after 15
+  minutes of BDNF stimulation in differentiated SH-SY5Y cells, from
+  Tombesi et al. (eLife 2026, PMID:42559947,
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC13446905/); see
+  LIT:TOMBESI_2026_LRRK2_BDNF_INCREASED_BINDING for the design and the
+  hypothesis. MEMBERSHIP: Supplementary file 1 (Final list) with the
+  authors' rule, p below 0.05 and log2 fold change below -0.5, or log2
+  fold change below -1 whatever the p value; this gives the 50 proteins the
+  paper reports. Four of them (PABPC1, PABPC4, RPL23 and RPS13) were not
+  significant LRRK2 interactors over GFP. EEF1A1P5 is kept as the
+  spectrometry search reported it; its peptides are shared with EEF1A1.
+  DESIGN AND BACKGROUND: the authors read this list as synaptic proteins
+  enriched in translation. Against the genome, synapse (17 of 50, p about
+  4e-7), cytosolic ribosome (14 of 50) and translation (19 of 50) all look
+  strong. Against the 263 proteins detected in the same pulldowns the
+  synapse term is not enriched at all (1.2-fold, p about 0.24), because
+  ribosomal proteins and other abundant cytosolic proteins carry synapse
+  annotations, mostly electronic ones, and the whole pulldown is
+  synapse-annotated at three times the genome rate. Translation and the
+  ribosome remain about 2-fold enriched over the detected proteins.
+  INTERPRETATION: a ribosome and RNA-binding protein set. Ribosomal
+  proteins, poly(A)-binding proteins and hnRNPs are among the most common
+  affinity purification background, and their loss after a short
+  stimulation more likely reflects a change in how much of that background
+  the bead holds than a regulated LRRK2 partnership. A tool using the
+  genome as universe will report synapse; this file records it as method
+  background.
+contexts:
+- term:
+    id: PR:000003033
+    label: leucine-rich repeat serine/threonine-protein kinase 2
+  context_type: experimental_condition
+  role_note: Overexpressed GFP-LRRK2 pulled down with GFP-trap beads; unstimulated GFP-LRRK2 is the comparison.
+- term:
+    id: PR:000004716
+    label: neurotrophic factor BDNF precursor form
+  context_type: experimental_condition
+  role_note: Fifteen minutes of BDNF before lysis.
+associations:
+- term:
+    id: GO:0006412
+    label: translation
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: nonspecific
+  confidence: high
+  specificity: ubiquitous
+  recovery_status: annotation_supported
+  artifact_cause: housekeeping_contamination
+  curator_note: >-
+    The authors' protein translation categories. Nineteen carriers in
+    current human GOA, fourteen of them ribosomal proteins, with EEF1A2,
+    EEF1A1P5, TUFM, PABPC4 and IGF2BP3. About 21-fold over the genome and
+    still 2.2-fold over the detected proteins (p about 8e-5), so a
+    background-aware tool will still report it. The carriers are abundant
+    cytosolic proteins that are frequent bead background.
+  evidence:
+  - reference: PMID:42559947
+    reference_title: LRRK2 regulates synaptic function through modulation of actin cytoskeletal dynamics.
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    snippet: the BDNF(+) binders are enriched in actin-cytoskeleton-related GO:BP categories while the BDNF(-) binders are enriched in protein translation GO:BP categories
+    explanation: The authors' result for this list.
+- term:
+    id: GO:0022626
+    label: cytosolic ribosome
+  seed_source: curator_added
+  aspect: cellular_component
+  category: nonspecific
+  confidence: high
+  specificity: ubiquitous
+  recovery_status: annotation_supported
+  artifact_cause: housekeeping_contamination
+  curator_note: >-
+    Fourteen carriers: RPL7, RPL10, RPL13, RPL23, RPL26, RPL27A, RPL28,
+    RPS2, RPS4X, RPS7, RPS9, RPS11, RPS13 and RPS15A. About 46-fold over the
+    genome and 1.9-fold over the detected proteins (p about 0.004).
+- term:
+    id: GO:0003723
+    label: RNA binding
+  seed_source: curator_added
+  aspect: molecular_function
+  category: nonspecific
+  confidence: medium
+  specificity: ubiquitous
+  recovery_status: annotation_supported
+  artifact_cause: housekeeping_contamination
+  curator_note: >-
+    Thirty-two of 50 members, many by high-throughput assay only:
+    ribosomal proteins with PABPC1, PABPC4, HNRNPC, PTBP1, PCBP1, YBX1,
+    DDX5, ELAVL4, IGF2BP3, MOV10, UPF1, SERBP1 and G3BP2. About 8-fold over
+    the genome, 1.5-fold over the detected proteins (p about 5e-4).
+- term:
+    id: GO:0045202
+    label: synapse
+  seed_source: enrichment_recovered
+  aspect: cellular_component
+  category: false_association
+  confidence: high
+  specificity: cell_type_specific
+  recovery_status: false_association
+  artifact_cause: overly_general_term
+  curator_note: >-
+    The authors' SynGO framing (21 of 50 SynGO annotated). Seventeen
+    carriers in current human GOA, twelve of them by electronic annotation
+    only (eight ribosomal proteins with EEF1A2, PCBP1, PPP2CA and YBX1). About
+    4-fold over the genome (p about 4e-7) but 1.2-fold over the detected
+    proteins (p about 0.24): the same rate as everything else in the
+    pulldown. The cells are a neuroblastoma line with few synapses.
+  evidence:
+  - reference: PMID:42559947
+    reference_title: LRRK2 regulates synaptic function through modulation of actin cytoskeletal dynamics.
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    snippet: While SH-SY5Y cells may only contain sparse synapses
+    explanation: The authors acknowledge the cell line has few synapses.
+- term:
+    id: GO:0005925
+    label: focal adhesion
+  seed_source: curator_added
+  aspect: cellular_component
+  category: false_association
+  confidence: high
+  specificity: ubiquitous
+  recovery_status: false_association
+  artifact_cause: screen_or_assay_artifact
+  curator_note: >-
+    Ten carriers, all by one high-throughput adhesome proteomics
+    annotation: HSPB1, PABPC1, RPL7, RPL23, RPS2, RPS4X, RPS7, RPS9, RPS11
+    and RPS13; about 10-fold over the genome (p about 6e-8) and 0.9-fold
+    over the detected proteins. A tool will report it; it is ribosomal proteins carrying a
+    high-throughput location, not adhesion biology.
+published_analyses:
+- reference: PMID:42559947
+  reference_title: LRRK2 regulates synaptic function through modulation of actin cytoskeletal dynamics.
+  analysis_role: original
+  tool: SynGO and g:Profiler
+  method: >-
+    SynGO annotation of the 50 decreased binders, then g:Profiler g:GOSt
+    biological process enrichment of the 21 SynGO annotated (synaptic)
+    ones, g:SCS correction, terms under 500 genes, against the default
+    genome background.
+  annotation_source: SynGO; GO
+  membership_size: 21
+  membership_note: >-
+    A subset of this file: the 21 of its 50 proteins that SynGO annotates.
+    The text names 14 of them as a connected network (RPS2, RPS4X, RPS7,
+    RPS9, RPS11, RPS13, RPS15A, RPL13, RPL23, RPL26, RPL27A, TUFM, EEF1A2,
+    PCBP1); the rest are not named, so the 21 cannot be fully rebuilt.
+  significant_unit: GO biological process terms
+  data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13446905/
+  summary: >-
+    Figure 2D, top five biological process categories for the synaptic
+    decreased binders: protein translation. No background of the detected
+    proteins was used; over those proteins translation is still about
+    2-fold enriched in the full list of 50, while synapse is not.
+  snippet: the BDNF(+) binders are enriched in actin-cytoskeleton-related GO:BP categories while the BDNF(-) binders are enriched in protein translation GO:BP categories
+  reported_terms:
+  - reported_label: protein translation GO:BP categories
+    term:
+      id: GO:0006412
+      label: translation
+    significant: true
+    authors_stance: highlighted
+    note: >-
+      The text reports a family of translation categories (the top five in
+      Figure 2D) without naming them; translation stands for the family.
