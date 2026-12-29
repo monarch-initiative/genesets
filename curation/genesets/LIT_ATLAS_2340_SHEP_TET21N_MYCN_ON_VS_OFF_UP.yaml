@@ -1,0 +1,184 @@
+gene_set_id: LIT:ATLAS_2340_SHEP_TET21N_MYCN_ON_VS_OFF_UP
+gene_set_name: ATLAS_2340_SHEP_TET21N_MYCN_ON_VS_OFF_UP
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+series: SERIES:ATLAS_2340_SHEP_TET21N_MYCN_ON_VS_OFF
+series_role: higher in MYCN-on cultures after tetracycline withdrawal, including DNA replication factors,
+  RNA polymerase I subunits and amino acid transporters
+n_genes: 281
+description: In SHEP Tet21N neuroblastoma cells, 281 genes had higher RNA abundance for MYCN transgene expression
+  after tetracycline withdrawal versus tetracycline-maintained repression. The deposited protocol compares
+  48 h without tetracycline (test g1, MYCN on) with 48 h in 1 µg/mL tetracycline (reference g2, MYCN off).
+  Each condition has three replicate harvests. Tetracycline exposure and transgene expression change together,
+  so this contrast cannot separate their effects. Membership comes from E-MEXP-2340_A-AFFY-44-analytics.tsv,
+  contrast g2_g1. Dan Swan deposited the study. EMBL-EBI Expression Atlas reanalyzed the microarray data (CC
+  BY 4.0). Atlas used limma 3.28.21 at the probe level. Rows with adjusted P < 0.05 and log2 fold change ≥
+  +1 were mapped to unique approved HGNC symbols using Ensembl gene IDs and an exact approved symbol in the
+  gene-name field for unmapped IDs. Unresolved or ambiguous rows were discarded. Each symbol is counted once,
+  and symbols passing both signs were excluded.
+contexts:
+- term:
+    id: EFO:0006294
+    label: SHEP
+  context_type: cell_line
+  role_note: The conditional Tet21N derivative of the human SHEP neuroblastoma line supplied both groups.
+- term:
+    id: PR:P04198
+    label: N-myc proto-oncogene protein (human)
+  context_type: genetic_perturbation
+  role_note: The same MYCN transgene is expressed in g1 and repressed in g2.
+- term:
+    id: CHEBI:27902
+    label: tetracycline
+  context_type: chemical_perturbagen
+  role_note: Tetracycline was withdrawn in g1 and maintained at 1 µg/mL in g2. Drug exposure varies with MYCN
+    expression.
+associations:
+- term:
+    id: GO:0006261
+    label: DNA-templated DNA replication
+  aspect: biological_process
+  category: core_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: Higher transcripts span replication initiation and fork progression. They include helicase
+    subunits MCM2 and MCM7, the initiation factors MCM10 and CDC45, and the polymerase subunit POLE2. Multiple
+    steps of DNA replication are represented, although several fold changes are close to the cutoff. These
+    arrays do not establish the rate of DNA synthesis or the fraction of cells in S phase. Pinned human GOA
+    annotates 11 of 281 released members (255 mapped to human GOA) to this term or a descendant (BLM, BRCA2,
+    CDC45, DNA2, MCM10, MCM2, MCM7, MRE11, POLE2, RFC3, SETMAR).
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MEXP-2340/E-MEXP-2340_A-AFFY-44-analytics.tsv
+    reference_title: E-MEXP-2340 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The released g2_g1 rows include MCM2 (probe 202107_s_at, log2 fold change +1.1, adjusted
+      P 3.9194e-05), MCM7 (probe 210983_s_at, log2 fold change +1.2, adjusted P 3.6721e-05), MCM10 (probe
+      220651_s_at, log2 fold change +1.2, adjusted P 0.00036558), CDC45 (probe 204126_s_at, log2 fold change
+      +1.1, adjusted P 7.1275e-05), POLE2 (probe 205909_at, log2 fold change +1.2, adjusted P 4.4339e-05),
+      RFC3 (probe 204127_at, log2 fold change +1.1, adjusted P 6.0665e-05), DNA2 (probe 213647_at, log2 fold
+      change +1, adjusted P 8.2435e-05). The MYCN probe 209756_s_at is higher in g1 (log2 fold change +4.4,
+      adjusted P 1.73e-7).
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: Carrier membership for GO:0006261 uses human GOA propagated through the 2026-07-26 GO hierarchy.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MEXP-2340/E-MEXP-2340-configuration.xml
+    reference_title: E-MEXP-2340 assay groups
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: For contrast g2_g1, the numerator is g1 (test, 3 assay identifiers) and the denominator is
+      g2 (reference, 3). The Atlas comparison is 'expression of MYCN transgene' vs 'tet-mediated transgene
+      repression'. The study design and sample metadata document the comparison (https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MEXP-2340/E-MEXP-2340.idf.txt).
+  - reference: PMID:20145147
+    reference_title: p53 is a direct transcriptional target of MYCN in neuroblastoma.
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    snippet: from Tet21N MYCN− and Tet21N MYCN+ cells in triplicate
+    explanation: Chen and colleagues identify triplicate cell harvests for the microarray comparison. The
+      deposited treatment protocol specifies 48 h in each condition.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MEXP-2340/E-MEXP-2340.idf.txt
+    reference_title: E-MEXP-2340 treatment protocol
+    evidence_source: IN_VITRO
+    supports: NEUTRAL
+    explanation: Withdrawing tetracycline allows the transgene to be expressed. The comparison group received
+      1 µg/mL tetracycline to maintain repression. Both groups use the same SHEP Tet21N background.
+- term:
+    id: GO:0042790
+    label: nucleolar large rRNA transcription by RNA polymerase I
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: Three RNA polymerase I subunit transcripts rise alongside TCOF1, which is annotated to nucleolar
+    rRNA transcription. This coordinated change in the machinery supports an rRNA synthesis component. The
+    expression array measures the machinery's transcripts and provides no rate measurement for rRNA transcription.
+    Pinned human GOA annotates 4 of 281 released members (255 mapped to human GOA) to this term or a descendant
+    (POLR1B, POLR1E, POLR1G, TCOF1).
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MEXP-2340/E-MEXP-2340_A-AFFY-44-analytics.tsv
+    reference_title: E-MEXP-2340 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The released g2_g1 rows include POLR1B (probe 223403_s_at, log2 fold change +1.3, adjusted
+      P 3.9261e-06), POLR1E (probe 218997_at, log2 fold change +1.1, adjusted P 1.7857e-05), POLR1G (probe
+      205264_at, log2 fold change +1.1, adjusted P 8.253e-05), TCOF1 (probe 202385_s_at, log2 fold change
+      +1, adjusted P 3.6666e-05).
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: Carrier membership for GO:0042790 uses human GOA propagated through the 2026-07-26 GO hierarchy.
+- term:
+    id: GO:0003333
+    label: amino acid transmembrane transport
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: Several amino acid transporter transcripts are higher. SLC7A5 has a particularly large difference
+    relative to the other carriers. The encoded transporters have different substrates and locations, so the
+    RNA changes do not specify a net amino acid flux. Pinned human GOA annotates 6 of 281 released members
+    (255 mapped to human GOA) to this term or a descendant (SLC16A10, SLC1A3, SLC25A15, SLC6A6, SLC7A2, SLC7A5).
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MEXP-2340/E-MEXP-2340_A-AFFY-44-analytics.tsv
+    reference_title: E-MEXP-2340 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The released g2_g1 rows include SLC7A5 (probe 201195_s_at, log2 fold change +2.5, adjusted
+      P 1.1302e-06), SLC16A10 (probe 222939_s_at, log2 fold change +1.6, adjusted P 1.1744e-05), SLC7A2 (probe
+      225516_at, log2 fold change +1.5, adjusted P 2.7913e-06), SLC1A3 (probe 202800_at, log2 fold change
+      +1.3, adjusted P 2.3324e-06).
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: Carrier membership for GO:0003333 uses human GOA propagated through the 2026-07-26 GO hierarchy.
+- term:
+    id: GO:0072331
+    label: signal transduction by p53 class mediator
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: DDIT4 is the only released UP member annotated to signaling by a p53 class mediator. Its RNA
+    is substantially higher. This single transcript offers limited support for the study's p53 interpretation.
+    The expression contrast cannot assign its increase specifically to MYCN or establish p53 activity. Pinned
+    human GOA annotates 1 of 281 released members (255 mapped to human GOA) to this term or a descendant (DDIT4).
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MEXP-2340/E-MEXP-2340_A-AFFY-44-analytics.tsv
+    reference_title: E-MEXP-2340 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The released g2_g1 rows include DDIT4 (probe 202887_s_at, log2 fold change +3.6, adjusted
+      P 2.3662e-06). TP53 (201746_at), MDM2 (229711_s_at) and BBC3 (211692_s_at) each have log2 fold change
+      +0.8 and adjusted P < 0.001. All three fall below the twofold cutoff and are absent from the released
+      UP list.
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: Carrier membership for GO:0072331 uses human GOA propagated through the 2026-07-26 GO hierarchy.
+  - reference: PMID:20145147
+    reference_title: p53 is a direct transcriptional target of MYCN in neuroblastoma.
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    snippet: direct functional upregulation of transcription from the p53 promoter by MYCN was demonstrated
+    explanation: The authors report independent promoter experiments supporting the MYCN–p53 link. Those experiments
+      establish a study-specific mechanism. They do not make every differential transcript a direct target.
