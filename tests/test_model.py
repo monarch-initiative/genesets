@@ -1,5 +1,7 @@
 from pathlib import Path
 
+import yaml
+
 from genesets_curation import model
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -72,7 +74,10 @@ def test_published_analysis_correction_status_and_flaws(tmp_path):
                 reference="PMID:1",
                 analysis_role="original",
                 correction_status="uncorrected",
-                flaws=["no_multiple_testing_correction"],
+                flaws=[
+                    model.AnalysisFlaw("direction_pooled", note="Figure 1E"),
+                    model.AnalysisFlaw("background_not_reported"),
+                ],
             ),
             model.PublishedAnalysis(reference="PMID:1", analysis_role="original"),
         ],
@@ -81,7 +86,11 @@ def test_published_analysis_correction_status_and_flaws(tmp_path):
     model.dump_interpretation(interp, out)
     coded, unchecked = model.load_interpretation(out).published_analyses
     assert coded.correction_status == "uncorrected"
-    assert coded.flaws == ["no_multiple_testing_correction"]
+    assert coded.flaws == interp.published_analyses[0].flaws
+    assert yaml.safe_load(out.read_text())["published_analyses"][0]["flaws"] == [
+        {"type": "direction_pooled", "note": "Figure 1E"},
+        {"type": "background_not_reported"},
+    ]
     assert unchecked.correction_status is None
     assert unchecked.flaws == []
 

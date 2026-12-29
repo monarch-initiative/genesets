@@ -335,28 +335,73 @@ what the paper's significance calls rest on:
 | (absent) | not curated yet; never read it as "no correction" |
 
 `significance_threshold` is on the same scale: an adjusted cutoff when
-`corrected`, a raw p-value cutoff when `uncorrected`.
+`corrected`, a raw p-value cutoff when `uncorrected`. When `correction_status`
+is absent, read the threshold as adjusted, but as unverified: older entries may
+hold a raw cutoff filed as an adjusted one.
 
 **Flaws.** `flaws` lists problems with how the authors ran the analysis. Code
-one only when the methods or the result tables show it:
+one only when the methods or the result tables show it. Each flaw has a `type`
+from the table below and an optional `note`, a short text saying where in the
+paper or its tables the flaw shows:
 
-| `flaws` value | meaning |
+```yaml
+flaws:
+  - type: background_not_reported
+  - type: terms_driven_by_few_genes
+    note: Most hits in Supplementary Table S7 rest on two or three genes.
+```
+
+A missing multiple-testing correction is not a flaw value. Only
+`correction_status: uncorrected` records it.
+
+| flaw `type` | meaning |
 |---|---|
-| `no_multiple_testing_correction` | significance called on raw p-values; always paired with `correction_status: uncorrected` |
 | `inappropriate_background` | the universe includes genes that could not have been selected, e.g. the whole genome for a detected proteome |
-| `background_not_reported` | the paper does not say what the universe was |
-| `no_length_or_bias_correction` | the list visibly favors long or highly expressed genes and the test ignores it; RNA-seq input alone is not enough |
+| `background_not_reported` | the paper does not say what the universe was; never combined with `inappropriate_background` |
+| `no_length_or_bias_correction` | the list favors long or highly expressed genes and the test ignores it; see below for what counts as evidence |
 | `input_differs_from_published_list` | the analysis ran on a different list from the one the paper presents |
 | `direction_pooled` | genes changing in opposite directions tested as one list |
 | `locus_or_cluster_not_collapsed` | genes from one locus or gene cluster counted as independent hits |
 | `terms_driven_by_few_genes` | highlighted terms rest on one to three genes |
 | `selection_filter_drives_result` | the filter that built the list favors a gene class whatever the biology |
 | `circular_selection` | the list was chosen using the annotations it is tested against |
-| `outdated_annotations` | the annotation release was already years old |
+| `outdated_annotations` | the annotation release was more than 2 years older than the paper's submission, or its publication if the submission date is unknown |
 | `direct_annotations_only` | annotations not propagated to parent terms |
 | `redundant_terms_counted_separately` | overlapping terms presented as separate findings |
 | `tool_or_settings_not_reported` | the tool, library or settings are missing |
-| `none_identified` | checked against this list, nothing found; never combined with another value |
+| `none_identified` | checked against this list, nothing found; never combined with another value. It does not cover multiple-testing correction, so it can go with any `correction_status` |
+
+**Evidence for `no_length_or_bias_correction`.** Any one of these is enough:
+
+- the paper, its tables or a check of the list shows that it is enriched for
+  long or highly expressed genes;
+- a length-aware or expression-aware run changes the result;
+- the way hits were called is known to favor long genes, such as counting
+  insertions or mutations per gene, and no length-aware test was used.
+
+RNA-seq input alone is not enough, because the size of the bias varies between
+data sets.
+
+Worked example: `LIT_SAKTHIVELU_2025_SCLC_PIGGYBAC_HITS_MOUSE`, genes hit by
+transposon insertions in mouse small cell lung cancer. A long gene has more room
+for insertions, and the 555 hits have a median length of 277 kb against 24 kb
+for all tested genes. The paper ran a Fisher's exact test and reports no length
+control for it. Against random sets matched for length, glutamatergic synapse
+falls from 3.6-fold to 1.2-fold enriched, and synaptic membrane is no longer
+clearly enriched (1.1-fold, p = 0.18). That supports the flaw, which would be
+written like this (the file doesn't have `flaws` yet):
+
+```yaml
+flaws:
+  - type: no_length_or_bias_correction
+    note: >-
+      Hits have a median length of 277 kb against 24 kb for all tested genes,
+      and the paper reports no length control for its Fisher's exact test.
+```
+
+The flaw doesn't make the synaptic terms wrong. The paper shows working synapses
+by other means, so that file keeps the main ones as core and lowers their
+confidence.
 
 A flaw describes the analysis. Why one enriched term is noise for the set is
 that association's `artifact_cause`; an analysis with a poor background can
