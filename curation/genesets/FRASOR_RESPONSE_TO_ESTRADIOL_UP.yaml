@@ -1,27 +1,18 @@
 gene_set_id: MSIGDB:FRASOR_RESPONSE_TO_ESTRADIOL_UP
 gene_set_name: FRASOR_RESPONSE_TO_ESTRADIOL_UP
 collection: C2:CGP
-msigdb_release: v2025.1.Hs
+msigdb_release: v2026.2.Hs
 taxon:
   id: NCBITaxon:9606
   label: Homo sapiens
 direction: UP
+n_genes: 35
 description: >-
-  MSigDB C2:CGP gene set of genes upregulated in MCF-7 breast cancer cells
-  following treatment with 17β-estradiol (E2; Frasor et al. 2004,
-  PMID:14973112). This is a chemical/hormone perturbation UP signature: member
-  genes are induced specifically by the sex steroid 17β-estradiol acting through
-  nuclear estrogen receptor alpha (ERα) in an ER-positive luminal breast cancer
-  cell line. The 35-member set captures the canonical estradiol transcriptional
-  response in breast cancer cells, including cell-cycle promoting, growth-factor
-  signalling, and ER co-regulatory genes, and is widely used as an in vitro
-  estrogen response reference in breast cancer transcriptomics.
-contexts:
-  - term:
-      id: CHEBI:16469
-      label: 17beta-estradiol
-    context_type: chemical_perturbagen
-    role_note: treatment in MCF-7 breast cancer cells
+  Frasor et al. measured expression in duplicate MCF-7 cultures after 8 or 48 hours of estradiol treatment
+  relative to vehicle. Tables 2–5 group the estradiol-responsive transcripts by their behavior under additional
+  receptor ligands. This arm contains transcripts induced by estradiol alone. MSigDB maps 39 source accessions
+  to 35 symbols. Three accessions lack a current assignment and two map to RET. All 35 released symbols are
+  in the benchmark query and its GOA background.
 associations:
   - term:
       id: GO:0032355
@@ -29,114 +20,308 @@ associations:
     aspect: biological_process
     category: core_process
     confidence: high
-    specificity: cell_type_specific
-    seed_source: enrichment_recovered
+    specificity: broadly_expressed
+    seed_source: curator_added
     recovery_status: annotation_supported
     insight: confirmatory
     evidence:
       - reference: PMID:14973112
-        reference_title: "Selective estrogen receptor modulators: discrimination of agonistic versus antagonistic activities by gene expression profiling in breast cancer cells."
+        reference_title: 'Selective estrogen receptor modulators: discrimination of agonistic versus antagonistic
+          activities by gene expression profiling in breast cancer cells.'
         supports: SUPPORT
         evidence_source: IN_VITRO
-        snippet: "Analysis of gene stimulation and inhibition by the SERMs trans-hydroxytamoxifen (TOT) and raloxifene (Ral) or ICI 182,780 (ICI) and by estradiol (E2) in estrogen receptor-containing MCF-7 human breast cancer cells"
         explanation: >-
-          The Frasor 2004 study directly characterises genome-wide gene
-          expression changes in MCF-7 cells induced by estradiol (E2). The gene
-          set is derived from the upregulated subset of these E2-stimulated
-          genes, making "response to estradiol" the primary and most direct
-          biological process descriptor for this signature.
+          Figure 4A–B compares induction of the calcitonin receptor and the growth factor binding protein
+          by estradiol with the effects of the other ligands.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.1805074
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 35
+      target_size: 110
+      overlap_genes: [NRIP1]
     curator_note: >-
-      GO:0032355 directly captures the biological context that defines this gene
-      set: MCF-7 genes whose expression rises upon E2 stimulus. Classified as
-      cell_type_specific because the estrogen response magnitude and gene
-      repertoire differ markedly between ER-positive and ER-negative cell types;
-      in ER-negative cells this response is absent.
-  - term:
-      id: GO:0030520
-      label: estrogen receptor signaling pathway
-    aspect: biological_process
-    category: core_process
-    confidence: high
-    specificity: cell_type_specific
-    seed_source: enrichment_recovered
-    recovery_status: annotation_supported
-    insight: confirmatory
-    curator_note: >-
-      Note: the task brief suggested "intracellular estrogen receptor signaling
-      pathway" for GO:0030520, but the verified OLS label is "estrogen receptor
-      signaling pathway". This pathway — nuclear ERα binding 17β-estradiol,
-      homodimerising, and activating estrogen response element (ERE)-driven
-      transcription — is the mechanistic engine generating the upregulated gene
-      set. High confidence; cell_type_specific because ERα expression defines
-      whether this pathway is active.
+      CALCR and IGFBP4 are induced members whose responses were checked by quantitative PCR. NRIP1 carries
+      the estradiol response annotation. The paper measured transcript abundance in the responding cells.
   - term:
       id: GO:0071392
       label: cellular response to estradiol stimulus
     aspect: biological_process
     category: core_process
     confidence: high
-    specificity: cell_type_specific
+    specificity: broadly_expressed
     seed_source: curator_added
-    recovery_status: annotation_gap
+    recovery_status: annotation_supported
     insight: confirmatory
+    evidence:
+      - reference: PMID:14973112
+        reference_title: 'Selective estrogen receptor modulators: discrimination of agonistic versus antagonistic
+          activities by gene expression profiling in breast cancer cells.'
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          Figure 4C measures the small GTPase transcript after exposure of the cells to estradiol and the
+          other ligands.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.0595623
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 35
+      target_size: 34
+      overlap_genes: [NRIP1]
     curator_note: >-
-      This child of GO:0032355 is the ideal mechanistic descriptor for the
-      individual member genes: it specifies a cellular-level response to
-      estradiol specifically. However, most of the 35 member genes are annotated
-      to the parent GO:0032355 in GOA-human rather than to this more specific
-      child term, so enrichment analysis is unlikely to recover it despite the
-      underlying biology being unambiguous. This is a GO annotation curation
-      target — expanding GOA coverage of GO:0071392 for estradiol-response
-      genes would make enrichment results more precise.
+      NRIP1 is the sole annotated carrier of this cellular response. RAB31 is another experimentally verified
+      induced transcript, illustrating how the expression response extends beyond the genes with this GO annotation.
+  - term:
+      id: GO:0030520
+      label: estrogen receptor signaling pathway
+    aspect: biological_process
+    category: core_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: membership_gap
+    insight: confirmatory
+    evidence:
+      - reference: PMID:14973112
+        reference_title: 'Selective estrogen receptor modulators: discrimination of agonistic versus antagonistic
+          activities by gene expression profiling in breast cancer cells.'
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          The authors compared estradiol stimulation with treatment by estrogen receptor ligands alone or
+          in combination with estradiol. Figure 4 illustrates the different ligand responses of individual
+          induced transcripts.
+    curator_note: >-
+      ESR1 is absent. GREB1 and TFF1 are downstream readouts, and NRIP1 is a nuclear receptor coregulator.
+      No released member carries this exact pathway term in the GOA closure.
   - term:
       id: GO:0008284
       label: positive regulation of cell population proliferation
     aspect: biological_process
     category: supporting_process
     confidence: medium
-    specificity: cell_type_specific
-    seed_source: enrichment_recovered
+    specificity: broadly_expressed
+    seed_source: curator_added
     recovery_status: annotation_supported
     insight: confirmatory
+    evidence:
+      - reference: PMID:14973112
+        reference_title: 'Selective estrogen receptor modulators: discrimination of agonistic versus antagonistic
+          activities by gene expression profiling in breast cancer cells.'
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          The induced source accessions include the amphiregulin and replication licensing factor entries
+          M30704 and U77949 in Tables 2–5.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.05193809
+      p_adjust: 1.0
+      overlap: 4
+      query_size: 35
+      target_size: 787
+      overlap_genes: [AREG, CDC6, CXCL12, EGR3]
     curator_note: >-
-      17β-estradiol is the primary mitogenic hormone for ER-positive luminal
-      breast cancer cells including MCF-7. The upregulated gene set includes
-      growth-promoting genes whose induction collectively drives the
-      ER-positive cell-cycle entry programme. Classified as supporting_process
-      rather than core_process because proliferative outcome is downstream and
-      indirect relative to the direct stimulus-response and receptor-signalling
-      processes above.
+      AREG, CDC6, CXCL12 and EGR3 carry annotations to positive regulation of proliferation. Their induction
+      connects the hormone response with growth signaling and cell-cycle entry. The expression ratios do not
+      measure cell division.
   - term:
       id: GO:0045944
       label: positive regulation of transcription by RNA polymerase II
     aspect: biological_process
     category: supporting_process
-    confidence: high
+    confidence: medium
     specificity: broadly_expressed
-    seed_source: enrichment_recovered
+    seed_source: curator_added
     recovery_status: annotation_supported
     insight: confirmatory
+    evidence:
+      - reference: PMID:14973112
+        reference_title: 'Selective estrogen receptor modulators: discrimination of agonistic versus antagonistic
+          activities by gene expression profiling in breast cancer cells.'
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          The estradiol-induced accessions in Tables 2–5 include V01512 and X84373, mapping to the Fos factor
+          and nuclear receptor coregulator.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.05497921
+      p_adjust: 1.0
+      overlap: 5
+      query_size: 35
+      target_size: 1158
+      overlap_genes: [EGR3, FOS, HOXC4, MYBL1, NRIP1]
     curator_note: >-
-      ERα is a ligand-activated transcription factor that, upon 17β-estradiol
-      binding, recruits co-activators and drives RNA Pol II-dependent
-      transcription of target genes. Many of the 35 upregulated genes encode
-      transcription co-regulators and downstream targets of ER-driven Pol II
-      activity, so this term is well-represented in enrichment but is not
-      specific to the estrogen response since Pol II transcriptional activation
-      is broadly expressed.
+      EGR3, FOS, HOXC4, MYBL1 and NRIP1 are transcriptional regulators in the induced set. Their increased
+      expression provides candidate regulators of a subsequent response. The experiment did not assign downstream
+      targets to them.
+contexts:
   - term:
-      id: GO:0006412
-      label: translation
-    aspect: biological_process
-    category: nonspecific
-    confidence: high
-    specificity: ubiquitous
-    seed_source: enrichment_recovered
-    recovery_status: annotation_supported
-    curator_note: >-
-      Translation is a ubiquitous housekeeping process. Its appearance as an
-      enrichment hit in analyses of this gene set reflects highly expressed
-      ribosomal protein and translation-factor genes that co-segregate with
-      estradiol-upregulated genes due to general transcriptional activation. It
-      does not reflect a specific biological function of the estradiol response
-      signature and is a non-informative enrichment artefact.
+      id: CHEBI:16469
+      label: 17beta-estradiol
+    context_type: chemical_perturbagen
+    role_note: 17β-estradiol treatment of estrogen receptor-positive MCF-7 breast cancer cells.
+published_analyses:
+  - reference: PMID:14973112
+    reference_title: 'Selective estrogen receptor modulators: discrimination of agonistic versus antagonistic
+      activities by gene expression profiling in breast cancer cells.'
+    analysis_role: original
+    tool: GeneSpring
+    method: >-
+      Select estradiol-responsive transcripts using a 2.5-fold induction or 0.4-fold repression cutoff and
+      require concordance with a prior estradiol time course. Group these transcripts by agonist and antagonist
+      behavior of trans-hydroxytamoxifen, raloxifene and fulvestrant.
+    membership_size: 39
+    membership_note: >-
+      MSigDB maps 39 source accessions to 35 symbols. Three accessions lack a current assignment and two map
+      to RET. All 35 released symbols are in the benchmark query and its GOA background.
+    data_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE848
+    summary: >-
+      Tables 2–5 report the expression ratios and ligand classes. Figure 4 examines selected estradiol-induced
+      genes by quantitative PCR.
+  - reference: PMID:36915147
+    reference_title: Paracrine secretion of IL8 by breast cancer stem cells promotes therapeutic resistance
+      and metastasis of the bulk tumor cells.
+    analysis_role: reanalysis
+    method: >-
+      Score RNA-seq profiles of MCF-7 cells grown in control or breast cancer stem cell-conditioned medium.
+    summary: >-
+      Figure 1A places this arm among the ten signatures enriched with stem cell-conditioned medium. Figure
+      1B gives numerical enrichment scores for other signatures.
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10009947/
+    tool: GSEA
+    reported_terms:
+      - reported_label: FRASOR_RESPONSE_TO_ESTRADIOL_UP
+        authors_stance: reported
+  - reference: PMID:32381579
+    reference_title: The clinical and biological characteristics of NUP98-KDM5A in pediatric acute myeloid
+      leukemia.
+    analysis_role: reanalysis
+    method: >-
+      Analyze genes upregulated in NUP98-KDM5A-positive cases in pediatric acute myeloid leukemia.
+    summary: >-
+      Supplemental Table 6 reports a mean statistic of 0.702819.
+    data_url: https://haematologica.org/article/download/9743/72887
+    tool: GSEA
+    membership_size: 31
+    membership_note: The historical analysis used 31 members. The current release has 35 symbols.
+    correction: q.val as reported in the supplement
+    reported_terms:
+      - reported_label: FRASOR_RESPONSE_TO_ESTRADIOL_UP
+        authors_stance: reported
+        p_value: 0.003093
+        p_adjust: 0.056732
+  - reference: PMID:32381579
+    reference_title: The clinical and biological characteristics of NUP98-KDM5A in pediatric acute myeloid
+      leukemia.
+    analysis_role: reanalysis
+    method: >-
+      Analyze genes downregulated in NUP98-NSD1-positive cases in pediatric acute myeloid leukemia.
+    summary: >-
+      Supplemental Table 9 reports a mean statistic of −0.709962193.
+    data_url: https://haematologica.org/article/download/9743/72887
+    tool: GSEA
+    membership_size: 31
+    membership_note: The historical analysis used 31 members. The current release has 35 symbols.
+    correction: q.val as reported in the supplement
+    reported_terms:
+      - reported_label: FRASOR_RESPONSE_TO_ESTRADIOL_UP
+        authors_stance: reported
+        p_value: 1.07e-06
+        p_adjust: 9.6e-06
+  - reference: PMID:25017071
+    reference_title: Bromodomain protein BRD4 is required for estrogen receptor-dependent enhancer activation
+      and gene transcription.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: >-
+      Compare estradiol-treated MCF-7 cells with vehicle-treated cells by RNA-seq. The figure uses nominal
+      P ≤ 0.05 and FDR ≤ 0.25.
+    summary: Figure 1B reports enrichment score 0.8055 for the induced signature.
+    annotation_source: MSigDB C2
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4747248/
+    correction: False discovery rate
+    significance_threshold: 0.25
+    reported_terms:
+      - reported_label: FRASOR_RESPONSE_TO_ESTRADIOL_UP
+        authors_stance: reported
+        significant: true
+  - reference: PMID:25017071
+    reference_title: Bromodomain protein BRD4 is required for estrogen receptor-dependent enhancer activation
+      and gene transcription.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: >-
+      Compare estradiol-treated MCF-7 cells with estradiol-treated cells depleted of BRD4 by RNA-seq. The
+      figure uses nominal P ≤ 0.05 and FDR ≤ 0.25.
+    summary: Figure 1B reports enrichment score 0.7825 for the induced signature.
+    annotation_source: MSigDB C2
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4747248/
+    correction: False discovery rate
+    significance_threshold: 0.25
+    reported_terms:
+      - reported_label: FRASOR_RESPONSE_TO_ESTRADIOL_UP
+        authors_stance: reported
+        significant: true
+  - reference: PMID:25017071
+    reference_title: Bromodomain protein BRD4 is required for estrogen receptor-dependent enhancer activation
+      and gene transcription.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: >-
+      Compare estradiol-treated MCF-7 cells with estradiol-treated cells receiving JQ1 by RNA-seq. The figure
+      uses nominal P ≤ 0.05 and FDR ≤ 0.25.
+    summary: Figure 1B reports enrichment score 0.7205 for the induced signature.
+    annotation_source: MSigDB C2
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4747248/
+    correction: False discovery rate
+    significance_threshold: 0.25
+    reported_terms:
+      - reported_label: FRASOR_RESPONSE_TO_ESTRADIOL_UP
+        authors_stance: reported
+        significant: true
+  - reference: PMID:27887572
+    reference_title: Maternal smoking impacts key biological pathways in newborns through epigenetic modification
+      in Utero.
+    analysis_role: reanalysis
+    method: Test the pathway for differential methylation in newborns exposed to maternal smoking during pregnancy
+      in the discovery cohort.
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5124223/
+    annotation_source: MSigDB C2
+    membership_size: 37
+    membership_note: All 37 members in this analysis were measured. The current release maps to 35 symbols.
+    correction: Bonferroni
+    summary: Table 2 reports both cohorts. The discovery comparison passes Bonferroni correction.
+    reported_terms:
+      - reported_label: FRASOR_RESPONSE_TO_ESTRADIOL_UP
+        authors_stance: reported
+        p_value: 3.72e-08
+        p_adjust: 0.000217
+  - reference: PMID:27887572
+    reference_title: Maternal smoking impacts key biological pathways in newborns through epigenetic modification
+      in Utero.
+    analysis_role: reanalysis
+    method: Test the pathway for differential methylation in newborns exposed to maternal smoking during pregnancy
+      in the replication cohort.
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5124223/
+    annotation_source: MSigDB C2
+    membership_size: 37
+    membership_note: All 37 members in this analysis were measured. The current release maps to 35 symbols.
+    correction: Bonferroni
+    summary: Table 2 reports both cohorts. The replication q-value is 0.0175 and its Bonferroni-adjusted P
+      is 0.2099.
+    reported_terms:
+      - reported_label: FRASOR_RESPONSE_TO_ESTRADIOL_UP
+        authors_stance: reported
+        p_value: 0.0046
+        p_adjust: 0.2099
+series: SERIES:FRASOR_RESPONSE_TO_ESTRADIOL
+series_role: up

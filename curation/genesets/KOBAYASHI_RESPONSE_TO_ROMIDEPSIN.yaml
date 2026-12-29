@@ -1,0 +1,88 @@
+gene_set_id: MSIGDB:KOBAYASHI_RESPONSE_TO_ROMIDEPSIN
+gene_set_name: KOBAYASHI_RESPONSE_TO_ROMIDEPSIN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 19
+description: >-
+  Table 1 supplies transcripts induced in MM-LH melanoma cells by FK228. The authors used normal melanocytes
+  as a comparison to identify melanoma-selective induction.
+contexts:
+  - term:
+      id: CL:0001064
+      label: malignant cell
+    context_type: cell_type
+    role_note: The treated malignant melanoma cells were from the MM-LH line.
+  - term:
+      id: CHEBI:61080
+      label: romidepsin
+    context_type: chemical_perturbagen
+    role_note: FK228 is romidepsin, a histone deacetylase inhibitor.
+associations:
+  - term:
+      id: GO:0070373
+      label: negative regulation of ERK1 and ERK2 cascade
+    aspect: biological_process
+    category: core_process
+    confidence: medium
+    seed_source: curator_added
+    recovery_status: membership_gap
+    insight: confirmatory
+    curator_note: >-
+      The study tested Rap1-dependent suppression of ERK phosphorylation in the treated melanoma cells. Neither
+      RAP1A nor RAP1B occurs among the 19 released symbols, and the members lack the negative-regulation annotation.
+      The functional assay supports this mechanism independently of the expression-set overlap.
+    evidence:
+      - reference: PMID:16186804
+        reference_title: Histone deacetylase inhibitor FK228 suppresses the Ras-MAP kinase signaling pathway
+          by upregulating Rap1 and induces apoptosis in malignant melanoma.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        snippet: abrogated the induction of apoptosis and suppression of ERK1/2 phosphorylation in FK228-treated
+          melanoma cells.
+        explanation: >-
+          The published siRNA experiment tested the requirement for Rap1 in the ERK response to FK228.
+  - term:
+      id: GO:0030695
+      label: GTPase regulator activity
+    aspect: molecular_function
+    category: marker_driven_plausible
+    confidence: low
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      DENND3 and RAB3IP supply two Rab-family exchange factors among the induced transcripts. Their adjusted
+      P is 1. These proteins do not substitute for the Rap1 effector tested in the signaling experiments.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.08284964
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 19
+      target_size: 493
+      overlap_genes: [DENND3, RAB3IP]
+  - term:
+      id: GO:0042981
+      label: regulation of apoptotic process
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: low
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      NGFR and MERTK are receptors annotated to regulation of apoptosis. Their induction supplies limited gene-level
+      support at an adjusted P of 1. This expression comparison does not establish which receptor, if either,
+      mediated cell death.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.3546931
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 19
+      target_size: 1267
+      overlap_genes: [MERTK, NGFR]

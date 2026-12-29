@@ -1,0 +1,101 @@
+gene_set_id: MSIGDB:KRIEG_KDM3A_TARGETS_NOT_HYPOXIA
+gene_set_name: KRIEG_KDM3A_TARGETS_NOT_HYPOXIA
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 201
+description: >-
+  KDM3A siRNA lowered these transcripts in hypoxic, VHL-reconstituted RCC4 renal carcinoma cells. They lacked
+  hypoxic induction in controls. MSigDB derives them from Supplementary Table 2, list 2. Direction refers to
+  knockdown and control cells under matched oxygen conditions.
+contexts:
+  - term:
+      id: CL:0001064
+      label: malignant cell
+    context_type: cell_type
+    role_note: The full paper identifies the profiled cells as VHL-reconstituted RCC4 renal carcinoma cells.
+  - term:
+      id: PR:000009211
+      label: lysine-specific demethylase 3A
+    context_type: genetic_perturbation
+    role_note: The authors compared JMJD1A (KDM3A) siRNA with control siRNA under hypoxia.
+associations:
+  - term:
+      id: GO:0140683
+      label: histone H3K9me/H3K9me2 demethylase activity
+    aspect: molecular_function
+    category: supporting_process
+    confidence: medium
+    seed_source: curator_added
+    recovery_status: membership_gap
+    insight: confirmatory
+    curator_note: >-
+      KDM3A is the H3K9 demethylase depleted in the experiment and is absent from the selected target list.
+      No released member carries this molecular function in the benchmark GOA. The enzyme explains the perturbation,
+      while direct methylation changes at these individual genes remain untested by the expression comparison.
+    evidence:
+      - reference: PMID:19858293
+        reference_title: Regulation of the histone demethylase JMJD1A by hypoxia-inducible factor 1 alpha enhances
+          hypoxic gene expression and tumor growth.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        snippet: JMJD1A regulates the expression of adrenomedullin (ADM) and growth and differentiation factor
+          15 (GDF15) under hypoxia by decreasing promoter histone methylation.
+        explanation: >-
+          The study tested demethylation at selected promoters elsewhere in the experiment. This supplies enzyme
+          context for the knockdown and does not establish occupancy of the list 2 genes.
+  - term:
+      id: GO:0006281
+      label: DNA repair
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: low
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      APTX, FANCL, NHEJ1, RRM2B and TDG are among the lower transcripts and encode proteins involved in different
+      repair processes. The nominal P is 0.15 and adjusted P is 1. The carriers identify individual genes with
+      repair functions. This expression contrast supplies little evidence for a coordinated repair response.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.1514851
+      p_adjust: 1.0
+      overlap: 7
+      query_size: 194
+      target_size: 439
+      overlap_genes: [APTX, ATM, FANCL, NHEJ1, PSMA4, RRM2B, TDG]
+  - term:
+      id: GO:0006119
+      label: oxidative phosphorylation
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: low
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      COX7C and the complex I subunits NDUFA12 and NDUFA5 occur among the lower transcripts. Their adjusted
+      P is 1. These members alone do not establish altered respiratory flux in the hypoxic cultures.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.09402414
+      p_adjust: 1.0
+      overlap: 3
+      query_size: 194
+      target_size: 108
+      overlap_genes: [COX7C, NDUFA12, NDUFA5]
+published_analyses:
+  - reference: PMID:31119048
+    reference_title: p53 mutation regulates PKD genes and results in co-occurrence of PKD and tumorigenesis.
+    analysis_role: reanalysis
+    method: Single-sample GSEA of RNA-seq profiles in polycystic kidney disease models.
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6528458/
+    summary: The authors list this signature among the common pathways in G3TM and Pkd1/2-deficient disease
+      models.
+    reported_terms:
+      - reported_label: KRIEG_KDM3A_TARGETS_NOT_HYPOXIA
+        authors_stance: reported

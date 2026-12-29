@@ -1,0 +1,102 @@
+gene_set_id: LIT:ATLAS_2128_HEPATOCYTE_FLUCLOXACILLIN_24H_UP
+gene_set_name: ATLAS_2128_HEPATOCYTE_FLUCLOXACILLIN_24H_UP
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+series: SERIES:ATLAS_2128_HEPATOCYTE_FLUCLOXACILLIN_24H
+series_role: higher RNA, including xenobiotic-metabolizing enzymes and efflux transporters
+n_genes: 45
+description: The signed comparison of 500 µM flucloxacillin versus untreated cells at 24 hours in Primary
+  human hepatocytes identified 45 genes with higher RNA abundance in the test group. The nine assays in each
+  group sample three donors, with three assays per donor per condition. The source paper highlights a 72-hour
+  analysis. This Atlas comparison uses the 24-hour groups. The GO release has no flucloxacillin-specific response
+  term. The broader antibiotic response has a single annotated member in the lower arm, and the higher arm
+  captures hepatic xenobiotic metabolism. Membership comes from E-MEXP-2128_A-AFFY-44-analytics.tsv, contrast
+  g3_g1, deposited by Swan and colleagues and reanalyzed by EMBL-EBI Expression Atlas (CC BY 4.0). Atlas used
+  limma 3.28.21 at the probe level. Rows with adjusted P < 0.05 and log2 fold change ≥ +1 were mapped to unique
+  approved HGNC symbols using Ensembl gene IDs and exact approved gene names for unmapped IDs. Unresolved
+  or ambiguous rows were discarded. Each symbol is counted once, and symbols passing both signs were excluded.
+contexts:
+- term:
+    id: CL:0000182
+    label: hepatocyte
+  context_type: cell_type
+  role_note: This term records the lineage of the Primary human hepatocytes in both Atlas assay groups.
+- term:
+    id: CHEBI:5098
+    label: flucloxacillin
+  context_type: chemical_perturbagen
+  role_note: 500 µM flucloxacillin versus untreated cells at 24 hours.
+associations:
+- term:
+    id: GO:0006805
+    label: xenobiotic metabolic process
+  aspect: biological_process
+  category: core_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: Six CYP-family transcripts rise. Four carry this term in pinned GOA (CYP2C8, CYP3A4, CYP3A5
+    and CYP3A7), alongside the two transporters ABCB1 and ABCC2. CYP3A43 and CYP4F3 are also higher. This
+    is a coherent hepatocyte xenobiotic-handling response to the antibiotic. Expression alone does not establish
+    clearance or identify the transcription factor that caused the changes. Pinned human GOA annotates 6 of
+    44 mapped members to this term or a descendant (ABCB1, ABCC2, CYP2C8, CYP3A4, CYP3A5, CYP3A7).
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MEXP-2128/E-MEXP-2128_A-AFFY-44-analytics.tsv
+    reference_title: E-MEXP-2128 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The released g3_g1 rows include CYP3A4 (probe 208367_x_at, log2 fold change +2.7, adjusted
+      P 6.0125e-06), CYP3A7 (probe 205939_at, log2 fold change +2.7, adjusted P 0.016087), CYP3A5 (probe 214235_at,
+      log2 fold change +2.2, adjusted P 0.0011956), CYP2C8 (probe 208147_s_at, log2 fold change +1.7, adjusted
+      P 0.0098244), ABCB1 (probe 209993_at, log2 fold change +1.3, adjusted P 0.0098244), ABCC2 (probe 206155_at,
+      log2 fold change +1.2, adjusted P 0.014623).
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: Carrier membership for GO:0006805 uses human GOA propagated through the 2026-07-26 GO hierarchy.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MEXP-2128/E-MEXP-2128-configuration.xml
+    reference_title: E-MEXP-2128 assay groups
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: For contrast g3_g1, the numerator is g1 (test, 9 assay identifiers) and the denominator is
+      g3 (reference, 9). The Atlas comparison is 'flucloxacillin; 500 micromolar' at '24 hour' vs 'none; '
+      at '24 hour'. The study design and sample metadata document the comparison (https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MEXP-2128/E-MEXP-2128.idf.txt).
+  - reference: PMID:20222094
+    reference_title: A role for the pregnane X receptor in flucloxacillin-induced liver injury.
+    evidence_source: IN_VITRO
+    supports: NEUTRAL
+    snippet: Most genes showing changes greater than 3-fold were known to be rifampicin-responsive, and this
+      suggested a PXR-dependent mode of regulation.
+    explanation: The authors interpreted their 72-hour microarray findings as consistent with a pregnane X
+      receptor response. The separate 24-hour Atlas comparison establishes the signed changes here and leaves
+      receptor dependence unresolved.
+- term:
+    id: GO:0042573
+    label: retinoic acid metabolic process
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: Several of the induced enzymes can also metabolize retinoids. Shared substrate annotations
+    provide limited evidence about retinoic acid turnover in this exposure. Pinned human GOA annotates 5 of
+    44 mapped members to this term or a descendant (ALDH1A1, CYP2C8, CYP3A4, CYP3A5, CYP3A7).
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MEXP-2128/E-MEXP-2128_A-AFFY-44-analytics.tsv
+    reference_title: E-MEXP-2128 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The released g3_g1 rows include CYP2C8 (probe 208147_s_at, log2 fold change +1.7, adjusted
+      P 0.0098244), ALDH1A1 (probe 212224_at, log2 fold change +1.2, adjusted P 0.0011956).
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: Carrier membership for GO:0042573 uses human GOA propagated through the 2026-07-26 GO hierarchy.

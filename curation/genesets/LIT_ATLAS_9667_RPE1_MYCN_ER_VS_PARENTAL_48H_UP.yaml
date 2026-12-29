@@ -1,0 +1,126 @@
+gene_set_id: LIT:ATLAS_9667_RPE1_MYCN_ER_VS_PARENTAL_48H_UP
+gene_set_name: ATLAS_9667_RPE1_MYCN_ER_VS_PARENTAL_48H_UP
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+series: SERIES:ATLAS_9667_RPE1_MYCN_ER_VS_PARENTAL_48H
+series_role: higher in the treated MYCN-ER line, including matrix organization genes and the pigment-organelle
+  marker GPR143
+n_genes: 88
+description: In hTERT-immortalized retinal pigment epithelial cells, 88 genes had higher RNA abundance for
+  the inducible MYCN-ER line versus parental hTERT-RPE1 after 48 h in 400 nM 4-hydroxytamoxifen. Both lines
+  received the drug. Each group comprises four biological replicate cultures with four sequencing runs per
+  culture. In the 0 h ethanol comparison (g8_g7), 55 of the 88 higher genes and 23 of the 35 lower genes already
+  met the same cutoffs in the same direction. The 48 h comparison includes pre-existing line differences and
+  cannot isolate the effect of MYCN induction. Membership comes from E-MTAB-9667-analytics.tsv, contrast g5_g2.
+  Bieke Decaesteker deposited the study. EMBL-EBI Expression Atlas reanalyzed the RNA-seq data (CC BY 4.0).
+  Atlas used DESeq2 1.10.1 at the gene level. Rows with adjusted P < 0.05 and log2 fold change ≥ +1 were mapped
+  to unique approved HGNC symbols using Ensembl gene IDs and an exact approved symbol in the gene-name field
+  for unmapped IDs. Unresolved or ambiguous rows were discarded. Each symbol is counted once, and symbols
+  passing both signs were excluded.
+contexts:
+- term:
+    id: CL:0002586
+    label: retinal pigment epithelial cell
+  context_type: cell_type
+  role_note: The inducible and parental lines both derive from hTERT-immortalized retinal pigment epithelial
+    cells.
+- term:
+    id: PR:P04198
+    label: N-myc proto-oncogene protein (human)
+  context_type: genetic_perturbation
+  role_note: The test line carries the inducible MYCN-ER fusion. The parental reference lacks the construct.
+- term:
+    id: CHEBI:44616
+    label: afimoxifene
+  context_type: chemical_perturbagen
+  role_note: Both lines received 400 nM 4-hydroxytamoxifen for 48 h. Drug exposure is shared across this comparison.
+associations:
+- term:
+    id: GO:0030198
+    label: extracellular matrix organization
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: Higher MATN2, COL11A1 and NID1 transcripts encode matrix constituents. TGFB2 and COLEC12 also
+    carry matrix organization annotations. Four of these five genes (MATN2, COL11A1, NID1 and TGFB2) already
+    passed the higher-arm cutoffs at 0 h. These carriers support a matrix component of the line difference
+    that was already present before drug exposure. The RNA measurements leave matrix deposition and remodeling
+    activity unresolved. Pinned human GOA annotates 5 of 88 released members (78 mapped to human GOA) to this
+    term or a descendant (COL11A1, COLEC12, MATN2, NID1, TGFB2).
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-9667/E-MTAB-9667-analytics.tsv
+    reference_title: E-MTAB-9667 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The released g5_g2 rows include MATN2 (ENSG00000132561, log2 fold change +1.4, adjusted P
+      0.00015103), COL11A1 (ENSG00000060718, log2 fold change +1.4, adjusted P 0.0010004), NID1 (ENSG00000116962,
+      log2 fold change +1.3, adjusted P 2.3957e-05), TGFB2 (ENSG00000092969, log2 fold change +1.1, adjusted
+      P 0.0030622), COLEC12 (ENSG00000158270, log2 fold change +1.3, adjusted P 0.0084527). In the 0 h ethanol
+      comparison (g8_g7), 55 of these 88 genes also met both thresholds with the same sign. Neither MYCN nor
+      CDKN1A met the cutoffs in either 48 h arm. A gene-level RNA count does not measure activation of the
+      MYCN-ER fusion protein.
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: Carrier membership for GO:0030198 uses human GOA propagated through the 2026-07-26 GO hierarchy.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-9667/E-MTAB-9667-configuration.xml
+    reference_title: E-MTAB-9667 assay groups
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: For contrast g5_g2, the numerator is g2 (test, 16 assay identifiers) and the denominator
+      is g5 (reference, 16). The Atlas comparison is 'MYCN-ER expression' vs 'wild type genotype' in '4-hydroxytamoxifen;
+      400 nanomolar' at '48 hour'. The study design and sample metadata document the comparison (https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-9667/E-MTAB-9667.idf.txt).
+      The technical replicate identifiers group the 16 run accessions per arm into four sets of four.
+  - reference: PMID:34262099
+    reference_title: MYCN-induced nucleolar stress drives an early senescence-like transcriptional program
+      in hTERT-immortalized RPE cells.
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    snippet: plated in T75 flasks overnight in four biological replicates
+    explanation: The bulk RNA-seq methods identify the biological replication for the engineered and parental
+      cultures.
+- term:
+    id: GO:0032438
+    label: melanosome organization
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  specificity: lineage_shared
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: GPR143 provides a pigment-organelle marker relevant to the retinal epithelial origin of these
+    cells. It is the sole annotated member for this term and was also higher at baseline. Its RNA abundance
+    does not establish a change in melanosome number, size or localization. Pinned human GOA annotates 1 of
+    88 released members (78 mapped to human GOA) to this term or a descendant (GPR143).
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-9667/E-MTAB-9667-analytics.tsv
+    reference_title: E-MTAB-9667 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The released g5_g2 rows include GPR143 (ENSG00000101850, log2 fold change +1.9, adjusted
+      P 1.5663e-07).
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: Carrier membership for GO:0032438 uses human GOA propagated through the 2026-07-26 GO hierarchy.
+published_analyses:
+- reference: PMID:34262099
+  reference_title: MYCN-induced nucleolar stress drives an early senescence-like transcriptional program in
+    hTERT-immortalized RPE cells.
+  analysis_role: original
+  tool: Gene Set Enrichment Analysis (GSEA)
+  membership_note: Figure 3b compares MYCN-ON samples with untreated MYCN-OFF. The Atlas lists compare the
+    two drug-treated lines at 48 h and apply per-gene thresholds.
+  summary: The authors report enrichment of p53 target genes at 48 and 72 h in their comparison. This historical
+    result concerns a different reference group.
+  snippet: compared to untreated MYCN-OFF

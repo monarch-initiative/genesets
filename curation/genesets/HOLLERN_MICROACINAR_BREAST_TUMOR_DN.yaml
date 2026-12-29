@@ -1,0 +1,144 @@
+gene_set_id: MSIGDB:HOLLERN_MICROACINAR_BREAST_TUMOR_DN
+gene_set_name: HOLLERN_MICROACINAR_BREAST_TUMOR_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 15
+description: >-
+  Transcripts lower in histologically classified microacinar mouse mammary tumors relative to other tumor
+  histologies. Supplementary Figure S2A–B intersects microacinar-versus-other comparisons, including EMT-like,
+  papillary and squamous tumors. Its independent GSEA panels compare microacinar with other tumors. This
+  human MSigDB release contains 15 mapped genes. The expression measurements and histology labels came
+  from mouse tissue.
+series: SERIES:HOLLERN_MICROACINAR_BREAST_TUMOR
+series_role: lower_in_microacinar_tumors
+contexts:
+  - term:
+      id: UBERON:0001911
+      label: mammary gland
+    context_type: anatomical_structure
+    role_note: The primary profiles were collected from histologically classified mouse mammary tumors.
+      The human MSigDB set comprises mapped genes.
+associations:
+  - term:
+      id: GO:0006693
+      label: prostaglandin metabolic process
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      HPGD and PTGES occur in the lower arm. They participate in prostaglandin degradation and synthesis
+      respectively, so their coordinated decrease cannot determine the net prostaglandin concentration.
+    evidence:
+      - reference: PMID:29346386
+        reference_title: Histological subtypes of mouse mammary tumors reveal conserved relationships
+          to human cancers.
+        supports: NEUTRAL
+        evidence_source: MODEL_ORGANISM
+        explanation: >-
+          The signed Downregulated_In_Microacinar row of File S1 includes HPGD, PTGES. The specimens were
+          classified by histology, and Figure S2 tests this arm in validation tumors.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.0003267527
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 15
+      target_size: 35
+      overlap_genes: [HPGD, PTGES]
+  - term:
+      id: GO:0030198
+      label: extracellular matrix organization
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      ADAMTS5 is the annotated carrier. TNC is also a lower member of the signature. The two transcripts
+      suggest a matrix component, with no direct measurement of matrix remodeling.
+    evidence:
+      - reference: PMID:29346386
+        reference_title: Histological subtypes of mouse mammary tumors reveal conserved relationships
+          to human cancers.
+        supports: NEUTRAL
+        evidence_source: MODEL_ORGANISM
+        explanation: >-
+          The signed Downregulated_In_Microacinar row of File S1 includes ADAMTS5, TNC. The specimens
+          were classified by histology, and Figure S2 tests this arm in validation tumors.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.1558854
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 15
+      target_size: 218
+      overlap_genes: [ADAMTS5]
+published_analyses:
+  - reference: PMID:29346386
+    reference_title: Histological subtypes of mouse mammary tumors reveal conserved relationships to human
+      cancers.
+    analysis_role: original
+    tool: GSEA
+    method: The authors tested the histology signature against ranked validation tumor profiles.
+    annotation_source: Study-defined mouse mammary histology signatures
+    membership_note: File S1 contains 16 nonempty source entries. The human release maps to 15 distinct
+      genes. The figure does not give the number of mapped genes contributing to the validation statistic.
+    correction: GSEA false discovery rate
+    data_url: https://doi.org/10.1371/journal.pgen.1007135.s002
+    summary: Supplementary Figure S2 panel F prints NES -1.37, nominal P 0.001 and FDR q 0.15 for this
+      signature in the validation profiles. The caption gives q = 0.015. The reported statistics here
+      follow the figure panel.
+    reported_terms:
+      - reported_label: Downregulated_In_Microacinar
+        authors_stance: highlighted
+        p_value: 0.001
+        p_adjust: 0.15
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 15
+    membership_note: The worksheet reports 15 tested genes for this 15-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Up, tests the higher direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: HOLLERN_MICROACINAR_BREAST_TUMOR_DN
+        authors_stance: reported
+        p_value: 0.04855
+        p_adjust: 0.20804
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 15
+    membership_note: The worksheet reports 15 tested genes for this 15-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Dn, tests the lower direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: HOLLERN_MICROACINAR_BREAST_TUMOR_DN
+        authors_stance: reported
+        p_value: 0.95145
+        p_adjust: 1
