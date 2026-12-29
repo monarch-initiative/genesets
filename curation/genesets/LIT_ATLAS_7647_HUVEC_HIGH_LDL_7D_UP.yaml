@@ -1,0 +1,126 @@
+gene_set_id: LIT:ATLAS_7647_HUVEC_HIGH_LDL_7D_UP
+gene_set_name: ATLAS_7647_HUVEC_HIGH_LDL_7D_UP
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 774
+series: SERIES:ATLAS_7647_HUVEC_HIGH_LDL_7D
+series_role: higher mitochondrial respiratory-chain transcripts after LDL exposure
+description: 'Gonnissen and colleagues profiled primary human umbilical vein endothelial cells. Expression
+  Atlas E-MTAB-7647 contrast g1_g2 compares cultures exposed to 1 mg/mL low-density lipoprotein for seven days
+  with control cultures grown for seven days in the same medium without added lipoprotein. The depositor specifies
+  0.4 mg/mL fructose in both media. Table 2 identifies four biological replicates per group.
+  Test group g2 and reference group g1 contain 4 and 4 RNA-seq assay identifiers, respectively. This arm contains
+  774 genes with adjusted P < 0.05 and log2 fold change ≥ +1. Atlas used DESeq2 1.10.1. We applied the thresholds
+  to the released gene statistics before symbol collapse. Ensembl gene IDs map to unique approved HGNC symbols,
+  with exact approved symbols as a fallback for unmapped IDs. Ambiguous mappings and symbols crossing both
+  signed cutoffs were excluded. Data credit: Gonnissen and colleagues and EMBL-EBI Expression Atlas (CC BY
+  4.0). Signed table: https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-7647/E-MTAB-7647-analytics.tsv'
+contexts:
+- term:
+    id: CL:0002618
+    label: endothelial cell of umbilical vein
+  context_type: cell_type
+  role_note: Primary human umbilical vein endothelial cells.
+- term:
+    id: GO:0034362
+    label: low-density lipoprotein particle
+  context_type: chemical_perturbagen
+  role_note: Human endothelial cultures received low-density lipoprotein at 1 mg/mL in the test condition.
+associations:
+- term:
+    id: GO:0071404
+    label: cellular response to low-density lipoprotein particle stimulus
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: Pinned human GOA annotates 2 of the 774 higher genes to cellular response to low-density lipoprotein
+    particle stimulus or a descendant (LPL, PPARG). The treatment identifies the stimulus. LPL and PPARG are
+    the only annotated higher transcripts, and the exact term has Bonferroni-adjusted P = 1. They support a
+    low-confidence link to lipid handling in the exposed cells.
+  insight: confirmatory
+  evidence:
+  - reference: PMID:31281593
+    reference_title: High Concentration of Low-Density Lipoprotein Results in Disturbances in Mitochondrial
+      Transcription and Functionality in Endothelial Cells.
+    evidence_source: IN_VITRO
+    supports: NEUTRAL
+    explanation: The paper establishes the seven-day LDL exposure. The two higher carrier genes come from the
+      signed Atlas table and human GOA.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-7647/E-MTAB-7647.idf.txt
+    reference_title: E-MTAB-7647 depositor protocol
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The IDF documents the experimental design and treatment. The configured assay groups and released
+      statistics determine the direction.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-7647/E-MTAB-7647-configuration.xml
+    reference_title: E-MTAB-7647 assay groups
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The configuration specifies test g2 and reference g1 for contrast g1_g2. Exposure, sample
+      identity and background follow the depositor metadata (https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-7647/E-MTAB-7647.idf.txt).
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-7647/E-MTAB-7647-analytics.tsv
+    reference_title: E-MTAB-7647 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The released row for PPARG (ENSG00000132170) has log2 fold change +1.1 and adjusted P 2.3816e-11
+      for g1_g2.
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: Carrier membership for GO:0071404 uses the 2026-08-05 human GAF propagated through the 2026-07-26
+      GO hierarchy.
+- term:
+    id: GO:0045271
+    label: respiratory chain complex I
+  aspect: cellular_component
+  category: core_component
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: Pinned human GOA annotates 7 of the 774 higher genes to respiratory chain complex I or a descendant
+    (MT-ND1, MT-ND2, MT-ND3, MT-ND4, MT-ND4L, MT-ND5, MT-ND6). All seven mitochondrially encoded complex I
+    subunit transcripts are higher. The exact term has Bonferroni-adjusted P = 1. Medium confidence rests on
+    the complete mitochondrial subunit set and the paper’s measurements of mitochondrial RNA. More subunit
+    RNA does not establish increased complex I assembly or activity.
+  insight: confirmatory
+  evidence:
+  - reference: PMID:31281593
+    reference_title: High Concentration of Low-Density Lipoprotein Results in Disturbances in Mitochondrial
+      Transcription and Functionality in Endothelial Cells.
+    evidence_source: IN_VITRO
+    supports: NEUTRAL
+    explanation: The authors measured higher mitochondrial RNA and DNA copy number. The Atlas gene counts establish
+      the direction of individual subunit transcripts.
+    snippet: an increase in mitochondrial DNA copy number and mitochondrial RNA transcripts
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-7647/E-MTAB-7647.idf.txt
+    reference_title: E-MTAB-7647 depositor protocol
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The IDF documents the experimental design and treatment. The configured assay groups and released
+      statistics determine the direction.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-7647/E-MTAB-7647-configuration.xml
+    reference_title: E-MTAB-7647 assay groups
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The configuration specifies test g2 and reference g1 for contrast g1_g2. Exposure, sample
+      identity and background follow the depositor metadata (https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-7647/E-MTAB-7647.idf.txt).
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-7647/E-MTAB-7647-analytics.tsv
+    reference_title: E-MTAB-7647 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The released row for MT-ND1 (ENSG00000198888) has log2 fold change +1.4 and adjusted P 5.4035e-31
+      for g1_g2.
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: Carrier membership for GO:0045271 uses the 2026-08-05 human GAF propagated through the 2026-07-26
+      GO hierarchy.
