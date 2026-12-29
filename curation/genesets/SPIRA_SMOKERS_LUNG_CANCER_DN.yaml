@@ -1,0 +1,104 @@
+gene_set_id: MSIGDB:SPIRA_SMOKERS_LUNG_CANCER_DN
+gene_set_name: SPIRA_SMOKERS_LUNG_CANCER_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+series: SERIES:SPIRA_SMOKERS_LUNG_CANCER
+series_role: bronchial epithelium of smokers without a lung cancer diagnosis
+n_genes: 15
+description: >-
+  Spira et al. profiled histologically normal bronchial epithelium from smokers evaluated for suspected
+  lung cancer. Figure 2 shows the 80 classifier probes. In GSE4115, the direction of every probe
+  agrees with the difference in mean RMA expression between the 60 cancer and 68 no-cancer samples
+  with explicit cancer_status metadata in the initial deposit. The DN arm contains 40 released source
+  identifiers mapping to 15 distinct current genes.
+contexts:
+- term:
+    id: UBERON:0002031
+    label: epithelium of bronchus
+  context_type: anatomical_structure
+  role_note: Both groups provided bronchial epithelial brushings at bronchoscopy. Cancer status is
+    the patient diagnosis. The profiled material was sampled from a normal-appearing airway.
+associations:
+- term:
+    id: GO:0006281
+    label: DNA repair
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: >-
+    DCLRE1C and GTF2H3 are the two DNA repair carriers. The Artemis nuclease and a TFIIH subunit
+    connect the no-cancer-higher transcripts to different repair mechanisms. The sampled epithelium
+    was not assayed for repair capacity. In the pinned human GOA, 2 of 15 mapped members carry this
+    term (439 of 19,412 background genes).
+  evidence:
+  - reference: PMID:17334370
+    reference_title: Airway epithelial gene expression in the diagnostic evaluation of smokers with
+      suspect lung cancer.
+    supports: NEUTRAL
+    evidence_source: HUMAN_CLINICAL
+    explanation: >-
+      The other block in Figure 2 supplies the 40 DN probes. Only 15 have a gene symbol in the pinned
+      release, which limits comparisons to the original probe-level functional groupings.
+  - reference: url:https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE4115
+    reference_title: GSE4115 series matrix
+    supports: NEUTRAL
+    evidence_source: HUMAN_CLINICAL
+    explanation: >-
+      Mean log2 signal differences calculated from the GSE4115 series matrix are DCLRE1C (219678_x_at,
+      -0.533 log2 expression difference), GTF2H3 (222104_x_at, -0.617 log2 expression difference).
+- term:
+    id: GO:0006979
+    label: response to oxidative stress
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  specificity: lineage_shared
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: >-
+    DUOX1 is the sole response-to-oxidative-stress carrier in the mapped arm. It encodes an oxidase
+    that can generate hydrogen peroxide. Its higher RNA level in the no-cancer group supports a redox
+    marker, without establishing antioxidant activity or protection from injury. In the pinned human
+    GOA, 1 of 15 mapped members carry this term (362 of 19,412 background genes).
+  evidence:
+  - reference: url:https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE4115
+    reference_title: GSE4115 series matrix
+    supports: NEUTRAL
+    evidence_source: HUMAN_CLINICAL
+    explanation: >-
+      Mean log2 signal differences calculated from the GSE4115 series matrix are DUOX1 (215800_at,
+      -0.446 log2 expression difference).
+published_analyses:
+- reference: PMID:17334370
+  reference_title: Airway epithelial gene expression in the diagnostic evaluation of smokers with
+    suspect lung cancer.
+  analysis_role: original
+  method: Functional groupings alongside the biomarker heat map in Figure 2. The figure labels the
+    probe sets by function without reporting term enrichment statistics.
+  membership_note: The original classifier contains 80 probes from both directions. The DN group
+    contains 40 probes.
+  summary: The authors describe antioxidant defense, ubiquitination and DNA repair among the cancer-lower
+    probes. The release retains 15 mapped genes for this arm, including two annotated DNA repair
+    carriers.
+- reference: PMID:28592245
+  reference_title: In silico identification of potential key regulatory factors in smoking-induced
+    lung cancer.
+  analysis_role: reanalysis
+  tool: Enrichr
+  method: The investigators ranked enriched items and counted how often they appeared among the top
+    ten across nine input lists.
+  annotation_source: ChEA, KEA, PPI hubs and KEGG
+  membership_note: The Spira panel was one input list combining both directions. The paper does not
+    provide the number of accepted identifiers for this run. This interpretation covers only the
+    DN arm.
+  summary: MAPK signaling frequently ranked among the top pathways across the nine lists. That frequency
+    does not give an arm-specific enrichment result.
