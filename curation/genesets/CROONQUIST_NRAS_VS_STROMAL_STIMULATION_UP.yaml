@@ -1,0 +1,222 @@
+gene_set_id: MSIGDB:CROONQUIST_NRAS_VS_STROMAL_STIMULATION_UP
+gene_set_name: CROONQUIST_NRAS_VS_STROMAL_STIMULATION_UP
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 41
+description: >-
+  Transcripts higher in human ANBL-6 myeloma cells expressing constitutively active NRAS. Croonquist et al.
+  compared three mutant samples with five samples recovered from marrow stromal coculture (three normal-donor
+  and two myeloma-donor stromal preparations). Both conditions supported proliferation. Of 41 source accessions,
+  MSigDB releases 41 distinct symbols. The enrichment query contains 41 symbols, of which 40 are in the annotated
+  human background.
+associations:
+  - term:
+      id: GO:0007265
+      label: Ras protein signal transduction
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:12791645
+        reference_title: Gene profiling of a myeloma cell line reveals similarities and unique signatures
+          among IL-6 response, N-ras-activating mutations, and coculture with bone marrow stromal cells.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          Table 4 reports NRAS 304.88-fold higher than after stromal contact. The second signaling accession
+          AF043722, called Rap2 in the table, maps to RASGRP2 and was 12.03-fold higher.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.008411555
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 40
+      target_size: 67
+      overlap_genes: [NRAS, RASGRP2]
+    curator_note: >-
+      NRAS and RASGRP2 carry Ras signaling annotations. NRAS includes the introduced driver, while RASGRP2
+      encodes an exchange factor in the higher list. The array measures transcripts.
+  - term:
+      id: GO:0000165
+      label: MAPK cascade
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:12791645
+        reference_title: Gene profiling of a myeloma cell line reveals similarities and unique signatures
+          among IL-6 response, N-ras-activating mutations, and coculture with bone marrow stromal cells.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          Table 4 reports DUSP6 9.52-fold higher and DUSP4 9.28-fold higher in the mutant cells. Figure 6
+          separately identifies DUSP6 as selectively induced by the mutant.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.04439141
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 40
+      target_size: 163
+      overlap_genes: [DUSP6, NRAS]
+    curator_note: >-
+      NRAS and DUSP6 carry the cascade annotation. DUSP4 is also higher in the release. The phosphatase transcripts
+      support a feedback response without establishing the direction of kinase activity.
+  - term:
+      id: GO:0004950
+      label: chemokine receptor activity
+    aspect: molecular_function
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:12791645
+        reference_title: Gene profiling of a myeloma cell line reveals similarities and unique signatures
+          among IL-6 response, N-ras-activating mutations, and coculture with bone marrow stromal cells.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          Table 4 lists U20350, the accession for CX3CR1, as 29.09-fold higher in the mutant cells. The paper
+          measured receptor expression without a chemotaxis assay.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.0018537
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 40
+      target_size: 31
+      overlap_genes: [CCR2, CX3CR1]
+    curator_note: >-
+      CCR2 and CX3CR1 encode chemokine receptors in the higher arm. CCL3 is absent from this contrast. The
+      receptor transcripts do not identify an active ligand.
+  - term:
+      id: GO:0006601
+      label: creatine biosynthetic process
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: low
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    evidence:
+      - reference: PMID:12791645
+        reference_title: Gene profiling of a myeloma cell line reveals similarities and unique signatures
+          among IL-6 response, N-ras-activating mutations, and coculture with bone marrow stromal cells.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          The source accession S68805 maps to GATM on the MSigDB card for Supplementary Data 2D. The authors
+          classify the differential transcripts by function in Figure 3D.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.004117022
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 40
+      target_size: 2
+      overlap_genes: [GATM]
+    curator_note: >-
+      GATM is the sole annotated creatine biosynthesis enzyme in the higher arm. Its expression identifies
+      a metabolic marker. Creatine production was not measured.
+contexts:
+  - term:
+      id: CL:0010001
+      label: stromal cell of bone marrow
+    context_type: cell_type
+    role_note: Coculture partner in the comparator condition. The authors isolated the myeloma cell fraction
+      for expression profiling.
+published_analyses:
+  - reference: PMID:12791645
+    reference_title: Gene profiling of a myeloma cell line reveals similarities and unique signatures among
+      IL-6 response, N-ras-activating mutations, and coculture with bone marrow stromal cells.
+    analysis_role: original
+    tool: BRB-ArrayTools 2.0
+    method: Class comparison by univariate F tests, with a global permutation test. The authors classified
+      differentially expressed transcripts by function using public databases.
+    membership_note: MSigDB assigns 41 accessions to this arm of Supplementary Data 2D. Of those, 0 have no
+      current mapping. The release contains 41 distinct genes.
+    data_url: https://doi.org/10.1182/blood-2003-04-1227
+    summary: Table 4 gives selected transcripts from the 157 differential genes reported across the two directions
+      at P < 0.001. Rows under the lower heading show positive fold magnitudes.
+  - reference: PMID:23424639
+    reference_title: A microarray platform-independent classification tool for cell of origin class allows
+      comparative analysis of gene expression in diffuse large B-cell lymphoma.
+    analysis_role: reanalysis
+    tool: Hypergeometric test
+    method: Test overlap with the activated B-cell-like diffuse large B-cell lymphoma meta-profile.
+    annotation_source: MSigDB v3.1 C2 in a collection of 12,323 signatures
+    membership_size: 41
+    correction: False discovery rate
+    data_url: https://journals.plos.org/plosone/article/file?type=supplementary&id=10.1371/journal.pone.0055895.s009
+    summary: Table S8 gives 2 overlapping genes. The tested signature contained 41 genes.
+    reported_terms:
+      - reported_label: CROONQUIST_NRAS_VS_STROMAL_STIMULATION_UP
+        authors_stance: reported
+        p_value: 0.149835255684738
+        p_adjust: 0.513541324793099
+        significant: false
+  - reference: PMID:23424639
+    reference_title: A microarray platform-independent classification tool for cell of origin class allows
+      comparative analysis of gene expression in diffuse large B-cell lymphoma.
+    analysis_role: reanalysis
+    tool: Hypergeometric test
+    method: Test overlap with the germinal center B-cell-like diffuse large B-cell lymphoma meta-profile.
+    annotation_source: MSigDB v3.1 C2 in a collection of 12,323 signatures
+    membership_size: 41
+    correction: False discovery rate
+    data_url: https://journals.plos.org/plosone/article/file?type=supplementary&id=10.1371/journal.pone.0055895.s009
+    summary: Table S8 gives 1 overlapping gene. The tested signature contained 41 genes.
+    reported_terms:
+      - reported_label: CROONQUIST_NRAS_VS_STROMAL_STIMULATION_UP
+        authors_stance: reported
+        p_value: 0.500318521720405
+        p_adjust: 0.761777283963462
+        significant: false
+  - reference: PMID:23424639
+    reference_title: A microarray platform-independent classification tool for cell of origin class allows
+      comparative analysis of gene expression in diffuse large B-cell lymphoma.
+    analysis_role: reanalysis
+    tool: Hypergeometric test
+    method: Repeat the class overlap analysis across individual lymphoma datasets for the activated B-cell-like
+      class.
+    data_url: https://journals.plos.org/plosone/article/file?type=supplementary&id=10.1371/journal.pone.0055895.s010
+    summary: Table S9 reports enrichment in 2 datasets with consistent direction and mean Z score 2.45.
+    reported_terms:
+      - reported_label: CROONQUIST_NRAS_VS_STROMAL_STIMULATION_UP
+        authors_stance: reported
+  - reference: PMID:25901794
+    reference_title: Oncogenic NRAS Primes Primary Acute Myeloid Leukemia Cells for Differentiation.
+    analysis_role: reanalysis
+    tool: GSEA 2.0.10
+    method: Compare 12 NRAS-mutant and 19 wild-type RAS primary AML samples with inv(16) using a weighted
+      signal-to-noise metric.
+    correction: GSEA false discovery rate
+    membership_size: 20
+    data_url: https://journals.plos.org/plosone/article/file?type=supplementary&id=10.1371/journal.pone.0123181.s006
+    summary: Table S5 ranks this signature 24 among sets enriched on the mutant side, with FDR q = 1.0.
+    reported_terms:
+      - reported_label: CROONQUIST_NRAS_VS_STROMAL_STIMULATION_UP
+        authors_stance: reported
+        p_adjust: 1.0
+        significant: false
+series: SERIES:CROONQUIST_NRAS_VS_STROMAL_STIMULATION
+series_role: up

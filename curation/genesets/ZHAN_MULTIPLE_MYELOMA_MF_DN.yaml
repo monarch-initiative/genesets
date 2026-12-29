@@ -1,0 +1,184 @@
+gene_set_id: MSIGDB:ZHAN_MULTIPLE_MYELOMA_MF_DN
+gene_set_name: ZHAN_MULTIPLE_MYELOMA_MF_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 45
+description: >-
+  Zhan et al. profiled CD138-enriched bone marrow plasma cells from newly diagnosed patients with multiple
+  myeloma (256 training and 158 validation cases). Table S3 lists 50 classifier probes with lower expression
+  in the MAF-family (MF) class relative to other myeloma classes. MAF and MAFB expression spikes generally
+  identify this subgroup. The released lists consist of subgroup markers and include neither transcription
+  factor. The 50 source probes map to 45 distinct released human genes.
+series: SERIES:ZHAN_MULTIPLE_MYELOMA_MF
+series_role: MF_lower
+contexts:
+  - term:
+      id: CL:0000786
+      label: plasma cell
+    context_type: cell_type
+    role_note: CD138-enriched plasma cells from patients at diagnosis.
+  - term:
+      id: UBERON:0002371
+      label: bone marrow
+    context_type: anatomical_structure
+    role_note: Bone marrow aspirates supplied the expression samples.
+associations:
+  - term:
+      id: GO:0030178
+      label: negative regulation of Wnt signaling pathway
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      DKK1, a secreted Wnt antagonist, is lower in the MF class. TMEM170B also carries this annotation.
+      The sign applies to the inhibitors’ transcripts and gives no direct measure of Wnt activity.
+    evidence:
+      - reference: PMID:16728703
+        reference_title: The molecular classification of multiple myeloma.
+        supports: SUPPORT
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Table S3 assigns the DKK1 probe 204602_at a negative MF classifier score (SAM −5.26).
+          This measures lower RNA for a Wnt inhibitor in MF plasma cells.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.03916643
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 39
+      target_size: 156
+      overlap_genes: [DKK1, TMEM170B]
+  - term:
+      id: GO:0019209
+      label: kinase activator activity
+    aspect: molecular_function
+    category: marker_driven_plausible
+    confidence: low
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      ITSN1, MOB1B, NRG3 and RGCC carry kinase activator annotations. They span distinct signaling systems,
+      so their lower expression cannot be assigned to one shared kinase.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.0002783467
+      p_adjust: 1.0
+      overlap: 4
+      query_size: 39
+      target_size: 158
+      overlap_genes: [ITSN1, MOB1B, NRG3, RGCC]
+  - term:
+      id: GO:0019992
+      label: diacylglycerol binding
+    aspect: molecular_function
+    category: marker_driven_plausible
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      PRKCA and RAPGEF2 encode diacylglycerol-binding signaling proteins on the lower side. The study
+      did not measure diacylglycerol or the activation of either protein.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.0004636451
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 39
+      target_size: 16
+      overlap_genes: [PRKCA, RAPGEF2]
+published_analyses:
+  - reference: PMID:36853944
+    reference_title: Mouse models of human multiple myeloma subgroups.
+    analysis_role: reanalysis
+    tool: tmod
+    method: >-
+      Winkler et al. tested ortholog-mapped human myeloma signatures against ranked expression in mouse
+      marrow plasma cells using tmod.
+    annotation_source: Mouse Ensembl-mapped Zhan subgroup signatures
+    membership_size: 31
+    membership_note: >-
+      Table S6 counts 31 mouse Ensembl-annotated genes for this arm of Zhan Table S3. This historical
+      mouse count is distinct from the 45 human symbols in the present release.
+    data_url: https://edoc.mdc-berlin.de/id/eprint/23174/7/23174suppl.pdf#page=25
+    summary: >-
+      Table S6 lists this signed set among the GSEA inputs and gives the number of genes with mouse Ensembl
+      annotation. The table does not report a set-specific enrichment score or P value.
+    reported_terms:
+      - reported_label: Zhan_MF_DOWN
+        authors_stance: reported
+  - reference: PMID:31432181
+    reference_title: Clinical significance and prospective molecular mechanism of C‑C motif chemokine
+      receptors in patients with early‑stage pancreatic ductal adenocarcinoma after pancreaticoduodenectomy.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: >-
+      Zhou et al. compared the CCR5-high and CCR5-low halves of an early-stage pancreatic ductal adenocarcinoma
+      cohort after pancreaticoduodenectomy.
+    annotation_source: MSigDB C2
+    membership_size: 37
+    membership_note: >-
+      The historical table reports 37 mapped genes. MSigDB v2026.2.Hs has 45 distinct human symbols.
+    correction: GSEA FDR q value
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6775805.1/Supplementary_Data4.pdf#page=7
+    summary: >-
+      Table SIII reports positive enrichment on the CCR5-high side (NES 1.727624, FDR q 0.09460394).
+    reported_terms:
+      - reported_label: ZHAN_MULTIPLE_MYELOMA_MF_DN
+        authors_stance: reported
+        p_value: 0.012
+        p_adjust: 0.09460394
+  - reference: PMID:31432181
+    reference_title: Clinical significance and prospective molecular mechanism of C‑C motif chemokine
+      receptors in patients with early‑stage pancreatic ductal adenocarcinoma after pancreaticoduodenectomy.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: >-
+      Zhou et al. compared the CCR6-high and CCR6-low halves of an early-stage pancreatic ductal adenocarcinoma
+      cohort after pancreaticoduodenectomy.
+    annotation_source: MSigDB C2
+    membership_size: 37
+    membership_note: >-
+      The historical table reports 37 mapped genes. MSigDB v2026.2.Hs has 45 distinct human symbols.
+    correction: GSEA FDR q value
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6775805.1/Supplementary_Data6.pdf#page=6
+    summary: >-
+      Table SV reports positive enrichment on the CCR6-high side (NES 1.757277, FDR q 0.09912).
+    reported_terms:
+      - reported_label: ZHAN_MULTIPLE_MYELOMA_MF_DN
+        authors_stance: reported
+        p_value: 0.009823
+        p_adjust: 0.09912
+  - reference: PMID:31432181
+    reference_title: Clinical significance and prospective molecular mechanism of C‑C motif chemokine
+      receptors in patients with early‑stage pancreatic ductal adenocarcinoma after pancreaticoduodenectomy.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: >-
+      Zhou et al. compared the CCR9-high and CCR9-low halves of an early-stage pancreatic ductal adenocarcinoma
+      cohort after pancreaticoduodenectomy.
+    annotation_source: MSigDB C2
+    membership_size: 37
+    membership_note: >-
+      The historical table reports 37 mapped genes. MSigDB v2026.2.Hs has 45 distinct human symbols.
+    correction: GSEA FDR q value
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6775805.1/Supplementary_Data8.pdf#page=9
+    summary: >-
+      Table SVII reports positive enrichment on the CCR9-high side (NES 1.624873, FDR q 0.252619).
+    reported_terms:
+      - reported_label: ZHAN_MULTIPLE_MYELOMA_MF_DN
+        authors_stance: reported
+        p_value: 0.041667
+        p_adjust: 0.252619

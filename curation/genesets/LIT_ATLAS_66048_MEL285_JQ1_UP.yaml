@@ -1,0 +1,104 @@
+gene_set_id: LIT:ATLAS_66048_MEL285_JQ1_UP
+gene_set_name: ATLAS_66048_MEL285_JQ1_UP
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+series: SERIES:ATLAS_66048_MEL285_JQ1
+series_role: higher RNA, including histones and glutathione synthesis factors
+n_genes: 160
+description: The signed comparison of JQ1-exposed Mel285 uveal melanoma cells with their Atlas reference group
+  (g15, labeled “none”) identified 160 genes with higher RNA abundance in the test group. The pinned GO release
+  has no response-to-JQ1 term. The drug is recorded in the treatment context. The measured response is differential
+  RNA abundance. Membership comes from E-GEOD-66048_A-AFFY-37-analytics.tsv, contrast g15_g8, deposited by
+  Ambrosini, Musi, Sawle and Schwartz and reanalyzed by EMBL-EBI Expression Atlas (CC BY 4.0). Atlas used
+  limma 3.28.21 at the probe level. Rows with adjusted P < 0.05 and log2 fold change ≥ +1 were mapped to unique
+  approved HGNC symbols using Ensembl gene IDs and exact approved gene names for unmapped IDs. Unresolved
+  or ambiguous rows were discarded. Each symbol is counted once, and symbols passing both signs were excluded.
+contexts:
+- term:
+    id: CL:0000148
+    label: melanocyte
+  context_type: cell_type
+  role_note: This term records the lineage of the Mel285 uveal melanoma cells in both Atlas assay groups.
+- term:
+    id: CHEBI:137113
+    label: JQ1
+  context_type: chemical_perturbagen
+  role_note: Atlas compares JQ1 (g8) with the reference labeled “none” (g15). GEO calls all three reference
+    samples untreated (GSM1613531–GSM1613533). The microarray methods in PMID:26397223 specify “medium containing
+    0.2% DMSO or 500 nM JQ1 for 24 hours”. The individual control records do not specify a vehicle.
+associations:
+- term:
+    id: GO:0000786
+    label: nucleosome
+  aspect: cellular_component
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: The higher arm includes clustered core histones and a linker histone. This captures histone
+    RNA abundance rather than nucleosome occupancy. Pinned human GOA annotates 6 of 155 mapped members to
+    this term or a descendant (H1-2, H2AC11, H2AC6, H2BC10, H2BC21, H2BC9).
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-66048/E-GEOD-66048_A-AFFY-37-analytics.tsv
+    reference_title: E-GEOD-66048 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The released g15_g8 rows include H2AC6 (probe 215071_s_at, log2 fold change +2.4, adjusted
+      P 2.4779e-06), H2BC21 (probe 202708_s_at, log2 fold change +2.4, adjusted P 3.2398e-06), H1-2 (probe
+      209398_at, log2 fold change +1.9, adjusted P 3.2398e-06).
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: Carrier membership for GO:0000786 uses human GOA propagated through the 2026-07-26 GO hierarchy.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-66048/E-GEOD-66048-configuration.xml
+    reference_title: E-GEOD-66048 assay groups
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: For contrast g15_g8, the numerator is g8 (test, 3 assay identifiers) and the denominator
+      is g15 (reference, 3). The Atlas comparison is 'BRD4 inhibitor JQ1' vs 'none' in 'Mel285'. The study
+      design and sample metadata document the comparison (https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-66048/E-GEOD-66048.idf.txt).
+- term:
+    id: GO:0006749
+    label: glutathione metabolic process
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: Higher glutathione synthesis and recycling transcripts accompany the histone response. Glutathione
+    concentration was not measured by this array. Pinned human GOA annotates 4 of 155 mapped members to this
+    term or a descendant (G6PD, GCLC, GCLM, GSR).
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-66048/E-GEOD-66048_A-AFFY-37-analytics.tsv
+    reference_title: E-GEOD-66048 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The released g15_g8 rows include GSR (probe 205770_at, log2 fold change +1.3, adjusted P
+      0.00031406), GCLC (probe 202923_s_at, log2 fold change +1.1, adjusted P 7.0298e-05), GCLM (probe 203925_at,
+      log2 fold change +1, adjusted P 0.00015567).
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: Carrier membership for GO:0006749 uses human GOA propagated through the 2026-07-26 GO hierarchy.
+published_analyses:
+- reference: PMID:26397223
+  reference_title: BRD4-targeted therapy induces Myc-independent cytotoxicity in Gnaq/11-mutatant uveal melanoma
+    cells.
+  analysis_role: original
+  tool: Ingenuity Pathway Analysis
+  method: Pathway enrichment
+  membership_note: The authors performed pathway analysis on expression changes in GNAQ/GNA11-mutant cells.
+    Mel285 was wild type at both loci and among the least sensitive lines in their viability assay. The Atlas
+    arm contains transcripts that changed in Mel285 after JQ1 exposure.
+  summary: The authors reported cell-cycle, apoptosis and DNA damage response genes among JQ1-associated changes
+    in their analysis.
+  snippet: Mel285 and C8161, were the least sensitive to JQ1 with IC50 values well above 2000 nM.

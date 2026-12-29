@@ -37,7 +37,7 @@ matches the 72 genes reported by Feuermann et al.
 
 **MSigDB lists.** The paper also tested 1,800 MSigDB v3.1 C2 lists (2013).
 1,707 of them are in the current MSigDB C2 CGP sets fetched by the AIGR
-change-set eval (`evals/aigr_changeset`). Their membership has drifted (median
+change-set eval (`evals/aigr_changeset` in genesets-rs). Their membership has drifted (median
 Jaccard 0.74), so they are not copied here.
 
 **Not obtained:** the "top 100 multifunctional genes" list the paper used to

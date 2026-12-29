@@ -1,0 +1,205 @@
+gene_set_id: MSIGDB:MISHRA_CARCINOMA_ASSOCIATED_FIBROBLAST_UP
+gene_set_name: MISHRA_CARCINOMA_ASSOCIATED_FIBROBLAST_UP
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 26
+description: >-
+  Mishra et al. compared RNA from human bone marrow mesenchymal stem cells grown for 30 days in breast tumor-conditioned
+  medium with control-medium and 5-azacytidine-treated cultures. Figure 3D restricted the analysis to 100 previously
+  reported carcinoma-associated fibroblast markers. The paper reports 53 higher and 47 lower markers, calls each
+  printed list a top 25, and names 24 per arm. All 24 identifiers printed as higher in conditioned medium map to
+  the release. MyGeneSet adds GMNN and TNNC1. The released HBA2 is outside the pinned GOA background, leaving 25
+  of the 26 query symbols.
+series: SERIES:MISHRA_CARCINOMA_ASSOCIATED_FIBROBLAST
+series_role: higher_in_tumor_conditioned_medium
+contexts:
+  - term:
+      id: CL:0000134
+      label: mesenchymal stem cell
+    context_type: cell_type
+    role_note: Cultured human mesenchymal stem cells were the expression source.
+  - term:
+      id: UBERON:0002371
+      label: bone marrow
+    context_type: anatomical_structure
+    role_note: The mesenchymal cells originated in bone marrow.
+associations:
+  - term:
+      id: GO:0005589
+      label: collagen type VI trimer
+    aspect: cellular_component
+    category: core_component
+    confidence: high
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:18519693
+        reference_title: Carcinoma-associated fibroblast-like differentiation of human mesenchymal stem cells.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          Figure 3D and its accompanying Results list COL6A1 and COL6A2 among the higher transcripts in the
+          conditioned cultures.
+      - reference: PMID:9516440
+        reference_title: The role of the alpha3(VI) chain in collagen VI assembly. Expression of an alpha3(VI) chain
+          lacking N-terminal modules N10-N7 restores collagen VI assembly, secretion, and matrix deposition in an
+          alpha3(VI)-deficient cell line.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        snippet: the alpha1(VI), alpha2(VI), and alpha3(VI) chains
+        explanation: >-
+          Independent biochemical work established the contribution of the three subunits to collagen VI assembly.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 1.588559e-05
+      p_adjust: 0.3333433
+      overlap: 2
+      query_size: 25
+      target_size: 5
+      overlap_genes: [COL6A1, COL6A2]
+    curator_note: >-
+      COL6A1 and COL6A2 encode two chains of type VI collagen. The third canonical chain, COL6A3, occurs in the
+      broader pathway analysis but is absent from this marker list. The expression data support a matrix-producing
+      phenotype without establishing trimer secretion.
+  - term:
+      id: GO:0030198
+      label: extracellular matrix organization
+    aspect: biological_process
+    category: core_process
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.03178939
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 25
+      target_size: 218
+      overlap_genes: [CTSK, MMP9]
+    curator_note: >-
+      CTSK and MMP9 are the only two query carriers. Their disassembly annotation also reaches the broader matrix
+      organization term in the pinned GO hierarchy. TNC, COL6A1 and COL6A2 give context for the matrix program.
+      The expression study measured RNA and did not assay rates of deposition or proteolysis.
+  - term:
+      id: GO:0022617
+      label: extracellular matrix disassembly
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.001392086
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 25
+      target_size: 43
+      overlap_genes: [CTSK, MMP9]
+    curator_note: >-
+      CTSK and MMP9 encode matrix-degrading proteases and carry the disassembly annotation. Their expression adds
+      a degradative component to the matrix signature.
+  - term:
+      id: GO:0048008
+      label: platelet-derived growth factor receptor signaling pathway
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.0003620634
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 25
+      target_size: 22
+      overlap_genes: [PDGFA, PDGFRB]
+    curator_note: >-
+      PDGFA and PDGFRB carry this pathway annotation. They indicate expression of members of the PDGF signaling
+      system. Coexpression does not establish a cognate ligand-receptor interaction or receptor phosphorylation.
+published_analyses:
+  - reference: PMID:18519693
+    reference_title: Carcinoma-associated fibroblast-like differentiation of human mesenchymal stem cells.
+    analysis_role: original
+    tool: KEGG pathway analysis
+    method: Figure 3C and Table 1 summarize pathways among all genes induced by conditioned medium.
+    annotation_source: KEGG
+    membership_note: The pathway analysis used the larger induced expression profile. Figure 3D separately restricted
+      the comparison to previously reported CAF markers.
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC2725025/#T1
+    summary: Focal adhesion included TNC and COL6A1. The authors also highlighted MAPK signaling.
+    reported_terms:
+      - reported_label: Focal adhesion
+        p_value: 0.0148
+        authors_stance: highlighted
+      - reported_label: MAPK signaling pathway
+        p_value: 0.0001
+        authors_stance: highlighted
+  - reference: PMID:27028324
+    reference_title: Unsupervised analysis reveals two molecular subgroups of serous ovarian cancer with distinct
+      gene expression profiles and survival.
+    analysis_role: reanalysis
+    tool: BRB-ArrayTools 4.4.0
+    method: LS permutation and Efron–Tibshirani gene set tests compared ovarian cancer expression clusters with
+      different overall survival.
+    annotation_source: MSigDB C2
+    membership_size: 51
+    membership_note: Supplementary Table 5 labels this count as genes. It is larger than the 24 current released
+      symbols. The table does not report the membership mapping.
+    correction: Benjamini–Hochberg FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC4869753.1/432_2016_2147_MOESM11_ESM.pdf
+    summary: Row 75 reports FDR-corrected LS permutation P = 0.00005 and FDR-corrected positive GSA P < 0.005.
+  - reference: PMID:29029429
+    reference_title: Twist1 is highly expressed in cancer-associated fibroblasts of esophageal squamous cell carcinoma
+      with a prognostic significance.
+    analysis_role: reanalysis
+    tool: Broad GSEA
+    method: The study compared 40 TWIST1-high and 39 TWIST1-low esophageal cancer samples selected from 196 TCGA
+      cases.
+    annotation_source: MSigDB M18292
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5630329/#F6
+    summary: The CAF signature was enriched in TWIST1-high samples, with NES 2.24 and FDR q < 0.001.
+  - reference: PMID:31135379
+    reference_title: Fra-2-expressing macrophages promote lung fibrosis in mice.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: Figure 1B compared whole-lung RNA sequencing from six-week-old Fra-2 transgenic mice and wild-type littermates,
+      three per group.
+    data_url: https://doi.org/10.1172/JCI125366
+    summary: The Mishra UP signature was enriched in the transgenic lungs, with NES 1.56, nominal P = 0.020 and
+      FDR q = 0.037.
+  - reference: PMID:32437477
+    reference_title: Aberrant expression of CPSF1 promotes head and neck squamous cell carcinoma via regulating
+      alternative splicing.
+    analysis_role: reanalysis
+    tool: GSVA single-sample GSEA
+    method: The authors scored gene sets on RSEM expression in their head and neck cancer CPSF1 comparison.
+    data_url: https://doi.org/10.1371/journal.pone.0233380
+    summary: The results and Figure S11B identify the Mishra signature among the cancer-related sets in the CPSF1
+      overexpression comparison.
+  - reference: PMID:38336371
+    reference_title: Multiomic molecular characterization of the response to combination immunotherapy in MSS/pMMR
+      metastatic colorectal cancer.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: Supplementary Figure S2B compared REGONIVO responders with nonresponders in metastatic colorectal cancer.
+    data_url: https://jitc.bmj.com/content/jitc/suppl/2024/02/10/jitc-2023-008210.DC1/jitc-2023-008210supp001_data_supplement.pdf
+    summary: The CAF signature was higher in responders, with ES 0.67, NES 2.07, nominal P < 0.01 and FDR q < 0.01.

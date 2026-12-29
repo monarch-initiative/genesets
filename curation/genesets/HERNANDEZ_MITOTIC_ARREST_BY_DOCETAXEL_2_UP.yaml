@@ -1,0 +1,156 @@
+gene_set_id: MSIGDB:HERNANDEZ_MITOTIC_ARREST_BY_DOCETAXEL_2_UP
+gene_set_name: HERNANDEZ_MITOTIC_ARREST_BY_DOCETAXEL_2_UP
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 64
+description: >-
+  The MDA-MB-231 100 nM worksheet in Hernández-Vargas et al. contains 68 accessions
+  with positive fold changes after docetaxel treatment. GSE5149 profiled treated cells
+  at 8, 24 and 48 hours on duplicate arrays normalized to untreated cells. The authors
+  report mitotic arrest followed by apoptosis at 100 nM. The worksheet provides a
+  single signed value per accession. MSigDB maps this arm to 62 distinct symbols.
+  MyGeneSet additionally supplies RGPD1, TOX4. The benchmark uses 64 members,
+  including 60 in the human GOA background. Fisher statistics use single-query
+  Bonferroni correction across 20,984 terms.
+contexts:
+  - term:
+      id: CHEBI:755540
+      label: docetaxel
+    context_type: chemical_perturbagen
+    role_note: GSE5149 reports docetaxel exposure at 100 nM in MDA-MB-231 cells. Hydration state is unspecified.
+associations:
+  - term:
+      id: GO:0097327
+      label: response to antineoplastic agent
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_gap
+    insight: confirmatory
+    evidence:
+      - reference: PMID:17099726
+        reference_title: 'Molecular profiling of docetaxel cytotoxicity in breast cancer cells: uncoupling of aberrant mitosis
+          and apoptosis.'
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          GSE5149 identifies docetaxel and the untreated controls. The signed MDA-MB-231 100
+          nM worksheet defines the positive arm of this contrast.
+    curator_note: >-
+      GADD45A and PLK1 have positive fold changes. TUBB is absent from both arms for this
+      cell line. The controlled drug exposure defines the response. No member carries this
+      term in the propagated human GOA annotations.
+  - term:
+      id: GO:0000278
+      label: mitotic cell cycle
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:17099726
+        reference_title: 'Molecular profiling of docetaxel cytotoxicity in breast cancer cells: uncoupling of aberrant mitosis
+          and apoptosis.'
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          The MDA-MB-231 100 nM worksheet has positive fold changes for CKS2, PLK1 and TPR.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.2472623
+      p_adjust: 1.0
+      overlap: 3
+      query_size: 60
+      target_size: 557
+      overlap_genes: [CKS2, PLK1, TPR]
+    curator_note: >-
+      CKS2, PLK1 and TPR are mitotic cell-cycle carriers with positive source rows. The
+      study establishes accumulation in mitosis. Increased abundance of these transcripts
+      could reflect the composition of the treated cell population.
+  - term:
+      id: GO:0007094
+      label: mitotic spindle assembly checkpoint signaling
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.003614873
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 60
+      target_size: 29
+      overlap_genes: [PLK1, TPR]
+    curator_note: >-
+      PLK1 and TPR are the annotated spindle-checkpoint members. Their induction provides
+      a checkpoint-related component of the mitotic response. These arrays did not measure
+      checkpoint engagement.
+  - term:
+      id: GO:0006915
+      label: apoptotic process
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:17099726
+        reference_title: 'Molecular profiling of docetaxel cytotoxicity in breast cancer cells: uncoupling of aberrant mitosis
+          and apoptosis.'
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          The MDA-MB-231 worksheet reports positive fold changes for ELMO1 and GADD45A and two
+          positive accessions for SOD2.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.2373435
+      p_adjust: 1.0
+      overlap: 3
+      query_size: 60
+      target_size: 545
+      overlap_genes: [ELMO1, GADD45A, SOD2]
+    curator_note: >-
+      ELMO1, GADD45A and SOD2 carry the apoptotic-process annotation. The authors measured
+      apoptosis at the cellular level. These expression changes provide limited evidence
+      about how the cells underwent death.
+  - term:
+      id: GO:0042438
+      label: melanin biosynthetic process
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: low
+    specificity: broadly_expressed
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 2.32714e-06
+      p_adjust: 0.04883271
+      overlap: 3
+      query_size: 60
+      target_size: 9
+      overlap_genes: [DCT, TYR, TYRP1]
+    curator_note: >-
+      DCT, TYR and TYRP1 have positively signed probes and carry melanin biosynthetic
+      annotations. The origin of this pigment-lineage signal in a breast carcinoma line is
+      uncertain. Pigment synthesis was not measured.

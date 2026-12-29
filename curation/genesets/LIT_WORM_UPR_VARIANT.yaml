@@ -1,0 +1,104 @@
+gene_set_id: LIT:WORM_UPR_VARIANT
+gene_set_name: WORM_UPR_VARIANT
+collection: LIT:GENETIC
+taxon:
+  id: NCBITaxon:6239
+  label: Caenorhabditis elegans
+direction: NA
+n_genes: 89
+description: >-
+  Genes whose perturbation WormBase curates as altering the UNFOLDED PROTEIN
+  RESPONSE (WBPhenotype:0001719), aggregated from the WS298 phenotype_association
+  file over 36 primary papers. The phenotype is a variant response in either
+  direction, so the set has no direction.
+  CIRCULARITY TEST. A phenotype set drawn from a model-organism database can be
+  partly circular with that database's own GO annotations: the same curator reading
+  the same paper may have written both. Each measured term is reported three ways.
+  (1) The raw share of testable members whose GO annotation cites a WBPaper also
+  cited by their phenotype record. (2) That share's mid-rank percentile among all GO
+  terms with at least 10 testable carriers in this set, EXCLUDING the term's own
+  ancestors and descendants, which would otherwise pad the comparison with
+  same-family terms written from the same papers. (3) An empirical p from a null
+  that resamples carrier sets of the same size matched, gene by gene, on how many
+  phenotype papers each gene has. (3) is the test that matters: a term enriched in a
+  phenotype set preferentially carries much-studied genes, and such a gene shares a
+  paper with almost any annotation it has, so a high percentile alone does not show
+  curator echo. Where the two disagree, the null governs. Terms with fewer than 10
+  testable carriers are labelled too thin and are not interpreted. MEMBERSHIP
+  CAPTURE: the 89 distinct gene
+  public names annotated without a NOT qualifier, of which 71 are GO Consortium worm
+  GAF symbols and form the scored membership; 18 resolve to no GAF symbol.
+  CIRCULARITY: 6 of the 18 testable members (33%) share an identical WBPaper between
+  the phenotype record and their GO:0034620 annotation, and 2 of 10 (20%) for the ER
+  membrane. GO:0034620 is the 97th percentile of 45 lineage-excluded control terms
+  with a paper-count-matched null p of 0.001, so its overlap is genuine curator echo;
+  GO:0005789 is the 49th percentile at p=0.495, i.e. indistinguishable from what these
+  genes' paper counts predict. Note that the carriers of GO:0034620 arrive through
+  the closure rather than by direct annotation, so any circularity test for this set
+  must be closure-aware; a direct-only comparison returns 0/0 and reads as clean. By
+  raw rate this set is the least circular of those whose tautological term is
+  testable, but it is not a clean positive control: its tautological term carries
+  demonstrable curator echo.
+  All circularity figures in this file are measured on the SCORED membership
+  against WormBase's own gene_association.WS298.wb.gz, with "testable" meaning
+  the carrier's annotation cites a paper at all; see
+  LIT_WORM_EXTENDED_LIFE_SPAN.yaml for the full method note.
+  SEED_SOURCE SEMANTICS: `enrichment_recovered` means genesets-rs (Fisher,
+  Bonferroni < 0.05 over all ten worm phenotype sets x GO terms, GO Consortium
+  wb.gaf.gz, GO releases/2026-07-26) recovered the term for this membership;
+  `curator_added` means it did not.
+associations:
+  - term:
+      id: GO:0034620
+      label: cellular response to unfolded protein
+    aspect: biological_process
+    category: nonspecific
+    confidence: high
+    specificity: ubiquitous
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    artifact_cause: screen_or_assay_artifact
+    insight: confirmatory
+    curator_note: >-
+      17 of 184 annotated genes, nominal p ~4e-16, all through the closure. The
+      process the phenotype names — this set's selection criterion is "variant
+      unfolded-protein response", so the term restates it, exactly as determination
+      of adult lifespan does in the lifespan sets and dauer larval development does
+      in the dauer set. Filed NONSPECIFIC with artifact_cause
+      screen_or_assay_artifact for that reason, which is also how the equivalent term
+      is filed in the lifespan and dauer sets. Its measured circularity is 6 of 18
+      testable members (33%, the 97th percentile of 45 lineage-excluded control terms,
+      median 18%, with a paper-count-matched null p of 0.001 — genuine curator echo)
+      — lower than the
+      lifespan poles (42% and 59%) and
+      the moulting term (82%), comparable to dauer (39%), and NOT the zero the first
+      version reported. Recovering
+      it is therefore neither a clean independent hit nor a pure echo; roughly a
+      third of the evidence is shared with the phenotype curation.
+  - term:
+      id: GO:0005789
+      label: endoplasmic reticulum membrane
+    aspect: cellular_component
+    category: core_component
+    confidence: high
+    specificity: ubiquitous
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    insight: mechanistic
+    curator_note: >-
+      21 of 364 annotated genes, nominal p ~1e-15, with the parent endoplasmic
+      reticulum at 27 of 611 (p ~3e-17) and organelle membrane the single strongest
+      term for this set. CIRCULARITY: 2 of 10 testable members share a WBPaper, 20%,
+      which is 9% of all 22 closure carriers. That is the 49th percentile of 41
+      lineage-excluded control terms (median 18%) with a paper-count-matched null p of
+      0.495 — no evidence of curator echo, by either measure, which makes this one of
+      only two interpretable terms in the batch that come out clean. The
+      10-testable denominator sits exactly ON the MIN_TESTABLE threshold, so this is
+      the weakest measurement in the batch that is still quoted rather than labelled
+      too thin — one member either way would flip the verdict. Evidence is IEA:18,
+      IBA:15, ISS:6, NAS:3, IPI:2, IDA:2 distinct genes, so the term is largely
+      projected rather than worm-experimental. Mechanistic: the phenotype is a
+      signalling readout, and
+      enrichment localises it to the compartment whose stress sensors (IRE-1 and its
+      relatives) generate it. The ER membrane is where the mechanism lives, and
+      nothing about "altered UPR reporter" entails that a method will find it.

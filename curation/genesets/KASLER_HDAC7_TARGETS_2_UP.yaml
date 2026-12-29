@@ -1,0 +1,162 @@
+gene_set_id: MSIGDB:KASLER_HDAC7_TARGETS_2_UP
+gene_set_name: KASLER_HDAC7_TARGETS_2_UP
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 6
+description: >-
+  Transcripts higher in both Kasler and Verdin expression comparisons in mouse DO11.10 T-cell hybridomas.
+  The first compares the transcriptionally activating HDAC7-VP16 variant with its unstimulated vector
+  control. The second compares the repressive HDAC7-dP variant with its stimulated vector control. All
+  8 mouse accessions have the named sign in both GSE7468 contrasts. They map to 6 distinct human genes
+  in MSigDB. Concordance across the two conditions does not establish a direct HDAC7 target or a thymic
+  selection outcome.
+series: SERIES:KASLER_HDAC7_TARGETS_2
+series_role: higher_in_both_hdac7_variant_comparisons_versus_matched_controls
+contexts:
+  - term:
+      id: CL:0000084
+      label: T cell
+    context_type: cell_type
+    role_note: The expression arrays profiled the mouse DO11.10 T-cell hybridoma.
+associations:
+  - term:
+      id: GO:0002020
+      label: protease binding
+    aspect: molecular_function
+    category: marker_driven_plausible
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      CST7 and SELENOS both carry protease-binding annotations. Cystatin F is a protease inhibitor, whereas
+      SELENOS participates in endoplasmic reticulum protein quality control. Their higher transcripts
+      provide two examples of protease binding in this small RNA signature. They do not measure protease
+      engagement or its net effect.
+    evidence:
+      - reference: PMID:17470548
+        reference_title: Histone deacetylase 7 functions as a key regulator of genes involved in both
+          positive and negative selection of thymocytes.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          Kasler and Verdin compared RNA expression after two HDAC7 perturbations in DO11.10 T-cell
+          hybridomas. Each comparison used its matched vector control.
+      - reference: GEO:GSE7468
+        reference_title: Gene Regulation by HDAC7 in Thymic Selection
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          GSE7468 shows the same sign for CST7 (NM_009977, +0.40/+0.58), SELENOS (BC011091, +0.53/+0.62).
+          Values are differences in mean deposited log ratios versus the matched controls, in activating/repressive
+          variant order.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.0007280572
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 6
+      target_size: 137
+      overlap_genes: [CST7, SELENOS]
+  - term:
+      id: GO:0004181
+      label: metallocarboxypeptidase activity
+    aspect: molecular_function
+    category: marker_driven_plausible
+    confidence: medium
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      CPA3 encodes carboxypeptidase A3 and accounts for this molecular function in the six-gene mapping.
+      CPA3 RNA rose in both conditions. The array measured neither enzyme activity nor the expression
+      of a wider carboxypeptidase program. The series does not compare expression across cell lineages.
+    evidence:
+      - reference: PMID:17470548
+        reference_title: Histone deacetylase 7 functions as a key regulator of genes involved in both
+          positive and negative selection of thymocytes.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          Kasler and Verdin compared RNA expression after two HDAC7 perturbations in DO11.10 T-cell
+          hybridomas. Each comparison used its matched vector control.
+      - reference: GEO:GSE7468
+        reference_title: Gene Regulation by HDAC7 in Thymic Selection
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          GSE7468 shows the same sign for CPA3 (NM_007753, +0.95/+0.85). Values are differences in mean
+          deposited log ratios versus the matched controls, in activating/repressive variant order.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.0104644
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 6
+      target_size: 34
+      overlap_genes: [CPA3]
+published_analyses:
+  - reference: PMID:25415051
+    reference_title: RUNX1, a transcription factor mutated in breast cancer, controls the fate of ER-positive
+      mammary luminal cells
+    analysis_role: reanalysis
+    tool: GSEA
+    method: Runx1-null versus wild-type mouse mammary luminal cells.
+    annotation_source: MSigDB
+    correction: GSEA FDR q ≤ 0.25.
+    data_url: https://cdn.elifesciences.org/articles/03881/elife-03881-fig4-data1-v2.xlsx
+    summary: Figure 4 source data 1, worksheet b, lists the signature on the wild-type side with NES -1.3401818.
+      Its q-value exceeds the worksheet threshold.
+    reported_terms:
+      - reported_label: KASLER_HDAC7_TARGETS_2_UP
+        authors_stance: reported
+        p_value: 0.135
+        p_adjust: 0.40297776
+        significant: false
+    membership_size: 5
+    membership_note: The published analysis tested 5 members. The current mapped human release contains
+      6 genes.
+    significance_threshold: 0.25
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 7
+    membership_note: The worksheet reports 7 tested genes for this 6-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Up, tests the higher direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: KASLER_HDAC7_TARGETS_2_UP
+        authors_stance: reported
+        p_value: 0.26555
+        p_adjust: 0.57278
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 7
+    membership_note: The worksheet reports 7 tested genes for this 6-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Dn, tests the lower direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: KASLER_HDAC7_TARGETS_2_UP
+        authors_stance: reported
+        p_value: 0.73447
+        p_adjust: 1

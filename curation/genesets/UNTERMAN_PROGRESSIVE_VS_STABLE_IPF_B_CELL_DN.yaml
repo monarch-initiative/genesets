@@ -1,0 +1,188 @@
+gene_set_id: MSIGDB:UNTERMAN_PROGRESSIVE_VS_STABLE_IPF_B_CELL_DN
+gene_set_name: UNTERMAN_PROGRESSIVE_VS_STABLE_IPF_B_CELL_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 8
+description: >-
+  Unterman et al. compared circulating B cells at diagnosis between 12 patients with idiopathic pulmonary fibrosis
+  who died within 36 months (progressive) and 13 who survived to 36 months (stable). All eight genes had lower
+  average RNA expression in the progressive group. The eight released symbols exactly match the negative B-cell
+  rows with adjusted P below 0.05 in the authors’ preprint Table E3, page 5. Figure 4A and Table E5 describe
+  this contrast in the published study. The heatmap excluded B-cell receptor genes that the table retained.
+  Three constant-region transcripts provide the clearest common biological signal. RPS26 has the largest negative
+  average log fold change (−0.708) and is the sole ribosomal protein in the list.
+contexts:
+  - term:
+      id: MONDO:0800504
+      label: idiopathic pulmonary fibrosis
+    context_type: disease
+    role_note: The contrast compares outcomes within the IPF cohort.
+  - term:
+      id: CL:0000236
+      label: B cell
+    context_type: cell_type
+    role_note: The authors tested differential expression within circulating B cells.
+  - term:
+      id: UBERON:0000178
+      label: blood
+    context_type: anatomical_structure
+    role_note: Peripheral blood supplied the mononuclear cells at diagnosis.
+associations:
+  - term:
+      id: GO:0019814
+      label: immunoglobulin complex
+    aspect: cellular_component
+    category: core_component
+    confidence: high
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      IGHA1, IGHG1 and IGHG2 encode the constant regions of IgA1, IgG1 and IgG2 heavy chains. All three had
+      lower average expression and were detected in fewer B cells in the progressive group. Gene-level RNA
+      counts leave the relative contributions of membrane and secreted antibody forms unresolved.
+    evidence:
+      - reference: PMID:37163015
+        reference_title: Single-cell profiling reveals immune aberrations in progressive idiopathic pulmonary
+          fibrosis
+        supports: SUPPORT
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          The B-cell worksheet gives average log fold changes of −0.585 for IGHA1, −0.309 for IGHG1 and −0.299
+          for IGHG2 in progressive relative to stable IPF.
+      - reference: PMID:38717443
+        reference_title: Single-Cell Profiling Reveals Immune Aberrations in Progressive Idiopathic Pulmonary
+          Fibrosis
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Figure 4A identifies the stable and progressive groups and states that B-cell receptor genes were
+          excluded from the displayed heatmap. The full differential-expression table includes them.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 1.640922e-05
+      p_adjust: 0.344331
+      overlap: 3
+      query_size: 8
+      target_size: 131
+      overlap_genes: [IGHA1, IGHG1, IGHG2]
+  - term:
+      id: GO:0006959
+      label: humoral immune response
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      CD83 accompanies the three immunoglobulin constant-region genes in this broader annotation. Their expression
+      supports a humoral component in the stable group. A different mix of B-cell subsets could also contribute,
+      and the RNA comparison does not measure antibody concentrations.
+    evidence:
+      - reference: PMID:37163015
+        reference_title: Single-cell profiling reveals immune aberrations in progressive idiopathic pulmonary
+          fibrosis
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          The preprint B-cell worksheet reports CD83 in 27.7% of cells in the progressive group and 35.7% in
+          the stable group. All three constant-region transcripts also have negative fold changes.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 2.24257e-06
+      p_adjust: 0.04705808
+      overlap: 4
+      query_size: 8
+      target_size: 264
+      overlap_genes: [CD83, IGHA1, IGHG1, IGHG2]
+  - term:
+      id: GO:0042612
+      label: MHC class I protein complex
+    aspect: cellular_component
+    category: marker_driven_plausible
+    confidence: low
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      HLA-C is the sole class I complex carrier in the eight-gene signature. Its transcript was detected in
+      most B cells in both groups. This observation provides limited evidence about class I antigen presentation.
+    evidence:
+      - reference: PMID:37163015
+        reference_title: Single-cell profiling reveals immune aberrations in progressive idiopathic pulmonary
+          fibrosis
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          The worksheet reports an average log fold change of −0.389 for HLA-C and detection in 94.7% of progressive
+          and 98.5% of stable B cells.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.002059095
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 8
+      target_size: 5
+      overlap_genes: [HLA-C]
+  - term:
+      id: GO:0036503
+      label: ERAD pathway
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: low
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      HERPUD1 alone carries the annotation for endoplasmic reticulum-associated degradation. Its expression
+      difference supplies a marker of protein quality control. The study did not measure substrate turnover
+      or an ER stress response in these cells.
+    evidence:
+      - reference: PMID:37163015
+        reference_title: Single-cell profiling reveals immune aberrations in progressive idiopathic pulmonary
+          fibrosis
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          The HERPUD1 row reports an average log fold change of −0.322 and detection in 46.0% of progressive
+          and 56.1% of stable B cells.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.03929004
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 8
+      target_size: 97
+      overlap_genes: [HERPUD1]
+published_analyses:
+  - reference: DOI:10.1101/2025.10.07.680707
+    reference_title: 'Functional Group Composition: The Blueprint for Protein Interactions'
+    analysis_role: reanalysis
+    tool: ToppGene
+    method: >-
+      Test a human protein composition cluster for overlap with the eight-gene reference signature.
+    annotation_source: ToppGene Coexpression category, MSigDB M48298
+    membership_size: 84
+    membership_note: >-
+      The authors’ web resource lists 84 query genes in cluster 3874 and eight genes in the reference term.
+      HLA-C and IGHG1 are the overlap.
+    data_url: https://comproteome.katonalab.eu/htm/clust/cluster_3874.htm
+    summary: >-
+      The result table reports a nominal P value for the overlap. This protein composition analysis does not
+      compare patients or test the IPF expression direction.
+    reported_terms:
+      - reported_id: M48298
+        reported_label: UNTERMAN_PROGRESSIVE_VS_STABLE_IPF_B_CELL_DN
+        p_value: 0.000281
+        authors_stance: reported

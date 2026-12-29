@@ -49,32 +49,49 @@ and, where it says so, the set's membership.
 4. **`insight: mechanistic` on a generic term** (🟡). Apoptosis and its
    regulation, proliferation, generic PI3K/MAPK, response to cytokine,
    inflammatory response and other expected immune terms are `confirmatory`.
-5. **No evidence for the source study** (🔵, 🟡 when the YAML makes a claim,
+5. **No evidence for the source study, or a citation that doesn't fit** (🔵, 🟡 when the YAML makes a claim,
    such as a direction, that rests on the paper). A verified PMID without a
    snippet is fine. Never suggest a PMID you have not resolved; say "if you can
-   confirm the PMID".
-6. **Eval README edited** (🟡). A curation PR must not touch
-   `evals/iba_vs_benchmark/README.md`; eval numbers go in the PR description,
-   and the README is refreshed in its own eval PR. Do not ask a curation PR to
-   update it.
+   confirm the PMID". CI checks that a PMID and its title agree, not that the
+   paper supports the claim: 🟡 when its title is plainly about something else.
+6. **Eval numbers** (no finding). The evals live in
+   monarch-initiative/genesets-rs; eval numbers in a curation PR are optional.
+   Do not ask for them, and do not ask for an eval README update.
 7. **Symbols not in the membership** (🟡, 🔴 if fabricated). Every gene named
    in a note should be in the set (spelled as there, current HGNC symbol), or
    be described as absent. A carrier list should be the members GOA annotates
    to the term, not the whole pathway's membership.
+   For a `LIT:` set, the description must also name the table, supplement or
+   dataset the genes came from (🔴 if it doesn't, or if the paper has no such list).
 
 Also check:
 
 8. **Ontology ids current.** Every GO/CL/UBERON/MONDO id resolves to its exact
-   label and is not obsolete or merged (🔴). The validator's drift gate checks
-   this; if you cannot run it, check the ids you know and say which you did not.
+   label and is not obsolete or merged (🔴). The `identifiers` CI job checks this. It
+   can't tell that a valid term is the wrong one for the note beside it, so
+   check that the two agree.
 9. **No manifest edits** (🟡). `curation/genesets/manifest.tsv` is derived from
    the YAML (`just curate-manifest`) and gitignored; a diff that adds it back
    should drop it.
 10. **Snippets verbatim or absent** (🔴). Every `snippet` has a `reference`, and
     is the paper's exact text. No snippet is better than a paraphrase.
+    The `curation` CI jobs don't check snippets, so confirm the PR
+    description reports a passing full `genesets-curate validate` (🟡 if absent).
 11. **Gold not refit** (🟡). `category` is the biology; `recovery_status` comes
     from the membership and GOA, not from a tool's output. Notes that justify a
     call by "the enrichment returned X" should be reworded around carrier genes.
+12. **Reference cache committed** (🔴). Every reference the diff newly quotes with
+    a `snippet` has a file in `curation/references_cache/` in the same PR, written by
+    `just curate-fetch-reference`, whose title and abstract match the paper
+    (not a bot-check or landing page). The `references` CI check enforces the
+    file's presence. Check that the cache files are for the cited papers, but do
+    not read the cache diff line by line; it is fetched text, not curation.
+13. **Published analyses coded** (🟡). Each `published_analyses` entry the diff
+    adds has a `correction_status` and `flaws` (`none_identified` if checked and
+    clean), and its `summary`, `method` or notes, or the set's `description`,
+    say what supports each flaw. A blank `correction` is not evidence of
+    `uncorrected`. Do not ask for the fields on older entries the diff leaves
+    alone.
 
 ## Scope of the review
 
@@ -82,5 +99,5 @@ Say what you could not check. A reviewer that cannot run `uv` or the
 validators (as in the CI review sandbox), or cannot fetch the membership,
 states that once and relies on the PR's reported `just curate-validate` and
 `just curate-test` results; it does not raise their absence as an issue.
-When the PR quotes `WARNING:` lines from `genesets-workflows curate validate`,
+When the PR quotes `WARNING:` lines from `genesets-curate validate`,
 check that each is either fixed or explained.

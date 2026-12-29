@@ -1,0 +1,562 @@
+gene_set_id: MSIGDB:DITTMER_PTHLH_TARGETS_UP
+gene_set_name: DITTMER_PTHLH_TARGETS_UP
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 113
+description: >-
+  Transcripts listed as higher three days after PTHLH knockdown in MDA-MB-231 breast cancer cells, relative
+  to luciferase siRNA controls. The three matched experiments are deposited as GSE4292. MSigDB maps 118 probe
+  sets to 113 distinct genes. The FAT1 probe is also listed in DN and was lower in all three knockdown samples
+  relative to their paired controls. The benchmark query adds HOMER2, SCGB1D1.
+associations:
+  - term:
+      id: GO:0000086
+      label: G2/M transition of mitotic cell cycle
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:16551631
+        reference_title: Parathyroid hormone-related protein regulates tumor-relevant genes in breast cancer
+          cells.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          The authors reported increases in mitotic-entry regulators after knockdown and measured greater
+          CDK1 activity. GSE4292 independently supports the expression direction.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.02872141
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 114
+      target_size: 45
+      overlap_genes: [CDC25B, CDK1]
+    curator_note: >-
+      CDC25B and CDK1 carry the mitotic-entry annotation. Both CDK1 probes rose, by 1.52 and 1.74 times the
+      control means, and the CDC25B probe rose by 1.50. CDCA3 also rose and was discussed as a regulator of
+      mitotic entry. The cells showed reduced proliferation despite the kinase response.
+  - term:
+      id: GO:0004693
+      label: cyclin-dependent protein serine/threonine kinase activity
+    aspect: molecular_function
+    category: supporting_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:16551631
+        reference_title: Parathyroid hormone-related protein regulates tumor-relevant genes in breast cancer
+          cells.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          The kinase assay tested the cell-cycle kinase now called CDK1. The paper also found a contribution
+          of the PTHrP receptor to regulation of CDK1 and CDC25B.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.01335888
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 114
+      target_size: 30
+      overlap_genes: [CDK1, CDK12]
+    curator_note: >-
+      CDK1 and CDK12 are the two annotated kinases. The functional assay specifically supports increased CDK1
+      activity. CDK12 is supported here by expression only. PTHLH is absent from this arm although its knockdown
+      defines the comparison.
+  - term:
+      id: GO:0005544
+      label: calcium-dependent phospholipid binding
+    aspect: molecular_function
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:16551631
+        reference_title: Parathyroid hormone-related protein regulates tumor-relevant genes in breast cancer
+          cells.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          The Results call out four responsive annexins. The UP probes in GSE4292 identify the four genes
+          that underpin the functional interpretation.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.0002845057
+      p_adjust: 1.0
+      overlap: 4
+      query_size: 114
+      target_size: 54
+      overlap_genes: [ANXA1, ANXA11, ANXA5, ANXA7]
+    curator_note: >-
+      ANXA1, ANXA5, ANXA7 and ANXA11 are the four annotated annexins. Their mean signals rose 1.61, 1.51,
+      1.32 and 1.23 times control, respectively. These changes identify a shared membrane-binding function
+      among the induced proteins. The arrays did not measure binding activity.
+series: SERIES:DITTMER_PTHLH_TARGETS
+series_role: higher after PTHLH knockdown
+contexts:
+  - term:
+      id: MONDO:0007254
+      label: breast cancer
+    context_type: disease
+    role_note: The study used the human MDA-MB-231 breast cancer cell line.
+published_analyses:
+  - reference: PMID:16551631
+    reference_title: Parathyroid hormone-related protein regulates tumor-relevant genes in breast cancer cells.
+    analysis_role: original
+    tool: Affymetrix HG-U133A microarray
+    method: >-
+      Compare PTHLH knockdown with luciferase siRNA controls in three independent paired transfections. The
+      paper reports a t-test threshold of P < 0.05.
+    summary: >-
+      The authors report over 200 responsive genes across both directions. MSigDB assigns the UP arm to the
+      Up indicator in Supplemental Table 3.
+    data_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE4292
+    reported_terms:
+      - reported_label: Ind. = Up
+        authors_stance: reported
+    significance_threshold: 0.05
+    membership_note: The release has 118 probe sets. All are present in the deposited matrix. 117 have a ratio
+      of group means in the named direction.
+  - reference: PMID:26729287
+    reference_title: BPTF is required for c-MYC transcriptional activity and in vivo tumorigenesis.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: >-
+      Rank transcripts by the response to Myc activation in control human foreskin fibroblasts carrying inducible
+      Myc.
+    summary: >-
+      Supplementary Data 2 reports NES -0.56804 and FDR q = 1. The signature was not significantly enriched.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC4728380.1/ncomms10153-s3.xlsx
+    reported_terms:
+      - reported_label: DITTMER_PTHLH_TARGETS_UP
+        authors_stance: reported
+        p_value: 1
+        p_adjust: 1
+        significant: false
+    correction: False discovery rate
+    membership_size: 109
+    membership_note: The published analysis lists 109 members for this arm. The current release maps 113 distinct
+      genes.
+  - reference: PMID:25122487
+    reference_title: Global gene expression profiling in three tumor cell lines subjected to experimental
+      cycling and chronic hypoxia.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: >-
+      Compare cycling hypoxia with control in PC3 cells using a Kolmogorov-Smirnov permutation test and Efron-Tibshirani
+      GSA.
+    summary: >-
+      Table S7 gives adjusted values of 0.020484054 for the permutation test and 0.43536663 for GSA. The adjusted
+      P field records the permutation test. The study classified a set as significant if either test passed
+      0.05.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC4133353.1/pone.0105104.s008.xlsx
+    reported_terms:
+      - reported_label: DITTMER_PTHLH_TARGETS_UP
+        authors_stance: reported
+        p_adjust: 0.020484053651266765
+        significant: true
+    correction: Benjamini-Hochberg
+    significance_threshold: 0.05
+    membership_size: 207
+    membership_note: The published analysis lists 207 members for this arm. The current release maps 113 distinct
+      genes.
+  - reference: PMID:25122487
+    reference_title: Global gene expression profiling in three tumor cell lines subjected to experimental
+      cycling and chronic hypoxia.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: >-
+      Compare cycling hypoxia with chronic hypoxia in PC3 cells using a Kolmogorov-Smirnov permutation test
+      and Efron-Tibshirani GSA.
+    summary: >-
+      Table S7 gives adjusted values of 0.00073423077 for the permutation test and 0.023802993 for GSA. The
+      adjusted P field records the permutation test. The study classified a set as significant if either test
+      passed 0.05.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC4133353.1/pone.0105104.s008.xlsx
+    reported_terms:
+      - reported_label: DITTMER_PTHLH_TARGETS_UP
+        authors_stance: reported
+        p_adjust: 0.0007342307692307692
+        significant: true
+    correction: Benjamini-Hochberg
+    significance_threshold: 0.05
+    membership_size: 207
+    membership_note: The published analysis lists 207 members for this arm. The current release maps 113 distinct
+      genes.
+  - reference: PMID:25122487
+    reference_title: Global gene expression profiling in three tumor cell lines subjected to experimental
+      cycling and chronic hypoxia.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: >-
+      Compare chronic hypoxia with control in PC3 cells using a Kolmogorov-Smirnov permutation test and Efron-Tibshirani
+      GSA.
+    summary: >-
+      Table S7 gives adjusted values of 0.00014246269 for the permutation test and 0.38112245 for GSA. The
+      adjusted P field records the permutation test. The study classified a set as significant if either test
+      passed 0.05.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC4133353.1/pone.0105104.s008.xlsx
+    reported_terms:
+      - reported_label: DITTMER_PTHLH_TARGETS_UP
+        authors_stance: reported
+        p_adjust: 0.0001424626865671642
+        significant: true
+    correction: Benjamini-Hochberg
+    significance_threshold: 0.05
+    membership_size: 207
+    membership_note: The published analysis lists 207 members for this arm. The current release maps 113 distinct
+      genes.
+  - reference: PMID:25122487
+    reference_title: Global gene expression profiling in three tumor cell lines subjected to experimental
+      cycling and chronic hypoxia.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: >-
+      Compare cycling hypoxia with control in SKOV3 cells using a Kolmogorov-Smirnov permutation test and
+      Efron-Tibshirani GSA.
+    summary: >-
+      Table S7 gives adjusted values of 0.00013833333 for the permutation test and 0.026887324 for GSA. The
+      adjusted P field records the permutation test. The study classified a set as significant if either test
+      passed 0.05.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC4133353.1/pone.0105104.s008.xlsx
+    reported_terms:
+      - reported_label: DITTMER_PTHLH_TARGETS_UP
+        authors_stance: reported
+        p_adjust: 0.00013833333333333335
+        significant: true
+    correction: Benjamini-Hochberg
+    significance_threshold: 0.05
+    membership_size: 207
+    membership_note: The published analysis lists 207 members for this arm. The current release maps 113 distinct
+      genes.
+  - reference: PMID:25122487
+    reference_title: Global gene expression profiling in three tumor cell lines subjected to experimental
+      cycling and chronic hypoxia.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: >-
+      Compare cycling hypoxia with chronic hypoxia in SKOV3 cells using a Kolmogorov-Smirnov permutation test
+      and Efron-Tibshirani GSA.
+    summary: >-
+      Table S7 gives adjusted values of 0.36057752 for the permutation test and 0.033315881 for GSA. The adjusted
+      P field records the permutation test. The study classified a set as significant if either test passed
+      0.05.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC4133353.1/pone.0105104.s008.xlsx
+    reported_terms:
+      - reported_label: DITTMER_PTHLH_TARGETS_UP
+        authors_stance: reported
+        p_adjust: 0.36057751563896334
+        significant: true
+    correction: Benjamini-Hochberg
+    significance_threshold: 0.05
+    membership_size: 207
+    membership_note: The published analysis lists 207 members for this arm. The current release maps 113 distinct
+      genes.
+  - reference: PMID:25122487
+    reference_title: Global gene expression profiling in three tumor cell lines subjected to experimental
+      cycling and chronic hypoxia.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: >-
+      Compare chronic hypoxia with control in SKOV3 cells using a Kolmogorov-Smirnov permutation test and
+      Efron-Tibshirani GSA.
+    summary: >-
+      Table S7 gives adjusted values of 0.0013222511 for the permutation test and 0.25750899 for GSA. The
+      adjusted P field records the permutation test. The study classified a set as significant if either test
+      passed 0.05.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC4133353.1/pone.0105104.s008.xlsx
+    reported_terms:
+      - reported_label: DITTMER_PTHLH_TARGETS_UP
+        authors_stance: reported
+        p_adjust: 0.0013222510822510822
+        significant: true
+    correction: Benjamini-Hochberg
+    significance_threshold: 0.05
+    membership_size: 207
+    membership_note: The published analysis lists 207 members for this arm. The current release maps 113 distinct
+      genes.
+  - reference: PMID:25122487
+    reference_title: Global gene expression profiling in three tumor cell lines subjected to experimental
+      cycling and chronic hypoxia.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: >-
+      Compare cycling hypoxia with control in WM793B cells using a Kolmogorov-Smirnov permutation test and
+      Efron-Tibshirani GSA.
+    summary: >-
+      Table S7 gives adjusted values of 0.0061913514 for the permutation test and 0.39754269 for GSA. The
+      adjusted P field records the permutation test. The study classified a set as significant if either test
+      passed 0.05.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC4133353.1/pone.0105104.s008.xlsx
+    reported_terms:
+      - reported_label: DITTMER_PTHLH_TARGETS_UP
+        authors_stance: reported
+        p_adjust: 0.006191351351351352
+        significant: true
+    correction: Benjamini-Hochberg
+    significance_threshold: 0.05
+    membership_size: 207
+    membership_note: The published analysis lists 207 members for this arm. The current release maps 113 distinct
+      genes.
+  - reference: PMID:25122487
+    reference_title: Global gene expression profiling in three tumor cell lines subjected to experimental
+      cycling and chronic hypoxia.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: >-
+      Compare cycling hypoxia with chronic hypoxia in WM793B cells using a Kolmogorov-Smirnov permutation
+      test and Efron-Tibshirani GSA.
+    summary: >-
+      Table S7 gives adjusted values of 0.99024581 for the permutation test and 0.40780734 for GSA. The adjusted
+      P field records the permutation test. The study classified a set as significant if either test passed
+      0.05.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC4133353.1/pone.0105104.s008.xlsx
+    reported_terms:
+      - reported_label: DITTMER_PTHLH_TARGETS_UP
+        authors_stance: reported
+        p_adjust: 0.9902458076613981
+        significant: false
+    correction: Benjamini-Hochberg
+    significance_threshold: 0.05
+    membership_size: 207
+    membership_note: The published analysis lists 207 members for this arm. The current release maps 113 distinct
+      genes.
+  - reference: PMID:25122487
+    reference_title: Global gene expression profiling in three tumor cell lines subjected to experimental
+      cycling and chronic hypoxia.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: >-
+      Compare chronic hypoxia with control in WM793B cells using a Kolmogorov-Smirnov permutation test and
+      Efron-Tibshirani GSA.
+    summary: >-
+      Table S7 gives adjusted values of 0.12440017 for the permutation test and 0.43114178 for GSA. The adjusted
+      P field records the permutation test. The study classified a set as significant if either test passed
+      0.05.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC4133353.1/pone.0105104.s008.xlsx
+    reported_terms:
+      - reported_label: DITTMER_PTHLH_TARGETS_UP
+        authors_stance: reported
+        p_adjust: 0.12440016509433961
+        significant: false
+    correction: Benjamini-Hochberg
+    significance_threshold: 0.05
+    membership_size: 207
+    membership_note: The published analysis lists 207 members for this arm. The current release maps 113 distinct
+      genes.
+  - reference: PMID:28490465
+    reference_title: Dual Inhibition of EZH2 and EZH1 Sensitizes PRC2-Dependent Tumors to Proteasome Inhibition.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: >-
+      Compare EZH2-overexpressing RPMI8226 cells with empty-vector controls.
+    summary: >-
+      Supplementary Table S5 reports the signature in the increased direction with NES 1.85, nominal P printed
+      as zero and FDR q = 0.004.
+    data_url: https://ndownloader.figshare.com/files/39913622
+    reported_terms:
+      - reported_label: DITTMER_PTHLH_TARGETS_UP
+        authors_stance: reported
+        p_value: 0
+        p_adjust: 0.004
+        significant: true
+    correction: False discovery rate
+    significance_threshold: 0.01
+    membership_size: 111
+    membership_note: The published analysis lists 111 members for this arm. The current release maps 113 distinct
+      genes.
+  - reference: PMID:23365551
+    reference_title: Significance analysis of prognostic signatures.
+    analysis_role: reanalysis
+    tool: SAPS
+    method: >-
+      Assess prognostic associations in breast cancer (all subtypes).
+    summary: >-
+      Worksheet Global in Table S3 reports SAPS score 0.059 and direction "Poor". The nominal P is the enrichment
+      component. The adjusted value is the composite SAPS q-value. P-pure is 0.49 and P-random is 0.87. The
+      significant flag requires all three nominal components and the composite q-value to pass 0.05.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC3554539.1/pcbi.1002875.s004.xls
+    reported_terms:
+      - reported_label: DITTMER_PTHLH_TARGETS_UP
+        authors_stance: reported
+        p_value: 0.19
+        p_adjust: 1.0
+        significant: false
+    membership_size: 110
+    membership_note: The published analysis lists 110 members for this arm. The current release maps 113 distinct
+      genes.
+    correction: SAPS q-value
+    significance_threshold: 0.05
+  - reference: PMID:23365551
+    reference_title: Significance analysis of prognostic signatures.
+    analysis_role: reanalysis
+    tool: SAPS
+    method: >-
+      Assess prognostic associations in breast cancer (estrogen receptor-positive, HER2-negative, high proliferation).
+    summary: >-
+      Worksheet ER_H in Table S3 reports SAPS score -0.47 and direction "Good". The nominal P is the enrichment
+      component. The adjusted value is the composite SAPS q-value. P-pure is 0.34 and P-random is 0.29. The
+      significant flag requires all three nominal components and the composite q-value to pass 0.05.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC3554539.1/pcbi.1002875.s004.xls
+    reported_terms:
+      - reported_label: DITTMER_PTHLH_TARGETS_UP
+        authors_stance: reported
+        p_value: 0.13
+        p_adjust: 0.3
+        significant: false
+    membership_size: 110
+    membership_note: The published analysis lists 110 members for this arm. The current release maps 113 distinct
+      genes.
+    correction: SAPS q-value
+    significance_threshold: 0.05
+  - reference: PMID:23365551
+    reference_title: Significance analysis of prognostic signatures.
+    analysis_role: reanalysis
+    tool: SAPS
+    method: >-
+      Assess prognostic associations in breast cancer (estrogen receptor-positive, HER2-negative, low proliferation).
+    summary: >-
+      Worksheet ER_L in Table S3 reports SAPS score 0.81 and direction "Poor". The nominal P is the enrichment
+      component. The adjusted value is the composite SAPS q-value. P-pure is 0.15 and P-random is 0.024. The
+      significant flag requires all three nominal components and the composite q-value to pass 0.05.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC3554539.1/pcbi.1002875.s004.xls
+    reported_terms:
+      - reported_label: DITTMER_PTHLH_TARGETS_UP
+        authors_stance: reported
+        p_value: 0.11
+        p_adjust: 0.044
+        significant: false
+    membership_size: 110
+    membership_note: The published analysis lists 110 members for this arm. The current release maps 113 distinct
+      genes.
+    correction: SAPS q-value
+    significance_threshold: 0.05
+  - reference: PMID:23365551
+    reference_title: Significance analysis of prognostic signatures.
+    analysis_role: reanalysis
+    tool: SAPS
+    method: >-
+      Assess prognostic associations in breast cancer (HER2-positive).
+    summary: >-
+      Worksheet H2 in Table S3 reports SAPS score 0.87 and direction "Poor". The nominal P is the enrichment
+      component. The adjusted value is the composite SAPS q-value. P-pure is 0.035 and P-random is 0.14. The
+      significant flag requires all three nominal components and the composite q-value to pass 0.05.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC3554539.1/pcbi.1002875.s004.xls
+    reported_terms:
+      - reported_label: DITTMER_PTHLH_TARGETS_UP
+        authors_stance: reported
+        p_value: 0.0036
+        p_adjust: 0.21
+        significant: false
+    membership_size: 110
+    membership_note: The published analysis lists 110 members for this arm. The current release maps 113 distinct
+      genes.
+    correction: SAPS q-value
+    significance_threshold: 0.05
+  - reference: PMID:23365551
+    reference_title: Significance analysis of prognostic signatures.
+    analysis_role: reanalysis
+    tool: SAPS
+    method: >-
+      Assess prognostic associations in breast cancer (triple-negative).
+    summary: >-
+      Worksheet TN in Table S3 reports SAPS score 0.32 and direction "Poor". The nominal P is the enrichment
+      component. The adjusted value is the composite SAPS q-value. P-pure is 0.42 and P-random is 0.48. The
+      significant flag requires all three nominal components and the composite q-value to pass 0.05.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC3554539.1/pcbi.1002875.s004.xls
+    reported_terms:
+      - reported_label: DITTMER_PTHLH_TARGETS_UP
+        authors_stance: reported
+        p_value: 0.0087
+        p_adjust: 0.64
+        significant: false
+    membership_size: 110
+    membership_note: The published analysis lists 110 members for this arm. The current release maps 113 distinct
+      genes.
+    correction: SAPS q-value
+    significance_threshold: 0.05
+  - reference: PMID:23365551
+    reference_title: Significance analysis of prognostic signatures.
+    analysis_role: reanalysis
+    tool: SAPS
+    method: >-
+      Assess prognostic associations in ovarian cancer (all subtypes).
+    summary: >-
+      Worksheet Global in Table S4 reports SAPS score 0.028 and direction "Poor". The nominal P is the enrichment
+      component. The adjusted value is the composite SAPS q-value. P-pure is 0.93 and P-random is 0.94. The
+      significant flag requires all three nominal components and the composite q-value to pass 0.05.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC3554539.1/pcbi.1002875.s005.xls
+    reported_terms:
+      - reported_label: DITTMER_PTHLH_TARGETS_UP
+        authors_stance: reported
+        p_value: 0.0072
+        p_adjust: 0.97
+        significant: false
+    membership_size: 98
+    membership_note: The published analysis lists 98 members for this arm. The current release maps 113 distinct
+      genes.
+    correction: SAPS q-value
+    significance_threshold: 0.05
+  - reference: PMID:23365551
+    reference_title: Significance analysis of prognostic signatures.
+    analysis_role: reanalysis
+    tool: SAPS
+    method: >-
+      Assess prognostic associations in ovarian cancer (angiogenic).
+    summary: >-
+      Worksheet Angio in Table S4 reports SAPS score 0.35 and direction "Poor". The nominal P is the enrichment
+      component. The adjusted value is the composite SAPS q-value. P-pure is 0.39 and P-random is 0.45. The
+      significant flag requires all three nominal components and the composite q-value to pass 0.05.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC3554539.1/pcbi.1002875.s005.xls
+    reported_terms:
+      - reported_label: DITTMER_PTHLH_TARGETS_UP
+        authors_stance: reported
+        p_value: 0.4
+        p_adjust: 0.48
+        significant: false
+    membership_size: 98
+    membership_note: The published analysis lists 98 members for this arm. The current release maps 113 distinct
+      genes.
+    correction: SAPS q-value
+    significance_threshold: 0.05
+  - reference: PMID:23365551
+    reference_title: Significance analysis of prognostic signatures.
+    analysis_role: reanalysis
+    tool: SAPS
+    method: >-
+      Assess prognostic associations in ovarian cancer (non-angiogenic).
+    summary: >-
+      Worksheet Non-angio in Table S4 reports SAPS score -0.08 and direction "Good". The nominal P is the
+      enrichment component. The adjusted value is the composite SAPS q-value. P-pure is 0.51 and P-random
+      is 0.45. The significant flag requires all three nominal components and the composite q-value to pass
+      0.05.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC3554539.1/pcbi.1002875.s005.xls
+    reported_terms:
+      - reported_label: DITTMER_PTHLH_TARGETS_UP
+        authors_stance: reported
+        p_value: 0.83
+        p_adjust: 0.91
+        significant: false
+    membership_size: 98
+    membership_note: The published analysis lists 98 members for this arm. The current release maps 113 distinct
+      genes.
+    correction: SAPS q-value
+    significance_threshold: 0.05

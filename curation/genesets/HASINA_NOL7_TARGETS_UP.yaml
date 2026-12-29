@@ -1,0 +1,293 @@
+gene_set_id: MSIGDB:HASINA_NOL7_TARGETS_UP
+gene_set_name: HASINA_NOL7_TARGETS_UP
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 14
+description: >-
+  Transcripts higher in both NOL7-expressing human SiHa cervical carcinoma clones (3 and 4) than in parental
+  SiHa cells. The arrays were measured in cultured cells. The paper also measured changes in angiogenic factors
+  and xenograft growth. The UP worksheet lists 26 rows per clone, including repeated probes. MSigDB retains
+  13 distinct accessions and genes. The benchmark query adds CNTN1.
+associations:
+  - term:
+      id: GO:0016525
+      label: negative regulation of angiogenesis
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: membership_gap
+    insight: confirmatory
+    evidence:
+      - reference: PMID:16205646
+        reference_title: NOL7 is a nucleolar candidate tumor suppressor gene in cervical cancer that modulates
+          the angiogenic phenotype.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          The authors link increased production of thrombospondin-1 to the antiangiogenic phenotype. The UP
+          worksheet lists its probe in both clone comparisons.
+        snippet: an increase in the production of the angiogenesis inhibitor thrombospondin-1
+    curator_note: >-
+      THBS1 is absent from the released list and benchmark query. Its transcript rose in both clones in the
+      supplement and its protein production increased. This omission removes the experimentally identified
+      inhibitor from the signature. TIMP1 and TIMP2 are present, but neither carries this exact term in the
+      pinned annotations.
+  - term:
+      id: GO:0045765
+      label: regulation of angiogenesis
+    aspect: biological_process
+    category: supporting_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:16205646
+        reference_title: NOL7 is a nucleolar candidate tumor suppressor gene in cervical cancer that modulates
+          the angiogenic phenotype.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          Supplementary Table 1S lists the adrenomedullin, tissue factor and hypoxia-inducible factor transcripts.
+          The study measures the balance of secreted angiogenic factors separately.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.0009705277
+      p_adjust: 1.0
+      overlap: 3
+      query_size: 14
+      target_size: 281
+      overlap_genes: [ADM, F3, HIF1A]
+    curator_note: >-
+      ADM, F3 and HIF1A carry annotations to positive regulation of angiogenesis. Their transcripts increased
+      in both clones. The broader regulation term captures this part of the signature even though the measured
+      net phenotype was antiangiogenic.
+  - term:
+      id: GO:0008191
+      label: metalloendopeptidase inhibitor activity
+    aspect: molecular_function
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:16205646
+        reference_title: NOL7 is a nucleolar candidate tumor suppressor gene in cervical cancer that modulates
+          the angiogenic phenotype.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          The supplement reports increased expression of the two inhibitors. The molecular function follows
+          from their annotations.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 5.044466e-05
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 14
+      target_size: 15
+      overlap_genes: [TIMP1, TIMP2]
+    curator_note: >-
+      TIMP1 and TIMP2 encode inhibitors of matrix metalloproteinases. The UP worksheet records both genes
+      in both clones. These transcripts identify a second class of extracellular inhibitors. Their contribution
+      to tumor dormancy was not tested.
+series: SERIES:HASINA_NOL7_TARGETS
+series_role: higher in NOL7-expressing SiHa clones
+published_analyses:
+  - reference: PMID:16205646
+    reference_title: NOL7 is a nucleolar candidate tumor suppressor gene in cervical cancer that modulates
+      the angiogenic phenotype.
+    analysis_role: original
+    tool: Affymetrix HG-U133A expression arrays
+    method: >-
+      Compare independently profiled SiHa clones with parental SiHa cells and tabulate transcripts changing
+      in the same direction in both clones.
+    summary: >-
+      The supplementary workbook gives probe signals and signed changes for each clone. Thrombospondin-1 is
+      represented in the source worksheet and omitted from the released UP arm.
+    data_url: https://static-content.springer.com/esm/art%3A10.1038%2Fsj.onc.1209070/MediaObjects/41388_2006_BF1209070_MOESM1_ESM.xls
+    reported_terms:
+      - reported_label: angiogenic switch
+        authors_stance: highlighted
+    membership_size: 26
+    membership_note: The UP worksheet lists 26 rows per clone, including repeated probes. MSigDB retains 13
+      distinct accessions and genes. The benchmark query adds CNTN1.
+  - reference: PMID:23365551
+    reference_title: Significance analysis of prognostic signatures.
+    analysis_role: reanalysis
+    tool: SAPS
+    method: >-
+      Assess prognostic associations in breast cancer (all subtypes).
+    summary: >-
+      Worksheet Global in Table S3 reports SAPS score 0.32 and direction "Poor". The nominal P is the enrichment
+      component. The adjusted value is the composite SAPS q-value. The other nominal components are P-pure
+      0.026 and P-random 0.12.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC3554539.1/pcbi.1002875.s004.xls
+    reported_terms:
+      - reported_label: HASINA_NOL7_TARGETS_UP
+        authors_stance: reported
+        p_value: 0.48
+        p_adjust: 0.68
+        significant: false
+    membership_size: 13
+    membership_note: The historical analysis mapped 13 genes. The current MSigDB release contains 13 symbols.
+    correction: SAPS q-value
+    significance_threshold: 0.05
+  - reference: PMID:23365551
+    reference_title: Significance analysis of prognostic signatures.
+    analysis_role: reanalysis
+    tool: SAPS
+    method: >-
+      Assess prognostic associations in breast cancer (estrogen receptor-positive, HER2-negative, high proliferation).
+    summary: >-
+      Worksheet ER_H in Table S3 reports SAPS score -0.75 and direction "Good". The nominal P is the enrichment
+      component. The adjusted value is the composite SAPS q-value. The other nominal components are P-pure
+      0.064 and P-random 0.18.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC3554539.1/pcbi.1002875.s004.xls
+    reported_terms:
+      - reported_label: HASINA_NOL7_TARGETS_UP
+        authors_stance: reported
+        p_value: 0.023
+        p_adjust: 0.16
+        significant: false
+    membership_size: 13
+    membership_note: The historical analysis mapped 13 genes. The current MSigDB release contains 13 symbols.
+    correction: SAPS q-value
+    significance_threshold: 0.05
+  - reference: PMID:23365551
+    reference_title: Significance analysis of prognostic signatures.
+    analysis_role: reanalysis
+    tool: SAPS
+    method: >-
+      Assess prognostic associations in breast cancer (estrogen receptor-positive, HER2-negative, low proliferation).
+    summary: >-
+      Worksheet ER_L in Table S3 reports SAPS score -0.26 and direction "Good". The nominal P is the enrichment
+      component. The adjusted value is the composite SAPS q-value. The other nominal components are P-pure
+      0.55 and P-random 0.49.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC3554539.1/pcbi.1002875.s004.xls
+    reported_terms:
+      - reported_label: HASINA_NOL7_TARGETS_UP
+        authors_stance: reported
+        p_value: 0.22
+        p_adjust: 0.62
+        significant: false
+    membership_size: 13
+    membership_note: The historical analysis mapped 13 genes. The current MSigDB release contains 13 symbols.
+    correction: SAPS q-value
+    significance_threshold: 0.05
+  - reference: PMID:23365551
+    reference_title: Significance analysis of prognostic signatures.
+    analysis_role: reanalysis
+    tool: SAPS
+    method: >-
+      Assess prognostic associations in breast cancer (HER2-positive).
+    summary: >-
+      Worksheet H2 in Table S3 reports SAPS score 1.3 and direction "Poor". The nominal P is the enrichment
+      component. The adjusted value is the composite SAPS q-value. The other nominal components are P-pure
+      0.0044 and P-random 0.054.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC3554539.1/pcbi.1002875.s004.xls
+    reported_terms:
+      - reported_label: HASINA_NOL7_TARGETS_UP
+        authors_stance: reported
+        p_value: 0.001
+        p_adjust: 0.1
+        significant: false
+    membership_size: 13
+    membership_note: The historical analysis mapped 13 genes. The current MSigDB release contains 13 symbols.
+    correction: SAPS q-value
+    significance_threshold: 0.05
+  - reference: PMID:23365551
+    reference_title: Significance analysis of prognostic signatures.
+    analysis_role: reanalysis
+    tool: SAPS
+    method: >-
+      Assess prognostic associations in breast cancer (triple-negative).
+    summary: >-
+      Worksheet TN in Table S3 reports SAPS score 0.85 and direction "Poor". The nominal P is the enrichment
+      component. The adjusted value is the composite SAPS q-value. The other nominal components are P-pure
+      0.0062 and P-random 0.043.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC3554539.1/pcbi.1002875.s004.xls
+    reported_terms:
+      - reported_label: HASINA_NOL7_TARGETS_UP
+        authors_stance: reported
+        p_value: 0.14
+        p_adjust: 0.28
+        significant: false
+    membership_size: 13
+    membership_note: The historical analysis mapped 13 genes. The current MSigDB release contains 13 symbols.
+    correction: SAPS q-value
+    significance_threshold: 0.05
+  - reference: PMID:23365551
+    reference_title: Significance analysis of prognostic signatures.
+    analysis_role: reanalysis
+    tool: SAPS
+    method: >-
+      Assess prognostic associations in ovarian cancer (all subtypes).
+    summary: >-
+      Worksheet Global in Table S4 reports SAPS score 0.54 and direction "Poor". The nominal P is the enrichment
+      component. The adjusted value is the composite SAPS q-value. The other nominal components are P-pure
+      0.13 and P-random 0.29.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC3554539.1/pcbi.1002875.s005.xls
+    reported_terms:
+      - reported_label: HASINA_NOL7_TARGETS_UP
+        authors_stance: reported
+        p_value: 0.19
+        p_adjust: 0.31
+        significant: false
+    membership_size: 13
+    membership_note: The historical analysis mapped 13 genes. The current MSigDB release contains 13 symbols.
+    correction: SAPS q-value
+    significance_threshold: 0.05
+  - reference: PMID:23365551
+    reference_title: Significance analysis of prognostic signatures.
+    analysis_role: reanalysis
+    tool: SAPS
+    method: >-
+      Assess prognostic associations in ovarian cancer (angiogenic).
+    summary: >-
+      Worksheet Angio in Table S4 reports SAPS score 0.0043 and direction "Poor". The nominal P is the enrichment
+      component. The adjusted value is the composite SAPS q-value. The other nominal components are P-pure
+      0.81 and P-random 0.86.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC3554539.1/pcbi.1002875.s005.xls
+    reported_terms:
+      - reported_label: HASINA_NOL7_TARGETS_UP
+        authors_stance: reported
+        p_value: 0.99
+        p_adjust: 0.99
+        significant: false
+    membership_size: 13
+    membership_note: The historical analysis mapped 13 genes. The current MSigDB release contains 13 symbols.
+    correction: SAPS q-value
+    significance_threshold: 0.05
+  - reference: PMID:23365551
+    reference_title: Significance analysis of prognostic signatures.
+    analysis_role: reanalysis
+    tool: SAPS
+    method: >-
+      Assess prognostic associations in ovarian cancer (non-angiogenic).
+    summary: >-
+      Worksheet Non-angio in Table S4 reports SAPS score -0.84 and direction "Good". The nominal P is the
+      enrichment component. The adjusted value is the composite SAPS q-value. The other nominal components
+      are P-pure 0.051 and P-random 0.14.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC3554539.1/pcbi.1002875.s005.xls
+    reported_terms:
+      - reported_label: HASINA_NOL7_TARGETS_UP
+        authors_stance: reported
+        p_value: 0.14
+        p_adjust: 0.17
+        significant: false
+    membership_size: 13
+    membership_note: The historical analysis mapped 13 genes. The current MSigDB release contains 13 symbols.
+    correction: SAPS q-value
+    significance_threshold: 0.05

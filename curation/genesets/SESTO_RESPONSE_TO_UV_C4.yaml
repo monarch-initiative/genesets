@@ -1,0 +1,177 @@
+gene_set_id: MSIGDB:SESTO_RESPONSE_TO_UV_C4
+gene_set_name: SESTO_RESPONSE_TO_UV_C4
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 20
+description: >-
+  Sesto et al. compared RNA expression in UVB-exposed and unexposed primary human epidermal keratinocytes
+  at 4 and 24 hours. They grouped 539 regulated transcripts by the time and dose dependence of their expression.
+  Cluster 4 showed little change at 4 hours and was induced specifically at 24 hours at the intermediate
+  UVB dose. All 20 source probes map to distinct released genes.
+contexts:
+  - term:
+      id: CL:0000312
+      label: keratinocyte
+    context_type: cell_type
+    role_note: The authors profiled primary human keratinocytes in culture.
+  - term:
+      id: UBERON:0001003
+      label: skin epidermis
+    context_type: anatomical_structure
+    role_note: The keratinocytes were isolated from human foreskin epidermis.
+associations:
+  - term:
+      id: GO:0071493
+      label: cellular response to UV-B
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_gap
+    insight: confirmatory
+    curator_note: >-
+      The primary experiment establishes delayed induction at the intermediate UVB dose. No released member
+      carries the specific cellular response to UV-B term in the pinned human annotations. IVL carries the
+      broader response to UV annotation.
+    evidence:
+      - reference: PMID:11867738
+        reference_title: Analysis of the ultraviolet B response in primary human keratinocytes using oligonucleotide
+          microarrays.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          Figure 2 and the accompanying Results distinguish the 20-transcript group by induction at 24 hours
+          at the intermediate dose.
+  - term:
+      id: GO:0000398
+      label: mRNA splicing, via spliceosome
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: mechanistic
+    curator_note: >-
+      DDX39A, SNRPA, SNRPD3 and SRSF9 form a coherent RNA-splicing group within the delayed response. The
+      experiment did not measure splicing rates or differential exon usage.
+    evidence:
+      - reference: PMID:11867738
+        reference_title: Analysis of the ultraviolet B response in primary human keratinocytes using oligonucleotide
+          microarrays.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          Table 1 lists three cluster 4 transcripts in the historical splicing category. The authors assigned
+          one primary function per transcript. Four released genes carry the propagated GO term in the current
+          human annotation.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.0001509088
+      p_adjust: 1.0
+      overlap: 4
+      query_size: 20
+      target_size: 271
+      overlap_genes: [DDX39A, SNRPA, SNRPD3, SRSF9]
+  - term:
+      id: GO:0001533
+      label: cornified envelope
+    aspect: cellular_component
+    category: marker_driven_plausible
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      IVL encodes involucrin, a cornified-envelope precursor. It is the only released member carrying this
+      compartment annotation. The broader cornification program described in the paper includes members
+      assigned to other temporal clusters.
+    evidence:
+      - reference: PMID:11867738
+        reference_title: Analysis of the ultraviolet B response in primary human keratinocytes using oligonucleotide
+          microarrays.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          The Results explicitly assign involucrin to cluster 4 and place keratinocyte transglutaminase
+          and its small proline-rich substrate in cluster 1.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.06006404
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 20
+      target_size: 60
+      overlap_genes: [IVL]
+  - term:
+      id: GO:0006289
+      label: nucleotide-excision repair
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: low
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      RAD23B is the sole released member annotated to nucleotide-excision repair. Its presence is compatible
+      with repair of UV-induced lesions. The expression profile gives no measurement of lesion removal.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.0620059
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 20
+      target_size: 62
+      overlap_genes: [RAD23B]
+published_analyses:
+  - reference: PMID:20442453
+    reference_title: 'Transcriptional evidence for the "Reverse Warburg Effect" in human breast cancer tumor
+      stroma and metastasis: similarities with oxidative stress, inflammation, Alzheimer''s disease, and
+      "Neuron-Glia Metabolic Coupling".'
+    analysis_role: reanalysis
+    tool: Hypergeometric overlap test
+    method: >-
+      Pavlides et al. tested genes upregulated in human breast tumor stroma from lymph-node-positive versus
+      lymph-node-negative patients against a selected MSigDB collection. The authors mapped both inputs
+      to RefSeq gene identifiers.
+    annotation_source: MSigDB v2.5
+    membership_note: >-
+      The historical reference signature was UVB_NHEK3_C4. Table 4 reports a P value without enumerating
+      the intersecting genes or the mapped size of this signature.
+    data_url: https://www.aging-us.com/article/100134/text
+    summary: >-
+      Table 4 places the cluster 4 overlap in its DNA damage and repair group. The P value describes a breast
+      tumor stroma comparison. The table gives no multiplicity-adjusted value for this row.
+    reported_terms:
+      - reported_label: UVB_NHEK3_C4
+        p_value: 0.00969
+        authors_stance: reported
+  - reference: PMID:18818771
+    reference_title: 'SLEPR: a sample-level enrichment-based pathway ranking method -- seeking biological
+      themes through pathway-level consistency.'
+    analysis_role: reanalysis
+    tool: SLEPR
+    method: >-
+      Yi and Stephens tested genes with high expression in normal glucose tolerance against the combined
+      impaired glucose tolerance and type 2 diabetes group, using their one-sided median absolute deviation
+      criterion.
+    annotation_source: Historical MSigDB gene sets
+    membership_note: >-
+      Table S2 uses the historical signature name and gives no mapped gene count.
+    correction: FDR q value as reported
+    data_url: https://doi.org/10.1371/journal.pone.0003288.s006
+    summary: >-
+      The row reports a permutation P value of 0.5938 and FDR q = 1.
+    reported_terms:
+      - reported_label: UVB_NHEK3_C4
+        p_value: 0.5938097913322632
+        p_adjust: 1.0
+        authors_stance: reported

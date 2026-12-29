@@ -1,0 +1,182 @@
+gene_set_id: MSIGDB:KAPOSI_LIVER_CANCER_MET_DN
+gene_set_name: KAPOSI_LIVER_CANCER_MET_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 6
+description: >-
+  Selected classifier transcripts lower in human hepatocellular carcinomas with the MET expression signature
+  than in tumors without the signature. Table 4 of Kaposi-Novak et al. supplies these 6 human genes. The
+  classifier was developed from cross-species expression data and survival was assessed separately.
+series: SERIES:KAPOSI_LIVER_CANCER_MET
+series_role: lower_in_met_signature_positive_hcc
+contexts:
+  - term:
+      id: MONDO:0007256
+      label: hepatocellular carcinoma
+    context_type: disease
+    role_note: The two expression classes were defined in human hepatocellular carcinomas.
+associations:
+  - term:
+      id: GO:0016620
+      label: oxidoreductase activity, acting on the aldehyde or oxo group of donors, NAD or NADP as acceptor
+    aspect: molecular_function
+    category: supporting_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      ALDH1A1 and ALDH6A1 encode distinct aldehyde-oxidizing enzymes. Both transcripts are lower in MET-signature-positive
+      tumors. The common enzymatic activity captures this metabolic feature without assigning either gene
+      a shared substrate.
+    evidence:
+      - reference: PMID:16710476
+        reference_title: Met-regulated expression signature defines a subset of human hepatocellular carcinomas
+          with poor prognosis and aggressive phenotype.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Table 4 gives the expression ratios in the MET-signature-positive and MET-signature-negative
+          human tumor classes, respectively, for ALDH1A1 (0.558 versus 1.095), ALDH6A1 (0.504 versus 1.378).
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 3.687441e-05
+      p_adjust: 0.7737726
+      overlap: 2
+      query_size: 6
+      target_size: 31
+      overlap_genes: [ALDH1A1, ALDH6A1]
+  - term:
+      id: GO:0004301
+      label: epoxide hydrolase activity
+    aspect: molecular_function
+    category: core_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      EPHX1 and EPHX2 encode microsomal and soluble epoxide hydrolases. They make up two of the six lower
+      transcripts and identify an epoxide-metabolism component of this selected human tumor classifier.
+      The biochemical assay needed to establish substrate turnover was outside this comparison.
+    evidence:
+      - reference: PMID:16710476
+        reference_title: Met-regulated expression signature defines a subset of human hepatocellular carcinomas
+          with poor prognosis and aggressive phenotype.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Table 4 gives the expression ratios in the MET-signature-positive and MET-signature-negative
+          human tumor classes, respectively, for EPHX1 (0.466 versus 1.143), EPHX2 (0.537 versus 1.285).
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 2.227425e-06
+      p_adjust: 0.04674028
+      overlap: 2
+      query_size: 6
+      target_size: 8
+      overlap_genes: [EPHX1, EPHX2]
+published_analyses:
+  - reference: PMID:16710476
+    reference_title: Met-regulated expression signature defines a subset of human hepatocellular carcinomas
+      with poor prognosis and aggressive phenotype.
+    analysis_role: original
+    method: The authors present selected genes from the 111-gene classifier under descriptive functional
+      headings and provide human tumor class expression ratios and gene-wise t statistics.
+    membership_size: 6
+    membership_note: Table 4 shows 24 selected classifier genes. The DN arm accounts for 6 of these.
+    data_url: https://www.jci.org/articles/view/27236/table/4
+    summary: The table headings describe groups of genes. The reported probabilities apply to individual
+      genes in the tumor-class comparison. No enrichment P value is given for the headings.
+  - reference: PMID:34878732
+    reference_title: Identification of ferroptosis-related genes as potential biomarkers of tongue squamous
+      cell carcinoma using an integrated bioinformatics approach.
+    analysis_role: reanalysis
+    tool: GSVA
+    method: GSVA of curated sets in the TCGA tongue squamous cell carcinoma analysis.
+    summary: Figure 8 and the accompanying text report a lower DN set score, with log fold change below
+      −1 and P below 0.001. An exact P value is unavailable.
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8804613/
+    annotation_source: MSigDB
+    reported_terms:
+      - reported_label: KAPOSI_LIVER_CANCER_MET_DN
+        authors_stance: reported
+  - reference: PMID:38229689
+    reference_title: Analysis of Immune and Prognostic-Related lncRNA PRKCQ-AS1 for Predicting Prognosis
+      and Regulating Effect in Sepsis.
+    analysis_role: reanalysis
+    tool: GSVA and limma 3.40.6
+    method: Single-sample scores from MSigDB C2 v7.4 in GSE95233 were compared across the sepsis and control
+      groups.
+    summary: Table 3 lists the DN set among the higher scores, with log fold change 0.7908491.
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10790647/
+    annotation_source: MSigDB
+    reported_terms:
+      - reported_label: KAPOSI_LIVER_CANCER_MET_DN
+        authors_stance: reported
+        p_value: 7.73e-18
+        p_adjust: 1.47e-15
+    correction: Study-reported FDR
+  - reference: PMID:25415051
+    reference_title: RUNX1, a transcription factor mutated in breast cancer, controls the fate of ER-positive
+      mammary luminal cells.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: Mouse mammary luminal cells with and without Runx1.
+    summary: The wild-type worksheet reports NES -1.1332585.
+    data_url: https://cdn.elifesciences.org/articles/03881/elife-03881-fig4-data1-v2.xlsx
+    annotation_source: MSigDB
+    reported_terms:
+      - reported_label: KAPOSI_LIVER_CANCER_MET_DN
+        authors_stance: reported
+        p_value: 0.32181817
+        p_adjust: 0.61941636
+    membership_size: 6
+    membership_note: The publication reports 6 genes in this analysis.
+    correction: GSEA FDR
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 5
+    membership_note: The worksheet reports 5 tested genes for this 6-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Up, tests the higher direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: KAPOSI_LIVER_CANCER_MET_DN
+        authors_stance: reported
+        p_value: 0.98544
+        p_adjust: 1
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 5
+    membership_note: The worksheet reports 5 tested genes for this 6-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Dn, tests the lower direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: KAPOSI_LIVER_CANCER_MET_DN
+        authors_stance: reported
+        p_value: 0.01456
+        p_adjust: 0.27607

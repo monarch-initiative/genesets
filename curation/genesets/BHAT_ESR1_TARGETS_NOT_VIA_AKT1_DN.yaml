@@ -1,0 +1,192 @@
+gene_set_id: MSIGDB:BHAT_ESR1_TARGETS_NOT_VIA_AKT1_DN
+gene_set_name: BHAT_ESR1_TARGETS_NOT_VIA_AKT1_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 88
+description: >-
+  Bhat-Nakshatri et al. compared estradiol with vehicle in parental MCF-7 cells. Supplementary Table S5 lists
+  352 repressed transcripts. Filtering for a nearby receptor binding site in the estradiol-treated cells reproduces
+  all 88 released gene IDs. Each selected transcript has a treated-to-control ratio between 0.301 and 0.667.
+  The benchmark query adds 4 symbols to the released membership. The selection uses expression and occupancy
+  within this line and permits targets shared with the other line.
+associations:
+  - term:
+      id: GO:0071391
+      label: cellular response to estrogen stimulus
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:18838536
+        reference_title: AKT alters genome-wide estrogen receptor alpha binding and impacts estrogen signaling
+          in breast cancer.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          Table S5 gives ESR1 a treated-to-control ratio of 0.516 and two nearby receptor binding sites.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.08113525
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 91
+      target_size: 18
+      overlap_genes: [ESR1]
+    curator_note: >-
+      ESR1 carries the cellular estrogen response annotation and is itself a repressed transcript. GREB1 is
+      absent from this lower arm. Lower receptor RNA and the receptor occupancy used to select the signature
+      describe different measurements.
+  - term:
+      id: GO:0007179
+      label: transforming growth factor beta receptor signaling pathway
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: mechanistic
+    evidence:
+      - reference: PMID:18838536
+        reference_title: AKT alters genome-wide estrogen receptor alpha binding and impacts estrogen signaling
+          in breast cancer.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          Table S5 reports ratios of 0.305 for TGFB2 and 0.580 for SMAD3. In a separate assay parental cells
+          required estrogen to overcome growth inhibition by transforming growth factor beta.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.005883232
+      p_adjust: 1.0
+      overlap: 3
+      query_size: 91
+      target_size: 78
+      overlap_genes: [PTPRK, SMAD3, TGFB2]
+    curator_note: >-
+      TGFB2, SMAD3 and PTPRK carry transforming growth factor beta receptor signaling. Lower ligand and signal-transducer
+      transcripts connect the estrogen response to a pathway the authors also tested in parental cells.
+  - term:
+      id: GO:0050678
+      label: regulation of epithelial cell proliferation
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:18838536
+        reference_title: AKT alters genome-wide estrogen receptor alpha binding and impacts estrogen signaling
+          in breast cancer.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          Table S5 includes repressed epithelial growth regulators. The source study assessed growth inhibition
+          in a separate experiment.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 4.015068e-07
+      p_adjust: 0.008425219
+      overlap: 10
+      query_size: 91
+      target_size: 261
+      overlap_genes: [CDH3, CDK6, GATA3, KLF9, LAMB1, NRP1, PPARG, PTPRK, TCF7L2, TGFB2]
+    curator_note: >-
+      GATA3, KLF9, PPARG and TGFB2 carry regulation of epithelial cell proliferation. The members include
+      regulators with different effects on growth, so the lower RNA levels do not assign a direction to proliferation.
+  - term:
+      id: GO:0034330
+      label: cell junction organization
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    evidence:
+      - reference: PMID:18838536
+        reference_title: AKT alters genome-wide estrogen receptor alpha binding and impacts estrogen signaling
+          in breast cancer.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          Table S5 places CDH3 among repressed targets with nearby receptor occupancy. The structural interpretation
+          rests on member annotations.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 4.466375e-06
+      p_adjust: 0.09372241
+      overlap: 12
+      query_size: 91
+      target_size: 509
+      overlap_genes: [ANK3, CDH15, CDH3, CLDN9, EFNB2, EPHA4, NRP1, PTPRK, SEMA3E, SLITRK6, SMAD3, TGFB2]
+    curator_note: >-
+      CDH3, CLDN9 and EFNB2 carry cell junction organization. These lower transcripts indicate a junction-associated
+      component. The binding and expression assays did not measure junction integrity.
+contexts:
+  - term:
+      id: CHEBI:16469
+      label: 17beta-estradiol
+    context_type: chemical_perturbagen
+    role_note: Estradiol was compared with vehicle in this cell line.
+published_analyses:
+  - reference: PMID:18838536
+    reference_title: AKT alters genome-wide estrogen receptor alpha binding and impacts estrogen signaling
+      in breast cancer.
+    analysis_role: original
+    method: Intersect estradiol-regulated transcripts with nearby estrogen receptor alpha binding sites in
+      the treated line.
+    membership_size: 88
+    membership_note: Table S5 contains 352 signed expression rows. The 88 distinct Locuslink IDs with a positive
+      WTE2 near-gene count reproduce the released gene IDs exactly.
+    data_url: https://ftp.ebi.ac.uk/pub/databases/biostudies/S-EPMC/438/S-EPMC2593438/Files/supp_28_24_7487__Bhat_Nakshatri_Table_S5.zip
+    summary: Expression ratios are relative to the control within the same line. Figure 7A used Ingenuity
+      Pathway Analysis on 357 genes with different estrogen responses across the two lines. That broader comparison
+      implicated transforming growth factor beta signaling.
+  - reference: PMID:26451820
+    reference_title: An Independent Filter for Gene Set Testing Based on Spectral Enrichment.
+    analysis_role: reanalysis
+    tool: CAMERA
+    method: Test association with ischemic events in the BiKE carotid plaque dataset before gene-set filtering.
+    annotation_source: MSigDB C2 v4.0
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4666312/#T2
+    correction: FDR q-value
+    summary: Table 2 assigns the signature to the no-event group. The reported q-value does not meet a 0.05
+      threshold.
+    reported_terms:
+      - reported_label: BHAT_ESR1_TARGETS_NOT_VIA_AKT1_DN
+        authors_stance: reported
+        p_value: 0.135
+        p_adjust: 0.958
+  - reference: PMID:26451820
+    reference_title: An Independent Filter for Gene Set Testing Based on Spectral Enrichment.
+    analysis_role: reanalysis
+    tool: CAMERA
+    method: Test association with ischemic events in the BiKE carotid plaque dataset after spectral filtering
+      with Tracy-Widom variance weighting.
+    annotation_source: MSigDB C2 v4.0
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4666312/#T2
+    correction: FDR q-value
+    summary: Table 2 assigns the signature to the no-event group. The reported q-value does not meet a 0.05
+      threshold.
+    reported_terms:
+      - reported_label: BHAT_ESR1_TARGETS_NOT_VIA_AKT1_DN
+        authors_stance: reported
+        p_value: 0.135
+        p_adjust: 0.488
+series: SERIES:BHAT_ESR1_TARGETS_NOT_VIA_AKT1
+series_role: repressed by estradiol in parental MCF-7 cells

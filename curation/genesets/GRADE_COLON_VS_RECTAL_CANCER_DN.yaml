@@ -1,0 +1,158 @@
+gene_set_id: MSIGDB:GRADE_COLON_VS_RECTAL_CANCER_DN
+gene_set_name: GRADE_COLON_VS_RECTAL_CANCER_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 56
+description: >-
+  Grade et al. compared primary tumors with normal mucosa separately in colon and rectum. The DN arm follows
+  the two tumor-to-mucosa ratio columns in Supplementary Table 5: above one for colon and below one for
+  rectum. Its 57 source entries map to 56 distinct current human genes. The measurements are from bulk
+  tissue.
+series: SERIES:GRADE_COLON_VS_RECTAL_CANCER
+series_role: colon_higher_rectal_lower
+contexts:
+  - term:
+      id: MONDO:0005575
+      label: colorectal cancer
+    context_type: disease
+    role_note: Primary colorectal carcinomas and normal mucosa were profiled.
+  - term:
+      id: UBERON:0001155
+      label: colon
+    context_type: anatomical_structure
+    role_note: The colon ratio compares mean tumor and mean normal colon mucosa expression.
+  - term:
+      id: UBERON:0001052
+      label: rectum
+    context_type: anatomical_structure
+    role_note: The rectal ratio uses the previously profiled rectal tumors and normal rectal mucosa.
+associations:
+  - term:
+      id: GO:1901970
+      label: positive regulation of mitotic sister chromatid separation
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      ANAPC5 encodes an anaphase-promoting complex subunit and ESPL1 encodes separase. Their site-opposed
+      expression supports a mitotic component but does not establish a difference in chromatid segregation
+      rates.
+    evidence:
+      - reference: PMID:17210682
+        reference_title: Gene expression profiling reveals a massive, aneuploidy-dependent transcriptional
+          deregulation and distinct differences between lymph node-negative and lymph node-positive colon
+          carcinomas.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Supplementary Table 5 in the published workbook (DOI 10.1158/0008-5472.22366226.v1) gives these
+          mean tumor-to-mucosa ratios, with colon first and rectum second: ANAPC5 1.784/0.212, ESPL1 1.724/0.31.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.001819489
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 56
+      target_size: 22
+      overlap_genes: [ANAPC5, ESPL1]
+  - term:
+      id: GO:0030001
+      label: metal ion transport
+    aspect: biological_process
+    category: supporting_process
+    confidence: low
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      SLC30A1, SLC31A1 and TRPM1 contribute distinct transport proteins. Their different substrates limit
+      the case for any one metal-response program.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.2559014
+      p_adjust: 1.0
+      overlap: 3
+      query_size: 56
+      target_size: 608
+      overlap_genes: [SLC30A1, SLC31A1, TRPM1]
+  - term:
+      id: GO:0016055
+      label: Wnt signaling pathway
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: low
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      FZD9 is the only annotated Wnt carrier in this arm. Its opposite tumor-to-mucosa ratios cannot determine
+      the direction of Wnt signaling across the two sites.
+    evidence:
+      - reference: PMID:17210682
+        reference_title: Gene expression profiling reveals a massive, aneuploidy-dependent transcriptional
+          deregulation and distinct differences between lymph node-negative and lymph node-positive colon
+          carcinomas.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Supplementary Table 5 gives these mean tumor-to-mucosa ratios, with colon first and rectum second:
+          FZD9 2.458/0.322.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.3059356
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 56
+      target_size: 126
+      overlap_genes: [FZD9]
+published_analyses:
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 52
+    membership_note: The worksheet reports 52 tested genes for this 56-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Up, tests the higher direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: GRADE_COLON_VS_RECTAL_CANCER_DN
+        authors_stance: reported
+        p_value: 0.2781
+        p_adjust: 0.58451
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 52
+    membership_note: The worksheet reports 52 tested genes for this 56-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Dn, tests the lower direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: GRADE_COLON_VS_RECTAL_CANCER_DN
+        authors_stance: reported
+        p_value: 0.72191
+        p_adjust: 1

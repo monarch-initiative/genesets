@@ -1,0 +1,190 @@
+gene_set_id: MSIGDB:VISALA_RESPONSE_TO_HEAT_SHOCK_AND_AGING_UP
+gene_set_name: VISALA_RESPONSE_TO_HEAT_SHOCK_AND_AGING_UP
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 15
+description: >-
+  Visala Rao et al. studied heat-shocked human peripheral lymphocytes on a 4,224-element cDNA microarray.
+  MSigDB assigns this arm to the Table 1 increase in old donors. The signature captures relatively higher
+  expression in older donors after heat shock. Its sign refers to the comparison between age groups. All
+  15 source accessions map to distinct released genes.
+series: SERIES:VISALA_HEAT_SHOCK_AND_AGING
+series_role: older_donor_high_after_heat_shock
+contexts:
+  - term:
+      id: CL:0000542
+      label: lymphocyte
+    context_type: cell_type
+    role_note: The investigators profiled donor lymphocytes without resolving lymphocyte subsets.
+  - term:
+      id: UBERON:0000178
+      label: blood
+    context_type: anatomical_structure
+    role_note: The cells were obtained from peripheral blood.
+associations:
+  - term:
+      id: GO:0034605
+      label: cellular response to heat
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_gap
+    insight: confirmatory
+    curator_note: >-
+      Heat exposure defines the comparison. The older-donor arm contains the Hsp70-binding cochaperone
+      ST13, but none of its 15 released genes carries this cellular response to heat annotation in the
+      pinned human GOA. Higher RNA in this arm does not establish stronger overall heat-shock induction
+      in older donors.
+    evidence:
+      - reference: PMID:12618007
+        reference_title: Influence of ageing, heat shock treatment and in vivo total antioxidant status
+          on gene-expression profile and protein synthesis in human peripheral lymphocytes.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          The defining study compared peripheral lymphocytes from young and old donors after heat shock.
+          The authors report that most stress-protein transcripts increased more in young donors. MSigDB
+          assigns this distinct set to the older-donor side of Table 1.
+  - term:
+      id: GO:0030544
+      label: Hsp70 protein binding
+    aspect: molecular_function
+    category: marker_driven_plausible
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      ST13 is the only released member annotated for Hsp70 protein binding. Its higher transcript abundance
+      identifies a cochaperone on the older-donor side. It does not measure the amount or activity of
+      an Hsp70 complex.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.03756514
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 14
+      target_size: 53
+      overlap_genes: [ST13]
+  - term:
+      id: GO:0007165
+      label: signal transduction
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      CLEC2B and the protein kinase A regulatory subunit PRKAR1A occur on the older-donor side. TUBA1A
+      also carries a signaling annotation. The three transcripts do not identify a single signaling pathway
+      with increased activity.
+    evidence:
+      - reference: PMID:12618007
+        reference_title: Influence of ageing, heat shock treatment and in vivo total antioxidant status
+          on gene-expression profile and protein synthesis in human peripheral lymphocytes.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          The authors describe varied responses among signaling genes. The array measures transcript abundance
+          and does not assay the downstream signaling activities of the released members.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.6744204
+      p_adjust: 1.0
+      overlap: 3
+      query_size: 14
+      target_size: 4567
+      overlap_genes: [CLEC2B, PRKAR1A, TUBA1A]
+  - term:
+      id: GO:0046873
+      label: metal ion transmembrane transporter activity
+    aspect: molecular_function
+    category: marker_driven_plausible
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      The potassium-chloride cotransporter SLC12A4 and the channel protein TRPC1 account for this annotation.
+      Both transcripts are on the older-donor side. Their expression does not show that lymphocytes transported
+      more ions after heat shock.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.03928793
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 14
+      target_size: 442
+      overlap_genes: [SLC12A4, TRPC1]
+  - term:
+      id: GO:0003723
+      label: RNA binding
+    aspect: molecular_function
+    category: marker_driven_plausible
+    confidence: low
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      ADAR and GRSF1 are RNA-binding proteins in this arm. RNA binding is a limited description of these
+      two higher transcripts. The expression data do not show altered editing or identify common RNA substrates.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.3317391
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 14
+      target_size: 1632
+      overlap_genes: [ADAR, GRSF1]
+published_analyses:
+  - reference: PMID:40111675
+    reference_title: Classification of lung adenocarcinoma based on senescence-related genes identifies
+      a cluster with immunotherapy resistance and poor prognosis.
+    analysis_role: reanalysis
+    tool: GSVA R package (ssGSEA), limma
+    method: >-
+      Gao et al. scored each lung adenocarcinoma sample in TCGA with ssGSEA and compared the scores for
+      clusters C1 and C2.
+    annotation_source: MSigDB senescence-related gene sets
+    membership_note: >-
+      The heatmap labels this exact signature but does not report its mapped size.
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11925839/figure/Fig2/
+    summary: >-
+      Figure 2A displays per-sample scores for this set. The authors used an absolute limma t statistic
+      above 4 as their threshold. They do not print the set-specific statistic or adjusted P value in
+      this panel. The panel identifies TCGA as the discovery cohort.
+    reported_terms:
+      - reported_label: VISALA_RESPONSE_TO_HEAT_SHOCK_AND_AGING_UP
+        authors_stance: reported
+  - reference: PMID:40111675
+    reference_title: Classification of lung adenocarcinoma based on senescence-related genes identifies
+      a cluster with immunotherapy resistance and poor prognosis.
+    analysis_role: reanalysis
+    tool: GSVA R package (ssGSEA), limma
+    method: >-
+      Gao et al. scored each lung adenocarcinoma sample in GSE72094 with ssGSEA and compared the scores
+      for clusters C1 and C2.
+    annotation_source: MSigDB senescence-related gene sets
+    membership_note: >-
+      The heatmap labels this exact signature but does not report its mapped size.
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11925839/figure/Fig2/
+    summary: >-
+      Figure 2B displays per-sample scores for this set. The authors used an absolute limma t statistic
+      above 4 as their threshold. They do not print the set-specific statistic or adjusted P value in
+      this panel. The caption and Methods identify the validation cohort as GSE72094. The panel header
+      reads GSE72084.
+    reported_terms:
+      - reported_label: VISALA_RESPONSE_TO_HEAT_SHOCK_AND_AGING_UP
+        authors_stance: reported

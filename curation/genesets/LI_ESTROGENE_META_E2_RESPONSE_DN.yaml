@@ -1,0 +1,157 @@
+gene_set_id: MSIGDB:LI_ESTROGENE_META_E2_RESPONSE_DN
+gene_set_name: LI_ESTROGENE_META_E2_RESPONSE_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 22
+description: >-
+  Genes consistently repressed by estradiol in human breast cancer cell lines.
+  Li et al. ranked fold changes within 66 RNA-seq and 80 microarray comparisons.
+  Figure 5A and the signed percentage columns in Table S8 identify 65 induced
+  and 22 repressed genes in the most responsive decile in at least half of
+  comparisons with data for that gene. Six induced genes have a Down-regulated
+  text label in the worksheet. Their numeric columns and the released signatures
+  place them in UP. Broad maps the list to 22 symbols. MyGeneSet maps it to 22,
+  with 22 in the GOA background. Single-query statistics use Bonferroni
+  correction across 20,984 targets.
+contexts:
+  - term:
+      id: CHEBI:16469
+      label: 17beta-estradiol
+    context_type: chemical_perturbagen
+    role_note: Estradiol exposure relative to matched controls across the expression studies.
+published_analyses:
+  - reference: PMID:37272757
+    reference_title: The EstroGene Database Reveals Diverse Temporal, Context-Dependent, and Bidirectional Estrogen Receptor Regulomes
+      in Breast Cancer.
+    analysis_role: original
+    tool: LISA
+    method: Chromatin-based prediction of transcriptional regulators
+    membership_size: 22
+    membership_note: Figure 5B compares the 65 induced genes and the 22 repressed genes as separate inputs. This record describes
+      the DN input.
+    summary: ESR1, FOXA1 and GATA3 were shared predictions. EP400 was highlighted for this arm. The authors inferred regulators
+      from chromatin data.
+    reported_terms:
+      - reported_label: ESR1
+        authors_stance: highlighted
+      - reported_label: FOXA1
+        authors_stance: highlighted
+      - reported_label: GATA3
+        authors_stance: highlighted
+      - reported_label: EP400
+        authors_stance: highlighted
+associations:
+  - term:
+      id: GO:0032355
+      label: response to estradiol
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_gap
+    insight: confirmatory
+    evidence:
+      - reference: PMID:37272757
+        reference_title: The EstroGene Database Reveals Diverse Temporal, Context-Dependent, and Bidirectional Estrogen Receptor
+          Regulomes in Breast Cancer.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          Figure 5A and Table S8 identify reproducible repression across the expression
+          comparisons. BCAS1 and RAB27B are in the strongest repression decile in 52.8%
+          and 58.3% of their comparisons, respectively.
+    curator_note: >-
+      BCAS1, BMF and RAB27B are reproducibly repressed by estradiol. GREB1 is absent
+      from DN. None of the 22 repressed members carries the response-to-estradiol
+      term in the evaluated GOA closure.
+  - term:
+      id: GO:0008285
+      label: negative regulation of cell population proliferation
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:37272757
+        reference_title: The EstroGene Database Reveals Diverse Temporal, Context-Dependent, and Bidirectional Estrogen Receptor
+          Regulomes in Breast Cancer.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          Table S8 records BTG2 and TP53INP1 among the consistently repressed genes.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.0251463
+      p_adjust: 1.0
+      overlap: 3
+      query_size: 22
+      target_size: 566
+      overlap_genes: [BTG2, TP53INP1, VTCN1]
+    curator_note: >-
+      BTG2 and TP53INP1 are among three annotated restraints on proliferation. Their
+      recurrent repression supports loss of growth-inhibitory transcripts. The
+      signature does not measure cell division.
+  - term:
+      id: GO:0090200
+      label: positive regulation of release of cytochrome c from mitochondria
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: mechanistic
+    evidence:
+      - reference: PMID:37272757
+        reference_title: The EstroGene Database Reveals Diverse Temporal, Context-Dependent, and Bidirectional Estrogen Receptor
+          Regulomes in Breast Cancer.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          Table S8 records both BIK and BMF in the repressed set. Their shared
+          mitochondrial role follows from their protein annotations.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.0003057597
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 22
+      target_size: 23
+      overlap_genes: [BIK, BMF]
+    curator_note: >-
+      BIK and BMF are repressed proapoptotic genes annotated to promote
+      mitochondrial cytochrome c release. They suggest a specific route through
+      which survival could change. Release of cytochrome c was unmeasured.
+  - term:
+      id: GO:0010717
+      label: regulation of epithelial to mesenchymal transition
+    aspect: biological_process
+    category: supporting_process
+    confidence: low
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.0001792071
+      p_adjust: 1.0
+      overlap: 3
+      query_size: 22
+      target_size: 98
+      overlap_genes: [BAMBI, EFNA1, SPRY1]
+    curator_note: >-
+      BAMBI, EFNA1 and SPRY1 carry annotations for regulation of epithelial to
+      mesenchymal transition. Their repression suggests altered epithelial
+      signaling. It leaves the direction of a cell-state transition unresolved.

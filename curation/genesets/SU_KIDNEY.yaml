@@ -1,0 +1,140 @@
+gene_set_id: MSIGDB:SU_KIDNEY
+gene_set_name: SU_KIDNEY
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 15
+description: >-
+  Su et al. compared human tissue expression on Affymetrix U95A arrays. They selected probes with an average difference
+  above 200 in one tissue and below 100 in each other tissue of the comparison. All 15 MSigDB source probes match
+  the kidney rows in the authors’ Supplementary Table 1. The current release and MyGeneSet map them to the same
+  15 genes. Probe 34038_at was labeled SLC6A13 in the worksheet and maps to SLC6A12 in the release.
+contexts:
+  - term:
+      id: UBERON:0002113
+      label: kidney
+    context_type: anatomical_structure
+    role_note: Kidney had the highest expression among the compared human tissues for every selected probe.
+associations:
+  - term:
+      id: GO:0016324
+      label: apical plasma membrane
+    aspect: cellular_component
+    category: core_component
+    confidence: high
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:11904358
+        reference_title: Large-scale analysis of the human and mouse transcriptomes.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        snippet: we profiled gene expression from 91 human and mouse samples
+        explanation: >-
+          The kidney rows of human Supplementary Table 1 establish the membership of this expression set.
+          The atlas supplied tissue-level RNA measurements.
+      - reference: PMID:7510718
+        reference_title: Cloning, characterization, and chromosomal mapping of human aquaporin of collecting duct.
+        supports: SUPPORT
+        evidence_source: HUMAN_CLINICAL
+        snippet: the staining was dominant in the apical domain
+        explanation: >-
+          Immunohistochemistry localized AQP2 to the apical domain of human collecting-duct cells.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 1.562419e-08
+      p_adjust: 0.0003278581
+      overlap: 7
+      query_size: 15
+      target_size: 438
+      overlap_genes: [AQP2, CUBN, ENPEP, KL, SLC12A1, SLC17A1, SLC22A2]
+    curator_note: >-
+      All seven overlap genes carry the apical plasma membrane annotation in the pinned human GOA.
+      They include the water channel AQP2, the uptake receptor CUBN, the peptidase ENPEP, KL and three
+      solute carriers. The localization experiment cited above examined AQP2. The tissue expression profile
+      includes several nephron segments.
+  - term:
+      id: GO:0070294
+      label: renal sodium ion absorption
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_gap
+    insight: confirmatory
+    evidence:
+      - reference: PMID:8841184
+        reference_title: Genetic heterogeneity of Bartter's syndrome revealed by mutations in the K+ channel,
+          ROMK.
+        supports: SUPPORT
+        evidence_source: HUMAN_CLINICAL
+        snippet: disrupt ROMK function in four Bartter's kindreds
+        explanation: >-
+          The authors identify NKCC2 as a renal salt transporter and report segregating loss-of-function variants
+          of ROMK in four families with Bartter syndrome.
+    curator_note: >-
+      SLC12A1 encodes NKCC2, which takes up sodium together with potassium and chloride in the thick ascending
+      limb. KCNJ1 encodes the ROMK channel that recycles luminal potassium used by this transport system. Neither
+      gene nor any other released member reaches renal sodium ion absorption through the pinned human GO annotations
+      and closure.
+  - term:
+      id: GO:0070295
+      label: renal water absorption
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_gap
+    insight: confirmatory
+    evidence:
+      - reference: PMID:8140421
+        reference_title: Requirement of human renal water channel aquaporin-2 for vasopressin-dependent concentration
+          of urine.
+        supports: SUPPORT
+        evidence_source: HUMAN_CLINICAL
+        snippet: aquaporin-2 is essential for vasopressin-dependent concentration of urine
+        explanation: >-
+          Patient genetics linked AQP2 variants to a urine-concentrating defect. Expression of each mutant channel
+          abolished water-channel function in oocytes.
+    curator_note: >-
+      AQP2 supports regulated water reabsorption in the collecting duct. Its water-channel annotation captures
+      the molecular function, while no released member reaches the organ-level renal water absorption term through
+      the pinned human GO annotations and closure.
+  - term:
+      id: GO:0015250
+      label: water channel activity
+    aspect: molecular_function
+    category: supporting_process
+    confidence: high
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:7510718
+        reference_title: Cloning, characterization, and chromosomal mapping of human aquaporin of collecting duct.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        snippet: hAQP-CD worked as a water channel
+        explanation: >-
+          Expression in oocytes directly demonstrated water-channel function for the cloned human AQP2 protein.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.01153242
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 15
+      target_size: 15
+      overlap_genes: [AQP2]
+    curator_note: >-
+      AQP2 is the only water-channel carrier among the 15 released members. The oocyte assay supports the activity
+      of this protein. The atlas itself measured the abundance of its transcript.

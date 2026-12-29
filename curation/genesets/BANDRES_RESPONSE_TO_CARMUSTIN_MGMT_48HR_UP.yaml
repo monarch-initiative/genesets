@@ -1,0 +1,173 @@
+gene_set_id: MSIGDB:BANDRES_RESPONSE_TO_CARMUSTIN_MGMT_48HR_UP
+gene_set_name: BANDRES_RESPONSE_TO_CARMUSTIN_MGMT_48HR_UP
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+series: SERIES:BANDRES_RESPONSE_TO_CARMUSTIN_MGMT_48HR
+series_role: induced
+n_genes: 20
+description: >-
+  Transcripts with higher expression after 48 hours of carmustine exposure relative to the T98G control.
+  Bandres et al. profiled 3,800 genes in human glioma lines. MSigDB assigns this arm to Table 3: 48 h up-regulated
+  in MGMT-expressing T98G cells. MGMT status identifies the cell line. The 19 source identifiers map to
+  19 distinct MSigDB release symbols. MyGeneSet adds TUBB2A for benchmark scoring.
+contexts:
+  - term:
+      id: CHEBI:3423
+      label: carmustine
+    context_type: chemical_perturbagen
+    role_note: Carmustine (BCNU) was the alkylating agent applied to T98G glioma cells.
+associations:
+  - term:
+      id: GO:0097327
+      label: response to antineoplastic agent
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_gap
+    insight: confirmatory
+    evidence:
+      - reference: PMID:15980968
+        reference_title: Gene expression profile induced by BCNU in human glioma cell lines with differential
+          MGMT expression.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          The study measured glioma gene expression after carmustine exposure. The signed release specifies
+          the 48-hour subset for this line.
+        snippet: gene expression profiles altered by BCNU treatment
+    curator_note: >-
+      SNAPC1 and SNAPC3 are induced members in the signed release. SLC10A1 has the broader cellular xenobiotic-response
+      annotation. No gene in the scoring membership carries response to antineoplastic agent under propagation.
+      The exposure and direction of the measured transcript changes establish this response despite the
+      sparse GO coverage.
+  - term:
+      id: GO:0019185
+      label: snRNA-activating protein complex
+    aspect: cellular_component
+    category: core_component
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:15980968
+        reference_title: Gene expression profile induced by BCNU in human glioma cell lines with differential
+          MGMT expression.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          The abstract discusses transcription initiation at 24 hours. The 48-hour membership independently
+          places both complex subunits in the induced list.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 1.006606e-05
+      p_adjust: 0.2112263
+      overlap: 2
+      query_size: 20
+      target_size: 5
+      overlap_genes: [SNAPC1, SNAPC3]
+    curator_note: >-
+      SNAPC1 and SNAPC3 are two distinct subunits of the small nuclear RNA-activating protein complex. Both
+      transcripts increase in the released arm. GTF2F1 is absent from this arm. Small nuclear RNA production
+      and complex assembly were not measured.
+  - term:
+      id: GO:0009301
+      label: snRNA transcription
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.0001050422
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 20
+      target_size: 15
+      overlap_genes: [SNAPC1, SNAPC3]
+    curator_note: >-
+      SNAPC1 and SNAPC3 also carry the transcription process annotation. Their induction supports a coordinated
+      change in transcripts encoding initiation factors. It does not measure transcription of their small
+      nuclear RNA targets.
+  - term:
+      id: GO:0006338
+      label: chromatin remodeling
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    evidence:
+      - reference: PMID:15980968
+        reference_title: Gene expression profile induced by BCNU in human glioma cell lines with differential
+          MGMT expression.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          The abstract describes chromatin regulators across the experiment. MSigDB supplies the 48-hour
+          direction for SMARCD1.
+        snippet: actin-dependent regulators of chromatin
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.4936011
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 20
+      target_size: 649
+      overlap_genes: [SMARCD1]
+    curator_note: >-
+      SMARCD1 is the sole annotated remodeling factor in this arm. The signed release documents induction
+      of a remodeling-complex subunit. It supplies no direct measurement of nucleosome remodeling.
+  - term:
+      id: GO:0006665
+      label: sphingolipid metabolic process
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.01055087
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 20
+      target_size: 152
+      overlap_genes: [SMPD2, UGT8]
+    curator_note: >-
+      SMPD2 and UGT8 encode enzymes that act on different sphingolipids. Both are induced in the release,
+      supporting a lipid-metabolism component alongside the transcription factors. Their expression alone
+      does not give a net direction for ceramide abundance.
+published_analyses:
+  - reference: PMID:28849561
+    reference_title: 'Extracting the Strongest Signals from Omics Data: Differentially Expressed Pathways
+      and Beyond.'
+    analysis_role: reanalysis
+    method: Gene-set differential variability analysis combining gene-level F-test p-values between TP53
+      wild-type and mutant cancer cell lines.
+    annotation_source: The historical MSigDB pathway collection and a separate p53 target list.
+    membership_note: The authors tested the named 48-hour MGMT-positive UP set in an independent expression
+      dataset. They did not report a carmustine-treated cohort in that comparison.
+    significance_threshold: 0.001
+    n_significant: 3
+    significant_unit: pathways with differential variability across the compared phenotypes
+    summary: This set was one of three significant pathways. The authors also report that these pathways
+      lacked significant enrichment for p53 targets. This analysis concerns variance across cell lines,
+      not the direction of expression after treatment.

@@ -1,0 +1,115 @@
+gene_set_id: MSIGDB:HERNANDEZ_ABERRANT_MITOSIS_BY_DOCETACEL_2NM_DN
+gene_set_name: HERNANDEZ_ABERRANT_MITOSIS_BY_DOCETACEL_2NM_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 23
+description: >-
+  Transcripts with negative signed fold changes in MDA-MB-231 human breast cancer
+  cells treated with 2 nM docetaxel. GSE5149 profiled 8, 24 and 48 hours with
+  duplicate arrays normalized to untreated cells. The authors' MDA-MB-231 2 nM
+  worksheet gives one fold change per accession for this contrast. The authors
+  observed aberrant mitoses and subsequent necrosis at low concentrations. The
+  expression list contains 28 signed accessions mapping to 22 release symbols.
+  MyGeneSet also includes FZR1. This extra symbol has no independent signed
+  accession on the release card. MyGeneSet supplies 23 symbols, with 22 in the human
+  GOA background. Fisher statistics use single-query Bonferroni correction across
+  20,984 terms.
+contexts:
+  - term:
+      id: CHEBI:755540
+      label: docetaxel
+    context_type: chemical_perturbagen
+    role_note: 2 nM exposure in MDA-MB-231 cells.
+associations:
+  - term:
+      id: GO:0097327
+      label: response to antineoplastic agent
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_gap
+    insight: confirmatory
+    evidence:
+      - reference: PMID:17099726
+        reference_title: 'Molecular profiling of docetaxel cytotoxicity in breast cancer cells: uncoupling of aberrant mitosis
+          and apoptosis.'
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          GSE5149 compares docetaxel-exposed MDA-MB-231 cells with untreated controls. The
+          negative accessions in the 2 nM worksheet define this arm of the exposure response.
+    curator_note: >-
+      CCND1 and CDH1 have signed fold changes of -1.80 and -1.67 in the 2 nM worksheet.
+      TUBB is absent from the released list. No member carries a propagated annotation to
+      response to antineoplastic agent in the human GOA background.
+  - term:
+      id: GO:0000278
+      label: mitotic cell cycle
+    aspect: biological_process
+    category: supporting_process
+    confidence: low
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:17099726
+        reference_title: 'Molecular profiling of docetaxel cytotoxicity in breast cancer cells: uncoupling of aberrant mitosis
+          and apoptosis.'
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          The MDA-MB-231 2 nM worksheet gives a signed fold change of -1.80 for CCND1. FZR1 is
+          an additional MyGeneSet mapping and contributes only to the benchmark overlap.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.130369
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 22
+      target_size: 557
+      overlap_genes: [CCND1, FZR1]
+    curator_note: >-
+      CCND1 is the directly mapped cyclin in the repressed list. The other GOA carrier
+      comes from the expanded benchmark membership and has no independent signed
+      accession. The cyclin row gives limited transcript evidence for the study’s mitotic
+      phenotype.
+  - term:
+      id: GO:0042026
+      label: protein refolding
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:17099726
+        reference_title: 'Molecular profiling of docetaxel cytotoxicity in breast cancer cells: uncoupling of aberrant mitosis
+          and apoptosis.'
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          The 2 nM worksheet has one negative accession for HSPA1L and two each for HSPA2 and
+          HSPA8.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 2.859165e-06
+      p_adjust: 0.05999672
+      overlap: 3
+      query_size: 22
+      target_size: 25
+      overlap_genes: [HSPA1L, HSPA2, HSPA8]
+    curator_note: >-
+      HSPA1L, HSPA2 and HSPA8 encode related chaperones. Each has at least one repressed
+      source accession, and repeated probes for two members count only once per gene. The
+      transcripts identify a refolding component without measuring chaperone activity.

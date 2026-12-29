@@ -1,0 +1,90 @@
+gene_set_id: LIT:ATLAS_47970_HEPATOCYTE_EMD_72H_UP
+gene_set_name: ATLAS_47970_HEPATOCYTE_EMD_72H_UP
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 8
+description: 'Transcripts with higher RNA abundance in primary human hepatocytes for 30 micromolar EMD versus time-matched
+  DMSO at 72 hours. The deposited design assigns three arrays per group. The human series also includes 100 micromolar
+  EMD and a 24-hour sampling point. The selected human comparison uses the lower dose at the later time. John Okyere
+  deposited the study. EMBL-EBI Expression Atlas reanalyzed the microarray data (E-GEOD-47970, g6_g5, limma 3.28.21,
+  probe-level Benjamini–Hochberg adjusted P values, CC BY 4.0). Curator-defined membership uses the released probe-level
+  adjusted P < 0.05 and log2 fold change ≥ +1. Ensembl identifiers map to unique approved HGNC symbols. An exact approved
+  gene name supplies the symbol only for an unmapped identifier. Ambiguous or opposite-sign symbols are excluded and
+  each symbol counts once. Source table: https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-47970/E-GEOD-47970_A-AFFY-44-analytics.tsv#g6_g5'
+series: SERIES:ATLAS_47970_HEPATOCYTE_EMD_72H
+series_role: higher in EMD-treated hepatocytes, including lipid droplet-associated transcripts
+contexts:
+- context_type: cell_type
+  term:
+    id: CL:0000182
+    label: hepatocyte
+  role_note: The investigator record identifies primary human hepatocytes in the selected arrays.
+associations:
+- term:
+    id: GO:0005811
+    label: lipid droplet
+  aspect: cellular_component
+  category: core_component
+  confidence: medium
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: 3 of 8 members carry a direct human GOA annotation to this term. The annotated members are FABP4,
+    PLIN4, GBF1. Released log2 fold changes include FABP4 (+4.7), PLIN4 (+1.8). A perilipin and a fatty acid-binding
+    protein provide the clearest lipid-handling signal in this eight-member arm. The array did not measure droplet
+    abundance.
+  insight: confirmatory
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-47970/E-GEOD-47970-configuration.xml
+    reference_title: E-GEOD-47970 Expression Atlas design XML
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    snippet: '''EMD; 30 micromolar'' vs ''DMSO'' at ''72 hour'''
+    explanation: The Atlas design assigns the test and reference assays for g6_g5.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-47970/E-GEOD-47970.idf.txt
+    reference_title: E-GEOD-47970 Expression Atlas investigator record
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    snippet: Human primary hepatocytes were treated with 30 uM, 100 uM EMD and 0.1% DMSO as vehicle control.
+    explanation: The investigator identifies both tested concentrations and the vehicle. The XML selects the 30 micromolar
+      group and its 72-hour control.
+  - reference: PMID:24823806
+    reference_title: Cross-species gene expression analysis of species specific differences in the preclinical assessment
+      of pharmaceutical compounds.
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    snippet: peroxisome proliferator-activator receptor (PPAR) α response in rat and human
+    explanation: The primary paper places the experiment in a cross-species PPAR alpha study. It provides study context
+      for this human-only comparison.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-47970/E-GEOD-47970_A-AFFY-44-analytics.tsv
+    reference_title: E-GEOD-47970 signed differential expression
+    supports: NEUTRAL
+    evidence_source: COMPUTATIONAL
+    explanation: The released g6_g5 columns give the signed expression values for this association, including FABP4
+      (+4.7), PLIN4 (+1.8). GOA supplies the term annotations.
+- term:
+    id: GO:0006635
+    label: fatty acid beta-oxidation
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: ACADVL is the only annotated member among the 8 transcripts. GOA supports the annotation directly.
+    Its released log2 fold change is +1.0. This very-long-chain acyl-CoA dehydrogenase transcript is compatible with
+    the study's lipid-metabolism focus. Its abundance alone does not measure oxidation flux.
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-47970/E-GEOD-47970-configuration.xml
+    reference_title: E-GEOD-47970 Expression Atlas design XML
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    snippet: '''EMD; 30 micromolar'' vs ''DMSO'' at ''72 hour'''
+    explanation: The Atlas design assigns the test and reference assays for g6_g5.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-47970/E-GEOD-47970_A-AFFY-44-analytics.tsv
+    reference_title: E-GEOD-47970 signed differential expression
+    supports: NEUTRAL
+    evidence_source: COMPUTATIONAL
+    explanation: The released g6_g5 columns give the signed expression values for this association, including ACADVL
+      (+1.0). GOA supplies the term annotations.

@@ -1,0 +1,83 @@
+gene_set_id: LIT:ATLAS_26462_MDAMB231_WASF3_KD_DN
+gene_set_name: ATLAS_26462_MDAMB231_WASF3_KD_DN
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+series: SERIES:ATLAS_26462_MDAMB231_WASF3_KD
+series_role: lower RNA, including the WASF3 target and matrix genes
+n_genes: 62
+description: MDA-MB-231 breast cancer cells showed 62 genes with lower RNA for stable WASF3 shRNA knockdown
+  versus control. The targeted WASF3 probe is lower by 1.4 log2. Membership comes from E-GEOD-26462_A-AFFY-44-analytics.tsv,
+  contrast g2_g1, deposited by Teng and Cowell and reanalyzed by EMBL-EBI Expression Atlas (CC BY 4.0). Atlas
+  used limma 3.28.21 at the probe level. Rows with adjusted P < 0.05 and log2 fold change ≤ −1 were mapped
+  to unique approved HGNC symbols using Ensembl gene IDs and exact approved gene names for unmapped IDs. Unresolved
+  or ambiguous rows were discarded. Each symbol is counted once, and symbols passing both signs were excluded.
+contexts:
+- term:
+    id: CL:0002327
+    label: mammary gland epithelial cell
+  context_type: cell_type
+  role_note: The study used MDA-MB-231 breast cancer cells in both assay groups.
+- term:
+    id: PR:Q9UPY6
+    label: actin-binding protein WASF3 (human)
+  context_type: genetic_perturbation
+  role_note: Stable WASF3 shRNA knockdown versus control.
+associations:
+- term:
+    id: GO:0031209
+    label: SCAR complex
+  aspect: cellular_component
+  category: marker_driven_plausible
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: WASF3 is the sole SCAR complex carrier among 60 mapped DN genes. Its lower RNA confirms depletion
+    of the shRNA target. Complex assembly would require a separate assay.
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-26462/E-GEOD-26462_A-AFFY-44-analytics.tsv
+    reference_title: E-GEOD-26462 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The released g2_g1 row for WASF3 (probe 204042_at) has test-versus-reference log2 fold change
+      -1.4 and adjusted P 0.02749.
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: Carrier membership for GO:0031209 uses human GOA propagated through the 2026-07-26 GO hierarchy.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-26462/E-GEOD-26462-configuration.xml
+    reference_title: E-GEOD-26462 assay groups
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: Atlas names this contrast g2_g1 in reference–test order. The XML assigns the three WASF3
+      knockdown samples to test group g1 and the three control samples to reference group g2. Positive log2
+      fold change therefore means higher RNA in the knockdown.
+- term:
+    id: GO:0030198
+    label: extracellular matrix organization
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: COL5A1 and TGFBI are among the lower matrix-associated transcripts after WASF3 knockdown.
+    The array measured RNA abundance. Pinned human GOA annotates 5 of 60 mapped members to this term or a
+    descendant (COL5A1, CTSS, PRSS2, TGFBI, TGM2).
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-26462/E-GEOD-26462_A-AFFY-44-analytics.tsv
+    reference_title: E-GEOD-26462 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The released g2_g1 row for COL5A1 (probe 212488_at) has test-versus-reference log2 fold change
+      -1.3 and adjusted P 0.01038.
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: Carrier membership for GO:0030198 uses human GOA propagated through the 2026-07-26 GO hierarchy.

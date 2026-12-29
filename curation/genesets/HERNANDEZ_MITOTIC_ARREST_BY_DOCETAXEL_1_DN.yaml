@@ -1,0 +1,135 @@
+gene_set_id: MSIGDB:HERNANDEZ_MITOTIC_ARREST_BY_DOCETAXEL_1_DN
+gene_set_name: HERNANDEZ_MITOTIC_ARREST_BY_DOCETAXEL_1_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 43
+description: >-
+  The MCF7 100 nM worksheet in Hernández-Vargas et al. contains 40 accessions with
+  negative fold changes after docetaxel treatment. GSE5149 profiled treated cells at
+  8, 24 and 48 hours on duplicate arrays normalized to untreated cells. The authors
+  report mitotic arrest followed by apoptosis at 100 nM. The worksheet provides a
+  single signed value per accession. MSigDB maps this arm to 38 distinct symbols.
+  MyGeneSet additionally supplies LTBP2, NCAPG, RIEG2, TUBB2A, XIC. The benchmark uses
+  43 members, including 39 in the human GOA background. Fisher statistics use
+  single-query Bonferroni correction across 20,984 terms.
+contexts:
+  - term:
+      id: CHEBI:755540
+      label: docetaxel
+    context_type: chemical_perturbagen
+    role_note: GSE5149 reports docetaxel exposure at 100 nM in MCF7 cells. Hydration state is unspecified.
+associations:
+  - term:
+      id: GO:0097327
+      label: response to antineoplastic agent
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_gap
+    insight: confirmatory
+    evidence:
+      - reference: PMID:17099726
+        reference_title: 'Molecular profiling of docetaxel cytotoxicity in breast cancer cells: uncoupling of aberrant mitosis
+          and apoptosis.'
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          GSE5149 identifies docetaxel and the untreated controls. The signed MCF7 100 nM
+          worksheet defines the negative arm of this contrast.
+    curator_note: >-
+      TUBB, CDK1 and CASP7 have negative fold changes. NEK2 is absent from this repressed
+      arm. The controlled drug exposure defines the response. No member carries this term
+      in the propagated human GOA annotations.
+  - term:
+      id: GO:0000278
+      label: mitotic cell cycle
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:17099726
+        reference_title: 'Molecular profiling of docetaxel cytotoxicity in breast cancer cells: uncoupling of aberrant mitosis
+          and apoptosis.'
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          The MCF7 100 nM worksheet has negative entries for the two cyclin-dependent kinases,
+          beta-tubulin and the ubiquitin-conjugating enzyme UBE2C.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 1.226336e-05
+      p_adjust: 0.2573342
+      overlap: 8
+      query_size: 39
+      target_size: 557
+      overlap_genes: [CDK1, CDK2, CKS1B, DTL, NCAPG, TUBB, TUBB2A, UBE2C]
+    curator_note: >-
+      CDK1, CDK2, CKS1B, DTL, TUBB and UBE2C have repressed probes and support mitotic
+      cell-cycle biology independently of the two additional benchmark mappings. The
+      population-level arrest was measured separately.
+  - term:
+      id: GO:1901992
+      label: positive regulation of mitotic cell cycle phase transition
+    aspect: biological_process
+    category: supporting_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    insight: confirmatory
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 5.072727e-07
+      p_adjust: 0.01064461
+      overlap: 5
+      query_size: 39
+      target_size: 79
+      overlap_genes: [CDC6, CDK1, DTL, FBXO5, UBE2C]
+    curator_note: >-
+      CDC6, CDK1, DTL, FBXO5 and UBE2C all have repressed accessions. The loss of
+      transcripts annotated to promote mitotic transitions is consistent with impaired
+      cell-cycle progression. Their expression alone cannot identify the point of arrest.
+  - term:
+      id: GO:0006915
+      label: apoptotic process
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:17099726
+        reference_title: 'Molecular profiling of docetaxel cytotoxicity in breast cancer cells: uncoupling of aberrant mitosis
+          and apoptosis.'
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          The MCF7 100 nM worksheet gives negative fold changes for CASP7 and FIS1. The
+          authors examined cell death in a separate assay.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.299619
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 39
+      target_size: 545
+      overlap_genes: [CASP7, FIS1]
+    curator_note: >-
+      CASP7 and FIS1 are the two annotated members and both transcripts decline. The
+      direction of the caspase transcript does not determine protease activation in cells
+      undergoing apoptosis.
