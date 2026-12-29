@@ -1,0 +1,185 @@
+gene_set_id: MSIGDB:HUMMERICH_MALIGNANT_SKIN_TUMOR_UP
+gene_set_name: HUMMERICH_MALIGNANT_SKIN_TUMOR_UP
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 18
+description: >-
+  Genes with higher RNA abundance in bulk mouse cutaneous squamous cell carcinoma than in normal dorsal
+  skin from mice matched for age and sex. Hummerich Table 1b supplies 20 mouse source symbols. MSigDB
+  maps them to 18 distinct human genes. DMBA and TPA define the two-stage tumor model. The comparison
+  is between tissues.
+series: SERIES:HUMMERICH_MALIGNANT_SKIN_TUMOR
+series_role: higher_in_mouse_cutaneous_squamous_cell_carcinoma
+contexts:
+  - term:
+      id: UBERON:0002097
+      label: skin of body
+    context_type: anatomical_structure
+    role_note: The carcinomas and reference skin came from the mouse back.
+  - term:
+      id: CHEBI:254496
+      label: 7,12-dimethyltetraphene
+    context_type: chemical_perturbagen
+    role_note: DMBA was the initiating agent in the mouse skin tumor model.
+  - term:
+      id: CHEBI:37537
+      label: phorbol 13-acetate 12-myristate
+    context_type: chemical_perturbagen
+    role_note: TPA was the promoting agent in the same model. The reference was normal dorsal skin.
+associations:
+  - term:
+      id: GO:0005201
+      label: extracellular matrix structural constituent
+    aspect: molecular_function
+    category: supporting_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      COL1A2, COL18A1 and ECM1 identify a matrix component among the higher transcripts. The bulk comparison
+      does not identify the matrix-producing cell type.
+    evidence:
+      - reference: PMID:16247483
+        reference_title: Identification of novel tumour-associated genes differentially expressed in the
+          process of squamous cell cancer development.
+        supports: NEUTRAL
+        evidence_source: MODEL_ORGANISM
+        explanation: >-
+          Table 1b includes Col1a2, Col18a1 and Ecm1 on the higher carcinoma pole. The authors identify
+          cell adhesion and extracellular proteolysis among the processes represented in their wider tumor
+          series.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.0004216384
+      p_adjust: 1.0
+      overlap: 3
+      query_size: 16
+      target_size: 183
+      overlap_genes: [COL18A1, COL1A2, ECM1]
+  - term:
+      id: GO:0045095
+      label: keratin filament
+    aspect: cellular_component
+    category: supporting_process
+    confidence: high
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      KRT13 and KRT16 support a squamous epithelial cytoskeletal signal. The comparison contains both
+      epithelium and surrounding tissue.
+    evidence:
+      - reference: PMID:16247483
+        reference_title: Identification of novel tumour-associated genes differentially expressed in the
+          process of squamous cell cancer development.
+        supports: NEUTRAL
+        evidence_source: MODEL_ORGANISM
+        explanation: >-
+          The carcinoma arm contains Krt1-13 and Krt1-16. The tissue measurements concern their transcripts.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.004021944
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 16
+      target_size: 116
+      overlap_genes: [KRT13, KRT16]
+  - term:
+      id: GO:1990660
+      label: calprotectin complex
+    aspect: cellular_component
+    category: supporting_process
+    confidence: high
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      S100A8 and S100A9 encode the two calprotectin subunits. Their joint increase identifies an inflammatory
+      component of the tissue signature. The RNA measurements do not identify its cellular source or quantify
+      the assembled complex.
+    evidence:
+      - reference: PMID:16247483
+        reference_title: Identification of novel tumour-associated genes differentially expressed in the
+          process of squamous cell cancer development.
+        supports: NEUTRAL
+        evidence_source: MODEL_ORGANISM
+        explanation: >-
+          S100a8 and S100a9 are both on the higher cutaneous squamous cell carcinoma pole. The paper also
+          reports high S100A8 transcript levels in separate human skin tumor specimens.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 6.36932e-07
+      p_adjust: 0.01336538
+      overlap: 2
+      query_size: 16
+      target_size: 2
+      overlap_genes: [S100A8, S100A9]
+published_analyses:
+  - reference: PMID:42969233
+    reference_title: JAK1/2 inhibition promotes aggressive cutaneous carcinogenesis through COT kinase–mediated
+      alternative MAPK pathway activation
+    analysis_role: reanalysis
+    method: GSEA of RNA-seq from cutaneous carcinomas in four ruxolitinib-treated and three control mice.
+      Figure 3A uses an FDR threshold of 0.25.
+    annotation_source: Published gene sets in the supporting data for Figure 3A
+    membership_note: The supporting data give the set name and enrichment statistics without its tested
+      member count.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC13722398.1/jci-136-199141-s186.xlsx
+    correction: Study-reported FDR
+    summary: The authors group the enriched higher arm with skin cancer and keratinocyte proliferation.
+      NES was 1.9045 toward ruxolitinib-associated tumors.
+    reported_terms:
+      - reported_label: HUMMERICH_MALIGNANT_SKIN_TUMOR_UP
+        p_value: 0.000295428680969641
+        p_adjust: 0.00503619010264717
+        significant: true
+        authors_stance: reported
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 18
+    membership_note: The worksheet reports 18 tested genes for this 18-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Up, tests the higher direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: HUMMERICH_MALIGNANT_SKIN_TUMOR_UP
+        authors_stance: reported
+        p_value: 0.11909
+        p_adjust: 0.3576
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 18
+    membership_note: The worksheet reports 18 tested genes for this 18-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Dn, tests the lower direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: HUMMERICH_MALIGNANT_SKIN_TUMOR_UP
+        authors_stance: reported
+        p_value: 0.88092
+        p_adjust: 1

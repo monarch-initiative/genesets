@@ -1,0 +1,183 @@
+gene_set_id: MSIGDB:HUTTMANN_B_CLL_POOR_SURVIVAL_UP
+gene_set_name: HUTTMANN_B_CLL_POOR_SURVIVAL_UP
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 279
+description: >-
+  Transcripts higher in immunomagnetically purified peripheral-blood B-CLL cells from eight untreated
+  ZAP-70-positive, CD38-positive cases relative to eight double-negative cases. The groups were defined
+  by marker expression. Table 3S supplies 345 microarray probe sets mapping to 279 released genes. Every
+  source probe has the named direction when group means are compared on the deposited MAS 5.0 scale in
+  GSE4392.
+series: SERIES:HUTTMANN_B_CLL_POOR_SURVIVAL
+series_role: higher_in_ZAP70_CD38_double_positive_CLL
+contexts:
+  - term:
+      id: MONDO:0004948
+      label: B-cell chronic lymphocytic leukemia
+    context_type: disease
+    role_note: The array cohort comprised previously untreated B-CLL cases.
+  - term:
+      id: CL:0000236
+      label: B cell
+    context_type: cell_type
+    role_note: The profiled cells were immunomagnetically purified from peripheral blood.
+associations:
+  - term:
+      id: GO:0050853
+      label: B cell receptor signaling pathway
+    aspect: biological_process
+    category: supporting_process
+    confidence: high
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      BLK, IGHD and CD38 anchor a B-cell receptor signaling component of the higher expression profile.
+      The investigators used CD38 and ZAP-70 to define these groups. Their expression differences cannot
+      independently validate the classification or establish increased signaling flux.
+    evidence:
+      - reference: PMID:16932341
+        reference_title: Gene expression signatures separate B-cell chronic lymphocytic leukaemia prognostic
+          subgroups defined by ZAP-70 and CD38 expression status.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          In GSE4392, double-positive to double-negative mean RNA ratios were 2.03 for BLK (206255_at),
+          3.73 for CD38 (205692_s_at) and 2.34 for IGHD (215621_s_at).
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.03814165
+      p_adjust: 1.0
+      overlap: 3
+      query_size: 272
+      target_size: 53
+      overlap_genes: [BLK, CD38, IGHD]
+  - term:
+      id: GO:0001525
+      label: angiogenesis
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: low
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      ANGPT2, ANG and CEACAM1 are higher in the purified leukemia cells and carry the angiogenesis
+      annotation. Their transcripts identify possible vascular signaling markers. Vessel formation
+      cannot be inferred from these RNA profiles.
+    evidence:
+      - reference: PMID:16932341
+        reference_title: Gene expression signatures separate B-cell chronic lymphocytic leukaemia prognostic
+          subgroups defined by ZAP-70 and CD38 expression status.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          In GSE4392, double-positive to double-negative mean RNA ratios were 6.75 for ANGPT2
+          (211148_s_at), 2.24 for ANG (205158_at) and 2.30 for CEACAM1 (206576_s_at).
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.5599932
+      p_adjust: 1.0
+      overlap: 3
+      query_size: 272
+      target_size: 208
+      overlap_genes: [ANG, ANGPT2, CEACAM1]
+published_analyses:
+  - reference: DOI:10.4078/jrd.2015.22.5.293
+    reference_title: Tumor Necrosis Factor-α Gene Signature Is Absent in Peripheral Blood Mononuclear
+      Cells of Patients with Granulomatosis Polyangiitis
+    analysis_role: reanalysis
+    tool: Broad GSEA 2.0
+    method: Preranked GSEA of peripheral blood mononuclear cell expression in granulomatosis with polyangiitis
+      and healthy controls.
+    annotation_source: MSigDB C2 v2.5
+    membership_size: 203
+    membership_note: Number of genes tested in Table 2 using the earlier release and the study expression
+      data.
+    correction: Study-reported FDR
+    significance_threshold: 0.05
+    summary: Table 2 lists the higher signature toward the patient group with NES 2.0.
+    reported_terms:
+      - reported_label: HUTTMANN_B_CLL_POOR_SURVIVAL_UP
+        p_adjust: 0.004
+        authors_stance: reported
+        significant: true
+        note: Nominal P < 0.001.
+  - reference: PMID:28934481
+    reference_title: Automatic identification of informative regions with epigenomic changes associated
+      to hematopoiesis
+    analysis_role: reanalysis
+    method: Enrichment of gene signatures among genes associated with leukemia-altered chromatin determinant
+      regions.
+    annotation_source: MSigDB
+    membership_note: Supplementary Table S10A reports adjusted probabilities by leukemia contrast. It
+      does not give a tested size for this arm.
+    correction: Study-reported multiplicity adjustment
+    significance_threshold: 0.05
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC5716146.1/gkx618_supp.zip
+    summary: The CLL-specific column in worksheet MSigDB gives adjusted P = 1. The global, AML and MCL
+      adjusted probabilities in the same row are 0.1675, 1 and 1.
+    reported_terms:
+      - reported_label: HUTTMANN_B_CLL_POOR_SURVIVAL_UP
+        p_adjust: 1.0
+        significant: false
+        authors_stance: reported
+        note: CLL_0.5.adj column.
+  - reference: PMID:39689719
+    reference_title: Single-cell analysis of a bi-clonal chronic lymphocytic leukemia reveals two clones
+      with distinct gene expression pattern.
+    analysis_role: reanalysis
+    method: Gene set enrichment comparing two B-CLL clones in single-cell RNA data from one patient.
+    annotation_source: Published signatures in Figure 3A
+    membership_note: The figure names the arm without a tested member count.
+    summary: The positive normalized enrichment score places the higher arm toward CLL1. Figure 3A
+      encodes adjusted P values by dot size and gives no numeric cutoff for this panel.
+    reported_terms:
+      - reported_label: HUTTMANN_B_CLL_POOR_SURVIVAL_UP
+        authors_stance: highlighted
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 277
+    membership_note: The worksheet reports 277 tested genes for this 279-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Up, tests the higher direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: HUTTMANN_B_CLL_POOR_SURVIVAL_UP
+        authors_stance: reported
+        p_value: 0
+        p_adjust: 0
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 277
+    membership_note: The worksheet reports 277 tested genes for this 279-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Dn, tests the lower direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: HUTTMANN_B_CLL_POOR_SURVIVAL_UP
+        authors_stance: reported
+        p_value: 1
+        p_adjust: 1

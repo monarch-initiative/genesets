@@ -1,0 +1,110 @@
+gene_set_id: LIT:WORM_DAUER_CONSTITUTIVE
+gene_set_name: WORM_DAUER_CONSTITUTIVE
+collection: LIT:GENETIC
+taxon:
+  id: NCBITaxon:6239
+  label: Caenorhabditis elegans
+direction: UP
+n_genes: 132
+description: >-
+  Genes whose perturbation WormBase curates as DAUER CONSTITUTIVE
+  (WBPhenotype:0000012) — animals that enter the dauer diapause even under
+  conditions that should support reproductive growth — aggregated from the WS298
+  phenotype_association file over 53 primary papers. The dauer decision is the
+  best-understood developmental switch in the animal, and the set is a good test of
+  whether enrichment recovers the two signalling branches that make it rather than
+  just restating "dauer". MEMBERSHIP CAPTURE: the 132 distinct gene public names
+  annotated without a NOT qualifier, of which 104 are GO Consortium worm GAF symbols
+  and form the scored membership; 28 resolve to no GAF symbol. CIRCULARITY CAVEAT:
+  of the 23 testable members carrying both this phenotype and a GO:0040024
+  annotation, 9 (39%) share an identical WBPaper between the two records; the test
+  sees only GO annotations carrying a WB_REF reference. For the two signalling
+  branches below the test is TOO THIN to quote: 5 testable members for the insulin
+  pathway (4 of them sharing a paper) and 4 for the TGF-beta pathway (3 sharing).
+  Those raw fractions are high, so neither branch should be presented as
+  independently corroborated — but with denominators of 5 and 4 they are not a
+  measurement either, and no percentage is claimed for them.
+  All circularity figures in this file are measured on the SCORED membership
+  against WormBase's own gene_association.WS298.wb.gz, with "testable" meaning
+  the carrier's annotation cites a paper at all; see
+  LIT_WORM_EXTENDED_LIFE_SPAN.yaml for the full method note.
+  SEED_SOURCE SEMANTICS: `enrichment_recovered` means genesets-rs (Fisher,
+  Bonferroni < 0.05 over all ten worm phenotype sets x GO terms, GO Consortium
+  wb.gaf.gz, GO releases/2026-07-26) recovered the term for this membership;
+  `curator_added` means it did not.
+associations:
+  - term:
+      id: GO:0008286
+      label: insulin receptor signaling pathway
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    insight: mechanistic
+    curator_note: >-
+      One of the two canonical dauer branches: 6 of 15 annotated genes, nominal
+      p ~2e-09. Too thin to quote a circularity percentage: of the 5 members testable
+      for shared papers, 4 do share one with their phenotype record, which is below
+      the 10-carrier floor but is the opposite of evidence for independence. The
+      carriers are the DAF-2 cascade
+      itself — daf-2 (the insulin/IGF receptor), daf-28 (the ligand), akt-1, akt-2,
+      pdk-1 and the
+      FOXO transcription factor daf-16. Mechanistic: a membership defined only by
+      "enters dauer when it should not" returns the specific receptor pathway that
+      makes the decision.
+  - term:
+      id: GO:0007179
+      label: transforming growth factor beta receptor signaling pathway
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    insight: mechanistic
+    curator_note: >-
+      The second canonical branch, also recovered: 4 of 7 annotated genes, nominal
+      p ~2e-07. Carriers are daf-7 (the TGF-beta ligand), daf-1 (its type I
+      receptor), daf-5 (the downstream Sno/Ski co-factor) and kin-29. That both the
+      insulin and the TGF-beta arms come back, each from a handful of genes against a
+      tiny term, is the strongest mechanistic result in this worm batch. It is NOT an
+      independent arrival at that mechanism, though: 3 of the 4 testable members here
+      share a paper with their phenotype record. The denominator is too small for a
+      figure, and too small to call the result clean. What carries the mechanistic
+      reading is non-entailment — "enters dauer when it should not" does not name a
+      receptor pathway — not independence of evidence.
+  - term:
+      id: GO:0040024
+      label: dauer larval development
+    aspect: biological_process
+    category: nonspecific
+    confidence: high
+    specificity: cell_type_specific
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    artifact_cause: screen_or_assay_artifact
+    insight: confirmatory
+    curator_note: >-
+      The top term (22 of 89, nominal p ~9e-27) and a restatement of the selection
+      criterion, with 39% measured shared-paper circularity (9 of 23 testable
+      members, all 23 carriers being testable). THE PERCENTILE AND THE NULL DISAGREE
+      HERE, and the null governs: 39% is the 89th percentile of this set's 110
+      lineage-excluded control terms (median 14%), but the paper-count-matched null
+      gives p=0.262, so the overlap is fully explained by how much studied these
+      particular genes are rather than by curators reusing papers across the
+      phenotype and GO records. The high percentile is the confound the null is there
+      to catch: daf-2, daf-16, age-1 and the rest of the insulin cascade carry dozens
+      of phenotype papers each, and a gene like that shares a paper with almost
+      anything GO says about it. Filed nonspecific on the BIOLOGY — the term restates
+      the selection criterion, exactly as determination of adult lifespan does in the
+      lifespan sets — and not on a circularity finding, which this is not.
+      GO:0061065 (regulation of dauer larval development, 15 of 44, p ~7e-21) is
+      significant too, and is related to this term by a regulates relation rather than
+      by subsumption, so it is not a child of it in the subclass sense. Its
+      circularity is 1 of 15 testable members, 7%, the 35th percentile of 111
+      lineage-excluded control terms with a matched-null p of 0.822 — indistinguishable
+      from chance in both directions. The measurement does NOT support a contrast
+      between regulating dauer entry and being dauer-constitutive; both terms come out
+      non-circular once each gene's paper count is accounted for.

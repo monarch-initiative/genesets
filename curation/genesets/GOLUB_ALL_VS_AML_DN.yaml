@@ -1,0 +1,149 @@
+gene_set_id: MSIGDB:GOLUB_ALL_VS_AML_DN
+gene_set_name: GOLUB_ALL_VS_AML_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 23
+description: >-
+  Golub et al. selected 50 probes that distinguish acute lymphoblastic and acute myeloid leukemia in pretreatment
+  marrow. The 25 probes in this half of Figure 3B had higher mean expression in acute myeloid leukemia
+  (AML) in the 27 ALL and 11 AML training cases. The current MSigDB mapping resolves 23 distinct genes
+  in this arm.
+series: SERIES:GOLUB_ALL_VS_AML
+series_role: AML_higher
+contexts:
+  - term:
+      id: MONDO:0004967
+      label: acute lymphoblastic leukemia
+    context_type: disease
+    role_note: Lymphoblastic arm of the diagnostic comparison.
+  - term:
+      id: MONDO:0018874
+      label: acute myeloid leukemia
+    context_type: disease
+    role_note: Myeloid arm of the diagnostic comparison.
+  - term:
+      id: UBERON:0002371
+      label: bone marrow
+    context_type: anatomical_structure
+    role_note: The 38 training specimens were diagnostic bone marrow aspirates.
+associations:
+  - term:
+      id: GO:0042582
+      label: azurophil granule
+    aspect: cellular_component
+    category: core_component
+    confidence: high
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      AZU1 and LYZ encode characteristic myeloid granule proteins. Together with STOM, their higher expression
+      in AML identifies a granule component of the myeloid arm. Granule release was not measured.
+    evidence:
+      - reference: PMID:10521349
+        reference_title: 'Molecular classification of cancer: class discovery and class prediction by
+          gene expression monitoring.'
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Figure 3B selects probes correlated with leukemia class. A curator calculation from the deposited
+          training profiles gives these mean array intensities for ALL versus AML: LYZ (M19045_f_at, 1559.85
+          versus 7160.45), AZU1 (M96326_rna1_at, 571.11 versus 7117.55). These measurements establish
+          the expression direction.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.0007717416
+      p_adjust: 1.0
+      overlap: 3
+      query_size: 23
+      target_size: 154
+      overlap_genes: [AZU1, LYZ, STOM]
+  - term:
+      id: GO:0005764
+      label: lysosome
+    aspect: cellular_component
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      CTSD and LYZ encode hydrolytic enzymes. SRGN adds a granule proteoglycan. The overlap with azurophil
+      granules makes the lysosomal term a broader description of the same myeloid compartment.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 3.068735e-05
+      p_adjust: 0.6439433
+      overlap: 7
+      query_size: 23
+      target_size: 816
+      overlap_genes: [AZU1, CTSD, LYN, LYZ, SQSTM1, SRGN, STOM]
+  - term:
+      id: GO:0006957
+      label: complement activation, alternative pathway
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      CFD and CFP encode factor D and properdin, respectively. The pair supports an alternative-complement
+      component of the AML expression panel. No complement activation assay was part of the classifier.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 6.008117e-05
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 23
+      target_size: 10
+      overlap_genes: [CFD, CFP]
+published_analyses:
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 23
+    membership_note: The worksheet reports 23 tested genes for this 23-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Up, tests the higher direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: GOLUB_ALL_VS_AML_DN
+        authors_stance: reported
+        p_value: 0.10794
+        p_adjust: 0.33875
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 23
+    membership_note: The worksheet reports 23 tested genes for this 23-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Dn, tests the lower direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: GOLUB_ALL_VS_AML_DN
+        authors_stance: reported
+        p_value: 0.89207
+        p_adjust: 1

@@ -1,0 +1,152 @@
+gene_set_id: MSIGDB:GENTLES_LEUKEMIC_STEM_CELL_UP
+gene_set_name: GENTLES_LEUKEMIC_STEM_CELL_UP
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 29
+description: >-
+  Gentles et al. compared 15 paired leukemic stem cell (LSC)-enriched and leukemic progenitor cell (LPC)-enriched
+  fractions. This arm contains 29 distinct current gene symbols with higher expression in the LSC-enriched
+  CD34-positive CD38-negative fraction. A separate direction check using GSE24006 reproduced the sign
+  for all 29 genes in the seven donors with both fractions in that series.
+series: SERIES:GENTLES_LEUKEMIC_STEM_CELL
+series_role: LSC_enriched_higher
+contexts:
+  - term:
+      id: MONDO:0018874
+      label: acute myeloid leukemia
+    context_type: disease
+    role_note: Matched sorted fractions came from primary AML samples.
+associations:
+  - term:
+      id: GO:0030097
+      label: hemopoiesis
+    aspect: biological_process
+    category: core_process
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      CD34 and MEF2C are annotated to hemopoiesis. MEF2C and the transcription factors HLF and HOPX support
+      a primitive hematopoietic expression state. Both sorted fractions were CD34 positive. This term
+      describes the developmental identity of the LSC-enriched fraction; it cannot determine which individual
+      cells self-renew.
+    evidence:
+      - reference: PMID:21177505
+        reference_title: Association of a leukemic stem cell gene expression signature with clinical outcomes
+          in acute myeloid leukemia.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          In a curator reanalysis of GSE24006, the mean paired LSC-minus-LPC log2 expression differences
+          were CD34 +0.61, MEF2C +0.58. These values use the seven matched donors in the deposited series.
+          The paper selected its signature using the larger 15-pair comparison.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.1646319
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 29
+      target_size: 488
+      overlap_genes: [CD34, MEF2C]
+  - term:
+      id: GO:0007155
+      label: cell adhesion
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      ICAM1, MMRN1 and VNN1 contribute adhesion-related transcripts. They are compatible with interactions
+      between the primitive cells and their surroundings. The sorted-cell arrays did not measure attachment
+      to a niche.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.006347971
+      p_adjust: 1.0
+      overlap: 5
+      query_size: 29
+      target_size: 807
+      overlap_genes: [CD34, ICAM1, MMRN1, PCDHGA10, VNN1]
+  - term:
+      id: GO:0003333
+      label: amino acid transmembrane transport
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: low
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      SLC38A1 is the sole GOA carrier of amino acid transmembrane transport. Its expression adds a transporter
+      marker, although transport rates were not measured.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.1340051
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 29
+      target_size: 96
+      overlap_genes: [SLC38A1]
+published_analyses:
+  - reference: PMID:21177505
+    reference_title: Association of a leukemic stem cell gene expression signature with clinical outcomes
+      in acute myeloid leukemia.
+    analysis_role: original
+    tool: GSEA
+    method: Gene set enrichment analysis of paired differences between sorted LSC- and LPC-enriched fractions.
+    membership_size: 17119
+    membership_note: Figure 1B ranked 17,119 genes from the paired samples. The MSigDB signature is a
+      selected subset.
+    summary: Figure 1B and its accompanying text describe enrichment of normal CD34-positive CD38-negative
+      cell and BAALC-associated expression signatures on the LSC side. The figure reports nominal P <
+      0.001 for each of its six comparisons.
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 28
+    membership_note: The worksheet reports 28 tested genes for this 29-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Up, tests the higher direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: GENTLES_LEUKEMIC_STEM_CELL_UP
+        authors_stance: reported
+        p_value: 0.68149
+        p_adjust: 0.92648
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 28
+    membership_note: The worksheet reports 28 tested genes for this 29-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Dn, tests the lower direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: GENTLES_LEUKEMIC_STEM_CELL_UP
+        authors_stance: reported
+        p_value: 0.31852
+        p_adjust: 1

@@ -1,0 +1,150 @@
+gene_set_id: MSIGDB:KANG_FLUOROURACIL_RESISTANCE_DN
+gene_set_name: KANG_FLUOROURACIL_RESISTANCE_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 16
+description: >-
+  Table 2 lists transcripts with lower expression in gastric cancer lines with acquired 5-fluorouracil resistance
+  relative to their respective parental lines (SNU-620, SNU-638, SNU-668 and SNU-719). Kang et al. compared
+  the four derivatives using HG-U133A arrays. The 16 signed probe rows map to 16 distinct released genes.
+  MyGeneSet also maps GOLT1A, GOLT1B, S100A11P1. The evaluation uses 18 of 19 query symbols in the GOA background.
+associations:
+  - term:
+      id: GO:0005509
+      label: calcium ion binding
+    aspect: molecular_function
+    category: core_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:14734480
+        reference_title: Identification of genes with differential expression in acquired drug-resistant gastric
+          cancer cells using high-density oligonucleotide microarrays.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          Calcium-binding molecules are a functional group identified explicitly in the lower transcripts
+          in Table 2.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.003641024
+      p_adjust: 1.0
+      overlap: 4
+      query_size: 18
+      target_size: 712
+      overlap_genes: [CALB2, LDLR, S100A14, S100P]
+    curator_note: >-
+      CALB2, S100P, LDLR and S100A14 carry calcium ion binding. The authors call out the first three in the
+      lower group. SRI is absent from this arm. The measurement is transcript abundance.
+  - term:
+      id: GO:0005604
+      label: basement membrane
+    aspect: cellular_component
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:14734480
+        reference_title: Identification of genes with differential expression in acquired drug-resistant gastric
+          cancer cells using high-density oligonucleotide microarrays.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          Table 2 places the laminin and integrin transcripts in the lower group. The authors identify cell
+          adhesion among the affected functions.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.1352381
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 18
+      target_size: 156
+      overlap_genes: [LAMC2]
+    curator_note: >-
+      LAMC2 encodes a laminin chain in the basement membrane. ITGB4 also occurs in the release and encodes
+      a laminin receptor subunit. This expression pattern suggests a change in cell attachment, without measuring
+      basement membrane assembly.
+  - term:
+      id: GO:0055085
+      label: transmembrane transport
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:14734480
+        reference_title: Identification of genes with differential expression in acquired drug-resistant gastric
+          cancer cells using high-density oligonucleotide microarrays.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          Table 2 reports lower expression of the respective transporter probes.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.332435
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 18
+      target_size: 1273
+      overlap_genes: [SLC2A1, SLC43A1]
+    curator_note: >-
+      SLC2A1 and SLC43A1 carry transmembrane transport. They encode nutrient transporters. Their lower transcripts
+      provide no direct measurement of fluorouracil uptake.
+series: SERIES:KANG_FLUOROURACIL_RESISTANCE
+series_role: lower in 5-fluorouracil-resistant derivatives
+contexts:
+  - term:
+      id: CHEBI:46345
+      label: 5-fluorouracil
+    context_type: chemical_perturbagen
+    role_note: Agent used to select the resistant gastric cancer derivatives.
+published_analyses:
+  - reference: PMID:14734480
+    reference_title: Identification of genes with differential expression in acquired drug-resistant gastric
+      cancer cells using high-density oligonucleotide microarrays.
+    analysis_role: original
+    tool: Affymetrix Microarray Analysis Suite 5.0
+    method: >-
+      Compare resistant derivatives with the corresponding parental gastric cancer cells using HG-U133A arrays.
+      The authors use fold-change and one-sided Wilcoxon change calls to select transcripts.
+    membership_size: 16
+    membership_note: >-
+      The 16 signed probe rows map to 16 distinct released genes.
+    data_url: https://aacrjournals.org/clincancerres/article/10/1/272/165821/Identification-of-Genes-with-Differential
+    summary: >-
+      Table 2 separates higher and lower transcripts and reports expression ratios by derivative. These measurements
+      identify associations with acquired resistance.
+  - reference: PMID:28053291
+    reference_title: 'SPARC expression in gastric cancer predicts poor prognosis: Results from a clinical
+      cohort, pooled analysis and GSEA assay.'
+    analysis_role: reanalysis
+    tool: GSEA
+    method: >-
+      Compare gastric cancers with high and low SPARC expression.
+    summary: >-
+      Supplementary Table S2 places the signature on the SPARC-low side with NES -1.886. Zero probabilities,
+      when present, are the printed permutation results.
+    reported_terms:
+      - reported_label: KANG_FLUOROURACIL_RESISTANCE_DN
+        authors_stance: reported
+        p_value: 0
+        p_adjust: 0.003
+        significant: true
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC5342547.1/oncotarget-07-70211-s001.pdf
+    correction: Family-wise error rate
