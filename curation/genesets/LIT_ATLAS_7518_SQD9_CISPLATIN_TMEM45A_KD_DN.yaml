@@ -1,0 +1,83 @@
+gene_set_id: LIT:ATLAS_7518_SQD9_CISPLATIN_TMEM45A_KD_DN
+gene_set_name: ATLAS_7518_SQD9_CISPLATIN_TMEM45A_KD_DN
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 3484
+series: SERIES:ATLAS_7518_SQD9_CISPLATIN_TMEM45A_KD
+series_role: lower interferon-response transcripts under cisplatin
+description: 'Schmit et al. profiled SQD9 head and neck squamous carcinoma cells. Expression Atlas E-MTAB-7518
+  contrast g2_g1 compares 100 µM cisplatin with no drug for 24 hours in SQD9 cells with stable TMEM45A knockdown.
+  The Atlas factor uses siRNA terminology and the depositor specifies stable shRNA. Test group g1 and reference
+  group g2 contain 4 and 4 RNA-seq assay identifiers, respectively. This arm contains 3484 genes with adjusted
+  P < 0.05 and log2 fold change ≤ −1. Atlas used DESeq2 1.10.1. We applied the thresholds to the released gene
+  statistics before symbol collapse. Ensembl gene IDs map to unique approved HGNC symbols, with exact approved
+  symbols as a fallback for unmapped IDs. Ambiguous mappings and symbols crossing both signed cutoffs were
+  excluded. Data credit: Schmit et al. and EMBL-EBI Expression Atlas (CC BY 4.0). Signed table: https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-7518/E-MTAB-7518-analytics.tsv
+  The Atlas design and depositor protocol give 100 µM. The RNA-seq methods paragraph in the paper gives 20
+  µM. Membership and dose here follow the deposited contrast.'
+contexts:
+- term:
+    id: CL:0000066
+    label: epithelial cell
+  context_type: cell_type
+  role_note: SQD9 head and neck squamous carcinoma cells.
+associations:
+- term:
+    id: GO:0034340
+    label: response to type I interferon
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: Pinned human GOA annotates 20 of the 3484 lower genes to response to type I interferon or a
+    descendant (including HDAC4, IFI27, IFIT1, IFITM1, IFNAR1, IFNB1, MAVS, MX1, OAS1, OAS2). IFNAR1, STAT1,
+    STAT2, MX1 and several OAS-family transcripts decline in the drug-treated cells. The coordinated changes
+    describe a signaling-related transcript subset without identifying the source of any interferon signal.
+  insight: confirmatory
+  evidence:
+  - reference: PMID:31801939
+    reference_title: Characterization of the role of TMEM45A in cancer cell sensitivity to cisplatin.
+    evidence_source: IN_VITRO
+    supports: NEUTRAL
+    explanation: The authors document the stable short hairpin design. Concentration and direction for this
+      contrast follow the Atlas deposit.
+    snippet: expressing shRNA control (shCTL) or shRNA targeting the mRNA of TMEM45A
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-7518/E-MTAB-7518.idf.txt
+    reference_title: E-MTAB-7518 depositor protocol
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The IDF documents the experimental design and treatment. The configured assay groups and released
+      statistics determine the direction.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-7518/E-MTAB-7518-configuration.xml
+    reference_title: E-MTAB-7518 assay groups
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The configuration specifies test g1 and reference g2 for contrast g2_g1. Exposure, sample
+      identity and background follow the depositor metadata (https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-7518/E-MTAB-7518.idf.txt).
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-7518/E-MTAB-7518-analytics.tsv
+    reference_title: E-MTAB-7518 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The released row for IFNAR1 (ENSG00000142166) has log2 fold change -1.7 and adjusted P 7.0309e-33
+      for g2_g1.
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: Carrier membership for GO:0034340 uses the 2026-08-05 human GAF propagated through the 2026-07-26
+      GO hierarchy.
+published_analyses:
+- reference: PMID:31801939
+  reference_title: Characterization of the role of TMEM45A in cancer cell sensitivity to cisplatin.
+  analysis_role: original
+  tool: Babelomics and GSEA
+  method: Pathway analysis of the original TMEM45A knockdown expression profiles.
+  membership_note: The source discusses the original knockdown comparisons. Its pathway-level results are not
+    assigned to this signed Atlas arm.
+  summary: The authors discuss changes in cell-cycle and protein-processing pathways in the knockdown experiments.
+  snippet: bioinformatic analysis using Babelomics analysis and Gene Set Enrichment Analysis (GSEA) was performed

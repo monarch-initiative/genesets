@@ -1,0 +1,91 @@
+gene_set_id: LIT:ATLAS_11428_LNCAP_AR_SIRNA_DN
+gene_set_name: ATLAS_11428_LNCAP_AR_SIRNA_DN
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+series: SERIES:ATLAS_11428_LNCAP_AR_SIRNA
+series_role: lower RNA, including AR and steroid-metabolism transcripts
+n_genes: 42
+description: LNCaP prostate cancer cells showed 42 genes with lower RNA for androgen receptor siRNA versus
+  control siRNA in LNCaP. The targeted receptor transcript falls by 1.8 log2. Membership comes from E-GEOD-11428_A-AFFY-44-analytics.tsv,
+  contrast g6_g4, deposited by Manrai and the study team and reanalyzed by EMBL-EBI Expression Atlas (CC BY
+  4.0). Atlas used limma 3.28.21 at the probe level. Rows with adjusted P < 0.05 and log2 fold change ≤ −1
+  were mapped to unique approved HGNC symbols using Ensembl gene IDs and exact approved gene names for unmapped
+  IDs. Unresolved or ambiguous rows were discarded. Each symbol is counted once, and symbols passing both
+  signs were excluded.
+contexts:
+- term:
+    id: CL:0002231
+    label: epithelial cell of prostate
+  context_type: cell_type
+  role_note: The study used LNCaP prostate cancer cells in both assay groups.
+- term:
+    id: PR:P10275
+    label: androgen receptor (human)
+  context_type: genetic_perturbation
+  role_note: Androgen receptor siRNA versus control siRNA in LNCaP.
+associations:
+- term:
+    id: GO:0030521
+    label: androgen receptor signaling pathway
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: The only annotated androgen receptor signaling carrier in this arm is AR, the siRNA target.
+    Its lower RNA is an expected depletion readout. Pinned human GOA annotates 1 of 41 mapped members to this
+    term or a descendant (AR).
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-11428/E-GEOD-11428_A-AFFY-44-analytics.tsv
+    reference_title: E-GEOD-11428 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The released g6_g4 rows include AR (probe 226192_at, log2 fold change -1.8, adjusted P 0.00037311).
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: Carrier membership for GO:0030521 uses human GOA propagated through the 2026-07-26 GO hierarchy.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-11428/E-GEOD-11428-configuration.xml
+    reference_title: E-GEOD-11428 assay groups
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The XML designates g4 as test (3 assay identifiers) and g6 as reference (3) for 'LNCaP; androgen
+      receptor siRNA' vs 'LNCaP; control'. The IDF records the cell and perturbation metadata (https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-11428/E-GEOD-11428.idf.txt).
+  - reference: PMID:19632176
+    reference_title: Androgen receptor regulates a distinct transcription program in androgen-independent
+      prostate cancer.
+    evidence_source: IN_VITRO
+    supports: NEUTRAL
+    snippet: expression analysis in LNCaP cells following AR silencing
+    explanation: The source paper identifies the LNCaP receptor-silencing expression comparison.
+- term:
+    id: GO:0008202
+    label: steroid metabolic process
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: UGT2B17 and UGT2B15 both fall, alongside other steroid-metabolism-associated transcripts.
+    The RNA signal supports a steroid-handling component. Metabolites were not assayed. Pinned human GOA annotates
+    4 of 41 mapped members to this term or a descendant (FDX1, NPC1, UGT2B15, UGT2B17).
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-11428/E-GEOD-11428_A-AFFY-44-analytics.tsv
+    reference_title: E-GEOD-11428 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The released g6_g4 rows include UGT2B17 (probe 207245_at, log2 fold change -3.2, adjusted
+      P 2.4935e-05), UGT2B15 (probe 207392_x_at, log2 fold change -1.4, adjusted P 0.00047781), FDX1 (probe
+      203647_s_at, log2 fold change -1, adjusted P 0.005745).
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: Carrier membership for GO:0008202 uses human GOA propagated through the 2026-07-26 GO hierarchy.

@@ -63,6 +63,29 @@ def test_published_analyses_load():
     assert retired.term is None
 
 
+def test_published_analysis_correction_status_and_flaws(tmp_path):
+    interp = model.GeneSetInterpretation(
+        gene_set_id="LIT:X",
+        gene_set_name="X",
+        published_analyses=[
+            model.PublishedAnalysis(
+                reference="PMID:1",
+                analysis_role="original",
+                correction_status="uncorrected",
+                flaws=["no_multiple_testing_correction"],
+            ),
+            model.PublishedAnalysis(reference="PMID:1", analysis_role="original"),
+        ],
+    )
+    out = tmp_path / "rt.yaml"
+    model.dump_interpretation(interp, out)
+    coded, unchecked = model.load_interpretation(out).published_analyses
+    assert coded.correction_status == "uncorrected"
+    assert coded.flaws == ["no_multiple_testing_correction"]
+    assert unchecked.correction_status is None
+    assert unchecked.flaws == []
+
+
 def test_published_analyses_roundtrip(tmp_path):
     interp = model.load_interpretation(PUBLISHED)
     out = tmp_path / "rt.yaml"

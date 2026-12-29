@@ -1,0 +1,99 @@
+gene_set_id: LIT:ATLAS_42872_A375_VEMURAFENIB_24H_DN
+gene_set_name: ATLAS_42872_A375_VEMURAFENIB_24H_DN
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 528
+description: 'Transcripts with lower RNA abundance in A375 human BRAF V600E melanoma cells for 10 micromolar vemurafenib
+  versus 0.1% DMSO for 24 hours. Three independent batches each supplied a vehicle and a treated sample. Tiffany Parmenter
+  deposited the study. EMBL-EBI Expression Atlas reanalyzed the microarray data (E-GEOD-42872, g1_g2, limma 3.28.21,
+  probe-level Benjamini–Hochberg adjusted P values, CC BY 4.0). Curator-defined membership uses the released probe-level
+  adjusted P < 0.05 and log2 fold change ≤ −1. Ensembl identifiers map to unique approved HGNC symbols. An exact approved
+  gene name supplies the symbol only for an unmapped identifier. Ambiguous or opposite-sign symbols are excluded and
+  each symbol counts once. Source table: https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-42872/E-GEOD-42872_A-AFFY-141-analytics.tsv#g1_g2'
+series: SERIES:ATLAS_42872_A375_VEMURAFENIB_24H
+series_role: lower in vemurafenib-treated A375 cells, including DNA replication genes and HK2
+contexts:
+- context_type: cell_line
+  term:
+    id: EFO:0002103
+    label: A375
+  role_note: The deposited study identifies the BRAF-mutant melanoma cell line.
+- context_type: chemical_perturbagen
+  term:
+    id: CHEBI:63637
+    label: vemurafenib
+  role_note: The test arm received the BRAF inhibitor.
+associations:
+- term:
+    id: GO:0006260
+    label: DNA replication
+  aspect: biological_process
+  category: core_process
+  confidence: high
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: 53 of 528 members carry this human GOA annotation (30 directly and 23 through more specific terms).
+    Examples include MCM10, CDC45, DTL, EXO1. Released log2 fold changes include MCM10 (−2.8), CDC45 (−2.5). Initiation
+    and replication-fork genes are widely represented among the lower transcripts in this BRAF inhibitor response.
+  insight: confirmatory
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-42872/E-GEOD-42872-configuration.xml
+    reference_title: E-GEOD-42872 Expression Atlas design XML
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    snippet: '''vemurafenib'' vs ''DMSO'''
+    explanation: The Atlas design assigns the test and reference assays for g1_g2.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-42872/E-GEOD-42872_A-AFFY-141-analytics.tsv
+    reference_title: E-GEOD-42872 signed differential expression
+    supports: NEUTRAL
+    evidence_source: COMPUTATIONAL
+    explanation: The released g1_g2 columns give the signed expression values for this association, including MCM10
+      (−2.8), CDC45 (−2.5). GOA supplies the term annotations.
+- term:
+    id: GO:0006096
+    label: glycolytic process
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: HK2 is the only annotated member among the 528 transcripts. GOA supports the annotation directly.
+    Its released log2 fold change is −1.3. Hexokinase 2 is the single signed glycolytic-process carrier in this lower
+    arm. The primary paper reports decreased glycolytic activity using separate assays.
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-42872/E-GEOD-42872-configuration.xml
+    reference_title: E-GEOD-42872 Expression Atlas design XML
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    snippet: '''vemurafenib'' vs ''DMSO'''
+    explanation: The Atlas design assigns the test and reference assays for g1_g2.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-42872/E-GEOD-42872.idf.txt
+    reference_title: E-GEOD-42872 Expression Atlas investigator record
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    snippet: BRAFV600E A375 human melanoma cells were treated with vehicle (0.1% DMSO) or 10 uM vemurafenib for 24
+      h
+    explanation: The investigator record identifies the mutation, compound, vehicle, dose and collection time.
+  - reference: PMID:24469106
+    reference_title: Response of BRAF-mutant melanoma to BRAF inhibition is mediated by a network of transcriptional
+      regulators of glycolysis.
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    snippet: decreases in glycolytic activity in BRAF-mutant melanoma cells
+    explanation: The paper provides independent functional context for the lower HK2 transcript.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-42872/E-GEOD-42872-analysis-methods.tsv
+    reference_title: E-GEOD-42872 Expression Atlas analysis methods
+    supports: NEUTRAL
+    evidence_source: COMPUTATIONAL
+    snippet: values adjusted using Benjamini & Hochberg (1995)
+    explanation: The Atlas methods document the multiplicity correction underlying the released adjusted P values.
+      The fold-change cutoff is the curator’s membership rule.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-42872/E-GEOD-42872_A-AFFY-141-analytics.tsv
+    reference_title: E-GEOD-42872 signed differential expression
+    supports: NEUTRAL
+    evidence_source: COMPUTATIONAL
+    explanation: The released g1_g2 columns give the signed expression values for this association, including HK2
+      (−1.3). GOA supplies the term annotations.
