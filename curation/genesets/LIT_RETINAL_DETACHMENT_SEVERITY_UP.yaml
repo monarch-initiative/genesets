@@ -192,9 +192,14 @@ published_analyses:
   correction_status: corrected
   significance_threshold: 0.05
   flaws:
-    - background_not_reported
-    - terms_driven_by_few_genes
-    - tool_or_settings_not_reported
+    - type: background_not_reported
+      note: The methods don't name the universe.
+    - type: terms_driven_by_few_genes
+      note: Most hits in Supplementary Table S7 rest on two or three genes.
+    - type: tool_or_settings_not_reported
+      note: >-
+        The output columns match clusterProfiler, but the methods don't name
+        the tool.
   n_significant: 48
   significant_unit: GO terms
   data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13193212/
@@ -243,8 +248,7 @@ published_analyses:
   method: >-
     GSEA over genes ranked by DESeq2 log2 fold change between high- and
     low-severity groups, GO BP, MF and CC. The only filter the paper states
-    is 10 or more counts in at least nine samples, applied before DESeq2; the
-    ranking was not limited to genes known to be expressed in retina.
+    is 10 or more counts in at least nine samples, applied before DESeq2.
   annotation_source: GO gene set collection (clusterProfiler)
   membership_note: >-
     Not this list: a ranked whole-transcriptome analysis. Recorded because its
@@ -254,8 +258,11 @@ published_analyses:
   correction_status: uncorrected
   significance_threshold: 0.01
   flaws:
-    - no_multiple_testing_correction
-    - inappropriate_background
+    - type: inappropriate_background
+      note: >-
+        The only filter the paper states is a count filter before DESeq2, so
+        the ranking includes genes not expressed in retina, whose extreme fold
+        changes drive the olfactory result (Supplementary Tables S11 and S15).
   data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13193212/
   summary: >-
     Up with severity: olfactory detection terms (BP, Supplementary Table S11)
