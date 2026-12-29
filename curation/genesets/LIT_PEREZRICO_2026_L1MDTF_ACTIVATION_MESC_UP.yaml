@@ -190,9 +190,7 @@ published_analyses:
   analysis_role: original
   tool: DAVID v6.8
   method: Modified Fisher exact test (EASE) on GOTERM_BP_DIRECT, KEGG and UniProt tissue, against the whole mouse genome
-  annotation_source: >-
-    DAVID 6.8 knowledgebase (GO direct annotations), the version before the
-    DAVID 2021 update
+  annotation_source: DAVID 6.8 knowledgebase (GO direct annotations)
   membership_size: 717
   membership_note: >-
     DAVID mapped 717 of the authors' 923 up-regulated genes for GO
@@ -201,10 +199,18 @@ published_analyses:
   correction_status: corrected
   significance_threshold: 0.05
   flaws:
-    - inappropriate_background
-    - no_length_or_bias_correction
-    - outdated_annotations
-    - direct_annotations_only
+    - type: inappropriate_background
+      note: Tested against the whole mouse genome.
+    - type: no_length_or_bias_correction
+      note: >-
+        The authors' own length-corrected runs (GOseq, GOglm) remove these
+        enrichments.
+    - type: outdated_annotations
+      note: >-
+        DAVID 6.8 is the version before the DAVID 2021 update, so its
+        annotations are more than two years older than this 2026 paper.
+    - type: direct_annotations_only
+      note: Uses DAVID's GOTERM_BP_DIRECT.
   n_significant: 13
   significant_unit: GO biological process terms in Dataset EV8b
   data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13503937/
@@ -284,12 +290,13 @@ published_analyses:
   membership_note: The authors' up-regulated list; exact input not given.
   correction_status: not_stated
   flaws:
-    - background_not_reported
+    - type: background_not_reported
+      note: The background is not given for this run.
   n_significant: 0
   significant_unit: GO terms from the standard analysis that remained
   data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13503937/
   summary: >-
     The authors state that length-adjusted analyses eliminated the
     enrichments seen with DAVID. Tables for this analysis are not given, and
-    neither are its background and multiple-testing correction.
+    neither is its multiple-testing correction.
   snippet: To correct for gene length bias in GO enrichment analysis
