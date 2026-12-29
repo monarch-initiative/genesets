@@ -1,0 +1,104 @@
+gene_set_id: MSIGDB:CHEOK_RESPONSE_TO_MERCAPTOPURINE_AND_LD_MTX_DN
+gene_set_name: CHEOK_RESPONSE_TO_MERCAPTOPURINE_AND_LD_MTX_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+series: SERIES:CHEOK_RESPONSE_TO_MERCAPTOPURINE_AND_LD_MTX
+series_role: down
+n_genes: 20
+description: >-
+  Genes with negative distinction scores for low-dose methotrexate plus mercaptopurine
+  in Cheok et al. The training cohort included 16 children with acute lymphoblastic
+  leukemia in this arm. The score compares marrow expression changes from diagnosis to
+  44 hours with the changes in three other regimens. The sign specifies the direction
+  of this relative treatment contrast. All 22 negative probes meeting permutation P <
+  0.01 in the LDMP-ranked block of supplementary Table 3 occur on the MSigDB card.
+  Twenty map to current release symbols. MyGeneSet supplies 20 symbols, with 20 in the
+  human GOA background. Statistics use single-query Bonferroni correction across
+  20,984 targets.
+contexts:
+  - term:
+      id: CHEBI:44185
+      label: methotrexate
+    context_type: chemical_perturbagen
+    role_note: Low-dose methotrexate in the combination arm.
+  - term:
+      id: CHEBI:50667
+      label: mercaptopurine
+    context_type: chemical_perturbagen
+    role_note: Mercaptopurine given with low-dose methotrexate.
+associations:
+  - term:
+      id: GO:0097327
+      label: response to antineoplastic agent
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_gap
+    insight: confirmatory
+    evidence:
+      - reference: PMID:12704389
+        reference_title: Treatment-specific changes in gene expression discriminate in vivo drug response in human leukemia
+          cells.
+        supports: SUPPORT
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          The LDMP column in supplementary Table 3 gives negative distinction scores for
+          probes mapping to ELANE, LCN2 and MRE11. Supplementary Figure 1 gives the paired
+          marrow sampling interval.
+    curator_note: >-
+      ELANE, LCN2 and MRE11 are negative discriminators of the combination. None of the
+      released members has a propagated annotation to this antineoplastic-response term in
+      the human GOA background. DHFR is absent from both arms. The individual drugs’
+      contributions cannot be separated with this score.
+  - term:
+      id: GO:0034774
+      label: secretory granule lumen
+    aspect: cellular_component
+    category: supporting_process
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.004290967
+      p_adjust: 1.0
+      overlap: 3
+      query_size: 20
+      target_size: 325
+      overlap_genes: [ELANE, LCN2, S100A12]
+    curator_note: >-
+      ELANE, LCN2 and S100A12 encode granule-associated myeloid proteins. They distinguish
+      this regimen in the negative direction. The marrow measurements leave the
+      contributing cell populations unresolved.
+  - term:
+      id: GO:0006974
+      label: DNA damage response
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.1778529
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 20
+      target_size: 745
+      overlap_genes: [CHD1L, MRE11]
+    curator_note: >-
+      MRE11 contributes double-strand break repair and CHD1L encodes a damage-responsive
+      chromatin remodeler. Their negative scores identify damage-response transcripts
+      among the discriminators. DNA lesion burden was unmeasured.

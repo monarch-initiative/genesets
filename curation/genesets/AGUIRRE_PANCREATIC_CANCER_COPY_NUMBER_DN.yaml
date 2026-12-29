@@ -1,0 +1,90 @@
+gene_set_id: MSIGDB:AGUIRRE_PANCREATIC_CANCER_COPY_NUMBER_DN
+gene_set_name: AGUIRRE_PANCREATIC_CANCER_COPY_NUMBER_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 236
+description: >-
+  Aguirre et al. profiled recurrent DNA copy number changes in 24 pancreatic adenocarcinoma cell lines and
+  13 primary tumors. They compared expression in cell lines with and without a local copy number alteration.
+  MSigDB assigns probes with negative gene weights in Supplementary Table 5 to this arm.
+associations:
+  - term:
+      id: GO:0043409
+      label: negative regulation of MAPK cascade
+    aspect: biological_process
+    category: supporting_process
+    confidence: low
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:15199222
+        reference_title: High-resolution characterization of the pancreatic adenocarcinoma genome.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          The study explicitly identifies DUSP6 among its dosage-associated genes. The released list places
+          two DUSP6 probes in the negative-weight arm. The second carrier is supported by annotation. Source
+          mappings include 208891_at (DUSP6), 201979_s_at (PPP5C).
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.5324075
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 233
+      target_size: 148
+      overlap_genes: [DUSP6, PPP5C]
+    curator_note: >-
+      DUSP6 and PPP5C are the two GOA carriers in the negative-weight list. MYC is absent. DUSP6 provides
+      a candidate link to feedback regulation. The assay measured transcript abundance and the corrected overlap
+      is nonsignificant.
+  - term:
+      id: GO:0006281
+      label: DNA repair
+    aspect: biological_process
+    category: supporting_process
+    confidence: low
+    specificity: broadly_expressed
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:15199222
+        reference_title: High-resolution characterization of the pancreatic adenocarcinoma genome.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          MSigDB assigns these probes to the negative-weight portion of the study’s dosage-expression screen.
+          The DNA repair interpretation is inferred from the mapped genes. Source mappings include 210416_s_at
+          (CHEK2), 209375_at (XPC), 218685_s_at (SMUG1).
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.08347723
+      p_adjust: 1.0
+      overlap: 9
+      query_size: 233
+      target_size: 439
+      overlap_genes: [ASCC2, ASF1A, CHEK2, CSNK1E, DMC1, PPP5C, REV3L, SMUG1, XPC]
+    curator_note: >-
+      CHEK2, XPC and SMUG1 span checkpoint-associated repair, lesion recognition and base excision. These
+      repair genes occur in the negative-weight partition. Their inclusion provides limited evidence for a
+      shared repair phenotype (adjusted P = 1.0).
+published_analyses:
+  - reference: PMID:15199222
+    reference_title: High-resolution characterization of the pancreatic adenocarcinoma genome.
+    analysis_role: original
+    method: The authors tested associations between local DNA dosage and transcript abundance by sample-label
+      permutation. Table 5 contains 603 genes in their original nomenclature. MSigDB partitions the probe
+      identifiers by the sign of their expression weight.
+    membership_note: 359 MSigDB source identifiers map to 236 released symbols. Of these, 233 are in the GOA
+      background. The separate MyGeneSet query contains 244 symbols before and 241 after background restriction.
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC428474/
+    summary: DUSP6 was among the dosage-associated candidates identified in the integrated analysis. MSigDB
+      places its two probes in the negative-weight partition of Supplementary Table 5.

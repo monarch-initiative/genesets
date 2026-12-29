@@ -1,0 +1,126 @@
+gene_set_id: MSIGDB:UNTERMAN_IPF_VS_CTRL_CD8T_DN
+gene_set_name: UNTERMAN_IPF_VS_CTRL_CD8T_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 9
+description: >-
+  Transcripts lower in peripheral blood CD8 T cells from 25 patients with idiopathic pulmonary fibrosis (IPF,
+  12 progressive and 13 stable) compared with 13 matched controls. Figure 3 and published Table E4 define the
+  pooled case-control comparison. The signed rows for these cells with adjusted P < 0.05 in the authors’ preprint
+  Table E2 reproduce all 10 MSigDB source identifiers. The published Figure 3A heatmap excludes T cell receptor
+  genes. The differential-expression table includes them. Ten negative source rows map to nine genes. MTRNR2L12
+  has no release mapping and HIST1H1E maps to H1-4. The ten-symbol benchmark query also contains HLA-DQB2. MALAT1
+  is outside the GOA background, leaving nine tested symbols.
+contexts:
+  - term:
+      id: MONDO:0800504
+      label: idiopathic pulmonary fibrosis
+    context_type: disease
+    role_note: The patient group includes stable and progressive disease.
+  - term:
+      id: CL:0000625
+      label: CD8-positive, alpha-beta T cell
+    context_type: cell_type
+    role_note: Differential expression was computed within the annotated population of blood CD8 T cells.
+  - term:
+      id: UBERON:0000178
+      label: blood
+    context_type: anatomical_structure
+    role_note: The authors profiled peripheral blood mononuclear cells.
+associations:
+  - term:
+      id: GO:0042105
+      label: alpha-beta T cell receptor complex
+    aspect: cellular_component
+    category: core_component
+    confidence: high
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_gap
+    insight: confirmatory
+    curator_note: >-
+      Five of the nine released genes encode receptor beta variable segments (TRBV15, TRBV20-1, TRBV28, TRBV29-1
+      and TRBV7-9). None of the query genes reaches the alpha-beta T cell receptor complex in the pinned human
+      GOA. These segments all had lower expression in patient CD8 T cells. The different UP-side segments preclude
+      interpreting the contrast as a global fall in receptor expression.
+    evidence:
+      - reference: PMID:38717443
+        reference_title: Single-Cell Profiling Reveals Immune Aberrations in Progressive Idiopathic Pulmonary
+          Fibrosis.
+        supports: SUPPORT
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Table E2 gives negative average log fold changes for all five segments.
+      - reference: PMID:19541912
+        reference_title: Profiling the T-cell receptor beta-chain repertoire by massively parallel sequencing.
+        supports: SUPPORT
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Human T-cell repertoire sequencing distinguishes segment usage from clonotype identity. TRBV20-1 was
+          observed directly in that separate blood study.
+        snippet: TRBV gene usage ranged from 0.01% for TRBV17 to 24.6% for TRBV20-1.
+  - term:
+      id: GO:0042613
+      label: MHC class II protein complex
+    aspect: cellular_component
+    category: marker_driven_plausible
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      HLA-DQB1 is the sole released class II chain and was detected in 13.3% of patient and 20.7% of control CD8
+      T cells. HLA-DQB2 contributes a second overlap only in the benchmark query and has no corresponding signed
+      source row. This one observed beta chain gives limited evidence about class II expression.
+    evidence:
+      - reference: PMID:38717443
+        reference_title: Single-Cell Profiling Reveals Immune Aberrations in Progressive Idiopathic Pulmonary
+          Fibrosis.
+        supports: SUPPORT
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Only HLA-DQB1 appears in the signed CD8 T-cell table. Its average log fold change is -0.291.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 2.589326e-05
+      p_adjust: 0.5433441
+      overlap: 2
+      query_size: 9
+      target_size: 17
+      overlap_genes: [HLA-DQB1, HLA-DQB2]
+  - term:
+      id: GO:0030527
+      label: structural constituent of chromatin
+    aspect: molecular_function
+    category: marker_driven_plausible
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      HIST1H1E maps to H1-4, the sole linker histone in this arm. Its negative RNA coefficient places it on the
+      control-high side. Chromatin compaction was unmeasured.
+    evidence:
+      - reference: PMID:38717443
+        reference_title: Single-Cell Profiling Reveals Immune Aberrations in Progressive Idiopathic Pulmonary
+          Fibrosis.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          HIST1H1E appears in the negative CD8 T-cell rows with average log fold change -0.414.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.02974155
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 9
+      target_size: 65
+      overlap_genes: [H1-4]

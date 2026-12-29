@@ -1,0 +1,149 @@
+gene_set_id: MSIGDB:GALI_TP53_TARGETS_APOPTOTIC_DN
+gene_set_name: GALI_TP53_TARGETS_APOPTOTIC_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 6
+description: >-
+  Gali-Muhtasib et al. used a focused apoptosis array to compare the response to thymoquinone in p53-wild-type
+  and p53-null HCT116 colorectal cancer cells. Supplementary Table 1 gives expression relative to control
+  within each genotype and groups transcripts by p53 dependence. The six p53-repressed genes respond less
+  strongly in wild-type than in null cells. HUS1, FADD and TNFRSF10A still have wild-type ratios above one.
+  All six source genes are in the release and benchmark query.
+associations:
+  - term:
+      id: GO:0000077
+      label: DNA damage checkpoint signaling
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: mechanistic
+    evidence:
+      - reference: PMID:18632613
+        reference_title: Thymoquinone triggers inactivation of the stress response pathway sensor CHEK1 and
+          contributes to apoptosis in colorectal cancer cells.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          Restoring wild-type p53 or suppressing the checkpoint kinase in null cells lowered checkpoint kinase
+          expression and restored apoptosis. The supplement reports the genotype-specific expression ratios.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.000329175
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 6
+      target_size: 92
+      overlap_genes: [CHEK1, HUS1]
+    curator_note: >-
+      CHEK1 and HUS1 carry DNA damage checkpoint signaling. CHEK1 falls in wild-type cells and rises in null
+      cells. HUS1 rises in both, with the smaller increase in wild-type cells. The authors independently tested
+      the checkpoint kinase as a determinant of the apoptotic response.
+  - term:
+      id: GO:0097191
+      label: extrinsic apoptotic signaling pathway
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:18632613
+        reference_title: Thymoquinone triggers inactivation of the stress response pathway sensor CHEK1 and
+          contributes to apoptosis in colorectal cancer cells.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          Supplementary Table 1 includes both death receptors and their adaptor in the p53-repressed group.
+          Their wild-type ratios differ in sign relative to baseline.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 1.18993e-06
+      p_adjust: 0.02496949
+      overlap: 3
+      query_size: 6
+      target_size: 77
+      overlap_genes: [FADD, TNFRSF10A, TNFRSF10B]
+    curator_note: >-
+      FADD, TNFRSF10A and TNFRSF10B carry extrinsic apoptotic signaling. The lower relative responses of these
+      genes do not imply that all three fell below their own baseline.
+  - term:
+      id: GO:0006915
+      label: apoptotic process
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:18632613
+        reference_title: Thymoquinone triggers inactivation of the stress response pathway sensor CHEK1 and
+          contributes to apoptosis in colorectal cancer cells.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          The study scored apoptosis independently of the expression panel. Table 1 lists the genes with greater
+          expression responses in null cells.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 8.813716e-06
+      p_adjust: 0.184947
+      overlap: 4
+      query_size: 6
+      target_size: 545
+      overlap_genes: [FADD, NOL3, TNFRSF10A, TNFRSF10B]
+    curator_note: >-
+      NOL3, FADD and both death receptors carry apoptotic process. TP53 is absent from the arm. The lower
+      relative response occurs in the cells with greater apoptosis, so the sign of the expression set cannot
+      stand in for the sign of the phenotype.
+published_analyses:
+  - reference: PMID:18632613
+    reference_title: Thymoquinone triggers inactivation of the stress response pathway sensor CHEK1 and contributes
+      to apoptosis in colorectal cancer cells.
+    analysis_role: original
+    method: Classify apoptosis-panel transcripts by fold change after thymoquinone treatment in matched p53-wild-type
+      and p53-null HCT116 cells.
+    membership_size: 6
+    membership_note: This is the six-gene p53-repressed group. The supplement lists p53-independent genes
+      separately.
+    data_url: https://doi.org/10.1158/0008-5472.22376205.v1
+    summary: The checkpoint kinase has a wild-type ratio of 0.4 and a null ratio of 8.9. Other group members
+      rise to differing extents in both genotypes.
+  - reference: PMID:32771388
+    reference_title: Wnt-induced, TRP53-mediated Cell Cycle Arrest of Precursors Underlies Interstitial Cell
+      of Cajal Depletion During Aging.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: Compare mouse gastric precursor cells treated with nutlin 3a versus its less potent enantiomer
+      nutlin 3b.
+    annotation_source: MSigDB v6.2 apoptosis and cell death sets
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7672319/#tbl5
+    summary: Table 5 includes the signature in the candidate matrix with blank size, NES and FDR cells. The
+      table footnote identifies blank rows as sets rejected by the GSEA criteria.
+  - reference: PMID:32437477
+    reference_title: Aberrant expression of CPSF1 promotes head and neck squamous cell carcinoma via regulating
+      alternative splicing.
+    analysis_role: reanalysis
+    tool: ssGSEA
+    method: Compare expression profiles after CPSF1 overexpression in a head and neck cancer model.
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7241804/#pone.0233380.s011
+    summary: Supplementary Figure 11B and the text identify the DN set among the cancer-associated signatures
+      in the overexpression experiment. The text does not supply its numerical significance.
+    reported_terms:
+      - reported_label: GALI_TP53_TARGETS_APOPTOTIC_DN
+        authors_stance: reported
+series: SERIES:GALI_TP53_TARGETS_APOPTOTIC
+series_role: smaller drug-associated expression response in p53-wild-type versus p53-null HCT116 cells

@@ -1,0 +1,177 @@
+gene_set_id: MSIGDB:CROONQUIST_IL6_DEPRIVATION_UP
+gene_set_name: CROONQUIST_IL6_DEPRIVATION_UP
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 17
+description: >-
+  Croonquist et al. compared four IL-6-stimulated ANBL-6 human myeloma cultures with six untreated controls.
+  MSigDB names the contrast from the perspective of cytokine withdrawal. UP comprises transcripts higher
+  without IL-6. MSigDB assigns the accessions to stimulated/control geometric mean ratios below one in Supplementary
+  Data 2A, Table 2S. 21 signed sequence accessions map to 17 distinct release symbols, with 4 unmapped accessions.
+  MyGeneSet agrees on all 17 genes.
+contexts:
+  - term:
+      id: PR:000001393
+      label: interleukin-6
+    context_type: experimental_condition
+    role_note: Interleukin-6 was the growth factor supplied to the stimulated cultures. The set is named
+      relative to its withdrawal.
+associations:
+  - term:
+      id: GO:0071354
+      label: cellular response to interleukin-6
+    aspect: biological_process
+    category: core_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: membership_gap
+    insight: confirmatory
+    evidence:
+      - reference: PMID:12791645
+        reference_title: Gene profiling of a myeloma cell line reveals similarities and unique signatures
+          among IL-6 response, N-ras-activating mutations, and coculture with bone marrow stromal cells.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          The study compares stimulated cultures with deprived controls. The signed source mapping establishes
+          the direction for each released accession.
+        snippet: IL-6-stimulated versus nontreated samples
+    curator_note: >-
+      The cytokine comparison defines this arm. Accessions D64137 and M22489 map to CDKN1C and BMP2, downstream
+      growth regulators higher in the deprived cultures. No query gene carries the IL-6 response annotation.
+      SBNO2 is absent from this arm and present in the matched decreased arm. The released genes provide
+      little coverage of the cytokine-response machinery.
+  - term:
+      id: GO:0045786
+      label: negative regulation of cell cycle
+    aspect: biological_process
+    category: core_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:12791645
+        reference_title: Gene profiling of a myeloma cell line reveals similarities and unique signatures
+          among IL-6 response, N-ras-activating mutations, and coculture with bone marrow stromal cells.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          Table 1 lists accession D64137 under genes decreased by IL-6 stimulation, with a 4.43-fold difference.
+          Its current mapping is CDKN1C. The authors describe cytokine-dependent proliferation.
+        snippet: proliferates in response to interleukin 6 (IL-6) stimulation
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.03183855
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 17
+      target_size: 323
+      overlap_genes: [BMP2, CDKN1C]
+    curator_note: >-
+      CDKN1C encodes a cyclin-dependent kinase inhibitor, and BMP2 is the second annotated carrier. Both
+      transcripts are more abundant without IL-6. These members fit the reduced proliferative stimulus and
+      are a more specific readout than the other transcripts in this small arm. They do not establish cell-cycle
+      arrest in every cell.
+  - term:
+      id: GO:0030509
+      label: BMP signaling pathway
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.001366191
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 17
+      target_size: 63
+      overlap_genes: [BMP2, LEFTY2]
+    curator_note: >-
+      BMP2 and LEFTY2 both carry this annotation. Their transcripts connect withdrawal to changes in growth-factor
+      signaling. The list does not establish an increase in net pathway activity.
+  - term:
+      id: GO:0019865
+      label: immunoglobulin binding
+    aspect: molecular_function
+    category: marker_driven_plausible
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.0002692312
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 17
+      target_size: 28
+      overlap_genes: [FCER2, FCGRT]
+    curator_note: >-
+      FCER2 and FCGRT bind different immunoglobulin classes. The two released receptors support the molecular
+      function in this B-lineage cell line. Their expression gives little evidence for a causal role in
+      IL-6-dependent proliferation.
+  - term:
+      id: GO:0001503
+      label: ossification
+    aspect: biological_process
+    category: false_association
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.1487833
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 17
+      target_size: 183
+      overlap_genes: [BMP2]
+    curator_note: >-
+      BMP2 alone carries the ossification annotation. A growth factor expressed in a myeloma culture can
+      have a role in bone development elsewhere. This comparison measures myeloma-cell transcripts and supplies
+      no evidence for bone formation.
+    artifact_cause: wrong_biology
+published_analyses:
+  - reference: PMID:31432181
+    reference_title: Clinical significance and prospective molecular mechanism of C‑C motif chemokine receptors
+      in patients with early‑stage pancreatic ductal adenocarcinoma after pancreaticoduodenectomy.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: Gene set enrichment in the high-CCR9 pancreatic ductal adenocarcinoma group.
+    data_url: https://www.spandidos-publications.com/360/downloadSupplementary
+    summary: Table SVII reports NES 1.658731, nominal P 0.03373, FDR q 0.235509 and family-wise P 0.974.
+    membership_size: 20
+    annotation_source: MSigDB C2 reference sets.
+    correction: The authors report Benjamini-Hochberg FDR and require nominal P below 0.05.
+    significance_threshold: 0.25
+    membership_note: The cohort analysis reports 20 genes in the historical set. The current signed release
+      and benchmark each contain 17.
+  - reference: PMID:31115549
+    reference_title: Investigation of the clinical significance and prospective molecular mechanisms of
+      cystatin genes in patients with hepatitis B virus‑related hepatocellular carcinoma.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: Gene set enrichment in the high-CST7 hepatocellular carcinoma group.
+    data_url: https://www.spandidos-publications.com/126/downloadSupplementary
+    summary: Table SII reports NES 1.5655483, nominal P 0.023210831, FDR q 0.08570118 and family-wise P
+      1.
+    membership_size: 19
+    annotation_source: MSigDB C2 reference sets.
+    membership_note: The cohort analysis reports 19 genes in the historical set. The current signed release
+      and benchmark each contain 17.

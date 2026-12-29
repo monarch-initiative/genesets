@@ -1,5 +1,19 @@
 # Configuration for linkml-reference-validator.
 # Snippets are matched against cited references by deterministic substring match.
+#
+# The reference cache (curation/references_cache/) is committed and reviewed,
+# following monarch-initiative/dismech. Every snippet can then be checked
+# offline, in CI and in sessions that cannot reach PubMed or PMC.
 validation:
-  cache_dir: references_cache
-  unknown_prefix_severity: INFO
+  cache_dir: curation/references_cache
+
+  # A reference that cannot be fetched or found in the cache is unverified and
+  # fails validation, rather than passing quietly.
+  unknown_prefix_severity: ERROR
+
+  # Use a committed cache entry as it is on disk; never re-fetch it because an
+  # extractor stamp is missing or old. A re-fetch of a reviewed entry is a risk,
+  # not an improvement: it can shorten a body or cache PMC's bot-check page in
+  # place of the article. Rebuild an entry on purpose with
+  # `just curate-fetch-reference <ID>`.
+  trust_cached_entries: true

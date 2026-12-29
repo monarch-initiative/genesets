@@ -1,0 +1,188 @@
+gene_set_id: MSIGDB:UNTERMAN_IPF_VS_CTRL_NK_CELL_UP
+gene_set_name: UNTERMAN_IPF_VS_CTRL_NK_CELL_UP
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 5
+description: >-
+  Peripheral blood natural killer cell transcripts higher in 25 patients with idiopathic pulmonary fibrosis (12
+  progressive and 13 stable) relative to 13 matched controls. The authors compared expression within the NK-cell
+  population. The MSigDB source identifiers match the signed rows with adjusted P < 0.05 in preprint Table E2.
+  The published Table E4 link returned an empty file. Figure 3 confirms the comparator. Five positive source rows
+  each map to one released and benchmark gene.
+series: SERIES:UNTERMAN_IPF_VS_CTRL_NK_CELL
+series_role: higher_in_IPF
+contexts:
+  - term:
+      id: MONDO:0800504
+      label: idiopathic pulmonary fibrosis
+    context_type: disease
+    role_note: The patient group includes stable and progressive disease.
+  - term:
+      id: CL:0000623
+      label: natural killer cell
+    context_type: cell_type
+    role_note: Differential expression was computed within the NK-cell population.
+  - term:
+      id: UBERON:0000178
+      label: blood
+    context_type: anatomical_structure
+    role_note: The authors profiled peripheral blood mononuclear cells.
+associations:
+  - term:
+      id: GO:0042613
+      label: MHC class II protein complex
+    aspect: cellular_component
+    category: core_component
+    confidence: high
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      HLA-DRB1 and HLA-DRB5 account for two of the five released genes. Both were detected in more NK cells in
+      IPF than in controls. These same chains are higher in stable than progressive disease within the patient
+      cohort. The pooled case-control comparison does not specify a monotonic disease trajectory.
+    evidence:
+      - reference: PMID:38717443
+        reference_title: Single-Cell Profiling Reveals Immune Aberrations in Progressive Idiopathic Pulmonary
+          Fibrosis.
+        supports: SUPPORT
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          HLA-DRB1 and HLA-DRB5 have positive case-control coefficients. The paper separately reports higher class
+          II expression in NK cells of stable patients than in progressive patients.
+      - reference: PMID:18640163
+        reference_title: Circulating HLA-DR(+) natural killer cells have potent lytic ability and weak antigen-presenting
+          cell function.
+        supports: SUPPORT
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Independent work identified HLA-DR expression on a population of circulating human NK cells.
+        snippet: co-express HLA-DR (DR) and CD56
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 7.207411e-06
+      p_adjust: 0.1512403
+      overlap: 2
+      query_size: 5
+      target_size: 17
+      overlap_genes: [HLA-DRB1, HLA-DRB5]
+  - term:
+      id: GO:0002495
+      label: antigen processing and presentation of peptide antigen via MHC class II
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      The two DR beta chains carry the peptide presentation term. The small signature and single-cell RNA assay
+      leave functional antigen presentation unmeasured. The case-control arm lacks the DP alpha and beta chains
+      that accompany the DR genes in the stable-high contrast.
+    evidence:
+      - reference: PMID:38717443
+        reference_title: Single-Cell Profiling Reveals Immune Aberrations in Progressive Idiopathic Pulmonary
+          Fibrosis.
+        supports: SUPPORT
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Table E4 is the case-control comparison. The two DR transcripts had positive average log fold changes
+          in its corresponding preprint rows.
+      - reference: PMID:18640163
+        reference_title: Circulating HLA-DR(+) natural killer cells have potent lytic ability and weak antigen-presenting
+          cell function.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Human HLA-DR-positive NK cells showed weak antigen presentation in a separate ex vivo assay. The finding
+          limits functional interpretation of the two DR transcripts.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 2.302224e-05
+      p_adjust: 0.4830987
+      overlap: 2
+      query_size: 5
+      target_size: 30
+      overlap_genes: [HLA-DRB1, HLA-DRB5]
+  - term:
+      id: GO:0045953
+      label: negative regulation of natural killer cell mediated cytotoxicity
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      KLRC1 was detected in 34.9% of patient NK cells and 22.3% of control NK cells. This NKG2A transcript identifies
+      an inhibitory-receptor marker within the IPF-high set. It does not establish receptor engagement or reduced
+      killing.
+    evidence:
+      - reference: PMID:38717443
+        reference_title: Single-Cell Profiling Reveals Immune Aberrations in Progressive Idiopathic Pulmonary
+          Fibrosis.
+        supports: SUPPORT
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          The positive KLRC1 coefficient and detection fractions are in preprint Table E2.
+      - reference: PMID:9486650
+        reference_title: HLA-E binds to natural killer cell receptors CD94/NKG2A, B and C.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          The authors characterized the HLA-E ligand for CD94/NKG2A in a separate study.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.006423411
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 5
+      target_size: 25
+      overlap_genes: [KLRC1]
+  - term:
+      id: GO:0033617
+      label: mitochondrial respiratory chain complex IV assembly
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      CMC1 is the complex IV assembly carrier. The other mitochondrial member, MT-ATP8, belongs to ATP synthase.
+      Their joint increase gives mitochondrial context but does not measure respiratory-chain assembly or flux.
+    evidence:
+      - reference: PMID:38717443
+        reference_title: Single-Cell Profiling Reveals Immune Aberrations in Progressive Idiopathic Pulmonary
+          Fibrosis.
+        supports: SUPPORT
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Both genes have positive coefficients in the NK-cell comparison.
+      - reference: PMID:28082314
+        reference_title: A CMC1-knockout reveals translation-independent control of human mitochondrial complex
+          IV biogenesis.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          A human cell study places CMC1 in an early complex IV assembly intermediate.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.007704124
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 5
+      target_size: 30
+      overlap_genes: [CMC1]

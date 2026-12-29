@@ -1,0 +1,70 @@
+gene_set_id: LIT:ORGANOID_KIDNEY_OFFTARGET_MUSCLE
+gene_set_name: ORGANOID_KIDNEY_OFFTARGET_MUSCLE
+collection: LIT:ORGANOID
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+series: SERIES:ORGANOID_KIDNEY_FIDELITY
+series_role: off_target_muscle
+n_genes: 247
+description: >-
+  Marker genes of the "Muscle" cluster of a human iPSC-derived KIDNEY organoid
+  (Lassé et al. 2023, PMID:37580326, Supplementary Table 4). The second OFF-TARGET
+  pole of SERIES:ORGANOID_KIDNEY_FIDELITY, and the sharper of the two: where the
+  neural cluster could be argued to share early lineage history with the
+  intermediate mesoderm, striated muscle in a nephron protocol is unambiguous
+  misdifferentiation. MEMBERSHIP CAPTURE: the 247 distinct marker genes at adjusted
+  p < 0.05 and avg_log2FC > 0.25, normalised to approved HGNC symbols (release
+  2026-12-01; 5 alias-mapped, 3 unmatched and dropped), giving 244 symbols.
+  N_GENES CONVENTION: n_genes is 247, the count the authors report for this
+  cluster, per the schema's "number of genes in the source set". The GMT row and
+  the counts quoted in the notes below are the 244 symbols that survive HGNC
+  normalisation, which is what was actually scored.
+  SEED_SOURCE SEMANTICS: `enrichment_recovered` means genesets-rs (Fisher,
+  Bonferroni < 0.05 over the five organoid sets x GO terms, goa_human, GO
+  releases/2026-07-26) recovered the term for this membership; `curator_added`
+  means it did not.
+associations:
+  - term:
+      id: GO:0043292
+      label: contractile muscle fiber
+    aspect: cellular_component
+    category: core_component
+    confidence: high
+    specificity: cell_type_specific
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      54 of 252 annotated genes, nominal p ~5e-52 — the strongest term anywhere in
+      this organoid batch, and it is an artifact. Sarcomere (47 of 221) and myofibril
+      (51 of 242) follow. These cells have assembled the contractile apparatus.
+  - term:
+      id: GO:0061061
+      label: muscle structure development
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: lineage_shared
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      49 of 328 annotated genes, nominal p ~4e-39, with muscle organ development
+      (34 of 175) and muscle cell differentiation (32 of 194). The process arm of the
+      same artifact.
+  - term:
+      id: GO:0001822
+      label: kidney development
+    aspect: biological_process
+    category: false_association
+    confidence: high
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    artifact_cause: wrong_biology
+    curator_note: >-
+      As for the neural pole: the intended biology, absent. 3 of 244 members are
+      annotated to it and it is not significant, and this set returns NO
+      kidney-related term at all among its 127 significant hits.

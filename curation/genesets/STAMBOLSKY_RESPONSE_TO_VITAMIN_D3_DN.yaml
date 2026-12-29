@@ -1,0 +1,139 @@
+gene_set_id: MSIGDB:STAMBOLSKY_RESPONSE_TO_VITAMIN_D3_DN
+gene_set_name: STAMBOLSKY_RESPONSE_TO_VITAMIN_D3_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 28
+description: >-
+  Transcripts repressed at 50 hours by 100 nM calcitriol in SKBR3 breast carcinoma
+  cells after siRNA depletion of endogenous mutant p53 (R175H). In Supplementary Table
+  S2 the D3 fold column compares ligand-treated with untreated p53-depleted cells. The
+  table gives separate columns for mutant p53 alone and the combined treatment. Of 25
+  mapped release symbols, MyGeneSet omits IPP and adds CRTC1, KLF5, KLHL27 and NFE2L1.
+  Fisher statistics use 24 of 28 benchmark members in the human GOA background and
+  single-query Bonferroni correction across 20,984 terms.
+contexts:
+  - term:
+      id: CHEBI:17823
+      label: calcitriol
+    context_type: chemical_perturbagen
+    role_note: GSE19670 identifies the exposure as 1α,25-dihydroxyvitamin D3 (calcitriol).
+associations:
+  - term:
+      id: GO:0071305
+      label: cellular response to vitamin D
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_gap
+    insight: confirmatory
+    evidence:
+      - reference: PMID:20227041
+        reference_title: Modulation of the vitamin D3 response by cancer-associated mutant p53.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          Supplementary Table S2 reports D3 fold ratios of 0.261 for DAPK1 and 0.252 for TXNIP
+          in treated versus untreated p53-depleted cells.
+    curator_note: >-
+      DAPK1 and TXNIP are directly measured repressed vitamin D respondents in this
+      contrast. Neither carries this cellular response term, and no other benchmark member
+      carries it. CYP24A1 is absent from this arm. The drug comparison supplies direct
+      evidence for the response despite this annotation gap.
+  - term:
+      id: GO:0043065
+      label: positive regulation of apoptotic process
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:20227041
+        reference_title: Modulation of the vitamin D3 response by cancer-associated mutant p53.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          The D3 fold column in Supplementary Table S2 lists both DAPK1 and TXNIP in the
+          repressed group. The adjacent combined-treatment column refers to a different
+          comparison.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.105177
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 24
+      target_size: 448
+      overlap_genes: [DAPK1, TXNIP]
+    curator_note: >-
+      DAPK1 and TXNIP are the two carriers of positive apoptosis regulation. Both
+      transcripts decline. This identifies repressed proapoptotic regulators without
+      assigning a net survival effect to the ligand-only comparison.
+  - term:
+      id: GO:0000123
+      label: histone acetyltransferase complex
+    aspect: cellular_component
+    category: marker_driven_plausible
+    confidence: low
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    evidence:
+      - reference: PMID:20227041
+        reference_title: Modulation of the vitamin D3 response by cancer-associated mutant p53.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          The repressed PCAF and C1orf149 rows of Supplementary Table S2 map to KAT2B and
+          MEAF6 in MSigDB. Their D3 fold ratios are 0.299 and 0.231.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.006735077
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 24
+      target_size: 100
+      overlap_genes: [KAT2B, MEAF6]
+    curator_note: >-
+      KAT2B and MEAF6 encode constituents of histone acetyltransferase complexes.
+      Repression of these two transcripts gives limited evidence for a chromatin
+      component. Complex abundance and histone acetylation were not measured.
+  - term:
+      id: GO:0048545
+      label: response to steroid hormone
+    aspect: biological_process
+    category: supporting_process
+    confidence: low
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:20227041
+        reference_title: Modulation of the vitamin D3 response by cancer-associated mutant p53.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          The TXNIP row of Supplementary Table S2 has a D3 fold ratio of 0.252.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.2748004
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 24
+      target_size: 258
+      overlap_genes: [TXNIP]
+    curator_note: >-
+      TXNIP alone carries the broader steroid-hormone response term in this arm. Its
+      expression declines after calcitriol, but the broad annotation supplies little
+      information about ligand specificity.

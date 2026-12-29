@@ -1,0 +1,173 @@
+gene_set_id: MSIGDB:ZHAN_MULTIPLE_MYELOMA_CD1_UP
+gene_set_name: ZHAN_MULTIPLE_MYELOMA_CD1_UP
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 46
+description: >-
+  Zhan et al. profiled CD138-enriched bone marrow plasma cells from newly diagnosed patients with multiple
+  myeloma (256 training and 158 validation cases). Table S2 lists 50 classifier probes with higher expression
+  in the cyclin D subgroup 1 (CD-1) class relative to other myeloma classes. Both CD-1 and CD-2 included
+  tumors with CCND1 or CCND3 expression spikes. The source separately compares CD-1 directly with CD-2
+  in Table S6. Of the 50 source probes, 48 map to 46 distinct released
+  human genes and 2 have no released symbol.
+series: SERIES:ZHAN_MULTIPLE_MYELOMA_CD1
+series_role: CD1_higher
+contexts:
+  - term:
+      id: CL:0000786
+      label: plasma cell
+    context_type: cell_type
+    role_note: CD138-enriched plasma cells from patients at diagnosis.
+  - term:
+      id: UBERON:0002371
+      label: bone marrow
+    context_type: anatomical_structure
+    role_note: Bone marrow aspirates supplied the expression samples.
+associations:
+  - term:
+      id: GO:0034976
+      label: response to endoplasmic reticulum stress
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: mechanistic
+    curator_note: >-
+      The IRE1 sensor ERN1 occurs with CEBPB, CTH, SESN2 and TRIB3 among the CD-1-high transcripts. Their
+      expression identifies a stress-response component in the classifier. The array did not measure ER
+      stress or IRE1 activation.
+    evidence:
+      - reference: PMID:16728703
+        reference_title: The molecular classification of multiple myeloma.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Table S2 gives positive CD-1 SAM scores for ERN1 (239045_at, 4.50), TRIB3
+          (218145_at, 4.67) and CEBPB (212501_at, 5.25). The study measured RNA abundance.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.0001782364
+      p_adjust: 1.0
+      overlap: 5
+      query_size: 45
+      target_size: 228
+      overlap_genes: [CEBPB, CTH, ERN1, SESN2, TRIB3]
+  - term:
+      id: GO:0004713
+      label: protein tyrosine kinase activity
+    aspect: molecular_function
+    category: marker_driven_plausible
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      FYN is the sole annotated tyrosine kinase in this arm. The authors highlight FYN in CD-1. Higher
+      FYN RNA does not measure its kinase activity.
+    evidence:
+      - reference: PMID:16728703
+        reference_title: The molecular classification of multiple myeloma.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          The Discussion identifies FYN as overexpressed in CD-1. Its Table S2 classifier probe
+          210105_s_at has a positive SAM score of 5.93.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.2782587
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 45
+      target_size: 140
+      overlap_genes: [FYN]
+  - term:
+      id: GO:0008305
+      label: integrin complex
+    aspect: cellular_component
+    category: marker_driven_plausible
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      ITGAL encodes the alpha-L integrin subunit. Its beta-2 binding partner ITGB2 is absent from this
+      arm, limiting the inference about the assembled receptor.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.065135
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 45
+      target_size: 29
+      overlap_genes: [ITGAL]
+published_analyses:
+  - reference: PMID:36853944
+    reference_title: Mouse models of human multiple myeloma subgroups.
+    analysis_role: reanalysis
+    tool: tmod
+    method: >-
+      Winkler et al. tested ortholog-mapped human myeloma signatures against ranked expression in mouse
+      marrow plasma cells using tmod.
+    annotation_source: Mouse Ensembl-mapped Zhan subgroup signatures
+    membership_size: 34
+    membership_note: >-
+      Table S6 counts 34 mouse Ensembl-annotated genes for this arm of Zhan Table S2. This historical
+      mouse count is distinct from the 46 human symbols in the present release.
+    data_url: https://edoc.mdc-berlin.de/id/eprint/23174/7/23174suppl.pdf#page=25
+    summary: >-
+      Table S6 lists this signed set among the GSEA inputs and gives the number of genes with mouse Ensembl
+      annotation. The table does not report a set-specific enrichment score or P value.
+    reported_terms:
+      - reported_label: Zhan_CD-1_UP
+        authors_stance: reported
+  - reference: PMID:31432181
+    reference_title: Clinical significance and prospective molecular mechanism of C‑C motif chemokine
+      receptors in patients with early‑stage pancreatic ductal adenocarcinoma after pancreaticoduodenectomy.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: >-
+      Zhou et al. compared the CCR5-high and CCR5-low halves of an early-stage pancreatic ductal adenocarcinoma
+      cohort after pancreaticoduodenectomy.
+    annotation_source: MSigDB C2
+    membership_size: 44
+    membership_note: >-
+      The historical table reports 44 mapped genes. MSigDB v2026.2.Hs has 46 distinct human symbols.
+    correction: GSEA FDR q value
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6775805.1/Supplementary_Data4.pdf#page=21
+    summary: >-
+      Table SIII reports positive enrichment on the CCR5-high side (NES 1.403849, FDR q 0.25196904).
+    reported_terms:
+      - reported_label: ZHAN_MULTIPLE_MYELOMA_CD1_UP
+        authors_stance: reported
+        p_value: 0.1
+        p_adjust: 0.25196904
+  - reference: PMID:31432181
+    reference_title: Clinical significance and prospective molecular mechanism of C‑C motif chemokine
+      receptors in patients with early‑stage pancreatic ductal adenocarcinoma after pancreaticoduodenectomy.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: >-
+      Zhou et al. compared the CCR6-high and CCR6-low halves of an early-stage pancreatic ductal adenocarcinoma
+      cohort after pancreaticoduodenectomy.
+    annotation_source: MSigDB C2
+    membership_size: 44
+    membership_note: >-
+      The historical table reports 44 mapped genes. MSigDB v2026.2.Hs has 46 distinct human symbols.
+    correction: GSEA FDR q value
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6775805.1/Supplementary_Data6.pdf#page=26
+    summary: >-
+      Table SV reports positive enrichment on the CCR6-high side (NES 1.344757, FDR q 0.280743).
+    reported_terms:
+      - reported_label: ZHAN_MULTIPLE_MYELOMA_CD1_UP
+        authors_stance: reported
+        p_value: 0.111324
+        p_adjust: 0.280743

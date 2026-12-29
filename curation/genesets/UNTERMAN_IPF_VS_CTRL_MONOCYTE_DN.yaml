@@ -1,0 +1,119 @@
+gene_set_id: MSIGDB:UNTERMAN_IPF_VS_CTRL_MONOCYTE_DN
+gene_set_name: UNTERMAN_IPF_VS_CTRL_MONOCYTE_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 21
+description: >-
+  Unterman et al. compared peripheral blood monocyte RNA abundance in 25 patients with idiopathic pulmonary fibrosis
+  (IPF), pooling stable and progressive cases, with 13 matched controls. Figure 3 and published Table E4 define
+  the case/control contrast. All 21 MSigDB source rows have lower expression in IPF and adjusted P below 0.05 in
+  the authors’ preprint Table E2 for the same comparison. The release maps 20 genes and leaves the source row MTRNR2L12
+  unmapped. MyGeneSet also returns RIEG2. Only the 20 released symbols are in the GOA background.
+series: SERIES:UNTERMAN_IPF_VS_CTRL_MONOCYTE
+series_role: lower_in_IPF
+contexts:
+  - term:
+      id: MONDO:0800504
+      label: idiopathic pulmonary fibrosis
+    context_type: disease
+    role_note: The case group pooled 13 patients with stable IPF and 12 with progressive IPF.
+  - term:
+      id: CL:0000576
+      label: monocyte
+    context_type: cell_type
+    role_note: Differential expression was calculated within the monocyte cluster.
+  - term:
+      id: UBERON:0000178
+      label: blood
+    context_type: anatomical_structure
+    role_note: Peripheral blood mononuclear cells were collected at diagnosis from the IPF group and compared with
+      matched control samples.
+associations:
+  - term:
+      id: GO:0042613
+      label: MHC class II protein complex
+    aspect: cellular_component
+    category: core_component
+    confidence: high
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:38717443
+        reference_title: Single-Cell Profiling Reveals Immune Aberrations in Progressive Idiopathic Pulmonary Fibrosis.
+        supports: SUPPORT
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Figure 3B reports a lower composite HLA class II transcript score in the IPF myeloid comparison. Table
+          E4 defines the comparison with controls.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 6.301239e-07
+      p_adjust: 0.01322252
+      overlap: 3
+      query_size: 20
+      target_size: 17
+      overlap_genes: [HLA-DQA1, HLA-DRA, HLA-DRB1]
+    curator_note: >-
+      HLA-DRA and HLA-DRB1 encode the two chains of HLA-DR. HLA-DQA1 encodes a DQ alpha chain. The three lower transcripts
+      agree with the decreased class II expression score in the source study.
+  - term:
+      id: GO:0002495
+      label: antigen processing and presentation of peptide antigen via MHC class II
+    aspect: biological_process
+    category: supporting_process
+    confidence: high
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:8316295
+        reference_title: Three-dimensional structure of the human class II histocompatibility antigen HLA-DR1.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        snippet: Peptides are bound in an extended conformation
+        explanation: >-
+          The authors resolved bound peptide in human HLA-DR1 isolated from B-cell membranes. This supports the
+          molecular role of the DR component independently of the IPF experiment.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 3.73021e-06
+      p_adjust: 0.07827472
+      overlap: 3
+      query_size: 20
+      target_size: 30
+      overlap_genes: [HLA-DQA1, HLA-DRA, HLA-DRB1]
+    curator_note: >-
+      HLA-DRA, HLA-DRB1 and HLA-DQA1 connect the lower-expression arm to peptide presentation. An independent crystal
+      structure establishes peptide binding by HLA-DR1. The IPF study measured class II transcripts and did not
+      measure presentation to T cells.
+  - term:
+      id: GO:0005874
+      label: microtubule
+    aspect: cellular_component
+    category: nonspecific
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.05625062
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 20
+      target_size: 375
+      overlap_genes: [TUBA1A, TUBA1B]
+    curator_note: >-
+      The two alpha-tubulin genes TUBA1A and TUBA1B contribute a widely shared cytoskeletal component. Their lower
+      RNA abundance supplies little specificity for IPF monocytes.

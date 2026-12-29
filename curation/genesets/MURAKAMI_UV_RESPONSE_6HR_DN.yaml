@@ -1,0 +1,117 @@
+gene_set_id: MSIGDB:MURAKAMI_UV_RESPONSE_6HR_DN
+gene_set_name: MURAKAMI_UV_RESPONSE_6HR_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 23
+description: >-
+  Transcripts lower 6 hours after UVB exposure in primary human keratinocytes. Murakami
+  et al. used a targeted cDNA array of 588 cancer-related genes. MSigDB identifies this
+  arm by the 6-hour expression ratio below 0.8 in Table 1. Its 21 source accessions map
+  to 21 release symbols. The MyGeneSet membership used for scoring adds DSC3 and SMOX to
+  the 21 symbols from the MSigDB release. Neither additional gene carries any of the
+  three curated terms. The GOA background used for the reported Fisher statistics extends
+  beyond the assayed panel.
+contexts:
+  - term:
+      id: CL:0000312
+      label: keratinocyte
+    context_type: cell_type
+    role_note: Murakami et al. measured the UVB response in human keratinocytes.
+associations:
+  - term:
+      id: GO:0071493
+      label: cellular response to UV-B
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_gap
+    insight: confirmatory
+    evidence:
+      - reference: PMID:11532376
+        reference_title: Expression profiling of cancer-related genes in human keratinocytes following non-lethal ultraviolet
+          B irradiation.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          Murakami et al. identify interleukin 6 and smoothened among the changed transcripts at
+          six hours. MSigDB places X04602 and U84401 in the six-hour repressed list.
+    curator_note: >-
+      IL6 and SMO are among the transcripts assigned to six-hour repression. Neither gene nor
+      any other benchmark member carries the cellular UVB-response term. CDKN1A is absent
+      from the released list. The experimental exposure and response time establish the
+      biology despite the annotation gap.
+  - term:
+      id: GO:0005125
+      label: cytokine activity
+    aspect: molecular_function
+    category: supporting_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:11532376
+        reference_title: Expression profiling of cancer-related genes in human keratinocytes following non-lethal ultraviolet
+          B irradiation.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          The abstract identifies cytokine transcripts that changed at six hours and leaves their
+          direction unspecified. MSigDB assigns X04602, L06801, X02812 and M19154 to the
+          repressed group.
+        snippet: cytokines (e.g. IL-6, IL-13, TGF-beta, and endothelin 2)
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.0001118195
+      p_adjust: 1.0
+      overlap: 4
+      query_size: 23
+      target_size: 216
+      overlap_genes: [IL13, IL6, TGFB1, TGFB2]
+    curator_note: >-
+      IL6, IL13, TGFB1 and TGFB2 encode cytokines whose transcripts decline in this arm.
+      Members from two cytokine families support the authors’ six-hour cytokine response.
+      Secreted protein abundance and cytokine activity were not assayed by the array.
+  - term:
+      id: GO:0030280
+      label: structural constituent of skin epidermis
+    aspect: molecular_function
+    category: supporting_process
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:11532376
+        reference_title: Expression profiling of cancer-related genes in human keratinocytes following non-lethal ultraviolet
+          B irradiation.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          The abstract describes early keratin induction. The six-hour sign comes from MSigDB,
+          which assigns M19156, X52426 and J00124 to both one-hour induction and six-hour
+          repression.
+        snippet: up-regulated within 1 h post-irradiation
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 5.50804e-05
+      p_adjust: 1.0
+      overlap: 3
+      query_size: 23
+      target_size: 63
+      overlap_genes: [KRT10, KRT13, KRT14]
+    curator_note: >-
+      KRT10, KRT13 and KRT14 encode epidermal structural proteins. The same three accession
+      mappings fall in one-hour induction and six-hour repression. The signed time courses
+      support a reversal of the transcript response for this subset. The array does not
+      measure keratin filament abundance.

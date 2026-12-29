@@ -1,0 +1,143 @@
+gene_set_id: MSIGDB:GENTILE_UV_LOW_DOSE_UP
+gene_set_name: GENTILE_UV_LOW_DOSE_UP
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 27
+description: >-
+  WS1 human skin fibroblast transcripts selected after 10 J/m² UVC. Gentile et al.
+  compared expression at 6, 12, 18 and 24 hours with mock-treated controls and selected
+  transcripts changing more than threefold at any sampled time. All 29 source identifiers
+  match the induced rows in Table 1. MSigDB maps the list to 25 symbols. MyGeneSet adds
+  CDPF1, SEC14L2. Fisher statistics use 26 of 27 benchmark members in the GOA background
+  and single-query Bonferroni correction over 20,984 terms.
+contexts:
+  - term:
+      id: CL:0000057
+      label: fibroblast
+    context_type: cell_type
+    role_note: The expression study used human WS1 skin fibroblasts.
+associations:
+  - term:
+      id: GO:0071494
+      label: cellular response to UV-C
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_gap
+    insight: confirmatory
+    evidence:
+      - reference: PMID:12907719
+        reference_title: Cell cycle arrest and apoptosis provoked by UV radiation-induced DNA damage are transcriptionally
+          highly divergent responses.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          In Table 1, CDKN1A and GTF2H4 rise 5.1-fold and 3.2-fold at 12 hours. Figure 6
+          independently follows CDKN1A expression after UVC.
+    curator_note: >-
+      CDKN1A and GTF2H4 are measured low-dose respondents. Their levels rise and then
+      approach baseline by 24 hours. No member carries the wavelength-specific response term
+      in the benchmark GOA closure. XPC is absent from the released list.
+  - term:
+      id: GO:0000082
+      label: G1/S transition of mitotic cell cycle
+    aspect: biological_process
+    category: supporting_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:12907719
+        reference_title: Cell cycle arrest and apoptosis provoked by UV radiation-induced DNA damage are transcriptionally
+          highly divergent responses.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          Table 1 shows early CCNE1 induction (3.9-fold at 6 hours) and transient CDKN1A and PLK2
+          induction. The authors distinguish the low-dose arrest from the high-dose apoptotic
+          response.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.0001100092
+      p_adjust: 1.0
+      overlap: 3
+      query_size: 26
+      target_size: 70
+      overlap_genes: [CCNE1, CDKN1A, PLK2]
+    curator_note: >-
+      CDKN1A, CCNE1 and PLK2 carry the G1/S transition annotation. Their distinct time
+      profiles fit the transient replicative arrest at this dose. The induced members include
+      both an inhibitor and a cyclin, so a common expression direction does not identify the
+      direction of cell-cycle progression.
+  - term:
+      id: GO:0006289
+      label: nucleotide-excision repair
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: low
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    evidence:
+      - reference: PMID:12907719
+        reference_title: Cell cycle arrest and apoptosis provoked by UV radiation-induced DNA damage are transcriptionally
+          highly divergent responses.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          Table 1 lists the TFIIH p52 subunit, GTF2H4, at 3.2-fold at 12 hours. The paper
+          discusses the subunit’s established role in excision repair.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.07985867
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 26
+      target_size: 62
+      overlap_genes: [GTF2H4]
+    curator_note: >-
+      GTF2H4 is the sole nucleotide-excision repair carrier. The authors discuss its
+      induction as a potential contribution to repair. They did not measure repair activity
+      for this transcript.
+  - term:
+      id: GO:0006457
+      label: protein folding
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:12907719
+        reference_title: Cell cycle arrest and apoptosis provoked by UV radiation-induced DNA damage are transcriptionally
+          highly divergent responses.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          Gentile et al. discuss both Hsp70 transcripts. Table 1 gives 12-hour inductions of
+          3.3-fold and 3.2-fold, respectively.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.03534241
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 26
+      target_size: 222
+      overlap_genes: [HSPA1A, HSPA1B]
+    curator_note: >-
+      HSPA1A and HSPA1B are the two protein-folding carriers. Both chaperone transcripts rise
+      transiently after irradiation. Their induction supports a chaperone response, while any
+      role in folding repair proteins remains a hypothesis.
