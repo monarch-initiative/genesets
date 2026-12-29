@@ -1,0 +1,91 @@
+gene_set_id: LIT:ATLAS_9484_PC3M_TCEAL1_SIRNA_DOCETAXEL_48H_UP
+gene_set_name: ATLAS_9484_PC3M_TCEAL1_SIRNA_DOCETAXEL_48H_UP
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 131
+series: SERIES:ATLAS_9484_PC3M_TCEAL1_SIRNA_DOCETAXEL_48H
+series_role: higher replication-associated transcripts after knockdown under docetaxel
+description: 'Rushworth and colleagues profiled PC3M prostate carcinoma cells. Expression Atlas E-MTAB-9484
+  contrast g4_g2 compares TCEAL1 siRNA with control siRNA in PC3M cells exposed to docetaxel for 48 hours.
+  The source paper specifies 2 nM docetaxel for RNA-seq, whereas the Atlas factor says 2 millimolar. Docetaxel
+  is held constant in the two groups. Test group g2 and reference group g4 contain 4 and 4 RNA-seq assay identifiers,
+  respectively. This arm contains 131 genes with adjusted P < 0.05 and log2 fold change ≥ +1. Atlas used DESeq2
+  1.10.1. We applied the thresholds to the released gene statistics before symbol collapse. Ensembl gene IDs
+  map to unique approved HGNC symbols, with exact approved symbols as a fallback for unmapped IDs. Ambiguous
+  mappings and symbols crossing both signed cutoffs were excluded. Data credit: Rushworth and colleagues and
+  EMBL-EBI Expression Atlas (CC BY 4.0). Signed table: https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-9484/E-MTAB-9484-analytics.tsv'
+contexts:
+- term:
+    id: EFO:0022442
+    label: PC-3M cell
+  context_type: cell_line
+  role_note: PC3M prostate carcinoma cells.
+- term:
+    id: CHEBI:755540
+    label: docetaxel
+  context_type: chemical_perturbagen
+  role_note: Docetaxel is a shared exposure in both siRNA groups. The signed contrast varies TCEAL1 knockdown.
+associations:
+- term:
+    id: GO:0006260
+    label: DNA replication
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: Pinned human GOA annotates 6 of the 131 higher genes to DNA replication or a descendant (ATAD5,
+    BRCA2, DSCC1, EXO1, ORC1, POLQ). Higher ORC1, DSCC1, ATAD5 and POLQ connect replication initiation, fork-associated
+    cohesion and DNA synthesis or repair. The identities of six annotated members and the authors’ cell-cycle
+    analysis support medium confidence despite nonsignificant enrichment. Increased RNA abundance alone cannot
+    establish increased replication.
+  insight: confirmatory
+  evidence:
+  - reference: PMID:33033111
+    reference_title: 'In vivo CRISPR/Cas9 knockout screen: TCEAL1 silencing enhances docetaxel efficacy in
+      prostate cancer.'
+    evidence_source: IN_VITRO
+    supports: NEUTRAL
+    explanation: The paper’s Hallmark analysis places the knockdown response in a cell-cycle context. The fixed-docetaxel
+      Atlas contrast provides the evidence for the listed genes.
+    snippet: Gene sets for G2M checkpoint and E2F targets were enriched with TCEAL1 loss
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-9484/E-MTAB-9484.idf.txt
+    reference_title: E-MTAB-9484 depositor protocol
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The IDF documents the experimental design and treatment. The configured assay groups and released
+      statistics determine the direction.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-9484/E-MTAB-9484-configuration.xml
+    reference_title: E-MTAB-9484 assay groups
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The configuration specifies test g2 and reference g4 for contrast g4_g2. Exposure, sample
+      identity and background follow the depositor metadata (https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-9484/E-MTAB-9484.idf.txt).
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-9484/E-MTAB-9484-analytics.tsv
+    reference_title: E-MTAB-9484 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The released row for DSCC1 (ENSG00000136982) has log2 fold change +1.2 and adjusted P 2.1655e-15
+      for g4_g2.
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: Carrier membership for GO:0006260 uses the 2026-08-05 human GAF propagated through the 2026-07-26
+      GO hierarchy.
+published_analyses:
+- reference: PMID:33033111
+  reference_title: 'In vivo CRISPR/Cas9 knockout screen: TCEAL1 silencing enhances docetaxel efficacy in prostate
+    cancer.'
+  analysis_role: original
+  tool: GSEA
+  method: Gene set enrichment analysis using Hallmark gene sets.
+  membership_note: The published analysis includes comparisons against control siRNA in vehicle. The curated
+    arms compare siRNAs under fixed docetaxel.
+  summary: The authors report G2M checkpoint and E2F target enrichment with TCEAL1 loss, including the combined
+    treatment.
+  snippet: Gene sets for G2M checkpoint and E2F targets were enriched with TCEAL1 loss
