@@ -91,7 +91,7 @@ def _with_analysis(correction_status=None, flaws=()):
                 reference="PMID:1",
                 analysis_role="original",
                 correction_status=correction_status,
-                flaws=list(flaws),
+                flaws=[model.AnalysisFlaw(flaw) for flaw in flaws],
             )
         ],
     )
@@ -103,7 +103,9 @@ def _with_analysis(correction_status=None, flaws=()):
         (None, []),
         ("corrected", ["none_identified"]),
         ("not_stated", ["background_not_reported", "direction_pooled"]),
-        ("uncorrected", ["no_multiple_testing_correction"]),
+        ("uncorrected", []),
+        ("uncorrected", ["none_identified"]),
+        ("uncorrected", ["inappropriate_background"]),
     ],
 )
 def test_published_analysis_errors_accepts_consistent_coding(correction_status, flaws):
@@ -111,26 +113,61 @@ def test_published_analysis_errors_accepts_consistent_coding(correction_status, 
 
 
 @pytest.mark.parametrize(
-    "correction_status, flaws, message",
+    "flaws, message",
     [
-        ("uncorrected", [], "flaws needs no_multiple_testing_correction"),
-        ("uncorrected", ["none_identified"], "flaws needs no_multiple_testing_correction"),
-        ("corrected", ["no_multiple_testing_correction"], "needs correction_status: uncorrected"),
-        (None, ["no_multiple_testing_correction"], "needs correction_status: uncorrected"),
-        ("corrected", ["none_identified", "direction_pooled"], "can't be combined"),
-        ("corrected", ["direction_pooled", "direction_pooled"], "repeated flaws: direction_pooled"),
+        (["none_identified", "direction_pooled"], "none_identified can't be combined"),
+        (["direction_pooled", "direction_pooled"], "repeated flaws: direction_pooled"),
+        (["none_identified", "none_identified"], "repeated flaws: none_identified"),
+        (
+            ["inappropriate_background", "background_not_reported"],
+            "inappropriate_background can't be combined with background_not_reported",
+        ),
     ],
 )
+@pytest.mark.parametrize("correction_status", [None, "corrected", "uncorrected", "not_stated"])
 def test_published_analysis_errors_rejects_contradictions(correction_status, flaws, message):
     (error,) = validate.published_analysis_errors(_with_analysis(correction_status, flaws))
     assert message in error and "PMID:1" in error
 
 
+def test_a_repeated_flaw_is_caught_when_the_notes_differ():
+    interp = _with_analysis()
+    interp.published_analyses[0].flaws = [
+        model.AnalysisFlaw("direction_pooled", note="Figure 1"),
+        model.AnalysisFlaw("direction_pooled", note="Figure 2"),
+    ]
+    (error,) = validate.published_analysis_errors(interp)
+    assert "repeated flaws: direction_pooled" in error
+
+
 def test_flaw_values_named_in_the_validator_are_in_the_schema():
     schema = yaml.safe_load(SCHEMA.read_text())
     flaws = schema["enums"]["AnalysisFlawEnum"]["permissible_values"]
-    assert {validate.UNCORRECTED_FLAW, "none_identified"} <= set(flaws)
-    assert "uncorrected" in schema["enums"]["CorrectionStatusEnum"]["permissible_values"]
+    assert {"none_identified", "inappropriate_background", "background_not_reported"} <= set(flaws)
+
+
+@pytest.mark.parametrize(
+    "flaws, valid",
+    [
+        ([{"type": "direction_pooled"}], True),
+        ([{"type": "direction_pooled", "note": "Figure 1E"}], True),
+        ([{"note": "Figure 1E"}], False),
+        (["direction_pooled"], False),
+        ([{"type": "no_multiple_testing_correction"}], False),
+    ],
+)
+def test_schema_takes_flaws_as_objects(tmp_path, flaws, valid):
+    data = {
+        "gene_set_id": "LIT:X",
+        "gene_set_name": "X",
+        "published_analyses": [{"reference": "PMID:1", "analysis_role": "original", "flaws": flaws}],
+    }
+    path = tmp_path / "x.yaml"
+    path.write_text(yaml.safe_dump(data))
+    (command,) = validate.build_commands(
+        path, schema=SCHEMA, cache_dir=tmp_path, skip_references=True, offline=True
+    )
+    assert (validate.run(command) == 0) is valid
 
 
 def test_noise_label_errors_adjudicated_set_needs_every_category():
