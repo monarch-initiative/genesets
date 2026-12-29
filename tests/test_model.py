@@ -41,7 +41,6 @@ def test_build_minimal_interpretation():
     assert interp.to_dict()["associations"][0]["term"]["id"] == "GO:0006955"
 
 
-FLAWED = ROOT / "curation" / "genesets" / "LIT_KIDDER_2026_REFRACTORY_GGE_SHARED_VARIANTS.yaml"
 PUBLISHED = ROOT / "curation" / "genesets" / "LIT_MANALO_2005_HYPOXIA_HIF1_UP.yaml"
 
 
@@ -65,14 +64,26 @@ def test_published_analyses_load():
 
 
 def test_published_analysis_correction_status_and_flaws(tmp_path):
-    interp = model.load_interpretation(FLAWED)
-    metascape, enrichr = interp.published_analyses
-    assert metascape.correction_status == "not_stated"
-    assert enrichr.correction_status == "uncorrected"
-    assert "no_multiple_testing_correction" in enrichr.flaws
+    interp = model.GeneSetInterpretation(
+        gene_set_id="LIT:X",
+        gene_set_name="X",
+        published_analyses=[
+            model.PublishedAnalysis(
+                reference="PMID:1",
+                analysis_role="original",
+                correction_status="uncorrected",
+                flaws=["no_multiple_testing_correction"],
+            ),
+            model.PublishedAnalysis(reference="PMID:1", analysis_role="original"),
+        ],
+    )
     out = tmp_path / "rt.yaml"
     model.dump_interpretation(interp, out)
-    assert model.load_interpretation(out).published_analyses == interp.published_analyses
+    coded, unchecked = model.load_interpretation(out).published_analyses
+    assert coded.correction_status == "uncorrected"
+    assert coded.flaws == ["no_multiple_testing_correction"]
+    assert unchecked.correction_status is None
+    assert unchecked.flaws == []
 
 
 def test_published_analyses_roundtrip(tmp_path):

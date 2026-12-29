@@ -111,8 +111,8 @@ categories, and the findings. Don't duplicate — extend.
   field) so the eval can check they resolve to contrasting interpretations.
 - `published_analyses` — enrichment runs earlier papers reported on the set
   (tool, annotations, membership, correction, reported terms and the authors'
-  stance), with a coded `correction_status` and `flaws` in how each was run. A historical record, never scored and never used to set the axes
-  above.
+  stance), with a coded `correction_status` and `flaws` in how each was run. A
+  historical record, never scored and never used to set the axes above.
 
 ## Sources in the corpus
 
