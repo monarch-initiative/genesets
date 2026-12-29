@@ -1,0 +1,125 @@
+gene_set_id: LIT:FLY_LONG_LIVED
+gene_set_name: FLY_LONG_LIVED
+collection: LIT:GENETIC
+taxon:
+  id: NCBITaxon:7227
+  label: Drosophila melanogaster
+direction: UP
+n_genes: 141
+series: SERIES:FLY_LIFE_SPAN
+series_role: extended
+description: >-
+  Genes whose mutation FlyBase curates as LONG LIVED (FBcv:0000386), from the
+  FB2026_04 genotype_phenotype_data file, restricted to single-allele genotypes. The
+  extended pole of SERIES:FLY_LIFE_SPAN; LIT_FLY_SHORT_LIVED.yaml is the other.
+  MEMBERSHIP CAPTURE: 186 genes carry the phenotype, 183 after dropping
+  non-melanogaster and transgene symbols, of which 141 are GO Consortium fly GAF
+  symbols and form the scored membership.
+  CROSS-SPECIES VALUE. This pair is the fly counterpart of
+  LIT_WORM_EXTENDED_LIFE_SPAN.yaml / LIT_WORM_SHORTENED_LIFE_SPAN.yaml, built the same
+  way from a different MOD, and the comparison is the point: the same tautological term
+  (determination of adult lifespan, GO:0008340) dominates both species, and in both it
+  is filed nonspecific. The circularity is WORSE in fly — 79% of testable carriers
+  here against 42% in the worm extended pole — which is worth recording because the
+  two sets were built by the same procedure, so the difference is a property of the
+  databases' curation practice rather than of the method.
+  CIRCULARITY: 22 of the 28 testable members carrying GO:0008340 share a PMID between
+  the phenotype record and the GO annotation, 79%, the 100th percentile of 242
+  lineage-excluded control terms (median 8%) with a paper-count-matched null p below
+  0.001. Among the most circular terms in the batch, though not the highest:
+  spermatogenesis in LIT_FLY_MALE_STERILE.yaml reaches 81%. See that file for the
+  full method note.
+associations:
+  - term:
+      id: GO:0008286
+      label: insulin receptor signaling pathway
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    insight: mechanistic
+    curator_note: >-
+      9 of 33 annotated genes, nominal p ~3e-11, with cellular response to insulin
+      stimulus (GO:0032869, 9 of 40) alongside it. Mechanistic: "lives longer" does
+      not name a receptor pathway, and insulin/IGF signalling is the convergent answer
+      across both this set and the worm dauer set, where the same term comes up at 6
+      of 15 (LIT_WORM_DAUER_CONSTITUTIVE.yaml). Two MODs converging on the same pathway
+      is worth recording, but the convergence should not be overstated: dauer and
+      lifespan are a long-linked pair in the insulin literature rather than independent
+      phenotypes, so this is agreement between related questions, not two unrelated
+      routes to one answer. Circularity
+      is TOO THIN to quote (9 testable, 2 sharing a PMID), so independence is not
+      established; the direction is favourable but the denominator is below the floor.
+  - term:
+      id: GO:0031519
+      label: PcG protein complex
+    aspect: cellular_component
+    category: core_component
+    confidence: medium
+    specificity: ubiquitous
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    insight: mechanistic
+    curator_note: >-
+      9 of 30 annotated genes, nominal p ~1e-11, with heterochromatin formation
+      (GO:0031507, 14 of 147) alongside it. Mechanistic and the least expected result
+      in the set: Polycomb repressive complexes are developmental patterning machinery,
+      and nothing about "long lived" predicts them. Filed medium confidence rather than
+      high because the fly literature on PcG and lifespan is thinner than on insulin,
+      and because chromatin terms recur across many phenotype classes for reasons that
+      can be annotation depth rather than biology. Circularity too thin to quote (9
+      testable, 0 sharing a PMID) — favourable direction, denominator below the floor.
+  - term:
+      id: GO:0008340
+      label: determination of adult lifespan
+    aspect: biological_process
+    category: nonspecific
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    artifact_cause: screen_or_assay_artifact
+    insight: confirmatory
+    curator_note: >-
+      28 of 142 annotated genes, nominal p ~2e-28, and the restatement of the
+      selection criterion: a gene is in this set because a lifespan assay extended
+      lifespan, and this term says the gene determines lifespan. Maximally circular
+      with it — 22 of 28 testable carriers (79%) share a PMID, the 100th percentile of
+      242 control terms with a matched null p below 0.001. Filed nonspecific with
+      artifact_cause screen_or_assay_artifact, exactly as in both worm lifespan poles,
+      so no method can score it as recovered biology.
+  - term:
+      id: GO:0033500
+      label: carbohydrate homeostasis
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      11 of 57 annotated genes, nominal p ~1e-11. Downstream of the insulin result
+      rather than independent of it — the carriers overlap the insulin-pathway genes —
+      so it is filed supporting_process and confirmatory. Recorded because it is the
+      metabolic read-out that makes the insulin finding coherent rather than a
+      pathway label on its own.
+  - term:
+      id: GO:0065007
+      label: biological regulation
+    aspect: biological_process
+    category: nonspecific
+    confidence: high
+    specificity: ubiquitous
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    artifact_cause: overly_general_term
+    insight: confirmatory
+    curator_note: >-
+      98 of 4,584 annotated genes, nominal p ~4e-18, and near-root. True of most of
+      the genome and says nothing about this set. Recorded so that a method reporting
+      it is penalised; regulation of cellular process (97 of 4,116) and regulation of
+      biological process (98 of 4,336) are the same defect and are not filed
+      separately.

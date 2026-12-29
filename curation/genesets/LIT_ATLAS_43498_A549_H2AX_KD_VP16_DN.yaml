@@ -1,0 +1,91 @@
+gene_set_id: LIT:ATLAS_43498_A549_H2AX_KD_VP16_DN
+gene_set_name: ATLAS_43498_A549_H2AX_KD_VP16_DN
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+series: SERIES:ATLAS_43498_A549_H2AX_KD_VP16
+series_role: lower RNA, including interleukin and chemokine transcripts
+n_genes: 23
+description: A549 lung carcinoma cells showed 23 genes with lower RNA for H2AX knockdown versus control after
+  etoposide exposure. The study metadata identify the drug as VP-16 and specify harvest 48 hours after treatment
+  in both groups. H2AX misses the signed membership thresholds. Membership comes from E-GEOD-43498_A-AFFY-141-analytics.tsv,
+  contrast g2_g1, deposited by Lu and colleagues and reanalyzed by EMBL-EBI Expression Atlas (CC BY 4.0).
+  Atlas used limma 3.28.21 at the probe level. Rows with adjusted P < 0.05 and log2 fold change ≤ −1 were
+  mapped to unique approved HGNC symbols using Ensembl gene IDs and exact approved gene names for unmapped
+  IDs. Unresolved or ambiguous rows were discarded. Each symbol is counted once, and symbols passing both
+  signs were excluded.
+contexts:
+- term:
+    id: CL:0000066
+    label: epithelial cell
+  context_type: cell_type
+  role_note: The sample metadata identify A549 lung carcinoma cells in both groups. This ontology term records
+    the lineage represented by the model.
+- term:
+    id: PR:P16104
+    label: histone H2AX (human)
+  context_type: genetic_perturbation
+  role_note: H2AX knockdown versus control after shared etoposide treatment.
+- term:
+    id: CHEBI:4911
+    label: etoposide
+  context_type: chemical_perturbagen
+  role_note: Both the knockdown and control groups received etoposide. H2AX knockdown defines the contrast.
+associations:
+- term:
+    id: GO:0005125
+    label: cytokine activity
+  aspect: molecular_function
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: Six of the 23 lower genes encode annotated cytokines (CCL2, CCL20, CXCL1, IL1A, IL1B and IL18).
+    Their coordinated decrease supports a cytokine expression component in a heterogeneous list that also
+    includes mitochondrial transcripts COX7B and NDUFAB1 and extracellular proteins IGFBP7, FSTL1 and SERPINE2.
+    The array measured RNA abundance. Cytokine release remains unresolved.
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-43498/E-GEOD-43498_A-AFFY-141-analytics.tsv
+    reference_title: E-GEOD-43498 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The released g2_g1 rows include IL1B (probe 8054722, log2 fold change -1.5, adjusted P 0.0052388),
+      CCL20 (probe 8048864, log2 fold change -1.4, adjusted P 0.01427), CXCL1 (probe 8095697, log2 fold change
+      -1.2, adjusted P 0.0048216), IL1A (probe 8054712, log2 fold change -1.1, adjusted P 0.011978), CCL2
+      (probe 8006433, log2 fold change -1.1, adjusted P 0.011309), IL18 (probe 7951686, log2 fold change -1,
+      adjusted P 0.023951). The source displays IL18 probe 7951686 at exactly −1 log2, which meets the inclusive
+      lower cutoff.
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: Carrier membership for GO:0005125 uses human GOA propagated through the 2026-07-26 GO hierarchy.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-43498/E-GEOD-43498-configuration.xml
+    reference_title: E-GEOD-43498 assay groups
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The XML designates g1 as test (3 assay identifiers) and g2 as reference (3) for 'H2AX knockdown'
+      vs 'control'. The study design and sample metadata document the comparison (https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-43498/E-GEOD-43498.idf.txt).
+  - reference: PMID:23793869
+    reference_title: Genome-wide transcriptional analysis of apoptosis-related genes and pathways regulated
+      by H2AX in lung cancer A549 cells.
+    evidence_source: IN_VITRO
+    supports: NEUTRAL
+    explanation: The paper reports a broader expression list. These signed arms use the thresholds applied
+      to the released Atlas reanalysis.
+    snippet: H2AX knockdown in A549 cells affected expression of 3,461 genes
+published_analyses:
+- reference: PMID:23793869
+  reference_title: Genome-wide transcriptional analysis of apoptosis-related genes and pathways regulated
+    by H2AX in lung cancer A549 cells.
+  analysis_role: original
+  method: GO and pathway analysis of differentially expressed genes in the source study.
+  membership_size: 3461
+  membership_note: The authors reported 1,435 higher and 2,026 lower genes. Their pooled analysis used a broader
+    list than the two Atlas arms.
+  summary: The authors identified MAPK signaling and apoptosis among the pathways associated with H2AX knockdown
+    in A549 cells.
