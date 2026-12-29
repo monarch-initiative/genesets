@@ -112,6 +112,12 @@ class ReportedTerm:
 
 
 @dataclass
+class AnalysisFlaw:
+    type: str
+    note: str | None = None
+
+
+@dataclass
 class PublishedAnalysis:
     reference: str
     analysis_role: str
@@ -125,7 +131,7 @@ class PublishedAnalysis:
     correction: str | None = None
     correction_status: str | None = None
     significance_threshold: float | None = None
-    flaws: list[str] = field(default_factory=list)
+    flaws: list[AnalysisFlaw] = field(default_factory=list)
     n_significant: int | None = None
     significant_unit: str | None = None
     data_url: str | None = None
@@ -201,7 +207,16 @@ def _reported_term(value: dict[str, Any]) -> ReportedTerm:
 
 
 def _published_analysis(value: dict[str, Any]) -> PublishedAnalysis:
+    """Build one published analysis, with its flaws and reported terms.
+
+    >>> analysis = _published_analysis({
+    ...     "reference": "PMID:1", "analysis_role": "original",
+    ...     "flaws": [{"type": "direction_pooled", "note": "Figure 1E"}]})
+    >>> analysis.flaws
+    [AnalysisFlaw(type='direction_pooled', note='Figure 1E')]
+    """
     value = dict(value)
+    value["flaws"] = [AnalysisFlaw(**f) for f in value.get("flaws", [])]
     value["reported_terms"] = [
         _reported_term(r) for r in value.get("reported_terms", [])
     ]
