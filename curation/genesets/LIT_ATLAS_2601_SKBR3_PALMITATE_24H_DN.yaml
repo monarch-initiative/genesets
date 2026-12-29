@@ -1,0 +1,90 @@
+gene_set_id: LIT:ATLAS_2601_SKBR3_PALMITATE_24H_DN
+gene_set_name: ATLAS_2601_SKBR3_PALMITATE_24H_DN
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 18
+series: SERIES:ATLAS_2601_SKBR3_PALMITATE_24H
+series_role: lower DNA replication transcripts after palmitate
+description: 'Baumann and colleagues profiled SK-BR-3 breast carcinoma cells. Expression Atlas E-MTAB-2601
+  contrast g1_g2 compares 250 μM palmitate for 24 hours with vehicle-treated cultures. The study profiled SK-BR-3
+  and MCF-7 separately, and this contrast contains only SK-BR-3 arrays. Test group g2 and reference group g1
+  contain 3 and 3 arrays, respectively. This arm contains 18 genes with adjusted P < 0.05 and log2 fold change
+  ≤ −1. Atlas used limma 3.28.21. We applied the thresholds to the released probe statistics before symbol
+  collapse. Ensembl gene IDs map to unique approved HGNC symbols, with exact approved symbols as a fallback
+  for unmapped IDs. Ambiguous mappings and symbols crossing both signed cutoffs were excluded. Data credit:
+  Baumann and colleagues and EMBL-EBI Expression Atlas (CC BY 4.0). Signed table: https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-2601/E-MTAB-2601_A-AFFY-141-analytics.tsv'
+contexts:
+- term:
+    id: EFO:0001236
+    label: SKBR3
+  context_type: cell_line
+  role_note: SK-BR-3 breast carcinoma cells.
+- term:
+    id: CHEBI:15756
+    label: hexadecanoic acid
+  context_type: chemical_perturbagen
+  role_note: Palmitate exposure. The deposited design maps the compound to hexadecanoic acid.
+associations:
+- term:
+    id: GO:0006260
+    label: DNA replication
+  aspect: biological_process
+  category: core_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: Five of the 18 lower transcripts carry human GOA annotations to DNA replication or a descendant
+    (DTL, FAM111B, MCM10, MCM6 and ORC1). ORC1, MCM6 and MCM10 connect the decrease to origin recognition,
+    licensing and initiation. Other lower transcripts, including CDC7, CCNE2 and HELLS, fall outside this five-gene
+    GOA count. The array measures their expression and cannot establish a change in fork speed.
+  insight: confirmatory
+  evidence:
+  - reference: PMID:27464732
+    reference_title: Palmitate-induced ER stress increases trastuzumab sensitivity in HER2/neu-positive breast
+      cancer cells.
+    evidence_source: IN_VITRO
+    supports: NEUTRAL
+    explanation: The authors provide a growth-related context for the lower transcripts. The specific DNA replication
+      interpretation comes from the signed members and GOA.
+    snippet: genes that display decreased expression after palmitate treatment in HER2/neu-positive SKBR3 cells
+      significantly overlap with genes that are downregulated after growth factor deprivation
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-2601/E-MTAB-2601.idf.txt
+    reference_title: E-MTAB-2601 depositor protocol
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The IDF documents the experimental design and treatment. The configured assay groups and released
+      statistics determine the direction.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-2601/E-MTAB-2601-configuration.xml
+    reference_title: E-MTAB-2601 assay groups
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The configuration specifies test g2 and reference g1 for contrast g1_g2. Exposure, sample
+      identity and background follow the depositor metadata (https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-2601/E-MTAB-2601.idf.txt).
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-2601/E-MTAB-2601_A-AFFY-141-analytics.tsv
+    reference_title: E-MTAB-2601 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The released row for ORC1 (7916167) has log2 fold change -1.1 and adjusted P 0.0004716 for
+      g1_g2.
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: Carrier membership for GO:0006260 uses the 2026-08-05 human GAF propagated through the 2026-07-26
+      GO hierarchy.
+published_analyses:
+- reference: PMID:27464732
+  reference_title: Palmitate-induced ER stress increases trastuzumab sensitivity in HER2/neu-positive breast
+    cancer cells.
+  analysis_role: original
+  tool: GSEA
+  method: Gene set enrichment analysis of the palmitate response.
+  membership_note: The authors’ microarray analysis used their own significance filters. The curated row is
+    derived from the signed Atlas reanalysis.
+  summary: The authors report overlap with genes downregulated after growth factor deprivation.
+  snippet: genes that display decreased expression after palmitate treatment in HER2/neu-positive SKBR3 cells
+    significantly overlap with genes that are downregulated after growth factor deprivation

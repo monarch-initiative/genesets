@@ -1,0 +1,69 @@
+gene_set_id: LIT:ATLAS_45838_PFEIFFER_BCL6_KD_UP
+gene_set_name: ATLAS_45838_PFEIFFER_BCL6_KD_UP
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+series: SERIES:ATLAS_45838_PFEIFFER_BCL6_KD
+series_role: higher RNA, including PRDM1 and other transcription factors
+n_genes: 40
+description: Pfeiffer diffuse large B-cell lymphoma cells showed 40 genes with higher RNA for BCL6 knockdown
+  versus control. BCL6 itself falls by 0.9 log2 and misses the fold-change cutoff. Membership comes from E-GEOD-45838_A-AFFY-44-analytics.tsv,
+  contrast g4_g2, deposited by Alvarez, Ye and Ding and reanalyzed by EMBL-EBI Expression Atlas (CC BY 4.0).
+  Atlas used limma 3.28.21 at the probe level. Rows with adjusted P < 0.05 and log2 fold change ≥ +1 were
+  mapped to unique approved HGNC symbols using Ensembl gene IDs and exact approved gene names for unmapped
+  IDs. Unresolved or ambiguous rows were discarded. Each symbol is counted once, and symbols passing both
+  signs were excluded.
+contexts:
+- term:
+    id: CL:0000236
+    label: B cell
+  context_type: cell_type
+  role_note: The study used Pfeiffer diffuse large B-cell lymphoma cells in both assay groups.
+- term:
+    id: PR:P41182
+    label: B-cell lymphoma 6 protein (human)
+  context_type: genetic_perturbation
+  role_note: BCL6 knockdown versus control.
+associations:
+- term:
+    id: GO:0003700
+    label: DNA-binding transcription factor activity
+  aspect: molecular_function
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: The higher transcription-factor RNAs include PRDM1 alongside SOX2, HES1 and EGR1 in the Pfeiffer
+    lymphoma comparison. None of the 40 higher transcripts carries a plasma cell differentiation annotation
+    in the pinned GOA. Expression alone does not assign a new B-cell state. Pinned human GOA annotates 6
+    of 40 mapped members to this term or a descendant (EGR1, HES1, PRDM1, SOX2, ZBED2, ZNF652).
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-45838/E-GEOD-45838_A-AFFY-44-analytics.tsv
+    reference_title: E-GEOD-45838 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The released g4_g2 row for PRDM1 (probe 228964_at) has test-versus-reference log2 fold change
+      +1.2 and adjusted P 0.0001647.
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: Carrier membership for GO:0003700 uses human GOA propagated through the 2026-07-26 GO hierarchy.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-45838/E-GEOD-45838-configuration.xml
+    reference_title: E-GEOD-45838 assay groups
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The XML designates g2 as test (3 assay identifiers) and g4 as reference (3) for 'BCL6 knockdown'
+      vs 'control' in 'Pfeiffer'. The IDF records the cell and perturbation metadata (https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-45838/E-GEOD-45838.idf.txt).
+  - reference: PMID:27322546
+    reference_title: Functional characterization of somatic mutations in cancer using network-based inference
+      of protein activity.
+    evidence_source: IN_VITRO
+    supports: NEUTRAL
+    snippet: BCL6 knock down experiments were performed in OCI-Ly7 and Pfeiffer GCB-DLBCL cell lines.
+    explanation: The paper identifies the cell line and knockdown. The g4_g2 Atlas table supplies the
+      expression direction, effect sizes and membership.
