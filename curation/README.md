@@ -388,8 +388,8 @@ for insertions, and the 555 hits have a median length of 277 kb against 24 kb
 for all tested genes. The paper ran a Fisher's exact test and reports no length
 control for it. Against random sets matched for length, glutamatergic synapse
 falls from 3.6-fold to 1.2-fold enriched, and synaptic membrane is no longer
-clearly enriched (1.1-fold, p = 0.18). That supports the flaw, which would be
-written like this (the file doesn't have `flaws` yet):
+clearly enriched (1.1-fold, p = 0.18). That supports the flaw, which the file
+records like this, next to two others:
 
 ```yaml
 flaws:
