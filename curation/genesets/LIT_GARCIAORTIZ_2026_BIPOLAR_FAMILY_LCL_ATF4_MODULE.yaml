@@ -8,15 +8,23 @@ direction: UP
 n_genes: 25
 description: >-
   The darkolivegreen4 co-expression module, the module most correlated with
-  bipolar disorder (r = 0.52, p = 0.003) in lymphoblastoid cell lines from
-  eight multiplex families (16 affected, 15 unaffected relatives), from
+  bipolar disorder (Pearson r = 0.52, uncorrected p = 0.003) in
+  lymphoblastoid cell lines from eight multiplex families (16 affected, 15
+  unaffected relatives), from
   García-Ortiz et al. (Transl Psychiatry 2026, PMID:43199452,
   https://pmc.ncbi.nlm.nih.gov/articles/PMC13877912/).
   MEMBERSHIP: Supplementary Table 8, all genes assigned to darkolivegreen4:
-  29 rows, 25 with gene symbols. Table 7 also gives 29 genes; the text says
-  the module has 98 genes, which matches the count of its enriched
-  categories, not its genes.
-  DESIGN AND BACKGROUND: WGCNA on 14,938 filtered genes; modules were tested
+  29 rows, 25 with gene symbols. Table 7 also gives 29 genes, and Tables 7
+  and 8 agree on the size of all five modules they list. The text and the
+  Fig. 5 legend say 98 genes went into IPA; Table 9 has 98 enriched
+  categories for this module, which may be the source of that number, but
+  the paper does not say, so a larger module list cannot be ruled out.
+  DESIGN AND BACKGROUND: WGCNA on 14,938 filtered genes. Each of 38 module
+  eigengenes was tested against affection status with a plain Pearson
+  correlation, with no correction across modules (Bonferroni over 38 would
+  put this module near p = 0.11) and no adjustment for family, sex or age;
+  those covariates were used only in DESeq2, so related individuals were
+  treated as independent in the module test. Modules were tested
   by over-representation against MSigDB, and terms were then kept only if
   their gene sets also carried bipolar GWAS signal in MAGMA. That filter asks
   whether a category's genes carry GWAS risk, which neuronal ion channel
