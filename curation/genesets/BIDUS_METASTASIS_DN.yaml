@@ -1,0 +1,118 @@
+gene_set_id: MSIGDB:BIDUS_METASTASIS_DN
+gene_set_name: BIDUS_METASTASIS_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 154
+description: >-
+  Bidus et al. studied 41 endometrioid endometrial cancers grossly confined to the uterus. Twelve patients
+  had positive nodes. The array measured the primary tumors. These transcripts have lower expression in primary
+  tumors of node-positive patients relative to primary tumors of node-negative patients.
+associations:
+  - term:
+      id: GO:0001568
+      label: blood vessel development
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:16397028
+        reference_title: Prediction of lymph node metastasis in patients with endometrioid endometrial cancer
+          using expression microarray.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Table S1 gives lower geometric means in node-positive primary tumors for the probes mapping to these
+          genes. Vascular development is a curator inference. Source identifiers map as follows 209047_at
+          (AQP1), 209543_s_at (CD34), 201809_s_at (ENG), 209710_at (GATA2).
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.0005237787
+      p_adjust: 1.0
+      overlap: 9
+      query_size: 146
+      target_size: 306
+      overlap_genes: [AHR, AQP1, CD34, ENG, GATA2, NDNF, PTK2B, RNF213, SEMA5A]
+    curator_note: >-
+      AQP1, CD34, ENG and GATA2 identify a vascular component in the lower-expression arm. CDK1 is absent.
+      These measurements cannot distinguish vessel abundance from changes in tumor-cell expression.
+  - term:
+      id: GO:0050900
+      label: leukocyte migration
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:16397028
+        reference_title: Prediction of lymph node metastasis in patients with endometrioid endometrial cancer
+          using expression microarray.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          The released probes are on the lower side in Table S1. Their association with leukocyte migration
+          comes from GO rather than a migration assay. Source identifiers map as follows 213475_s_at (ITGAL),
+          209879_at (SELPLG), 202897_at (SIRPA).
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.01950267
+      p_adjust: 1.0
+      overlap: 5
+      query_size: 146
+      target_size: 205
+      overlap_genes: [CD34, ITGAL, PLEC, SELPLG, SIRPA]
+    curator_note: >-
+      ITGAL, SELPLG and SIRPA support a leukocyte-associated component. Lower transcript abundance does not
+      establish reduced leukocyte movement.
+published_analyses:
+  - reference: PMID:16397028
+    reference_title: Prediction of lymph node metastasis in patients with endometrioid endometrial cancer
+      using expression microarray.
+    analysis_role: original
+    method: The p<0.005 worksheet of Supplementary Table S1 gives geometric means and log2(POS/NEG) for 450
+      probes. The twofold worksheet is a smaller subset.
+    membership_note: 203 MSigDB source identifiers map to 154 released symbols. Of these, 146 are in the GOA
+      background. The separate MyGeneSet query contains 165 symbols before and 156 after background restriction.
+    data_url: https://doi.org/10.1158/1078-0432.22441104.v1
+    summary: Every source probe matches the sign of log2(POS/NEG) in Table S1 (247 UP, 203 DN). The lower-expression
+      vascular and leukocyte transcripts may reflect tissue composition. The published EASE analysis used
+      pooled discriminatory probes and reports per-direction counts.
+  - reference: PMID:16397028
+    reference_title: Prediction of lymph node metastasis in patients with endometrioid endometrial cancer
+      using expression microarray.
+    analysis_role: original
+    tool: EASE
+    method: Tested the combined set of differential probes against functional categories and tabulated up
+      and down contributions separately.
+    summary: Table S2 lists 33 up and two down genes for mitotic cell cycle, with an EASE score of 2.92e-13
+      for the combined category.
+    data_url: https://doi.org/10.1158/1078-0432.CCR-05-0835
+  - reference: PMID:32816857
+    reference_title: SUMOylation of E2F1 Regulates Expression of EZH2.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: Compared control and SAE2-depleted colorectal cancer cells.
+    summary: Figure E shows the higher Bidus arm enriched in control cells and the lower arm in SAE2-depleted
+      cells.
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8741410/
+  - reference: PMID:35223539
+    reference_title: Differential Gene Sets Profiling in Gram-Negative and Gram-Positive Sepsis.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: Compared disease-associated expression patterns from two clinical blood datasets.
+    summary: Table 3 lists the lower-expression Bidus signature among their common differential gene sets.
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8863667/
+series: SERIES:BIDUS_METASTASIS
+series_role: Lower in primary tumors of node-positive patients

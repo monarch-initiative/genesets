@@ -1,0 +1,158 @@
+gene_set_id: MSIGDB:KHETCHOUMIAN_TRIM24_TARGETS_DN
+gene_set_name: KHETCHOUMIAN_TRIM24_TARGETS_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 8
+description: >-
+  Retinoic acid-responsive genes with lower expression in hepatocellular carcinomas from five Trim24-null
+  male mice compared with normal liver from five wild-type male littermates at 20 months. MSigDB maps
+  the 8 mouse probes to 8 distinct human genes. Genotype and tumor status vary together.
+series: SERIES:KHETCHOUMIAN_TRIM24_TARGETS
+series_role: lower_in_trim24_null_liver_tumors
+contexts:
+  - term:
+      id: MONDO:0007256
+      label: hepatocellular carcinoma
+    context_type: disease
+    role_note: The expression comparison used hepatocellular carcinomas from Trim24-null mice and normal
+      liver from wild-type littermates.
+  - term:
+      id: UBERON:0002107
+      label: liver
+    context_type: anatomical_structure
+    role_note: Both groups were sampled from liver.
+associations:
+  - term:
+      id: GO:0042573
+      label: retinoic acid metabolic process
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      ALDH1A1 contributes to retinoic acid synthesis and CYP26A1 to its catabolism. Both transcripts decrease.
+      The expression comparison does not establish a net change in retinoic acid concentration.
+    evidence:
+      - reference: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE9012
+        reference_title: Expression data from spontaneous liver tumors of Trim24/TIF1a-null mice.
+        supports: NEUTRAL
+        evidence_source: MODEL_ORGANISM
+        explanation: >-
+          Ratios calculated from the deposited GSE9012 probe signals, using the mean across the five tumors
+          divided by the mean across the five controls, are ALDH1A1 (1416468_at, 0.34), CYP26A1 (1419430_at,
+          0.10). Symbols are the human mappings in the release.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 7.325981e-05
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 8
+      target_size: 32
+      overlap_genes: [ALDH1A1, CYP26A1]
+  - term:
+      id: GO:0008206
+      label: bile acid metabolic process
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      CYP7A1 encodes cholesterol 7-alpha-hydroxylase, an enzyme in bile acid synthesis. It is the only
+      released gene with this annotation. Its decrease supports a narrow hepatic metabolic interpretation.
+      Bile acid production was not assayed.
+    evidence:
+      - reference: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE9012
+        reference_title: Expression data from spontaneous liver tumors of Trim24/TIF1a-null mice.
+        supports: NEUTRAL
+        evidence_source: MODEL_ORGANISM
+        explanation: >-
+          Ratios calculated from the deposited GSE9012 probe signals, using the mean across the five tumors
+          divided by the mean across the five controls, are CYP7A1 (1422100_at, 0.30). Symbols are the
+          human mappings in the release.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.01433594
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 8
+      target_size: 35
+      overlap_genes: [CYP7A1]
+published_analyses:
+  - reference: PMID:18026104
+    reference_title: Loss of Trim24 (Tif1alpha) gene function confers oncogenic activity to retinoic acid
+      receptor alpha.
+    analysis_role: original
+    method: Expression profiling of mouse liver tumors and littermate control liver, with examination
+      of retinoic acid-responsive transcripts.
+    membership_note: MSigDB attributes this 8-gene list to Supplementary Table 2S. The deposited array
+      matrix independently supports the sign of every released probe.
+    summary: The authors linked dysregulated retinoid-responsive liver expression to Trim24 loss. A separate
+      Rara allele-dosage experiment tested the receptor contribution. The expression comparison here is
+      restricted to Trim24-null tumors versus wild-type liver.
+    data_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE9012
+  - reference: PMID:25415051
+    reference_title: RUNX1, a transcription factor mutated in breast cancer, controls the fate of ER-positive
+      mammary luminal cells.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: Comparison of Runx1-null and wild-type mouse mammary luminal cells.
+    annotation_source: MSigDB
+    summary: The wild-type worksheet reports NES -1.2674894.
+    data_url: https://cdn.elifesciences.org/articles/03881/elife-03881-fig4-data1-v2.xlsx
+    reported_terms:
+      - reported_label: KHETCHOUMIAN_TRIM24_TARGETS_DN
+        authors_stance: reported
+        p_value: 0.1858864
+        p_adjust: 0.46487746
+    membership_size: 8
+    membership_note: The source tested 8 members of its signature version.
+    correction: GSEA FDR
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 8
+    membership_note: The worksheet reports 8 tested genes for this 8-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Up, tests the higher direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: KHETCHOUMIAN_TRIM24_TARGETS_DN
+        authors_stance: reported
+        p_value: 0.84759
+        p_adjust: 1
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 8
+    membership_note: The worksheet reports 8 tested genes for this 8-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Dn, tests the lower direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: KHETCHOUMIAN_TRIM24_TARGETS_DN
+        authors_stance: reported
+        p_value: 0.15242
+        p_adjust: 0.9194

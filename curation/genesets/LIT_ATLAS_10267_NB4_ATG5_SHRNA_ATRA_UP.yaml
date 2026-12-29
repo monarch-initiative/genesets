@@ -1,0 +1,103 @@
+gene_set_id: LIT:ATLAS_10267_NB4_ATG5_SHRNA_ATRA_UP
+gene_set_name: ATLAS_10267_NB4_ATG5_SHRNA_ATRA_UP
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+series: SERIES:ATLAS_10267_NB4_ATG5_SHRNA_ATRA
+series_role: higher RNA, including autophagy-associated transcripts and two granulocyte regulators
+n_genes: 2423
+description: The signed comparison of ATG5 shRNA versus scrambled shRNA during all-trans-retinoic acid exposure
+  in NB4 acute promyelocytic leukemia cells identified 2423 genes with higher RNA abundance in the test group.
+  Both groups received retinoic acid. This comparison isolates the shRNA contrast within treated cells. ATG5
+  itself does not pass the signed cutoffs. Membership comes from E-MTAB-10267-analytics.tsv, contrast g6_g2,
+  deposited by Bolis and Guarrera and reanalyzed by EMBL-EBI Expression Atlas (CC BY 4.0). Atlas used DESeq2
+  1.22.1 at the gene level. Rows with adjusted P < 0.05 and log2 fold change ≥ +1 were mapped to unique approved
+  HGNC symbols using Ensembl gene IDs and exact approved gene names for unmapped IDs. Unresolved or ambiguous
+  rows were discarded. Each symbol is counted once, and symbols passing both signs were excluded.
+contexts:
+- term:
+    id: CL:0000836
+    label: promyelocyte
+  context_type: cell_type
+  role_note: This term records the lineage of the NB4 acute promyelocytic leukemia cells in both Atlas assay
+    groups.
+- term:
+    id: PR:Q9H1Y0
+    label: autophagy protein 5 (human)
+  context_type: genetic_perturbation
+  role_note: ATG5 shRNA versus scrambled shRNA during all-trans-retinoic acid exposure.
+- term:
+    id: CHEBI:15367
+    label: all-trans-retinoic acid
+  context_type: chemical_perturbagen
+  role_note: ATG5 shRNA versus scrambled shRNA during all-trans-retinoic acid exposure.
+associations:
+- term:
+    id: GO:0006914
+    label: autophagy
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: The perturbed gene is an autophagy factor. Higher RNAs include an initiating kinase and factors
+    associated with selective cargo clearance. Other autophagy transcripts fall in the opposite arm. Flux
+    cannot be inferred from either list. Pinned human GOA annotates 12 of 1249 mapped members to this term
+    or a descendant (ABI2, CHMP4BP1, INHBA, LGALS8, OPTN, PRKN, RAB33A, RETREG1, TP53INP1, TP53INP2, ULK2,
+    YOD1).
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-10267/E-MTAB-10267-analytics.tsv
+    reference_title: E-MTAB-10267 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The released g6_g2 rows include ULK2 (ENSG00000083290, log2 fold change +3.6, adjusted P
+      9.0729e-11), PRKN (ENSG00000185345, log2 fold change +1.6, adjusted P 3.7851e-05), RETREG1 (ENSG00000154153,
+      log2 fold change +1.5, adjusted P 1.6555e-13).
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: Carrier membership for GO:0006914 uses human GOA propagated through the 2026-07-26 GO hierarchy.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-10267/E-MTAB-10267-configuration.xml
+    reference_title: E-MTAB-10267 assay groups
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: For contrast g6_g2, the numerator is g2 (test, 3 assay identifiers) and the denominator is
+      g6 (reference, 3). The Atlas comparison is 'ATG5 shRNA' vs 'scrambled shRNA' in 'retinoic acid'. The
+      study design and sample metadata document the comparison (https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-10267/E-MTAB-10267.idf.txt).
+  - reference: PMID:35013142
+    reference_title: Role of cardiolipins, mitochondria, and autophagy in the differentiation process activated
+      by all-trans retinoic acid in acute promyelocytic leukemia.
+    evidence_source: IN_VITRO
+    supports: NEUTRAL
+    snippet: silencing of the autophagy mediator, ATG5
+    explanation: Source study for this experiment. The Atlas assay groups and signed table establish membership
+      and direction in this arm.
+- term:
+    id: GO:0030851
+    label: granulocyte differentiation
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  specificity: lineage_shared
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: Two granulocyte differentiation regulators have higher RNA under autophagy-factor knockdown.
+    They give limited coverage of the differentiation process in the retinoid-treated model. Pinned human
+    GOA annotates 2 of 1249 mapped members to this term or a descendant (CBFA2T3, GATA2).
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-10267/E-MTAB-10267-analytics.tsv
+    reference_title: E-MTAB-10267 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The released g6_g2 rows include CBFA2T3 (ENSG00000129993, log2 fold change +2, adjusted P
+      2.6035e-32), GATA2 (ENSG00000179348, log2 fold change +1.8, adjusted P 7.8128e-35).
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: Carrier membership for GO:0030851 uses human GOA propagated through the 2026-07-26 GO hierarchy.

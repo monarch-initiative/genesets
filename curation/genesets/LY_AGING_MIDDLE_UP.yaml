@@ -1,0 +1,317 @@
+gene_set_id: MSIGDB:LY_AGING_MIDDLE_UP
+gene_set_name: LY_AGING_MIDDLE_UP
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 14
+description: >-
+  Transcripts with higher expression in actively dividing dermal fibroblasts from middle-aged donors relative
+  to young donors. Ly et al. compared early-passage cultures. The released subset comes from the signed
+  middle-age column of their Tables 1 and 2. The old-age and progeria columns describe separate comparisons.
+series: SERIES:LY_AGING_MIDDLE
+series_role: higher_in_middle_aged_versus_young_donor_fibroblasts
+contexts:
+  - term:
+      id: CL:0000057
+      label: fibroblast
+    context_type: cell_type
+    role_note: Ly et al. profiled actively dividing, early-passage dermal fibroblasts from middle-aged
+      and young donors.
+associations:
+  - term:
+      id: GO:0030198
+      label: extracellular matrix organization
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      FMOD, COMP and DPT encode matrix constituents, while MMP10 and MMP12 encode matrix proteases. Their
+      higher RNA supports a matrix organization and remodeling signature in fibroblasts. The authors grouped
+      these genes by matrix function. The array did not measure matrix turnover.
+    evidence:
+      - reference: PMID:10741968
+        reference_title: Mitotic misregulation and human aging.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          The middle-age column of Table 2 reports signed fold changes for FMOD (U05291, +9.7), COMP (L32137,
+          +7.6), DPT (Z22865, +5.8), MMP10 (X07820, +13.5) and MMP12 (L23808, +23.5), relative to the
+          young reference.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 5.216775e-09
+      p_adjust: 0.0001094688
+      overlap: 6
+      query_size: 14
+      target_size: 218
+      overlap_genes: [COL15A1, COMP, DPT, FMOD, MMP10, MMP12]
+  - term:
+      id: GO:0030199
+      label: collagen fibril organization
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      FMOD, DPT and COMP support a collagen fibril organization component of the broader matrix response.
+      The fibroblast comparison measured transcript abundance. It provides no estimate of fibril number
+      or architecture.
+    evidence:
+      - reference: PMID:10741968
+        reference_title: Mitotic misregulation and human aging.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          The middle-age column of Table 2 reports signed fold changes for FMOD (U05291, +9.7), DPT (Z22865,
+          +5.8) and COMP (L32137, +7.6), relative to the young reference.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 9.479141e-06
+      p_adjust: 0.1989103
+      overlap: 3
+      query_size: 14
+      target_size: 59
+      overlap_genes: [COMP, DPT, FMOD]
+published_analyses:
+  - reference: PMID:10741968
+    reference_title: Mitotic misregulation and human aging.
+    analysis_role: original
+    method: Author-assigned functional groups for microarray expression changes in middle-aged versus
+      young donor dermal fibroblasts.
+    data_url: https://web.archive.org/web/20170401040331id_/http://www.chem.cmu.edu/groups/ly/pub/pdf/Danith-14.pdf
+    membership_size: 15
+    membership_note: The tables give 15 probe accessions for this arm. The released human symbols represent
+      14 distinct genes.
+    summary: Table 2 lists the higher matrix transcripts, including fibromodulin and matrix metalloproteinases.
+    reported_terms:
+      - reported_label: Extracellular Matrix (ECM)/Cytoskeleton
+        authors_stance: reported
+      - reported_label: Fatty Acids Synthesis
+        authors_stance: reported
+      - reported_label: Growth Factors
+        authors_stance: reported
+  - reference: PMID:25415051
+    reference_title: RUNX1, a transcription factor mutated in breast cancer, controls the fate of ER-positive
+      mammary luminal cells.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: Runx1-null versus wild-type mammary luminal cells, tested against C2 CGP v3.1.
+    summary: Figure 4 source data 1 places the set on the Runx1-null side (NES 1.14017). It missed the
+      FDR cutoff.
+    data_url: https://cdn.elifesciences.org/articles/03881/elife-03881-fig4-data1-v2.xlsx
+    reported_terms:
+      - reported_label: LY_AGING_MIDDLE_UP
+        authors_stance: reported
+        p_value: 0.30969268
+        p_adjust: 0.6854151
+        significant: false
+    membership_size: 13
+    membership_note: The worksheet reports 13 tested genes.
+    correction: GSEA FDR
+    significance_threshold: 0.25
+  - reference: PMID:23365551
+    reference_title: Significance Analysis of Prognostic Signatures
+    analysis_role: reanalysis
+    tool: Significance Analysis of Prognostic Signatures (SAPS)
+    method: Composite prognostic signature test in the pooled breast cancer cohort.
+    summary: The worksheet gives a SAPS score of 0.095 and the direction label Poor. The enrichment component
+      has nominal P 0.42.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC3554539.1/pcbi.1002875.s004.xls
+    reported_terms:
+      - reported_label: LY_AGING_MIDDLE_UP
+        authors_stance: reported
+        p_adjust: 0.99
+        significant: false
+    membership_size: 13
+    membership_note: The Global worksheet reports 13 tested members.
+    correction: Benjamini-Hochberg on permutation-based SAPS P values. The study additionally required
+      an absolute SAPS score greater than 1.3.
+    significance_threshold: 0.05
+  - reference: PMID:23365551
+    reference_title: Significance Analysis of Prognostic Signatures
+    analysis_role: reanalysis
+    tool: Significance Analysis of Prognostic Signatures (SAPS)
+    method: Composite prognostic signature test in the ER+/HER2− high-proliferation breast cancer cohort.
+    summary: The worksheet gives a SAPS score of -0.49 and the direction label Good. The enrichment component
+      has nominal P 0.078.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC3554539.1/pcbi.1002875.s004.xls
+    reported_terms:
+      - reported_label: LY_AGING_MIDDLE_UP
+        authors_stance: reported
+        p_adjust: 0.33
+        significant: false
+    membership_size: 13
+    membership_note: The ER_H worksheet reports 13 tested members.
+    correction: Benjamini-Hochberg on permutation-based SAPS P values. The study additionally required
+      an absolute SAPS score greater than 1.3.
+    significance_threshold: 0.05
+  - reference: PMID:23365551
+    reference_title: Significance Analysis of Prognostic Signatures
+    analysis_role: reanalysis
+    tool: Significance Analysis of Prognostic Signatures (SAPS)
+    method: Composite prognostic signature test in the ER+/HER2− low-proliferation breast cancer cohort.
+    summary: The worksheet gives a SAPS score of -0.029 and the direction label Good. The enrichment component
+      has nominal P 0.94.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC3554539.1/pcbi.1002875.s004.xls
+    reported_terms:
+      - reported_label: LY_AGING_MIDDLE_UP
+        authors_stance: reported
+        p_adjust: 0.96
+        significant: false
+    membership_size: 13
+    membership_note: The ER_L worksheet reports 13 tested members.
+    correction: Benjamini-Hochberg on permutation-based SAPS P values. The study additionally required
+      an absolute SAPS score greater than 1.3.
+    significance_threshold: 0.05
+  - reference: PMID:23365551
+    reference_title: Significance Analysis of Prognostic Signatures
+    analysis_role: reanalysis
+    tool: Significance Analysis of Prognostic Signatures (SAPS)
+    method: Composite prognostic signature test in the HER2-positive breast cancer cohort.
+    summary: The worksheet gives a SAPS score of 0.57 and the direction label Poor. The enrichment component
+      has nominal P 0.0038.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC3554539.1/pcbi.1002875.s004.xls
+    reported_terms:
+      - reported_label: LY_AGING_MIDDLE_UP
+        authors_stance: reported
+        p_adjust: 0.46
+        significant: false
+    membership_size: 13
+    membership_note: The H2 worksheet reports 13 tested members.
+    correction: Benjamini-Hochberg on permutation-based SAPS P values. The study additionally required
+      an absolute SAPS score greater than 1.3.
+    significance_threshold: 0.05
+  - reference: PMID:23365551
+    reference_title: Significance Analysis of Prognostic Signatures
+    analysis_role: reanalysis
+    tool: Significance Analysis of Prognostic Signatures (SAPS)
+    method: Composite prognostic signature test in the triple-negative breast cancer cohort.
+    summary: The worksheet gives a SAPS score of 0.66 and the direction label Poor. The enrichment component
+      has nominal P 0.023.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC3554539.1/pcbi.1002875.s004.xls
+    reported_terms:
+      - reported_label: LY_AGING_MIDDLE_UP
+        authors_stance: reported
+        p_adjust: 0.36
+        significant: false
+    membership_size: 13
+    membership_note: The TN worksheet reports 13 tested members.
+    correction: Benjamini-Hochberg on permutation-based SAPS P values. The study additionally required
+      an absolute SAPS score greater than 1.3.
+    significance_threshold: 0.05
+  - reference: PMID:23365551
+    reference_title: Significance Analysis of Prognostic Signatures
+    analysis_role: reanalysis
+    tool: Significance Analysis of Prognostic Signatures (SAPS)
+    method: Composite prognostic signature test in the pooled ovarian cancer cohort.
+    summary: The worksheet gives a SAPS score of 0.97 and the direction label Poor. The enrichment component
+      has nominal P 0.11.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC3554539.1/pcbi.1002875.s005.xls
+    reported_terms:
+      - reported_label: LY_AGING_MIDDLE_UP
+        authors_stance: reported
+        p_adjust: 0.082
+        significant: false
+    membership_size: 13
+    membership_note: The Global worksheet reports 13 tested members.
+    correction: Benjamini-Hochberg on permutation-based SAPS P values. The study additionally required
+      an absolute SAPS score greater than 1.3.
+    significance_threshold: 0.05
+  - reference: PMID:23365551
+    reference_title: Significance Analysis of Prognostic Signatures
+    analysis_role: reanalysis
+    tool: Significance Analysis of Prognostic Signatures (SAPS)
+    method: Composite prognostic signature test in the angiogenic ovarian cancer cohort.
+    summary: The worksheet gives a SAPS score of 0.12 and the direction label Poor. The enrichment component
+      has nominal P 0.76.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC3554539.1/pcbi.1002875.s005.xls
+    reported_terms:
+      - reported_label: LY_AGING_MIDDLE_UP
+        authors_stance: reported
+        p_adjust: 0.81
+        significant: false
+    membership_size: 13
+    membership_note: The Angio worksheet reports 13 tested members.
+    correction: Benjamini-Hochberg on permutation-based SAPS P values. The study additionally required
+      an absolute SAPS score greater than 1.3.
+    significance_threshold: 0.05
+  - reference: PMID:23365551
+    reference_title: Significance Analysis of Prognostic Signatures
+    analysis_role: reanalysis
+    tool: Significance Analysis of Prognostic Signatures (SAPS)
+    method: Composite prognostic signature test in the non-angiogenic ovarian cancer cohort.
+    summary: The worksheet gives a SAPS score of -0.34 and the direction label Good. The enrichment component
+      has nominal P 0.34.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC3554539.1/pcbi.1002875.s005.xls
+    reported_terms:
+      - reported_label: LY_AGING_MIDDLE_UP
+        authors_stance: reported
+        p_adjust: 0.59
+        significant: false
+    membership_size: 13
+    membership_note: The Non-angio worksheet reports 13 tested members.
+    correction: Benjamini-Hochberg on permutation-based SAPS P values. The study additionally required
+      an absolute SAPS score greater than 1.3.
+    significance_threshold: 0.05
+  - reference: PMID:36741321
+    reference_title: Construction and validation of an aging-related gene signature predicting the prognosis
+      of pancreatic cancer
+    analysis_role: reanalysis
+    tool: GSEA
+    method: Pancreatic cancer versus normal tissue, ranking expression measurements by log fold change.
+    summary: Figure 1C reports positive enrichment on the tumor side. The displayed nominal P is 0.0001.
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9889561/#F1
+    reported_terms:
+      - reported_label: LY_AGING_MIDDLE_UP
+        authors_stance: reported
+        p_value: 0.0001
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 14
+    membership_note: The worksheet reports 14 tested genes for this 14-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Up, tests the higher direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: LY_AGING_MIDDLE_UP
+        authors_stance: reported
+        p_value: 0.14235
+        p_adjust: 0.40035
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 14
+    membership_note: The worksheet reports 14 tested genes for this 14-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Dn, tests the lower direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: LY_AGING_MIDDLE_UP
+        authors_stance: reported
+        p_value: 0.85766
+        p_adjust: 1

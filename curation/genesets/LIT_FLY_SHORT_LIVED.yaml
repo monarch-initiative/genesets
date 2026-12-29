@@ -1,0 +1,144 @@
+gene_set_id: LIT:FLY_SHORT_LIVED
+gene_set_name: FLY_SHORT_LIVED
+collection: LIT:GENETIC
+taxon:
+  id: NCBITaxon:7227
+  label: Drosophila melanogaster
+direction: DN
+n_genes: 413
+series: SERIES:FLY_LIFE_SPAN
+series_role: shortened
+description: >-
+  Genes whose mutation FlyBase curates as SHORT LIVED (FBcv:0000385), from the
+  FB2026_04 genotype_phenotype_data file, restricted to single-allele genotypes. The
+  shortened pole of SERIES:FLY_LIFE_SPAN; LIT_FLY_LONG_LIVED.yaml is the other.
+  MEMBERSHIP CAPTURE: 475 genes carry the phenotype, 464 after dropping
+  non-melanogaster and transgene symbols, of which 413 are GO Consortium fly GAF
+  symbols and form the scored membership. The two poles overlap: a gene can be
+  recorded long-lived for one allele and short-lived for another, and the capture
+  does not resolve that, which is noted rather than corrected because allele-level
+  direction is not something the phenotype file states consistently.
+  WHAT THE POLES DO AND DO NOT RESOLVE TO. The series exists so the eval can check
+  that contrasting poles give contrasting interpretations, and here they only
+  partly do. Both poles return determination of adult lifespan as their strongest
+  term and both are filed nonspecific for it. The asymmetry is in what sits beneath:
+  the extended pole reaches insulin signalling and PcG complexes, while this pole
+  reaches stress response — response to oxidative stress at 45 of 123, nominal
+  p ~5e-37. That is the expected biology (losing a stress-defence gene shortens life)
+  and it is also, measurably, an echo of the phenotype curation rather than a
+  discovery; see the term note.
+  CIRCULARITY: 48 of the 63 testable members carrying GO:0008340 share a PMID between
+  the two records, 76%, the 100th percentile of 669 lineage-excluded control terms
+  (median 17%) with a paper-count-matched null p below 0.001. See
+  LIT_FLY_MALE_STERILE.yaml for the full method note.
+associations:
+  - term:
+      id: GO:0006979
+      label: response to oxidative stress
+    aspect: biological_process
+    category: nonspecific
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    artifact_cause: screen_or_assay_artifact
+    insight: confirmatory
+    curator_note: >-
+      45 of 123 annotated genes, nominal p ~5e-37, and the characteristic term of this
+      pole. MEASURED and the measurement matters: 24 of its 43 testable carriers share
+      a PMID with their phenotype record, 56%, the 98th percentile of 667
+      lineage-excluded control terms (median 17%) with a paper-count-matched null p
+      below 0.001. So the overlap exceeds what the carriers' paper counts explain. Fly
+      oxidative-stress genetics and fly lifespan genetics are largely the same
+      literature — a paraquat-sensitivity paper routinely reports lifespan as well —
+      and this term reads that back. Filed nonspecific with artifact_cause
+      screen_or_assay_artifact rather than supporting_process for that reason. Worth
+      contrasting with the worm shortened pole, where the equivalent term (response to
+      stress, GO:0006950) sits at 25% and is also elevated: same direction, half the
+      magnitude.
+  - term:
+      id: GO:0008340
+      label: determination of adult lifespan
+    aspect: biological_process
+    category: nonspecific
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    artifact_cause: screen_or_assay_artifact
+    insight: confirmatory
+    curator_note: >-
+      63 of 142 annotated genes — nearly half the term — nominal p ~4e-58, the
+      strongest term in the set and the least informative. Restates the selection
+      criterion and is maximally circular with it: 48 of 63 testable carriers (76%)
+      share a PMID, the 100th percentile of 669 control terms, matched null p below
+      0.001. Filed nonspecific with artifact_cause screen_or_assay_artifact, as in
+      the extended pole and both worm poles.
+  - term:
+      id: GO:0006950
+      label: response to stress
+    aspect: biological_process
+    category: nonspecific
+    confidence: high
+    specificity: ubiquitous
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    artifact_cause: overly_general_term
+    insight: confirmatory
+    curator_note: >-
+      144 of 1,300 annotated genes, nominal p ~1e-46. The generic parent of the
+      oxidative-stress result and too broad to say anything on its own; filed
+      overly_general_term rather than screen_or_assay_artifact because generality is
+      the dominant defect at this level, with the more specific child above carrying
+      the measured echo.
+  - term:
+      id: GO:0030154
+      label: cell differentiation
+    aspect: biological_process
+    category: nonspecific
+    confidence: high
+    specificity: ubiquitous
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    artifact_cause: overly_general_term
+    insight: confirmatory
+    curator_note: >-
+      135 of 1,622 annotated genes, nominal p ~1e-29. A 413-gene set of
+      broadly-expressed genes will reach most large developmental terms; this one says
+      nothing about shortened lifespan. Recorded so a method reporting it is penalised.
+  - term:
+      id: GO:0008286
+      label: insulin receptor signaling pathway
+    aspect: biological_process
+    category: nonspecific
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      CURATOR-ADDED and deliberately NOT recovered, recorded so the two poles cannot
+      both score on it. Insulin signalling is the extended pole's mechanistic result
+      (9 of 33 annotated genes, nominal p ~3e-11); it is not significant here, and the
+      measurement says why. This pole carries 6 of its 413 members on the term — Glyp,
+      Ilp1, InR, Thor, chico and foxo — against 9 of 141 in the extended pole, so the
+      density is about four times lower.
+      THE REASON IT CANNOT DISCRIMINATE THE POLES, which is the substantive point and
+      differs from the worm analogue: FOUR OF THOSE SIX GENES (Ilp1, InR, chico, foxo)
+      ARE ALSO IN THE EXTENDED POLE. They are the canonical insulin loci, and FlyBase
+      records different alleles of them as lengthening and as shortening life. So this
+      is not a case of the biology being absent or wrong — the pathway genes are
+      present and correctly annotated — it is a case of a gene-level set being unable
+      to carry direction. Filed nonspecific, with NO artifact_cause: none of the
+      available causes names "the same gene sits in both poles", and asserting
+      wrong_biology would be false here. Contrast LIT_WORM_SHORTENED_LIFE_SPAN.yaml,
+      where the equivalent contrast term (translation, 6 of 518 against 66 of 622) is
+      filed false_association/wrong_biology because there the two poles carry
+      DIFFERENT genes and the difference really is biological. Either way, a method
+      returning insulin signalling for both poles of a lifespan axis has recovered the
+      shared annotation of lifespan genes rather than direction-specific biology.
+      On recovery_status: it is annotation_supported in the sense that the carriers
+      ARE annotated to the term in this pole's membership — that is how the 6 were
+      counted — and NOT in the sense that enrichment recovers it, which it does not.
+      No enum value distinguishes those two readings, so this note states which is
+      meant rather than leaving the field to imply the stronger one.

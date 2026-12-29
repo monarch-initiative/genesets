@@ -1,0 +1,106 @@
+gene_set_id: MSIGDB:BRACHAT_RESPONSE_TO_CAMPTOTHECIN_DN
+gene_set_name: BRACHAT_RESPONSE_TO_CAMPTOTHECIN_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 42
+description: >-
+  Brachat et al. exposed mouse FL5.12 pro-B cells to several cytotoxic drugs and profiled transcript abundance
+  by cDNA array. This signature contains the human ortholog mappings released by MSigDB. The camptothecin
+  arms combine shared and drug-specific responses from Tables 1 and 2. Lower expression refers to the drug-treated
+  cells.
+associations:
+  - term:
+      id: GO:0097193
+      label: intrinsic apoptotic signaling pathway
+    aspect: biological_process
+    category: core_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:12447701
+        reference_title: A microarray-based, integrated approach to identify novel regulators of cancer drug
+          response and apoptosis.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          Table 2 lists the BAD clone at a 6.9-fold decrease and BAK at a 5.4-fold decrease after camptothecin.
+          Table 1 includes the accession now mapped to BCL2 among the shared decreases. Source mappings include
+          W98547 (BAD), AA220617 (BAK1), AA197519 (BCL2).
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.004086621
+      p_adjust: 1.0
+      overlap: 3
+      query_size: 42
+      target_size: 149
+      overlap_genes: [BAD, BAK1, BCL2]
+    curator_note: >-
+      BAD, BAK1 and BCL2 connect this lower arm to intrinsic apoptosis. BAD and BAK1 promote death, while
+      BCL2 is antiapoptotic. Their common RNA direction cannot indicate whether the mitochondrial death pathway
+      is activated or inhibited.
+  - term:
+      id: GO:0006096
+      label: glycolytic process
+    aspect: biological_process
+    category: supporting_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:12447701
+        reference_title: A microarray-based, integrated approach to identify novel regulators of cancer drug
+          response and apoptosis.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          Table 1 marks the aldolase A, beta enolase, glyceraldehyde-3-phosphate dehydrogenase and glucose
+          phosphate isomerase accessions as lower in the camptothecin column. Source mappings include AA518639
+          (ALDOA), W11965 (ENO3), AA122891 (GAPDH), AA276216 (GPI).
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 1.534973e-08
+      p_adjust: 0.0003220987
+      overlap: 5
+      query_size: 42
+      target_size: 37
+      overlap_genes: [ALDOA, ENO1, ENO3, GAPDH, GPI]
+    curator_note: >-
+      ALDOA, ENO3, GAPDH and GPI encode enzymes catalyzing different glycolytic steps. Their lower RNA abundance
+      supports a coordinated glycolytic signature. HK2 is absent. The array did not measure glycolytic flux.
+contexts:
+  - term:
+      id: CL:0000826
+      label: pro-B cell
+    context_type: cell_type
+    role_note: Mouse FL5.12 pro-B cells supplied the source RNA.
+  - term:
+      id: CHEBI:27656
+      label: camptothecin
+    context_type: chemical_perturbagen
+    role_note: Drug applied in the original expression comparison.
+published_analyses:
+  - reference: PMID:12447701
+    reference_title: A microarray-based, integrated approach to identify novel regulators of cancer drug response
+      and apoptosis.
+    analysis_role: original
+    method: The authors listed shared responses across treatments in Table 1 and signed drug-specific changes
+      in Table 2. The MSigDB arm contains a selection of mouse GenBank accessions mapped to human symbols.
+    membership_note: 50 mouse source accessions map to 42 distinct human genes in the v2026.2.Hs release.
+      Of these, 42 are in the human GOA background. MyGeneSet serves this identifier as mouse. The human evaluation
+      uses the Broad human release membership.
+    data_url: https://www.nature.com/articles/1206016/tables/1
+    summary: The lower arm includes shared glycolytic enzyme transcripts and drug-specific decreases in the
+      BAD and BAK1 accessions.
+series: SERIES:BRACHAT_RESPONSE_TO_CAMPTOTHECIN
+series_role: Lower RNA abundance after camptothecin

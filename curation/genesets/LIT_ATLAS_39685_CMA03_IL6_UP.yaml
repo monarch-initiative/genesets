@@ -1,0 +1,69 @@
+gene_set_id: LIT:ATLAS_39685_CMA03_IL6_UP
+gene_set_name: ATLAS_39685_CMA03_IL6_UP
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+series: SERIES:ATLAS_39685_CMA03_IL6
+series_role: higher RNA, including cytokine-signaling transcripts
+n_genes: 25
+description: CMA03 myeloma cells showed 25 genes with higher RNA for IL-6 present versus absent in CMA03.
+  The comparison is within the parental CMA03 myeloma line. Pinned human GOA covers 19 of the 25 higher genes.
+  The six unmapped members comprise three pseudogenes (RNA5SP22, RNA5SP455, RNU5A-8P) and three small nuclear
+  RNAs (RNU4ATAC, RNU5D-1, RNU5F-1). Membership comes from E-GEOD-39685_A-AFFY-141-analytics.tsv, contrast
+  g2_g3, deposited by Neri and colleagues and reanalyzed by EMBL-EBI Expression Atlas (CC BY 4.0). Atlas used
+  limma 3.28.21 at the probe level. Rows with adjusted P < 0.05 and log2 fold change ≥ +1 were mapped to unique
+  approved HGNC symbols using Ensembl gene IDs and exact approved gene names for unmapped IDs. Unresolved
+  or ambiguous rows were discarded. Each symbol is counted once, and symbols passing both signs were excluded.
+contexts:
+- term:
+    id: CL:0000786
+    label: plasma cell
+  context_type: cell_type
+  role_note: The study used CMA03 myeloma cells in both assay groups.
+- term:
+    id: PR:P05231
+    label: interleukin-6 (human)
+  context_type: experimental_condition
+  role_note: IL-6 present versus absent in CMA03.
+associations:
+- term:
+    id: GO:0007259
+    label: cell surface receptor signaling pathway via JAK-STAT
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: The cytokine-treated cells have higher RNA for STAT3 and a negative feedback component, SOCS3.
+    Three annotated carriers provide a limited transcriptional readout. The assay did not measure STAT phosphorylation.
+    Pinned human GOA annotates 3 of 19 mapped members to this term or a descendant (IL13RA1, SOCS3, STAT3).
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-39685/E-GEOD-39685_A-AFFY-141-analytics.tsv
+    reference_title: E-GEOD-39685 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The released g2_g3 rows include SOCS3 (probe 8018864, log2 fold change +2.1, adjusted P 0.0011638),
+      STAT3 (probe 8015607, log2 fold change +1, adjusted P 0.0019723).
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: Carrier membership for GO:0007259 uses human GOA propagated through the 2026-07-26 GO hierarchy.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-39685/E-GEOD-39685-configuration.xml
+    reference_title: E-GEOD-39685 assay groups
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The XML designates g3 as test (3 assay identifiers) and g2 as reference (3) for 'presence
+      of IL-6' vs 'absence of IL-6' in 'CMA03'. The IDF records the cell and perturbation metadata (https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-39685/E-GEOD-39685.idf.txt).
+  - reference: PMID:24327544
+    reference_title: Molecular events underlying interleukin-6 independence in a subclone of the CMA-03 multiple
+      myeloma cell line.
+    evidence_source: IN_VITRO
+    supports: NEUTRAL
+    snippet: an IL-6-independent variant of the multiple myeloma cell line CMA-03
+    explanation: The deposited E-GEOD-39685 IDF lists this paper, which describes an IL-6-independent derivative
+      of parental CMA-03. The Atlas configuration defines g2_g3 within the parental line, with IL-6 present
+      in g3 and absent in g2.
