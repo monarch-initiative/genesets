@@ -1,0 +1,156 @@
+gene_set_id: MSIGDB:UNTERMAN_PROGRESSIVE_VS_STABLE_IPF_CD8T_DN
+gene_set_name: UNTERMAN_PROGRESSIVE_VS_STABLE_IPF_CD8T_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 17
+description: >-
+  Unterman et al. compared peripheral blood CD8 T-cell expression between 12 patients with progressive idiopathic
+  pulmonary fibrosis (IPF) and 13 with stable IPF. All 17 source rows have lower expression in progressive disease
+  and Bonferroni-adjusted P below 0.05 in the authors’ preprint Table E3. Figure 4A and published Table E5 define
+  the same contrast. All 17 source genes occur in both the release and MyGeneSet.
+series: SERIES:UNTERMAN_PROGRESSIVE_VS_STABLE_IPF_CD8T
+series_role: lower_in_progressive_IPF
+contexts:
+  - term:
+      id: MONDO:0800504
+      label: idiopathic pulmonary fibrosis
+    context_type: disease
+    role_note: Both groups had IPF. Stable disease was the reference for the signed contrast.
+  - term:
+      id: CL:0000625
+      label: CD8-positive, alpha-beta T cell
+    context_type: cell_type
+    role_note: The authors calculated differential expression within the CD8 T-cell population.
+  - term:
+      id: UBERON:0000178
+      label: blood
+    context_type: anatomical_structure
+    role_note: The assayed cells came from peripheral blood mononuclear cells.
+associations:
+  - term:
+      id: GO:0044194
+      label: cytolytic granule
+    aspect: cellular_component
+    category: core_component
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:38717443
+        reference_title: Single-Cell Profiling Reveals Immune Aberrations in Progressive Idiopathic Pulmonary Fibrosis.
+        supports: SUPPORT
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          The results accompanying Figure 4 describe higher GNLY expression in CD8 T cells from patients with stable
+          IPF and identify granulysin as a cytotoxic-granule protein.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.0147899
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 17
+      target_size: 17
+      overlap_genes: [GNLY]
+    curator_note: >-
+      GNLY encodes granulysin and is the sole annotated cytolytic-granule member. Both GNLY and FGFBP2 transcripts
+      were higher in the stable group. The experiment measured neither granule release nor target-cell killing.
+  - term:
+      id: GO:0071356
+      label: cellular response to tumor necrosis factor
+    aspect: biological_process
+    category: core_process
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:38717443
+        reference_title: Single-Cell Profiling Reveals Immune Aberrations in Progressive Idiopathic Pulmonary Fibrosis.
+        supports: SUPPORT
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          The authors report a stronger TNF pathway signature in CD8 T cells from patients with stable IPF. Figure
+          E6B gives the pathway comparison.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.005667021
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 17
+      target_size: 130
+      overlap_genes: [NFKBIA, ZFP36]
+    curator_note: >-
+      NFKBIA and ZFP36 are annotated to the cellular response to tumor necrosis factor. Their lower RNA levels in
+      progressive IPF place this cytokine-response component on the stable-high side of the contrast. They do not
+      measure circulating cytokine concentrations.
+  - term:
+      id: GO:0043124
+      label: negative regulation of canonical NF-kappaB signal transduction
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.00252673
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 17
+      target_size: 86
+      overlap_genes: [NFKBIA, TNFAIP3]
+    curator_note: >-
+      NFKBIA and TNFAIP3 encode inhibitors of canonical NF-kappaB signaling. Their higher expression in stable disease
+      is compatible with feedback regulation. The direction of the transcripts does not establish the direction
+      of net pathway activity.
+  - term:
+      id: GO:0042105
+      label: alpha-beta T cell receptor complex
+    aspect: cellular_component
+    category: supporting_process
+    confidence: high
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_gap
+    insight: confirmatory
+    curator_note: >-
+      TRBV2, TRBV28 and TRBV4-2 encode T cell receptor beta variable segments and all three were lower in progressive
+      disease. None of the 17 query genes reaches the alpha-beta T cell receptor complex term in the pinned human
+      GOA.
+published_analyses:
+  - reference: PMID:38717443
+    reference_title: Single-Cell Profiling Reveals Immune Aberrations in Progressive Idiopathic Pulmonary Fibrosis.
+    analysis_role: original
+    tool: Enrichr
+    method: >-
+      Figure E6B reports pathway enrichment of CD8 T-cell differential expression in stable versus progressive IPF.
+    membership_note: >-
+      This panel depicts the stable-high side of the comparison. The differential-expression table contains 17 stable-high
+      CD8 genes. The figure does not enumerate the exact Enrichr input.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC10168511.1/media-6.pdf
+    summary: >-
+      The authors highlight TNF and IL-1 signaling in the stable group. The figure shows pathway labels without
+      term-specific P values.
+    reported_terms:
+      - reported_label: Tumor necrosis factor (TNF) pathway
+        term:
+          id: GO:0033209
+          label: tumor necrosis factor-mediated signaling pathway
+        authors_stance: highlighted
+      - reported_label: Interleukin-1 signaling pathway
+        term:
+          id: GO:0070498
+          label: interleukin-1-mediated signaling pathway
+        authors_stance: highlighted

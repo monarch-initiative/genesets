@@ -1,0 +1,159 @@
+gene_set_id: MSIGDB:HERNANDEZ_MITOTIC_ARREST_BY_DOCETAXEL_1_UP
+gene_set_name: HERNANDEZ_MITOTIC_ARREST_BY_DOCETAXEL_1_UP
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 40
+description: >-
+  The MCF7 100 nM worksheet in Hernández-Vargas et al. contains 42 accessions with
+  positive fold changes after docetaxel treatment. GSE5149 profiled treated cells at
+  8, 24 and 48 hours on duplicate arrays normalized to untreated cells. The authors
+  report mitotic arrest followed by apoptosis at 100 nM. The worksheet provides a
+  single signed value per accession. MSigDB maps this arm to 35 distinct symbols.
+  MyGeneSet additionally supplies AGXT, BTF3P11, CHGA, CXXC1, DUSP12. The benchmark
+  uses 40 members, including 37 in the human GOA background. Fisher statistics use
+  single-query Bonferroni correction across 20,984 terms.
+contexts:
+  - term:
+      id: CHEBI:755540
+      label: docetaxel
+    context_type: chemical_perturbagen
+    role_note: GSE5149 reports docetaxel exposure at 100 nM in MCF7 cells. Hydration state is unspecified.
+associations:
+  - term:
+      id: GO:0097327
+      label: response to antineoplastic agent
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_gap
+    insight: confirmatory
+    evidence:
+      - reference: PMID:17099726
+        reference_title: 'Molecular profiling of docetaxel cytotoxicity in breast cancer cells: uncoupling of aberrant mitosis
+          and apoptosis.'
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          GSE5149 identifies docetaxel and the untreated controls. The signed MCF7 100 nM
+          worksheet defines the positive arm of this contrast.
+    curator_note: >-
+      NEK2 and DAPK1 have positive fold changes. TUBB is absent from this induced arm. The
+      controlled drug exposure defines the response. No member carries this term in the
+      propagated human GOA annotations.
+  - term:
+      id: GO:1901990
+      label: regulation of mitotic cell cycle phase transition
+    aspect: biological_process
+    category: core_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:17099726
+        reference_title: 'Molecular profiling of docetaxel cytotoxicity in breast cancer cells: uncoupling of aberrant mitosis
+          and apoptosis.'
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          The MCF7 100 nM worksheet reports positive fold changes for RGC32 (now RGCC) and
+          DUSP1.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.1220682
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 37
+      target_size: 317
+      overlap_genes: [DUSP1, RGCC]
+    curator_note: >-
+      RGCC and DUSP1 carry annotations to mitotic phase-transition regulation. Both
+      transcripts increase during treatment. The cell-cycle assays establish arrest at
+      this dose, while the expression data identify two regulators whose activity was not
+      assayed.
+  - term:
+      id: GO:0006915
+      label: apoptotic process
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:17099726
+        reference_title: 'Molecular profiling of docetaxel cytotoxicity in breast cancer cells: uncoupling of aberrant mitosis
+          and apoptosis.'
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          The MCF7 worksheet reports positive fold changes for DAPK1 and EMP3. The study
+          measured cell death separately.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.2786921
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 37
+      target_size: 545
+      overlap_genes: [DAPK1, EMP3]
+    curator_note: >-
+      DAPK1 and EMP3 are the two apoptotic-process carriers. Their induction accompanies
+      the death phenotype. Transcript abundance does not distinguish initiation from
+      execution of apoptosis.
+  - term:
+      id: GO:0031012
+      label: extracellular matrix
+    aspect: cellular_component
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 8.680827e-05
+      p_adjust: 1.0
+      overlap: 7
+      query_size: 37
+      target_size: 570
+      overlap_genes: [ABI3BP, AGT, GPC3, SPP1, TIMP3, TNFRSF11B, WNT5A]
+    curator_note: >-
+      SPP1, TIMP3 and ABI3BP encode extracellular matrix proteins with independent induced
+      probes. They identify a matrix component of the transcriptional response. The array
+      gives no measurement of matrix deposition.
+  - term:
+      id: GO:0008217
+      label: regulation of blood pressure
+    aspect: biological_process
+    category: false_association
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    artifact_cause: wrong_biology
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 4.628284e-07
+      p_adjust: 0.009711991
+      overlap: 6
+      query_size: 37
+      target_size: 156
+      overlap_genes: [AGT, CHGA, EDNRB, SGK1, TACR1, VEGFC]
+    curator_note: >-
+      AGT and EDNRB contribute vascular annotations to this overlap. The experiment
+      profiled an epithelial cell line in culture and measured no blood pressure. The
+      six-gene annotation overlap has little bearing on the arrest phenotype.

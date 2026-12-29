@@ -1,0 +1,127 @@
+gene_set_id: MSIGDB:AMBROSINI_FLAVOPIRIDOL_TREATMENT_TP53
+gene_set_name: AMBROSINI_FLAVOPIRIDOL_TREATMENT_TP53
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 105
+description: >-
+  MSigDB maps Supplementary Table 1S, PSN_FL versus PSN_ND, to transcripts downregulated by flavopiridol in
+  the p53-dependent comparison. The source studied sequential SN-38 and flavopiridol exposure in p53-isogenic
+  HCT116 colorectal carcinoma cells. This list describes the added flavopiridol effect in that experimental
+  context.
+contexts:
+  - term:
+      id: CL:0011108
+      label: colon epithelial cell
+    context_type: cell_type
+    role_note: The study compared p53 wild-type and p53-null HCT116 human colon carcinoma cells.
+  - term:
+      id: CHEBI:47344
+      label: alvocidib
+    context_type: chemical_perturbagen
+    role_note: Flavopiridol (alvocidib) followed the topoisomerase I inhibitor SN-38.
+  - term:
+      id: CHEBI:8988
+      label: SN-38
+    context_type: chemical_perturbagen
+    role_note: The cells first received the topoisomerase I inhibitor SN-38.
+associations:
+  - term:
+      id: GO:0000724
+      label: double-strand break repair via homologous recombination
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: mechanistic
+    curator_note: >-
+      RAD51 was directly tested as the repair factor suppressed after sequential treatment. DMC1 also carries
+      the annotation, but the functional rescue concerned RAD51. The adjusted P is 1. The independent expression
+      and rescue experiments supply the high-confidence evidence.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.1355121
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 104
+      target_size: 120
+      overlap_genes: [DMC1, RAD51]
+    evidence:
+      - reference: PMID:18381438
+        reference_title: The cyclin-dependent kinase inhibitor flavopiridol potentiates the effects of topoisomerase
+          I poisons by suppressing Rad51 expression in a p53-dependent manner.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        snippet: overexpression of Rad51 rescued p53+/+ cells from SN-->F-induced apoptosis
+        explanation: >-
+          The functional rescue supports the role of RAD51 in the p53-dependent response to sequential treatment.
+  - term:
+      id: GO:0006915
+      label: apoptotic process
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      EI24 and PIDD1 connect the lower transcript set to cell death regulation. The stronger apoptosis after
+      combined treatment in p53-intact cells was measured separately. That independent phenotype supports this
+      context at an adjusted P of 1 without implying all listed genes act in the same direction.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.07269135
+      p_adjust: 1.0
+      overlap: 6
+      query_size: 104
+      target_size: 545
+      overlap_genes: [ATP2A3, EI24, GPER1, NR3C1, PIDD1, SLIT2]
+    evidence:
+      - reference: PMID:18381438
+        reference_title: The cyclin-dependent kinase inhibitor flavopiridol potentiates the effects of topoisomerase
+          I poisons by suppressing Rad51 expression in a p53-dependent manner.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        snippet: the induction of apoptosis was 5-fold greater in the p53+/+ cells compared with the p53-/-
+          cells
+        explanation: >-
+          This is the independently measured phenotype of the sequential treatment comparison.
+  - term:
+      id: GO:0051726
+      label: regulation of cell cycle
+    aspect: biological_process
+    category: supporting_process
+    confidence: low
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      CCND3, CDK2 and CDKN2D contribute cell-cycle regulators to the drug-responsive subset. They have different
+      regulatory roles and their adjusted P is 1. Expression does not assign a particular arrest phase.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.2904356
+      p_adjust: 1.0
+      overlap: 7
+      query_size: 104
+      target_size: 1002
+      overlap_genes: [CCND3, CDK2, CDK2AP2, CDKN2D, GPER1, LRP6, RAD51]
+published_analyses:
+  - reference: PMID:36562110
+    reference_title: Conditional gene regulation models demonstrate a pro-proliferative role for growth hormone
+      receptor in prostate cancer.
+    analysis_role: reanalysis
+    method: Enrichment of MSigDB C2 sets in the dorsolateral prostate expression comparison after Ghr deletion.
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9974633/
+    reported_terms:
+      - reported_label: AMBROSINI_FLAVOPIRIDOL_TREATMENT_TP53
+        authors_stance: reported
+        note: Table 1 reports a log2 fold change of 1.6697 for the signature and a corrected P of 6.761 × 10^-6.
+        p_adjust: 6.761e-06

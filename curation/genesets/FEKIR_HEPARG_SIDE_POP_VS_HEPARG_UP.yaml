@@ -1,0 +1,221 @@
+gene_set_id: MSIGDB:FEKIR_HEPARG_SIDE_POP_VS_HEPARG_UP
+gene_set_name: FEKIR_HEPARG_SIDE_POP_VS_HEPARG_UP
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 90
+description: >-
+  Fekir et al. compared the dye-efflux side population sorted from HepaRG progenitors with adherent day-ten
+  differentiating HepaRG cells in GSE75752. This arm contains transcripts with higher expression in the side
+  population. Supplementary Table 3 lists 100 signed rows and MSigDB assigns 92 source identifiers to 90 released
+  members. The benchmark query includes 3 additional symbols.
+associations:
+  - term:
+      id: GO:0043697
+      label: cell dedifferentiation
+    aspect: biological_process
+    category: core_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_gap
+    insight: confirmatory
+    evidence:
+      - reference: PMID:30837223
+        reference_title: Retrodifferentiation of Human Tumor Hepatocytes to Stem Cells Leads to Metabolic
+          Reprogramming and Chemoresistance.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          Figure 2A groups the side population with progenitors and stem cells. Figure 1D shows that the sorted
+          cells can subsequently generate hepatocyte-like and biliary-like cells. These observations establish
+          the sorted cell state. The experiment did not follow a transition into that state.
+    curator_note: >-
+      NES, CDH2 and TGFB2 occur in the higher side-population list. NES marks a progenitor-like state. None
+      of the released or query members carries the cell dedifferentiation annotation.
+  - term:
+      id: GO:0046618
+      label: xenobiotic export from cell
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:30837223
+        reference_title: Retrodifferentiation of Human Tumor Hepatocytes to Stem Cells Leads to Metabolic
+          Reprogramming and Chemoresistance.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          Figure 1C identifies Hoechst-excluding side-population cells. Table S3 reports 3.62-fold higher
+          ABCC2 RNA in the sorted cells than in day-ten controls.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.06705837
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 84
+      target_size: 16
+      overlap_genes: [ABCC2]
+    curator_note: >-
+      ABCC2 is the only annotated carrier of xenobiotic export. ABCG2 is absent from this arm. Dye efflux
+      defined the sorted population, but the experiment did not assign Hoechst transport specifically to ABCC2.
+  - term:
+      id: GO:0005925
+      label: focal adhesion
+    aspect: cellular_component
+    category: core_component
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:30837223
+        reference_title: Retrodifferentiation of Human Tumor Hepatocytes to Stem Cells Leads to Metabolic
+          Reprogramming and Chemoresistance.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          Table S3 lists ITGA5 at 4.65, ITGB1 at 3.07 and FLNA at 7.43. The component assignment comes from
+          member annotations.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 1.779148e-10
+      p_adjust: 3.733365e-06
+      overlap: 15
+      query_size: 84
+      target_size: 403
+      overlap_genes: [AKAP12, CDH2, CFL1, FAT1, FLNA, FLNB, HSPG2, ITGA3, ITGA5, ITGB1, MYH9, PACSIN2, PDLIM7,
+        SLC6A4, TNC]
+    curator_note: >-
+      ITGA3, ITGA5, ITGB1, FLNA and HSPG2 carry focal adhesion. They identify matrix attachment machinery
+      in the higher arm. The array measured their expression rather than the abundance of assembled adhesions.
+  - term:
+      id: GO:0006096
+      label: glycolytic process
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:30837223
+        reference_title: Retrodifferentiation of Human Tumor Hepatocytes to Stem Cells Leads to Metabolic
+          Reprogramming and Chemoresistance.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          Table S3 records a 6.62-fold increase for PFKP. Figure 3C discusses the glycolytic program. Figure
+          3F measured lactate, pyruvate consumption and ATP only in spheres.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.1483706
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 84
+      target_size: 37
+      overlap_genes: [PFKP]
+    curator_note: >-
+      PFKP is the sole glycolysis carrier. PDK4 is absent from this thresholded higher list. The glycolytic
+      interpretation is grounded in PFKP expression without assigning a flux measurement to the sorted cells.
+published_analyses:
+  - reference: PMID:30837223
+    reference_title: Retrodifferentiation of Human Tumor Hepatocytes to Stem Cells Leads to Metabolic Reprogramming
+      and Chemoresistance.
+    analysis_role: original
+    method: Compare expression in the dye-efflux side population sorted from HepaRG progenitors with day-ten
+      differentiating HepaRG by t-test, filtering at an absolute fold difference above three.
+    correction: Bonferroni family-wise error correction
+    significance_threshold: 0.05
+    membership_size: 100
+    membership_note: Table S3 has 100 higher rows. Of 90 released names, 79 match the signed symbols directly
+      and 10 match through HGNC identifiers or aliases. One released name remains unassigned to an individual
+      table row.
+    data_url: https://doi.org/10.1158/0008-5472.22423950.v1
+    summary: The authors used different thresholds for spheres and sorted cells. MSigDB supplies each signed
+      arm separately.
+  - reference: PMID:30837223
+    reference_title: Retrodifferentiation of Human Tumor Hepatocytes to Stem Cells Leads to Metabolic Reprogramming
+      and Chemoresistance.
+    analysis_role: original
+    tool: Ingenuity Pathway Analysis
+    method: Analyze networks and upstream regulators in the combined higher and lower expression profile.
+    membership_note: Figure 3A analyzes the comparison across both directions. The analysis did not test the
+      released arm separately.
+    data_url: https://doi.org/10.1158/0008-5472.CAN-18-2110
+    summary: The authors report ERK and PI3K/AKT networks and identify TGF-beta and TNF-alpha as upstream
+      regulators.
+  - reference: PMID:30837223
+    reference_title: Retrodifferentiation of Human Tumor Hepatocytes to Stem Cells Leads to Metabolic Reprogramming
+      and Chemoresistance.
+    analysis_role: original
+    tool: GSEA
+    method: Compare expression profiles against the MSigDB C2 collection with 1,000 permutations.
+    annotation_source: MSigDB C2
+    membership_note: Figure 2B uses the expression contrast with day-ten cells as input. The published results
+      describe the profile across both directions.
+    data_url: https://doi.org/10.1158/0008-5472.CAN-18-2110
+    summary: Positive enrichment in the three Figure 2B panels for this contrast. All three show P < 0.001.
+    reported_terms:
+      - reported_label: HOEBEKE_LYMPHOID_STEM_CELL_UP
+        authors_stance: highlighted
+        significant: true
+        note: Normalized enrichment score 1.69.
+      - reported_label: PECE_MAMMARY_STEM_CELL_UP
+        authors_stance: highlighted
+        significant: true
+        note: Normalized enrichment score 1.62.
+      - reported_label: WOO_LIVER_CANCER_RECURRENCE_UP
+        authors_stance: highlighted
+        significant: true
+        note: Normalized enrichment score 1.51.
+  - reference: PMID:30837223
+    reference_title: Retrodifferentiation of Human Tumor Hepatocytes to Stem Cells Leads to Metabolic Reprogramming
+      and Chemoresistance.
+    analysis_role: original
+    tool: GSEA
+    method: Analyze the wider shared sphere and side-population profile against MSigDB C2.
+    annotation_source: MSigDB C2
+    membership_size: 788
+    membership_note: Figure 3B uses 788 common genes selected at P < 0.05 and fold difference > 2. This is
+      a different input from each signed Table S3 arm.
+    data_url: https://doi.org/10.1158/0008-5472.22423959.v1
+    summary: Table S6 lists shared signatures with NES > 1.3 and P < 0.005.
+    reported_terms:
+      - reported_label: LIM_MAMMARY_STEM_CELL_UP
+        authors_stance: reported
+      - reported_label: PECE_MAMMARY_STEM_CELL_UP
+        authors_stance: reported
+      - reported_label: LIAO_METASTASIS
+        authors_stance: reported
+  - reference: PMID:30837223
+    reference_title: Retrodifferentiation of Human Tumor Hepatocytes to Stem Cells Leads to Metabolic Reprogramming
+      and Chemoresistance.
+    analysis_role: original
+    tool: GSEA
+    method: Compare the full expression profile with liver cancer subclass signatures.
+    membership_note: Figure 2D analyzes the ranked contrast with day-ten cells, spanning both directions.
+    data_url: https://doi.org/10.1158/0008-5472.CAN-18-2110
+    summary: The stem subclass score was 2.07 and the periportal subclass score was −2.82. The authors report
+      P < 0.001 for both.
+    reported_terms:
+      - reported_label: DESERT_LIVER_CANCER_SUBCLASS_STEM
+        authors_stance: highlighted
+        significant: true
+      - reported_label: DESERT_LIVER_CANCER_SUBCLASS_PP
+        authors_stance: highlighted
+        significant: true
+series: SERIES:FEKIR_HEPARG_SIDE_POP_VS_HEPARG
+series_role: up

@@ -1,0 +1,129 @@
+gene_set_id: MSIGDB:BANG_VERTEPORFIN_ENDOMETRIAL_CANCER_CELLS_DN
+gene_set_name: BANG_VERTEPORFIN_ENDOMETRIAL_CANCER_CELLS_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 21
+description: >-
+  Top 20 transcripts with lower abundance after three hours of 10 nM verteporfin in the combined HEC-1-A and
+  HEC-1-B endometrial cancer cell analysis. Table 2 ranks changes against untreated controls. All 20 study
+  identifiers map to released genes. MyGeneSet adds MMP24, giving 21 query symbols, of which 17 enter the
+  GOA background.
+contexts:
+  - term:
+      id: CHEBI:32293
+      label: verteporfin
+    context_type: chemical_perturbagen
+    role_note: Verteporfin treatment in the RNA sequencing experiment.
+associations:
+  - term:
+      id: GO:0009410
+      label: response to xenobiotic stimulus
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_gap
+    insight: confirmatory
+    evidence:
+      - reference: PMID:30846786
+        reference_title: Differential gene expression induced by Verteporfin in endometrial cancer cells.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          Table 2 gives negative log fold changes for these transcripts in the combined analysis of verteporfin-treated
+          versus control cells.
+    curator_note: >-
+      HSPA6 and DNLZ decreased after drug exposure. The treatment comparison directly establishes a xenobiotic
+      response, although none of the released or benchmark-query genes carries this exact annotation in the
+      pinned GOA. YAP1 is absent.
+  - term:
+      id: GO:0006457
+      label: protein folding
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:30846786
+        reference_title: Differential gene expression induced by Verteporfin in endometrial cancer cells.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          Table 2 gives log2 fold changes of about -1.84 for HSPA6 and -1.80 for DNLZ.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.01581517
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 17
+      target_size: 222
+      overlap_genes: [DNLZ, HSPA6]
+    curator_note: >-
+      HSPA6 and DNLZ encode a chaperone and a mitochondrial cochaperone, respectively. Their lower RNA levels
+      identify a small protein-folding component. Folding efficiency was not measured.
+  - term:
+      id: GO:0030574
+      label: collagen catabolic process
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: low
+    specificity: broadly_expressed
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    evidence:
+      - reference: PMID:30846786
+        reference_title: Differential gene expression induced by Verteporfin in endometrial cancer cells.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          Table 2 reports reduced MMP25 transcript abundance. The table contains only one metalloproteinase.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.0003983407
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 17
+      target_size: 34
+      overlap_genes: [MMP24, MMP25]
+    curator_note: >-
+      MMP25 is the sole released collagen-catabolism carrier. MMP24 occurs only in the benchmark query, yielding
+      the two-gene overlap below. Collagen breakdown was not measured.
+  - term:
+      id: GO:0021686
+      label: cerebellar granular layer maturation
+    aspect: biological_process
+    category: false_association
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    artifact_cause: wrong_biology
+    evidence:
+      - reference: PMID:30846786
+        reference_title: Differential gene expression induced by Verteporfin in endometrial cancer cells.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          Table 2 reports lower CEND1 expression and identifies the two cell lines used in the comparison.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.000875747
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 17
+      target_size: 1
+      overlap_genes: [CEND1]
+    curator_note: >-
+      CEND1 carries the developmental annotation. The RNA came from endometrial cancer cultures with no cerebellar
+      tissue or maturation assay.

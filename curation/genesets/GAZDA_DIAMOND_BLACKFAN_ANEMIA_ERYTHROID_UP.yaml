@@ -1,0 +1,177 @@
+gene_set_id: MSIGDB:GAZDA_DIAMOND_BLACKFAN_ANEMIA_ERYTHROID_UP
+gene_set_name: GAZDA_DIAMOND_BLACKFAN_ANEMIA_ERYTHROID_UP
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 26
+description: >-
+  Gazda et al. compared sorted erythroid bone marrow progenitors from three RPS19-mutated patients with
+  Diamond-Blackfan anemia in remission and six controls. This arm comprises 26 current symbols assigned
+  to the patient-higher side of Supplemental Table 1. All 28 source probes had the reported direction
+  in the deposited group means. The paper used additional normalization and selection steps.
+series: SERIES:GAZDA_DIAMOND_BLACKFAN_ANEMIA_ERYTHROID
+series_role: DBA_erythroid_higher
+contexts:
+  - term:
+      id: MONDO:0015253
+      label: Diamond-Blackfan anemia
+    context_type: disease
+    role_note: Table 1 and the participant description in Gazda et al. identify three adults with RPS19
+      mutations who were in remission and had received no anemia treatment for at least ten years.
+  - term:
+      id: CL:0000038
+      label: erythroid progenitor cell
+    context_type: cell_type
+    role_note: The authors isolated the erythroid fraction by sorting CD34-positive, CD71-high, CD45RA-negative
+      cells.
+  - term:
+      id: UBERON:0002371
+      label: bone marrow
+    context_type: anatomical_structure
+    role_note: Patient and control progenitors were sorted from bone marrow.
+associations:
+  - term:
+      id: GO:0097191
+      label: extrinsic apoptotic signaling pathway
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      FAS and TNFRSF10B encode death receptors. Both were higher in patient erythroid progenitors on the
+      array, and the investigators confirmed the direction by qRT-PCR. Receptor abundance alone does not
+      measure cell death. Curator-calculated patient and control means from the deposited GSE41599 erythroid
+      arrays were FAS (204780_s_at, 756.2 versus 318.6), TNFRSF10B (209295_at, 1566.3 versus 356.6).
+    evidence:
+      - reference: PMID:16741228
+        reference_title: Defective ribosomal protein gene expression alters transcription, translation,
+          apoptosis, and oncogenic pathways in Diamond-Blackfan anemia.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          In their qRT-PCR validation, Gazda et al. separately report higher TNFRSF10B and FAS (TNFRSF6)
+          transcripts in patient erythroid samples (Supplemental Tables 4 and 5). This experiment measured
+          receptor transcripts.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.004745409
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 26
+      target_size: 77
+      overlap_genes: [FAS, TNFRSF10B]
+  - term:
+      id: GO:0000398
+      label: mRNA splicing, via spliceosome
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      HNRNPR and SNRNP70 add a pre-mRNA processing component to the smaller patient-higher arm. No splice
+      junctions were assayed.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.05065571
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 26
+      target_size: 271
+      overlap_genes: [HNRNPR, SNRNP70]
+  - term:
+      id: GO:0006281
+      label: DNA repair
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: low
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      DDB2 is the sole DNA repair carrier in this arm. Its higher expression is compatible with a damage
+      response, but the study did not measure repair.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.4485064
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 26
+      target_size: 439
+      overlap_genes: [DDB2]
+published_analyses:
+  - reference: PMID:16741228
+    reference_title: Defective ribosomal protein gene expression alters transcription, translation, apoptosis,
+      and oncogenic pathways in Diamond-Blackfan anemia.
+    analysis_role: original
+    tool: GeneSpring 6.0
+    annotation_source: Gene Ontology
+    membership_note: The Results paragraph accompanying Supplemental Figure 2 and Supplemental Table 2
+      summarizes expression changes across the three sorted populations. The paper gives no separate term
+      statistics for the erythroid higher arm.
+    summary: The authors reported no major overrepresented GO categories across the changed genes in the
+      three progenitor populations. They did not publish term-level statistics.
+    method: The Gene Ontology section of the Methods identifies the software and annotation source.
+    data_url: https://doi.org/10.1634/stemcells.2005-0554
+  - reference: PMID:16741228
+    reference_title: Defective ribosomal protein gene expression alters transcription, translation, apoptosis,
+      and oncogenic pathways in Diamond-Blackfan anemia.
+    analysis_role: original
+    tool: MetaCore (GeneGo)
+    membership_note: The Results paragraph accompanying Supplemental Figure 2 and Supplemental Table 2
+      summarizes expression changes across the three sorted populations. The paper gives no separate term
+      statistics for the erythroid higher arm.
+    summary: The authors highlight ribosomal proteins, transcriptional control and apoptosis among transcripts
+      with large expression changes. They did not supply direction-specific pathway statistics.
+    method: The Pathway Analysis section of the Methods identifies the pathway tool.
+    data_url: https://doi.org/10.1634/stemcells.2005-0554
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 26
+    membership_note: The worksheet reports 26 tested genes for this 26-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Up, tests the higher direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: GAZDA_DIAMOND_BLACKFAN_ANEMIA_ERYTHROID_UP
+        authors_stance: reported
+        p_value: 0.7837
+        p_adjust: 0.9786
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 26
+    membership_note: The worksheet reports 26 tested genes for this 26-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Dn, tests the lower direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: GAZDA_DIAMOND_BLACKFAN_ANEMIA_ERYTHROID_UP
+        authors_stance: reported
+        p_value: 0.21631
+        p_adjust: 1

@@ -1,0 +1,103 @@
+gene_set_id: MSIGDB:CHEN_HOXA5_TARGETS_6HR_UP
+gene_set_name: CHEN_HOXA5_TARGETS_6HR_UP
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 13
+description: >-
+  Transcripts classified as increased 6 hours after HOXA5 induction in human Hs578T breast cancer cells compared
+  with uninduced cells. In GSE2241, 3 of 13 probes had the named direction in both experiments using deposited
+  intensities. Scaling each array by its median gave 13 of 13. 13 source probes map to 10 released symbols.
+  The benchmark query contains 13 symbols.
+associations:
+  - term:
+      id: GO:0006357
+      label: regulation of transcription by RNA polymerase II
+    aspect: biological_process
+    category: core_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:15757903
+        reference_title: Identification of transcriptional targets of HOXA5.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          The authors compared RNA after induction with RNA from uninduced cells. The EGR1 probe at six hours
+          had 1.46 and 2.11 times its matched baseline signal. The direct promoter experiments in the paper
+          concern a different target.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.0005519412
+      p_adjust: 1.0
+      overlap: 7
+      query_size: 13
+      target_size: 2547
+      overlap_genes: [EGR1, IER2, KLF10, SNAI2, ZNF121, ZNF20, ZNF35]
+    curator_note: >-
+      Inducing a homeobox transcription factor changed expression of downstream transcriptional regulators.
+      EGR1 increased in both batches. KLF10 and SNAI2 had discordant unscaled ratios but increased in both
+      after median scaling. HOXA5 is absent from this arm. ZNF121 occurs only in the benchmark query.
+  - term:
+      id: GO:0008083
+      label: growth factor activity
+    aspect: molecular_function
+    category: supporting_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: membership_gap
+    insight: mechanistic
+    evidence:
+      - reference: PMID:15757903
+        reference_title: Identification of transcriptional targets of HOXA5.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          The authors confirmed direct binding at the pleiotrophin promoter and activation of the promoter
+          by the induced transcription factor. The growth factor encoded by this target connects the expression
+          response to a specific effector.
+        snippet: HOXA5 can specifically activate the pleiotrophin promoter
+    curator_note: >-
+      PTN is absent from the release and query, although the authors identified pleiotrophin among the early
+      induced genes and validated its promoter. CXCL8 is present, but neither it nor any other query member
+      carries this molecular-function annotation in the pinned human annotation set.
+  - term:
+      id: GO:0042981
+      label: regulation of apoptotic process
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:15757903
+        reference_title: Identification of transcriptional targets of HOXA5.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          GSE2241 provides paired early measurements for these transcripts. The apoptosis interpretation rests
+          on their annotated functions. The target-validation experiments do not establish a death phenotype
+          for the six-hour signature.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.04847747
+      p_adjust: 1.0
+      overlap: 3
+      query_size: 13
+      target_size: 1267
+      overlap_genes: [EGR1, GADD45B, SNAI2]
+    curator_note: >-
+      EGR1, GADD45B and SNAI2 encode regulators of apoptosis in the released arm. One GADD45B probe rose in
+      both deposited batches. The other two rose in both only after median scaling. The arrays measured transcripts
+      rather than cell death.

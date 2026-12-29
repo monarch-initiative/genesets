@@ -1,0 +1,165 @@
+gene_set_id: MSIGDB:NAKAMURA_ALVEOLAR_EPITHELIUM
+gene_set_name: NAKAMURA_ALVEOLAR_EPITHELIUM
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 5
+description: >-
+  Five probe sets were strongly expressed in all three microdissected type II alveolar epithelial samples and called
+  absent in the three bronchiolar and three bronchial samples. This is the Alv-only block of Nakamura Table 3. UP
+  refers to the normal alveolar compartment relative to the two airway compartments. All five probe sets map to
+  distinct released genes. The separate alveolar-plus-bronchiolar block contains the surfactant transcripts.
+contexts:
+  - term:
+      id: UBERON:0002048
+      label: lung
+    context_type: anatomical_structure
+    role_note: The discovery arrays profiled microdissected epithelium from three compartments of noncancerous human
+      lung.
+  - term:
+      id: CL:0002063
+      label: pulmonary alveolar type 2 cell
+    context_type: cell_type
+    role_note: The Alv columns in Table 3 profile microdissected human type II alveolar epithelial cells.
+associations:
+  - term:
+      id: GO:0097208
+      label: alveolar lamellar body
+    aspect: cellular_component
+    category: core_component
+    confidence: high
+    specificity: cell_type_specific
+    seed_source: curator_added
+    recovery_status: membership_gap
+    insight: confirmatory
+    evidence:
+      - reference: PMID:16491115
+        reference_title: Identification of tumor markers and differentiation markers for molecular diagnosis of
+          lung adenocarcinoma.
+        supports: SUPPORT
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Table 3 places SFTPB and SFTPC in the adjacent group with high signal in both alveolar and bronchiolar
+          samples.
+      - reference: PMID:12972403
+        reference_title: Surfactant protein B in type II pneumocytes and intra-alveolar surfactant forms of human
+          lungs.
+        supports: SUPPORT
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Human type II pneumocyte microscopy localized mature surfactant protein B to lamellar bodies.
+    curator_note: >-
+      The alveolar lamellar body is a defining organelle of the type II cells sampled here. The alveolar-only selection
+      excludes its surfactant markers SFTPB and SFTPC despite high alveolar signals in the same experiment. Neither
+      occurs among the five released genes, and none of those genes is annotated to this structure. This gap documents
+      the coverage of the marker list.
+  - term:
+      id: GO:0070160
+      label: tight junction
+    aspect: cellular_component
+    category: marker_driven_plausible
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:16491115
+        reference_title: Identification of tumor markers and differentiation markers for molecular diagnosis of
+          lung adenocarcinoma.
+        supports: SUPPORT
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Table 3 gives all nine discovery calls for CLDN5. Table 4 includes the independent noncancerous lung and
+          blood measurements.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.03554738
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 5
+      target_size: 140
+      overlap_genes: [CLDN5]
+    curator_note: >-
+      CLDN5 is the only tight junction constituent in this panel. Its 204482_at probe had strong alveolar signal
+      and absent calls in both airway compartments. The Table 4 blood mean was also high. These measurements do
+      not establish exclusive type II cell expression or altered barrier permeability.
+  - term:
+      id: GO:0006957
+      label: complement activation, alternative pathway
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:16491115
+        reference_title: Identification of tumor markers and differentiation markers for molecular diagnosis of
+          lung adenocarcinoma.
+        supports: SUPPORT
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Table 3 lists 205382_s_at (DF) among the five alveolar-restricted probes.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.002573339
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 5
+      target_size: 10
+      overlap_genes: [CFD]
+    curator_note: >-
+      The probe printed as DF (adipsin) maps to CFD, complement factor D. It is the sole released gene annotated
+      to alternative-pathway activation. The authors selected this transcript by its compartmental RNA signal and
+      did not assay complement activation.
+  - term:
+      id: GO:0001765
+      label: membrane raft assembly
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:16491115
+        reference_title: Identification of tumor markers and differentiation markers for molecular diagnosis of
+          lung adenocarcinoma.
+        supports: SUPPORT
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          The RAFTLIN probe had measurable signal in all three alveolar samples and absent calls in the six airway
+          samples in Table 3.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.00308737
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 5
+      target_size: 12
+      overlap_genes: [RFTN1]
+    curator_note: >-
+      The RAFTLIN discovery probe maps to RFTN1 in this probe-based release. RFTN1 alone supports a raft-associated
+      membrane marker. The authors did not measure membrane raft assembly.
+published_analyses:
+  - reference: PMID:42730163
+    reference_title: A Mitochondrial-Related Gene Signature for Diagnosis and Immune Microenvironment Modulation
+      in Lung Cancer and Venous Thromboembolism.
+    analysis_role: reanalysis
+    tool: GSVA
+    method: Differential pathway scores in lung cancer versus control samples from GSE30219.
+    annotation_source: MSigDB c2.all.v2023.2.Hs.symbols.gmt
+    membership_note: Table 2 names the signature but gives neither a tested member list nor its size. Exact equivalence
+      to the five genes in this release cannot be established.
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13568737/#T2
+    summary: Table 2 reports a lower score for the named alveolar signature in the tumor comparison (log fold change
+      -0.77422, P = 4.970954288e-7, adjusted P = 4.522005209e-6).

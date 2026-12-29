@@ -1,0 +1,97 @@
+gene_set_id: LIT:ATLAS_7029_HEK293T_TCFLEFKO_CHIR_DN
+gene_set_name: ATLAS_7029_HEK293T_TCFLEFKO_CHIR_DN
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 19
+description: 'Transcripts with lower RNA abundance in human HEK293T cells carrying loss-of-function alleles of all
+  four TCF/LEF genes for 10 µM CHIR 99021 versus no treatment within the knockout background. The Atlas design contains
+  three assays per group. Mark Robinson deposited the study. EMBL-EBI Expression Atlas reanalyzed the RNA-seq data
+  (E-MTAB-7029, g4_g1, DESeq2 version: 1.10.1, CC BY 4.0). Curator-defined membership uses the released gene-level
+  adjusted P < 0.05 and log2 fold change ≤ −1. Ensembl identifiers map to unique approved HGNC symbols. An exact approved
+  gene name supplies the symbol only for an unmapped identifier. Ambiguous or opposite-sign symbols are excluded and
+  each symbol counts once. Source table: https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-7029/E-MTAB-7029-analytics.tsv#g4_g1'
+series: SERIES:ATLAS_7029_HEK293T_TCFLEFKO_CHIR
+series_role: lower in CHIR 99021-treated knockout cells, including FRAT1 and differentiation-associated transcripts
+contexts:
+- context_type: cell_line
+  term:
+    id: EFO:0001082
+    label: 293T
+  role_note: The sample annotations identify the cell line used in both assay groups.
+- context_type: chemical_perturbagen
+  term:
+    id: CHEBI:91091
+    label: CHIR 99021
+  role_note: The compound is the treatment in the test group.
+associations:
+- term:
+    id: GO:0060070
+    label: canonical Wnt signaling pathway
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: medium
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: FRAT1 is the only annotated member among the 19 transcripts. GOA supports the annotation directly.
+    Its released log2 fold change is −1.3. FRAT1 is a pathway-associated member of the lower arm even in the quadruple
+    knockout. This single transcript does not establish the direction of pathway activity.
+  insight: confirmatory
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-7029/E-MTAB-7029-configuration.xml
+    reference_title: E-MTAB-7029 Expression Atlas design XML
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    snippet: '''CHIR 99021; 10 micromolar'' vs ''none'' in ''Tcf/Lef knockout of all four isoforms'''
+    explanation: The Atlas design assigns treated and untreated cells from the same quadruple-knockout background.
+      This comparison measures a drug response in the absence of functional TCF/LEF factors. It cannot establish that
+      an individual gene is a direct TCF/LEF-independent target.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-7029/E-MTAB-7029.idf.txt
+    reference_title: E-MTAB-7029 Expression Atlas investigator record
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    snippet: HEK 293T cell clones simultaneously carrying loss-of-function alleles of all four TCF/LEF genes
+    explanation: The investigator identifies the quadruple-knockout background. The design identifies the treated
+      and untreated assay groups.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-7029/E-MTAB-7029-analysis-methods.tsv
+    reference_title: E-MTAB-7029 Expression Atlas analysis methods
+    supports: NEUTRAL
+    evidence_source: COMPUTATIONAL
+    snippet: 'DESeq2 version: 1.10.1'
+    explanation: Atlas identifies the differential-expression software used for the released gene-level statistics.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-7029/E-MTAB-7029-analytics.tsv
+    reference_title: E-MTAB-7029 signed differential expression
+    supports: NEUTRAL
+    evidence_source: COMPUTATIONAL
+    explanation: The released g4_g1 columns give the signed expression values for this association, including FRAT1
+      (−1.3). GOA supplies the term annotations.
+- term:
+    id: GO:0030154
+    label: cell differentiation
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: 3 of 19 members carry this human GOA annotation (1 directly and 2 through more specific terms). The
+    annotated members are IGFBP5, DLX2, PTCH1. Released log2 fold changes include IGFBP5 (−1.4), DLX2 (−1.0). Growth-factor,
+    homeobox and Hedgehog-associated transcripts fall together. The RNA measurements do not establish differentiation
+    of these cells.
+  insight: confirmatory
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-7029/E-MTAB-7029-configuration.xml
+    reference_title: E-MTAB-7029 Expression Atlas design XML
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    snippet: '''CHIR 99021; 10 micromolar'' vs ''none'' in ''Tcf/Lef knockout of all four isoforms'''
+    explanation: The Atlas design assigns treated and untreated cells from the same quadruple-knockout background.
+      This comparison measures a drug response in the absence of functional TCF/LEF factors. It cannot establish that
+      an individual gene is a direct TCF/LEF-independent target.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-7029/E-MTAB-7029-analytics.tsv
+    reference_title: E-MTAB-7029 signed differential expression
+    supports: NEUTRAL
+    evidence_source: COMPUTATIONAL
+    explanation: The released g4_g1 columns give the signed expression values for this association, including IGFBP5
+      (−1.4), DLX2 (−1.0). GOA supplies the term annotations.

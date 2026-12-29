@@ -1,0 +1,195 @@
+gene_set_id: MSIGDB:CHOW_RASSF1_TARGETS_UP
+gene_set_name: CHOW_RASSF1_TARGETS_UP
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 27
+description: >-
+  Transcripts classed as increased in human nasopharyngeal carcinoma C666-1 cells stably expressing the A
+  isoform of the RASSF1 tumor suppressor, relative to control cells. The 27 positive probe rows in Table 1
+  exactly match the MSigDB input identifiers. None has the same literal gene symbol in the published and current
+  mappings. MSigDB maps 26 probes to 26 distinct symbols. The MyGeneSet benchmark query adds FOXE1.
+associations:
+  - term:
+      id: GO:0032924
+      label: activin receptor signaling pathway
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: membership_gap
+    insight: mechanistic
+    evidence:
+      - reference: PMID:16116475
+        reference_title: Identification of RASSF1A modulated genes in nasopharyngeal carcinoma.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          The authors confirmed activin beta E induction in transfectants and implicated it in repression
+          of the downstream regulator. This supports an activin-mediated response in the source experiment.
+        snippet: repression of Id2 was mediated by the overexpression of activin betaE
+    curator_note: >-
+      INHBE is absent from the released signature. The paper places activin beta E upstream of repression
+      of a transcriptional regulator. Its Table 1 probe (201435_s_at, +5.60) maps to EIF4E in MSigDB. The
+      membership gap prevents attributing the independently validated ligand response to EIF4E.
+  - term:
+      id: GO:0006357
+      label: regulation of transcription by RNA polymerase II
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:16116475
+        reference_title: Identification of RASSF1A modulated genes in nasopharyngeal carcinoma.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          The authors report validating an induced transcription factor in both stable and transient transfectants.
+          Table 1 groups induced and repressed transcripts under transcription and signal transduction.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.4807379
+      p_adjust: 1.0
+      overlap: 4
+      query_size: 27
+      target_size: 2547
+      overlap_genes: [DLG1, FOXE1, INSIG1, SS18]
+    curator_note: >-
+      ATF5 is absent from the released signature. The authors reported increased expression of this transcription
+      factor, but its source probe maps to INSIG1. INSIG1, SS18 and DLG1 carry the broad transcription-regulation
+      term in the release. The target validation applies only to the published gene.
+  - term:
+      id: GO:0006260
+      label: DNA replication
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: low
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    evidence:
+      - reference: PMID:16116475
+        reference_title: Identification of RASSF1A modulated genes in nasopharyngeal carcinoma.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          Table 1 supplies the direction of the probes. The current replication annotations do not demonstrate
+          increased DNA synthesis in the cells.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.03453793
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 27
+      target_size: 211
+      overlap_genes: [PCLAF, RFC4]
+    curator_note: >-
+      PCLAF and RFC4 carry the replication annotation in the released UP set. Table 1 lists an expressed sequence
+      tag and a tryptophanyl-tRNA synthetase for the corresponding probes. The replication interpretation
+      rests on the released symbols alone.
+published_analyses:
+  - reference: PMID:16116475
+    reference_title: Identification of RASSF1A modulated genes in nasopharyngeal carcinoma.
+    analysis_role: original
+    method: >-
+      Group signed probe rows from stable RASSF1A transfectants into functional categories in Table 1.
+    membership_size: 57
+    membership_note: >-
+      Table 1 covers all 57 signed probes. This signature uses its 27 positive rows.
+    data_url: https://www.nature.com/articles/1209001/tables/1
+    summary: >-
+      The authors group the rows by functions including transcription and signal transduction, RNA processing
+      and cell cycle. Table 1 supplies signed mean fold changes without category-level enrichment statistics.
+  - reference: PMID:31432181
+    reference_title: Clinical significance and prospective molecular mechanism of C‑C motif chemokine receptors
+      in patients with early‑stage pancreatic ductal adenocarcinoma after pancreaticoduodenectomy.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: >-
+      Compare early-stage pancreatic ductal adenocarcinomas stratified by median CCR5 expression using MSigDB
+      C2.
+    data_url: https://www.spandidos-publications.com/356/downloadSupplementary
+    summary: >-
+      Table SIII lists this signature in the high-expression group (ES 0.333281, NES 1.036682). It falls outside
+      the authors’ nominal P < 0.05 and FDR < 0.25 criteria.
+    reported_terms:
+      - reported_label: CHOW_RASSF1_TARGETS_UP
+        authors_stance: reported
+        p_value: 0.4008016
+        p_adjust: 0.50751317
+        significant: false
+    membership_size: 27
+    membership_note: The historical analysis mapped 27 genes.
+    correction: False discovery rate
+    significance_threshold: 0.25
+  - reference: PMID:31432181
+    reference_title: Clinical significance and prospective molecular mechanism of C‑C motif chemokine receptors
+      in patients with early‑stage pancreatic ductal adenocarcinoma after pancreaticoduodenectomy.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: >-
+      Compare early-stage pancreatic ductal adenocarcinomas stratified by median CCR6 expression using MSigDB
+      C2.
+    data_url: https://www.spandidos-publications.com/358/downloadSupplementary
+    summary: >-
+      Table SV lists this signature in the high-expression group (ES 0.302298, NES 0.939551). It falls outside
+      the authors’ nominal P < 0.05 and FDR < 0.25 criteria.
+    reported_terms:
+      - reported_label: CHOW_RASSF1_TARGETS_UP
+        authors_stance: reported
+        p_value: 0.518887
+        p_adjust: 0.577346
+        significant: false
+    membership_size: 27
+    membership_note: The historical analysis mapped 27 genes.
+    correction: False discovery rate
+    significance_threshold: 0.25
+  - reference: PMID:31432181
+    reference_title: Clinical significance and prospective molecular mechanism of C‑C motif chemokine receptors
+      in patients with early‑stage pancreatic ductal adenocarcinoma after pancreaticoduodenectomy.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: >-
+      Compare early-stage pancreatic ductal adenocarcinomas stratified by median CCR9 expression using MSigDB
+      C2.
+    data_url: https://www.spandidos-publications.com/360/downloadSupplementary
+    summary: >-
+      Table SVII lists this signature in the high-expression group (ES 0.243864, NES 0.765467). It falls outside
+      the authors’ nominal P < 0.05 and FDR < 0.25 criteria.
+    reported_terms:
+      - reported_label: CHOW_RASSF1_TARGETS_UP
+        authors_stance: reported
+        p_value: 0.766932
+        p_adjust: 0.813082
+        significant: false
+    membership_size: 27
+    membership_note: The historical analysis mapped 27 genes.
+    correction: False discovery rate
+    significance_threshold: 0.25
+  - reference: PMID:32381579
+    reference_title: The clinical and biological characteristics of NUP98-KDM5A in pediatric acute myeloid
+      leukemia.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: >-
+      Test signatures among genes upregulated in pediatric NUP98-NSD1 acute myeloid leukemia.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC7849578.1/2019_236745_NOORT_SUPPL.pdf
+    summary: >-
+      Supplemental Table 8 reports a positive mean statistic for this signature.
+    reported_terms:
+      - reported_label: CHOW_RASSF1_TARGETS_UP
+        authors_stance: reported
+        p_adjust: 0.074482
+    membership_size: 27
+    membership_note: The published analysis mapped 27 genes.
+    correction: q.val as reported in Supplemental Table 8

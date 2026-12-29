@@ -1,0 +1,145 @@
+gene_set_id: MSIGDB:HOLLERN_SOLID_NODULAR_BREAST_TUMOR_DN
+gene_set_name: HOLLERN_SOLID_NODULAR_BREAST_TUMOR_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 30
+description: >-
+  Transcripts lower in histologically classified solid nodular mouse mammary tumors relative to other
+  tumor histologies. In Supplementary Figure S4, histologically classified solid tumors in the MMTV-Met
+  training set were contrasted with tumors of other histologies. The authors tested the resulting signatures
+  in a separate validation set. This human MSigDB release contains 30 mapped genes. The expression measurements
+  and histology labels came from mouse tissue.
+series: SERIES:HOLLERN_SOLID_NODULAR_BREAST_TUMOR
+series_role: lower_in_solid_tumors
+contexts:
+  - term:
+      id: UBERON:0001911
+      label: mammary gland
+    context_type: anatomical_structure
+    role_note: The primary profiles were collected from histologically classified mouse mammary tumors.
+      The human MSigDB set comprises mapped genes.
+associations:
+  - term:
+      id: GO:0030198
+      label: extracellular matrix organization
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      ADAMTS9, COL2A1, HAS2 and NID1 constitute a lower matrix-associated group. The samples contain tumor
+      cells, stroma and vessels, so their relative abundance can contribute to the observed expression.
+    evidence:
+      - reference: PMID:29346386
+        reference_title: Histological subtypes of mouse mammary tumors reveal conserved relationships
+          to human cancers.
+        supports: NEUTRAL
+        evidence_source: MODEL_ORGANISM
+        explanation: >-
+          The signed Downregulated_In_SolidNodular row of File S1 includes ADAMTS9, COL2A1, HAS2, NID1.
+          The specimens were classified by histology, and Figure S4 tests this arm in validation tumors.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.000294803
+      p_adjust: 1.0
+      overlap: 4
+      query_size: 29
+      target_size: 218
+      overlap_genes: [ADAMTS9, COL2A1, HAS2, NID1]
+  - term:
+      id: GO:0045765
+      label: regulation of angiogenesis
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      ADAMTS9, AQP1, SPARC, TWIST1 and VASH2 carry annotations to angiogenesis regulation. Their lower
+      RNA abundance identifies vascular-associated transcripts. The direction of blood-vessel growth cannot
+      be inferred from these mixed regulators.
+    evidence:
+      - reference: PMID:29346386
+        reference_title: Histological subtypes of mouse mammary tumors reveal conserved relationships
+          to human cancers.
+        supports: NEUTRAL
+        evidence_source: MODEL_ORGANISM
+        explanation: >-
+          The signed Downregulated_In_SolidNodular row of File S1 includes AQP1, SPARC, TWIST1, VASH2.
+          The specimens were classified by histology, and Figure S4 tests this arm in validation tumors.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 5.478863e-05
+      p_adjust: 1.0
+      overlap: 5
+      query_size: 29
+      target_size: 281
+      overlap_genes: [ADAMTS9, AQP1, SPARC, TWIST1, VASH2]
+published_analyses:
+  - reference: PMID:29346386
+    reference_title: Histological subtypes of mouse mammary tumors reveal conserved relationships to human
+      cancers.
+    analysis_role: original
+    tool: GSEA
+    method: The authors tested the histology signature against ranked validation tumor profiles.
+    annotation_source: Study-defined mouse mammary histology signatures
+    membership_note: File S1 contains 38 nonempty source entries. The human release maps to 30 distinct
+      genes. The figure does not give the number of mapped genes contributing to the validation statistic.
+    correction: GSEA false discovery rate
+    data_url: https://doi.org/10.1371/journal.pgen.1007135.s004
+    summary: Supplementary Figure S4 panel F prints NES -1.35, nominal P 0.01 and FDR q 0.15 for this
+      signature in the validation profiles.
+    reported_terms:
+      - reported_label: Downregulated_In_SolidNodular
+        authors_stance: highlighted
+        p_value: 0.01
+        p_adjust: 0.15
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 30
+    membership_note: The worksheet reports 30 tested genes for this 30-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Up, tests the higher direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: HOLLERN_SOLID_NODULAR_BREAST_TUMOR_DN
+        authors_stance: reported
+        p_value: 0.21675
+        p_adjust: 0.51008
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 30
+    membership_note: The worksheet reports 30 tested genes for this 30-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Dn, tests the lower direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: HOLLERN_SOLID_NODULAR_BREAST_TUMOR_DN
+        authors_stance: reported
+        p_value: 0.78325
+        p_adjust: 1

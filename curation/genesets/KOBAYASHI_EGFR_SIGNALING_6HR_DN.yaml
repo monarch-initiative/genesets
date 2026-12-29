@@ -1,0 +1,326 @@
+gene_set_id: MSIGDB:KOBAYASHI_EGFR_SIGNALING_6HR_DN
+gene_set_name: KOBAYASHI_EGFR_SIGNALING_6HR_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 18
+description: >-
+  Transcripts lower in H1975 human lung adenocarcinoma cells after six hours with CL-387,785 relative to the
+  pooled vehicle and gefitinib groups. Table 1 selects markers with a greater than twofold difference and
+  ranks them by t score. The 18 published probes map to 18 distinct released genes. The benchmark query adds
+  CCNA2 and CNTN1. All 20 query genes are in the enrichment background.
+associations:
+  - term:
+      id: GO:0000082
+      label: G1/S transition of mitotic cell cycle
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:17145885
+        reference_title: Transcriptional profiling identifies cyclin D1 as a critical downstream effector
+          of mutant epidermal growth factor receptor signaling.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          Table 1 and the cyclin D1 measurements link the early expression change to inhibition of cell-cycle
+          progression.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.002335302
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 20
+      target_size: 70
+      overlap_genes: [CCNA2, CCND1]
+    curator_note: >-
+      CCND1 is the released cyclin that anchors this interpretation. Its probe was 2.38-fold lower, and both
+      RNA and protein measurements corroborated the loss. CCNA2 occurs only in the benchmark query. Supplementary
+      Table S2 lists the later decrease in replication transcripts at 24 hours, captured in the companion
+      24-hour DN signature.
+  - term:
+      id: GO:0017017
+      label: MAP kinase tyrosine/serine/threonine phosphatase activity
+    aspect: molecular_function
+    category: supporting_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:17145885
+        reference_title: Transcriptional profiling identifies cyclin D1 as a critical downstream effector
+          of mutant epidermal growth factor receptor signaling.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          The authors identify a coordinated early loss of dual-specificity phosphatases in Table 1 and confirm
+          the direction of the DUSP6 transcript change in Figure 2B.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 2.657202e-07
+      p_adjust: 0.005575873
+      overlap: 3
+      query_size: 20
+      target_size: 13
+      overlap_genes: [DUSP4, DUSP5, DUSP6]
+    curator_note: >-
+      DUSP4, DUSP5 and DUSP6 comprise the entire phosphatase overlap. Their probes were lower by factors of
+      3.64, 2.21 and 4.19, respectively. The authors verified the decrease in DUSP6 by quantitative PCR. Activity
+      of the three enzymes was not assayed.
+  - term:
+      id: GO:0007173
+      label: epidermal growth factor receptor signaling pathway
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:17145885
+        reference_title: Transcriptional profiling identifies cyclin D1 as a critical downstream effector
+          of mutant epidermal growth factor receptor signaling.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          Table 1 lists transforming growth factor alpha among the early decreases. The expression comparison
+          does not measure ligand release.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.05714408
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 20
+      target_size: 57
+      overlap_genes: [TGFA]
+    curator_note: >-
+      TGFA is the sole annotated member. Its probe fell 2.50-fold. Loss of a receptor ligand accompanies pharmacological
+      inhibition of the receptor in these cells. EGFR is absent from the released DN list.
+series: SERIES:KOBAYASHI_EGFR_SIGNALING_6HR
+series_role: lower at six hours
+contexts:
+  - term:
+      id: CHEBI:90180
+      label: N-{4-[(3-bromophenyl)amino]quinazolin-6-yl}but-2-ynamide
+    context_type: chemical_perturbagen
+    role_note: CL-387,785 was the treatment in the profiled arm.
+  - term:
+      id: CHEBI:49668
+      label: gefitinib
+    context_type: chemical_perturbagen
+    role_note: Gefitinib was pooled with the vehicle group as a comparator.
+published_analyses:
+  - reference: PMID:17145885
+    reference_title: Transcriptional profiling identifies cyclin D1 as a critical downstream effector of mutant
+      epidermal growth factor receptor signaling.
+    analysis_role: original
+    tool: Comparative marker selection
+    method: >-
+      Rank six-hour marker probes by t score and retain greater than twofold changes between the CL-387,785
+      and grouped control samples.
+    summary: >-
+      Table 1 reports fold differences and a probe-level FDR of 0.0041 for every listed row. The paper discusses
+      the early cyclin response.
+    data_url: https://doi.org/10.1158/0008-5472.CAN-06-2318
+    reported_terms:
+      - reported_label: cyclin D1
+        authors_stance: highlighted
+    membership_size: 18
+    membership_note: All 18 published probes have distinct released symbols.
+  - reference: PMID:39956817
+    reference_title: Targeting ELOVL6 to disrupt c-MYC driven lipid metabolism in pancreatic cancer enhances
+      chemosensitivity.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: >-
+      Analyze expression in treated and untreated T3M4 pancreatic cancer cells.
+    summary: >-
+      The methods identify the six-hour down signature among the tested gene sets. The authors give no set-specific
+      statistic in the methods passage. Significance required nominal P < 0.05 and FDR q < 0.25.
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11830767/
+    reported_terms:
+      - reported_label: KOBAYASHI_EGFR_SIGNALING_6HR_DN
+        authors_stance: reported
+    correction: Benjamini-Hochberg
+    significance_threshold: 0.25
+  - reference: PMID:23365551
+    reference_title: Significance analysis of prognostic signatures.
+    analysis_role: reanalysis
+    tool: SAPS
+    method: >-
+      Assess prognostic associations in breast cancer (all subtypes).
+    summary: >-
+      Worksheet Global in Table S3 reports SAPS score 0.045 and direction "Poor". The nominal P is the enrichment
+      component. The adjusted value is the composite SAPS q-value. P-pure is 0.32 and P-random is 0.51. The
+      significant flag requires all three nominal components and the composite q-value to pass 0.05.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC3554539.1/pcbi.1002875.s004.xls
+    reported_terms:
+      - reported_label: KOBAYASHI_EGFR_SIGNALING_6HR_DN
+        authors_stance: reported
+        p_value: 0.9
+        p_adjust: 1.0
+        significant: false
+    membership_size: 18
+    membership_note: The historical analysis mapped 18 genes. The current MSigDB release contains 18 symbols.
+    correction: SAPS q-value
+    significance_threshold: 0.05
+  - reference: PMID:23365551
+    reference_title: Significance analysis of prognostic signatures.
+    analysis_role: reanalysis
+    tool: SAPS
+    method: >-
+      Assess prognostic associations in breast cancer (estrogen receptor-positive, HER2-negative, high proliferation).
+    summary: >-
+      Worksheet ER_H in Table S3 reports SAPS score -1.3 and direction "Good". The nominal P is the enrichment
+      component. The adjusted value is the composite SAPS q-value. P-pure is 0.0064 and P-random is 0.045.
+      The significant flag requires all three nominal components and the composite q-value to pass 0.05.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC3554539.1/pcbi.1002875.s004.xls
+    reported_terms:
+      - reported_label: KOBAYASHI_EGFR_SIGNALING_6HR_DN
+        authors_stance: reported
+        p_value: 0.024
+        p_adjust: 0.034
+        significant: true
+    membership_size: 18
+    membership_note: The historical analysis mapped 18 genes. The current MSigDB release contains 18 symbols.
+    correction: SAPS q-value
+    significance_threshold: 0.05
+  - reference: PMID:23365551
+    reference_title: Significance analysis of prognostic signatures.
+    analysis_role: reanalysis
+    tool: SAPS
+    method: >-
+      Assess prognostic associations in breast cancer (estrogen receptor-positive, HER2-negative, low proliferation).
+    summary: >-
+      Worksheet ER_L in Table S3 reports SAPS score -0.79 and direction "Good". The nominal P is the enrichment
+      component. The adjusted value is the composite SAPS q-value. P-pure is 0.0016 and P-random is 0.0007.
+      The significant flag requires all three nominal components and the composite q-value to pass 0.05.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC3554539.1/pcbi.1002875.s004.xls
+    reported_terms:
+      - reported_label: KOBAYASHI_EGFR_SIGNALING_6HR_DN
+        authors_stance: reported
+        p_value: 0.16
+        p_adjust: 0.16
+        significant: false
+    membership_size: 18
+    membership_note: The historical analysis mapped 18 genes. The current MSigDB release contains 18 symbols.
+    correction: SAPS q-value
+    significance_threshold: 0.05
+  - reference: PMID:23365551
+    reference_title: Significance analysis of prognostic signatures.
+    analysis_role: reanalysis
+    tool: SAPS
+    method: >-
+      Assess prognostic associations in breast cancer (HER2-positive).
+    summary: >-
+      Worksheet H2 in Table S3 reports SAPS score 0.66 and direction "Poor". The nominal P is the enrichment
+      component. The adjusted value is the composite SAPS q-value. P-pure is 0.079 and P-random is 0.22. The
+      significant flag requires all three nominal components and the composite q-value to pass 0.05.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC3554539.1/pcbi.1002875.s004.xls
+    reported_terms:
+      - reported_label: KOBAYASHI_EGFR_SIGNALING_6HR_DN
+        authors_stance: reported
+        p_value: 0.011
+        p_adjust: 0.38
+        significant: false
+    membership_size: 18
+    membership_note: The historical analysis mapped 18 genes. The current MSigDB release contains 18 symbols.
+    correction: SAPS q-value
+    significance_threshold: 0.05
+  - reference: PMID:23365551
+    reference_title: Significance analysis of prognostic signatures.
+    analysis_role: reanalysis
+    tool: SAPS
+    method: >-
+      Assess prognostic associations in breast cancer (triple-negative).
+    summary: >-
+      Worksheet TN in Table S3 reports SAPS score 0.35 and direction "Poor". The nominal P is the enrichment
+      component. The adjusted value is the composite SAPS q-value. P-pure is 0.25 and P-random is 0.45. The
+      significant flag requires all three nominal components and the composite q-value to pass 0.05.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC3554539.1/pcbi.1002875.s004.xls
+    reported_terms:
+      - reported_label: KOBAYASHI_EGFR_SIGNALING_6HR_DN
+        authors_stance: reported
+        p_value: 0.44
+        p_adjust: 0.61
+        significant: false
+    membership_size: 18
+    membership_note: The historical analysis mapped 18 genes. The current MSigDB release contains 18 symbols.
+    correction: SAPS q-value
+    significance_threshold: 0.05
+  - reference: PMID:23365551
+    reference_title: Significance analysis of prognostic signatures.
+    analysis_role: reanalysis
+    tool: SAPS
+    method: >-
+      Assess prognostic associations in ovarian cancer (all subtypes).
+    summary: >-
+      Worksheet Global in Table S4 reports SAPS score 0.17 and direction "Poor". The nominal P is the enrichment
+      component. The adjusted value is the composite SAPS q-value. P-pure is 0.55 and P-random is 0.68. The
+      significant flag requires all three nominal components and the composite q-value to pass 0.05.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC3554539.1/pcbi.1002875.s005.xls
+    reported_terms:
+      - reported_label: KOBAYASHI_EGFR_SIGNALING_6HR_DN
+        authors_stance: reported
+        p_value: 0.57
+        p_adjust: 0.75
+        significant: false
+    membership_size: 16
+    membership_note: The historical analysis mapped 16 genes. The current MSigDB release contains 18 symbols.
+    correction: SAPS q-value
+    significance_threshold: 0.05
+  - reference: PMID:23365551
+    reference_title: Significance analysis of prognostic signatures.
+    analysis_role: reanalysis
+    tool: SAPS
+    method: >-
+      Assess prognostic associations in ovarian cancer (angiogenic).
+    summary: >-
+      Worksheet Angio in Table S4 reports SAPS score 0.062 and direction "Poor". The nominal P is the enrichment
+      component. The adjusted value is the composite SAPS q-value. P-pure is 0.82 and P-random is 0.87. The
+      significant flag requires all three nominal components and the composite q-value to pass 0.05.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC3554539.1/pcbi.1002875.s005.xls
+    reported_terms:
+      - reported_label: KOBAYASHI_EGFR_SIGNALING_6HR_DN
+        authors_stance: reported
+        p_value: 0.85
+        p_adjust: 0.91
+        significant: false
+    membership_size: 16
+    membership_note: The historical analysis mapped 16 genes. The current MSigDB release contains 18 symbols.
+    correction: SAPS q-value
+    significance_threshold: 0.05
+  - reference: PMID:23365551
+    reference_title: Significance analysis of prognostic signatures.
+    analysis_role: reanalysis
+    tool: SAPS
+    method: >-
+      Assess prognostic associations in ovarian cancer (non-angiogenic).
+    summary: >-
+      Worksheet Non-angio in Table S4 reports SAPS score -0.5 and direction "Good". The nominal P is the enrichment
+      component. The adjusted value is the composite SAPS q-value. P-pure is 0.21 and P-random is 0.32. The
+      significant flag requires all three nominal components and the composite q-value to pass 0.05.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC3554539.1/pcbi.1002875.s005.xls
+    reported_terms:
+      - reported_label: KOBAYASHI_EGFR_SIGNALING_6HR_DN
+        authors_stance: reported
+        p_value: 0.0038
+        p_adjust: 0.42
+        significant: false
+    membership_size: 16
+    membership_note: The historical analysis mapped 16 genes. The current MSigDB release contains 18 symbols.
+    correction: SAPS q-value
+    significance_threshold: 0.05
