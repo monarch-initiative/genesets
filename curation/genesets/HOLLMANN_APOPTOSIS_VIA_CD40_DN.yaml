@@ -1,0 +1,180 @@
+gene_set_id: MSIGDB:HOLLMANN_APOPTOSIS_VIA_CD40_DN
+gene_set_name: HOLLMANN_APOPTOSIS_VIA_CD40_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 263
+description: >-
+  Transcripts with lower basal RNA in the two CD40-sensitive diffuse large B-cell lymphoma lines OCI-Ly7
+  and Su-DHL4 relative to the resistant OCI-Ly1 and OCI-Ly8 lines. The mRNA arrays used unstimulated cells.
+  CD40 stimulation and cell-death assays independently established the labels. Supplementary Table S1
+  contains 324 signed probe rows, corresponding to 263 distinct genes in the human release.
+series: SERIES:HOLLMANN_APOPTOSIS_VIA_CD40
+series_role: lower_in_unstimulated_cd40_sensitive_lines
+contexts:
+  - term:
+      id: MONDO:0018905
+      label: diffuse large B-cell lymphoma
+    context_type: disease
+    role_note: The study compared baseline RNA from four human diffuse large B-cell lymphoma lines with
+      different responses to CD40 stimulation.
+associations:
+  - term:
+      id: GO:0030183
+      label: B cell differentiation
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      RAG1, CD79B, HDAC9 and NOTCH2 carry B cell differentiation annotations. Higher RAG1, IGLL1 and VPREB1
+      in the resistant lines support the authors’ pre-B-like interpretation of their baseline phenotype.
+    evidence:
+      - reference: PMID:16585179
+        reference_title: Constitutive activation of extracellular signal-regulated kinase predisposes
+          diffuse large B-cell lymphoma cell lines to CD40-mediated cell death.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          In Supplementary Table S1, RAG1 (206591_at) has a mean log2 intensity 3.89 to 4.43 units lower
+          across the four sensitive-versus-resistant line comparisons. The table provides three array
+          measurements per line.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.03341798
+      p_adjust: 1.0
+      overlap: 4
+      query_size: 253
+      target_size: 93
+      overlap_genes: [CD79B, HDAC9, NOTCH2, RAG1]
+  - term:
+      id: GO:0019814
+      label: immunoglobulin complex
+    aspect: cellular_component
+    category: supporting_process
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      IGLL1 and VPREB1 encode the two surrogate light-chain components. Both are higher in resistant cells
+      and contribute to the immunoglobulin complex term alongside other lower-arm transcripts.
+    evidence:
+      - reference: PMID:16585179
+        reference_title: Constitutive activation of extracellular signal-regulated kinase predisposes
+          diffuse large B-cell lymphoma cell lines to CD40-mediated cell death.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          In Supplementary Table S1, IGLL1 (206660_at) has a mean log2 intensity 4.78 to 5.80 units lower
+          across the four sensitive-versus-resistant line comparisons. The table provides three array
+          measurements per line.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.02863264
+      p_adjust: 1.0
+      overlap: 5
+      query_size: 253
+      target_size: 131
+      overlap_genes: [CD79B, IGHA1, IGLC2, IGLL1, VPREB1]
+  - term:
+      id: GO:0033151
+      label: V(D)J recombination
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      Only RAG1 carries the annotation in this arm. Its higher baseline expression in resistant lines
+      is consistent with the pre-B-like state. The study did not assay ongoing rearrangement in these
+      lymphoma lines.
+    evidence:
+      - reference: PMID:16585179
+        reference_title: Constitutive activation of extracellular signal-regulated kinase predisposes
+          diffuse large B-cell lymphoma cell lines to CD40-mediated cell death.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          In Supplementary Table S1, RAG1 (206591_at) has a mean log2 intensity 3.89 to 4.43 units lower
+          across the four sensitive-versus-resistant line comparisons. The table provides three array
+          measurements per line.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.1786897
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 253
+      target_size: 15
+      overlap_genes: [RAG1]
+published_analyses:
+  - reference: PMID:16585179
+    reference_title: Constitutive activation of extracellular signal-regulated kinase predisposes diffuse
+      large B-cell lymphoma cell lines to CD40-mediated cell death.
+    analysis_role: original
+    method: Observed and expected counts for prespecified marker classes assessed by chi-square in Table
+      1, pooling both directions.
+    annotation_source: Author-defined B-cell maturation, signaling and apoptosis marker classes
+    membership_size: 298
+    membership_note: Table 1 compares 298 unique differential markers with 8,003 background markers. This
+      summary covers the pooled gene-level analysis. Supplementary Table S1 lists signed array probes
+      for the two expression directions.
+    summary: The authors report five pre-B-cell markers (P < 0.001), three mature activated B-cell markers
+      (P < 0.005) and five CD40/BCR signaling markers (P < 0.005). The apoptosis marker category did not
+      reach significance. These results apply to the joint comparison.
+    reported_terms:
+      - reported_label: Pre-B-cell markers
+        authors_stance: highlighted
+      - reported_label: Mature, activated B cell
+        authors_stance: highlighted
+      - reported_label: CD40/BCR signaling
+        authors_stance: highlighted
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 254
+    membership_note: The worksheet reports 254 tested genes for this 263-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Up, tests the higher direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: HOLLMANN_APOPTOSIS_VIA_CD40_DN
+        authors_stance: reported
+        p_value: 0.45185
+        p_adjust: 0.76367
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 254
+    membership_note: The worksheet reports 254 tested genes for this 263-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Dn, tests the lower direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: HOLLMANN_APOPTOSIS_VIA_CD40_DN
+        authors_stance: reported
+        p_value: 0.54815
+        p_adjust: 1

@@ -1,0 +1,112 @@
+gene_set_id: MSIGDB:BURTON_ADIPOGENESIS_4
+gene_set_name: BURTON_ADIPOGENESIS_4
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 46
+description: >-
+  Mouse 3T3-L1 preadipocytes received insulin, dexamethasone and isobutylmethylxanthine. The authors excluded
+  expression profiles shared with cells given the induction mixture plus trichostatin A. The MSigDB source
+  card assigns this set to Table 1 cluster 4, identifies the progressive increase from 8 to 48 hours, and maps
+  58 mouse source accessions to 46 human symbols.
+contexts:
+  - term:
+      id: CL:0002334
+      label: preadipocyte
+    context_type: cell_type
+    role_note: The cells were mouse 3T3-L1 preadipocytes.
+  - term:
+      id: CHEBI:41879
+      label: dexamethasone
+    context_type: chemical_perturbagen
+    role_note: Dexamethasone was one component of adipogenic induction.
+  - term:
+      id: CHEBI:145810
+      label: insulin
+    context_type: chemical_perturbagen
+    role_note: Insulin was part of the adipogenic mixture.
+  - term:
+      id: CHEBI:48518
+      label: 3-isobutyl-1-methylxanthine
+    context_type: chemical_perturbagen
+    role_note: IBMX was the third component of the induction mixture.
+  - term:
+      id: CHEBI:46024
+      label: trichostatin A
+    context_type: chemical_perturbagen
+    role_note: Only the comparator received trichostatin A with the induction mixture. The authors excluded
+      transcripts with similar profiles in both groups.
+associations:
+  - term:
+      id: GO:0045444
+      label: fat cell differentiation
+    aspect: biological_process
+    category: core_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_gap
+    insight: confirmatory
+    curator_note: >-
+      ZNF385A carries a positive-regulation annotation for fat cell differentiation. ADIPOR2 encodes an adiponectin
+      receptor, ANGPTL4 regulates triglyceride clearance and SREBF1 regulates lipogenic transcription. Their
+      induction and the differentiation-specific filtering support medium confidence. No member carries fat
+      cell differentiation itself in the benchmark GOA closure.
+    evidence:
+      - reference: PMID:15033539
+        reference_title: Microarray analysis of differentiation-specific gene expression during 3T3-L1 adipogenesis.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        snippet: regulated only under differentiating conditions
+        explanation: >-
+          The authors used the differentiation-inhibited comparator to select expression profiles specific
+          to adipogenic induction.
+  - term:
+      id: GO:0006629
+      label: lipid metabolic process
+    aspect: biological_process
+    category: supporting_process
+    confidence: low
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      SREBF1 regulates lipogenic transcription, ADIPOR2 mediates adiponectin signaling, DPEP1 converts leukotriene
+      D4 to E4 and ST3GAL4 sialylates glycolipids. These four members support a broad lipid-metabolism interpretation
+      at low confidence. Their functions span distinct processes and the adjusted P is 1.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.2293341
+      p_adjust: 1.0
+      overlap: 4
+      query_size: 45
+      target_size: 1059
+      overlap_genes: [ADIPOR2, DPEP1, SREBF1, ST3GAL4]
+  - term:
+      id: GO:0005581
+      label: collagen trimer
+    aspect: cellular_component
+    category: core_component
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      COL18A1 and COL4A2 encode basement membrane collagens. COL6A1 and COL6A2 encode type VI collagen chains.
+      Four induced collagen transcripts identify a coherent matrix component of this temporal cluster. Their
+      RNA abundance does not establish collagen assembly.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 3.828964e-06
+      p_adjust: 0.08034699
+      overlap: 4
+      query_size: 45
+      target_size: 46
+      overlap_genes: [COL18A1, COL4A2, COL6A1, COL6A2]

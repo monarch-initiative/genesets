@@ -1,0 +1,148 @@
+gene_set_id: MSIGDB:IKEDA_MIR133_TARGETS_DN
+gene_set_name: IKEDA_MIR133_TARGETS_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 5
+description: >-
+  Predicted miR-133 targets with lower mRNA abundance in hypertrophic calcineurin-transgenic mouse hearts
+  than in nontransgenic controls. The miR-133 worksheet in Table S3 reports transgenic/nontransgenic ratios
+  of 0.484 to 0.876 for the 11 released probes. They map to 5 human genes. Distinct probes for ASPH place
+  the gene in both arms. The arrays measured whole-heart expression. Direct microRNA binding was not tested
+  for this list.
+series: SERIES:IKEDA_MIR133_TARGETS
+series_role: lower_in_calcineurin_transgenic_versus_nontransgenic_hearts
+contexts:
+  - term:
+      id: UBERON:0000948
+      label: heart
+    context_type: anatomical_structure
+    role_note: The arrays measured RNA from whole hearts of calcineurin-transgenic and nontransgenic mice.
+associations:
+  - term:
+      id: GO:2001069
+      label: glycogen binding
+    aspect: molecular_function
+    category: marker_driven_plausible
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      PPP1R3A encodes the muscle glycogen-targeting subunit of protein phosphatase 1. This single mapped
+      gene supports a glycogen-binding component in the five-gene list. The array did not measure glycogen
+      content or turnover.
+    evidence:
+      - reference: PMID:19188439
+        reference_title: MicroRNA-1 negatively regulates expression of the hypertrophy-associated calmodulin
+          and Mef2a genes.
+        supports: NEUTRAL
+        evidence_source: MODEL_ORGANISM
+        explanation: >-
+          Table S3, miR-133 worksheet (https://ftp.ebi.ac.uk/pub/databases/biostudies/S-EPMC/304/S-EPMC2663304/Files/supp_29_8_2193__Suppl_table_3.zip),
+          reports these transgenic/nontransgenic expression ratios for mouse probes mapped to human symbols:
+          PPP1R3A (1422108_at, 0.586).
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.002316244
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 5
+      target_size: 9
+      overlap_genes: [PPP1R3A]
+  - term:
+      id: GO:0006914
+      label: autophagy
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: low
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      RB1CC1 encodes FIP200, an autophagy initiation complex component and the sole annotated carrier
+      in the five-gene arm. The published MAS5 ratio is below one. The corresponding deposited PLIER probe
+      mean is slightly above one, which adds uncertainty to this marker. Neither summary measures autophagic
+      flux.
+    evidence:
+      - reference: PMID:19188439
+        reference_title: MicroRNA-1 negatively regulates expression of the hypertrophy-associated calmodulin
+          and Mef2a genes.
+        supports: NEUTRAL
+        evidence_source: MODEL_ORGANISM
+        explanation: >-
+          Table S3, miR-133 worksheet (https://ftp.ebi.ac.uk/pub/databases/biostudies/S-EPMC/304/S-EPMC2663304/Files/supp_29_8_2193__Suppl_table_3.zip),
+          reports these transgenic/nontransgenic expression ratios for mouse probes mapped to human symbols:
+          RB1CC1 (1418968_at, 0.876).
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.06374001
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 5
+      target_size: 254
+      overlap_genes: [RB1CC1]
+published_analyses:
+  - reference: PMID:25415051
+    reference_title: RUNX1, a transcription factor mutated in breast cancer, controls the fate of ER-positive
+      mammary luminal cells
+    analysis_role: reanalysis
+    tool: GSEA
+    method: Runx1-null versus wild-type mouse mammary luminal cells.
+    annotation_source: MSigDB
+    data_url: https://cdn.elifesciences.org/articles/03881/elife-03881-fig4-data1-v2.xlsx
+    summary: Figure 4 source data 1, worksheet b, reports NES -1.6267406 on the wild-type side.
+    reported_terms:
+      - reported_label: IKEDA_MIR133_TARGETS_DN
+        authors_stance: reported
+        p_value: 0.01559792
+        p_adjust: 0.14192829
+        significant: true
+    membership_size: 8
+    membership_note: The published analysis tested 8 genes from this signature. The v2026.2.Hs projection
+      contains 5 genes.
+    correction: GSEA FDR q ≤ 0.25.
+    significance_threshold: 0.25
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 6
+    membership_note: The worksheet reports 6 tested genes for this 5-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Up, tests the higher direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: IKEDA_MIR133_TARGETS_DN
+        authors_stance: reported
+        p_value: 0.82134
+        p_adjust: 1
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 6
+    membership_note: The worksheet reports 6 tested genes for this 5-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Dn, tests the lower direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: IKEDA_MIR133_TARGETS_DN
+        authors_stance: reported
+        p_value: 0.17868
+        p_adjust: 0.98518
