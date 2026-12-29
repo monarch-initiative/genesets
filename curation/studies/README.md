@@ -77,12 +77,13 @@ records, and the quotes against the committed reference cache.
 `published_analyses` stays in the gene set files: it holds what a run returned
 for that set, term by term. What is true of the whole run belongs here.
 
-PR #1769 adds a list of `flaws` to each published analysis. Every value has an
-item here, which also records that an item was checked and found sound:
+PR #1769 adds `correction_status` and a list of `flaws` to each published
+analysis. Every flaw `type` has an item here, which also records that an item was
+checked and found sound:
 
-| #1769 value | Item | Finding |
+| Value there | Item | Finding |
 |---|---|---|
-| `no_multiple_testing_correction` | `multiple_testing` | `problem` |
+| `correction_status: uncorrected` | `multiple_testing` | `problem` |
 | `inappropriate_background` / `background_not_reported` | `background` | `problem` / `not_reported` |
 | `no_length_or_bias_correction` | `gene_level_bias` | `problem` |
 | `input_differs_from_published_list` | `input_list` | `problem` |

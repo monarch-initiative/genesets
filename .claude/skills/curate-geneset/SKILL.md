@@ -191,7 +191,15 @@ on (`reported_terms`, with `authors_stance`). Always set `correction_status`
 (`corrected` / `uncorrected` / `not_stated`) and `flaws`, from the paper's
 methods and result tables: check the correction, the background, the input
 list, pooled directions, loci or gene clusters, and terms resting on one to
-three genes. Use `none_identified` when you checked and found nothing; leave
+three genes. Each flaw is a `type` plus an optional `note` saying where in the
+paper or its tables it shows. Significance called on raw p-values is
+`correction_status: uncorrected`, not a flaw. Three types have a strict test:
+`outdated_annotations` needs a release more than 2 years older than the paper's
+submission (publication, if submission is unknown);
+`no_length_or_bias_correction` needs evidence of the bias, listed with a worked
+example in `curation/README.md`; and `inappropriate_background` needs a known
+universe, so it never goes with `background_not_reported`. Use a single
+`type: none_identified` when you checked and found nothing; leave
 either field out only when you could not read the paper. Copy `reported_id` and
 `reported_label` as printed; map each to a current, OLS-verified, non-obsolete
 GO `term`, or leave the mapping out. Fetch deposited result tables when

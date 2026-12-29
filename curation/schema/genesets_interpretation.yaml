@@ -191,17 +191,21 @@ classes:
         description: >-
           The p-value, adjusted p-value or FDR cut-off the paper used. Read it
           with `correction_status`: an adjusted cut-off when `corrected`, a raw
-          p-value cut-off when `uncorrected`. Entries without a
-          `correction_status` give the adjusted cut-off.
+          p-value cut-off when `uncorrected`. When `correction_status` is
+          absent, read it as an adjusted cut-off, but as an unverified one:
+          older entries may hold a raw cut-off filed as adjusted.
       flaws:
-        range: AnalysisFlawEnum
+        range: AnalysisFlaw
         multivalued: true
+        inlined_as_list: true
         description: >-
           Problems with how the authors ran the analysis, coded from the
           paper's methods and result tables. Leave it out when the analysis has
           not been checked; use `none_identified` when it has and nothing was
-          found. Why one enriched term is noise for this set is the
-          association's `artifact_cause`, not a flaw here.
+          found. Each `type` appears at most once. A missing
+          multiple-testing correction is not a flaw value: it is
+          `correction_status: uncorrected`. Why one enriched term is noise for
+          this set is the association's `artifact_cause`, not a flaw here.
       n_significant:
         range: integer
         minimum_value: 0
@@ -231,6 +235,20 @@ classes:
         description: >-
           Terms the paper reports or discusses, with stats as printed. List
           the ones the paper's argument rests on, not every row of a table.
+
+  AnalysisFlaw:
+    description: >-
+      One problem with how a paper ran an enrichment analysis, with where it
+      shows.
+    attributes:
+      type:
+        range: AnalysisFlawEnum
+        required: true
+        description: Which problem it is.
+      note:
+        description: >-
+          Short free text saying where in the paper or its tables the flaw
+          shows, e.g. "Table S7: most hits rest on two genes".
 
   ReportedTerm:
     description: >-
@@ -596,13 +614,11 @@ enums:
       Problems with how a paper ran an enrichment analysis. Each value
       describes what the authors did or left out, and needs support in the
       paper or its result tables. Flaws of the study itself (no control group,
-      a gene list cut at a nominal p-value) are not listed here. Wijesooriya et
-      al. 2022 (PMID:35263338) survey how common the main ones are.
+      a gene list cut at a nominal p-value) are not listed here, and neither is
+      a missing multiple-testing correction, which only `correction_status`
+      records. Wijesooriya et al. 2022 (PMID:35263338) survey how common the
+      main ones are.
     permissible_values:
-      no_multiple_testing_correction:
-        description: >-
-          Terms were called significant on raw p-values. Always paired with
-          `correction_status: uncorrected`.
       inappropriate_background:
         description: >-
           The universe includes genes that could not have been selected, e.g.
@@ -611,13 +627,18 @@ enums:
           ranked analysis, the ranking includes genes with no usable
           measurement.
       background_not_reported:
-        description: The paper does not say what the universe was.
+        description: >-
+          The paper does not say what the universe was. Never combined with
+          `inappropriate_background`, which needs a known universe.
       no_length_or_bias_correction:
         description: >-
           The list favors long or highly expressed genes and the test ignores
-          it (Young et al. 2010, PMID:20132535). Needs evidence that the bias
-          is in this list, such as the authors' own length-corrected run or a
-          list dominated by very long genes; RNA-seq input alone is not enough.
+          it (Young et al. 2010, PMID:20132535). Any one of these is evidence:
+          the paper, its tables or a check of the list shows that it is
+          enriched for long or highly expressed genes; a length-aware or
+          expression-aware run changes the result; or the way hits were called
+          is known to favor long genes (insertion or mutation counts per gene)
+          and no length-aware test was used. RNA-seq input alone is not enough.
       input_differs_from_published_list:
         description: >-
           The analysis ran on a different list from the one the paper presents
@@ -642,8 +663,9 @@ enums:
         description: The list was chosen using the annotations it was then tested against.
       outdated_annotations:
         description: >-
-          The annotation release was already years old when the analysis was
-          run or published (Wadi et al. 2016, PMID:27575621).
+          The annotation release was more than 2 years older than the paper's
+          submission (Wadi et al. 2016, PMID:27575621). If the submission date
+          is unknown, count back from the publication date.
       direct_annotations_only:
         description: >-
           Annotations were not propagated to parent terms, so general terms
@@ -660,7 +682,9 @@ enums:
       none_identified:
         description: >-
           The curator checked the analysis against this list and found none.
-          Never combined with another value.
+          Never combined with another value. It says nothing about
+          multiple-testing correction, so it can go with any
+          `correction_status`.
 
   AuthorsStanceEnum:
     description: How a paper treated a term its enrichment analysis returned.

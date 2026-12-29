@@ -87,10 +87,14 @@ Also check:
     file's presence. Check that the cache files are for the cited papers, but do
     not read the cache diff line by line; it is fetched text, not curation.
 13. **Published analyses coded** (🟡). Each `published_analyses` entry the diff
-    adds has a `correction_status` and `flaws` (`none_identified` if checked and
-    clean), and its `summary`, `method` or notes, or the set's `description`,
-    say what supports each flaw. A blank `correction` is not evidence of
-    `uncorrected`. Do not ask for the fields on older entries the diff leaves
+    adds has a `correction_status` and `flaws` (`type: none_identified` if
+    checked and clean), and each flaw's `note`, or the entry's `summary` or
+    `method`, or the set's `description`, says what supports it. A blank
+    `correction` is not evidence of `uncorrected`, and a missing correction
+    belongs only in `correction_status`. `outdated_annotations` needs a release
+    more than 2 years older than the paper's submission (publication, if
+    submission is unknown). `no_length_or_bias_correction` needs evidence of
+    the bias; RNA-seq input alone is not enough. Do not ask for the fields on older entries the diff leaves
     alone.
 
 ## Scope of the review
