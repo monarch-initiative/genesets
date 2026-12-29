@@ -77,30 +77,31 @@ def noise_label_errors(interp) -> list[str]:
     return errors
 
 
-UNCORRECTED_FLAW = "no_multiple_testing_correction"
-
-
 def published_analysis_errors(interp) -> list[str]:
-    """Consistency of `correction_status` and `flaws` on published analyses.
+    """Consistency of the `flaws` on published analyses, compared by `type`.
 
-    The missing-correction flaw and `correction_status: uncorrected` state the
-    same fact, so each requires the other. `none_identified` records that the
-    analysis was checked and nothing was found, so it stands alone.
+    `none_identified` records that the analysis was checked and nothing was
+    found, so it stands alone. A background can't be judged inappropriate when
+    the paper doesn't report it. A missing multiple-testing correction is not a
+    flaw: `correction_status` alone records it.
+
+    >>> from genesets_curation import model
+    >>> flaws = [model.AnalysisFlaw("inappropriate_background"),
+    ...          model.AnalysisFlaw("background_not_reported")]
+    >>> analysis = model.PublishedAnalysis("PMID:1", "original", flaws=flaws)
+    >>> published_analysis_errors(
+    ...     model.GeneSetInterpretation("LIT:X", "X", published_analyses=[analysis]))
+    ["published_analyses[1] PMID:1: inappropriate_background can't be combined with background_not_reported"]
     """
     errors = []
     for number, analysis in enumerate(interp.published_analyses, start=1):
         where = f"published_analyses[{number}] {analysis.reference}"
-        uncorrected = analysis.correction_status == "uncorrected"
-        if uncorrected and UNCORRECTED_FLAW not in analysis.flaws:
-            errors.append(f"{where}: correction_status is uncorrected, so flaws needs {UNCORRECTED_FLAW}")
-        if UNCORRECTED_FLAW in analysis.flaws and not uncorrected:
-            errors.append(
-                f"{where}: flaw {UNCORRECTED_FLAW} needs correction_status: uncorrected, "
-                f"not {analysis.correction_status}"
-            )
-        if "none_identified" in analysis.flaws and len(analysis.flaws) > 1:
+        types = Counter(flaw.type for flaw in analysis.flaws)
+        if "none_identified" in types and len(types) > 1:
             errors.append(f"{where}: none_identified can't be combined with other flaws")
-        repeated = sorted(f for f, n in Counter(analysis.flaws).items() if n > 1)
+        if {"inappropriate_background", "background_not_reported"} <= types.keys():
+            errors.append(f"{where}: inappropriate_background can't be combined with background_not_reported")
+        repeated = sorted(flaw for flaw, n in types.items() if n > 1)
         if repeated:
             errors.append(f"{where}: repeated flaws: {', '.join(repeated)}")
     return errors
@@ -321,7 +322,7 @@ def validate_file(
     errors += membership_errors(interp, memberships.get(interp.gene_set_name))
     print("$ ranking check (file, checksum, leading edges, directions)")
     errors += ranking_errors(interp, Path(path).parent)
-    print("$ published-analysis check (correction_status, flaws)")
+    print("$ published-analysis check (flaws)")
     errors += published_analysis_errors(interp)
     print("$ noise-label check (artifact_cause, hit_adjudication)")
     errors += noise_label_errors(interp)
