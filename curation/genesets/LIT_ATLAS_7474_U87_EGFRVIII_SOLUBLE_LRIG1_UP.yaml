@@ -37,7 +37,7 @@ associations:
     label: extracellular matrix
   aspect: cellular_component
   category: core_component
-  confidence: high
+  confidence: medium
   seed_source: curator_added
   recovery_status: annotation_supported
   insight: confirmatory
@@ -77,10 +77,10 @@ associations:
       of AXL through direct protein-protein interaction in glioblastoma.
     supports: NEUTRAL
     evidence_source: IN_VITRO
-    snippet: the soluble ectodomain of LRIG1 (sLRIG1)
-    explanation: The paper identifies the soluble ectodomain. Its protein assays have distinct endpoints
-      from this expression comparison.
-- term:
+    snippet: Total RNA of U87-EGFRvIII and U87-EGFRvIII-sLRIG1 cells was extracted
+    explanation: The Gene Expression Analysis methods identify both cell lines, the Human Gene 2.0 ST
+      array and accession E-MTAB-7474. The signed membership comes from the Atlas comparison.
+- term: &id002
     id: GO:0030198
     label: extracellular matrix organization
   aspect: biological_process
@@ -165,20 +165,41 @@ associations:
     explanation: Gene annotations come from the 2026-08-05 human GAF archive. Ancestor relationships for
       propagation come from the 2026-07-26 GO release.
 published_analyses:
-- reference: url:https://pmc.ncbi.nlm.nih.gov/articles/PMC7212925/
+- reference: PMID:32642659
   reference_title: The soluble form of pan-RTK inhibitor and tumor suppressor LRIG1 mediates downregulation
     of AXL through direct protein-protein interaction in glioblastoma.
   analysis_role: original
   tool: WebGestalt
-  method: GO biological process enrichment of the protein-coding portion of the original differentially
-    expressed gene list.
-  membership_note: The authors identified 750 differentially expressed genes by ANOVA with a 1% FDR cutoff
-    and a twofold change criterion, then analyzed the protein-coding genes across both signs. This record
-    describes that shared analysis. The Atlas arms use limma and are filtered separately by direction.
-  summary: Figure 3A and the accompanying Results highlight adhesion, extracellular matrix organization
-    and migration. The combined analysis does not assign these themes to either signed arm.
+  method: GO biological process enrichment of the protein-coding DEGs.
+  membership_note: The study reports 750 DEGs. The original ANOVA used a 1% FDR cutoff and a twofold change
+    criterion for differential expression. The authors analyzed protein-coding DEGs from both directions
+    together. The two Atlas lists use a separate signed limma analysis.
+  correction_status: corrected
+  correction: Supplementary Figure S3A plots adjusted p-values for the GO terms. The authors do not specify
+    the GO adjustment method or its significance cutoff.
+  flaws:
+  - type: direction_pooled
+    note: Figure 3A and Supplementary Figure S3 summarize one GO analysis of the combined DEGs.
+  - type: background_not_reported
+    note: The Gene expression analysis section of the Supplementary Methods names WebGestalt but does
+      not identify its reference gene universe.
+  data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC7212925.1/vdz024_suppl_supplementary_figure_s3.png
+  snippet: analysis of the protein-coding DEGs by WebGeSTALT
+  summary: Figure 3A and Supplementary Figure S3 highlight cell adhesion, extracellular matrix organization
+    and cell migration in the combined list. These results do not determine which Atlas arm carries each
+    theme.
   reported_terms:
   - reported_label: Cell adhesion
     reported_id: GO:0007155
     term: *id001
+    authors_stance: highlighted
+  - reported_label: Extracellular matrix organization
+    reported_id: GO:0030198
+    term: *id002
+    authors_stance: highlighted
+  - reported_label: Cell migration
+    reported_id: GO:0016477
+    term:
+      id: GO:0016477
+      label: cell migration
     authors_stance: highlighted
