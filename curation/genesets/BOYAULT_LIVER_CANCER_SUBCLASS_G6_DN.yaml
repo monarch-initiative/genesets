@@ -1,0 +1,99 @@
+gene_set_id: MSIGDB:BOYAULT_LIVER_CANCER_SUBCLASS_G6_DN
+gene_set_name: BOYAULT_LIVER_CANCER_SUBCLASS_G6_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 19
+description: >-
+  Boyault et al. identified six classes by clustering human liver tumor expression profiles. G6 showed particularly
+  strong β-catenin pathway activity and reduced E-cadherin expression. These transcripts are lower in the
+  G6 expression class.
+associations:
+  - term:
+      id: GO:0098609
+      label: cell-cell adhesion
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:17187432
+        reference_title: Transcriptome classification of HCC is related to gene alterations and to new therapeutic
+          targets.
+        supports: SUPPORT
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Figures 5a and 5c document reduced E-cadherin transcript and protein expression in G6 tumors.
+          Source mappings include 201130_s_at (CDH1).
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.4067773
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 19
+      target_size: 526
+      overlap_genes: [CDH1]
+    curator_note: >-
+      CDH1 is the sole annotated carrier. Confidence rests on concordant E-cadherin RNA and protein
+      measurements in G6 tumors. The experiment did not directly measure cell-cell adhesion strength.
+  - term:
+      id: GO:0030054
+      label: cell junction
+    aspect: cellular_component
+    category: marker_driven_plausible
+    confidence: low
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    evidence:
+      - reference: PMID:17187432
+        reference_title: Transcriptome classification of HCC is related to gene alterations and to new therapeutic
+          targets.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          The released G6-low probe set contains additional junction-associated transcripts besides CDH1.
+          Source mappings include 208190_s_at (LSR), 202071_at (SDC4), 218863_s_at (TNS1).
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.005262347
+      p_adjust: 1.0
+      overlap: 7
+      query_size: 19
+      target_size: 2366
+      overlap_genes: [AGO2, CDH1, LSR, SDC4, SYT17, TNS1, TRIM15]
+    curator_note: >-
+      LSR, SDC4 and TNS1 are additional junction-associated transcripts in the lower arm. Seven of the
+      19 genes carry this broad component annotation (adjusted P = 1.0). The paper measured E-cadherin.
+      Expression of the other genes provides only a tentative junctional interpretation.
+published_analyses:
+  - reference: PMID:17187432
+    reference_title: Transcriptome classification of HCC is related to gene alterations and to new therapeutic
+      targets.
+    analysis_role: original
+    method: Affymetrix expression profiling and unsupervised clustering. Supplementary Table 4 supplies the
+      class-associated probesets. The independent qPCR classifier used a separate 16-gene panel.
+    membership_note: 'MSigDB assigns 33 source identifiers to 19 released symbols in Table 4S: G6_DN. The
+      benchmark query contains 21 symbols.'
+    data_url: https://inserm.hal.science/inserm-00130313/file/BoyaultRevised.pdf
+    summary: These transcripts are lower in the G6 expression class.
+  - reference: PMID:28434945
+    reference_title: Prognostic Biomarker Identification Through Integrating the Gene Signatures of Hepatocellular
+      Carcinoma Properties.
+    analysis_role: reanalysis
+    tool: Nearest-template prediction
+    method: Classified liver tumors using the published UP and DN arms together.
+    summary: Table 1 assigns 69 of 242 tumors in GSE14520 to the G6 signature.
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5440601/
+    membership_size: 84
+    membership_note: The reported size is for the combined signature.
+series: SERIES:BOYAULT_LIVER_CANCER_SUBCLASS_G6
+series_role: Lower in G6

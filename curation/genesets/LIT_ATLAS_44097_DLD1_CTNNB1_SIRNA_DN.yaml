@@ -1,0 +1,100 @@
+gene_set_id: LIT:ATLAS_44097_DLD1_CTNNB1_SIRNA_DN
+gene_set_name: ATLAS_44097_DLD1_CTNNB1_SIRNA_DN
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+series: SERIES:ATLAS_44097_DLD1_CTNNB1_SIRNA
+series_role: lower RNA, including canonical Wnt pathway and cell-cycle transcripts
+n_genes: 92
+description: In DLD1 colorectal carcinoma cells, 92 genes had lower RNA abundance in the comparison of beta-catenin
+  siRNA versus beta-galactosidase siRNA. CTNNB1 and AXIN2 are both lower in DLD1. Membership comes from E-GEOD-44097_A-AFFY-44-analytics.tsv,
+  contrast g4_g3, deposited by Stefan Krebs and colleagues and reanalyzed by EMBL-EBI Expression Atlas (CC
+  BY 4.0). Atlas used limma 3.28.21 at the probe level. Rows with adjusted P < 0.05 and log2 fold change ≤
+  −1 were mapped to unique approved HGNC symbols using Ensembl gene IDs and exact approved gene names for
+  unmapped IDs. Unresolved or ambiguous rows were discarded. Each symbol is counted once, and symbols passing
+  both signs were excluded.
+contexts:
+- term:
+    id: CL:0011108
+    label: colon epithelial cell
+  context_type: cell_type
+  role_note: The Atlas comparison uses DLD1 colorectal carcinoma cells.
+associations:
+- term:
+    id: GO:0060070
+    label: canonical Wnt signaling pathway
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: The targeted transcript is lower together with a transcriptional effector and a Wnt feedback
+    regulator. This supports a canonical Wnt transcriptional response in this line. Pinned human GOA annotates
+    4 of 87 mapped members to this term or a descendant (AXIN2, CTNNB1, DISC1, LEF1).
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-44097/E-GEOD-44097_A-AFFY-44-analytics.tsv
+    reference_title: E-GEOD-44097 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The released g4_g3 rows include CTNNB1 (probe 201533_at, log2 fold change -1.6, adjusted
+      P 0.0022961), LEF1 (probe 221558_s_at, log2 fold change -1.3, adjusted P 0.0014243), AXIN2 (probe 222696_at,
+      log2 fold change -1, adjusted P 0.005091).
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: Carrier membership for GO:0060070 uses human GOA propagated through the 2026-07-26 GO hierarchy.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-44097/E-GEOD-44097-configuration.xml
+    reference_title: E-GEOD-44097 assay groups
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: For contrast g4_g3, the numerator is g3 (test, 3 assay identifiers) and the denominator is
+      g4 (reference, 3). The signed comparison is 'siRNA beta-catenin' vs 'siRNA beta-galactosidase (control)'
+      in 'DLD1'. The study design and sample metadata document the comparison (https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-44097/E-GEOD-44097.idf.txt).
+  - reference: PMID:24467841
+    reference_title: Comprehensive analysis of β-catenin target genes in colorectal carcinoma cell lines with
+      deregulated Wnt/β-catenin signaling.
+    evidence_source: OTHER
+    supports: NEUTRAL
+    explanation: Source publication for the deposited study. Assay assignment and expression direction come
+      from the linked Atlas configuration and results.
+- term:
+    id: GO:0000082
+    label: G1/S transition of mitotic cell cycle
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: A small group involved in the transition into DNA synthesis has lower RNA. It cannot determine
+    cell-cycle phase occupancy. Pinned human GOA annotates 3 of 87 mapped members to this term or a descendant
+    (CDK6, MYC, PLK2).
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-44097/E-GEOD-44097_A-AFFY-44-analytics.tsv
+    reference_title: E-GEOD-44097 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The released g4_g3 rows include MYC (probe 202431_s_at, log2 fold change -1.4, adjusted P
+      0.003997), PLK2 (probe 201939_at, log2 fold change -1.2, adjusted P 0.00027248), CDK6 (probe 224847_at,
+      log2 fold change -1.1, adjusted P 0.0017759).
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: Carrier membership for GO:0000082 uses human GOA propagated through the 2026-07-26 GO hierarchy.
+published_analyses:
+- reference: PMID:24467841
+  reference_title: Comprehensive analysis of β-catenin target genes in colorectal carcinoma cell lines with
+    deregulated Wnt/β-catenin signaling.
+  analysis_role: original
+  tool: GSEA
+  method: Gene set enrichment analysis
+  annotation_source: KEGG and BioCarta
+  membership_note: The paper analyzed expression profiles from individual cell lines and compared enriched
+    pathways across lines. This Atlas list contains one thresholded direction from one line.
+  summary: Steroid hormone biosynthesis was enriched after beta-catenin RNAi across DLD1, SW480 and LS174T.

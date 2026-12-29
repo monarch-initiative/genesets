@@ -1,0 +1,116 @@
+gene_set_id: LIT:ORGANOID_KIDNEY_PODOCYTE
+gene_set_name: ORGANOID_KIDNEY_PODOCYTE
+collection: LIT:ORGANOID
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+series: SERIES:ORGANOID_KIDNEY_FIDELITY
+series_role: on_target_podocyte
+n_genes: 617
+description: >-
+  Marker genes of the "Maturing podocyte" cluster of a human iPSC-derived kidney
+  organoid (Lassé et al. 2023, PMID:37580326, Supplementary Table 4). An ON-TARGET
+  pole of SERIES:ORGANOID_KIDNEY_FIDELITY: the podocyte is the cell the protocol
+  exists to make, and the glomerular filtration barrier is what makes a kidney
+  organoid useful as a New Approach Methodology. MEMBERSHIP CAPTURE: the 617
+  distinct marker genes at adjusted p < 0.05 and avg_log2FC > 0.25, normalised to
+  approved HGNC symbols (release 2026-12-01; 14 alias-mapped, 7 unmatched and
+  dropped), giving 610 symbols. ANALYSIS NOTE worth recording for the series: the
+  on-target poles are HARDER to read than the off-target ones. This set's four
+  strongest terms are extracellular exosome and its synonyms, a notoriously
+  over-annotated compartment, and the kidney-specific biology sits well below them.
+  The off-target neural and muscle poles, by contrast, resolve to crisp
+  lineage-correct terms at the top. A reader scanning only the leading terms of each
+  cluster would therefore get a cleaner answer for the artifact than for the product.
+  N_GENES CONVENTION: n_genes is 617, the count the authors report for this
+  cluster, per the schema's "number of genes in the source set". The GMT row and
+  the counts quoted in the notes below are the 610 symbols that survive HGNC
+  normalisation, which is what was actually scored.
+  SEED_SOURCE SEMANTICS: `enrichment_recovered` means genesets-rs (Fisher,
+  Bonferroni < 0.05 over the five organoid sets x GO terms, goa_human, GO
+  releases/2026-07-26) recovered the term for this membership; `curator_added`
+  means it did not.
+associations:
+  - term:
+      id: GO:0032835
+      label: glomerulus development
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: cell_type_specific
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:37580326
+        reference_title: >-
+          An integrated organoid omics map extends modeling potential of kidney
+          disease.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          The authors identify this cluster as maturing podocytes, the glomerular
+          cell type, in their single-cell analysis of the organoid.
+    curator_note: >-
+      15 of 48 annotated genes, nominal p ~6e-12: the most specific on-target result
+      in the batch, and the one that matters for the model's purpose. Marked
+      confirmatory because a "maturing podocyte" marker list entails glomerular
+      development — the term is narrower than kidney development, but narrowness is
+      specificity, not non-entailment. Nephron development (22 of 104), kidney
+      development (28 of 207) and renal system development (28 of 213) are all
+      significant too, and the narrowest of them is still the most informative to
+      report.
+  - term:
+      id: GO:0070161
+      label: anchoring junction
+    aspect: cellular_component
+    category: core_component
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    insight: mechanistic
+    curator_note: >-
+      88 of 888 annotated genes, nominal p ~3e-23, with cell-substrate junction at
+      51 of 414. Mechanistic for this cell type: a podocyte's defining structure is
+      its interdigitating foot processes anchored to the glomerular basement
+      membrane, and junction and substrate-adhesion machinery is the molecular form
+      that takes. Not entailed by "podocyte marker list".
+  - term:
+      id: GO:0036057
+      label: slit diaphragm
+    aspect: cellular_component
+    category: core_component
+    confidence: high
+    specificity: cell_type_specific
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      The podocyte's defining structure, named in this set's description and NOT
+      recovered by enrichment. GO knows only 8 human genes for it and this membership
+      carries 5 of them — NPHS1, NPHS2, CD2AP, MAGI2 and PODXL, which is as close to
+      the canonical slit-diaphragm complex as a marker list gets. It is nonetheless
+      not significant: an 8-gene term cannot clear a Bonferroni threshold from 5
+      overlaps. Recorded so this set is not scored as full recall merely because its
+      other entries are terms enrichment already returned. The biology is present and
+      correctly annotated; the method cannot see a term this small.
+  - term:
+      id: GO:0070062
+      label: extracellular exosome
+    aspect: cellular_component
+    category: nonspecific
+    confidence: high
+    specificity: ubiquitous
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    artifact_cause: over_annotation
+    insight: confirmatory
+    curator_note: >-
+      The set's single strongest term (164 of 2,102, nominal p ~1e-31) and
+      uninformative. GO:0070062 carries over two thousand human genes, largely from
+      bulk proteomic surveys of vesicle preparations, so almost any sizeable human
+      gene list is enriched for it. It is the top term for three of the five sets in
+      this batch, which is itself the diagnosis. Filed as nonspecific with
+      artifact_cause over_annotation.

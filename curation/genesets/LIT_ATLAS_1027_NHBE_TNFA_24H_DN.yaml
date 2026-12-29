@@ -1,0 +1,87 @@
+gene_set_id: LIT:ATLAS_1027_NHBE_TNFA_24H_DN
+gene_set_name: ATLAS_1027_NHBE_TNFA_24H_DN
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+series: SERIES:ATLAS_1027_NHBE_TNFA_24H
+series_role: lower RNA, including epithelial keratin transcripts
+n_genes: 29
+description: Primary normal human bronchial epithelial cells showed 29 genes with lower RNA for 10 ng/mL TNF-alpha
+  versus HBSS vehicle at 24 hours. The IDF names Sam Ansari as submitter and Martin et al. as the publication
+  authors. The study used HBSS as the matched vehicle. Membership comes from E-MTAB-1027_A-AFFY-44-analytics.tsv,
+  contrast g3_g15, submitted by Sam Ansari and reanalyzed by EMBL-EBI Expression Atlas (CC BY 4.0). Atlas
+  used limma 3.28.21 at the probe level. Rows with adjusted P < 0.05 and log2 fold change ≤ −1 were mapped
+  to unique approved HGNC symbols using Ensembl gene IDs and exact approved gene names for unmapped IDs. Unresolved
+  or ambiguous rows were discarded. Each symbol is counted once, and symbols passing both signs were excluded.
+contexts:
+- term:
+    id: CL:0002328
+    label: bronchial epithelial cell
+  context_type: cell_type
+  role_note: The ontology term records the lineage represented by the Primary normal human bronchial epithelial
+    cells in the Atlas contrast.
+- term:
+    id: PR:000000134
+    label: tumor necrosis factor
+  context_type: experimental_condition
+  role_note: 10 ng/mL TNF-alpha versus HBSS vehicle at 24 hours.
+associations:
+- term:
+    id: GO:0005882
+    label: intermediate filament
+  aspect: cellular_component
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: Four epithelial keratin transcripts decrease together. The array does not measure filament
+    structure or establish loss of epithelial identity. Pinned human GOA annotates 4 of 29 mapped members
+    to this term or a descendant (KRT13, KRT15, KRT16, KRT4).
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-1027/E-MTAB-1027_A-AFFY-44-analytics.tsv
+    reference_title: E-MTAB-1027 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The released g3_g15 rows include KRT15 (probe 204734_at, log2 fold change -2, adjusted P
+      2.269e-06), KRT13 (probe 207935_s_at, log2 fold change -1.4, adjusted P 0.00028098), KRT4 (probe 213240_s_at,
+      log2 fold change -1.2, adjusted P 0.00093799), KRT16 (probe 209800_at, log2 fold change -1.2, adjusted
+      P 0.00021735).
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: Carrier membership for GO:0005882 uses human GOA propagated through the 2026-07-26 GO hierarchy.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-1027/E-MTAB-1027-configuration.xml
+    reference_title: E-MTAB-1027 assay groups
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: For contrast g3_g15, the numerator is g15 (test, 3 assay identifiers) and the denominator
+      is g3 (reference, 3). The signed comparison is 'tumor necrosis factor-alpha; 10 nanogram per milliliter'
+      vs 'none' at '24 hour'. The study design and sample metadata document the comparison (https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-1027/E-MTAB-1027.idf.txt).
+  - reference: PMID:22651900
+    reference_title: Assessment of network perturbation amplitudes by applying high-throughput data to causal
+      biological networks.
+    evidence_source: IN_VITRO
+    supports: NEUTRAL
+    explanation: Martin et al. describe the harvest schedule for TNF and HBSS exposures. Atlas assay groups
+      g15 and g3 identify the 10 ng/mL dose and matched 24-hour control used for this list.
+    snippet: harvested after the desired treatment length (30 minutes, 2 hours, 4 hours, or 24 hours)
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-1027/E-MTAB-1027.idf.txt
+    reference_title: E-MTAB-1027 investigation description
+    evidence_source: OTHER
+    supports: NEUTRAL
+    explanation: The deposited record identifies Sam Ansari as submitter and lists Martin et al. as the authors
+      of the associated publication.
+published_analyses:
+- reference: PMID:22651900
+  reference_title: Assessment of network perturbation amplitudes by applying high-throughput data to causal
+    biological networks.
+  analysis_role: original
+  tool: Network Perturbation Amplitude scoring
+  membership_note: The paper scored transcriptional responses across its experiment using causal network models.
+    The curated list contains genes passing the signed thresholds in one Atlas contrast.
+  summary: The authors applied network models of inflammatory signaling and cell cycle progression.

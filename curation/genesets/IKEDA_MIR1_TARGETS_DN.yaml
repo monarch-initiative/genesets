@@ -1,0 +1,175 @@
+gene_set_id: MSIGDB:IKEDA_MIR1_TARGETS_DN
+gene_set_name: IKEDA_MIR1_TARGETS_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 7
+description: >-
+  Predicted miR-1 targets with lower mRNA abundance in hypertrophic calcineurin-transgenic mouse hearts
+  compared with nontransgenic controls. The source contrast in Table S3 is transgenic divided by nontransgenic
+  expression. The human MSigDB projection contains 7 genes from 13 mouse array probes. The deposited mRNA
+  data from four hearts per group independently confirm the direction of every probe. The prediction filter
+  identifies candidate miR-1 substrates. Direct miR-1 binding and protein responses were not measured
+  for each member.
+series: SERIES:IKEDA_MIR1_TARGETS
+series_role: lower_in_calcineurin_transgenic_hearts
+contexts:
+  - term:
+      id: UBERON:0000948
+      label: heart
+    context_type: anatomical_structure
+    role_note: The arrays measured RNA from whole hearts of calcineurin-transgenic and nontransgenic mice.
+associations:
+  - term:
+      id: GO:0098808
+      label: mRNA cap binding
+    aspect: molecular_function
+    category: marker_driven_plausible
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      EIF4E is the sole cap-binding protein among the seven released genes. Lower EIF4E mRNA supports
+      a change in one cap-binding factor. Cap-binding activity and overall protein synthesis were not
+      measured in this contrast.
+    evidence:
+      - reference: PMID:19188439
+        reference_title: MicroRNA-1 negatively regulates expression of the hypertrophy-associated calmodulin
+          and Mef2a genes.
+        supports: NEUTRAL
+        evidence_source: MODEL_ORGANISM
+        explanation: >-
+          The deposited ratio for mouse Eif4e probe 1450909_at is 0.57 in transgenic versus nontransgenic
+          hearts. It maps to EIF4E in the human projection.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.001441738
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 7
+      target_size: 4
+      overlap_genes: [EIF4E]
+  - term:
+      id: GO:0000381
+      label: regulation of alternative mRNA splicing, via spliceosome
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      RBFOX1 supplies the only annotated overlap. Its reduced mRNA identifies one splicing regulator in
+      the lower arm. These probe measurements do not determine the direction of any exon-usage change.
+    evidence:
+      - reference: PMID:19188439
+        reference_title: MicroRNA-1 negatively regulates expression of the hypertrophy-associated calmodulin
+          and Mef2a genes.
+        supports: NEUTRAL
+        evidence_source: MODEL_ORGANISM
+        explanation: >-
+          Probe 1455358_at maps to RBFOX1 and has a transgenic/control mean ratio of 0.25 in the deposited
+          matrix.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.02462152
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 7
+      target_size: 69
+      overlap_genes: [RBFOX1]
+published_analyses:
+  - reference: PMID:33242410
+    reference_title: Circulating miRNA Spaceflight Signature Reveals Targets for Countermeasure Development.
+    analysis_role: reanalysis
+    tool: RBiomirGS v0.2.12
+    method: C2 gene set analysis of mouse miRNA-seq after simulated spaceflight stressors.
+    annotation_source: MSigDB C2
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8441986/#F3
+    membership_note: Figure 3G identifies this arm by name without a tested gene count.
+    summary: Figure 3G plots this named set among predicted suppressed pathways in the miRNA-seq analysis.
+      Its circle sizes encode statistical significance and color encodes suppression. The figure gives
+      no numerical value for an individual circle.
+    reported_terms:
+      - reported_label: IKEDA_MIR1_TARGETS_DN
+        authors_stance: reported
+    correction: Study used an FDR cutoff of 0.25.
+  - reference: PMID:31701892
+    reference_title: 'Identification of novel risk loci, causal insights, and heritable risk for Parkinson''s
+      disease: a meta-analysis of genome-wide association studies.'
+    analysis_role: reanalysis
+    tool: FUMA
+    method: Gene set enrichment of collapsed Parkinson disease GWAS summary statistics.
+    annotation_source: Study pathway collection
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8422160/
+    membership_note: The Results identify the DN signature. The authors group it with calcium transporter
+      signals in their GWAS analysis.
+    summary: The DN set was one of ten significant results among 10,651 tested sets at FDR below 0.05.
+      The Results give the threshold for this group. The calcium-transporter label is the GWAS authors’
+      interpretation.
+    reported_terms:
+      - reported_label: IKEDA_MIR1_TARGETS_DN
+        authors_stance: highlighted
+        significant: true
+    correction: Study-reported false discovery rate
+  - reference: PMID:31794606
+    reference_title: Targeting chronic NFAT activation with calcineurin inhibitors in diffuse large B-cell
+      lymphoma.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: Enrichment in transcripts regulated by cyclosporin A in HBL-1 lymphoma cells.
+    annotation_source: MSigDB v5.1 C2
+    data_url: https://publikationen.uni-tuebingen.de/xmlui/bitstream/handle/10900/124613/Dissertation%20PB_final.pdf?isAllowed=y&sequence=4#page=94
+    membership_note: Supplemental Table 4, reproduced in the first author's dissertation, lists seven
+      measured genes.
+    summary: The DN row is in the downregulated-signatures section of Supplemental Table 4. The reported
+      enrichment score is 0.763 with a permutation P value of 0.0272.
+    reported_terms:
+      - reported_label: IKEDA_MIR1_TARGETS_DN
+        authors_stance: reported
+        p_value: 0.0272
+    membership_size: 7
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 6
+    membership_note: The worksheet reports 6 tested genes for this 7-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Up, tests the higher direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: IKEDA_MIR1_TARGETS_DN
+        authors_stance: reported
+        p_value: 0.6336
+        p_adjust: 0.89076
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 6
+    membership_note: The worksheet reports 6 tested genes for this 7-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Dn, tests the lower direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: IKEDA_MIR1_TARGETS_DN
+        authors_stance: reported
+        p_value: 0.36643
+        p_adjust: 1

@@ -1,0 +1,100 @@
+gene_set_id: LIT:ATLAS_44097_SW480_CTNNB1_SIRNA_UP
+gene_set_name: ATLAS_44097_SW480_CTNNB1_SIRNA_UP
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+series: SERIES:ATLAS_44097_SW480_CTNNB1_SIRNA
+series_role: higher RNA, including matrix-binding proteins and Wnt receptors
+n_genes: 364
+description: In SW480 colorectal carcinoma cells, 364 genes had higher RNA abundance in the comparison of
+  beta-catenin siRNA versus beta-galactosidase siRNA. AXIN2 is lower. CTNNB1 misses the signed thresholds
+  in SW480. Membership comes from E-GEOD-44097_A-AFFY-44-analytics.tsv, contrast g1_g2, deposited by Stefan
+  Krebs and colleagues and reanalyzed by EMBL-EBI Expression Atlas (CC BY 4.0). Atlas used limma 3.28.21 at
+  the probe level. Rows with adjusted P < 0.05 and log2 fold change ≥ +1 were mapped to unique approved HGNC
+  symbols using Ensembl gene IDs and exact approved gene names for unmapped IDs. Unresolved or ambiguous rows
+  were discarded. Each symbol is counted once, and symbols passing both signs were excluded.
+contexts:
+- term:
+    id: CL:0011108
+    label: colon epithelial cell
+  context_type: cell_type
+  role_note: The Atlas comparison uses SW480 colorectal carcinoma cells.
+associations:
+- term:
+    id: GO:0050840
+    label: extracellular matrix binding
+  aspect: molecular_function
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: Matrix-binding proteins contribute to the higher arm in this colorectal carcinoma line. The
+    expression contrast did not measure matrix attachment. Pinned human GOA annotates 6 of 346 mapped members
+    to this term or a descendant (ADAM9, ADGRG6, CCN1, SPARC, TGFBI, THBS1).
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-44097/E-GEOD-44097_A-AFFY-44-analytics.tsv
+    reference_title: E-GEOD-44097 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The released g1_g2 rows include SPARC (probe 200665_s_at, log2 fold change +1.9, adjusted
+      P 3.7407e-05), THBS1 (probe 201110_s_at, log2 fold change +1.8, adjusted P 0.0034699), TGFBI (probe
+      201506_at, log2 fold change +1.6, adjusted P 7.2704e-05).
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: Carrier membership for GO:0050840 uses human GOA propagated through the 2026-07-26 GO hierarchy.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-44097/E-GEOD-44097-configuration.xml
+    reference_title: E-GEOD-44097 assay groups
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: For contrast g1_g2, the numerator is g2 (test, 3 assay identifiers) and the denominator is
+      g1 (reference, 3). The signed comparison is 'siRNA beta-catenin' vs 'siRNA beta-galactosidase (control)'
+      in 'SW480'. The study design and sample metadata document the comparison (https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-44097/E-GEOD-44097.idf.txt).
+  - reference: PMID:24467841
+    reference_title: Comprehensive analysis of β-catenin target genes in colorectal carcinoma cell lines with
+      deregulated Wnt/β-catenin signaling.
+    evidence_source: OTHER
+    supports: NEUTRAL
+    explanation: Source publication for the deposited study. Assay assignment and expression direction come
+      from the linked Atlas configuration and results.
+- term:
+    id: GO:0017147
+    label: Wnt-protein binding
+  aspect: molecular_function
+  category: marker_driven_plausible
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: Three Wnt-binding receptor transcripts rise after beta-catenin knockdown. They give a receptor-level
+    observation without establishing ligand occupancy. Pinned human GOA annotates 3 of 346 mapped members
+    to this term or a descendant (FZD1, FZD5, ROR1).
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-44097/E-GEOD-44097_A-AFFY-44-analytics.tsv
+    reference_title: E-GEOD-44097 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The released g1_g2 rows include FZD1 (probe 204451_at, log2 fold change +1.9, adjusted P
+      5.7034e-05), ROR1 (probe 205805_s_at, log2 fold change +1.7, adjusted P 6.8465e-05), FZD5 (probe 221245_s_at,
+      log2 fold change +1, adjusted P 0.0066082).
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: Carrier membership for GO:0017147 uses human GOA propagated through the 2026-07-26 GO hierarchy.
+published_analyses:
+- reference: PMID:24467841
+  reference_title: Comprehensive analysis of β-catenin target genes in colorectal carcinoma cell lines with
+    deregulated Wnt/β-catenin signaling.
+  analysis_role: original
+  tool: GSEA
+  method: Gene set enrichment analysis
+  annotation_source: KEGG and BioCarta
+  membership_note: The paper analyzed expression profiles from individual cell lines and compared enriched
+    pathways across lines. This Atlas list contains one thresholded direction from one line.
+  summary: Steroid hormone biosynthesis was enriched after beta-catenin RNAi across DLD1, SW480 and LS174T.
