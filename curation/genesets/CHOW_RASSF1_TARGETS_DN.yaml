@@ -1,0 +1,145 @@
+gene_set_id: MSIGDB:CHOW_RASSF1_TARGETS_DN
+gene_set_name: CHOW_RASSF1_TARGETS_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 31
+description: >-
+  Transcripts classed as decreased in human nasopharyngeal carcinoma C666-1 cells stably expressing the A
+  isoform of the RASSF1 tumor suppressor, relative to control cells. The 30 negative probe rows in Table 1
+  exactly match the MSigDB input identifiers. None has the same literal gene symbol in the published and current
+  mappings. MSigDB maps 29 probes to 29 distinct symbols. The MyGeneSet benchmark query adds AKR1B10 and SNRPD2.
+associations:
+  - term:
+      id: GO:0032924
+      label: activin receptor signaling pathway
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: membership_gap
+    insight: mechanistic
+    evidence:
+      - reference: PMID:16116475
+        reference_title: Identification of RASSF1A modulated genes in nasopharyngeal carcinoma.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          The authors tested the relationship between increased activin beta E and repression of the downstream
+          regulator in the carcinoma cells. This is the mechanistic link for the decreased arm.
+        snippet: repression of Id2 was mediated by the overexpression of activin betaE
+    curator_note: >-
+      ID2 is absent from the released signature. The paper identifies it as the repressed downstream target
+      of activin beta E. The corresponding negative probe (204907_s_at, −3.16) maps to BCL3 in MSigDB. The
+      membership gap precludes treating BCL3 as the target validated by the authors.
+  - term:
+      id: GO:0006396
+      label: RNA processing
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:16116475
+        reference_title: Identification of RASSF1A modulated genes in nasopharyngeal carcinoma.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          Table 1 lists several reduced ribonucleoprotein transcripts. The authors independently confirmed
+          decreases for two selected members of that published group.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.142523
+      p_adjust: 1.0
+      overlap: 3
+      query_size: 31
+      target_size: 823
+      overlap_genes: [EXOSC4, SNRPD1, SNRPD2]
+    curator_note: >-
+      EXOSC4 and SNRPD1 carry the RNA-processing annotation in the release. Table 1 groups the corresponding
+      negative probes under RNA processing but names different proteins. The publication and the mapped set
+      agree at the process level. SNRPD2 occurs only in the benchmark query.
+  - term:
+      id: GO:0051726
+      label: regulation of cell cycle
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:16116475
+        reference_title: Identification of RASSF1A modulated genes in nasopharyngeal carcinoma.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          Table 1 groups reduced transcripts under cell cycle and mitosis or proliferation. A cell-cycle kinase
+          subunit was among the selected genes validated in transfectants.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.2137336
+      p_adjust: 1.0
+      overlap: 3
+      query_size: 31
+      target_size: 1002
+      overlap_genes: [INO80B, KLHL21, RUNX3]
+    curator_note: >-
+      KLHL21, INO80B and RUNX3 carry the cell-cycle regulation annotation in the release. CKS2 is absent from
+      this arm. Its negative probe maps to FOXO3. That validation therefore supports the source biology and
+      supplies no gene-specific validation of FOXO3.
+published_analyses:
+  - reference: PMID:16116475
+    reference_title: Identification of RASSF1A modulated genes in nasopharyngeal carcinoma.
+    analysis_role: original
+    method: >-
+      Group signed probe rows from stable RASSF1A transfectants into functional categories in Table 1.
+    membership_size: 57
+    membership_note: >-
+      Table 1 covers all 57 signed probes. This signature uses its 30 negative rows.
+    data_url: https://www.nature.com/articles/1209001/tables/1
+    summary: >-
+      The authors group the rows by functions including transcription and signal transduction, RNA processing
+      and cell cycle. Table 1 supplies signed mean fold changes without category-level enrichment statistics.
+  - reference: PMID:26716651
+    reference_title: Inhibiting the anaphase promoting complex/cyclosome induces a metaphase arrest and cell
+      death in multiple myeloma cells.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: >-
+      Compare multiple myeloma expression profiles stratified by Cdh1 expression.
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4826190/#T2
+    summary: >-
+      Table 2 places this signature among the top ten pathways for the low-Cdh1 group (ES 0.74, NES 1.95,
+      nominal P < 0.0001). The paper reports an upper bound for P.
+    reported_terms:
+      - reported_label: CHOW_RASSF1_TARGETS_DN
+        authors_stance: reported
+        significant: true
+    membership_size: 15
+    membership_note: The historical analysis mapped 15 genes.
+  - reference: PMID:31984950
+    reference_title: Microarray Analysis of Differential Gene Expression in Alzheimer's Disease Identifies
+      Potential Biomarkers with Diagnostic Value.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: >-
+      Analyze genes downregulated in Alzheimer disease using MSigDB C2 v6.2.
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7001516/
+    summary: >-
+      The results text includes the signature among seven downregulated gene sets meeting P < 0.05. The displayed
+      Figure 6 panels illustrate four other sets.
+    reported_terms:
+      - reported_label: CHOW_RASSF1_TARGETS_DN
+        authors_stance: reported
+        significant: true

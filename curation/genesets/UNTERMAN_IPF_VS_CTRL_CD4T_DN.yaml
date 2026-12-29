@@ -1,0 +1,174 @@
+gene_set_id: MSIGDB:UNTERMAN_IPF_VS_CTRL_CD4T_DN
+gene_set_name: UNTERMAN_IPF_VS_CTRL_CD4T_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 10
+description: >-
+  Unterman et al. compared peripheral blood CD4 T cells from 25 patients with idiopathic pulmonary fibrosis
+  (IPF) and 13 matched controls. Stable and progressive cases were pooled. Eleven rows in the authors’ preprint
+  Table E2 (page 2) had lower average expression in IPF and an adjusted P value below 0.05. They match all
+  11 MSigDB source identifiers for this arm of the published Table E4 contrast. HIST1H1E maps to H1-4 and
+  MTRNR2L12 lacks a released symbol. MSigDB and MyGeneSet agree on all ten released genes. Two AP-1 subunit
+  transcripts and two regulators of mRNA decay are prominent in this small set.
+contexts:
+  - term:
+      id: MONDO:0800504
+      label: idiopathic pulmonary fibrosis
+    context_type: disease
+    role_note: The patient group pools both IPF outcome groups.
+  - term:
+      id: CL:0000624
+      label: CD4-positive, alpha-beta T cell
+    context_type: cell_type
+    role_note: The authors compared expression within the CD4 T-cell population.
+  - term:
+      id: UBERON:0000178
+      label: blood
+    context_type: anatomical_structure
+    role_note: Peripheral blood supplied the mononuclear cells at diagnosis.
+associations:
+  - term:
+      id: GO:0035976
+      label: transcription factor AP-1 complex
+    aspect: cellular_component
+    category: core_component
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      FOS and JUNB encode AP-1 subunits. Both have lower average expression in IPF. JUNB was detected in
+      a slightly larger fraction of IPF cells even though its mean was lower. The pair identifies a transcriptional
+      component of this contrast. Neither assembly of the complex nor DNA binding was measured.
+    evidence:
+      - reference: PMID:37163015
+        reference_title: Single-cell profiling reveals immune aberrations in progressive idiopathic pulmonary
+          fibrosis.
+        supports: SUPPORT
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          The CD4 worksheet gives average log fold changes of −0.398 for FOS and −0.464 for JUNB. JUNB was
+          detected in 93.1% of IPF cells and 87.5% of control cells.
+      - reference: PMID:38717443
+        reference_title: Single-Cell Profiling Reveals Immune Aberrations in Progressive Idiopathic Pulmonary
+          Fibrosis.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Figure 3A compares gene expression in the combined IPF cohort with matched controls across immune
+          cell types. Table E4 supplies the full differential expression results.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 3.578806e-06
+      p_adjust: 0.07509767
+      overlap: 2
+      query_size: 10
+      target_size: 6
+      overlap_genes: [FOS, JUNB]
+  - term:
+      id: GO:0061014
+      label: positive regulation of mRNA catabolic process
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: mechanistic
+    curator_note: >-
+      BTG2 and ZFP36 are positive regulators of mRNA decay. Their lower transcript levels identify a post-transcriptional
+      component alongside the AP-1 genes. The patient data do not measure RNA half-lives or establish a
+      change in T-cell quiescence.
+    evidence:
+      - reference: PMID:37163015
+        reference_title: Single-cell profiling reveals immune aberrations in progressive idiopathic pulmonary
+          fibrosis.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          BTG2 and ZFP36 have average log fold changes of −0.317 and −0.543, respectively, in the IPF versus
+          control worksheet.
+      - reference: PMID:32165587
+        reference_title: mRNA destabilization by BTG1 and BTG2 maintains T cell quiescence.
+        supports: SUPPORT
+        evidence_source: MODEL_ORGANISM
+        explanation: >-
+          Work in mouse T cells linked BTG1 and BTG2 to mRNA deadenylation and decay. BTG2 is the member
+          of this pair present in the human IPF signature.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.00139002
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 10
+      target_size: 110
+      overlap_genes: [BTG2, ZFP36]
+  - term:
+      id: GO:0017017
+      label: MAP kinase tyrosine/serine/threonine phosphatase activity
+    aspect: molecular_function
+    category: marker_driven_plausible
+    confidence: low
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      DUSP2 is the only annotated MAP kinase phosphatase in the signature. It has the largest negative average
+      log fold change among the ten released genes. Its abundance gives limited evidence about phosphatase
+      activity or the phosphorylation state of MAP kinases.
+    evidence:
+      - reference: PMID:37163015
+        reference_title: Single-cell profiling reveals immune aberrations in progressive idiopathic pulmonary
+          fibrosis.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          The DUSP2 row reports an average log fold change of −0.570 and detection in 21.1% of IPF cells
+          versus 36.3% of control cells.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.006678286
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 10
+      target_size: 13
+      overlap_genes: [DUSP2]
+  - term:
+      id: GO:0016494
+      label: C-X-C chemokine receptor activity
+    aspect: molecular_function
+    category: marker_driven_plausible
+    confidence: low
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      CXCR4 provides the sole C-X-C chemokine receptor annotation. Its lower transcript level describes
+      the sampled blood cells. This comparison did not measure receptor activity or movement of CD4 T cells
+      between blood and lung.
+    evidence:
+      - reference: PMID:37163015
+        reference_title: Single-cell profiling reveals immune aberrations in progressive idiopathic pulmonary
+          fibrosis.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          CXCR4 had an average log fold change of −0.287 and was detected in 53.4% of CD4 T cells from patients
+          and 61.5% from controls.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.004627717
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 10
+      target_size: 9
+      overlap_genes: [CXCR4]

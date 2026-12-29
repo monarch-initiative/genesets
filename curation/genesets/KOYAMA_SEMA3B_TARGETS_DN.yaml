@@ -1,0 +1,149 @@
+gene_set_id: MSIGDB:KOYAMA_SEMA3B_TARGETS_DN
+gene_set_name: KOYAMA_SEMA3B_TARGETS_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 364
+description: >-
+  Koyama et al. compared NCI-H1299 lung carcinoma cells stably expressing SEMA3B with controls. The two sheets
+  contain expression ratios from the same comparison. The lower sheet contains 508 rows. Of 489 MSigDB source
+  accessions, 488 match after version removal. The worksheet gives a different TERT accession. The 364 released
+  symbols yield a 374-symbol benchmark query with eleven additions and one omission.
+associations:
+  - term:
+      id: GO:0005159
+      label: insulin-like growth factor receptor binding
+    aspect: molecular_function
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:18985860
+        reference_title: Identification of IGFBP-6 as an effector of the tumor suppressor activity of SEMA3B.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          The authors partially rescued growth by adding insulin-like growth factor II. The lower worksheet
+          gives AF318382 a ratio of 0.412. The array and ligand-addition experiments address different questions.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.03223945
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 346
+      target_size: 16
+      overlap_genes: [ARRB1, IGF2]
+    curator_note: >-
+      IGF2 and ARRB1 carry insulin-like growth factor receptor binding. The release maps accession AF318382
+      to IGF2, although the original sheet calls it pp9974 and supplies no symbol. IGFBP6 is absent from this
+      arm. Lower ligand RNA is compatible with the growth phenotype, but its endogenous contribution was not
+      tested.
+  - term:
+      id: GO:0007049
+      label: cell cycle
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:18985860
+        reference_title: Identification of IGFBP-6 as an effector of the tumor suppressor activity of SEMA3B.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          Supplementary Material 2 reports lower polo-like kinase and cyclin-dependent kinase subunit transcripts.
+          The authors tested colony formation separately.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.06134946
+      p_adjust: 1.0
+      overlap: 23
+      query_size: 346
+      target_size: 914
+      overlap_genes: [BROX, CENPN, CENPU, CKS1B, CUL1, DTL, EXOC4, FBXL7, FZR1, HAUS3, KLHDC8B, NCAPD2, NEK2,
+        PDE4DIP, PLK1, PSMA8, PSMB4, SGO1, TBCE, TDRD9, TERT, TICRR, XRCC2]
+    curator_note: >-
+      PLK1, CKS1B and SGO1 identify a cell cycle component among the released lower genes. The decreases are
+      compatible with reduced growth. They do not establish arrest at a particular phase.
+published_analyses:
+  - reference: PMID:18985860
+    reference_title: Identification of IGFBP-6 as an effector of the tumor suppressor activity of SEMA3B.
+    analysis_role: original
+    method: Tabulate microarray expression ratios in stable semaphorin-expressing cells relative to controls.
+    membership_size: 508
+    membership_note: Supplementary Material 2 has 508 lower probe rows. MSigDB maps 489 source accessions
+      to 364 symbols.
+    data_url: https://static-content.springer.com/esm/art%3A10.1038%2Fonc.2008.263/MediaObjects/41388_2008_BFonc2008263_MOESM37_ESM.xls
+    summary: The lower list records RNA decreases. The paper separately tested the effect of adding insulin-like
+      growth factor II.
+  - reference: PMID:31877778
+    reference_title: N-Terminal Truncated Myb with New Transcriptional Activity Produced Through Use of an
+      Alternative MYB Promoter in Salivary Gland Adenoid Cystic Carcinoma.
+    analysis_role: reanalysis
+    tool: clusterProfiler
+    method: Test overrepresentation in differentially expressed genes after Myb expression.
+    membership_size: 411
+    membership_note: Table S3 lists this signature size in a background of 21,105 genes.
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7016764/#app1-cancers-12-00045
+    summary: Table S3 reports 11 of 218 query genes in the full-length Myb, higher genes comparison.
+    reported_terms:
+      - reported_label: KOYAMA_SEMA3B_TARGETS_DN
+        authors_stance: reported
+        p_value: 0.003782685328
+        p_adjust: 0.03379091896
+        significant: true
+  - reference: PMID:25519355
+    reference_title: Pathway-based analysis of rare and common variants to test for association with blood
+      pressure.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: Test chromosome 3 associations with mean arterial pressure.
+    membership_size: 18
+    membership_note: The chromosome-restricted analysis included 18 signature genes.
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4143690/#T2
+    correction: False discovery rate
+    summary: The authors highlighted this signature with NES 2.226 for mean arterial pressure.
+    reported_terms:
+      - reported_label: KOYAMA_SEMA3B_TARGETS_DN
+        authors_stance: highlighted
+        p_adjust: 0.04
+        significant: true
+  - reference: PMID:25519355
+    reference_title: Pathway-based analysis of rare and common variants to test for association with blood
+      pressure.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: Test chromosome 3 associations with systolic minus diastolic pressure.
+    membership_size: 18
+    membership_note: The chromosome-restricted analysis included 18 signature genes.
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4143690/#T3
+    correction: False discovery rate
+    summary: The authors highlighted this signature with NES 2.227 for systolic minus diastolic pressure.
+    reported_terms:
+      - reported_label: KOYAMA_SEMA3B_TARGETS_DN
+        authors_stance: highlighted
+        p_adjust: 0.042
+        significant: true
+  - reference: PMID:30577835
+    reference_title: 'GSAE: an autoencoder with embedded gene-set nodes for genomics functional characterization.'
+    analysis_role: reanalysis
+    tool: GSAE
+    method: Rank gene-set contributions to a breast cancer subtype autoencoder feature.
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6302374/#Tab3
+    summary: Table 3 lists the signature in down-superset 1 with gsScore 0.176 and model weight 0.094.
+    reported_terms:
+      - reported_label: KOYAMA_SEMA3B_TARGETS_DN
+        authors_stance: reported
+series: SERIES:KOYAMA_SEMA3B_TARGETS
+series_role: down

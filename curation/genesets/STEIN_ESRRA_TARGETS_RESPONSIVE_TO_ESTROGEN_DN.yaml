@@ -1,0 +1,241 @@
+gene_set_id: MSIGDB:STEIN_ESRRA_TARGETS_RESPONSIVE_TO_ESTROGEN_DN
+gene_set_name: STEIN_ESRRA_TARGETS_RESPONSIVE_TO_ESTROGEN_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 45
+description: >-
+  Stein et al. profiled ESRRA activation and estradiol treatment in separate comparisons in human MCF-7 cells. All
+  46 class III probes in Supplementary Table S2 decreased with ESRRA activation and increased with estradiol. The
+  DN designation follows ESRRA. The MSigDB brief description reverses the estradiol sign. The release maps 41 genes.
+  MyGeneSet adds MCM7, SERPINB8, TMPRSS4 and UXT. All 45 query symbols enter the pinned GOA background.
+series: SERIES:STEIN_ESRRA_TARGETS_RESPONSIVE_TO_ESTROGEN
+series_role: lower_with_ESRRA_higher_with_estradiol
+contexts:
+  - term:
+      id: CHEBI:16469
+      label: 17beta-estradiol
+    context_type: chemical_perturbagen
+    role_note: Estradiol increased expression of the probes in this arm. ESRRA regulation was assessed separately
+      in the same MCF-7 cell line.
+associations:
+  - term:
+      id: GO:0006260
+      label: DNA replication
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:18974123
+        reference_title: Estrogen-related receptor alpha is critical for the growth of estrogen receptor-negative
+          breast cancer.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          The authors define class III as estradiol-induced and ESRRA-repressed in the Figure 1B analysis. Table
+          S2 lists the replication factors and their two fold changes.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 2.580645e-17
+      p_adjust: 5.415225e-13
+      overlap: 14
+      query_size: 45
+      target_size: 211
+      overlap_genes: [CDC6, DTL, FEN1, GINS2, GINS3, MCM10, MCM2, MCM5, MCM6, MCM7, PCNA, POLE2, RRM1, WDHD1]
+    curator_note: >-
+      FEN1, CDC6, GINS2, GINS3, PCNA, POLE2 and several MCM genes place DNA replication at the center of class III.
+      The Table S2 probes were higher with estradiol and lower with ESRRA activation. MCM7 contributes to the benchmark
+      overlap only through the expanded query.
+  - term:
+      id: GO:0042555
+      label: MCM complex
+    aspect: cellular_component
+    category: core_component
+    confidence: high
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 8.215014e-09
+      p_adjust: 0.0001723838
+      overlap: 4
+      query_size: 45
+      target_size: 11
+      overlap_genes: [MCM2, MCM5, MCM6, MCM7]
+    curator_note: >-
+      MCM2, MCM5 and MCM6 are released constituents of the replication helicase complex. MCM7 is an additional benchmark
+      mapping. The expression change concerns these particular subunits and does not measure assembly of the complex.
+  - term:
+      id: GO:0000082
+      label: G1/S transition of mitotic cell cycle
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:18974123
+        reference_title: Estrogen-related receptor alpha is critical for the growth of estrogen receptor-negative
+          breast cancer.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          Figure 1C gives cyclin E2 as the class III example of opposite responses.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.0005716613
+      p_adjust: 1.0
+      overlap: 3
+      query_size: 45
+      target_size: 70
+      overlap_genes: [CCNE2, CDC25A, SKP2]
+    curator_note: >-
+      CCNE2, CDC25A and SKP2 carry the G1/S transition annotation. The authors validated the opposing expression
+      responses of CCNE2. The cell-cycle phase distribution was not measured by the array.
+  - term:
+      id: GO:0032355
+      label: response to estradiol
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.2258683
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 45
+      target_size: 110
+      overlap_genes: [PCNA]
+    curator_note: >-
+      PCNA carries the exact estradiol response annotation. The estradiol fold changes in this arm are positive,
+      including that of CCNE2. The lower direction in the set name belongs to the ESRRA contrast.
+published_analyses:
+  - reference: PMID:18974123
+    reference_title: Estrogen-related receptor alpha is critical for the growth of estrogen receptor-negative breast
+      cancer.
+    analysis_role: original
+    tool: Onto-Express
+    method: Hypergeometric GO overrepresentation in the full estradiol-regulated probe list. This entry records
+      the workbook’s collapse setting.
+    annotation_source: GO with the Affymetrix HG-U133A reference
+    membership_size: 99
+    membership_note: The input unit is the probe set. Of the 46 source probes for this MSigDB class, 41 occur in
+      this 99-probe input.
+    correction: FDR
+    data_url: https://doi.org/10.1158/0008-5472.22375811.v1
+    summary: The ER Significant Terms sheet lists 5 terms for the larger input. The authors highlight DNA replication.
+    reported_terms:
+      - reported_id: GO:0006260
+        reported_label: DNA replication
+        term:
+          id: GO:0006260
+          label: DNA replication
+        p_value: 1.85944071251498e-09
+        p_adjust: 8.42326642769286e-07
+        authors_stance: highlighted
+      - reported_id: GO:0006270
+        reported_label: DNA replication initiation
+        term:
+          id: GO:0006270
+          label: DNA replication initiation
+        p_value: 3.10905727274324e-07
+        p_adjust: 4.69467648184229e-05
+        authors_stance: highlighted
+  - reference: PMID:18974123
+    reference_title: Estrogen-related receptor alpha is critical for the growth of estrogen receptor-negative breast
+      cancer.
+    analysis_role: original
+    tool: Onto-Express
+    method: Hypergeometric GO overrepresentation in the full estradiol-regulated probe list. This entry records
+      the workbook’s expand setting.
+    annotation_source: GO with the Affymetrix HG-U133A reference
+    membership_size: 99
+    membership_note: The input unit is the probe set. Of the 46 source probes for this MSigDB class, 41 occur in
+      this 99-probe input.
+    correction: FDR
+    data_url: https://doi.org/10.1158/0008-5472.22375811.v1
+    summary: The ER Significant Terms sheet lists 5 terms for the larger input. The authors highlight DNA replication.
+    reported_terms:
+      - reported_id: GO:0006260
+        reported_label: DNA replication
+        term:
+          id: GO:0006260
+          label: DNA replication
+        p_value: 1.83553172661277e-12
+        p_adjust: 8.31495872155585e-10
+        authors_stance: highlighted
+      - reported_id: GO:0006270
+        reported_label: DNA replication initiation
+        term:
+          id: GO:0006270
+          label: DNA replication initiation
+        p_value: 1.09634338940622e-07
+        p_adjust: 2.4832177770051e-05
+        authors_stance: highlighted
+  - reference: PMID:18974123
+    reference_title: Estrogen-related receptor alpha is critical for the growth of estrogen receptor-negative breast
+      cancer.
+    analysis_role: original
+    tool: Onto-Express
+    method: Hypergeometric GO overrepresentation in the full ESRRA-regulated probe list. This entry records the
+      workbook’s collapse setting.
+    annotation_source: GO with the Affymetrix HG-U133A reference
+    membership_size: 620
+    membership_note: The input unit is the probe set. Of the 46 source probes for this MSigDB class, 8 occur in
+      this 620-probe input.
+    correction: FDR
+    data_url: https://doi.org/10.1158/0008-5472.22375811.v1
+    summary: The ERR Significant Terms sheet lists 12 terms for the larger input. The authors highlight metabolic
+      processes including the tricarboxylic acid cycle.
+    reported_terms:
+      - reported_id: GO:0006099
+        reported_label: tricarboxylic acid cycle
+        term:
+          id: GO:0006099
+          label: tricarboxylic acid cycle
+        p_value: 2.84564038999235e-10
+        p_adjust: 7.767992809277e-09
+        authors_stance: highlighted
+  - reference: PMID:18974123
+    reference_title: Estrogen-related receptor alpha is critical for the growth of estrogen receptor-negative breast
+      cancer.
+    analysis_role: original
+    tool: Onto-Express
+    method: Hypergeometric GO overrepresentation in the full ESRRA-regulated probe list. This entry records the
+      workbook’s expand setting.
+    annotation_source: GO with the Affymetrix HG-U133A reference
+    membership_size: 620
+    membership_note: The input unit is the probe set. Of the 46 source probes for this MSigDB class, 8 occur in
+      this 620-probe input.
+    correction: FDR
+    data_url: https://doi.org/10.1158/0008-5472.22375811.v1
+    summary: The ERR Significant Terms sheet lists 12 terms for the larger input. The authors highlight metabolic
+      processes including the tricarboxylic acid cycle.
+    reported_terms:
+      - reported_id: GO:0006099
+        reported_label: tricarboxylic acid cycle
+        term:
+          id: GO:0006099
+          label: tricarboxylic acid cycle
+        p_value: 4.83246775928591e-12
+        p_adjust: 6.20005613516383e-09
+        authors_stance: highlighted

@@ -1,0 +1,107 @@
+gene_set_id: LIT:ATLAS_62203_IPSC_CM_GLUCOSE_ET1_CORTISOL_DN
+gene_set_name: ATLAS_62203_IPSC_CM_GLUCOSE_ET1_CORTISOL_DN
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+series: SERIES:ATLAS_62203_IPSC_CM_GLUCOSE_ET1_CORTISOL
+series_role: lower RNA, including aminoacyl-tRNA synthetase transcripts
+n_genes: 85
+description: Human iPSC-derived cardiomyocytes showed 85 genes with lower RNA for combined glucose, endothelin-1
+  and cortisol exposure versus vehicle. The Atlas IDF describes two days of combined exposure. Their individual
+  contributions remain unresolved. Membership comes from E-GEOD-62203_A-AFFY-44-analytics.tsv, contrast g2_g1,
+  deposited by Badi, Drawnel and Lacone and reanalyzed by EMBL-EBI Expression Atlas (CC BY 4.0). Atlas used
+  limma 3.28.21 at the probe level. Rows with adjusted P < 0.05 and log2 fold change ≤ −1 were mapped to unique
+  approved HGNC symbols using Ensembl gene IDs and exact approved gene names for unmapped IDs. Unresolved
+  or ambiguous rows were discarded. Each symbol is counted once, and symbols passing both signs were excluded.
+contexts:
+- term:
+    id: CL:0000746
+    label: cardiac muscle cell
+  context_type: cell_type
+  role_note: The cell type records the lineage of the Human iPSC-derived cardiomyocytes used in this contrast.
+- term:
+    id: CHEBI:17234
+    label: glucose
+  context_type: chemical_perturbagen
+  role_note: Glucose was one of the three components applied together in the two-day treatment.
+- term:
+    id: PR:000006897
+    label: endothelin-1
+  context_type: experimental_condition
+  role_note: Endothelin-1 was part of the combined treatment in the Atlas assay group.
+- term:
+    id: CHEBI:17650
+    label: cortisol
+  context_type: chemical_perturbagen
+  role_note: Cortisol was given together with glucose and endothelin-1. The contrast measures the combined
+    exposure.
+associations:
+- term:
+    id: GO:0006418
+    label: tRNA aminoacylation for protein translation
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: Several aminoacyl-tRNA synthetase transcripts are lower in the combined treatment. Rates of
+    tRNA charging and protein synthesis remain unresolved. Pinned human GOA annotates 5 of 79 mapped members
+    to this term or a descendant (IARS1, MARS1, SARS1, WARS1, YARS1).
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-62203/E-GEOD-62203_A-AFFY-44-analytics.tsv
+    reference_title: E-GEOD-62203 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The released g2_g1 rows include WARS1 (probe 200629_at, log2 fold change -2.1, adjusted P
+      0.032691), SARS1 (probe 200802_at, log2 fold change -1.6, adjusted P 0.043831), MARS1 (probe 213671_s_at,
+      log2 fold change -1.1, adjusted P 0.044019), IARS1 (probe 204744_s_at, log2 fold change -1.2, adjusted
+      P 0.042352).
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: Carrier membership for GO:0006418 uses human GOA propagated through the 2026-07-26 GO hierarchy.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-62203/E-GEOD-62203-configuration.xml
+    reference_title: E-GEOD-62203 assay groups
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: For contrast g2_g1, the numerator is g1 (test, 4 assay identifiers) and the denominator is
+      g2 (reference, 4). The signed comparison is 'glucose, endothelin-1 and cortisol' vs 'vehicle treated'.
+      The study design and sample metadata document the comparison (https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-62203/E-GEOD-62203.idf.txt).
+  - reference: PMID:25437537
+    reference_title: Disease modeling and phenotypic drug screening for diabetic cardiomyopathy using human
+      induced pluripotent stem cells.
+    evidence_source: IN_VITRO
+    supports: NEUTRAL
+    explanation: The paper identifies the cardiomyocyte model. The Atlas assay groups specify the combined
+      chemical exposure.
+    snippet: human-induced-pluripotent-stem-cell-derived cardiomyocytes
+- term:
+    id: GO:0006564
+    label: L-serine biosynthetic process
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: PHGDH and PSAT1, enzymes at successive steps of L-serine synthesis, have lower RNA under the
+    combined exposure. These are the two carriers among 79 mapped DN members. The array measured neither serine
+    concentration nor synthesis rate.
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-62203/E-GEOD-62203_A-AFFY-44-analytics.tsv
+    reference_title: E-GEOD-62203 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The released g2_g1 rows include PHGDH (probe 201397_at, log2 fold change -1.5, adjusted P
+      0.0045118), PSAT1 (probe 223062_s_at, log2 fold change -2.7, adjusted P 0.027129).
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: Human GOA propagated through the pinned GO hierarchy identifies PHGDH and PSAT1 as the only
+      lower members annotated to GO:0006564 or a descendant.

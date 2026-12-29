@@ -1,0 +1,100 @@
+gene_set_id: MSIGDB:BEIER_GLIOMA_STEM_CELL_DN
+gene_set_name: BEIER_GLIOMA_STEM_CELL_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 66
+description: >-
+  Beier et al. profiled six primary glioblastoma-derived cultures representing two tumor-initiating cell phenotypes.
+  These transcripts have lower expression in the CD133-positive neurosphere-forming cultures relative to the
+  adherent CD133-negative cultures.
+associations:
+  - term:
+      id: GO:0042613
+      label: MHC class II protein complex
+    aspect: cellular_component
+    category: core_component
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:17483311
+        reference_title: CD133(+) and CD133(-) glioblastoma-derived cancer stem cells show differential growth
+          characteristics and molecular profiles.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          Supplementary Data 3 reports multiple class II probes below 0.5, including a CD74 probe at 0.104
+          and an HLA-DMA probe at 0.123. Source identifiers map as follows 1567628_at (CD74), 217478_s_at
+          (HLA-DMA), 212998_x_at (HLA-DQB1), 208894_at (HLA-DRA).
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 2.105508e-16
+      p_adjust: 4.418198e-12
+      overlap: 8
+      query_size: 64
+      target_size: 17
+      overlap_genes: [CD74, HLA-DMA, HLA-DMB, HLA-DPA1, HLA-DQA1, HLA-DQB1, HLA-DRA, HLA-DRB1]
+    curator_note: >-
+      CD74 and several HLA class II chains define a coherent MHC class II expression difference between the
+      cultures. PROM1 is absent. The arrays did not measure antigen presentation to T cells.
+  - term:
+      id: GO:0007155
+      label: cell adhesion
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: low
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    evidence:
+      - reference: PMID:17483311
+        reference_title: CD133(+) and CD133(-) glioblastoma-derived cancer stem cells show differential growth
+          characteristics and molecular profiles.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          The authors observed adherent growth specifically in the CD133-negative cultures. Supplementary
+          Data 3 places the AMIGO1 and GPNMB probes on that side of the comparison. Source identifiers map
+          as follows 226718_at (AMIGO1), 1554018_at (GPNMB).
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.7511378
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 64
+      target_size: 807
+      overlap_genes: [AMIGO1, GPNMB]
+    curator_note: >-
+      AMIGO1 and GPNMB are adhesion-associated transcripts more abundant in the adherent cultures. This two-gene
+      overlap gives limited evidence about how those cultures attach.
+published_analyses:
+  - reference: PMID:17483311
+    reference_title: CD133(+) and CD133(-) glioblastoma-derived cancer stem cells show differential growth
+      characteristics and molecular profiles.
+    analysis_role: original
+    method: Supplementary Data 3 gives the intersection of two microarray analyses. Fold regulation above
+      2 or below 0.5 defines the two arms.
+    membership_note: 71 MSigDB source identifiers map to 66 released symbols. Of these, 64 are in the GOA
+      background. The separate MyGeneSet query contains 70 symbols before and 68 after background restriction.
+    data_url: https://doi.org/10.1158/0008-5472.22371353.v1
+    summary: All 46 higher and 71 lower probe identifiers match their signed rows in Supplementary Data 3.
+      Both culture types fulfilled stem cell criteria. PROM1 encodes the grouping marker, so its expression
+      supplies no independent evidence of greater stemness.
+  - reference: PMID:28465487
+    reference_title: IGF2 mRNA binding protein 3 (IMP3) promotes glioma cell migration by enhancing the translation
+      of RELA/p65.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: Compared TCGA glioma profiles grouped by IMP3 expression using MSigDB v3.0.
+    summary: The authors tested both Beier signatures for association with IMP3-high and IMP3-low tumors.
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5522290/
+series: SERIES:BEIER_GLIOMA_STEM_CELL
+series_role: Lower in the CD133-positive neurosphere-forming cultures

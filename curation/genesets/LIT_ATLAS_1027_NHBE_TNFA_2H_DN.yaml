@@ -1,0 +1,107 @@
+gene_set_id: LIT:ATLAS_1027_NHBE_TNFA_2H_DN
+gene_set_name: ATLAS_1027_NHBE_TNFA_2H_DN
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+series: SERIES:ATLAS_1027_NHBE_TNFA_2H
+series_role: lower RNA, including a glycolytic enzyme and junction-associated markers
+n_genes: 9
+description: Primary normal human bronchial epithelial cells showed 9 genes with lower RNA for 10 ng/mL TNF-alpha
+  versus HBSS vehicle at two hours. The IDF identifies Sam Ansari as submitter and Martin et al. as publication
+  authors. The vehicle was HBSS. Membership comes from E-MTAB-1027_A-AFFY-44-analytics.tsv, contrast g2_g14,
+  submitted by Sam Ansari and reanalyzed by EMBL-EBI Expression Atlas (CC BY 4.0). Atlas used limma 3.28.21
+  at the probe level. Rows with adjusted P < 0.05 and log2 fold change ≤ −1 were mapped to unique approved
+  HGNC symbols using Ensembl gene IDs and exact approved gene names for unmapped IDs. Unresolved or ambiguous
+  rows were discarded. Each symbol is counted once, and symbols passing both signs were excluded.
+contexts:
+- term:
+    id: CL:0002328
+    label: bronchial epithelial cell
+  context_type: cell_type
+  role_note: The ontology term records the lineage represented by the Primary normal human bronchial epithelial
+    cells in the Atlas contrast.
+- term:
+    id: PR:000000134
+    label: tumor necrosis factor
+  context_type: experimental_condition
+  role_note: 10 ng/mL TNF-alpha versus HBSS vehicle at two hours.
+associations:
+- term:
+    id: GO:0006096
+    label: glycolytic process
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: PKM is the sole glycolytic carrier in the nine-gene lower pole. The expression result does
+    not establish a change in glycolytic flux. Pinned human GOA annotates 1 of 9 mapped members to this term
+    or a descendant (PKM).
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-1027/E-MTAB-1027_A-AFFY-44-analytics.tsv
+    reference_title: E-MTAB-1027 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The released g2_g14 rows include PKM (probe 201251_at, log2 fold change -1, adjusted P 0.0088015).
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: Carrier membership for GO:0006096 uses human GOA propagated through the 2026-07-26 GO hierarchy.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-1027/E-MTAB-1027-configuration.xml
+    reference_title: E-MTAB-1027 assay groups
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: For contrast g2_g14, the numerator is g14 (test, 3 assay identifiers) and the denominator
+      is g2 (reference, 3). The signed comparison is 'tumor necrosis factor-alpha; 10 nanogram per milliliter'
+      vs 'none' at '2 hour'. The study design and sample metadata document the comparison (https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-1027/E-MTAB-1027.idf.txt).
+  - reference: PMID:22651900
+    reference_title: Assessment of network perturbation amplitudes by applying high-throughput data to causal
+      biological networks.
+    evidence_source: IN_VITRO
+    supports: NEUTRAL
+    explanation: Martin et al. describe the harvest schedule for TNF and HBSS exposures. The Atlas configuration
+      identifies the 10 ng/mL treatment and its matched two-hour control.
+    snippet: harvested after the desired treatment length (30 minutes, 2 hours, 4 hours, or 24 hours)
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-1027/E-MTAB-1027.idf.txt
+    reference_title: E-MTAB-1027 investigation description
+    evidence_source: OTHER
+    supports: NEUTRAL
+    explanation: The submitted record names Sam Ansari as submitter and Martin et al. as the publication authors.
+- term:
+    id: GO:0005911
+    label: cell-cell junction
+  aspect: cellular_component
+  category: marker_driven_plausible
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: A few lower transcripts encode junction-associated proteins. Their annotations do not show
+    that junctions have disassembled. Pinned human GOA annotates 3 of 9 mapped members to this term or a descendant
+    (OBSL1, UBA1, ZYX).
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-1027/E-MTAB-1027_A-AFFY-44-analytics.tsv
+    reference_title: E-MTAB-1027 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The released g2_g14 rows include ZYX (probe 200808_s_at, log2 fold change -1, adjusted P
+      0.0069356), OBSL1 (probe 212775_at, log2 fold change -1.1, adjusted P 0.016648), UBA1 (probe 200964_at,
+      log2 fold change -1.1, adjusted P 0.006546).
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: Carrier membership for GO:0005911 uses human GOA propagated through the 2026-07-26 GO hierarchy.
+published_analyses:
+- reference: PMID:22651900
+  reference_title: Assessment of network perturbation amplitudes by applying high-throughput data to causal
+    biological networks.
+  analysis_role: original
+  tool: Network Perturbation Amplitude scoring
+  membership_note: The paper scored transcriptional responses across its experiment using causal network models.
+    The curated list contains genes passing the signed thresholds in one Atlas contrast.
+  summary: The authors applied network models of inflammatory signaling and cell cycle progression.

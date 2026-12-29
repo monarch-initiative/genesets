@@ -1,0 +1,151 @@
+gene_set_id: MSIGDB:UNTERMAN_IPF_VS_CTRL_TREG_CELL_DN
+gene_set_name: UNTERMAN_IPF_VS_CTRL_TREG_CELL_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 21
+description: >-
+  Peripheral blood regulatory T cells from 25 patients with idiopathic pulmonary fibrosis (IPF) and 13 matched
+  controls were profiled by single-cell RNA sequencing. These 21 transcripts have lower expression in the
+  combined IPF group. The MSigDB standard name and signed Table E4 source field identify this patient/control
+  contrast. The short MSigDB description names the separate progressive/stable comparison, which the published
+  study assigns to Table E5. Of 22 source identifiers, H3F3B maps to H3-3B and MTRNR2L12 has no released
+  mapping. Together the two MSigDB arms contain 37 distinct source identifiers, compared with the 33 differentially
+  expressed Treg genes reported in the article. The single-set tests use the 18 released members in the
+  pinned GOA background.
+series: SERIES:UNTERMAN_IPF_VS_CTRL_TREG_CELL
+series_role: lower_in_IPF
+contexts:
+  - term:
+      id: MONDO:0800504
+      label: idiopathic pulmonary fibrosis
+    context_type: disease
+    role_note: The IPF group pools the stable and progressive cases.
+  - term:
+      id: CL:0000815
+      label: regulatory T cell
+    context_type: cell_type
+    role_note: The expression comparison is within blood regulatory T cells.
+  - term:
+      id: UBERON:0000178
+      label: blood
+    context_type: anatomical_structure
+    role_note: Peripheral blood supplied the mononuclear cells.
+associations:
+  - term:
+      id: GO:0017017
+      label: MAP kinase tyrosine/serine/threonine phosphatase activity
+    aspect: molecular_function
+    category: core_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      DUSP2 and DUSP4 encode dual-specificity MAP kinase phosphatases. Unterman et al. identify both as
+      lower in IPF Tregs. Their joint decrease is a defining feature of this arm. Kinase phosphorylation
+      and phosphatase activity were not measured.
+    evidence:
+      - reference: PMID:38717443
+        reference_title: Single-Cell Profiling Reveals Immune Aberrations in Progressive Idiopathic Pulmonary
+          Fibrosis.
+        supports: SUPPORT
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          The Results distinguish the Table E4 IPF/control contrast from Table E5 and explicitly identify
+          lower DUSP2 and DUSP4 expression in IPF Tregs.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 6.296109e-05
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 18
+      target_size: 13
+      overlap_genes: [DUSP2, DUSP4]
+  - term:
+      id: GO:0061014
+      label: positive regulation of mRNA catabolic process
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: mechanistic
+    curator_note: >-
+      BTG2 and ZFP36 are annotated positive regulators of mRNA decay. Both appear in the control-high arm,
+      identifying post-transcriptional regulation alongside the phosphatases. The signature cannot establish
+      RNA half-lives in either group.
+    evidence:
+      - reference: PMID:32165587
+        reference_title: mRNA destabilization by BTG1 and BTG2 maintains T cell quiescence.
+        supports: SUPPORT
+        evidence_source: MODEL_ORGANISM
+        explanation: >-
+          Mouse T-cell experiments linked BTG proteins to mRNA destabilization. BTG2 is present in this
+          human expression signature.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.004588302
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 18
+      target_size: 110
+      overlap_genes: [BTG2, ZFP36]
+  - term:
+      id: GO:0097193
+      label: intrinsic apoptotic signaling pathway
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      PMAIP1 is the only intrinsic apoptotic signaling carrier. Its lower expression in IPF is consistent
+      with the authors’ discussion of survival. One proapoptotic transcript cannot establish an altered
+      rate of Treg death.
+    evidence:
+      - reference: PMID:38717443
+        reference_title: Single-Cell Profiling Reveals Immune Aberrations in Progressive Idiopathic Pulmonary
+          Fibrosis.
+        supports: SUPPORT
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          The authors specifically name PMAIP1 as a proapoptotic gene with lower expression in IPF Tregs.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.1295596
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 18
+      target_size: 149
+      overlap_genes: [PMAIP1]
+  - term:
+      id: GO:0016494
+      label: C-X-C chemokine receptor activity
+    aspect: molecular_function
+    category: marker_driven_plausible
+    confidence: low
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      CXCR4 is the sole C-X-C chemokine receptor in the control-high set. Its RNA abundance supports a receptor
+      marker. This comparison did not measure CXCR4-dependent migration.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.008316174
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 18
+      target_size: 9
+      overlap_genes: [CXCR4]

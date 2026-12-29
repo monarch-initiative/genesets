@@ -1,0 +1,127 @@
+gene_set_id: MSIGDB:UNTERMAN_PROGRESSIVE_VS_STABLE_IPF_CD8T_UP
+gene_set_name: UNTERMAN_PROGRESSIVE_VS_STABLE_IPF_CD8T_UP
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 9
+description: >-
+  Unterman et al. compared peripheral blood CD8 T-cell expression between 12 patients with progressive idiopathic
+  pulmonary fibrosis (IPF) and 13 with stable IPF. All 10 source rows have higher expression in progressive disease
+  and Bonferroni-adjusted P below 0.05 in the authors’ preprint Table E3. Figure 4A and published Table E5 define
+  the same contrast. The source row MTRNR2L8 has no mapped MSigDB symbol. The release and MyGeneSet contain the
+  same nine genes.
+series: SERIES:UNTERMAN_PROGRESSIVE_VS_STABLE_IPF_CD8T
+series_role: higher_in_progressive_IPF
+contexts:
+  - term:
+      id: MONDO:0800504
+      label: idiopathic pulmonary fibrosis
+    context_type: disease
+    role_note: Both groups had IPF. Stable disease was the reference for the signed contrast.
+  - term:
+      id: CL:0000625
+      label: CD8-positive, alpha-beta T cell
+    context_type: cell_type
+    role_note: The authors calculated differential expression within the CD8 T-cell population.
+  - term:
+      id: UBERON:0000178
+      label: blood
+    context_type: anatomical_structure
+    role_note: The assayed cells came from peripheral blood mononuclear cells.
+associations:
+  - term:
+      id: GO:0042105
+      label: alpha-beta T cell receptor complex
+    aspect: cellular_component
+    category: core_component
+    confidence: high
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:38717443
+        reference_title: Single-Cell Profiling Reveals Immune Aberrations in Progressive Idiopathic Pulmonary Fibrosis.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Figure 4A excludes T cell receptor genes from its heatmap for display. The full differential-expression
+          table retains these four positive rows.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.005550973
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 9
+      target_size: 12
+      overlap_genes: [TRBV19]
+    curator_note: >-
+      Four of the nine genes encode T cell receptor beta variable segments. TRBV19 carries the complex annotation
+      in the pinned human GOA. TRBV5-1, TRBV7-6 and TRBV7-9 also occur in the positive source rows. Variable-segment
+      RNA abundance alone cannot identify an expanded clonotype or its antigen specificity.
+  - term:
+      id: GO:0050870
+      label: positive regulation of T cell activation
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:7876536
+        reference_title: Engagement of CD27 with its ligand CD70 provides a second signal for T cell activation.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        snippet: interaction of CD27 with its ligand provides a potent second signal
+        explanation: >-
+          An independent study of human peripheral blood T cells established that CD27 contributes a costimulatory
+          signal.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.09836054
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 9
+      target_size: 222
+      overlap_genes: [CD27]
+    curator_note: >-
+      CD27 is the sole carrier of this annotation. Its higher expression is consistent with a costimulatory receptor
+      on circulating T cells. The IPF study did not measure receptor engagement.
+  - term:
+      id: GO:0004252
+      label: serine-type endopeptidase activity
+    aspect: molecular_function
+    category: supporting_process
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:37963457
+        reference_title: Single-cell atlas of healthy human blood unveils age-related loss of NKG2C+GZMB-CD8+ memory
+          T cells and accumulation of type 2 memory T cells.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          An independent single-cell atlas detected circulating GZMK-positive CD8 T cells in healthy human blood.
+          It provides cellular context without establishing enzymatic activity or a disease-specific cell state.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.08000971
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 9
+      target_size: 179
+      overlap_genes: [GZMK]
+    curator_note: >-
+      GZMK encodes granzyme K and carries the serine endopeptidase annotation. The positive fold change identifies
+      a granzyme transcript in this arm. Protease activity was not measured.

@@ -1,0 +1,140 @@
+gene_set_id: MSIGDB:FIGUEROA_AML_METHYLATION_CLUSTER_5_DN
+gene_set_name: FIGUEROA_AML_METHYLATION_CLUSTER_5_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 47
+description: >-
+  Figueroa et al. examined DNA methylation in blasts from 344 newly diagnosed acute myeloid leukemia patients
+  and CD34-positive marrow cells from eight healthy donors. In cluster 5 (34 patients), one of the epigenetically
+  defined groups without a defining recurrent lesion, this arm contains loci with lower methylation than the
+  healthy progenitor controls. The HELP assay measured genomic fragments. The arm direction describes methylation
+  rather than transcript abundance. Table S3 lists 60 distinct HELP fragments and 57 distinct nonempty accessions
+  in this direction. All these accessions match MSigDB, which maps them to 47 released genes. The benchmark
+  query adds DEFA1A3 (48 symbols).
+associations:
+  - term:
+      id: GO:0006304
+      label: DNA modification
+    aspect: biological_process
+    category: core_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: membership_gap
+    insight: confirmatory
+    evidence:
+      - reference: PMID:20060365
+        reference_title: DNA methylation signatures identify biologically distinct subtypes in acute myeloid
+          leukemia.
+        supports: SUPPORT
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Figure 2 compares DNA methylation measured by HELP in blasts with methylation in normal CD34-positive
+          marrow cells. Table S3 lists the hypomethylated genomic fragments in cluster 5. This evidence supports
+          the methylation contrast measured by the assay.
+    curator_note: >-
+      DNA modification describes the assay readout. DNMT3A is absent and no released member carries this GO
+      annotation.
+  - term:
+      id: GO:0042101
+      label: T cell receptor complex
+    aspect: cellular_component
+    category: marker_driven_plausible
+    confidence: low
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    evidence:
+      - reference: PMID:20060365
+        reference_title: DNA methylation signatures identify biologically distinct subtypes in acute myeloid
+          leukemia.
+        supports: SUPPORT
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Table S3, cluster 5, lists CD3D (MSPI0406S00588766, NM_000732), CD3G (MSPI0406S00588766, NM_000073)
+          in the hypomethylated group compared with normal CD34-positive marrow cells.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.001648357
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 45
+      target_size: 26
+      overlap_genes: [CD3D, CD3G]
+    curator_note: >-
+      CD3D, CD3G map to the signed fragment list. Two neighboring T cell receptor subunit loci are hypomethylated.
+      Neither T cell receptor signaling nor lineage conversion was measured.
+  - term:
+      id: GO:0006355
+      label: regulation of DNA-templated transcription
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:20060365
+        reference_title: DNA methylation signatures identify biologically distinct subtypes in acute myeloid
+          leukemia.
+        supports: SUPPORT
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Table S3 lists four hypomethylated cluster 5 loci annotated to transcriptional regulation.
+          Their HELP fragments and accessions are ARID5B (MSPI0406S00518037, BU171496),
+          ASXL3 (MSPI0406S00845699, AI202664), CBX6 (MSPI0406S00970740, NM_014292), and
+          HOXA10 (MSPI0406S00363172, NM_018951).
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.9532423
+      p_adjust: 1.0
+      overlap: 4
+      query_size: 45
+      target_size: 3207
+      overlap_genes: [ARID5B, ASXL3, CBX6, HOXA10]
+    curator_note: >-
+      ARID5B, ASXL3, CBX6 and HOXA10 account for all four annotated loci. Table S3 places the ASXL3
+      fragment MSPI0406S00845699 (AI202664) in the hypomethylated group. The assay measured methylation
+      at these loci, leaving the direction of transcription undetermined.
+published_analyses:
+  - reference: PMID:20060365
+    reference_title: DNA methylation signatures identify biologically distinct subtypes in acute myeloid leukemia.
+    analysis_role: original
+    method: >-
+      Profile DNA methylation using HELP microarrays, cluster the AML samples, and use ANOVA with Benjamini-Hochberg
+      correction and Dunnett comparisons against the healthy CD34-positive controls. Retain absolute log2
+      ratio differences above two and adjusted P below 0.05.
+    membership_size: 57
+    membership_note: >-
+      Table S3 lists 60 distinct HELP fragments and 57 distinct nonempty accessions in this direction. All
+      these accessions match MSigDB, which maps them to 47 released genes. The benchmark query adds DEFA1A3
+      (48 symbols). DEFA1A3, DEFA1B and FAM90A1 fall outside the all-GOA background, leaving 45
+      symbols in the Fisher test.
+    data_url: https://ars.els-cdn.com/content/image/1-s2.0-S1535610809004206-mmc3.xls
+    summary: >-
+      Table S3 identifies the hypomethylated loci in cluster 5. Figure 2 displays the cluster-specific methylation
+      contrasts. Figure 4 additionally analyzes expression networks and combined expression and methylation
+      pathways in the epigenetically defined clusters. Those results combine information beyond this single
+      signed list.
+  - reference: PMID:31119048
+    reference_title: p53 mutation regulates PKD genes and results in co-occurrence of PKD and tumorigenesis.
+    analysis_role: reanalysis
+    tool: ssGSEA
+    method: >-
+      Apply single-sample gene set enrichment analysis to kidney transcriptomes from polycystic kidney disease
+      models.
+    summary: >-
+      Supplementary Table S2 lists the signature among those lower in both the G3TM and Pkd1-deficient models.
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6528458/
+    reported_terms:
+      - reported_label: FIGUEROA_AML_METHYLATION_CLUSTER_5_DN
+        authors_stance: reported
+series: SERIES:FIGUEROA_AML_METHYLATION_CLUSTER_5
+series_role: hypomethylated

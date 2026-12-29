@@ -1,0 +1,240 @@
+gene_set_id: MSIGDB:LIU_VAV3_PROSTATE_CARCINOGENESIS_DN
+gene_set_name: LIU_VAV3_PROSTATE_CARCINOGENESIS_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 17
+description: >-
+  Transcripts lower in whole prostate glands from Vav3-transgenic mice than in wild-type controls. Three
+  biological replicate arrays compared the two groups. Liu et al. selected genes related to prostate cancer,
+  inflammation and two expression networks for Supplementary Tables S1–S3. The published tables supply
+  human Entrez identifiers. Their signed union yields 17 distinct released human genes in this arm. RNA
+  from the gland includes epithelium, stroma and infiltrating cells.
+series: SERIES:LIU_VAV3_PROSTATE_CARCINOGENESIS
+series_role: lower_in_vav3_transgenic_versus_wild_type_prostate
+contexts:
+  - term:
+      id: UBERON:0002367
+      label: prostate gland
+    context_type: anatomical_structure
+    role_note: RNA was extracted from whole mouse prostate glands, including stromal cells.
+associations:
+  - term:
+      id: GO:0006956
+      label: complement activation
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      C1R and CLU transcripts were lower in transgenic prostate glands, whereas C1QA, C3, C4B and
+      CFH transcripts were higher in the paired UP arm. Only C1R and CLU support this term in the DN
+      arm (Bonferroni-adjusted P = 1.0). These mixed RNA changes do not establish the direction of
+      complement activity.
+    evidence:
+      - reference: PMID:18676865
+        reference_title: Targeted overexpression of vav3 oncogene in prostatic epithelium induces nonbacterial
+          prostatitis and prostate cancer.
+        supports: NEUTRAL
+        evidence_source: MODEL_ORGANISM
+        explanation: >-
+          Liu et al. report signed transgenic-versus-wild-type fold changes for C1R (Table S1, -1.729),
+          CLU (Table S2, -1.764). The source tables give human identifiers for the mouse array results.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.0007624492
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 17
+      target_size: 47
+      overlap_genes: [C1R, CLU]
+  - term:
+      id: GO:0031589
+      label: cell-substrate adhesion
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: low
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      ITGB1 is the sole annotated carrier. Its lower transcript signal identifies an integrin marker in
+      the whole-gland comparison. Attachment strength and cell-specific integrin levels were not measured.
+    evidence:
+      - reference: PMID:18676865
+        reference_title: Targeted overexpression of vav3 oncogene in prostatic epithelium induces nonbacterial
+          prostatitis and prostate cancer.
+        supports: NEUTRAL
+        evidence_source: MODEL_ORGANISM
+        explanation: >-
+          Liu et al. report signed transgenic-versus-wild-type fold changes for ITGB1 (Table S2, -1.591).
+          The source tables give human identifiers for the mouse array results.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.1336002
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 17
+      target_size: 163
+      overlap_genes: [ITGB1]
+  - term:
+      id: GO:0030968
+      label: endoplasmic reticulum unfolded protein response
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: low
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      HSPA5 is the sole annotated carrier for this term in the lower arm. Its expression supports a chaperone
+      marker. A coordinated decrease in endoplasmic reticulum stress signaling cannot be established from
+      one transcript.
+    evidence:
+      - reference: PMID:18676865
+        reference_title: Targeted overexpression of vav3 oncogene in prostatic epithelium induces nonbacterial
+          prostatitis and prostate cancer.
+        supports: NEUTRAL
+        evidence_source: MODEL_ORGANISM
+        explanation: >-
+          Liu et al. report signed transgenic-versus-wild-type fold changes for HSPA5 (Table S2, -2.209).
+          The source tables give human identifiers for the mouse array results.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.05461553
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 17
+      target_size: 64
+      overlap_genes: [HSPA5]
+published_analyses:
+  - reference: PMID:18676865
+    reference_title: Targeted overexpression of vav3 oncogene in prostatic epithelium induces nonbacterial
+      prostatitis and prostate cancer.
+    analysis_role: original
+    tool: Ingenuity Pathways Analysis
+    method: Network generation and functional analysis of the mouse prostate microarray. The authors applied
+      a greater-than-1.5-fold expression threshold and nominal P < 0.05, then used Fisher’s exact test
+      for function and disease annotations.
+    annotation_source: Ingenuity Pathways Knowledge Base
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC2730641/#F5
+    membership_note: The full two-direction experiment yielded 652 genes for pathway analysis and 705
+      for network analysis. The released signature is the selected subset in Supplementary Tables S1–S3.
+    summary: The authors highlighted cancer and inflammatory disease among the top categories for the
+      whole-gland expression comparison. The reported P values cover the parent analysis, which used both
+      expression directions.
+    reported_terms:
+      - reported_label: cancer
+        authors_stance: highlighted
+        p_value: 4.36e-12
+      - reported_label: inflammatory disease
+        authors_stance: highlighted
+        p_value: 4.58e-13
+  - reference: PMID:25415051
+    reference_title: RUNX1, a transcription factor mutated in breast cancer, controls the fate of ER-positive
+      mammary luminal cells.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: Runx1-null versus wild-type mouse mammary luminal cells.
+    annotation_source: MSigDB C2 CGP v3.1
+    data_url: https://cdn.elifesciences.org/articles/03881/elife-03881-fig4-data1-v2.xlsx
+    membership_size: 15
+    membership_note: The source workbook tested 15 genes after mapping to its expression data.
+    correction: GSEA FDR
+    significance_threshold: 0.25
+    summary: Figure 4 source data 1, worksheet b, reports NES -0.80709 on the wild-type side.
+    reported_terms:
+      - reported_label: LIU_VAV3_PROSTATE_CARCINOGENESIS_DN
+        authors_stance: reported
+        p_value: 0.74442536
+        p_adjust: 0.9985138
+        significant: false
+  - reference: PMID:31432181
+    reference_title: Clinical significance and prospective molecular mechanism of C‑C motif chemokine
+      receptors in patients with early‑stage pancreatic ductal adenocarcinoma after pancreaticoduodenectomy.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: GSEA in early-stage pancreatic ductal adenocarcinoma by CCR5 expression.
+    annotation_source: MSigDB C2
+    membership_size: 16
+    membership_note: The worksheet tested 16 genes in this signature.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6775805.1/Supplementary_Data4.pdf#page=25
+    correction: GSEA FDR with nominal P < 0.05 also required.
+    significance_threshold: 0.25
+    summary: Supplementary Data 4 reports a positive score (NES 1.319737) for the CCR5-high group.
+    reported_terms:
+      - reported_label: LIU_VAV3_PROSTATE_CARCINOGENESIS_DN
+        authors_stance: reported
+        p_value: 0.16015625
+        p_adjust: 0.306039
+        significant: false
+  - reference: PMID:31432181
+    reference_title: Clinical significance and prospective molecular mechanism of C‑C motif chemokine
+      receptors in patients with early‑stage pancreatic ductal adenocarcinoma after pancreaticoduodenectomy.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: GSEA in early-stage pancreatic ductal adenocarcinoma by CCR6 expression.
+    annotation_source: MSigDB C2
+    membership_size: 16
+    membership_note: The worksheet tested 16 genes in this signature.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6775805.1/Supplementary_Data6.pdf#page=26
+    correction: GSEA FDR with nominal P < 0.05 also required.
+    significance_threshold: 0.25
+    summary: Supplementary Data 6 reports a positive score (NES 1.340968) for the CCR6-high group.
+    reported_terms:
+      - reported_label: LIU_VAV3_PROSTATE_CARCINOGENESIS_DN
+        authors_stance: reported
+        p_value: 0.141491
+        p_adjust: 0.28397
+        significant: false
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 16
+    membership_note: The worksheet reports 16 tested genes for this 17-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Up, tests the higher direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: LIU_VAV3_PROSTATE_CARCINOGENESIS_DN
+        note: Tests whether signature genes had higher expression in progressing DCIS lesions
+          relative to nonprogressing lesions.
+        authors_stance: reported
+        p_value: 0.05203
+        p_adjust: 0.21676
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 16
+    membership_note: The worksheet reports 16 tested genes for this 17-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Dn, tests the lower direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: LIU_VAV3_PROSTATE_CARCINOGENESIS_DN
+        note: Tests whether signature genes had lower expression in progressing DCIS lesions
+          relative to nonprogressing lesions.
+        authors_stance: reported
+        p_value: 0.94797
+        p_adjust: 1
