@@ -1,0 +1,138 @@
+gene_set_id: LIT:FLY_ABNORMAL_BODY_COLOR
+gene_set_name: FLY_ABNORMAL_BODY_COLOR
+collection: LIT:GENETIC
+taxon:
+  id: NCBITaxon:7227
+  label: Drosophila melanogaster
+direction: NA
+n_genes: 44
+description: >-
+  Genes whose mutation FlyBase curates as ABNORMAL BODY COLOR (FBcv:0000356), from the
+  FB2026_04 genotype_phenotype_data file, restricted to single-allele genotypes. The
+  cuticle counterpart of LIT_FLY_ABNORMAL_EYE_COLOR.yaml: both are century-old
+  pigmentation phenotype classes, but they resolve to entirely different biology —
+  vesicle trafficking for the eye, catecholamine chemistry for the cuticle — which is
+  why both are curated rather than one standing for the other.
+  MEMBERSHIP CAPTURE: 223 genes carry the phenotype, 122 after dropping
+  non-melanogaster and transgene symbols, of which only 44 are GO Consortium fly GAF
+  symbols. The 78 unresolved are largely the same class as in the eye-colour set —
+  Pigmentless, lacquered, dusky-body, Streak, Scoop, Crown — names characteristic of
+  classical mutations never mapped to a molecular product. Six lethal complementation
+  groups (l(1)12Bb, l(1)16Fb, l(1)EN12, l(1)ts1126, l(2)a, l(3)86Fa) are also among
+  them; they are listed as unresolved, not as unmapped, because nothing checked here
+  bears on whether they were cloned. Two thirds of what fly genetics calls a
+  body-colour gene is therefore unavailable to any enrichment method.
+  WHAT IS ESTABLISHED ABOUT THEM: all 78 have a FlyBase FBgn gene record, so they
+  carry no GO annotation rather than being absent from the gene identifier space, and
+  this capture does not separate genuinely uncloned genes from merely unannotated
+  ones. That is why the class is called largely historical rather than wholly so, and
+  why no claim is made here about whether annotation could ever reach them. This is a
+  property of the SET and not of any term below: no association here is filed
+  recovery_status membership_gap, because these
+  genes are absent from GO altogether rather than from an otherwise-reachable term.
+  SMALL-SET CAVEAT, stated because it governs how this file should be read. At 44
+  scored members, EVERY term whose circularity was measured here falls below the
+  10-testable floor (cuticle pigmentation 8, dopamine metabolic process 5,
+  sclerotization 5). So no circularity figure is quoted for any term in this file,
+  and none should be inferred from the set-level control distribution (50 terms,
+  median 19%, maximum 50%), which is itself built on thin denominators. The
+  interpretations below rest on the enrichment and the biology, with independence
+  neither established nor refuted. See LIT_FLY_MALE_STERILE.yaml for the method.
+associations:
+  - term:
+      id: GO:0042417
+      label: dopamine metabolic process
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: cell_type_specific
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    insight: mechanistic
+    curator_note: >-
+      5 of 12 annotated genes, nominal p ~2e-10, with catecholamine metabolic process
+      (GO:0006584, 5 of 13) and catechol-containing compound metabolic process
+      (GO:0009712, 5 of 13) as the same signal relabelled. Mechanistic: "abnormal body
+      color" does not name a neurotransmitter pathway, and the non-obvious fact this
+      recovers is that insect cuticle pigment is built from DOPAMINE — the same
+      molecule used as a neurotransmitter — through the yellow/ebony/tan/Ddc axis,
+      with the melanin and sclerotin branches competing for the same substrate pool.
+      This is the body-colour analogue of the eye-colour trafficking result: the
+      phenotype names a colour and the enrichment answers with a metabolic route that
+      the colour does not entail. Circularity is too thin to quote at 5 testable
+      carriers, so the result is recorded as mechanistic on the biology alone.
+  - term:
+      id: GO:0007593
+      label: chitin-based cuticle sclerotization
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: cell_type_specific
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    insight: mechanistic
+    curator_note: >-
+      5 of 10 annotated genes, nominal p ~7e-11. The structural half of the same
+      chemistry: the quinones that cross-link and harden the cuticle are drawn from
+      the dopamine pool that also makes its pigment, so tanning and hardening are one
+      process seen two ways. Mechanistic because a reader given "abnormal body color"
+      would not predict a claim about cuticle mechanics. Too thin for a circularity
+      figure (5 testable).
+  - term:
+      id: GO:0048067
+      label: cuticle pigmentation
+    aspect: biological_process
+    category: nonspecific
+    confidence: high
+    specificity: cell_type_specific
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    artifact_cause: screen_or_assay_artifact
+    insight: confirmatory
+    curator_note: >-
+      8 of 12 annotated genes, nominal p ~3e-18, and the restatement of the selection
+      criterion: a gene is in this set because its mutation changed body colour, and
+      this term says the gene pigments the cuticle. Filed nonspecific with
+      artifact_cause screen_or_assay_artifact on the same grounds as compound eye
+      pigmentation in the eye-colour set and determination of adult lifespan in the
+      lifespan sets. Its parents, pigmentation (GO:0043473, 15 of 78) and developmental
+      pigmentation (GO:0048066, 14 of 63), are the same restatement less sharply and
+      are not filed separately. Too thin to quote a circularity figure (8 testable,
+      5 sharing a PMID), which is itself worth noting: at this set size the measurement
+      cannot distinguish a tautology that is circular from one that is not, and the
+      eye-colour set shows those are different properties.
+  - term:
+      id: GO:0032502
+      label: developmental process
+    aspect: biological_process
+    category: nonspecific
+    confidence: high
+    specificity: ubiquitous
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    artifact_cause: overly_general_term
+    insight: confirmatory
+    curator_note: >-
+      34 of 2,806 annotated genes, nominal p ~1e-15, and near-root. It ranks fourth in
+      this set purely on membership size against a huge term. True of most of the
+      genome; recorded so a method reporting it is penalised. Anatomical structure
+      development (32 of 2,624) and multicellular organism development (29 of 2,150)
+      are the same defect and are not filed separately.
+  - term:
+      id: GO:0007444
+      label: imaginal disc development
+    aspect: biological_process
+    category: nonspecific
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: enrichment_recovered
+    recovery_status: annotation_supported
+    artifact_cause: multifunctional_gene_bias
+    insight: confirmatory
+    curator_note: >-
+      15 of 571 annotated genes, nominal p ~1e-10. The adult cuticle is made by the
+      imaginal discs, so a body-colour gene is often also a disc gene, but the term
+      says where the tissue comes from rather than anything about pigment. Filed
+      nonspecific with artifact_cause multifunctional_gene_bias: the carriers are
+      heavily-annotated developmental genes whose disc annotation is independent of
+      why they are in this set.

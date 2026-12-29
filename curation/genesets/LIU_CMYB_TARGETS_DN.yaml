@@ -1,0 +1,147 @@
+gene_set_id: MSIGDB:LIU_CMYB_TARGETS_DN
+gene_set_name: LIU_CMYB_TARGETS_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 6
+description: >-
+  Transcripts lower in human MCF-7 breast carcinoma cells expressing native cellular MYB relative to matched
+  vector controls. The Table S1 selection uses an average cMyb/control ratio at most 0.5. All 8 released
+  Affymetrix probes meet that cutoff in the two GSE2815 replicates, and 6 distinct human genes are mapped
+  in this MSigDB release. The expression contrast measures responsiveness and does not establish direct
+  MYB binding.
+series: SERIES:LIU_CMYB_TARGETS
+series_role: lower_with_native_cellular_MYB_versus_control_in_MCF7
+contexts:
+  - term:
+      id: MONDO:0004989
+      label: breast carcinoma
+    context_type: disease
+    role_note: Liu et al. profiled the human MCF-7 breast carcinoma cell line.
+associations:
+  - term:
+      id: GO:0007035
+      label: vacuolar acidification
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      ATP6V1A encodes a subunit of the vacuolar ATPase. It is the sole carrier in this six-gene arm. Lower
+      ATP6V1A RNA is evidence for a component of the acidification machinery. The study did not measure
+      luminal pH.
+    evidence:
+      - reference: PMID:16205643
+        reference_title: Oncogenic mutations cause dramatic, qualitative changes in the transcriptional
+          activity of c-Myb.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          The two matched GSE2815 replicates give mean cellular MYB/control ratios of 0.49 for ATP6V1A
+          (201971_s_at).
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.01138333
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 6
+      target_size: 37
+      overlap_genes: [ATP6V1A]
+  - term:
+      id: GO:0008380
+      label: RNA splicing
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      SRRM2 encodes a splicing-associated nuclear speckle protein and supplies the only carrier in the
+      mapped arm. Its lower transcript does not identify a regulated splice junction or demonstrate a
+      global splicing change.
+    evidence:
+      - reference: PMID:16205643
+        reference_title: Oncogenic mutations cause dramatic, qualitative changes in the transcriptional
+          activity of c-Myb.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          The two matched GSE2815 replicates give mean cellular MYB/control ratios of 0.41 for SRRM2 (208610_s_at).
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.09464745
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 6
+      target_size: 319
+      overlap_genes: [SRRM2]
+published_analyses:
+  - reference: PMID:25415051
+    reference_title: RUNX1, a transcription factor mutated in breast cancer, controls the fate of ER-positive
+      mammary luminal cells
+    analysis_role: reanalysis
+    tool: GSEA
+    method: Runx1-null versus wild-type mouse mammary luminal cells.
+    annotation_source: MSigDB
+    correction: GSEA FDR q ≤ 0.25.
+    data_url: https://cdn.elifesciences.org/articles/03881/elife-03881-fig4-data1-v2.xlsx
+    summary: Figure 4 source data 1, worksheet b, lists the signature on the wild-type side (NES -0.5072669).
+      Its q-value is 1.
+    reported_terms:
+      - reported_label: LIU_CMYB_TARGETS_DN
+        authors_stance: reported
+        p_value: 0.97601473
+        p_adjust: 1
+        significant: false
+    membership_size: 6
+    membership_note: The study reports 6 background or tested members of this signature. The current release
+      maps 6 genes.
+    significance_threshold: 0.25
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 6
+    membership_note: The worksheet reports 6 tested genes for this 6-gene released signature.
+    correction: The workbook reports FDR per gene set. The study gives a 10% FDR threshold for individual
+      genes and specifies no cutoff for these pathway rows.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Up, tests the higher direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: LIU_CMYB_TARGETS_DN
+        authors_stance: reported
+        p_value: 0.84014
+        p_adjust: 1
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 6
+    membership_note: The worksheet reports 6 tested genes for this 6-gene released signature.
+    correction: The workbook reports FDR per gene set. The study gives a 10% FDR threshold for individual
+      genes and specifies no cutoff for these pathway rows.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Dn, tests the lower direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: LIU_CMYB_TARGETS_DN
+        authors_stance: reported
+        p_value: 0.15987
+        p_adjust: 0.93689

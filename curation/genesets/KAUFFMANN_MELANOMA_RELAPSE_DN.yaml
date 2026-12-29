@@ -1,0 +1,166 @@
+gene_set_id: MSIGDB:KAUFFMANN_MELANOMA_RELAPSE_DN
+gene_set_name: KAUFFMANN_MELANOMA_RELAPSE_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 6
+description: >-
+  Selected DNA repair and replication candidate transcripts lower in primary cutaneous melanomas from
+  patients who developed distant metastasis within four years than in primary tumors from patients who
+  remained distant-metastasis-free over that interval. The 6 human genes are the union of the corresponding
+  Table 1 rows. The authors include NFIA despite its gene-level ANOVA P value of 0.011, just above the
+  stated threshold of 0.01.
+series: SERIES:KAUFFMANN_MELANOMA_RELAPSE
+series_role: lower_in_primary_melanomas_with_distant_relapse
+contexts:
+  - term:
+      id: MONDO:0005105
+      label: melanoma
+    context_type: disease
+    role_note: The authors assayed RNA from primary cutaneous melanomas, grouped by subsequent distant
+      metastasis within four years.
+associations:
+  - term:
+      id: GO:0000723
+      label: telomere maintenance
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      TERF2 is the sole carrier of the telomere maintenance annotation among the six lower transcripts.
+      The upper arm contains a distinct telomere-associated gene, TERF1. The direction of TERF2 alone
+      does not establish altered telomere length or telomerase activity.
+    evidence:
+      - reference: PMID:17891185
+        reference_title: High expression of DNA repair pathways is associated with metastasis in melanoma
+          patients.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Table 1 places TERF2 in the M− > M+ rows. M+ denotes a primary melanoma followed by distant
+          metastasis within four years.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.02991461
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 6
+      target_size: 98
+      overlap_genes: [TERF2]
+  - term:
+      id: GO:0007623
+      label: circadian rhythm
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: low
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      CRY2 is the only annotated circadian rhythm gene in the lower arm. The tumors were grouped by later
+      metastasis and the study did not measure rhythms. Its interpretation is limited to CRY2.
+    evidence:
+      - reference: PMID:17891185
+        reference_title: High expression of DNA repair pathways is associated with metastasis in melanoma
+          patients.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Table 1 places CRY2 in the M− > M+ rows. M+ denotes a primary melanoma followed by distant metastasis
+          within four years.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.03981846
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 6
+      target_size: 131
+      overlap_genes: [CRY2]
+published_analyses:
+  - reference: PMID:17891185
+    reference_title: High expression of DNA repair pathways is associated with metastasis in melanoma
+      patients.
+    analysis_role: original
+    tool: SBIME
+    method: Fisher exact tests of overrepresentation among the differentially expressed primary tumor
+      genes.
+    annotation_source: Author-curated DNA repair and replication candidate lists
+    membership_note: Gene-level differential expression and pathway overrepresentation were separate analyses.
+      The two functional lists overlap.
+    data_url: https://doi.org/10.1038/sj.onc.1210700
+    summary: Table 1 reports category-level probabilities across the two directions. Neither value is
+      specific to the released arm.
+    reported_terms:
+      - reported_label: Repair
+        p_value: 1.4e-16
+        authors_stance: highlighted
+        note: Table 1 reports 48 differentially expressed genes from 221 assayed candidates in this category.
+          The Fisher test pools both directions. The DN arm contributes 4 of these entries.
+      - reported_label: Replication and polymerase
+        p_value: 4.02e-14
+        authors_stance: highlighted
+        note: Table 1 reports 35 differentially expressed genes from 143 assayed candidates in this category.
+          The Fisher test pools both directions. The DN arm contributes 2 of these entries.
+  - reference: PMID:25415051
+    reference_title: RUNX1, a transcription factor mutated in breast cancer, controls the fate of ER-positive
+      mammary luminal cells.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: Runx1-null and wild-type mouse mammary luminal cells.
+    summary: The wild-type worksheet reports NES -0.9026373.
+    data_url: https://cdn.elifesciences.org/articles/03881/elife-03881-fig4-data1-v2.xlsx
+    annotation_source: MSigDB
+    reported_terms:
+      - reported_label: KAUFFMANN_MELANOMA_RELAPSE_DN
+        authors_stance: reported
+        p_value: 0.6247723
+        p_adjust: 0.9304587
+    membership_size: 5
+    membership_note: The source reports 5 genes tested in this setting.
+    correction: GSEA FDR
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 6
+    membership_note: The worksheet reports 6 tested genes for this 6-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Up, tests the higher direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: KAUFFMANN_MELANOMA_RELAPSE_DN
+        authors_stance: reported
+        p_value: 0.97809
+        p_adjust: 1
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 6
+    membership_note: The worksheet reports 6 tested genes for this 6-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Dn, tests the lower direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: KAUFFMANN_MELANOMA_RELAPSE_DN
+        authors_stance: reported
+        p_value: 0.02191
+        p_adjust: 0.35318

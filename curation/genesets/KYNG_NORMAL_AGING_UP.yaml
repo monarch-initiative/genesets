@@ -1,0 +1,151 @@
+gene_set_id: MSIGDB:KYNG_NORMAL_AGING_UP
+gene_set_name: KYNG_NORMAL_AGING_UP
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 15
+description: >-
+  Genes with higher expression in primary skin fibroblasts from five normal old donors (mean age 90 years)
+  relative to six normal young donors (mean age 22.5 years). RNA was pooled within each group. MSigDB
+  selects the Table 7 accessions whose signed fold differences in the old and Werner syndrome groups,
+  both relative to young, differ by at least 0.5. The 27 selected GenBank accessions map to 15 distinct
+  human genes in the release.
+series: SERIES:KYNG_NORMAL_AGING
+series_role: higher_in_old_versus_young
+contexts:
+  - term:
+      id: UBERON:0002097
+      label: skin of body
+    context_type: anatomical_structure
+    role_note: The investigators used primary human skin fibroblast lines from old and young donors.
+  - term:
+      id: CL:0000057
+      label: fibroblast
+    context_type: cell_type
+    role_note: Kyng et al. pooled RNA from cultured fibroblasts within each donor group before array hybridization.
+associations:
+  - term:
+      id: GO:0031901
+      label: early endosome membrane
+    aspect: cellular_component
+    category: marker_driven_plausible
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      The release groups three early-endosome membrane proteins with distinct roles, PLD3, PMEPA1 and
+      SNX8. Each has higher RNA abundance in the older donor group. This supports localization of several
+      gene products to the same compartment. The study did not measure endosome abundance or trafficking
+      rates.
+    evidence:
+      - reference: PMID:14527998
+        reference_title: Gene expression profiling in Werner syndrome closely resembles that of normal
+          aging.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          Kyng Supplementary Table 7 (https://www.ebi.ac.uk/biostudies/files/S-EPMC218746/pnas_2130723100_0723Table7.xls)
+          gives these signed fold differences for the old group relative to the young group: PLD3 (H15747,
+          +1.60), PMEPA1 (AA455519, +1.59), SNX8 (AA026689, +1.14). The symbols follow the MSigDB accession
+          mappings.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.000552525
+      p_adjust: 1.0
+      overlap: 3
+      query_size: 15
+      target_size: 215
+      overlap_genes: [PLD3, PMEPA1, SNX8]
+  - term:
+      id: GO:0008380
+      label: RNA splicing
+    aspect: biological_process
+    category: nonspecific
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      FRA10AC1 and RTCB represent different RNA-processing activities, spliceosome-associated processing
+      and RNA ligation. Two higher transcripts provide little evidence for a coordinated or age-specific
+      change in splicing. The array did not measure splice isoforms.
+    evidence:
+      - reference: PMID:14527998
+        reference_title: Gene expression profiling in Werner syndrome closely resembles that of normal
+          aging.
+        supports: NEUTRAL
+        evidence_source: IN_VITRO
+        explanation: >-
+          Kyng Supplementary Table 7 (https://www.ebi.ac.uk/biostudies/files/S-EPMC218746/pnas_2130723100_0723Table7.xls)
+          gives these signed fold differences for the old group relative to the young group: FRA10AC1
+          (AA045804, +1.51), RTCB (H58119, +1.54). The symbols follow the MSigDB accession mappings.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.02454618
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 15
+      target_size: 319
+      overlap_genes: [FRA10AC1, RTCB]
+published_analyses:
+  - reference: PMID:25415051
+    reference_title: RUNX1, a transcription factor mutated in breast cancer, controls the fate of ER-positive
+      mammary luminal cells.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: Runx1-null versus wild-type mouse mammary luminal cells.
+    membership_size: 12
+    correction: GSEA FDR
+    membership_note: The published mouse dataset tests 12 mapped members. The human release contains 15
+      genes.
+    data_url: https://cdn.elifesciences.org/articles/03881/elife-03881-fig4-data1-v2.xlsx
+    summary: Figure 4 source data 1, worksheet a (Runx1-null), reports NES 0.96054065.
+    reported_terms:
+      - reported_label: KYNG_NORMAL_AGING_UP
+        authors_stance: reported
+        p_value: 0.49052134
+        p_adjust: 0.8954078
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 14
+    membership_note: The worksheet reports 14 tested genes for this 15-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Up, tests the higher direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: KYNG_NORMAL_AGING_UP
+        authors_stance: reported
+        p_value: 0.55449
+        p_adjust: 0.83844
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 14
+    membership_note: The worksheet reports 14 tested genes for this 15-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Dn, tests the lower direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: KYNG_NORMAL_AGING_UP
+        authors_stance: reported
+        p_value: 0.44553
+        p_adjust: 1

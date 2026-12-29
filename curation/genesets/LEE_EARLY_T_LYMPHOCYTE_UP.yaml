@@ -1,0 +1,235 @@
+gene_set_id: MSIGDB:LEE_EARLY_T_LYMPHOCYTE_UP
+gene_set_name: LEE_EARLY_T_LYMPHOCYTE_UP
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 110
+description: >-
+  Genes with higher expression in human fetal intrathymic T progenitors and double-positive thymocytes
+  relative to CD4 single-positive thymocytes and naive cord and adult blood CD4 T cells. Lee et al. grouped
+  five developmental stages with a self-organizing map. MSigDB maps the 134 cluster C1 probes to 110 human
+  genes.
+series: SERIES:LEE_EARLY_T_LYMPHOCYTE
+series_role: higher_in_early_versus_later_CD4_T_cell_stages
+contexts:
+  - term:
+      id: CL:0000624
+      label: CD4-positive, alpha-beta T cell
+    context_type: cell_type
+    role_note: The study follows human CD4 T-cell maturation from fetal thymus to naive cord and adult
+      blood CD4 cells. The early group also includes double-positive thymocytes.
+associations:
+  - term:
+      id: GO:0140014
+      label: mitotic nuclear division
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      The early-stage arm contains numerous spindle and chromosome-segregation genes, including AURKA,
+      CCNB1 and NUF2. Their higher expression supports the proliferative program of early thymocytes.
+      The arrays provide a stage-average signal across purified populations.
+    evidence:
+      - reference: PMID:15210650
+        reference_title: Gene expression profiles during human CD4+ T cell differentiation.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          The GSE1460 stage means give early-minus-late differences in deposited signal of AURKA (208079_s_at,
+          +3.21), CCNB1 (214710_s_at, +3.65), NUF2 (223381_at, +3.13). Each stage was weighted equally
+          and the stromal controls were excluded.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 2.443436e-20
+      p_adjust: 5.127306e-16
+      overlap: 19
+      query_size: 105
+      target_size: 163
+      overlap_genes: [AURKA, BIRC5, CCNB1, CENPA, DLGAP5, KIF11, KIF14, KIF15, KIF18B, KIF2C, KNL1, NCAPG,
+        NDC80, NUF2, NUSAP1, PRC1, TTK, UBE2C, UHRF1]
+  - term:
+      id: GO:0033151
+      label: V(D)J recombination
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      The early thymocyte arm contains RAG1 and DNTT. RAG1 supplies the mapped GO annotation for antigen-receptor
+      gene assembly. DNTT is an additional early-stage member. Expression supports the developmental interpretation
+      but cannot quantify rearrangement events.
+    evidence:
+      - reference: PMID:15210650
+        reference_title: Gene expression profiles during human CD4+ T cell differentiation.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          The GSE1460 stage means give early-minus-late differences in deposited signal of RAG1 (206591_at,
+          +5.55), DNTT (210487_at, +5.49). Each stage was weighted equally and the stromal controls were
+          excluded.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.07816132
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 105
+      target_size: 15
+      overlap_genes: [RAG1]
+published_analyses:
+  - reference: PMID:15210650
+    reference_title: Gene expression profiles during human CD4+ T cell differentiation.
+    analysis_role: original
+    method: Affymetrix HG-U133A/B expression profiling and self-organizing map clustering of five purified
+      developmental populations.
+    membership_note: MSigDB identifies supplementary Table 3-1S, cluster C1, with 134 released probe IDs.
+      The Hs release maps these IDs to 110 genes.
+    summary: The expression pattern is higher in the two early thymocyte populations than in the three
+      later populations. Stromal cultures provided a separate tissue control. All release probes have
+      the expected sign in the deposited stage means.
+    data_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE1460
+  - reference: PMID:30518876
+    reference_title: Obesity-associated inflammation promotes angiogenesis and breast cancer via angiopoietin-like
+      4
+    analysis_role: reanalysis
+    tool: GSEA
+    annotation_source: MSigDB
+    method: Breast tumors stratified by growth-factor expression.
+    summary: Table S2 places the UP signature in the high VEGFA tertile, with NES -1.6338979.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6440811.1/NIHMS1512660-supplement-2.pdf#page=23
+    reported_terms:
+      - reported_label: LEE_EARLY_T_LYMPHOCYTE_UP
+        authors_stance: reported
+        p_adjust: 0.16593337
+    correction: GSEA FDR
+  - reference: PMID:25415051
+    reference_title: RUNX1, a transcription factor mutated in breast cancer, controls the fate of ER-positive
+      mammary luminal cells.
+    analysis_role: reanalysis
+    tool: GSEA
+    annotation_source: MSigDB
+    method: Runx1-null versus wild-type mouse mammary luminal cells.
+    summary: The Runx1-null worksheet reports NES 0.925405.
+    data_url: https://cdn.elifesciences.org/articles/03881/elife-03881-fig4-data1-v2.xlsx
+    reported_terms:
+      - reported_label: LEE_EARLY_T_LYMPHOCYTE_UP
+        authors_stance: reported
+        p_value: 0.65
+        p_adjust: 0.9401265
+        significant: false
+    membership_size: 79
+    membership_note: This analysis used a signature version with 79 tested genes.
+    correction: GSEA FDR
+  - reference: PMID:41329780
+    reference_title: Identification of oxidative stress-responsive genes in recurrent miscarriage and
+      their role in disease pathogenesis
+    analysis_role: reanalysis
+    tool: GSEA
+    annotation_source: MSigDB
+    method: Analysis contrasting high and low model-defined groups in the recurrent miscarriage datasets.
+    summary: Table 5 reports NES −2.857588, adjusted P 7.63e-09 and q-value 6.25e-09.
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12671832/
+    reported_terms:
+      - reported_label: LEE_EARLY_T_LYMPHOCYTE_UP
+        authors_stance: reported
+        p_value: 1.0e-10
+        p_adjust: 7.63e-09
+    membership_size: 101
+    membership_note: This analysis used a signature version with 101 tested genes.
+    correction: Study-reported adjusted P
+  - reference: PMID:41325398
+    reference_title: Identification of key genes associated with idiopathic pulmonary fibrosis and sarcopenia
+      by bioinformatics analysis
+    analysis_role: reanalysis
+    tool: GSEA
+    annotation_source: MSigDB
+    method: Gene-set enrichment analysis in the GSE24206 idiopathic pulmonary fibrosis training cohort.
+    summary: Table 3 reports NES 2.31, adjusted P 7.44E-09 and q-value 5.52E-09.
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12668514/
+    reported_terms:
+      - reported_label: LEE_EARLY_T_LYMPHOCYTE_UP
+        authors_stance: reported
+        p_value: 1.0e-10
+        p_adjust: 7.44e-09
+    membership_size: 102
+    membership_note: This analysis used a signature version with 102 tested genes.
+    correction: Study-reported adjusted P
+  - reference: PMID:26473164
+    reference_title: Pigment Epithelium-Derived Factor (PEDF) Inhibits Wnt/β-catenin Signaling in the
+      Liver
+    analysis_role: reanalysis
+    tool: GSEA
+    annotation_source: MSigDB
+    method: Gene-set enrichment in PEDF-knockout mouse liver.
+    summary: Supplementary Table 3 reports NES 2.080 for the UP signature among the sets enriched in knockout
+      liver.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC4604042.1/NIHMS710632-supplement-01.pdf#page=13
+    reported_terms:
+      - reported_label: LEE_EARLY_T_LYMPHOCYTE_UP
+        authors_stance: reported
+        p_adjust: 0.002
+    correction: GSEA FDR
+  - reference: PMID:31475186
+    reference_title: Survivin is a prognostic marker and therapeutic target for extranodal, nasal-type
+      natural killer/T cell lymphoma.
+    analysis_role: reanalysis
+    tool: Gene set enrichment analysis
+    annotation_source: MSigDB
+    method: Testing functional signatures within a BIRC5-coregulated expression cluster in extranodal
+      NK/T-cell lymphoma.
+    summary: Table 2 lists the early UP signature with P < 1 × 10⁻⁶ in the group of signatures associated
+      with undifferentiated cells.
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6694227/#t2
+    reported_terms:
+      - reported_label: LEE_EARLY_T_LYMPHOCYTE_UP
+        authors_stance: reported
+        significant: true
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 107
+    membership_note: The worksheet reports 107 tested genes for this 110-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Up, tests the higher direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: LEE_EARLY_T_LYMPHOCYTE_UP
+        authors_stance: reported
+        p_value: 0.00039
+        p_adjust: 0.0067
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 107
+    membership_note: The worksheet reports 107 tested genes for this 110-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Dn, tests the lower direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: LEE_EARLY_T_LYMPHOCYTE_UP
+        authors_stance: reported
+        p_value: 0.99961
+        p_adjust: 1
