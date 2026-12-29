@@ -35,12 +35,19 @@ How to get the membership:
   `genesets-workflows fetch-mygeneset` from genesets-rs (or query `_id:"<NAME>"` on
   mygeneset.info directly). The full
   list is also what gets folded into the eval.
+  If the name returns nothing, the set does not exist: stop, and never curate
+  from the cell type or pathway the name suggests. The validator checks every
+  `MSIGDB:` id against MSigDB's own list of names.
 - **Literature sets** (`LIT:` ids): the defining paper *is* the identity,
   membership, and evidence. For short, explicit lists (GWAS loci, CRISPR hits,
   causal-gene panels) capture the genes verbatim from the primary source,
   HGNC-normalize, and append to `curation/genesets/lit_members.gmt` (tab-sep:
   `<gene_set_name>\tcurated_literature_membership\tGENE1\tGENE2…`). The GMT
-  `set_id` MUST equal the YAML `gene_set_name`.
+  `set_id` MUST equal the YAML `gene_set_name`. Name the table, supplement or
+  dataset the genes came from in the `description`, with any filter you applied,
+  so the list can be rebuilt. No source, no set: never assemble genes from memory.
+  Validation fails a `LIT:` set with no GMT row. Check MSigDB first: when it has
+  the paper's list, curate that set under its `MSIGDB:` id instead.
 
 Every gene symbol you write in a note must be in the membership, spelled as it
 is there (`NPC1`, not `NPCA1`; current HGNC, not an old alias), unless the note
@@ -119,6 +126,8 @@ many there are, give every noise term an `artifact_cause`, and add a
 2. **`recovery_status` — grounded in the actual membership** (orthogonal to
    category). Name the specific present/absent genes in the `curator_note`:
    - `annotation_supported` — carrier genes are in the set; enrichment recovers it.
+     Look the carriers up in GOA and name them. A gene famous for a process often
+     lacks the term: FN1 has no `extracellular matrix organization` annotation.
    - `annotation_gap` — relevant genes ARE in the set but GO annotation is too
      shallow. The gap is GO's (a GO-annotation curation target). `seed_source: curator_added`.
    - `membership_gap` — the carrier genes are NOT in the set (legacy/incomplete
@@ -130,6 +139,12 @@ many there are, give every noise term an `artifact_cause`, and add a
      a marker signature; ALL generic hallmarks — proliferation, apoptosis and its
      regulation, generic PI3K/MAPK, known disease OXPHOS, expected immune terms
      such as response to cytokine or inflammatory response).
+   - Do not name a set's biology with a "response to X" term that restates the
+     experiment (response to wounding, metal ion, chitin...). Name the mechanism
+     BP instead (JA biosynthesis, peptidase inhibition, copper ion homeostasis).
+     Add it as a curator-added `annotation_gap` if the genes lack it. Keep an
+     enriched stimulus term only as `marker_driven_plausible`/`nonspecific`. See
+     "Name the mechanism, not the stimulus" in `curation/README.md`.
    - `mechanistic` — a SPECIFIC, non-obvious process not entailed by construction;
      a genuine enrichment insight. Use sparingly (~10% of terms corpus-wide). When
      in doubt, it's confirmatory.
@@ -140,10 +155,11 @@ many there are, give every noise term an `artifact_cause`, and add a
   Use the OLS MCP (`mcp__claude_ai_OLS__search` / `fetch`). Confirm the id resolves
   to the *exact* label and is **not obsolete**. Never invent ids; if unsure, search
   by label and use the returned id.
-- **Reject obsolete terms.** The validator's 4th gate (ontology drift) fails on
-  obsolete, merged or unknown ids. The `sqlite:obo` builds retain labels for
-  obsolete classes, so an obsolete id paired with its old label passes id+label
-  validation but fails here. When GO changes under existing files, don't
+- **The validator fails any wrong term.** An id that is obsolete, merged or
+  unknown fails, and so does a label that is not the ontology's own for that id.
+  On `label_mismatch`, look up the label you meant and use its id; never edit the
+  label to match the id. A new species needs `just curate-add-taxon NCBITaxon:<id>`,
+  committed with the set. When GO changes under existing files, don't
   hand-edit: `just curate-drift` reports and `just curate-migrate` applies what GO
   declares. For an obsoletion with no single replacement, pick the replacement
   from the members' actual annotations and record it with
@@ -159,7 +175,10 @@ many there are, give every noise term an `artifact_cause`, and add a
   record's paper) on at least one association as `evidence` with a verified
   `reference`; a reference without a snippet is fine. If you cannot resolve a
   PMID, leave it out and say so in the PR; never guess one.
-- **Cite the right paper.** Verify PMIDs. (The Descartes fetal atlas is
+- **Cite the right paper.** Look each PMID up and copy the title into
+  `reference_title`; validation fails when PubMed has a different title for that
+  PMID. If it fails, find the paper you meant. Change the title only if the PMID
+  is the paper you read. (The Descartes fetal atlas is
   `PMID:33184181`, not `32848094` — a recurring trap.)
 
 ## Prior enrichment results (`published_analyses`)
@@ -168,7 +187,12 @@ If the defining paper, or a later paper, ran enrichment on the set, record
 each run under `published_analyses`, one entry per paper and setting: tool,
 annotation source and date, membership size and how it differs from yours,
 correction, threshold, number significant, and the terms the argument rests
-on (`reported_terms`, with `authors_stance`). Copy `reported_id` and
+on (`reported_terms`, with `authors_stance`). Always set `correction_status`
+(`corrected` / `uncorrected` / `not_stated`) and `flaws`, from the paper's
+methods and result tables: check the correction, the background, the input
+list, pooled directions, loci or gene clusters, and terms resting on one to
+three genes. Use `none_identified` when you checked and found nothing; leave
+either field out only when you could not read the paper. Copy `reported_id` and
 `reported_label` as printed; map each to a current, OLS-verified, non-obsolete
 GO `term`, or leave the mapping out. Fetch deposited result tables when
 available (`data_url`) and take stats from them rather than from prose. This
@@ -189,8 +213,9 @@ contrasting GO interpretations — e.g. `SERIES:PANCREATIC_ISLET` alpha/beta/del
 ## Validate
 
 ```bash
-# 5 gates: linkml structural, term id+label, reference snippet, obsolescence,
-# ranking (file, checksum, leading edges, directions; ranked entries only)
+# 5 gates: linkml structural, references (snippets verbatim, each PMID the paper
+# its title names), ontology terms (id live, label exact), MSigDB set id, ranking
+# (file, checksum, leading edges, directions; ranked entries only)
 uv run genesets-curate validate curation/genesets/<SET>.yaml   # exit 0 = pass
 ```
 Iterate until exit 0. Validate the whole corpus before a PR with `just curate-validate`.

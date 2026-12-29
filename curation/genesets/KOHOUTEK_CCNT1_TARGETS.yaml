@@ -1,0 +1,146 @@
+gene_set_id: MSIGDB:KOHOUTEK_CCNT1_TARGETS
+gene_set_name: KOHOUTEK_CCNT1_TARGETS
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 51
+description: >-
+  MSigDB identifies this signature as transcripts downregulated in E14 mouse embryonic stem cells treated with
+  cyclin T1 siRNA and cites the CycT1 column of Supplementary Table 1. The Results accompanying Figure 4 report
+  59 transcripts reduced at least 1.5-fold after cyclin T1 knockdown. MSigDB maps 59 identifiers to 51 human
+  symbols. Fifty have benchmark GOA background entries. SNHG11 is the exception.
+contexts:
+  - term:
+      id: CL:0002322
+      label: embryonic stem cell
+    context_type: cell_type
+    role_note: MSigDB identifies the profiled cells as the mouse E14 embryonic stem cell line. The cell culture
+      methods in the full text specify E14.
+  - term:
+      id: PR:000005139
+      label: cyclin-T1
+    context_type: genetic_perturbation
+    role_note: MSigDB cites the CycT1 siRNA arm of Supplementary Table 1. Figure 4 in the full paper compares
+      separate cyclin T1 and cyclin T2 knockdowns.
+associations:
+  - term:
+      id: GO:0032968
+      label: positive regulation of transcription elongation by RNA polymerase II
+    aspect: biological_process
+    category: supporting_process
+    confidence: low
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      CCNT1 encodes the targeted P-TEFb subunit and is the sole carrier of this elongation term. Its reduction
+      confirms the intervention. An adjusted P of 1 and the lack of an independent elongation factor in the
+      overlap limit inference about elongation across the responding genes.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.1324183
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 50
+      target_size: 55
+      overlap_genes: [CCNT1]
+    evidence:
+      - reference: PMID:19364821
+        reference_title: Cyclin T2 is essential for mouse embryogenesis.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        snippet: essential for the elongation of transcription and cotranscriptional processing by RNA polymerase
+          II
+        explanation: >-
+          The study places the targeted cyclin within P-TEFb. The quoted function describes that complex.
+  - term:
+      id: GO:0060429
+      label: epithelium development
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: low
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      CLDN4, KRT14, SFN and TACSTD2 identify a small epithelial-associated subset. With an adjusted P of 1
+      and no differentiation assay in the profiled culture, these markers provide limited evidence for epithelium
+      development. This is a curator interpretation of the members. The original pathway analysis did not report
+      an epithelial category.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.002194719
+      p_adjust: 1.0
+      overlap: 7
+      query_size: 50
+      target_size: 712
+      overlap_genes: [ACADVL, BBS7, CLDN4, KRT14, PTER, SFN, TACSTD2]
+  - term:
+      id: GO:0006631
+      label: fatty acid metabolic process
+    aspect: biological_process
+    category: supporting_process
+    confidence: low
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      ACADVL encodes a very-long-chain acyl-CoA dehydrogenase. Fatty acid metabolism was one of the original
+      analysis categories, but ACADVL is the single annotated carrier in the projected list and the adjusted
+      P is 1.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.5231084
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 50
+      target_size: 285
+      overlap_genes: [ACADVL]
+  - term:
+      id: GO:0006006
+      label: glucose metabolic process
+    aspect: biological_process
+    category: supporting_process
+    confidence: low
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      GALM interconverts sugar anomers and is the sole annotated contributor to glucose metabolism. The study
+      reported glucose metabolism among the affected categories. The current overlap has an adjusted P of 1
+      and gives no measure of metabolic flux.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.1993136
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 50
+      target_size: 86
+      overlap_genes: [GALM]
+published_analyses:
+  - reference: PMID:19364821
+    reference_title: Cyclin T2 is essential for mouse embryogenesis.
+    analysis_role: original
+    tool: DAVID
+    annotation_source: KEGG
+    membership_size: 49
+    membership_note: The authors grouped 49 annotated genes from the 59 lower mouse transcripts. The MSigDB
+      human projection contains 51 symbols.
+    method: Figure 4B grouped the annotated genes by pathway after cyclin T1 siRNA in E14 mouse embryonic stem
+      cells.
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC2698739/#f4
+    summary: The authors assigned 22 of 49 annotated genes to fatty acid and glucose metabolism. They also
+      reported cell communication for 39% of annotated genes. These are the historical groupings. In the projected
+      GOA background, ACADVL carries fatty acid metabolism and GALM carries glucose metabolism. Each is the
+      sole carrier for its respective GO term.
+    reported_terms:
+      - reported_label: fatty acid and glucose metabolism
+        authors_stance: highlighted
+      - reported_label: cell communication
+        authors_stance: highlighted

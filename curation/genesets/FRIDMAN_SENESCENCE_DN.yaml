@@ -1,0 +1,135 @@
+gene_set_id: MSIGDB:FRIDMAN_SENESCENCE_DN
+gene_set_name: FRIDMAN_SENESCENCE_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 13
+description: >-
+  Fridman and Tainsky compiled expression and functional evidence across published senescence and immortalization
+  studies. The 13 released genes have lower expression in senescent cells in the senescent-cell column of
+  Supplemental Table 2. The adjacent immortalized-cell column and the columns for functional experiments answer
+  different questions. The release contains 13 genes, each represented by one Entrez identifier. MyGeneSet
+  has the same symbols. 12 of 13 benchmark symbols enter the GOA background. CCNB1 and CDC25B mark lower
+  expression of mitotic-entry regulators in this arm. The paired higher arm contains growth-arrest inhibitors.
+associations:
+  - term:
+      id: GO:0090398
+      label: cellular senescence
+    aspect: biological_process
+    category: core_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_gap
+    insight: confirmatory
+    evidence:
+      - reference: PMID:18711403
+        reference_title: Critical pathways in cellular senescence and immortalization revealed by gene expression
+          profiling.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          Supplemental Table 2 records lower expression in senescent cells for BMI1 (648), CCNB1 (891), CDC25B
+          (994). The table separately associates ectopic BMI1 expression with immortalization.
+    curator_note: >-
+      BMI1, CCNB1 and CDC25B are present. The senescent-cell column shows lower expression for each. The source
+      links BMI1 to regulation of replicative lifespan, yet the pinned GOA has no cellular-senescence carrier
+      in this released arm. CDKN1A is absent from this lower-expression arm and is present in the higher arm.
+  - term:
+      id: GO:0000086
+      label: G2/M transition of mitotic cell cycle
+    aspect: biological_process
+    category: supporting_process
+    confidence: high
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    evidence:
+      - reference: PMID:18711403
+        reference_title: Critical pathways in cellular senescence and immortalization revealed by gene expression
+          profiling.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          Supplemental Table 2 records lower expression in senescent cells for CCNB1 (891), CDC25B (994).
+          Both are assigned to the cell-cycle group in the source table.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.0003417247
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 12
+      target_size: 45
+      overlap_genes: [CCNB1, CDC25B]
+    curator_note: >-
+      CCNB1 and CDC25B are present and carry the mitotic transition annotation. Lower expression of both is
+      consistent with reduced mitotic entry in senescent cells. The expression comparison does not directly
+      measure passage through mitosis.
+  - term:
+      id: GO:0005201
+      label: extracellular matrix structural constituent
+    aspect: molecular_function
+    category: marker_driven_plausible
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    evidence:
+      - reference: PMID:18711403
+        reference_title: Critical pathways in cellular senescence and immortalization revealed by gene expression
+          profiling.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        explanation: >-
+          Supplemental Table 2 records lower expression in senescent cells for COL3A1 (1281), LAMA1 (284217).
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.005482218
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 12
+      target_size: 183
+      overlap_genes: [COL3A1, LAMA1]
+    curator_note: >-
+      COL3A1 and LAMA1 are present. The decrease in these structural transcripts describes a matrix component
+      in the source studies. It does not establish generalized loss of extracellular matrix.
+published_analyses:
+  - reference: PMID:18711403
+    reference_title: Critical pathways in cellular senescence and immortalization revealed by gene expression
+      profiling.
+    analysis_role: original
+    method: Compile gene-expression profiling studies and separate the reported direction in senescent cells
+      from changes in immortalized cells and from outcomes of perturbation experiments.
+    membership_size: 13
+    membership_note: >-
+      The release contains 13 genes, each represented by one Entrez identifier. MyGeneSet has the same symbols.
+      12 of 13 benchmark symbols enter the GOA background.
+    data_url: https://static-content.springer.com/esm/art%3A10.1038%2Fonc.2008.213/MediaObjects/41388_2008_BFonc2008213_MOESM26_ESM.pdf
+    summary: All 13 released identifiers match the downward arrow in the senescent-cell column of Supplemental
+      Table 2. The contributing experiments span more than one cellular context.
+  - reference: PMID:32771388
+    reference_title: Wnt-induced, TRP53-mediated Cell Cycle Arrest of Precursors Underlies Interstitial Cell
+      of Cajal Depletion During Aging.
+    analysis_role: reanalysis
+    method: Examine senescence-associated gene sets in a Nutlin 3a versus 3b comparison of D2211B interstitial
+      cell of Cajal precursors.
+    summary: Table 4 lists the lower-expression arm and leaves its size, NES and FDR blank.
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7672319/
+    tool: GSEA
+  - reference: PMID:36680522
+    reference_title: Identification of a novel gene signature for neuroblastoma differentiation using a Boolean
+      implication network.
+    analysis_role: reanalysis
+    method: Compare a differentiation score with senescence and other gene expression signatures across neuroblastoma
+      datasets.
+    summary: The figure lists both directions of the senescence signature. Their separation of differentiation
+      states was inconsistent across datasets.
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10257350/
+series: SERIES:FRIDMAN_SENESCENCE
+series_role: lower expression in senescent cells

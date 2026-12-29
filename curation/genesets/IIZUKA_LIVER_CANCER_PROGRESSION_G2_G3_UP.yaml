@@ -1,0 +1,186 @@
+gene_set_id: MSIGDB:IIZUKA_LIVER_CANCER_PROGRESSION_G2_G3_UP
+gene_set_name: IIZUKA_LIVER_CANCER_PROGRESSION_G2_G3_UP
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 27
+description: >-
+  Genes with higher expression in moderately differentiated (G2) hepatocellular carcinomas than in poorly
+  differentiated (G3) carcinomas. Iizuka et al. compared bulk RNA from 35 G2 and 8 G3 resected tumors
+  in a cohort with positive HCV serology. Table 5 places 30 source accessions on this side of the comparison,
+  mapping to 27 distinct genes in the release. The MSigDB brief describes the grades in the opposite direction.
+  The exact-source field and the table agree on the sign. The grade groups comprise different specimens.
+series: SERIES:IIZUKA_LIVER_CANCER_PROGRESSION_G2_G3
+series_role: higher_in_g2_versus_g3_hepatocellular_carcinoma
+contexts:
+  - term:
+      id: MONDO:0007256
+      label: hepatocellular carcinoma
+    context_type: disease
+    role_note: Pathologists classified the resected tumors as moderately or poorly differentiated.
+  - term:
+      id: UBERON:0002107
+      label: liver
+    context_type: anatomical_structure
+    role_note: Both arms come from bulk human liver tumors in the same histologic-grade comparison.
+associations:
+  - term:
+      id: GO:0006631
+      label: fatty acid metabolic process
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: lineage_shared
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      ACSL1, ACSM2B, BAAT and HADH place fatty acid metabolism on the G2-high side. Two HADH accessions
+      represent the same gene. RNA abundance provides no direct measure of metabolic flux.
+    evidence:
+      - reference: PMID:15710396
+        reference_title: Self-organizing-map-based molecular signature representing the development of
+          hepatocellular carcinoma.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Table 5 includes D10040 (ACSL1), AI263099 (ACSM2B), L34081 (BAAT) and both AF001903 and X96752
+          (HADH) among transcripts lower in G3.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.0006117033
+      p_adjust: 1.0
+      overlap: 4
+      query_size: 27
+      target_size: 285
+      overlap_genes: [ACSL1, ACSM2B, BAAT, HADH]
+  - term:
+      id: GO:0007155
+      label: cell adhesion
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      FERMT2 links the G2-high arm to cell adhesion. SDC1 also occurs on this side and is discussed by
+      the authors, although it falls outside the counted GO overlap. The second counted gene, CCL5, depends
+      on a release mapping for a multigene accession. The experiment did not measure adhesion.
+    evidence:
+      - reference: PMID:15710396
+        reference_title: Self-organizing-map-based molecular signature representing the development of
+          hepatocellular carcinoma.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          The G2-high section lists MIG2 (Z24725, now FERMT2) and SDC1 (Z48199). It labels AF088219 as
+          CCL14. GenBank describes that accession as a chemokine gene cluster, while the release maps
+          it to CCL5. The published row does not establish CCL5-specific expression.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.3101137
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 27
+      target_size: 807
+      overlap_genes: [CCL5, FERMT2]
+published_analyses:
+  - reference: PMID:40531431
+    reference_title: Evaluation and verification of MPDZ as a prognostic biomarker for hepatocellular
+      carcinoma through multiple databases.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: TCGA liver cancer samples split at the median MPDZ expression level.
+    data_url: https://doi.org/10.1007/s10238-025-01729-5
+    summary: Figure 8D places the upper arm on the high-MPDZ side (NES 1.483). The result meets the authors’
+      nominal P < 0.05 and FDR < 0.25 criteria.
+    reported_terms:
+      - reported_label: IIZUKA_LIVER_CANCER_PROGRESSION_G2_G3_UP
+        authors_stance: highlighted
+        p_value: 0.008
+        p_adjust: 0.202
+        significant: true
+    annotation_source: MSigDB C2
+    correction: GSEA FDR q-value
+    membership_note: The plot identifies the upper signature without giving the tested size.
+  - reference: PMID:28978671
+    reference_title: Transcriptional memory of cells of origin overrides β-catenin requirement of MLL
+      cancer stem cells.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: Comparison of β-catenin-deleted murine MLL-ENL cells derived from LSK cells and from granulocyte–macrophage
+      progenitors.
+    data_url: https://doi.org/10.15252/embj.201797994
+    summary: Figure 3B shows positive enrichment of the upper signature in LSK-derived cells relative
+      to progenitor-derived cells. The bar chart displays the FDR on a log scale without an exact numeric
+      label.
+    reported_terms:
+      - reported_label: IIZUKA_LIVER_CANCER_PROGRESSION_G2_G3_UP
+        authors_stance: reported
+    annotation_source: Published gene sets
+    correction: GSEA FDR q-value
+    membership_note: Figure 3B names the set without reporting its size.
+  - reference: PMID:31432181
+    reference_title: Clinical significance and prospective molecular mechanism of C‑C motif chemokine
+      receptors in patients with early‑stage pancreatic ductal adenocarcinoma after pancreaticoduodenectomy.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: Early-stage pancreatic ductal adenocarcinomas split at the median CCR5 expression level.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6775805.1/Supplementary_Data4.pdf#page=49
+    summary: The CCR5-high comparison lists the signature with NES 0.844673. Its nominal P and FDR exceed
+      the study thresholds.
+    reported_terms:
+      - reported_label: IIZUKA_LIVER_CANCER_PROGRESSION_G2_G3_UP
+        authors_stance: reported
+        p_value: 0.64718163
+        p_adjust: 0.68192095
+        significant: false
+    annotation_source: MSigDB C2
+    membership_size: 27
+    correction: GSEA FDR q-value
+    membership_note: The supplementary output reports the tested size.
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 27
+    membership_note: The worksheet reports 27 tested genes for this 27-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Up, tests the higher direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: IIZUKA_LIVER_CANCER_PROGRESSION_G2_G3_UP
+        authors_stance: reported
+        p_value: 0.71273
+        p_adjust: 0.94552
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 27
+    membership_note: The worksheet reports 27 tested genes for this 27-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Dn, tests the lower direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: IIZUKA_LIVER_CANCER_PROGRESSION_G2_G3_UP
+        authors_stance: reported
+        p_value: 0.28728
+        p_adjust: 1

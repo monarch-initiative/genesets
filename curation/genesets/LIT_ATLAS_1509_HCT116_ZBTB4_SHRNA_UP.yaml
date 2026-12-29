@@ -1,0 +1,102 @@
+gene_set_id: LIT:ATLAS_1509_HCT116_ZBTB4_SHRNA_UP
+gene_set_name: ATLAS_1509_HCT116_ZBTB4_SHRNA_UP
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+series: SERIES:ATLAS_1509_HCT116_ZBTB4_SHRNA
+series_role: higher RNA, including CDKN1A and apoptosis regulators
+n_genes: 38
+description: HCT116 colorectal carcinoma cells showed 38 genes with higher RNA for ZBTB4 shRNA versus scrambled
+  control. ZBTB4 is absent from both retained arms. The target of the perturbation is specified by the sample
+  design. Membership comes from E-MEXP-1509_A-AFFY-37-analytics.tsv, contrast g1_g3, deposited by Elzi and
+  colleagues and reanalyzed by EMBL-EBI Expression Atlas (CC BY 4.0). Atlas used limma 3.28.21 at the probe
+  level. Rows with adjusted P < 0.05 and log2 fold change ≥ +1 were mapped to unique approved HGNC symbols
+  using Ensembl gene IDs and exact approved gene names for unmapped IDs. Unresolved or ambiguous rows were
+  discarded. Each symbol is counted once, and symbols passing both signs were excluded.
+contexts:
+- term:
+    id: CL:0000066
+    label: epithelial cell
+  context_type: cell_type
+  role_note: The study used HCT116 colorectal carcinoma cells in both assay groups.
+- term:
+    id: PR:Q9P1Z0
+    label: zinc finger and BTB domain-containing protein 4 (human)
+  context_type: genetic_perturbation
+  role_note: ZBTB4 shRNA versus scrambled control.
+associations:
+- term:
+    id: GO:1902807
+    label: negative regulation of cell cycle G1/S phase transition
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: CDKN1A, the p21 transcript, is the single carrier. Its higher abundance links the list to
+    the p21 focus of the source study. The contrast supplies no cell-cycle phase measurements. Pinned human
+    GOA annotates 1 of 38 mapped members to this term or a descendant (CDKN1A).
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MEXP-1509/E-MEXP-1509_A-AFFY-37-analytics.tsv
+    reference_title: E-MEXP-1509 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The released g1_g3 row for CDKN1A (probe 202284_s_at) has test-versus-reference log2 fold
+      change +1.6 and adjusted P 0.0001761.
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: Carrier membership for GO:1902807 uses human GOA propagated through the 2026-07-26 GO hierarchy.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MEXP-1509/E-MEXP-1509-configuration.xml
+    reference_title: E-MEXP-1509 assay groups
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The XML designates g3 as test (3 assay identifiers) and g1 as reference (3) for 'shZBTB4'
+      vs 'scrambled control'. The IDF records the cell and perturbation metadata (https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MEXP-1509/E-MEXP-1509.idf.txt).
+  - reference: PMID:18451802
+    reference_title: Zbtb4 represses transcription of P21CIP1 and controls the cellular response to p53 activation.
+    evidence_source: IN_VITRO
+    supports: NEUTRAL
+    snippet: associates with the Sin3/histone deacetylase co-repressor and represses expression of P21CIP1
+    explanation: The passage gives context for the p21 focus of the study. The contrast estimates the expression
+      response to ZBTB4 depletion.
+- term:
+    id: GO:0042981
+    label: regulation of apoptotic process
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: PMAIP1 and BAX accompany additional apoptosis regulators in the knockdown cells. The group
+    includes genes with different effects on survival. Pinned human GOA annotates 14 of 38 mapped members
+    to this term or a descendant (ACTN4, BAX, BCL2L1, BTG2, CLU, FBXW7, GAS6, MSX1, PLK2, PMAIP1, RHOB, TGFB1,
+    TNFRSF12A, TRAF4). Weber and colleagues report reduced apoptosis upon p53 activation after depletion of
+    the targeted repressor. The directions of these transcripts alone do not establish the net apoptotic response
+    in the Atlas samples.
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MEXP-1509/E-MEXP-1509_A-AFFY-37-analytics.tsv
+    reference_title: E-MEXP-1509 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The released g1_g3 row for BAX (probe 208478_s_at) has test-versus-reference log2 fold change
+      +1.1 and adjusted P 0.001238.
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: Carrier membership for GO:0042981 uses human GOA propagated through the 2026-07-26 GO hierarchy.
+  - reference: PMID:18451802
+    reference_title: Zbtb4 represses transcription of P21CIP1 and controls the cellular response to p53 activation.
+    evidence_source: IN_VITRO
+    supports: NEUTRAL
+    snippet: depletion of ZBTB4 promotes cell cycle arrest in response to activation of p53 and suppresses
+      apoptosis through regulation of P21CIP1
+    explanation: The study reports a cell-fate result under p53 activation. The g1_g3 contrast compares shZBTB4
+      and scrambled shRNA and measures RNA abundance.

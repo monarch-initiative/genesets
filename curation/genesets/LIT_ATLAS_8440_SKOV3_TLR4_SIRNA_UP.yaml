@@ -1,0 +1,107 @@
+gene_set_id: LIT:ATLAS_8440_SKOV3_TLR4_SIRNA_UP
+gene_set_name: ATLAS_8440_SKOV3_TLR4_SIRNA_UP
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+series: SERIES:ATLAS_8440_SKOV3_TLR4_SIRNA
+series_role: higher RNA, including transcripts encoding regulators of angiogenesis
+n_genes: 38
+description: In SKOV-3 ovarian carcinoma cells, 38 genes had higher RNA abundance for TLR4 siRNA versus scrambled
+  siRNA at 72 hours. The deposited protocol specifies 72 hours after transfection. These groups compare siRNAs
+  in SKOV-3 cells without a paclitaxel treatment contrast. TLR4 itself falls short of the signed membership
+  cutoffs. Membership comes from E-MTAB-8440_A-GEOD-16686-analytics.tsv, contrast g4_g2, deposited by Bates
+  and colleagues and reanalyzed by EMBL-EBI Expression Atlas (CC BY 4.0). Atlas used limma 3.28.21 at the
+  probe level. Rows with adjusted P < 0.05 and log2 fold change ≥ +1 were mapped to unique approved HGNC symbols
+  using Ensembl gene IDs and exact approved gene names for unmapped IDs. Unresolved or ambiguous rows were
+  discarded. Each symbol is counted once, and symbols passing both signs were excluded.
+contexts:
+- term:
+    id: CL:0000066
+    label: epithelial cell
+  context_type: cell_type
+  role_note: This term records the lineage of the SKOV-3 ovarian carcinoma cells in both Atlas assay groups.
+- term:
+    id: PR:O00206
+    label: Toll-like receptor 4 (human)
+  context_type: genetic_perturbation
+  role_note: TLR4 siRNA versus scrambled siRNA at 72 hours.
+associations:
+- term:
+    id: GO:0045766
+    label: positive regulation of angiogenesis
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: F3, IL1A, SERPINE1 and THBS1 are directly annotated to positive regulation of angiogenesis
+    in pinned human GOA (4 of 26 mapped members). THBS1 also has direct annotations to negative regulation
+    of angiogenesis. Higher RNA for these genes in these carcinoma cells leaves the net effect on vessel growth
+    unresolved.
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-8440/E-MTAB-8440_A-GEOD-16686-analytics.tsv
+    reference_title: E-MTAB-8440 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The released g4_g2 rows include SERPINE1 (probe 17049676, log2 fold change +1.3, adjusted
+      P 0.0013591), F3 (probe 16689869, log2 fold change +1.2, adjusted P 0.0014769), IL1A (probe 16901974,
+      log2 fold change +1.2, adjusted P 0.011704), THBS1 (probe 16799315, log2 fold change +1, adjusted P
+      0.005544).
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The human GAF assigns THBS1 directly to GO:0045766 with mutant phenotype evidence (PMID:17413041
+      and PMID:17879962). It also assigns THBS1 directly to GO:0016525, including direct assay evidence (PMID:10613822).
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-8440/E-MTAB-8440-configuration.xml
+    reference_title: E-MTAB-8440 assay groups
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: For contrast g4_g2, the numerator is g2 (test, 3 assay identifiers) and the denominator is
+      g4 (reference, 3). The Atlas comparison is 'TLR4 knockdown by siRNA' vs 'scrambled siRNA'. The study
+      design and sample metadata document the comparison (https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-8440/E-MTAB-8440.idf.txt).
+  - reference: PMID:33370338
+    reference_title: The role of the MAD2-TLR4-MyD88 axis in paclitaxel resistance in ovarian cancer.
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    explanation: The paper reports a separate analysis of differential expression after TLR4 knockdown. The
+      two signed lists curated here come from Atlas.
+    snippet: following knockdown of TLR4 were subsequently analysed using the online gene ontology database
+      DAVID
+- term:
+    id: GO:0098609
+    label: cell-cell adhesion
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: Only NT5E and THBS1 link the higher arm to cell-cell adhesion in pinned GOA. Their increased
+    RNA provides limited evidence for an adhesion phenotype. Pinned human GOA annotates 2 of 26 mapped members
+    to this term or a descendant (NT5E, THBS1).
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-8440/E-MTAB-8440_A-GEOD-16686-analytics.tsv
+    reference_title: E-MTAB-8440 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The released g4_g2 rows include NT5E (probe 17010760, log2 fold change +1.4, adjusted P 0.0016083),
+      THBS1 (probe 16799315, log2 fold change +1, adjusted P 0.005544).
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: Carrier membership for GO:0098609 uses human GOA propagated through the 2026-07-26 GO hierarchy.
+published_analyses:
+- reference: PMID:33370338
+  reference_title: The role of the MAD2-TLR4-MyD88 axis in paclitaxel resistance in ovarian cancer.
+  analysis_role: original
+  tool: DAVID
+  annotation_source: Gene Ontology and KEGG
+  membership_note: The study used RankProd differential expression after TLR4 knockdown. Each Atlas arm is
+    selected independently from the limma reanalysis.
+  summary: The authors reported cell adhesion, steroid metabolism and complement and coagulation pathways
+    among the changes after TLR4 knockdown.

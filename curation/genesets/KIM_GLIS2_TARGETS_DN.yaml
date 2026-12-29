@@ -1,0 +1,168 @@
+gene_set_id: MSIGDB:KIM_GLIS2_TARGETS_DN
+gene_set_name: KIM_GLIS2_TARGETS_DN
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 6
+description: >-
+  Partial list of transcripts with lower RNA abundance in whole kidney from Glis2-mutant mice versus wild-type
+  littermates at postnatal day 60. Supplementary Table 2 maps 6 mouse accessions to 6 distinct human genes
+  in the release. The authors also profiled younger mice and marked day-25 overlap in bold. The six released
+  genes span several functions.
+series: SERIES:KIM_GLIS2_TARGETS
+series_role: lower_in_day60_glis2_mutant_kidney
+contexts:
+  - term:
+      id: UBERON:0002113
+      label: kidney
+    context_type: anatomical_structure
+    role_note: The authors profiled whole kidneys from mutant and wild-type mice at postnatal day 60.
+associations:
+  - term:
+      id: GO:0042981
+      label: regulation of apoptotic process
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      BFAR and GZMA carry this annotation in the human release. Their lower RNA levels identify an apoptosis-related
+      subset among the six genes. The study observed increased tubular cell death, so the lower transcripts
+      cannot establish a reduction in apoptosis.
+    evidence:
+      - reference: PMID:18227149
+        reference_title: Kruppel-like zinc finger protein Glis2 is essential for the maintenance of normal
+          renal functions.
+        supports: NEUTRAL
+        evidence_source: MODEL_ORGANISM
+        explanation: >-
+          Supplementary Table 2 reports decreases in the day-60 mutant kidney for the mouse accessions
+          mapped to BFAR (NM_025976, 11.88-fold), GZMA (NM_010370, 2.48-fold).
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.05354122
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 6
+      target_size: 1267
+      overlap_genes: [BFAR, GZMA]
+  - term:
+      id: GO:0008009
+      label: chemokine activity
+    aspect: molecular_function
+    category: marker_driven_plausible
+    confidence: medium
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      PPBP is the only lower-arm chemokine. Its mouse accession was reported under the name Cxcl7. This
+      one transcript gives limited evidence about chemokine activity across the kidney.
+    evidence:
+      - reference: PMID:18227149
+        reference_title: Kruppel-like zinc finger protein Glis2 is essential for the maintenance of normal
+          renal functions.
+        supports: NEUTRAL
+        evidence_source: MODEL_ORGANISM
+        explanation: >-
+          Supplementary Table 2 reports decreases in the day-60 mutant kidney for the mouse accessions
+          mapped to PPBP (NM_023785, 2.17-fold).
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.01566228
+      p_adjust: 1.0
+      overlap: 1
+      query_size: 6
+      target_size: 51
+      overlap_genes: [PPBP]
+published_analyses:
+  - reference: PMID:18227149
+    reference_title: Kruppel-like zinc finger protein Glis2 is essential for the maintenance of normal
+      renal functions.
+    analysis_role: original
+    method: The authors grouped differentially expressed transcripts from mutant and wild-type kidney
+      arrays by function.
+    membership_note: Supplementary Table 2 is a selected day-60 list spanning both expression directions.
+      The methods describe pools of RNA from three animals and duplicate array measurements.
+    summary: Four of the six lower accessions appear under the apoptosis heading, one under cytokine and
+      one elsewhere in the table. This grouping has no published term-level P value.
+    data_url: https://www.ebi.ac.uk/biostudies/files/S-EPMC2268411/molcellb_28_7_2358__1.pdf
+  - reference: PMID:33607172
+    reference_title: Genome-wide association analysis of cognitive function in Danish long-lived individuals
+    analysis_role: reanalysis
+    tool: MAGMA in FUMA v1.3.4
+    method: Competitive gene-set analysis of cognitive function in Danish long-lived individuals.
+    summary: Supplementary Table 2 reports beta 0.8819. No set passed the study-wide Bonferroni correction.
+    data_url: https://findresearcher.sdu.dk/ws/files/180773699/Nygaard_MAD_2021_Manuscript.pdf#page=55
+    annotation_source: MSigDB
+    reported_terms:
+      - reported_label: KIM_GLIS2_TARGETS_DN
+        authors_stance: reported
+        p_value: 0.0244
+        significant: false
+    membership_size: 6
+    membership_note: The source tested 6 members of its signature version.
+    correction: Bonferroni across 10,678 sets and GO terms
+  - reference: PMID:25415051
+    reference_title: RUNX1, a transcription factor mutated in breast cancer, controls the fate of ER-positive
+      mammary luminal cells.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: Comparison of Runx1-null and wild-type mouse mammary luminal cells.
+    summary: The Runx1-null worksheet reports NES 0.9917983.
+    data_url: https://cdn.elifesciences.org/articles/03881/elife-03881-fig4-data1-v2.xlsx
+    annotation_source: MSigDB
+    reported_terms:
+      - reported_label: KIM_GLIS2_TARGETS_DN
+        authors_stance: reported
+        p_value: 0.4580499
+        p_adjust: 0.84715533
+    membership_size: 5
+    membership_note: The source tested 5 members of its signature version.
+    correction: GSEA FDR
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 6
+    membership_note: The worksheet reports 6 tested genes for this 6-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Up, tests the higher direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: KIM_GLIS2_TARGETS_DN
+        authors_stance: reported
+        p_value: 0.49953
+        p_adjust: 0.80007
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 6
+    membership_note: The worksheet reports 6 tested genes for this 6-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Dn, tests the lower direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: KIM_GLIS2_TARGETS_DN
+        authors_stance: reported
+        p_value: 0.5005
+        p_adjust: 1

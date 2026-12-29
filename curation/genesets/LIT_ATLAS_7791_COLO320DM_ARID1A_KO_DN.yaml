@@ -1,0 +1,134 @@
+gene_set_id: LIT:ATLAS_7791_COLO320DM_ARID1A_KO_DN
+gene_set_name: ATLAS_7791_COLO320DM_ARID1A_KO_DN
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+series: SERIES:ATLAS_7791_COLO320DM_ARID1A_KO
+series_role: lower RNA for Wnt inhibitors, adhesion molecules and the targeted ARID1A transcript
+n_genes: 51
+description: The signed comparison of ARID1A knockout versus wild type under scrambled siRNA in COLO320DM
+  colorectal cancer cells identified 51 genes with lower RNA abundance in the test group. The Atlas genotype
+  label spells the target “ARIDA1A”. The study metadata identify ARID1A, whose transcript is lower in the
+  knockout. Scrambled siRNA is common to both groups. Membership comes from E-MTAB-7791-analytics.tsv, contrast
+  g5_g4, deposited by Sen and Johnsen and reanalyzed by EMBL-EBI Expression Atlas (CC BY 4.0). Atlas used
+  DESeq2 1.10.1 at the gene level. Rows with adjusted P < 0.05 and log2 fold change ≤ −1 were mapped to unique
+  approved HGNC symbols using Ensembl gene IDs and exact approved gene names for unmapped IDs. Unresolved
+  or ambiguous rows were discarded. Each symbol is counted once, and symbols passing both signs were excluded.
+contexts:
+- term:
+    id: CL:0000066
+    label: epithelial cell
+  context_type: cell_type
+  role_note: This term records the lineage of the COLO320DM colorectal cancer cells in both Atlas assay groups.
+- term:
+    id: PR:O14497
+    label: AT-rich interactive domain-containing protein 1A (human)
+  context_type: genetic_perturbation
+  role_note: ARID1A knockout versus wild type under scrambled siRNA.
+associations:
+- term:
+    id: GO:0006338
+    label: chromatin remodeling
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: ARID1A is the only lower member annotated to chromatin remodeling. Its lower RNA is a readout
+    of the targeted subunit. This single carrier supplies no independent evidence of downstream remodeling.
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-7791/E-MTAB-7791-analytics.tsv
+    reference_title: E-MTAB-7791 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The released g5_g4 rows include ARID1A (ENSG00000117713, log2 fold change -1.2, adjusted
+      P 4.6077e-11).
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: Carrier membership for GO:0006338 uses human GOA propagated through the 2026-07-26 GO hierarchy.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-7791/E-MTAB-7791-configuration.xml
+    reference_title: E-MTAB-7791 assay groups
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: For contrast g5_g4, the numerator is g4 (test, 3 assay identifiers) and the denominator is
+      g5 (reference, 3). The Atlas comparison is 'CRISPR/Cas9 mediated knockout of ARIDA1A' vs 'wild type
+      genotype' in 'scrambled siRNA; COLO320DM'. The study design and sample metadata document the comparison
+      (https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-7791/E-MTAB-7791.idf.txt).
+  - reference: PMID:31217031
+    reference_title: ARID1A facilitates KRAS signaling-regulated enhancer activity in an AP1-dependent manner
+      in colorectal cancer cells.
+    evidence_source: IN_VITRO
+    supports: NEUTRAL
+    snippet: deposited in ArrayExpress under the accession number E-MTAB-7791
+    explanation: Source study for this experiment. The Atlas assay groups and signed table establish membership
+      and direction in this arm.
+- term:
+    id: GO:0098609
+    label: cell-cell adhesion
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: The lower arm includes immunoglobulin-family adhesion molecules and a claudin. Their lower
+    RNA contrasts with the matrix transcripts that rise in the knockout. Pinned human GOA annotates 5 of 50
+    mapped members to this term or a descendant (ALCAM, CADM1, CLDN11, KIT, NPNT).
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-7791/E-MTAB-7791-analytics.tsv
+    reference_title: E-MTAB-7791 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The released g5_g4 rows include CADM1 (ENSG00000182985, log2 fold change -1.1, adjusted P
+      4.8735e-16), ALCAM (ENSG00000170017, log2 fold change -1, adjusted P 2.3876e-07), CLDN11 (ENSG00000013297,
+      log2 fold change -1, adjusted P 9.4099e-07).
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: Carrier membership for GO:0098609 uses human GOA propagated through the 2026-07-26 GO hierarchy.
+- term:
+    id: GO:0030178
+    label: negative regulation of Wnt signaling pathway
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: 'Four of the 50 GOA-mapped lower genes carry this term or a descendant in pinned human GOA:
+    APCDD1, NKD1, NKD2 and NOTUM. Their lower transcripts identify several negative regulators in the knockout
+    response. The RNA comparison leaves net Wnt pathway activity unresolved.'
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-7791/E-MTAB-7791-analytics.tsv
+    reference_title: E-MTAB-7791 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The released g5_g4 table includes APCDD1 (ENSG00000154856, log2 fold change -1.1, adjusted
+      P 1.4206e-41), NKD1 (ENSG00000140807, log2 fold change -1.5, adjusted P 4.3128e-47), NKD2 (ENSG00000145506,
+      log2 fold change -1.1, adjusted P 1.8425e-13), NOTUM (ENSG00000185269, log2 fold change -2.3, adjusted
+      P 5.86e-66).
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The count uses annotations propagated through the 2026-07-26 GO hierarchy for this arm.
+published_analyses:
+- reference: PMID:31217031
+  reference_title: ARID1A facilitates KRAS signaling-regulated enhancer activity in an AP1-dependent manner
+    in colorectal cancer cells.
+  analysis_role: original
+  tool: Enrichr
+  method: GO and pathway enrichment
+  annotation_source: Gene Ontology and pathway gene sets
+  membership_note: The authors used their own lists of downregulated genes. Their differential-expression
+    thresholds differ from the Atlas cutoffs.
+  summary: The study relates expression changes in COLO320DM to cardiac differentiation and Wnt signaling.
+    This historical annotation does not establish differentiation of the colorectal cells.

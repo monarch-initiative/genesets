@@ -1,0 +1,322 @@
+gene_set_id: MSIGDB:LINDGREN_BLADDER_CANCER_CLUSTER_2A_UP
+gene_set_name: LINDGREN_BLADDER_CANCER_CLUSTER_2A_UP
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 8
+description: >-
+  Transcripts with higher expression in 27 cluster IIa urothelial bladder tumors relative to the other
+  48 tumors. The comparison is based on unsupervised expression clusters. The source list contains 8 clones
+  representing 8 distinct genes.
+series: SERIES:LINDGREN_BLADDER_CANCER_CLUSTER_2A
+series_role: higher_in_cluster_IIa_versus_other_bladder_tumors
+contexts:
+  - term:
+      id: MONDO:0004986
+      label: urinary bladder carcinoma
+    context_type: disease
+    role_note: The authors classified bladder tumors by expression. Supplementary Table S1 records 18
+      primary and 9 recurrent tumors in cluster IIa.
+  - term:
+      id: UBERON:0001255
+      label: urinary bladder
+    context_type: anatomical_structure
+    role_note: The RNA profiles came from bladder tumor specimens.
+associations:
+  - term:
+      id: GO:0030334
+      label: regulation of cell migration
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: low
+    specificity: broadly_expressed
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      ABL1 and RAB25 are the two annotated carriers in this eight-gene list. They make a migration-related
+      interpretation plausible. The cohort provides no direct measurement of motility, and the original
+      GO analysis reports no significant category for this arm.
+    evidence:
+      - reference: PMID:16532037
+        reference_title: Molecular characterization of early-stage bladder carcinomas by expression profiles,
+          FGFR3 mutation status, and loss of 9q.
+        supports: NEUTRAL
+        evidence_source: HUMAN_CLINICAL
+        explanation: >-
+          Supplementary Table S2c includes the ABL1 and RAB25 clones among the eight higher transcripts.
+          Their expression in Table S8 is higher on average in cluster IIa than in the remaining tumors.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.04901277
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 8
+      target_size: 891
+      overlap_genes: [ABL1, RAB25]
+published_analyses:
+  - reference: PMID:16532037
+    reference_title: Molecular characterization of early-stage bladder carcinomas by expression profiles,
+      FGFR3 mutation status, and loss of 9q.
+    analysis_role: original
+    tool: EASE module in TMEV
+    method: Over-representation analysis of GO categories after selection of cluster IIa transcripts by
+      Significance Analysis of Microarrays.
+    annotation_source: Gene Ontology
+    membership_note: The higher list in Supplementary Table S2 contains 8 clones for 8 identifiers. The
+      authors do not give an annotated denominator for this arm.
+    correction: Bonferroni step-down correction of EASE score P values
+    significance_threshold: 0.05
+    n_significant: 0
+    significant_unit: GO categories
+    data_url: https://web.archive.org/web/20220309185714id_/https://www.nature.com/articles/1209249.pdf
+    summary: In Table 1, no GO category reaches the corrected threshold for the higher cluster IIa transcripts.
+  - reference: PMID:27664219
+    reference_title: 'A novel method for crosstalk analysis of biological networks: improving accuracy
+      of pathway annotation'
+    analysis_role: reanalysis
+    tool: BinoX
+    method: Human functional-network analysis against KEGG pathways using FunCoup 3.0.
+    annotation_source: KEGG
+    correction: Study-reported FDR
+    significance_threshold: 0.05
+    n_significant: 81
+    significant_unit: enriched KEGG pathways
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5314790/
+    summary: The network analysis ranked ErbB signaling first among 81 enriched pathways. This is a connectivity
+      result on the released signature, separate from the primary expression contrast.
+    reported_terms:
+      - reported_label: ErbB signaling pathway
+        authors_stance: reported
+        significant: true
+  - reference: PMID:27664219
+    reference_title: 'A novel method for crosstalk analysis of biological networks: improving accuracy
+      of pathway annotation'
+    analysis_role: reanalysis
+    tool: CrossTalkZ
+    method: Human functional-network analysis against KEGG pathways using FunCoup 3.0.
+    annotation_source: KEGG
+    correction: Study-reported FDR
+    significance_threshold: 0.05
+    n_significant: 2
+    significant_unit: enriched KEGG pathways
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5314790/
+    summary: The authors reported 2 enriched pathways for this signature with CrossTalkZ.
+  - reference: PMID:27664219
+    reference_title: 'A novel method for crosstalk analysis of biological networks: improving accuracy
+      of pathway annotation'
+    analysis_role: reanalysis
+    tool: GEA
+    method: Gene overlap analysis against KEGG pathways.
+    annotation_source: KEGG
+    correction: Study-reported FDR
+    significance_threshold: 0.05
+    n_significant: 0
+    significant_unit: enriched KEGG pathways
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5314790/
+    summary: The authors reported 0 enriched pathways for this signature with GEA.
+  - reference: PMID:23365551
+    reference_title: Significance Analysis of Prognostic Signatures
+    analysis_role: reanalysis
+    tool: Significance Analysis of Prognostic Signatures (SAPS)
+    method: Composite prognostic signature test in the pooled breast cancer cohort.
+    summary: The worksheet reports a SAPS score of -0.58, direction label Good and enrichment component
+      P 0.17.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC3554539.1/pcbi.1002875.s004.xls
+    reported_terms:
+      - reported_label: LINDGREN_BLADDER_CANCER_CLUSTER_2A_UP
+        authors_stance: reported
+        p_adjust: 0.37
+        significant: false
+    membership_size: 8
+    membership_note: The worksheet gives 8 tested members.
+    correction: Benjamini-Hochberg on permutation-based SAPS P values. The authors also require an absolute
+      SAPS score greater than 1.3.
+    significance_threshold: 0.05
+  - reference: PMID:23365551
+    reference_title: Significance Analysis of Prognostic Signatures
+    analysis_role: reanalysis
+    tool: Significance Analysis of Prognostic Signatures (SAPS)
+    method: Composite prognostic signature test in the ER+/HER2− high-proliferation breast cancer cohort.
+    summary: The worksheet reports a SAPS score of -0.45, direction label Good and enrichment component
+      P 0.09.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC3554539.1/pcbi.1002875.s004.xls
+    reported_terms:
+      - reported_label: LINDGREN_BLADDER_CANCER_CLUSTER_2A_UP
+        authors_stance: reported
+        p_adjust: 0.37
+        significant: false
+    membership_size: 8
+    membership_note: The worksheet gives 8 tested members.
+    correction: Benjamini-Hochberg on permutation-based SAPS P values. The authors also require an absolute
+      SAPS score greater than 1.3.
+    significance_threshold: 0.05
+  - reference: PMID:23365551
+    reference_title: Significance Analysis of Prognostic Signatures
+    analysis_role: reanalysis
+    tool: Significance Analysis of Prognostic Signatures (SAPS)
+    method: Composite prognostic signature test in the ER+/HER2− low-proliferation breast cancer cohort.
+    summary: The worksheet reports a SAPS score of -0.034, direction label Good and enrichment component
+      P 0.48.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC3554539.1/pcbi.1002875.s004.xls
+    reported_terms:
+      - reported_label: LINDGREN_BLADDER_CANCER_CLUSTER_2A_UP
+        authors_stance: reported
+        p_adjust: 0.95
+        significant: false
+    membership_size: 8
+    membership_note: The worksheet gives 8 tested members.
+    correction: Benjamini-Hochberg on permutation-based SAPS P values. The authors also require an absolute
+      SAPS score greater than 1.3.
+    significance_threshold: 0.05
+  - reference: PMID:23365551
+    reference_title: Significance Analysis of Prognostic Signatures
+    analysis_role: reanalysis
+    tool: Significance Analysis of Prognostic Signatures (SAPS)
+    method: Composite prognostic signature test in the HER2-positive breast cancer cohort.
+    summary: The worksheet reports a SAPS score of -0.16, direction label Good and enrichment component
+      P 0.69.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC3554539.1/pcbi.1002875.s004.xls
+    reported_terms:
+      - reported_label: LINDGREN_BLADDER_CANCER_CLUSTER_2A_UP
+        authors_stance: reported
+        p_adjust: 0.93
+        significant: false
+    membership_size: 8
+    membership_note: The worksheet gives 8 tested members.
+    correction: Benjamini-Hochberg on permutation-based SAPS P values. The authors also require an absolute
+      SAPS score greater than 1.3.
+    significance_threshold: 0.05
+  - reference: PMID:23365551
+    reference_title: Significance Analysis of Prognostic Signatures
+    analysis_role: reanalysis
+    tool: Significance Analysis of Prognostic Signatures (SAPS)
+    method: Composite prognostic signature test in the triple-negative breast cancer cohort.
+    summary: The worksheet reports a SAPS score of -0.02, direction label Good and enrichment component
+      P 0.95.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC3554539.1/pcbi.1002875.s004.xls
+    reported_terms:
+      - reported_label: LINDGREN_BLADDER_CANCER_CLUSTER_2A_UP
+        authors_stance: reported
+        p_adjust: 0.99
+        significant: false
+    membership_size: 8
+    membership_note: The worksheet gives 8 tested members.
+    correction: Benjamini-Hochberg on permutation-based SAPS P values. The authors also require an absolute
+      SAPS score greater than 1.3.
+    significance_threshold: 0.05
+  - reference: PMID:23365551
+    reference_title: Significance Analysis of Prognostic Signatures
+    analysis_role: reanalysis
+    tool: Significance Analysis of Prognostic Signatures (SAPS)
+    method: Composite prognostic signature test in the pooled ovarian cancer cohort.
+    summary: The worksheet reports a SAPS score of -0.13, direction label Good and enrichment component
+      P 0.74.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC3554539.1/pcbi.1002875.s005.xls
+    reported_terms:
+      - reported_label: LINDGREN_BLADDER_CANCER_CLUSTER_2A_UP
+        authors_stance: reported
+        p_adjust: 0.83
+        significant: false
+    membership_size: 8
+    membership_note: The worksheet gives 8 tested members.
+    correction: Benjamini-Hochberg on permutation-based SAPS P values. The authors also require an absolute
+      SAPS score greater than 1.3.
+    significance_threshold: 0.05
+  - reference: PMID:23365551
+    reference_title: Significance Analysis of Prognostic Signatures
+    analysis_role: reanalysis
+    tool: Significance Analysis of Prognostic Signatures (SAPS)
+    method: Composite prognostic signature test in the angiogenic ovarian cancer cohort.
+    summary: The worksheet reports a SAPS score of -0.003, direction label Good and enrichment component
+      P 0.39.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC3554539.1/pcbi.1002875.s005.xls
+    reported_terms:
+      - reported_label: LINDGREN_BLADDER_CANCER_CLUSTER_2A_UP
+        authors_stance: reported
+        p_adjust: 1.0
+        significant: false
+    membership_size: 8
+    membership_note: The worksheet gives 8 tested members.
+    correction: Benjamini-Hochberg on permutation-based SAPS P values. The authors also require an absolute
+      SAPS score greater than 1.3.
+    significance_threshold: 0.05
+  - reference: PMID:23365551
+    reference_title: Significance Analysis of Prognostic Signatures
+    analysis_role: reanalysis
+    tool: Significance Analysis of Prognostic Signatures (SAPS)
+    method: Composite prognostic signature test in the non-angiogenic ovarian cancer cohort.
+    summary: The worksheet reports a SAPS score of -0.29, direction label Good and enrichment component
+      P 0.32.
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC3554539.1/pcbi.1002875.s005.xls
+    reported_terms:
+      - reported_label: LINDGREN_BLADDER_CANCER_CLUSTER_2A_UP
+        authors_stance: reported
+        p_adjust: 0.66
+        significant: false
+    membership_size: 8
+    membership_note: The worksheet gives 8 tested members.
+    correction: Benjamini-Hochberg on permutation-based SAPS P values. The authors also require an absolute
+      SAPS score greater than 1.3.
+    significance_threshold: 0.05
+  - reference: PMID:25415051
+    reference_title: RUNX1, a transcription factor mutated in breast cancer, controls the fate of ER-positive
+      mammary luminal cells.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: Runx1-null versus wild-type mammary luminal cells.
+    summary: Figure 4 source data 1 places the signature on the Runx1-null side (NES 1.05376). Its reported
+      FDR exceeds 0.25.
+    data_url: https://cdn.elifesciences.org/articles/03881/elife-03881-fig4-data1-v2.xlsx
+    reported_terms:
+      - reported_label: LINDGREN_BLADDER_CANCER_CLUSTER_2A_UP
+        authors_stance: reported
+        p_value: 0.41055045
+        p_adjust: 0.7696395
+        significant: false
+    membership_size: 7
+    membership_note: The worksheet gives 7 tested members.
+    annotation_source: C2 CGP v3.1
+    correction: GSEA FDR
+    significance_threshold: 0.25
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 8
+    membership_note: The worksheet reports 8 tested genes for this 8-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Up, tests the higher direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: LINDGREN_BLADDER_CANCER_CLUSTER_2A_UP
+        authors_stance: reported
+        p_value: 0.04446
+        p_adjust: 0.19665
+  - reference: PMID:39633428
+    reference_title: Multimodal genome-wide survey of progressing and non-progressing breast ductal carcinoma
+      in-situ
+    analysis_role: reanalysis
+    tool: limma
+    method: Wilcoxon-based gene set test comparing progressing and nonprogressing ductal carcinoma in
+      situ.
+    annotation_source: MSigDB
+    membership_size: 8
+    membership_note: The worksheet reports 8 tested genes for this 8-gene released signature.
+    correction: Study-reported FDR
+    data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11616160.1/13058_2024_1927_MOESM3_ESM.xlsx
+    summary: Supplemental Table ST2, worksheet GSE_curated_Dn, tests the lower direction in progressing
+      breast lesions.
+    reported_terms:
+      - reported_label: LINDGREN_BLADDER_CANCER_CLUSTER_2A_UP
+        authors_stance: reported
+        p_value: 0.95555
+        p_adjust: 1
