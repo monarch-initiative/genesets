@@ -1,0 +1,90 @@
+gene_set_id: MSIGDB:DALESSIO_TSA_RESPONSE
+gene_set_name: DALESSIO_TSA_RESPONSE
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 26
+description: >-
+  Table 1 reports the top 29 induced entries after 72 hours of trichostatin A treatment in human HEK293 cells.
+  MSigDB maps these entries to 26 distinct human symbols. This signature represents the endogenous expression
+  array. The authors examined promoter demethylation separately at a selected locus.
+contexts:
+  - term:
+      id: CL:0000010
+      label: cultured cell
+    context_type: cell_type
+    role_note: HEK293 is the cultured human embryonic kidney-derived line profiled in the expression arm.
+  - term:
+      id: CHEBI:46024
+      label: trichostatin A
+    context_type: chemical_perturbagen
+    role_note: Trichostatin A was the histone deacetylase inhibitor used in the array contrast.
+associations:
+  - term:
+      id: GO:0141166
+      label: chromosomal 5-methylcytosine DNA demethylation pathway
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    seed_source: curator_added
+    recovery_status: annotation_gap
+    insight: mechanistic
+    curator_note: >-
+      GAGE2A and GAGE12G represent the induced GAGE family. The study independently demonstrated transcription-dependent
+      demethylation at an endogenous GAGE promoter. The released genes include substrates of derepression,
+      and none carries this demethylation pathway annotation. The assay does not assign demethylation to every
+      induced locus.
+    evidence:
+      - reference: PMID:17709385
+        reference_title: Acetylation-induced transcription is required for active DNA demethylation in methylation-silenced
+          genes.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        snippet: TSA-induced demethylation of the endogenous cancer testis gene GAGE follows a similar sequence
+          of events and is dependent on RNA transcription
+        explanation: >-
+          The authors directly tested promoter methylation at the endogenous GAGE locus.
+  - term:
+      id: GO:0007283
+      label: spermatogenesis
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: low
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      SPANXA1, SSX1 and CGA are annotated to spermatogenesis. Their expression in treated HEK293 cells is compatible
+      with ectopic expression of germline-associated genes. The adjusted P is 1 and the cells were not differentiating
+      into germ cells.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.0217161
+      p_adjust: 1.0
+      overlap: 3
+      query_size: 23
+      target_size: 511
+      overlap_genes: [CGA, SPANXA1, SSX1]
+  - term:
+      id: GO:0006986
+      label: response to unfolded protein
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: low
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      ATF3, HSPA1A and HSPB8 provide a limited stress-response component among the induced transcripts. The
+      adjusted P is 1 and no unfolded-protein assay defines this exposure.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.0002588442
+      p_adjust: 1.0
+      overlap: 3
+      query_size: 23
+      target_size: 106
+      overlap_genes: [ATF3, HSPA1A, HSPB8]

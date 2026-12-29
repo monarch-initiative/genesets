@@ -7,7 +7,12 @@ that went obsolete can never be recovered) or breaks validation outright. This
 module classifies every term an interpretation asserts against the current
 ontology and rewrites the changes that the ontology itself declares:
 
-- ``label_changed``: the id is live but its primary label differs. Auto-fixed.
+- ``label_changed``: the id is live and the asserted label is an exact synonym
+  of it, which is how an ontology records a plain rename. Auto-fixed.
+- ``label_mismatch``: the asserted label is not a name of that id. Either the id
+  is wrong, or the term was renamed with a change of meaning; only a curator can
+  tell which, so it is never auto-fixed. Rewriting the label to match a wrong id
+  would hide the mistake.
 - ``merged``: the id is now an alternative id of a live term. Auto-fixed.
 - ``obsolete_replaced``: obsolete with exactly one live ``replaced_by``
   (IAO:0100001). Auto-fixed: the ontology asserts the replacement.
@@ -15,6 +20,8 @@ ontology and rewrites the changes that the ontology itself declares:
   curator, who records the decision with an explicit remap.
 - ``obsolete_no_replacement``: obsolete with nothing suggested. Needs a curator.
 - ``missing``: the id is unknown to the ontology. Needs a curator.
+- ``unverifiable``: no ontology is configured for the id's prefix, so nothing
+  about the term can be checked. Add the prefix to ``oak_config.yaml``.
 
 An auto-fix is also held for review when its target is already asserted in the
 same file, because applying it would duplicate an association.
@@ -35,12 +42,27 @@ import json
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Iterable, Protocol
+from typing import Iterable, Iterator, Protocol
 
 import yaml
 
 AUTO_FIXABLE = frozenset({"label_changed", "merged", "obsolete_replaced"})
-MANUAL = frozenset({"obsolete_consider", "obsolete_no_replacement", "missing", "needs_review"})
+MANUAL = frozenset({
+    "label_mismatch", "obsolete_consider", "obsolete_no_replacement", "missing", "unverifiable",
+    "needs_review",
+})
+
+# What a curator does about each kind that is never fixed automatically.
+_MAP = 'genesets-curate drift FILE --map OLD=NEW --note "why"'
+MANUAL_FIX = {
+    "label_mismatch": f"find the right id for the label, then {_MAP}; "
+                      "use the same id twice to confirm a rename that kept the meaning",
+    "obsolete_consider": f"curator decision: {_MAP}",
+    "obsolete_no_replacement": f"curator decision: {_MAP}",
+    "missing": f"check the id; for a species run `just curate-add-taxon ID`, otherwise {_MAP}",
+    "unverifiable": "add the prefix's ontology to curation/conf/oak_config.yaml",
+    "needs_review": "merge the associations by hand",
+}
 
 REPLACED_BY = "IAO:0100001"
 CONSIDER = "oio:consider"
@@ -52,9 +74,12 @@ LOG_FIELDS = [
     "ontology_version", "tracker", "note",
 ]
 
-# NCBITaxon ids are stable and its adapter is large; it is skipped, as in the
-# obsolescence gate.
-SKIP_PREFIXES = frozenset({"NCBITaxon"})
+# The NCBITaxon build is several GB, so species are checked against a small table
+# filled from NCBI (`genesets-curate add-taxon`), kept beside the OAK config.
+TAXON_PREFIX = "NCBITaxon"
+TAXON_TABLE = "taxa.tsv"
+# The C loader is several times faster over the whole corpus.
+YAML_LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
 
 
 class OntologyView(Protocol):
@@ -67,6 +92,12 @@ class OntologyView(Protocol):
     def metadata(self, curie: str) -> dict[str, list]: ...
 
     def primary_for_alt_id(self, curie: str) -> str | None: ...
+
+    def exact_synonyms(self, curie: str) -> set[str]: ...
+
+    def all_synonyms(self, curie: str) -> set[str]: ...
+
+    def ids_labelled(self, label: str) -> set[str]: ...
 
     def version(self) -> str: ...
 
@@ -114,27 +145,49 @@ def _live_label(view: OntologyView, curie: str) -> str | None:
     return label
 
 
+def _mismatch(term_id: str, label: str, name: str, view: OntologyView, file: str) -> TermDrift:
+    """The label is not a name of the id; suggest the live terms it does name."""
+    owners = sorted(i for i in view.ids_labelled(label) if i != term_id and not view.is_obsolete(i))
+    return TermDrift(file, term_id, label, "label_mismatch", candidates=owners,
+                     reason=f"{term_id} is {name!r}", ontology_version=view.version())
+
+
 def classify(term_id: str, label: str, view: OntologyView, file: str = "") -> TermDrift | None:
     """Classify one asserted (id, label) against the ontology; None if current.
 
-    >>> view = FakeView(
+    The label is what shows that a curator meant this id, so a rewrite is
+    offered only when the ontology itself says the label named the term. A
+    synonym of any scope will do for a merged or obsolete id. For a live id
+    only an exact synonym will: a broad, narrow or related one means the rename
+    changed the meaning.
+
+    >>> view = TableView(
     ...     labels={"GO:1": "obsolete old", "GO:2": "new", "GO:3": "kept",
     ...             "GO:4": "obsolete gone", "GO:5": "obsolete vague"},
     ...     obsolete={"GO:1", "GO:4", "GO:5"},
     ...     meta={"GO:1": {REPLACED_BY: ["GO:2"]}, "GO:5": {CONSIDER: ["GO:3"]}},
-    ...     alt={"GO:9": "GO:3"})
+    ...     alt={"GO:9": "GO:3"},
+    ...     exact={"GO:3": ["old name"]}, other={"GO:3": ["wider name", "merged name"]})
     >>> classify("GO:3", "kept", view) is None
     True
     >>> classify("GO:3", "old name", view).kind
     'label_changed'
+    >>> classify("GO:3", "wider name", view).kind
+    'label_mismatch'
+    >>> d = classify("GO:3", "new", view); (d.kind, d.reason, d.candidates)
+    ('label_mismatch', "GO:3 is 'kept'", ['GO:2'])
     >>> d = classify("GO:1", "old", view); (d.kind, d.new_id, d.new_label)
     ('obsolete_replaced', 'GO:2', 'new')
+    >>> classify("GO:1", "something else", view).kind
+    'label_mismatch'
     >>> classify("GO:4", "gone", view).kind
     'obsolete_no_replacement'
     >>> d = classify("GO:5", "vague", view); (d.kind, d.candidates)
     ('obsolete_consider', ['GO:3'])
-    >>> d = classify("GO:9", "kept", view); (d.kind, d.new_id)
+    >>> d = classify("GO:9", "merged name", view); (d.kind, d.new_id)
     ('merged', 'GO:3')
+    >>> classify("GO:9", "something else", view).kind
+    'label_mismatch'
     >>> classify("GO:404", "nothing", view).kind
     'missing'
     """
@@ -144,11 +197,15 @@ def classify(term_id: str, label: str, view: OntologyView, file: str = "") -> Te
         primary = view.primary_for_alt_id(term_id)
         primary_label = _live_label(view, primary) if primary else None
         if primary and primary_label:
+            if label not in {primary_label, *view.all_synonyms(primary)}:
+                return _mismatch(term_id, label, f"{primary_label} (merged into {primary})", view, file)
             return TermDrift(file, term_id, label, "merged", primary, primary_label,
                              ontology_version=version)
         return TermDrift(file, term_id, label, "missing", ontology_version=version)
 
     if view.is_obsolete(term_id):
+        if label not in {current, current.removeprefix(OBSOLETE_LABEL_PREFIX), *view.all_synonyms(term_id)}:
+            return _mismatch(term_id, label, current, view, file)
         meta = view.metadata(term_id)
         reason = " ".join(str(v) for v in meta.get("rdfs:comment", []))
         tracker = " ".join(str(v) for v in meta.get(TRACKER, []))
@@ -165,24 +222,37 @@ def classify(term_id: str, label: str, view: OntologyView, file: str = "") -> Te
                          candidates=replacements + candidates, reason=reason,
                          tracker=tracker, ontology_version=version)
 
-    if current != label:
+    if current == label:
+        return None
+    if label in view.exact_synonyms(term_id) and view.ids_labelled(label) <= {term_id}:
         return TermDrift(file, term_id, label, "label_changed", term_id, current,
                          ontology_version=version)
-    return None
+    return _mismatch(term_id, label, current, view, file)
 
 
-class FakeView:
-    """In-memory OntologyView for tests and doctests."""
+class TableView:
+    """In-memory OntologyView for tests, doctests and the species table."""
 
-    def __init__(self, labels, obsolete=(), meta=None, alt=None, version="test"):
+    def __init__(self, labels, obsolete=(), meta=None, alt=None, version="test", exact=None, other=None):
         self._labels = dict(labels)
         self._obsolete = set(obsolete)
         self._meta = meta or {}
         self._alt = alt or {}
         self._version = version
+        self._exact = exact or {}
+        self._other = other or {}
 
     def label(self, curie):
         return self._labels.get(curie)
+
+    def exact_synonyms(self, curie):
+        return set(self._exact.get(curie, ()))
+
+    def all_synonyms(self, curie):
+        return self.exact_synonyms(curie) | set(self._other.get(curie, ()))
+
+    def ids_labelled(self, label):
+        return {i for i, name in self._labels.items() if name == label}
 
     def is_obsolete(self, curie):
         return curie in self._obsolete
@@ -218,14 +288,33 @@ class OakView:
     def metadata(self, curie):
         return {k: list(v) for k, v in self._adapter.entity_metadata_map(curie).items()}
 
-    def _sql(self, query: str) -> list[tuple]:
+    def _sql(self, query: str, **params: str) -> list[tuple]:
         """Run SQL against a semsql-backed adapter; [] for other backends."""
         session = getattr(self._adapter, "session", None)
         if session is None:
             return []
         from sqlalchemy import text
 
-        return list(session.execute(text(query)).fetchall())
+        return list(session.execute(text(query), params).fetchall())
+
+    def exact_synonyms(self, curie):
+        return {value for predicate, value in self._synonyms(curie) if predicate == "oio:hasExactSynonym"}
+
+    def all_synonyms(self, curie):
+        return {value for _, value in self._synonyms(curie)}
+
+    def _synonyms(self, curie):
+        return self._sql(
+            "SELECT predicate, value FROM statements WHERE subject = :curie AND predicate IN "
+            "('oio:hasExactSynonym', 'oio:hasBroadSynonym', 'oio:hasNarrowSynonym', 'oio:hasRelatedSynonym')",
+            curie=curie,
+        )
+
+    def ids_labelled(self, label):
+        rows = self._sql(
+            "SELECT subject FROM statements WHERE predicate = 'rdfs:label' AND value = :label", label=label
+        )
+        return {subject for (subject,) in rows}
 
     def primary_for_alt_id(self, curie):
         if self._alt is None:
@@ -247,10 +336,30 @@ class OakView:
         return self._version
 
 
-def asserted_terms(path: Path) -> list[tuple[str, str]]:
-    """(id, label) of every validated term asserted in an interpretation.
+def terms_in(node: object) -> Iterator[tuple[str, str]]:
+    """Every (id, label) term in loaded YAML, at any depth.
 
-    Covers context and association terms, and the current-term mapping
+    A term is a mapping whose `id` is a CURIE, wherever the schema puts it, so
+    a field added later is checked without a change here. A missing label comes
+    back empty, and an empty label never matches.
+
+    >>> list(terms_in({"taxon": {"id": "NCBITaxon:1", "label": "a"}, "groups": [{"id": "case", "label": "b"}]}))
+    [('NCBITaxon:1', 'a')]
+    """
+    if isinstance(node, dict):
+        if ":" in str(node.get("id", "")):
+            yield str(node["id"]), str(node.get("label", ""))
+        for value in node.values():
+            yield from terms_in(value)
+    elif isinstance(node, list):
+        for item in node:
+            yield from terms_in(item)
+
+
+def asserted_terms(path: Path) -> list[tuple[str, str]]:
+    """(id, label) of every term asserted in a curated file: an interpretation or a study record.
+
+    Covers the species, contexts, associations, and the current-term mapping
     (``term``) of each published analysis's reported terms. A reported term's
     ``reported_id`` / ``reported_label`` are a historical record copied as
     printed and are deliberately not included (nor rewritten by ``apply``:
@@ -276,27 +385,45 @@ def asserted_terms(path: Path) -> list[tuple[str, str]]:
     ...     asserted_terms(p)
     [('GO:1', 'a'), ('GO:2', 'b')]
     """
-    data = yaml.safe_load(Path(path).read_text()) or {}
-    items = [*(data.get("contexts") or []), *(data.get("associations") or [])]
-    for analysis in data.get("published_analyses") or []:
-        items.extend(analysis.get("reported_terms") or [])
-    terms = []
-    for item in items:
-        term = item.get("term") or {}
-        if term.get("id"):
-            terms.append((str(term["id"]), str(term.get("label", ""))))
-    return terms
+    return list(terms_in(yaml.load(Path(path).read_text(), Loader=YAML_LOADER)))
 
 
-def load_views(oak_config: Path, prefixes: Iterable[str]) -> dict[str, OntologyView]:
-    adapters = (yaml.safe_load(Path(oak_config).read_text()) or {}).get(
-        "ontology_adapters", {}
-    )
-    return {
-        prefix: OakView(adapters[prefix])
-        for prefix in sorted(set(prefixes))
-        if prefix in adapters and prefix not in SKIP_PREFIXES
-    }
+def read_taxa(path: Path) -> TableView:
+    """The committed species table: one `<NCBITaxon id>\\t<scientific name>` line each."""
+    rows = [line.split("\t") for line in Path(path).read_text().splitlines()]
+    return TableView(dict(rows), version="NCBI Taxonomy (committed table)")
+
+
+def fetch_taxa(ids: Iterable[str]) -> dict[str, str]:
+    """Scientific names from NCBI Taxonomy for NCBITaxon ids; an unknown or merged id is an error."""
+    from urllib.parse import urlencode
+    from urllib.request import urlopen
+
+    numbers = [curie.removeprefix(f"{TAXON_PREFIX}:") for curie in ids]
+    query = urlencode({"db": "taxonomy", "id": ",".join(numbers), "retmode": "json"})
+    with urlopen(f"https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?{query}", timeout=60) as response:
+        records = json.load(response)["result"]
+    bad = [n for n in numbers if records.get(n, {}).get("status") != "active"]
+    if bad:
+        raise ValueError(f"not active NCBI Taxonomy ids: {', '.join(bad)}")
+    return {f"{TAXON_PREFIX}:{n}": records[n]["scientificname"] for n in numbers}
+
+
+def configured_prefixes(oak_config: Path) -> set[str]:
+    """Prefixes that have something to be checked against."""
+    return {TAXON_PREFIX, *yaml.safe_load(Path(oak_config).read_text())["ontology_adapters"]}
+
+
+def load_views(oak_config: Path, prefixes: Iterable[str], *, offline: bool = False) -> dict[str, OntologyView]:
+    """A view per configured prefix. ``offline`` loads only the species table, which is committed."""
+    adapters = yaml.safe_load(Path(oak_config).read_text())["ontology_adapters"]
+    views: dict[str, OntologyView] = {}
+    for prefix in sorted(set(prefixes)):
+        if prefix == TAXON_PREFIX:
+            views[prefix] = read_taxa(Path(oak_config).parent / TAXON_TABLE)
+        elif prefix in adapters and not offline:
+            views[prefix] = OakView(adapters[prefix])
+    return views
 
 
 def scan(paths: Iterable[Path], views: dict[str, OntologyView]) -> list[TermDrift]:
@@ -306,7 +433,7 @@ def scan(paths: Iterable[Path], views: dict[str, OntologyView]) -> list[TermDrif
     downgraded to ``needs_review``.
 
     >>> import tempfile, textwrap
-    >>> view = FakeView({"GO:1": "obsolete a", "GO:2": "b"}, obsolete={"GO:1"},
+    >>> view = TableView({"GO:1": "obsolete a", "GO:2": "b"}, obsolete={"GO:1"},
     ...                 meta={"GO:1": {REPLACED_BY: ["GO:2"]}})
     >>> body = textwrap.dedent('''
     ...     associations:
@@ -329,6 +456,8 @@ def scan(paths: Iterable[Path], views: dict[str, OntologyView]) -> list[TermDrif
             seen.add((tid, label))
             view = views.get(tid.split(":", 1)[0])
             if view is None:
+                drifts.append(TermDrift(str(path), tid, label, "unverifiable",
+                                        reason="no ontology is configured for this prefix"))
                 continue
             drift = classify(tid, label, view, file=str(path))
             if drift is None:
@@ -345,7 +474,7 @@ def scan(paths: Iterable[Path], views: dict[str, OntologyView]) -> list[TermDrif
 def remap(drift: TermDrift, new_id: str, view: OntologyView) -> TermDrift:
     """Turn a manual drift into a fix using a curator-chosen replacement id.
 
-    >>> view = FakeView({"GO:4": "obsolete gone", "GO:7": "chosen"}, obsolete={"GO:4"})
+    >>> view = TableView({"GO:4": "obsolete gone", "GO:7": "chosen"}, obsolete={"GO:4"})
     >>> d = remap(classify("GO:4", "gone", view), "GO:7", view)
     >>> (d.kind, d.new_id, d.new_label)
     ('curator_remap', 'GO:7', 'chosen')

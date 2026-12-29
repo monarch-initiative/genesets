@@ -1,0 +1,105 @@
+gene_set_id: LIT:ATLAS_2447_HELA_CONTINUOUS_CORTISOL_100NG_UP
+gene_set_name: ATLAS_2447_HELA_CONTINUOUS_CORTISOL_100NG_UP
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+series: SERIES:ATLAS_2447_HELA_CONTINUOUS_CORTISOL_100NG
+series_role: higher RNA, including the cortisol-responsive FKBP5 transcript and metallothioneins
+n_genes: 116
+description: The signed comparison of Continuous 100 ng/mL cortisol versus untreated cells in HeLa cervical
+  carcinoma cells identified 116 genes with higher RNA abundance in the test group. The 200 ng/mL and pulsatile
+  groups have separate contrasts. The higher arm includes FKBP5, but neither signed arm has an annotation
+  to the exact cortisol response term in pinned GOA. Membership comes from E-MEXP-2447_A-AFFY-44-analytics.tsv,
+  contrast g1_g4, deposited by Zeef and colleagues and reanalyzed by EMBL-EBI Expression Atlas (CC BY 4.0).
+  Atlas used limma 3.28.21 at the probe level. Rows with adjusted P < 0.05 and log2 fold change ≥ +1 were
+  mapped to unique approved HGNC symbols using Ensembl gene IDs and exact approved gene names for unmapped
+  IDs. Unresolved or ambiguous rows were discarded. Each symbol is counted once, and symbols passing both
+  signs were excluded.
+contexts:
+- term:
+    id: CL:0002535
+    label: epithelial cell of cervix
+  context_type: cell_type
+  role_note: This term records the lineage of the HeLa cervical carcinoma cells in both Atlas assay groups.
+- term:
+    id: CHEBI:17650
+    label: cortisol
+  context_type: chemical_perturbagen
+  role_note: Continuous 100 ng/mL cortisol versus untreated cells.
+associations:
+- term:
+    id: GO:0051414
+    label: response to cortisol
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_gap
+  curator_note: FKBP5 is higher in cells continuously exposed to cortisol. The pinned human GOA has no higher
+    member annotated specifically to response to cortisol or a descendant. The exposure and signed glucocorticoid-responsive
+    transcript support recording that annotation gap.
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MEXP-2447/E-MEXP-2447_A-AFFY-44-analytics.tsv
+    reference_title: E-MEXP-2447 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The released g1_g4 rows include FKBP5 (probe 224840_at, log2 fold change +3.2, adjusted P
+      1.1467e-06).
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: Carrier membership for GO:0051414 uses human GOA propagated through the 2026-07-26 GO hierarchy.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MEXP-2447/E-MEXP-2447-configuration.xml
+    reference_title: E-MEXP-2447 assay groups
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: For contrast g1_g4, the numerator is g4 (test, 3 assay identifiers) and the denominator is
+      g1 (reference, 3). The Atlas comparison is '100 nanogram per milliliter cortisol' vs 'none'. The study
+      design and sample metadata document the comparison (https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MEXP-2447/E-MEXP-2447.idf.txt).
+  - reference: PMID:21267416
+    reference_title: Ultradian cortisol pulsatility encodes a distinct, biologically important signal.
+    evidence_source: IN_VITRO
+    supports: NEUTRAL
+    snippet: deliver ultradian pulsed or continuous cortisol to cells
+    explanation: The study compared delivery patterns. The Atlas assay groups select continuous 100 ng/mL
+      treatment and untreated cells.
+- term:
+    id: GO:0006882
+    label: intracellular zinc ion homeostasis
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: Several metallothionein transcripts rise together during cortisol exposure. This records a
+    metal-binding expression program without implying a change in intracellular zinc concentration. Pinned
+    human GOA annotates 6 of 111 mapped members to this term or a descendant (MT1E, MT1F, MT1G, MT1H, MT1X,
+    MT2A).
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MEXP-2447/E-MEXP-2447_A-AFFY-44-analytics.tsv
+    reference_title: E-MEXP-2447 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The released g1_g4 rows include MT1F (probe 217165_x_at, log2 fold change +1.7, adjusted
+      P 0.00085582), MT1X (probe 208581_x_at, log2 fold change +1.6, adjusted P 0.0005243), MT2A (probe 212185_x_at,
+      log2 fold change +1.5, adjusted P 0.00031478).
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: Carrier membership for GO:0006882 uses human GOA propagated through the 2026-07-26 GO hierarchy.
+published_analyses:
+- reference: PMID:21267416
+  reference_title: Ultradian cortisol pulsatility encodes a distinct, biologically important signal.
+  analysis_role: original
+  tool: DAVID
+  annotation_source: Gene Ontology
+  membership_note: The authors compared pulsatile and continuous 100 ng/mL delivery in their pooled analysis.
+    This Atlas pair compares continuous 100 ng/mL cortisol with untreated cells.
+  summary: The authors reported cell adhesion and mitotic cell cycle in the delivery-pattern comparison.

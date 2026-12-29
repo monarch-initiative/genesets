@@ -1,0 +1,176 @@
+gene_set_id: MSIGDB:GABRIELY_MIR21_TARGETS
+gene_set_name: GABRIELY_MIR21_TARGETS
+collection: C2:CGP
+msigdb_release: v2026.2.Hs
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: NA
+n_genes: 289
+description: >-
+  MSigDB selects genes with mean P below 0.05 in Supplementary Table 1 after antisense inhibition of miR-21
+  in A172 glioma cells. The signature includes increased and decreased transcripts and does not distinguish
+  direct miR-21 targets from secondary responses.
+contexts:
+  - term:
+      id: CL:0001064
+      label: malignant cell
+    context_type: cell_type
+    role_note: The expression array used the human A172 glioma cell line.
+  - term:
+      id: CHEBI:76720
+      label: antisense oligonucleotide
+    context_type: chemical_perturbagen
+    role_note: The antisense oligonucleotide inhibited miR-21.
+associations:
+  - term:
+      id: GO:0008191
+      label: metalloendopeptidase inhibitor activity
+    aspect: molecular_function
+    category: core_process
+    confidence: high
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: mechanistic
+    curator_note: >-
+      RECK and TIMP3 are the two annotated metalloprotease inhibitors. Their adjusted P is 1. Independent measurements
+      after miR-21 inhibition showed increased abundance of both inhibitors and reduced metalloproteinase activity.
+      This tested molecular mechanism is central to the study interpretation.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.0198832
+      p_adjust: 1.0
+      overlap: 2
+      query_size: 285
+      target_size: 15
+      overlap_genes: [RECK, TIMP3]
+    evidence:
+      - reference: PMID:18591254
+        reference_title: MicroRNA 21 promotes glioma invasion by targeting matrix metalloproteinase regulators.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        snippet: leads to elevated levels of RECK and TIMP3 and therefore reduces MMP activities
+        explanation: >-
+          The authors measured both inhibitors and matrix metalloproteinase activity.
+  - term:
+      id: GO:0030336
+      label: negative regulation of cell migration
+    aspect: biological_process
+    category: supporting_process
+    confidence: low
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      RECK, EPHA4, LIMCH1 and TPM1 carry the migration-suppressor annotation within a mixed-direction transcript
+      list. The adjusted P is 1. The cell migration phenotype supports a downstream connection but does not
+      determine the contribution or regulatory direction of all eight carriers.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.05077758
+      p_adjust: 1.0
+      overlap: 8
+      query_size: 285
+      target_size: 275
+      overlap_genes: [ARID4A, ATP2B4, BRMS1L, EPHA4, LIMCH1, RECK, TET1, TPM1]
+    evidence:
+      - reference: PMID:18591254
+        reference_title: MicroRNA 21 promotes glioma invasion by targeting matrix metalloproteinase regulators.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        snippet: leads to decreases of their migratory and invasion abilities
+        explanation: >-
+          The migration and invasion assays support a functional response to miR-21 inhibition.
+  - term:
+      id: GO:0006915
+      label: apoptotic process
+    aspect: biological_process
+    category: supporting_process
+    confidence: medium
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    insight: confirmatory
+    curator_note: >-
+      APAF1, PDCD4 and PARP1 contribute a death-related program alongside the migration response. The authors
+      also identified apoptosis among the regulated functional classes. These distinct members and the published
+      analysis support the assignment despite an adjusted P of 1.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.05973964
+      p_adjust: 1.0
+      overlap: 13
+      query_size: 285
+      target_size: 545
+      overlap_genes: [APAF1, ATF2, BMPR2, CUL3, DDX3X, LONRF2, PARP1, PDCD4, RRAGC, TGFB2, TGFBR2, TOP2A, VPS54]
+    evidence:
+      - reference: PMID:18591254
+        reference_title: MicroRNA 21 promotes glioma invasion by targeting matrix metalloproteinase regulators.
+        supports: SUPPORT
+        evidence_source: IN_VITRO
+        snippet: miR-21 regulates multiple genes associated with glioma cell apoptosis, migration, and invasiveness
+        explanation: >-
+          The authors identify genes associated with apoptosis. APAF1 and PDCD4 are both present in the released
+          list.
+  - term:
+      id: GO:0048514
+      label: blood vessel morphogenesis
+    aspect: biological_process
+    category: marker_driven_plausible
+    confidence: low
+    seed_source: curator_added
+    recovery_status: annotation_supported
+    curator_note: >-
+      APOLD1, ITGB8, RECK and TGFBR2 contribute vascular annotations. The adjusted P is 1 across the mixed
+      release. The original enrichment concerned the downregulated subset, and the A172 cells themselves were
+      assayed for expression and motility rather than vessel formation.
+    enrichment_stats:
+      method: fisher
+      p_adjust_method: bonferroni
+      p_value: 0.00661788
+      p_adjust: 1.0
+      overlap: 10
+      query_size: 285
+      target_size: 269
+      overlap_genes: [APOLD1, EIF2AK3, ITGB8, MEIS1, PKD2, RECK, SLC31A1, SRPK2, TGFB2, TGFBR2]
+published_analyses:
+  - reference: PMID:18591254
+    reference_title: MicroRNA 21 promotes glioma invasion by targeting matrix metalloproteinase regulators.
+    analysis_role: original
+    annotation_source: GO biological process
+    method: Figure 2 evaluates functional categories separately among transcripts increased or decreased after
+      anti-miR-21. A separate motif enrichment test assessed miR-21 complementarity.
+    membership_note: The figure separates directional groups. The MSigDB signature pools regulated genes.
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC2519720/#F2
+    reported_terms:
+      - reported_label: apoptosis
+        authors_stance: highlighted
+      - reported_label: blood vessel morphogenesis
+        authors_stance: highlighted
+    summary: In the Results section on mRNA profiling, Figure 2 reports enrichment of blood vessel morphogenesis
+      among transcripts decreased by anti-miR-21. GO categories were tested by direction, while this release
+      includes both arms.
+  - reference: PMID:25724525
+    reference_title: A Phase I/II Study of the mTOR Inhibitor Everolimus in Combination with HyperCVAD Chemotherapy
+      in Patients with Relapsed/Refractory Acute Lymphoblastic Leukemia.
+    analysis_role: reanalysis
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4470787/
+    tool: GSEA
+    method: Comparison of pretreatment expression with expression after the first dose of everolimus in leukemia
+      samples.
+    reported_terms:
+      - reported_label: GABRIELY_MIR21_TARGETS
+        authors_stance: highlighted
+  - reference: PMID:31213479
+    reference_title: Extracting Pathway-level Signatures from Proteogenomic Data in Breast Cancer Using Independent
+      Component Analysis.
+    analysis_role: reanalysis
+    tool: GSEA
+    method: Gene set enrichment analysis of independent components in breast cancer proteogenomic data.
+    data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6692784/#T2
+    summary: Table II lists the miR-21 signature for transcriptome component tx_49.
+    reported_terms:
+      - reported_label: GABRIELY_MIR21_TARGETS
+        authors_stance: reported

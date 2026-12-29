@@ -1,0 +1,120 @@
+gene_set_id: LIT:MATHIOWETZ_HUH7_CRISPR_LOW_NEUTRAL_LIPID_HITS
+gene_set_name: MATHIOWETZ_HUH7_CRISPR_LOW_NEUTRAL_LIPID_HITS
+collection: LIT:GENETIC
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: NA
+n_genes: 29
+series: SERIES:MATHIOWETZ_HUH7_CRISPR_NEUTRAL_LIPID
+series_role: knockouts favoring low basal neutral-lipid fluorescence
+description: Mathiowetz et al. measured neutral-lipid fluorescence after pooled gene knockout in Huh7
+  cells. Supplementary Table 1, sheet 2, Huh7_Batch_Basal, retested 857 selected loci in two replicates.
+  We applied Benjamini–Hochberg correction at 5% to all 857 combined casTLE P values before requiring
+  concordant replicate and combined effect signs. The cutoff retained 38 loci (largest selected P
+  = 0.00214). This curator-defined list describes a sorted phenotype. Its members are knockout targets.
+  Negative effects indicate less neutral lipid upon knockout. Of 31 qualifying rows for this arm,
+  2 lacked an unambiguous approved HGNC mapping and 0 redundant mappings were collapsed. There were
+  31 concordant negative hits before mapping. The library included genes nominated by the discovery
+  screen, so these hits describe the retested panel. The low-fluorescence arm also includes transcription
+  factors such as CEBPA and XBP1. The basal sort alone cannot distinguish changes in lipogenic transcription
+  from other effects on cell state.
+contexts:
+- term:
+    id: CL:0000182
+    label: hepatocyte
+  context_type: cell_type
+  role_note: The hepatocytic lineage is represented by a transformed human hepatoma cell line.
+- term:
+    id: EFO:0005384
+    label: HuH-7
+  context_type: cell_line
+  role_note: The Cas9-expressing human Huh7 hepatoma line was screened under basal culture conditions.
+    The authors compared the brightest and dimmest 30% of cells by BODIPY 493/503 fluorescence. The
+    retest library was seeded at 1,000-fold coverage and contains 8,550 targeting guides and 2,000
+    controls. Per-guide cell counts after sorting were unavailable.
+associations:
+- term:
+    id: GO:0019432
+    label: triglyceride biosynthetic process
+  aspect: biological_process
+  category: core_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: GPAT4 and DGAT2 act at distinct steps of glycerolipid synthesis. Both knockouts favor
+    lower stored neutral lipid in the basal screen. The stain does not measure synthesis rates.
+  evidence:
+  - reference: PMID:41741636
+    reference_title: CLCC1 promotes hepatic neutral lipid flux and nuclear pore complex assembly.
+    evidence_source: IN_VITRO
+    supports: SUPPORT
+    explanation: In Supplementary Table 1, Huh7_Batch_Basal, DGAT2 and GPAT4 have negative combined
+      effects and negative individual effects in each replicate.
+- term:
+    id: GO:0006633
+    label: fatty acid biosynthetic process
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: Loss of ACACA, SCD or HSD17B12 also favors the dim gate, consistent with reduced availability
+    of fatty-acid substrates for lipid storage. XBP1 also carries the fatty acid biosynthetic process
+    annotation; its role in the observed fluorescence phenotype could involve transcriptional regulation.
+- term:
+    id: GO:0005811
+    label: lipid droplet
+  aspect: cellular_component
+  category: core_component
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: ACSL3, DGAT2, HILPDA and PLIN2 give independent support for the droplet compartment
+    among low-fluorescence hits.
+- term:
+    id: GO:0003713
+    label: transcription coactivator activity
+  aspect: molecular_function
+  category: marker_driven_plausible
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: TADA1, EP300 and KMT2D each have a direct human GOA annotation to transcription coactivator
+    activity. This shared molecular function describes the hits without assigning them to a common
+    RNA polymerase II target or a lipid-specific regulon.
+- term:
+    id: GO:0032933
+    label: SREBP signaling pathway
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: SCAP carries the SREBP signaling annotation in this arm. MBTPS2 provides the proteolytic
+    processing step required for SREBP activation; it lacks this GO annotation in the pinned release.
+    FDFT1, a sterol synthesis enzyme, and the fatty-acid synthesis genes ACACA and SCD give the low-lipid
+    phenotype a coherent downstream metabolic context.
+- term:
+    id: GO:0003735
+    label: structural constituent of ribosome
+  aspect: molecular_function
+  category: marker_driven_plausible
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: RPL11, RPL18A, RPL31 and RPS13 identify several ribosomal subunits in the low-fluorescence
+    hits. Effects on cell growth or protein synthesis could indirectly affect lipid storage; the sort
+    does not separate these possibilities.

@@ -1,10 +1,11 @@
 name: curation
 
 # Lean checks for curation PRs. Only the interpretation YAMLs the PR adds or
-# changes are validated, with the gates that need no download (schema, ranking,
-# noise labels, warnings); term id+label, ontology drift and reference snippets
-# fetch ontologies and papers, so curators run those locally with
-# `genesets-curate validate` (or `just curate-validate`). The package tests run
+# changes are validated, with the gates that need no download (schema, species,
+# ranking, noise labels, warnings). The `identifiers` job checks every ontology id
+# and label in the changed files, and that every cited PMID is the paper its title
+# names; it downloads the ontologies they use and asks PubMed, which takes about
+# half a minute. The `references` workflow checks snippets. The package tests run
 # when the tooling changes.
 # A ranked set whose .rnk.gz is not committed is first built from its recipe,
 # which downloads the pinned source; a failure there may be upstream hosting.
@@ -35,6 +36,20 @@ jobs:
       - run: uv sync --locked
       - name: Validate the changed interpretation YAMLs, offline gates
         run: just curate-validate-changed "origin/${{ github.base_ref || 'main' }}"
+      - name: Validate the study records, offline checks
+        run: just curate-validate-studies --offline
+
+  identifiers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v6
+      - uses: extractions/setup-just@v3
+      - run: uv sync --locked
+      - name: Check every ontology term and PMID in the changed files
+        run: just curate-check-identifiers-changed "origin/${{ github.base_ref || 'main' }}"
 
   test:
     runs-on: ubuntu-latest
