@@ -1,0 +1,110 @@
+gene_set_id: LIT:ATLAS_73_MCF7_FOXP3_REPRESSION_48H_DN
+gene_set_name: ATLAS_73_MCF7_FOXP3_REPRESSION_48H_DN
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 402
+description: 'Genes with lower RNA abundance upon FOXP3 repression in human MCF-7 Tet-Off cells. The test group received
+  doxycycline for 48 hours (g2, FOXP3 repressed). The same Tet-Off line expressed FOXP3 without doxycycline in the
+  reference group (g1). Each condition supplied five independent RNA isolates. Drug exposure and construct repression
+  coincide in this comparison. Hiroto Katoh deposited the study. EMBL-EBI Expression Atlas reanalyzed the microarray
+  data (E-MTAB-73, g1_g2, limma 3.28.21, probe-level Benjamini–Hochberg adjusted P values, CC BY 4.0). Curator-defined
+  membership uses the released probe-level adjusted P < 0.05 and log2 fold change ≤ −1. Ensembl identifiers map to
+  unique approved HGNC symbols. For an unmapped identifier, the gene-name field must exactly match an approved symbol.
+  Ambiguous or opposite-sign symbols are excluded and each symbol counts once. Source table: https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-73/E-MTAB-73_A-AFFY-44-analytics.tsv#g1_g2
+  Investigator record: https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-73/E-MTAB-73.idf.txt.
+  Atlas methods: https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-73/E-MTAB-73-analysis-methods.tsv'
+series: SERIES:ATLAS_73_MCF7_FOXP3_REPRESSION_48H
+series_role: Lower upon FOXP3 repression, including FOXP3 and the growth inhibitors CDKN1A and CDKN2C.
+contexts:
+- context_type: cell_line
+  term:
+    id: EFO:0001203
+    label: MCF-7
+  role_note: The same engineered human breast carcinoma line supplied both conditions.
+- context_type: genetic_perturbation
+  term:
+    id: PR:000001350
+    label: forkhead box protein P3
+  role_note: Doxycycline represses expression of the inducible FOXP3 construct. The reference cells express it.
+- context_type: chemical_perturbagen
+  term:
+    id: CHEBI:50845
+    label: doxycycline
+  role_note: Present only in the test group to switch off expression of the FOXP3 construct.
+associations:
+- term:
+    id: GO:0008285
+    label: negative regulation of cell population proliferation
+  aspect: biological_process
+  category: core_process
+  confidence: high
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: 22 of 402 members carry this human GOA annotation (15 directly and 7 through more specific terms).
+    Examples include FOXP3, CDKN1A, CDKN2C, TP53INP1. Released log2 fold changes include FOXP3 (−8.2), CDKN1A (−1.2).
+    The introduced transcription factor and two cyclin-dependent kinase inhibitors fall together. CDKN1A encodes p21.
+    The authors separately found that p21 depletion partially relieved growth suppression in FOXP3-expressing cells.
+  insight: confirmatory
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-73/E-MTAB-73_A-AFFY-44-analytics.tsv
+    reference_title: E-MTAB-73 signed differential expression
+    supports: NEUTRAL
+    evidence_source: COMPUTATIONAL
+    explanation: The released g1_g2 columns give the signed expression values for this association, including FOXP3
+      (−8.2), CDKN1A (−1.2). GOA supplies the term annotations.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-73/E-MTAB-73-configuration.xml
+    reference_title: E-MTAB-73 Expression Atlas design XML
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    snippet: '''doxycycline-mediated repression of FOXP3'' vs ''expression of FOXP3'''
+    explanation: The XML assigns the five FOXP3minus arrays to test g2 and the five FOXP3plus arrays to reference
+      g1.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-73/E-MTAB-73.idf.txt
+    reference_title: E-MTAB-73 Expression Atlas investigator record
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    snippet: In the MCF7 cell cultured without Dox, the FOXP3 transcript was significantly induced as compared to
+      the MCF7 cultured with Dox.
+    explanation: The depositor reports higher FOXP3 expression without doxycycline and a two-day comparison.
+  - reference: PMID:19276356
+    reference_title: FOXP3 up-regulates p21 expression by site-specific inhibition of histone deacetylase 2/histone
+      deacetylase 4 association to the locus.
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    snippet: five independent RNA isolates in each group
+    explanation: The authors give the replication unit for the 48-hour array comparison. This passage establishes
+      the design.
+  - reference: PMID:19276356
+    reference_title: FOXP3 up-regulates p21 expression by site-specific inhibition of histone deacetylase 2/histone
+      deacetylase 4 association to the locus.
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    snippet: p21 shRNA specifically increased the number of colonies in the cell line that expressed FOXP3
+    explanation: In a separate colony assay of FOXP3-expressing MCF-7 cells, depleting p21 partially restored colony
+      formation. This supports the contribution of the FOXP3–p21 axis to growth suppression. It does not establish
+      a growth effect for every DN member.
+- term:
+    id: GO:0030198
+    label: extracellular matrix organization
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: 9 of 402 members carry this human GOA annotation (2 directly and 7 through more specific terms). Examples
+    include LOXL2, MATN3, LAMC1, COL12A1, COL5A1, MMP16. Released log2 fold changes include LOXL2 (−3.5), MATN3 (−3.2).
+    Lower RNA levels for a matrix cross-linking enzyme, structural proteins and a matrix protease support an extracellular
+    matrix expression difference. These arrays did not measure matrix deposition or remodeling.
+  insight: confirmatory
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-73/E-MTAB-73_A-AFFY-44-analytics.tsv
+    reference_title: E-MTAB-73 signed differential expression
+    supports: NEUTRAL
+    evidence_source: COMPUTATIONAL
+    explanation: The released g1_g2 columns give the signed expression values for this association, including LOXL2
+      (−3.5), MATN3 (−3.2). GOA supplies the term annotations.
