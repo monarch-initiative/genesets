@@ -7,16 +7,16 @@ taxon:
 direction: UP
 n_genes: 154
 series: SERIES:ATLAS_3982_MCF7_DOCETAXEL_SELECTED
-series_role: higher drug-efflux and matrix transcripts in MCF7RES
+series_role: higher ABCB1 and matrix transcripts in MCF7RES
 description: 'Hansen and colleagues profiled human MCF-7 breast cancer cells. Expression Atlas E-MEXP-3982
-  contrast g1_g2 compares the docetaxel-selected MCF7RES population with parental MCF-7 cells. The deposit
-  describes 51 passages of selection over 474 days and RNA samples from three successive passages per population.
-  Test group g2 and reference group g1 contain 3 and 3 arrays, respectively. This arm contains 154 genes with
-  adjusted P < 0.05 and log2 fold change ≥ +1. Atlas used limma 3.28.21. We applied the thresholds to the released
-  probe statistics before symbol collapse. Ensembl gene IDs map to unique approved HGNC symbols, with exact
-  approved symbols as a fallback for unmapped IDs. Ambiguous mappings and symbols crossing both signed cutoffs
-  were excluded. Data credit: Hansen and colleagues and EMBL-EBI Expression Atlas (CC BY 4.0). Signed table:
-  https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MEXP-3982/E-MEXP-3982_A-AGIL-28-analytics.tsv'
+  contrast g1_g2 compares the docetaxel-selected MCF7RES population with parental MCF-7 cells. The depositor’s
+  investigation description file (IDF) records 51 passages of selection over 474 days and RNA samples from
+  three successive passages per population. Test group g2 and reference group g1 contain 3 and 3 arrays, respectively.
+  This arm contains 154 genes with adjusted P < 0.05 and log2 fold change ≥ +1. Atlas used limma 3.28.21. We
+  applied the thresholds to the released probe statistics before symbol collapse. Ensembl gene IDs map to unique
+  approved HGNC symbols, with exact approved symbols as a fallback for unmapped IDs. Ambiguous mappings and
+  symbols crossing both signed cutoffs were excluded. Data credit: Hansen and colleagues and EMBL-EBI Expression
+  Atlas (CC BY 4.0). Signed table: https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MEXP-3982/E-MEXP-3982_A-AGIL-28-analytics.tsv'
 contexts:
 - term:
     id: EFO:0001203
@@ -30,20 +30,68 @@ contexts:
   role_note: Docetaxel was used for long-term selection of the MCF7RES population.
 associations:
 - term:
-    id: GO:0097327
-    label: response to antineoplastic agent
+    id: GO:1990961
+    label: xenobiotic detoxification by transmembrane export across the plasma membrane
   aspect: biological_process
   category: core_process
   confidence: medium
   specificity: broadly_expressed
   seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: Pinned human GOA annotates 1 of the 154 higher genes to xenobiotic detoxification by transmembrane
+    export across the plasma membrane or a descendant (ABCB1). ABCB1 encodes P-glycoprotein, a plasma membrane
+    efflux transporter. ABCB1 was the most strongly induced transcript. Although it is the only annotated carrier,
+    the authors independently validated P-glycoprotein as a mediator of resistance at low docetaxel concentrations.
+    Together, its signed expression and the functional result support a core drug-efflux mechanism at medium
+    confidence. The study found additional mechanisms at higher concentrations.
+  insight: mechanistic
+  evidence:
+  - reference: PMID:25596703
+    reference_title: Acquisition of docetaxel resistance in breast cancer cells reveals upregulation of ABCB1
+      expression as a key mediator of resistance accompanied by discrete upregulation of other specific genes
+      and pathways.
+    evidence_source: IN_VITRO
+    supports: SUPPORT
+    explanation: The functional experiment supports the role of P-glycoprotein in resistance at low drug concentrations.
+      Human GOA identifies its export mechanism, and the Atlas row establishes higher ABCB1 RNA in MCF7RES.
+    snippet: Functional validation revealed Pgp as a key resistance mediator at low docetaxel concentrations
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MEXP-3982/E-MEXP-3982.idf.txt
+    reference_title: E-MEXP-3982 depositor protocol
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The IDF documents the experimental design and treatment. The configured assay groups and released
+      statistics determine the direction.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MEXP-3982/E-MEXP-3982-configuration.xml
+    reference_title: E-MEXP-3982 assay groups
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The configuration specifies test g2 and reference g1 for contrast g1_g2. Exposure, sample
+      identity and background follow the depositor metadata (https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MEXP-3982/E-MEXP-3982.idf.txt).
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MEXP-3982/E-MEXP-3982_A-AGIL-28-analytics.tsv
+    reference_title: E-MEXP-3982 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: The released row for ABCB1 (A_23_P82523) has log2 fold change +5.3 and adjusted P 3.1052e-06
+      for g1_g2.
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: Carrier membership for GO:1990961 uses the 2026-08-05 human GAF propagated through the 2026-07-26
+      GO hierarchy.
+- term:
+    id: GO:0097327
+    label: response to antineoplastic agent
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: curator_added
   recovery_status: annotation_gap
   curator_note: No gene in this signed arm has a propagated human GOA annotation to response to antineoplastic
-    agent. ABCB1 is the strongest induced transcript. The primary study independently tested its protein product
-    and found that it mediated resistance at low docetaxel concentrations. That experiment and the selection
-    design support this term despite the annotation gap. The array compares selected and parental populations
-    and does not isolate an acute treatment effect.
-  insight: mechanistic
+    agent. Docetaxel was the selection agent, and ABCB1 is higher in the selected cells. This broad term records
+    the treatment context at low confidence. The array measures a selected population after prolonged exposure.
+  insight: confirmatory
   evidence:
   - reference: PMID:25596703
     reference_title: Acquisition of docetaxel resistance in breast cancer cells reveals upregulation of ABCB1
@@ -90,8 +138,9 @@ associations:
   curator_note: Pinned human GOA annotates 11 of the 154 higher genes to extracellular matrix structural constituent
     or a descendant (COL18A1, COL4A5, COL4A6, COL5A1, FRAS1, LAMB3, MUC5AC, NPNT, SPOCK1, TFPI2, THSD4). COL4A5
     and COL4A6 encode type IV collagen chains, LAMB3 encodes a laminin subunit, and NPNT encodes nephronectin.
-    Their higher RNA abundance and the wider overlap support a matrix-expression program (Bonferroni-adjusted
-    P = 0.00443). The arrays do not measure matrix deposition.
+    Their higher RNA abundance supports increased expression of basement membrane constituents. The authors
+    also report higher expression of matrix-associated proteins in the resistant lines. Matrix deposition was
+    not measured by these arrays.
   insight: confirmatory
   evidence:
   - reference: PMID:25596703
