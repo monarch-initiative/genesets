@@ -7,7 +7,7 @@ taxon:
 direction: DN
 n_genes: 217
 series: SERIES:ATLAS_3711_SPLENIC_PLASMA_CELL_RITUXIMAB
-series_role: lower mitotic and interferon-responsive transcripts after rituximab failure
+series_role: lower mitotic, DNA replication and interferon-responsive transcripts after rituximab failure
 description: 'Mahévas and colleagues profiled human splenic plasma cells from patients with immune thrombocytopenia.
   Expression Atlas E-MEXP-3711 contrast g2_g3 compares freshly isolated splenic plasma cells from four patients
   splenectomized after primary failure of rituximab with cells from three different patients with immune thrombocytopenia
@@ -45,7 +45,7 @@ associations:
   - reference: PMID:23241960
     reference_title: B cell depletion in immune thrombocytopenia reveals splenic long-lived plasma cells.
     evidence_source: HUMAN_CLINICAL
-    supports: SUPPORT
+    supports: NEUTRAL
     explanation: The long-lived cell state provides context. The specific segregation signature is supported
       by the lower signed transcripts.
     snippet: the PC population displayed a long-lived program similar to the one of bone marrow PC
@@ -118,6 +118,53 @@ associations:
     evidence_source: COMPUTATIONAL
     supports: SUPPORT
     explanation: Carrier membership for GO:0000776 uses the 2026-08-05 human GAF propagated through the 2026-07-26
+      GO hierarchy.
+- term:
+    id: GO:0006260
+    label: DNA replication
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: Pinned human GOA annotates 10 of the 217 lower genes to DNA replication or a descendant (BLM,
+    FAM111B, FANCM, MCM3, MCM5, MCM6, RFC5, RPA1, TYMS, WDHD1). MCM3, MCM5 and MCM6 encode subunits of the
+    replicative helicase. RFC5 contributes to clamp loading, and RPA1 binds single-stranded DNA at replication
+    forks. Their lower transcripts extend the cell-cycle signature into S phase. This interpretation rests
+    on the signed genes across several replication functions. The experiment did not measure DNA synthesis
+    or distinguish fewer cycling cells from lower expression within each cell.
+  insight: confirmatory
+  evidence:
+  - reference: PMID:23241960
+    reference_title: B cell depletion in immune thrombocytopenia reveals splenic long-lived plasma cells.
+    evidence_source: HUMAN_CLINICAL
+    supports: NEUTRAL
+    explanation: The paper provides study context. The specific contrast, signed expression changes and carrier
+      assignments are documented by the Atlas design, released statistics and human GOA.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MEXP-3711/E-MEXP-3711.idf.txt
+    reference_title: E-MEXP-3711 depositor protocol
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The IDF documents the experimental design and treatment. The configured assay groups and released
+      statistics determine the direction.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MEXP-3711/E-MEXP-3711-configuration.xml
+    reference_title: E-MEXP-3711 assay groups
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The configuration specifies test g3 and reference g2 for contrast g2_g3. Exposure, sample
+      identity and background follow the depositor metadata (https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MEXP-3711/E-MEXP-3711.idf.txt).
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MEXP-3711/E-MEXP-3711_A-AFFY-44-analytics.tsv
+    reference_title: E-MEXP-3711 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: The released row for MCM6 (201930_at) has log2 fold change -1.6 and adjusted P 0.016232 for
+      g2_g3.
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: Carrier membership for GO:0006260 uses the 2026-08-05 human GAF propagated through the 2026-07-26
       GO hierarchy.
 - term:
     id: GO:0034340
