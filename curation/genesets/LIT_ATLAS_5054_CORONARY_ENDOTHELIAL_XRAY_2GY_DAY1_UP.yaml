@@ -96,7 +96,8 @@ associations:
     reference_title: NCBI Gene 283131, human NEAT1
     supports: SUPPORT
     evidence_source: OTHER
-    explanation: The RefSeq summary identifies NEAT1 RNA as a structural constituent of paraspeckles.
+    explanation: The RefSeq summary for human Gene ID 283131 identifies nuclear NEAT1 RNA as a structural
+      component of paraspeckles. This is evidence for the gene product’s normal localization only.
 published_analyses:
 - reference: PMID:28487652
   reference_title: Functional Gene Analysis Reveals Cell Cycle Changes and Inflammation in Endothelial
@@ -120,6 +121,11 @@ published_analyses:
   - reported_id: GO:0071850
     reported_label: mitotic cell cycle arrest
     authors_stance: reported
+    term:
+      id: GO:0051726
+      label: regulation of cell cycle
+    note: GO retired the reported identifier and designated regulation of cell cycle as its broader replacement.
+      The printed label preserves the original arrest interpretation.
   - reported_id: GO:0001816
     reported_label: cytokine production
     authors_stance: reported
@@ -127,7 +133,13 @@ published_analyses:
       id: GO:0001816
       label: cytokine production
   summary: Supplementary Data Sheet 2, worksheet D1 2 Gy UP, lists 9 rows after redundancy reduction.
-    Results refer to the authors’ gene list.
+    Results refer to the authors’ gene list. The column headed negative log10p-value contains negative
+    entries, so it cannot be used to reconstruct valid term P values as labelled. Individual P values
+    are omitted.
+  flaws:
+  - type: none_identified
+    note: The authors identified an expression-filtered background, separated the two directions and reduced
+      term redundancy. The raw enrichment P cutoff is recorded separately.
 - reference: PMID:28487652
   reference_title: Functional Gene Analysis Reveals Cell Cycle Changes and Inflammation in Endothelial
     Cells Irradiated with a Single X-ray Dose.
@@ -148,3 +160,7 @@ published_analyses:
     p_adjust: 1.77604468644789e-05
     authors_stance: reported
     note: Reported overlap 9/827.
+  flaws:
+  - type: background_not_reported
+    note: The authors specify the background for GOrilla. Their separate Enrichr ChEA methods specify
+      the target libraries but do not identify the tested gene universe.
