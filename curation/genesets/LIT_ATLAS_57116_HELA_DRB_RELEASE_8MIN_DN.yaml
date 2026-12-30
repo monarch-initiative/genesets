@@ -39,7 +39,9 @@ associations:
   curator_note: 287 of 3110 DN genes carry this annotation, compared with 99 of 3148 in UP. Examples include
     ALX1, BCL6, CEBPA, CREB1, E2F2. The lower transcripts include homeobox, zinc finger and basic leucine
     zipper factors, along with E2F2. The contrast gives neither their DNA occupancy nor the direction
-    of transcription of their targets.
+    of transcription of their targets. Ensembl gene-body spans have a median of 26.6 kb for 286 mapped
+    carriers and 18.3 kb for 2819 other mapped DN genes. The longer median span of the factor genes makes
+    delayed transcription across their gene bodies a plausible contributor to lower counts.
   evidence:
   - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-57116/E-GEOD-57116-analytics.tsv
     reference_title: Expression Atlas gene-level signed statistics, E-GEOD-57116 g3_g2
@@ -63,16 +65,24 @@ associations:
     reference_title: GSE57116 sample records
     supports: NEUTRAL
     evidence_source: IN_VITRO
-    explanation: The sample titles identify four 8 min and four untreated biological samples.
+    explanation: GEO lists the untreated samples NT-1 through NT-4 and the washout samples 8min-1 through
+      8min-4. Each group therefore has four sample records.
   - reference: PMID:24887486
     reference_title: '4sUDRB-seq: measuring genomewide transcriptional elongation rates and initiation
       frequencies within cells.'
     supports: NEUTRAL
     evidence_source: IN_VITRO
-    explanation: Fuchs et al. describe the biological replication and the nascent-RNA assay. Their elongation-rate
-      analysis uses positional reads across time points. It supplies design context for this gene-level
-      comparison.
+    explanation: This passage documents four biological repeats for the eight-minute washout arm. The
+      untreated count comes from the GEO sample records. Their elongation-rate analysis uses positional
+      reads across time points. It supplies design context for this gene-level comparison.
     snippet: four biological repeats for the 8 min samples
+  - reference: url:https://jun2026.archive.ensembl.org/biomart/martservice?query=%3CQuery+virtualSchemaName%3D%22default%22+formatter%3D%22TSV%22+header%3D%220%22+uniqueRows%3D%221%22+datasetConfigVersion%3D%220.6%22%3E%3CDataset+name%3D%22hsapiens_gene_ensembl%22+interface%3D%22default%22%3E%3CAttribute+name%3D%22ensembl_gene_id%22%2F%3E%3CAttribute+name%3D%22chromosome_name%22%2F%3E%3CAttribute+name%3D%22start_position%22%2F%3E%3CAttribute+name%3D%22end_position%22%2F%3E%3C%2FDataset%3E%3C%2FQuery%3E
+    reference_title: Ensembl Genes 116 human gene coordinates
+    supports: SUPPORT
+    evidence_source: COMPUTATIONAL
+    explanation: These coordinates support the gene-length comparison only. Span is end minus start plus
+      one on a primary chromosome. Each included symbol had one passing Ensembl ID with one unambiguous
+      span.
   insight: confirmatory
 - term:
     id: GO:0006357
@@ -105,14 +115,17 @@ associations:
     id: GO:0051056
     label: regulation of small GTPase mediated signal transduction
   aspect: biological_process
-  category: supporting_process
+  category: nonspecific
   confidence: low
   seed_source: curator_added
   recovery_status: annotation_supported
   curator_note: 46 of 3110 DN genes carry this annotation, compared with 34 of 3148 in UP. Examples include
     ARHGAP10, ARHGAP12, ARHGEF2, ARHGEF17. The list includes GTPase-activating proteins and guanine nucleotide
     exchange factors. Their distinct biochemical roles preclude assigning a common direction to GTPase
-    signalling from these transcripts.
+    signalling from these transcripts. Ensembl gene-body spans have a median of 134.9 kb for 46 mapped
+    carriers and 19.4 kb for 3059 other mapped DN genes. The modest difference in carrier fractions between
+    arms and the long span of these regulator genes make this a poor indicator of altered signalling in
+    the washout experiment.
   evidence:
   - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-57116/E-GEOD-57116-analytics.tsv
     reference_title: Expression Atlas gene-level signed statistics, E-GEOD-57116 g3_g2
@@ -127,18 +140,25 @@ associations:
     evidence_source: COMPUTATIONAL
     explanation: Annotations for these member genes support the functional assignment. Counts include
       descendant terms propagated with the 2026-07-26 GO release.
-  insight: confirmatory
+  - reference: url:https://jun2026.archive.ensembl.org/biomart/martservice?query=%3CQuery+virtualSchemaName%3D%22default%22+formatter%3D%22TSV%22+header%3D%220%22+uniqueRows%3D%221%22+datasetConfigVersion%3D%220.6%22%3E%3CDataset+name%3D%22hsapiens_gene_ensembl%22+interface%3D%22default%22%3E%3CAttribute+name%3D%22ensembl_gene_id%22%2F%3E%3CAttribute+name%3D%22chromosome_name%22%2F%3E%3CAttribute+name%3D%22start_position%22%2F%3E%3CAttribute+name%3D%22end_position%22%2F%3E%3C%2FDataset%3E%3C%2FQuery%3E
+    reference_title: Ensembl Genes 116 human gene coordinates
+    supports: SUPPORT
+    evidence_source: COMPUTATIONAL
+    explanation: These coordinates support the gene-length comparison only. Span is end minus start plus
+      one on a primary chromosome. Each included symbol had one passing Ensembl ID with one unambiguous
+      span.
+  artifact_cause: gene_length_bias
 - term:
     id: GO:0009410
     label: response to xenobiotic stimulus
   aspect: biological_process
-  category: marker_driven_plausible
+  category: nonspecific
   confidence: low
   seed_source: curator_added
   recovery_status: annotation_supported
   curator_note: 36 of 3110 DN genes carry this annotation, compared with 32 of 3148 in UP. Examples include
-    ABCC5, BCL2, CYP2A6. This curator-added term gives low-confidence context for DRB exposure and washout.
-    Xenobiotic-response annotations occur in both arms and do not identify direct DRB targets.
+    ABCC5, BCL2, CYP2A6. Similar fractions of both arms carry this broad annotation. It gives no direction-specific
+    evidence of a DRB response and cannot identify direct drug targets.
   evidence:
   - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-57116/E-GEOD-57116-analytics.tsv
     reference_title: Expression Atlas gene-level signed statistics, E-GEOD-57116 g3_g2
@@ -153,3 +173,4 @@ associations:
     evidence_source: COMPUTATIONAL
     explanation: Annotations for these member genes support the functional assignment. Counts include
       descendant terms propagated with the 2026-07-26 GO release.
+  artifact_cause: overly_general_term
