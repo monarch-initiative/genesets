@@ -38,10 +38,10 @@ associations:
   seed_source: curator_added
   recovery_status: annotation_supported
   curator_note: Pinned human GOA annotates 1 of the 745 lower genes to cellular response to amino acid starvation
-    or a descendant (MAP3K5). MAP3K5 is the single annotated carrier. The treatment defines the starvation
-    comparison, while coordinated decreases in MCM6 and GINS2 describe the main replication-related change.
-    Confidence in a starvation-specific interpretation of this arm is low. The GOA enrichment test gave adjusted
-    P = 1. The narrower cellular response to methionine has no annotated carrier in this arm.
+    or a descendant (MAP3K5). This is a low-confidence label for the experimental condition. MAP3K5 falls exactly
+    at the inclusion threshold (log2 fold change −1.0). Its direction alone does not establish that starvation
+    signaling declined. Adjusted enrichment P = 1. No lower transcript carries the narrower cellular response
+    to methionine annotation.
   insight: confirmatory
   evidence:
   - reference: PMID:25849282
@@ -76,19 +76,20 @@ associations:
     explanation: Carrier membership for GO:0034198 uses the 2026-08-05 human GAF propagated through the 2026-07-26
       GO hierarchy.
 - term:
-    id: GO:0006260
-    label: DNA replication
+    id: GO:0006270
+    label: DNA replication initiation
   aspect: biological_process
   category: core_process
   confidence: medium
   specificity: broadly_expressed
-  seed_source: enrichment_recovered
+  seed_source: curator_added
   recovery_status: annotation_supported
-  curator_note: Pinned human GOA annotates 45 of the 745 lower genes to DNA replication or a descendant (including
-    ATAD5, BARD1, CDC45, CDC6, CDK1, CDK2, CHEK1, DHFR, DNA2, DONSON). MCM2, MCM3, MCM4, MCM5, MCM6 and MCM7
-    encode the replicative helicase core. CDC45, GINS2, POLA1 and POLE2 extend the lower expression pattern
-    to fork assembly and polymerases. The coordinated decrease supports a replication program at the RNA level.
-    This contrast does not distinguish altered cell-cycle composition from regulation within cycling cells.
+  curator_note: Pinned human GOA annotates 12 of the 745 lower genes to DNA replication initiation or a descendant
+    (CDC45, CDC6, MCM10, MCM2, MCM3, MCM4, MCM5, MCM6, MCM7, ORC1, POLA1, POLA2). ORC1 and CDC6 participate
+    in origin licensing. MCM2, MCM3, MCM4, MCM5, MCM6 and MCM7 encode the replicative helicase core, and CDC45
+    participates in its activation. Together these lower transcripts identify the initiation step. The coordinated
+    decrease supports a replication program at the RNA level. This contrast does not distinguish altered cell-cycle
+    composition from regulation within cycling cells.
   insight: confirmatory
   evidence:
   - reference: PMID:25849282
@@ -120,5 +121,53 @@ associations:
     reference_title: Human GOA, 2026-08-05
     evidence_source: COMPUTATIONAL
     supports: SUPPORT
-    explanation: Carrier membership for GO:0006260 uses the 2026-08-05 human GAF propagated through the 2026-07-26
+    explanation: Carrier membership for GO:0006270 uses the 2026-08-05 human GAF propagated through the 2026-07-26
+      GO hierarchy.
+- term:
+    id: GO:0006633
+    label: fatty acid biosynthetic process
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: Pinned human GOA annotates 15 of the 745 lower genes to fatty acid biosynthetic process or
+    a descendant (including ACACA, ACLY, ACOT7, ACSL4, AKR1C3, ELOVL5, FADS1, FASN, GSTM4, HSD17B4). ACLY,
+    ACACA and FASN encode successive steps supplying and using cytosolic acetyl-CoA for fatty acid synthesis.
+    ELOVL5, FADS1 and SCD extend the pattern to elongation and desaturation. The coordinated decrease across
+    these enzymes supports medium confidence despite the nonsignificant enrichment. The arrays measure RNA
+    and leave lipid synthesis rates unresolved.
+  insight: confirmatory
+  evidence:
+  - reference: PMID:25849282
+    reference_title: Comprehensive profiling of amino acid response uncovers unique methionine-deprived response
+      dependent on intact creatine biosynthesis.
+    evidence_source: IN_VITRO
+    supports: NEUTRAL
+    explanation: The paper provides study context. The specific contrast, signed expression changes and carrier
+      assignments are documented by the Atlas design, released statistics and human GOA.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-62673/E-GEOD-62673.idf.txt
+    reference_title: E-GEOD-62673 depositor protocol
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The IDF documents the experimental design and treatment. The configured assay groups and released
+      statistics determine the direction.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-62673/E-GEOD-62673-configuration.xml
+    reference_title: E-GEOD-62673 assay groups
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The configuration specifies test g1 and reference g23 for contrast g23_g1. Exposure, sample
+      identity and background follow the depositor metadata (https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-62673/E-GEOD-62673.idf.txt).
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-62673/E-GEOD-62673_A-AFFY-37-analytics.tsv
+    reference_title: E-GEOD-62673 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: The released row for SCD (200832_s_at) has log2 fold change -2.7 and adjusted P 6.0278e-08
+      for g23_g1.
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: Carrier membership for GO:0006633 uses the 2026-08-05 human GAF propagated through the 2026-07-26
       GO hierarchy.
