@@ -149,16 +149,16 @@ associations:
   specificity: broadly_expressed
   seed_source: curator_added
   recovery_status: annotation_supported
-  insight: mechanistic
-  curator_note: The construct raises SOX9 RNA. The source study separately assayed binding of the encoded
-    factor at selected promoters in this cell line. TBX3, TMEM158 and FYB1 are higher members whose promoter
-    regions were tested. Occupancy at those sites does not establish that every transcript change is a direct
-    transcriptional target. Pinned human GOA annotates 59 of 616 released members (556 mapped to human GOA)
-    to this term or a descendant (ATF3, BACH1, BATF2, BCL6, CREM, DLX2, EGR1, EGR3, ELF1, ELF4, ETS2, FOS,
-    FOSL1, FOXF1, GATA3, GATA6, HDX, HEY1, HIVEP1, HNF4G, HOXD13, IKZF2, IRF1, IRF2, IRF7, JUN, JUNB, KDM6A,
-    KLF10, KLF4, KLF6, MAFF, NFE2L3, NFKB1, NFKBIZ, NKX2-2, NLRC5, NR4A1, NR4A2, REL, RELA, RELB, SIX1, SOX9,
-    STAT1, STAT2, TBX3, TGIF1, TIPARP, ZBED1, ZBTB32, ZFP30, ZNF136, ZNF140, ZNF274, ZNF569, ZNF570, ZNF571,
-    ZNF670).
+  insight: confirmatory
+  curator_note: The higher arm contains SOX9 and 58 other carriers of this DNA-binding annotation. The source
+    study demonstrated SOX9 occupancy at selected promoters. The targets of that assay and the annotated factors
+    have distinct roles. For FYB1, the signed Atlas probe and the paper’s supplementary expression table agree
+    on higher RNA, although the discussion describes FYB as lower. Occupancy alone cannot establish the direction
+    of regulation. Pinned human GOA annotates 59 of 616 released members (556 mapped to human GOA) to this
+    term or a descendant (ATF3, BACH1, BATF2, BCL6, CREM, DLX2, EGR1, EGR3, ELF1, ELF4, ETS2, FOS, FOSL1,
+    FOXF1, GATA3, GATA6, HDX, HEY1, HIVEP1, HNF4G, HOXD13, IKZF2, IRF1, IRF2, IRF7, JUN, JUNB, KDM6A, KLF10,
+    KLF4, KLF6, MAFF, NFE2L3, NFKB1, NFKBIZ, NKX2-2, NLRC5, NR4A1, NR4A2, REL, RELA, RELB, SIX1, SOX9, STAT1,
+    STAT2, TBX3, TGIF1, TIPARP, ZBED1, ZBTB32, ZFP30, ZNF136, ZNF140, ZNF274, ZNF569, ZNF570, ZNF571, ZNF670).
   evidence:
   - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-57463/E-GEOD-57463_A-AFFY-44-analytics.tsv
     reference_title: E-GEOD-57463 signed differential expression
@@ -180,9 +180,23 @@ associations:
     evidence_source: IN_VITRO
     supports: SUPPORT
     snippet: specific association of SOX9 with TMEM158, TBX3, and FYB
-    explanation: ChIP in the M010817 overexpression model showed promoter occupancy for three genes with higher
-      RNA. The paper uses FYB for the released symbol FYB1. The binding evidence applies to SOX9 at these
-      sites.
+    explanation: The authors measured SOX9 binding at the TMEM158, TBX3 and FYB promoters. FYB is the paper’s
+      name for FYB1. This assay supports sequence-specific binding by the perturbed factor at the tested loci.
+      It does not establish their expression direction or binding by the other annotated factors.
+  - reference: PMID:25885555
+    reference_title: Methylation-dependent SOX9 expression mediates invasion in human melanoma cells and is
+      a negative prognostic factor in advanced melanoma.
+    evidence_source: IN_VITRO
+    supports: NEUTRAL
+    snippet: FYB is downregulated when SOX9 levels are high
+    explanation: This is the authors’ interpretation in the discussion. The two expression tables independently
+      give a positive value for probe 211795_s_at in this M010817 comparison.
+  - reference: url:https://media.springernature.com/full/springer-static/esm/art%3A10.1186%2Fs13059-015-0594-4/MediaObjects/13059_2015_594_MOESM4_ESM.txt
+    reference_title: Cheng et al., Table S3, SOX9 overexpression limma results
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: Probe 211795_s_at (FYB) has log2 fold change +2.0345, adjusted P = 0.0000141. The same probe
+      in Atlas is +2.1, adjusted P = 0.000574. These values explain membership in the higher arm.
 published_analyses:
 - reference: PMID:25885555
   reference_title: Methylation-dependent SOX9 expression mediates invasion in human melanoma cells and is
@@ -197,3 +211,12 @@ published_analyses:
     P < 0.001 for the signature overlap. That P value was reported for the comparison as a whole.
   snippet: Hypergeometric distribution of the overlap of the SOX9 microarray with 10 melanoma cell culture
     array was significant
+  data_url: https://media.springernature.com/full/springer-static/esm/art%3A10.1186%2Fs13059-015-0594-4/MediaObjects/13059_2015_594_MOESM4_ESM.txt
+  correction_status: not_stated
+  correction: Table S3 gives raw and adjusted limma P values for differential expression. Figure 4B gives
+    P < 0.001 for the hypergeometric overlap without specifying a multiple-testing correction for that test.
+  flaws:
+  - type: background_not_reported
+    note: Figure 4B gives counts for the two lists and their overlap. The text and methods do not specify
+      which genes were eligible for the hypergeometric draw. Table S3 lists array probes but does not define
+      that test universe.

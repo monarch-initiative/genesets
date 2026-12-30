@@ -35,12 +35,14 @@ associations:
   seed_source: curator_added
   recovery_status: annotation_supported
   insight: confirmatory
-  curator_note: Lower mitotic transcripts span spindle motors KIF15 and KIF20A, outer kinetochore subunits
-    SPC24 and SPC25, and the transcription factor E2F8. The coordinated decrease is consistent with altered
-    cell-cycle progression. The experiment profiled an asynchronous population, so a change in the distribution
-    of cells among phases could contribute. Pinned human GOA annotates 21 of 360 released members (338 mapped
-    to human GOA) to this term or a descendant (CCNF, CENPE, CENPW, DLGAP5, E2F8, ITGB1, KIF14, KIF15, KIF20A,
-    KNL1, MAP9, MCM6, MYH10, NEK2, PBK, PRKCA, PRKDC, PSRC1, SPC24, SPC25, TPD52L1).
+  curator_note: Lower mitotic transcripts span spindle motors KIF15 and KIF20A, kinetochore subunits SPC24
+    and SPC25, and the transcription factor E2F8. In the separate cell-cycle assay the fractions before DNA
+    synthesis and in the combined premitotic and mitotic compartment both rose, while the DNA-synthesis fraction
+    fell. Lower mitotic RNA therefore cannot be attributed to fewer cells in the premitotic and mitotic compartment.
+    The bulk measurements leave open whether phase composition, expression within phases, or both account
+    for it. Pinned human GOA annotates 21 of 360 released members (338 mapped to human GOA) to this term or
+    a descendant (CCNF, CENPE, CENPW, DLGAP5, E2F8, ITGB1, KIF14, KIF15, KIF20A, KNL1, MAP9, MCM6, MYH10,
+    NEK2, PBK, PRKCA, PRKDC, PSRC1, SPC24, SPC25, TPD52L1).
   evidence:
   - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-57463/E-GEOD-57463_A-AFFY-44-analytics.tsv
     reference_title: E-GEOD-57463 signed differential expression
@@ -75,10 +77,10 @@ associations:
       a negative prognostic factor in advanced melanoma.
     evidence_source: IN_VITRO
     supports: SUPPORT
-    snippet: the cells overexpressing SOX9 have 64.8% in G1 phase, 17.7% in S phase
-    explanation: The paper measured cell-cycle distributions after overexpression and found a larger G1 fraction
-      and a smaller S-phase fraction than with the vector. These measurements support altered cycling. Specific
-      mitotic transcript changes come from the Atlas table.
+    snippet: the cells transfected with vector have 50.5% in G1 phase, 37% in S phase, and 12.5% in G2/M phase,
+      whereas the cells overexpressing SOX9 have 64.8% in G1 phase, 17.7% in S phase, and 17.5% in G2/M phase
+    explanation: The paper measured a redistribution among phases after overexpression. G2/M rose from 12.5%
+      to 17.5% despite lower expression of mitosis-associated genes in the separate Atlas RNA comparison.
 - term:
     id: GO:0000776
     label: kinetochore
@@ -154,3 +156,12 @@ published_analyses:
     P < 0.001 for the signature overlap. That P value was reported for the comparison as a whole.
   snippet: Hypergeometric distribution of the overlap of the SOX9 microarray with 10 melanoma cell culture
     array was significant
+  data_url: https://media.springernature.com/full/springer-static/esm/art%3A10.1186%2Fs13059-015-0594-4/MediaObjects/13059_2015_594_MOESM4_ESM.txt
+  correction_status: not_stated
+  correction: Table S3 gives raw and adjusted limma P values for differential expression. Figure 4B gives
+    P < 0.001 for the hypergeometric overlap without specifying a multiple-testing correction for that test.
+  flaws:
+  - type: background_not_reported
+    note: Figure 4B gives counts for the two lists and their overlap. The text and methods do not specify
+      which genes were eligible for the hypergeometric draw. Table S3 lists array probes but does not define
+      that test universe.
