@@ -28,24 +28,23 @@ associations:
     label: regulation of transcription by RNA polymerase II
   aspect: biological_process
   category: core_process
-  confidence: medium
+  confidence: low
   specificity: broadly_expressed
   seed_source: enrichment_recovered
   recovery_status: annotation_supported
-  curator_note: Pinned human GOA annotates 158 of the 668 lower genes to regulation of transcription by RNA
-    polymerase II or a descendant (including AMBRA1, ATF5, BHLHE41, CEBPZ, CITED2, CTDP1, CX3CL1, DDX20, E2F3,
-    E2F5). E2F3, KLF6 and HSF2 encode sequence-specific regulators, while MED7, MED11 and MED18 encode Mediator
-    subunits. Their lower transcript abundance supports a change in the composition of transcriptional regulators
-    (Bonferroni-adjusted P = 7.09e-18). These measurements do not establish the direction of total polymerase
-    activity.
+  curator_note: Of the 668 lower transcripts, 158 encode regulators of RNA polymerase II transcription under
+    propagated human GOA (Bonferroni-adjusted P = 7.09e-18). E2F3, KLF6 and HSF2 encode sequence-specific factors,
+    and MED7, MED11 and MED18 encode Mediator subunits. This is a prominent feature of the DN membership. Confidence
+    in its interpretation as a heat-response process is low because the factors have different targets and
+    the RNA-seq experiment did not measure polymerase activity.
   insight: confirmatory
   evidence:
   - reference: PMID:26152697
     reference_title: Proteotoxic stress reprograms the chromatin landscape of SUMO modification.
     evidence_source: IN_VITRO
-    supports: SUPPORT
-    explanation: The source specifies the RNA readout. The Atlas signed table and human GOA support the term
-      for the lower arm.
+    supports: NEUTRAL
+    explanation: The source establishes the RNA-seq measurement and timing. The signed Atlas rows and GO annotations
+      identify the lower regulator transcripts.
     snippet: we used RNA-seq to measure mRNA abundance in cells before HS was induced or 4 hours afterwards
   - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-2349/E-MTAB-2349.idf.txt
     reference_title: E-MTAB-2349 depositor protocol
@@ -62,57 +61,47 @@ associations:
   - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-2349/E-MTAB-2349-analytics.tsv
     reference_title: E-MTAB-2349 signed differential expression
     evidence_source: COMPUTATIONAL
-    supports: NEUTRAL
+    supports: SUPPORT
     explanation: The released row for KLF6 (ENSG00000067082) has log2 fold change -2.5 and adjusted P 2.0498e-92
       for g1_g2.
   - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
     reference_title: Human GOA, 2026-08-05
     evidence_source: COMPUTATIONAL
-    supports: NEUTRAL
+    supports: SUPPORT
     explanation: Carrier membership for GO:0006357 uses the 2026-08-05 human GAF propagated through the 2026-07-26
       GO hierarchy.
 - term:
-    id: GO:0000963
-    label: mitochondrial RNA processing
+    id: GO:0034605
+    label: cellular response to heat
   aspect: biological_process
   category: marker_driven_plausible
   confidence: low
   specificity: broadly_expressed
   seed_source: curator_added
-  recovery_status: annotation_supported
-  curator_note: Pinned human GOA annotates 5 of the 668 lower genes to mitochondrial RNA processing or a descendant
-    (FASTKD2, FASTKD5, MTPAP, TRMT10C, TRMT5). FASTKD2, FASTKD5 and TRMT10C support a small group involved
-    in mitochondrial RNA maturation. This low-confidence interpretation rests on the functions of these lower
-    transcripts. The Bonferroni-adjusted P is 1, and the experiment supplies no assay of RNA maturation.
+  recovery_status: annotation_gap
+  curator_note: HSF2 RNA fell by one log2 unit after four hours of heat shock. Independent work in an erythroleukemia
+    cell line links HSF2 to transcriptional control of the heat response. None of the 668 DN members has a
+    propagated annotation to this term in the pinned human GOA. This single transcript supports a low-confidence
+    link to the named stimulus. Its abundance alone does not measure heat-response activity in these osteosarcoma
+    cells.
   insight: confirmatory
   evidence:
-  - reference: PMID:26152697
-    reference_title: Proteotoxic stress reprograms the chromatin landscape of SUMO modification.
+  - reference: PMID:17213196
+    reference_title: Heat shock factor 2 (HSF2) contributes to inducible expression of hsp genes through interplay
+      with HSF1.
     evidence_source: IN_VITRO
-    supports: NEUTRAL
-    explanation: The paper provides study context. The specific contrast, signed expression changes and carrier
-      assignments are documented by the Atlas design, released statistics and human GOA.
-  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-2349/E-MTAB-2349.idf.txt
-    reference_title: E-MTAB-2349 depositor protocol
-    evidence_source: COMPUTATIONAL
-    supports: NEUTRAL
-    explanation: The IDF documents the experimental design and treatment. The configured assay groups and released
-      statistics determine the direction.
-  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-2349/E-MTAB-2349-configuration.xml
-    reference_title: E-MTAB-2349 assay groups
-    evidence_source: COMPUTATIONAL
-    supports: NEUTRAL
-    explanation: The configuration specifies test g2 and reference g1 for contrast g1_g2. Exposure, sample
-      identity and background follow the depositor metadata (https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-2349/E-MTAB-2349.idf.txt).
+    supports: SUPPORT
+    explanation: The independent K562 experiments establish the role of HSF2 in the heat response. The U2OS
+      transcript measurement comes from the Atlas contrast.
+    snippet: HSF2 indeed participates in the transcriptional regulation of the heat shock response
   - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-2349/E-MTAB-2349-analytics.tsv
     reference_title: E-MTAB-2349 signed differential expression
     evidence_source: COMPUTATIONAL
-    supports: NEUTRAL
-    explanation: The released row for TRMT10C (ENSG00000174173) has log2 fold change -2.7 and adjusted P 2.2403e-49
-      for g1_g2.
+    supports: SUPPORT
+    explanation: The HSF2 row (ENSG00000025156) has log2 fold change −1 and adjusted P = 5.31e-10 in test g2
+      versus reference g1.
   - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
     reference_title: Human GOA, 2026-08-05
     evidence_source: COMPUTATIONAL
     supports: NEUTRAL
-    explanation: Carrier membership for GO:0000963 uses the 2026-08-05 human GAF propagated through the 2026-07-26
-      GO hierarchy.
+    explanation: GOA 2026-08-05 propagated over GO 2026-07-26 gives zero DN carriers for GO:0034605.
