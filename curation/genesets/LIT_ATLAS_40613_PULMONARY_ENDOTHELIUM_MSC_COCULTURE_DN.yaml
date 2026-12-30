@@ -1,0 +1,139 @@
+gene_set_id: LIT:ATLAS_40613_PULMONARY_ENDOTHELIUM_MSC_COCULTURE_DN
+gene_set_name: ATLAS_40613_PULMONARY_ENDOTHELIUM_MSC_COCULTURE_DN
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+series: SERIES:ATLAS_40613_PULMONARY_ENDOTHELIUM_MSC_COCULTURE
+series_role: lower in endothelial cells after stromal co-culture than in monoculture, including cytokine receptor
+  ligands and the plasminogen activator transcript
+n_genes: 19
+description: In human pulmonary endothelial cells, 19 genes had lower RNA abundance after 24 hours of contact
+  co-culture with mesenchymal stromal cells (test g3) compared with endothelial monoculture (reference g4).
+  The deposit records four independent samples per condition. This contrast measures the separated endothelial
+  fraction. The stromal-cell arrays belong to a different contrast. Membership comes from E-GEOD-40613_A-AFFY-44-analytics.tsv,
+  contrast g4_g3. Li Shen and colleagues deposited the study. EMBL-EBI Expression Atlas reanalyzed the microarray
+  data (CC BY 4.0). Atlas used limma 3.28.21 at the probe level. Rows with adjusted P < 0.05 and log2 fold
+  change ≤ −1 were mapped to unique approved HGNC symbols using Ensembl gene IDs and an exact approved symbol
+  in the gene-name field for unmapped IDs. Unresolved or ambiguous rows were discarded. Each symbol is counted
+  once, and symbols passing both signs were excluded.
+contexts:
+- term:
+    id: CL:1001567
+    label: lung endothelial cell
+  context_type: cell_type
+  role_note: The profiled RNA in both arms comes from pulmonary endothelial cells.
+- term:
+    id: CL:0000134
+    label: mesenchymal stem cell
+  context_type: cell_type
+  role_note: These stromal cells are the contact co-culture partner in the test condition. Their separately
+    profiled RNA belongs to another contrast.
+associations:
+- term:
+    id: GO:0005126
+    label: cytokine receptor binding
+  aspect: molecular_function
+  category: core_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: Four of the 19 lower transcripts encode cytokine receptor ligands. CCL20 and CXCL8 encode
+    chemokines, whereas TNFSF18 and LTB belong to the tumor necrosis factor family. This distinguishes an
+    extracellular signaling component of the monoculture profile. Lower RNA in co-culture does not quantify
+    ligand secretion or receptor occupancy. Pinned human GOA annotates 4 of 19 released members (18 mapped
+    to human GOA) to this term or a descendant (CCL20, CXCL8, LTB, TNFSF18).
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-40613/E-GEOD-40613_A-AFFY-44-analytics.tsv
+    reference_title: E-GEOD-40613 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: The released g4_g3 rows include TNFSF18 (probe 221371_at, log2 fold change -1.7, adjusted
+      P 1.907e-06), CCL20 (probe 205476_at, log2 fold change -1.5, adjusted P 6.7365e-06), CXCL8 (probe 202859_x_at,
+      log2 fold change -1.2, adjusted P 0.0024052), LTB (probe 207339_s_at, log2 fold change -1, adjusted
+      P 5.8069e-06). These measurements establish the RNA differences for the annotated carriers.
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: Carrier membership for GO:0005126 uses human GOA propagated through the 2026-07-26 GO hierarchy.
+      The annotation supports the listed carrier assignments.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-40613/E-GEOD-40613-configuration.xml
+    reference_title: E-GEOD-40613 assay groups
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: For contrast g4_g3, the numerator is g3 (test, 4 assay identifiers) and the denominator is
+      g4 (reference, 4). The Atlas comparison is 'pulmonary endothelial cell; co-cultured with mesenchymal
+      stem cells' vs 'pulmonary endothelial cell; cultured alone'. The study design and sample metadata document
+      the comparison (https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-40613/E-GEOD-40613.idf.txt).
+  - reference: PMID:23175708
+    reference_title: Mesenchymal stem cells regulate blood-brain barrier integrity through TIMP3 release after
+      traumatic brain injury.
+    evidence_source: IN_VITRO
+    supports: NEUTRAL
+    snippet: co-cultured in contact for 24 hours
+    explanation: Menge et al. describe the contact period for the microarray experiment and report CD31 magnetic-bead
+      separation before expression profiling. These details establish the experimental context. Carrier annotations
+      and signed microarray values establish the interpretation for this arm.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-40613/E-GEOD-40613.idf.txt
+    reference_title: E-GEOD-40613 study design and separation protocol
+    evidence_source: IN_VITRO
+    supports: NEUTRAL
+    explanation: GSE40613 reports four independent samples per group. The study summary calls the separation
+      FACS. The deposited protocol P-GSE40613-2 specifies CD31 magnetic bead selection, consistent with the
+      tracked paper. The sample count does not establish four distinct donors.
+- term:
+    id: GO:0031639
+    label: plasminogen activation
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: PLAU is the only annotated member for plasminogen activation. Its transcript is lower by 1.1
+    log2 units. This is limited evidence for a change in the abundance of an activator, without a measurement
+    of plasmin production. Pinned human GOA annotates 1 of 19 released members (18 mapped to human GOA) to
+    this term or a descendant (PLAU).
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-40613/E-GEOD-40613_A-AFFY-44-analytics.tsv
+    reference_title: E-GEOD-40613 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: The released g4_g3 rows include PLAU (probe 205479_s_at, log2 fold change -1.1, adjusted
+      P 3.8329e-06). These measurements establish the RNA differences for the annotated carriers.
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: Carrier membership for GO:0031639 uses human GOA propagated through the 2026-07-26 GO hierarchy.
+      The annotation supports the listed carrier assignments.
+published_analyses:
+- reference: PMID:23175708
+  reference_title: Mesenchymal stem cells regulate blood-brain barrier integrity through TIMP3 release after
+    traumatic brain injury.
+  analysis_role: original
+  tool: NIH DAVID
+  method: Gene annotation enrichment of clusters of differentially expressed endothelial genes.
+  membership_note: The original study selected endothelial probes at FDR < 1% for clustering and analyzed
+    the clusters with DAVID. The present Atlas arm applies its own adjusted P and fold-change cutoffs.
+  correction_status: not_stated
+  correction: The reported 1% FDR applies to expression-based selection. The paper does not specify a correction
+    across the DAVID annotation tests.
+  flaws:
+  - type: background_not_reported
+    note: The expression profiling methods name DAVID and describe the probes used to form the clusters. They
+      do not give the gene universe for enrichment.
+  summary: Figure 1D groups contact-associated expression changes into soluble factors, cell adhesion genes
+    and extracellular matrix related genes. These categories describe the authors’ analysis across clusters.
+  reported_terms:
+  - reported_label: soluble factors
+    authors_stance: highlighted
+  - reported_label: cell adhesion genes
+    authors_stance: reported
+  - reported_label: extracellular matrix related genes
+    authors_stance: reported
