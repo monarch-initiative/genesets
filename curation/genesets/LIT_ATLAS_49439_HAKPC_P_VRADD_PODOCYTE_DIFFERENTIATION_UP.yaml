@@ -1,0 +1,145 @@
+gene_set_id: LIT:ATLAS_49439_HAKPC_P_VRADD_PODOCYTE_DIFFERENTIATION_UP
+gene_set_name: ATLAS_49439_HAKPC_P_VRADD_PODOCYTE_DIFFERENTIATION_UP
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+series: SERIES:ATLAS_49439_HAKPC_P_VRADD_PODOCYTE_DIFFERENTIATION
+series_role: higher after VRADD differentiation than in undifferentiated hAKPC-P, including podocyte differentiation
+  markers and collagen IV chains
+n_genes: 8141
+description: In human amniotic fluid-derived kidney progenitor cells (hAKPC-P), 8141 genes had higher RNA
+  abundance after podocyte differentiation in VRADD medium (test g1) than in undifferentiated cultures expanded
+  in Chang’s medium (reference g2). Both groups are hAKPC-P cultures and contribute three microarrays each.
+  The assay metadata do not identify the donor of each array. The hIPod comparator cultures are separate from
+  this contrast. Membership comes from E-GEOD-49439_A-AFFY-141-analytics.tsv, contrast g2_g1. Stefano Da Sacco
+  and colleagues deposited the study. EMBL-EBI Expression Atlas reanalyzed the microarray data (CC BY 4.0).
+  Atlas used limma 3.28.21 at the probe level. Rows with adjusted P < 0.05 and log2 fold change ≥ +1 were
+  mapped to unique approved HGNC symbols using Ensembl gene IDs and an exact approved symbol in the gene-name
+  field for unmapped IDs. Unresolved or ambiguous rows were discarded. Each symbol is counted once, and symbols
+  passing both signs were excluded.
+contexts:
+- term:
+    id: CL:0000653
+    label: podocyte
+  context_type: cell_type
+  role_note: Podocyte is the differentiation target of the VRADD-treated hAKPC-P cultures.
+- term:
+    id: UBERON:0000173
+    label: amniotic fluid
+  context_type: anatomical_structure
+  role_note: Human amniotic fluid was the source of the hAKPC-P progenitor population used in both arms.
+associations:
+- term:
+    id: GO:0072112
+    label: podocyte differentiation
+  aspect: biological_process
+  category: core_process
+  confidence: medium
+  specificity: lineage_shared
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: Podocyte differentiation was the purpose of the VRADD culture. Nephrin (NPHS1), podocin (NPHS2),
+    PTPRO and WT1 rise together in the induced cells, in the direction reported for these genes in the source
+    study. In an arm this large, the six annotated carriers alone provide limited specificity. The independent
+    lineage evidence and the identity of the markers support a core interpretation. Some other differentiation-associated
+    transcripts fall. Pinned human GOA annotates 6 of 8141 released members (5995 mapped to human GOA) to
+    this term or a descendant (KLF15, MAGI2, NPHS1, NPHS2, PTPRO, WT1).
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-49439/E-GEOD-49439_A-AFFY-141-analytics.tsv
+    reference_title: E-GEOD-49439 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: The released g2_g1 rows include NPHS1 (probe 8036176, log2 fold change +1.4, adjusted P 1.2189e-05),
+      NPHS2 (probe 7922627, log2 fold change +1.4, adjusted P 1.0779e-05), PTPRO (probe 7954143, log2 fold
+      change +1.1, adjusted P 9.5048e-05), WT1 (probe 7947363, log2 fold change +1, adjusted P 8.0841e-05).
+      These measurements establish the RNA differences for the annotated carriers.
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: Carrier membership for GO:0072112 uses human GOA propagated through the 2026-07-26 GO hierarchy.
+      The annotation supports the listed carrier assignments.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-49439/E-GEOD-49439-configuration.xml
+    reference_title: E-GEOD-49439 assay groups
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: For contrast g2_g1, the numerator is g1 (test, 3 assay identifiers) and the denominator is
+      g2 (reference, 3). The Atlas comparison is 'differentiated; hAKPC-P' vs 'undifferentiated; hAKPC-P'.
+      The study design and sample metadata document the comparison (https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-49439/E-GEOD-49439.idf.txt).
+  - reference: PMID:24349133
+    reference_title: A novel source of cultured podocytes.
+    evidence_source: IN_VITRO
+    supports: SUPPORT
+    snippet: an increase of podocyte-specific mRNAs associated with the differentiation process in hAKPC-P
+    explanation: Da Sacco et al. report a rise in podocyte markers during differentiation of hAKPC-P, explicitly
+      naming NPHS1, NPHS2, PTPRO and WT1. The signed Atlas measurements for each of those four genes agree.
+  - reference: url:https://ftp.ncbi.nlm.nih.gov/geo/series/GSE49nnn/GSE49439/matrix/GSE49439_series_matrix.txt.gz
+    reference_title: GSE49439 deposited sample annotations and expression matrix
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: The mean deposited signal of differentiated cultures (GSM1199234–GSM1199236) was compared
+      with the mean of undifferentiated cultures (GSM1199231–GSM1199233). All 6933 matched probe rows, representing
+      6931 of 8141 members, agree in sign with Atlas. The signed Atlas table determines membership.
+- term:
+    id: GO:0036057
+    label: slit diaphragm
+  aspect: cellular_component
+  category: core_component
+  confidence: medium
+  specificity: lineage_shared
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: Nephrin, podocin, the TRPC6 channel and the scaffold MAGI2 identify a slit diaphragm component
+    of the higher RNA signature. Other proteins annotated to the same structure have lower transcripts in
+    this experiment. The array does not establish formation of a functional filtration slit. Pinned human
+    GOA annotates 5 of 8141 released members (5995 mapped to human GOA) to this term or a descendant (KIRREL2,
+    MAGI2, NPHS1, NPHS2, TRPC6).
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-49439/E-GEOD-49439_A-AFFY-141-analytics.tsv
+    reference_title: E-GEOD-49439 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: The released g2_g1 rows include NPHS1 (probe 8036176, log2 fold change +1.4, adjusted P 1.2189e-05),
+      NPHS2 (probe 7922627, log2 fold change +1.4, adjusted P 1.0779e-05), TRPC6 (probe 7951178, log2 fold
+      change +1.4, adjusted P 3.7231e-05), MAGI2 (probe 8140504, log2 fold change +1.3, adjusted P 3.7496e-05).
+      These measurements establish the RNA differences for the annotated carriers.
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: Carrier membership for GO:0036057 uses human GOA propagated through the 2026-07-26 GO hierarchy.
+      The annotation supports the listed carrier assignments.
+- term:
+    id: GO:0032836
+    label: glomerular basement membrane development
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: lineage_shared
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: COL4A3 and COL4A4 encode two chains of the mature glomerular basement membrane collagen IV
+    network. Their higher transcripts support a matrix-development component of the induced state. NPHS1 and
+    WT1 also carry the process annotation. The RNA measurements alone do not establish assembly of the collagen
+    network. Pinned human GOA annotates 4 of 8141 released members (5995 mapped to human GOA) to this term
+    or a descendant (COL4A3, COL4A4, NPHS1, WT1).
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-49439/E-GEOD-49439_A-AFFY-141-analytics.tsv
+    reference_title: E-GEOD-49439 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: The released g2_g1 rows include COL4A3 (probe 8048782, log2 fold change +1.5, adjusted P
+      1.7821e-05), COL4A4 (probe 8059477, log2 fold change +1.2, adjusted P 6.6062e-05), NPHS1 (probe 8036176,
+      log2 fold change +1.4, adjusted P 1.2189e-05), WT1 (probe 7947363, log2 fold change +1, adjusted P 8.0841e-05).
+      These measurements establish the RNA differences for the annotated carriers.
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: Carrier membership for GO:0032836 uses human GOA propagated through the 2026-07-26 GO hierarchy.
+      The annotation supports the listed carrier assignments.
