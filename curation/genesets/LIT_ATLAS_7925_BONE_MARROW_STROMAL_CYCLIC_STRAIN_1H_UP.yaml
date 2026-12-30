@@ -1,0 +1,114 @@
+gene_set_id: LIT:ATLAS_7925_BONE_MARROW_STROMAL_CYCLIC_STRAIN_1H_UP
+gene_set_name: ATLAS_7925_BONE_MARROW_STROMAL_CYCLIC_STRAIN_1H_UP
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 151
+description: 'Transcripts with higher RNA abundance in primary human bone marrow mesenchymal stromal cells immediately
+  after one hour of cyclic tensile strain (2.6–6.2% strain at 5 Hz, test g1), relative to donor-matched unstrained
+  cultures (reference g3). All six donors contributed to both groups. The Atlas zero-hour label is time after loading.
+  The g3_g1 design blocks on donor. Ping Wang deposited the study. EMBL-EBI Expression Atlas reanalyzed the RNA-seq
+  data (E-MTAB-7925, g3_g1, DESeq2 version: 1.22.1, CC BY 4.0). Curator-defined membership uses the released gene-level
+  adjusted P < 0.05 and log2 fold change ≥ +1. Ensembl identifiers map to unique approved HGNC symbols. An exact approved
+  gene name supplies the symbol only for an unmapped identifier. Ambiguous or opposite-sign symbols are excluded and
+  each symbol counts once. Source table: https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-7925/E-MTAB-7925-analytics.tsv#g3_g1
+  Investigator record: https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-7925/E-MTAB-7925.idf.txt.
+  Atlas methods: https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-7925/E-MTAB-7925-analysis-methods.tsv'
+series: SERIES:ATLAS_7925_BONE_MARROW_STROMAL_CYCLIC_STRAIN_1H
+series_role: Higher immediately after strain, including immediate-early regulators FOS, FOSB, ATF3 and EGR1.
+contexts:
+- context_type: cell_type
+  term:
+    id: CL:0002540
+    label: mesenchymal stem cell of the bone marrow
+  role_note: The authors isolated primary mesenchymal stromal cells from human bone marrow and profiled cultures from
+    six donors.
+associations:
+- term:
+    id: GO:0009612
+    label: response to mechanical stimulus
+  aspect: biological_process
+  category: core_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: 3 of 151 members carry this human GOA annotation (2 directly and 1 through more specific terms). The
+    annotated members are FOS, FOSB, CXCL10. Released log2 fold changes include FOS (+3.2), FOSB (+1.4). FOS and FOSB
+    carry direct mechanical-response annotations and rise immediately after tensile loading. CXCL10 inherits the term
+    through response to auditory stimulus. The cell-strain interpretation rests on the two immediate-early factors
+    and the experimental contrast.
+  insight: confirmatory
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-7925/E-MTAB-7925-analytics.tsv
+    reference_title: E-MTAB-7925 signed differential expression
+    supports: NEUTRAL
+    evidence_source: COMPUTATIONAL
+    explanation: The released g3_g1 columns give the signed expression values for this association, including FOS
+      (+3.2), FOSB (+1.4). GOA supplies the term annotations.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-7925/E-MTAB-7925-configuration.xml
+    reference_title: E-MTAB-7925 Expression Atlas design XML
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    snippet: '''cyclic tensile strain'' vs ''none'' at ''0 hour'''
+    explanation: The design assigns g1 to strained cultures and g3 to unstrained controls at zero recovery, with one
+      sequencing run per condition from each of six donors.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-7925/E-MTAB-7925.idf.txt
+    reference_title: E-MTAB-7925 Expression Atlas investigator record
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    snippet: 1 hour of cyclic tensile strain (2.6 – 6.2% strain, 5.0 Hz)
+    explanation: The deposited protocol gives the loading duration, amplitude range and frequency. Unstrained cultures
+      supply the control.
+  - reference: PMID:31515493
+    reference_title: Nuclear decoupling is part of a rapid protein-level cellular response to high-intensity mechanical
+      loading.
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    snippet: log2-fold transcript change CTS versus unstrained controls
+    explanation: Figure 2a documents the direction and the immediate RNA-seq measurement in six donors. The primary
+      study describes modest changes across the transcriptome as a whole.
+- term:
+    id: GO:0045944
+    label: positive regulation of transcription by RNA polymerase II
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: 8 of 151 members carry a direct human GOA annotation to this term. Examples include FOS, ATF3, FOSB,
+    EGR1, KLF6. Released log2 fold changes include FOS (+3.2), ATF3 (+1.3). Several immediate-early transcriptional
+    regulators rise together. This captures an early RNA response in the loaded cells. It does not measure global
+    transcription rate or activity at their target promoters.
+  insight: confirmatory
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-7925/E-MTAB-7925-analytics.tsv
+    reference_title: E-MTAB-7925 signed differential expression
+    supports: NEUTRAL
+    evidence_source: COMPUTATIONAL
+    explanation: The released g3_g1 columns give the signed expression values for this association, including FOS
+      (+3.2), ATF3 (+1.3). GOA supplies the term annotations.
+published_analyses:
+- reference: PMID:31515493
+  reference_title: Nuclear decoupling is part of a rapid protein-level cellular response to high-intensity mechanical
+    loading.
+  analysis_role: original
+  tool: GOrilla and REVIGO
+  method: Gene Ontology enrichment of transcripts affected immediately after cyclic tensile strain. The authors used
+    REVIGO to reduce redundant terms.
+  annotation_source: Gene Ontology
+  membership_note: The authors analyzed transcript changes in the same immediate RNA-seq comparison using their original
+    expression analysis. Each Atlas arm uses a separate DESeq2 reanalysis, thresholds and symbol mapping.
+  correction_status: not_stated
+  correction: The authors do not identify a multiple-testing correction for the transcript GO calls in Figure 2b.
+  data_url: https://www.nature.com/articles/s41467-019-11923-1/figures/2
+  summary: The authors describe nuclear component terms among the higher transcripts. The same class of terms also
+    occurs among lower transcripts.
+  snippet: nuclear component terms are both up- and down-regulated
+  flaws:
+  - type: background_not_reported
+    note: The Methods name GOrilla and REVIGO, and Figure 2b reports directional transcript terms. The authors do
+      not specify the reference gene universe for this enrichment.
