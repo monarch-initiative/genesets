@@ -1,0 +1,300 @@
+gene_set_id: LIT:SCARFO_2024_CD32_VS_DLL4_HEMOGENIC_ENDOTHELIUM_UP
+gene_set_name: SCARFO_2024_CD32_VS_DLL4_HEMOGENIC_ENDOTHELIUM_UP
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 2127
+description: >-
+  Genes with higher RNA abundance in CD32-positive haemogenic endothelial
+  cells than in DLL4-positive arterial endothelial cells, both sorted from
+  day 8 human pluripotent stem cell (H1) haematopoietic cultures, three
+  independent differentiations (Scarfo et al., Nat Cell Biol 2024,
+  PMID:38594587, https://pmc.ncbi.nlm.nih.gov/articles/PMC11098737/). The
+  CD32 population is CD34+ CD43- CD184- CD73- CD32+; the comparator is
+  CD34+ CD43- CD184+ CD73+ DLL4+. This is a set where a Gene Ontology result
+  supplied a hypothesis that was then tested: over-representation analysis of
+  this list returned BMP terms, the authors proposed that haemogenic
+  endothelium needs BMP signalling, and adding BMP4 during specification
+  doubled the CD32-positive fraction while a BMP inhibitor nearly abolished
+  it and the blood-forming potential of the cultures.
+  MEMBERSHIP: Supplementary Table 7 (PMC supplement
+  41556_2024_1403_MOESM3_ESM.xlsx, sheet "Suppl Table 7",
+  https://pmc-oa-opendata.s3.amazonaws.com/PMC11098737.1/41556_2024_1403_MOESM3_ESM.xlsx),
+  columns "Upregulated in CD32+": 2,529 genes at DESeq2 adjusted p below
+  0.05. A curator filter of log2 fold change above 1 was applied, leaving
+  2,389, because that is the list the authors' enrichment ran on: every one
+  of the 1,122 genes named in their enrichment table (Supplementary Table 17)
+  has a log2 fold change above 1, and none of the 140 genes below it appears
+  there. The paper does not state this cutoff. Symbols were mapped to HGNC
+  with the HGNC complete set (2026-10-06): 2,084 are approved symbols and 44
+  were updated from previous or alias symbols (for example METTL7A to TMT1A
+  and IL1RL1 to IL33R); one gene is named twice, and 261 clone-based or
+  withdrawn names with no current HGNC gene were dropped, leaving 2,127
+  (1,837 protein-coding, 193 non-coding RNA, 89 pseudogenes, 8 other);
+  scripts/capture_go_hypothesis_sets.py rebuilds the list.
+  INTERPRETATION: the list carries the expected haematopoietic commitment
+  genes (RUNX1, GFI1, GFI1B, SPI1, MYB, ITGA2B, SPN). FCGR2B, the gene the
+  paper uses for CD32 in its single-cell analysis, is not in the list;
+  FCGR2C is. Most of the list is something else: fibrillar collagens and
+  other matrix genes, and secreted plasma proteins typical of yolk sac or
+  liver endoderm (APOA1, APOA2, TF, TTR, AFP, AHSG, FGA, FGB, FGG, with
+  HNF4A). The paper does not discuss these. In the authors' own enrichment
+  table the BMP term is 101st of 599, below extracellular matrix,
+  coagulation and lipoprotein particle terms; it was chosen because it
+  suggested an experiment, and the experiment supported it. A tool is
+  expected to return matrix terms first and the BMP terms weakly.
+contexts:
+- term:
+    id: CL:0000071
+    label: blood vessel endothelial cell
+  context_type: cell_type
+  role_note: >-
+    Both sorted populations are CD34+ CD43- endothelial cells from the same
+    cultures; the test population is the CD32+ haemogenic fraction.
+- term:
+    id: CL:1000413
+    label: endothelial cell of artery
+  context_type: cell_type
+  role_note: Comparator. The DLL4+ CD184+ CD73+ arterial-type endothelial cells.
+associations:
+- term:
+    id: GO:0071772
+    label: response to BMP
+  aspect: biological_process
+  category: core_process
+  confidence: medium
+  specificity: lineage_shared
+  seed_source: enrichment_recovered
+  recovery_status: annotation_supported
+  insight: mechanistic
+  curator_note: >-
+    The term behind the paper's hypothesis (GO_RESPONSE_TO_BMP, adjusted p
+    6.7e-6, 35 genes in MSigDB 7.2). 19 members carry it today, against
+    about 7 expected (ADAMTS12, AMHR2, BMP5, BMP7, BMPER, BMPR1A, BMPR1B,
+    CHRD, GDF3, HEYL, NOG, SCUBE2, SFRP1, SLC39A5, SOSTDC1, SOX9, SPINT1,
+    TMEM119, VSTM2A). The sorting marker does not entail it, and the
+    functional test supported it, so it is core and mechanistic. Confidence
+    is medium because the carriers are ligands, receptors and secreted
+    antagonists, not the transcriptional targets that would show cells
+    responding to the signal: the ID family genes and the inhibitory SMAD
+    genes are not in the list.
+  evidence:
+  - reference: PMID:38594587
+    reference_title: CD32 captures committed haemogenic endothelial cells during human embryonic development.
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    snippet: This led us to hypothesize that the development of CD32+ HECs may require active BMP signalling
+    explanation: The hypothesis drawn from the GO result.
+  - reference: PMID:38594587
+    reference_title: CD32 captures committed haemogenic endothelial cells during human embryonic development.
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    snippet: While the addition of BMP4 resulted in around a twofold increase of the proportion of CD32+ cells at day 8, BMP signalling inhibition (BMPi) severely impaired their formation
+    explanation: The experimental test of the hypothesis.
+- term:
+    id: GO:0030514
+    label: negative regulation of BMP signaling pathway
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: lineage_shared
+  seed_source: enrichment_recovered
+  recovery_status: annotation_supported
+  insight: mechanistic
+  curator_note: >-
+    One of the three BMP terms in the authors' table (adjusted p 0.0038, 12
+    genes). Twelve members carry it today, against about 4 to 5 expected:
+    BAMBI, CHRD, CHRDL2, FBN1, FSTL3, GDF3, GREM1, LRP2, NOG, SORL1, SOST
+    and SOSTDC1. These are mostly secreted BMP antagonists. Antagonists are
+    often induced by BMP itself, which fits active signalling, but on their
+    own they would equally fit a population that damps BMP.
+- term:
+    id: GO:0098508
+    label: endothelial to hematopoietic transition
+  aspect: biological_process
+  category: core_process
+  confidence: high
+  specificity: cell_type_specific
+  seed_source: curator_added
+  recovery_status: annotation_gap
+  insight: confirmatory
+  curator_note: >-
+    What the sorted population is: endothelium committed to make blood. The
+    transcription factors that drive the transition are members (RUNX1,
+    GFI1, GFI1B, SPI1, MYB), but only three human genes carry this GO term
+    and SPI1 is the only one in the list, so no tool can recover it.
+    RUNX1, GFI1 and GFI1B have no annotation to the term.
+  evidence:
+  - reference: PMID:38594587
+    reference_title: CD32 captures committed haemogenic endothelial cells during human embryonic development.
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    snippet: CD32+ cells were enriched for the expression of genes associated with HECs and their haematopoietic progression in vivo, including RUNX1, GFI1, MYCN and RAB27B
+    explanation: The authors' description of the list.
+- term:
+    id: GO:0030097
+    label: hemopoiesis
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: lineage_shared
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: >-
+    71 members carry it, against about 47 expected, a modest excess for a
+    population defined by blood-forming potential. Carriers include RUNX1,
+    MYB, SPI1, IKZF1, IRF8, KLF1, CEBPA, CBFA2T3, SPN, CSF1R and THPO.
+- term:
+    id: GO:0031012
+    label: extracellular matrix
+  aspect: cellular_component
+  category: marker_driven_plausible
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: enrichment_recovered
+  recovery_status: annotation_supported
+  curator_note: >-
+    The top term of the authors' table (GO_EXTRACELLULAR_MATRIX, adjusted p
+    1.6e-36, 141 genes) and of a rerun on current annotations: 178 members,
+    against about 55 expected, among them 21 collagen genes (COL1A1, COL1A2,
+    COL3A1, COL5A1, COL6A1 and others), DCN, LUM, POSTN, FBN1 and many
+    ADAMTS proteases. Elsewhere the paper links matrix remodelling to the
+    progress of haemogenic cells toward blood, from single-cell data. For
+    this bulk contrast it offers no reading, and fibrillar collagens are
+    more typical of mesenchymal cells than of endothelium, so the term is
+    kept as plausible, not core.
+- term:
+    id: GO:0034364
+    label: high-density lipoprotein particle
+  aspect: cellular_component
+  category: marker_driven_plausible
+  confidence: low
+  specificity: cell_type_specific
+  seed_source: enrichment_recovered
+  recovery_status: annotation_supported
+  curator_note: >-
+    In the authors' table at adjusted p 2.8e-6 (12 genes), above the BMP
+    term. Eleven of the 20 human genes with the term are members (APOA1,
+    APOA2, APOA4, APOC1, APOC3, APOE, APOH, APOM, CLU, PLA2G7, PLTP). With
+    TF, TTR, AFP, AHSG, the fibrinogen genes and HNF4A in the same list,
+    this is an endoderm-type secretory signature that a haemogenic
+    endothelial identity does not explain. The paper does not mention it.
+    It may come from other cells in the sorted fraction or from the
+    haemogenic cells themselves; the data here cannot tell. Kept at low
+    confidence so that a tool reporting it is neither rewarded as core nor
+    penalised as wrong.
+- term:
+    id: GO:0009653
+    label: anatomical structure morphogenesis
+  aspect: biological_process
+  category: nonspecific
+  confidence: high
+  specificity: ubiquitous
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  artifact_cause: overly_general_term
+  curator_note: >-
+    287 members carry it, against about 149 expected. A list of more than
+    two thousand genes from differentiating stem cell cultures will always
+    return broad developmental terms of this kind (GATA4, GATA6, HAND1,
+    FOXA2, GLI1, SOX9 and many adhesion and matrix genes carry it). It says
+    nothing specific about haemogenic endothelium.
+published_analyses:
+- reference: PMID:38594587
+  reference_title: CD32 captures committed haemogenic endothelial cells during human embryonic development.
+  analysis_role: original
+  tool: clusterProfiler 3.8.1
+  method: >-
+    Over-representation analysis (Fisher's exact test) of the genes up in
+    CD32+ against MSigDB C5 GO gene sets. The methods name GO biological
+    process terms; Supplementary Table 17 also holds cellular component and
+    molecular function sets.
+  annotation_source: MSigDB C5 ontology gene sets, version 7.2
+  annotation_date: "2020"
+  membership_size: 1361
+  membership_note: >-
+    1,361 is the number of input genes found in the gene set collection (the
+    GeneRatio denominator). The input was the part of Supplementary Table 7
+    with log2 fold change above 1 (2,389 names), which is also the source of
+    this entry's 2,127 members.
+  correction: Benjamini-Hochberg false discovery rate
+  correction_status: corrected
+  significance_threshold: 0.05
+  flaws:
+    - type: input_differs_from_published_list
+      note: >-
+        Supplementary Table 7 presents 2,529 genes up in CD32+; no gene with
+        log2 fold change of 1 or less appears among the 1,122 genes of
+        Supplementary Table 17, and the methods give no fold-change cutoff.
+    - type: background_not_reported
+      note: >-
+        BgRatio denominators show a universe of 14,553 genes, smaller than
+        the collection; the paper does not say how it was chosen.
+    - type: outdated_annotations
+      note: >-
+        MSigDB 7.2 dates from 2020 and the paper was received in April 2023.
+  n_significant: 599
+  significant_unit: MSigDB C5 GO gene sets listed in Supplementary Table 17 (all at adjusted p below 0.01)
+  data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11098737.1/41556_2024_1403_MOESM3_ESM.xlsx
+  summary: >-
+    Figure 6a shows only the BMP-related terms. In the full table response
+    to BMP is 101st of 599 terms and the two regulation terms are 421st and
+    436th; extracellular matrix terms lead it, and blood microparticle and
+    lipoprotein particle terms rank above the BMP term. The BMP result is
+    corrected and survives on current annotations (response to BMP passes
+    Benjamini-Hochberg at 0.05 on this membership), and the authors tested
+    it directly. What the analysis cannot show is that BMP stands out among
+    the many pathways the list returns.
+  snippet: revealed that CD32+ cells are positively associated with BMP signalling GO terms
+  reported_terms:
+  - reported_label: GO_RESPONSE_TO_BMP
+    term:
+      id: GO:0071772
+      label: response to BMP
+    p_value: 7.99e-08
+    p_adjust: 6.7e-06
+    significant: true
+    authors_stance: highlighted
+  - reported_label: GO_REGULATION_OF_BMP_SIGNALING_PATHWAY
+    term:
+      id: GO:0030510
+      label: regulation of BMP signaling pathway
+    p_value: 0.000174
+    p_adjust: 0.0035
+    significant: true
+    authors_stance: highlighted
+  - reported_label: GO_NEGATIVE_REGULATION_OF_BMP_SIGNALING_PATHWAY
+    term:
+      id: GO:0030514
+      label: negative regulation of BMP signaling pathway
+    p_value: 0.000199
+    p_adjust: 0.0038
+    significant: true
+    authors_stance: highlighted
+  - reported_label: GO_EXTRACELLULAR_MATRIX
+    term:
+      id: GO:0031012
+      label: extracellular matrix
+    p_value: 1.84e-40
+    p_adjust: 1.56e-36
+    significant: true
+    authors_stance: reported
+  - reported_label: GO_BLOOD_MICROPARTICLE
+    term:
+      id: GO:0072562
+      label: blood microparticle
+    p_value: 1.89e-10
+    p_adjust: 4.1e-08
+    significant: true
+    authors_stance: reported
+  - reported_label: GO_HIGH_DENSITY_LIPOPROTEIN_PARTICLE
+    term:
+      id: GO:0034364
+      label: high-density lipoprotein particle
+    p_value: 2.64e-08
+    p_adjust: 2.83e-06
+    significant: true
+    authors_stance: reported

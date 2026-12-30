@@ -1,0 +1,371 @@
+gene_set_id: LIT:KHATRI_2023_U12_INTRON_GENES
+gene_set_name: KHATRI_2023_U12_INTRON_GENES
+collection: LIT:GENOMIC_FEATURE
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: NA
+n_genes: 617
+description: >-
+  Human genes that contain a minor (U12-type) intron and have at least one GO
+  annotation, from Khatri et al. (Proc Natl Acad Sci U S A 2023,
+  PMID:36802443, https://pmc.ncbi.nlm.nih.gov/articles/PMC9992838/). The set
+  is defined by gene structure, not by an experiment: these are the genes
+  whose splicing depends on the minor spliceosome, and so the genes expected
+  to be mis-spliced when its U4atac snRNA (gene RNU4ATAC) is mutated. This is
+  a set where a Gene Ontology result supplied the hypothesis. Five patients
+  with RNU4ATAC mutations had features of Joubert syndrome, a ciliopathy; the
+  authors ran GO enrichment on U12 genes against all other genes, found
+  non-motile cilium assembly and the ciliary basal body among the enriched
+  terms, proposed that minor-intron retention impairs cilium formation, and
+  then showed ciliary defects in patient fibroblasts and in a zebrafish
+  u4atac knockdown that wild-type but not mutant human U4atac rescued.
+  MEMBERSHIP: the paper identifies 748 U12 genes with the U12DB pipeline on
+  GRCh38 and GENCODE 38 but does not publish that list. What it publishes is
+  Dataset S1 (PMC supplement pnas.2102569120.sd01.xlsx,
+  https://pmc-oa-opendata.s3.amazonaws.com/PMC9992838.1/pnas.2102569120.sd01.xlsx),
+  the full topGO output, which lists for each of the 243 enriched biological
+  process terms and 96 enriched cellular component terms the U12 genes
+  annotated to it, with Ensembl gene ids. The membership here is the union of
+  those gene columns over sheets TopGO_BP_U12vsU2 and TopGO_CC_U12vsU2: 620
+  Ensembl ids, against the 618 annotated U12 genes the paper says it tested.
+  Ids were mapped to HGNC symbols with the HGNC complete set (2026-10-06):
+  617 symbols, after two ids for TBCE were merged and two ids with no current
+  HGNC gene were dropped (ENSG00000280071, printed as GATD3B, and
+  ENSG00000285816). Ten symbols were updated, among them TMEM30A to CDC50A,
+  GPR89A to GPHRA and C11orf80 to TOP6BL;
+  scripts/capture_go_hypothesis_sets.py rebuilds the list. The 130 U12 genes
+  with no GO
+  annotation appear nowhere in the paper's data and are not members, so the
+  set is the tested list, not the complete list of minor-intron genes.
+  INTERPRETATION: with the 2026 annotations and a corrected test the paper's
+  cilium result still holds on this list (cilium assembly, 33 members against
+  about 11 expected). The strongest terms are of another kind. Voltage-gated
+  sodium and calcium channel subunits, zinc-finger DHHC palmitoyltransferases,
+  phospholipases C and MAP kinases are families of paralogs, each of which
+  most likely inherited its minor intron from one ancestral gene, so a
+  family supplies many carriers from what may be a single evolutionary
+  event. Those terms describe the set correctly but are not independent
+  observations, and the paper's fifth-ranked term (gonadal
+  mesoderm development) came from six copies of the tandemly repeated TSPY
+  gene; no human gene carries that term today.
+contexts:
+- term:
+    id: MONDO:0008871
+    label: microcephalic osteodysplastic primordial dwarfism type I
+  context_type: disease
+  role_note: >-
+    Taybi-Linder syndrome, the best-known disorder of biallelic RNU4ATAC
+    mutation. The set lists the genes whose minor introns are retained when
+    U4atac is defective; it was not derived from patient data.
+- term:
+    id: MONDO:0018772
+    label: Joubert syndrome
+  context_type: disease
+  role_note: >-
+    The ciliopathy whose features the paper's five RNU4ATAC patients showed,
+    and the reason the authors looked for cilium genes among U12 genes.
+associations:
+- term:
+    id: GO:0060271
+    label: cilium assembly
+  aspect: biological_process
+  category: core_process
+  confidence: high
+  specificity: lineage_shared
+  seed_source: enrichment_recovered
+  recovery_status: annotation_supported
+  insight: mechanistic
+  curator_note: >-
+    The paper's hypothesis. 33 members carry the term, against about 11
+    expected: intraflagellar transport genes (IFT74, IFT80, IFT88, IFT122),
+    transition-zone genes (TCTN1, TCTN3, TMEM107, TMEM231), centriolar genes
+    (C2CD3, CEP41, CEP164, CEP126) and others such as ARMC9, ATXN10 and
+    RABL2B. Nothing about having a minor intron entails a role in cilia, and
+    the authors tested the prediction in patient cells and zebrafish, so the
+    term is tagged mechanistic. In the paper's own table the term has p
+    0.005 with 38 genes; the result is stronger with current annotations.
+  evidence:
+  - reference: PMID:36802443
+    reference_title: Deficiency of the minor spliceosome component U4atac snRNA secondarily results in ciliary defects in human and zebrafish.
+    supports: SUPPORT
+    evidence_source: COMPUTATIONAL
+    snippet: Altogether, these enrichment analyses indicate that U12-type intron missplicing is likely to impair the expression of many genes crucial for cilium formation and/or function
+    explanation: The hypothesis the authors draw from the GO result.
+  - reference: PMID:36802443
+    reference_title: Deficiency of the minor spliceosome component U4atac snRNA secondarily results in ciliary defects in human and zebrafish.
+    supports: SUPPORT
+    evidence_source: HUMAN_CLINICAL
+    snippet: The link between RNU4ATAC mutations and ciliopathy traits is supported by alterations of primary cilium function in TALS and JBTS-like patient fibroblasts
+    explanation: The experimental test of the hypothesis, from the abstract.
+- term:
+    id: GO:1905515
+    label: non-motile cilium assembly
+  aspect: biological_process
+  category: core_process
+  confidence: high
+  specificity: lineage_shared
+  seed_source: enrichment_recovered
+  recovery_status: annotation_supported
+  insight: mechanistic
+  curator_note: >-
+    The term the paper highlights, thirteenth in its table (p 6.8e-6, 10
+    genes). Eight members carry it today (C2CD3, CEP126, DISC1, IFT122,
+    IFT88, TBC1D32, TMEM107, TMEM80), against about one expected. It is the
+    primary cilium, the kind affected in Joubert syndrome.
+  evidence:
+  - reference: PMID:36802443
+    reference_title: Deficiency of the minor spliceosome component U4atac snRNA secondarily results in ciliary defects in human and zebrafish.
+    supports: SUPPORT
+    evidence_source: COMPUTATIONAL
+    snippet: was the thirteenth most significant term
+    explanation: The authors single the term out of 243 enriched processes.
+- term:
+    id: GO:0036064
+    label: ciliary basal body
+  aspect: cellular_component
+  category: core_component
+  confidence: high
+  specificity: lineage_shared
+  seed_source: enrichment_recovered
+  recovery_status: annotation_supported
+  insight: mechanistic
+  curator_note: >-
+    Reported by the authors as unexpected (p 1.4e-5, 15 genes). 23 members
+    carry it today, against about 7 expected, including IFT74, IFT80, IFT88,
+    IFT122, C2CD3, CEP41, ARMC9, KATNIP, KIFAP3 and RABL2B.
+  evidence:
+  - reference: PMID:36802443
+    reference_title: Deficiency of the minor spliceosome component U4atac snRNA secondarily results in ciliary defects in human and zebrafish.
+    supports: SUPPORT
+    evidence_source: COMPUTATIONAL
+    snippet: GO term enrichment analysis of cellular components revealed an unexpected amount of U12 gene-encoding proteins that localize at the basal body
+    explanation: The cellular component result.
+- term:
+    id: GO:0035869
+    label: ciliary transition zone
+  aspect: cellular_component
+  category: core_component
+  confidence: medium
+  specificity: lineage_shared
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: mechanistic
+  curator_note: >-
+    Not in the paper's table of enriched components, added because it is
+    where the Joubert link sits. Twelve members carry it, against about 3
+    expected (CIBAR1, CIBAR2, CPLANE2, IFT122, KIFAP3, MYO7A, PDE6D, TCTN1,
+    TCTN3, TMEM107, TMEM231, TMEM80). TCTN1, TCTN3, TMEM107 and TMEM231 are
+    Joubert syndrome genes that the paper names among its minor-intron
+    genes, and it shows retention of the minor intron of TMEM107 and TCTN1 in patient
+    fibroblasts.
+  evidence:
+  - reference: PMID:36802443
+    reference_title: Deficiency of the minor spliceosome component U4atac snRNA secondarily results in ciliary defects in human and zebrafish.
+    supports: SUPPORT
+    evidence_source: HUMAN_CLINICAL
+    snippet: Strikingly, nearly a third of them are associated with JBTS (ARMC9, CEP41, KATNIP, PDE6D, TCTN1, TCTN3, TMEM107, and TMEM231)
+    explanation: The Joubert syndrome genes among the ciliopathy-related U12 genes.
+- term:
+    id: GO:0086010
+    label: membrane depolarization during action potential
+  aspect: biological_process
+  category: supporting_process
+  confidence: high
+  specificity: lineage_shared
+  seed_source: enrichment_recovered
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: >-
+    The paper's top term (p 5.2e-15, 16 genes). Eleven members carry it
+    today (CACNA1C, CACNA1D, CACNA1G, CACNA2D1, SCN1A, SCN3A, SCN5A, SCN8A,
+    SCN9A, SCN10A, SCN11A), against about one expected. It is true of the
+    set: all ten sodium channel alpha subunit genes and all ten calcium
+    channel alpha-1 subunit genes are members. These are paralogs, and a
+    minor intron shared across a family is most simply explained by descent
+    from one ancestral channel gene, so the term reflects one family more
+    than many independent genes. The authors report it and move on.
+  evidence:
+  - reference: PMID:36802443
+    reference_title: Deficiency of the minor spliceosome component U4atac snRNA secondarily results in ciliary defects in human and zebrafish.
+    supports: SUPPORT
+    evidence_source: COMPUTATIONAL
+    snippet: The most enriched biological process is the membrane depolarization during action potential
+    explanation: The top-ranked term of the paper's analysis.
+- term:
+    id: GO:0005891
+    label: voltage-gated calcium channel complex
+  aspect: cellular_component
+  category: supporting_process
+  confidence: high
+  specificity: lineage_shared
+  seed_source: enrichment_recovered
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: >-
+    Third cellular component term in the paper (p 6.3e-12, 16 genes). Sixteen
+    members carry it (CACNA1A, CACNA1B, CACNA1C, CACNA1D, CACNA1E, CACNA1F,
+    CACNA1G, CACNA1H, CACNA1I, CACNA1S, CACNA2D1, CACNA2D2, CACNA2D3,
+    CACNA2D4, CATSPER2, PDE4D), against fewer than two expected. Ten of them
+    are the alpha-1 subunit paralogs and four the alpha-2/delta paralogs,
+    two gene families counted gene by gene.
+- term:
+    id: GO:0018230
+    label: peptidyl-L-cysteine S-palmitoylation
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: enrichment_recovered
+  recovery_status: annotation_supported
+  curator_note: >-
+    Fourth process term in the paper (p 6.6e-9, 9 genes). Seven members carry
+    it today, half of the 14 human genes with the term: six zinc-finger DHHC
+    palmitoyltransferases (ZDHHC8, ZDHHC9, ZDHHC11, ZDHHC14, ZDHHC18,
+    ZDHHC19) and GOLGA7. One enzyme family with a shared intron; the paper
+    draws no conclusion from it.
+- term:
+    id: GO:0005829
+    label: cytosol
+  aspect: cellular_component
+  category: nonspecific
+  confidence: high
+  specificity: ubiquitous
+  seed_source: enrichment_recovered
+  recovery_status: annotation_supported
+  artifact_cause: overly_general_term
+  curator_note: >-
+    The paper's top cellular component term (p 1.3e-15, 254 genes). 255
+    members carry it today, about 1.5 times the number expected. More than a
+    quarter of human protein-coding genes have this term, so it says nothing
+    about what minor-intron genes do.
+published_analyses:
+- reference: PMID:36802443
+  reference_title: Deficiency of the minor spliceosome component U4atac snRNA secondarily results in ciliary defects in human and zebrafish.
+  analysis_role: original
+  tool: topGO 2.38.1
+  method: >-
+    Fisher's exact test with the weight01 algorithm, biological process and
+    cellular component, U12 genes against U2 genes; genes with no GO
+    annotation were discarded.
+  annotation_source: org.Hs.eg.db 3.10.0
+  annotation_date: "2019"
+  membership_size: 618
+  membership_note: >-
+    The 618 U12 genes with a GO annotation, out of 748 U12 genes. This entry
+    is rebuilt from the gene columns of the same analysis (Dataset S1) and
+    has 617 symbols.
+  correction: None; terms are called enriched at a topGO weight01 p-value of 0.05 or less.
+  correction_status: uncorrected
+  significance_threshold: 0.05
+  flaws:
+    - type: locus_or_cluster_not_collapsed
+      note: >-
+        Dataset S1, fifth process term: gonadal mesoderm development rests on
+        TSPY1, TSPY2, TSPY3, TSPY4, TSPY8 and TSPY10, copies of one tandemly
+        repeated Y-linked gene. The top terms rest on sodium and calcium
+        channel paralogs.
+    - type: terms_driven_by_few_genes
+      note: >-
+        Protein localization to ciliary transition zone, cited in the text,
+        has two genes (TMEM107, TCTN1) in Dataset S1.
+  n_significant: 339
+  significant_unit: GO terms (243 biological process, 96 cellular component)
+  data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC9992838.1/pnas.2102569120.sd01.xlsx
+  summary: >-
+    The background is sound (every annotated gene without a minor intron).
+    Significance is called on uncorrected p-values, and the cilium terms the
+    argument uses range from p 6.8e-6 to 0.028. Rerun on this membership
+    with the 2026 annotations and Benjamini-Hochberg correction, cilium
+    assembly, non-motile cilium assembly, ciliary basal body and ciliary
+    transition zone all pass at 0.05, so the conclusion holds. The reverse
+    comparison (U2 against U12 genes, third sheet) showed no cilium term.
+  snippet: performed a GO term enrichment analysis of the U12 genes vs. the U2 genes, using the entire set of genes with GO annotations
+  reported_terms:
+  - reported_id: GO:0086010
+    reported_label: membrane depolarization during action potential
+    term:
+      id: GO:0086010
+      label: membrane depolarization during action potential
+    p_value: 5.2e-15
+    significant: true
+    authors_stance: reported
+  - reported_id: GO:0007506
+    reported_label: gonadal mesoderm development
+    term:
+      id: GO:0007506
+      label: gonadal mesoderm development
+    p_value: 1.9e-08
+    significant: true
+    authors_stance: reported
+    note: Six TSPY copies; not mentioned in the text.
+  - reported_id: GO:1905515
+    reported_label: non-motile cilium assembly
+    term:
+      id: GO:1905515
+      label: non-motile cilium assembly
+    p_value: 6.8e-06
+    significant: true
+    authors_stance: highlighted
+  - reported_id: GO:0035735
+    reported_label: intraciliary transport involved in cilium assembly
+    term:
+      id: GO:0035735
+      label: intraciliary transport involved in cilium assembly
+    p_value: 0.00116
+    significant: true
+    authors_stance: highlighted
+  - reported_id: GO:0060271
+    reported_label: cilium assembly
+    term:
+      id: GO:0060271
+      label: cilium assembly
+    p_value: 0.00507
+    significant: true
+    authors_stance: reported
+  - reported_id: GO:0097711
+    reported_label: ciliary basal body-plasma membrane docking
+    p_value: 0.01625
+    significant: true
+    authors_stance: highlighted
+    note: The term is obsolete in current GO, so no mapping is given.
+  - reported_id: GO:1904491
+    reported_label: protein localization to ciliary transition zone
+    term:
+      id: GO:1904491
+      label: protein localization to ciliary transition zone
+    p_value: 0.02824
+    significant: true
+    authors_stance: highlighted
+  - reported_id: GO:0036064
+    reported_label: ciliary basal body
+    term:
+      id: GO:0036064
+      label: ciliary basal body
+    p_value: 1.4e-05
+    significant: true
+    authors_stance: highlighted
+  - reported_id: GO:0097546
+    reported_label: ciliary base
+    term:
+      id: GO:0097546
+      label: ciliary base
+    p_value: 0.00431
+    significant: true
+    authors_stance: highlighted
+  - reported_id: GO:0097542
+    reported_label: ciliary tip
+    term:
+      id: GO:0097542
+      label: ciliary tip
+    p_value: 0.00999
+    significant: true
+    authors_stance: highlighted
+  - reported_id: GO:0005829
+    reported_label: cytosol
+    term:
+      id: GO:0005829
+      label: cytosol
+    p_value: 1.3e-15
+    significant: true
+    authors_stance: reported

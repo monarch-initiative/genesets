@@ -1,0 +1,301 @@
+gene_set_id: LIT:SAHA_2022_TRIM5_APEX2_PROXIMITY_INTERACTOME
+gene_set_name: SAHA_2022_TRIM5_APEX2_PROXIMITY_INTERACTOME
+collection: LIT:PROXIMITY_INTERACTOME
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: NA
+n_genes: 345
+description: >-
+  Literature-defined proximity-labeling interactome: human proteins
+  biotinylated by rhesus TRIM5alpha fused to APEX2 more than by APEX2 alone,
+  in HEK293T cells three hours after infection with VSV-G pseudotyped HIV-1
+  (Saha et al., Cell Rep 2022, PMID:35545034,
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC9136943/). This is a set where a
+  Gene Ontology result set the direction of the study: the authors report
+  that GO analysis showed an unexpected excess of mitochondrial proteins,
+  went on to show TRIM5 on the cytoplasmic face of the outer mitochondrial
+  membrane, and then showed that TRIM5 is needed for mitophagy.
+  MEMBERSHIP: Table S1 (PMC supplement NIHMS1806837-supplement-2.xlsx,
+  https://pmc-oa-opendata.s3.amazonaws.com/PMC9136943.1/NIHMS1806837-supplement-2.xlsx),
+  which lists the proteins enriched at least 1.6-fold in the TRIM5 samples at
+  p below 0.05, three replicates per cell line. The table has 357 rows: the
+  bait and the 356 proteins the text counts. UniProt accessions were mapped to
+  HGNC symbols with the HGNC complete set (2026-10-06). The bait row (macaque
+  TRIM5, Q0PF16) was dropped, as were seven rows whose accessions HGNC assigns
+  to more than one gene (histone H4, two histone H2A groups, histone H2B,
+  ubiquitin, TUBB2A/TUBB2B and ARF1/ARF3) and three rows that could not be
+  tied to one gene (A0A096LPI6 and A0A0C4DFL7, which UniProt no longer serves,
+  and Q32Q12, the NME1-NME2 readthrough). Three unreviewed accessions that
+  HGNC does not list were resolved through the EBI Proteins API (S4R329 to
+  EMC4, A0A2R8Y738 to RPL15, and B8ZZC5 to GLS, which another row already
+  supplies), leaving 345 members; scripts/capture_go_hypothesis_sets.py
+  rebuilds the list. Human TRIM5 is not a member: the bait is the rhesus
+  protein, and no human TRIM5 row is in the table.
+  Tables S2 (mock-infected, 170 proteins) and S3 (pooled) give the same
+  picture and are not used here.
+  INTERPRETATION: 148 of the 345 members are annotated to the mitochondrion,
+  where about 32 would be expected, so a tool should recover the paper's
+  finding easily. What needs care is which part of the mitochondrion. The
+  paper's protease-protection experiment puts TRIM5 on the outer membrane,
+  facing the cytoplasm, yet 92 members are matrix proteins and only 17 are
+  outer-membrane proteins. The APEX2 label does not cross membranes, so the
+  matrix proteins are unlikely to be neighbours of a bait on the outside of
+  the organelle; the paper does not explain them. The mitophagy conclusion
+  itself rests on follow-up experiments with a handful of members (NIPSNAP1,
+  NIPSNAP2, PHB2, SAMM50), not on an enriched mitophagy term. Ribosomal
+  proteins, a usual background of proximity labeling, are also members, and
+  they carry an unrelated annotation (negative regulation of myoblast fusion)
+  that a tool will report strongly.
+contexts:
+- term:
+    id: PR:000016660
+    label: tripartite motif-containing protein 5
+  context_type: genetic_perturbation
+  role_note: >-
+    Bait. Rhesus macaque TRIM5alpha with APEX2-V5 at its C terminus, stably
+    expressed; the members are the human proteins it labeled beyond the
+    APEX2-V5 control line.
+- term:
+    id: CLO:0037372
+    label: HEK293T cell
+  context_type: cell_line
+  role_note: Both the bait line and the APEX2-alone control line.
+- term:
+    id: MONDO:0005109
+    label: HIV infectious disease
+  context_type: infection
+  role_note: >-
+    Cells were lysed three hours after synchronized infection with VSV-G
+    pseudotyped HIV-1 (NL4-3). The authors found no robust effect of
+    infection on the interactome.
+associations:
+- term:
+    id: GO:0005739
+    label: mitochondrion
+  aspect: cellular_component
+  category: core_component
+  confidence: high
+  specificity: broadly_expressed
+  seed_source: enrichment_recovered
+  recovery_status: annotation_supported
+  insight: mechanistic
+  curator_note: >-
+    The paper's GO finding. 148 members carry the term, against about 32
+    expected for a list of this size, among them NIPSNAP1, NIPSNAP2, PHB2,
+    SAMM50, LRPPRC, VDAC1, OPA1, IMMT and DNM1L. Nothing in the design
+    entails it: the bait was known as a cytoplasmic antiviral factor, and the
+    authors call the result unexpected. They confirmed it by imaging,
+    fractionation and co-immunoprecipitation, so the term is core and is the
+    reason the set is tagged mechanistic.
+  evidence:
+  - reference: PMID:35545034
+    reference_title: Interactomic analysis reveals a homeostatic role for the HIV restriction factor TRIM5α in mitophagy.
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    snippet: Gene Ontology analysis of our mass spectroscopy data revealed an unexpected enrichment of mitochondrial proteins within the TRIM5 interactome
+    explanation: The GO result that turned the study toward mitochondria.
+  - reference: PMID:35545034
+    reference_title: Interactomic analysis reveals a homeostatic role for the HIV restriction factor TRIM5α in mitophagy.
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    snippet: Coimmunoprecipitation experiments confirmed that TRIM5 was in protein complexes with mitochondrial proteins NIPSNAP1, NIPSNAP2, prohibitin 2, and LRPPRC
+    explanation: Independent confirmation of four mitochondrial members in HeLa cells.
+- term:
+    id: GO:0005741
+    label: mitochondrial outer membrane
+  aspect: cellular_component
+  category: core_component
+  confidence: high
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: mechanistic
+  curator_note: >-
+    Where the paper's own experiment places the bait. 17 members carry the term
+    (AGK, COASY, CYB5R3, DNM1L, GDAP1, HAX1, HSPA9, IMMT, NIPSNAP2, NME3,
+    OPA1, PHB2, PTRH2, RHOT2, SAMM50, TUFM, VDAC1), against about 4 expected.
+    The signal is much weaker than for the matrix, although this is the
+    compartment an outside-facing bait can reach.
+  evidence:
+  - reference: PMID:35545034
+    reference_title: Interactomic analysis reveals a homeostatic role for the HIV restriction factor TRIM5α in mitophagy.
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    snippet: indicating that TRIM5 primarily associated with the cytoplasmic face of the outer mitochondrial membrane
+    explanation: Protease protection of purified mitochondria removed TRIM5 with TOM20 and left TIM23.
+- term:
+    id: GO:0000423
+    label: mitophagy
+  aspect: biological_process
+  category: core_process
+  confidence: high
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_gap
+  insight: mechanistic
+  curator_note: >-
+    The function the paper establishes: cells without the bait protein fail
+    to clear damaged mitochondria. Four members carry the term (NIPSNAP1,
+    NIPSNAP2, PHB2, TIMM23), against about one expected, too few for an
+    enrichment test to report. SAMM50, a member the paper names as a
+    mitophagy protein, has no mitophagy annotation. The bait itself is not a
+    member, and the upstream autophagy regulators the paper shows it
+    recruits to damaged mitochondria are not in the list.
+  evidence:
+  - reference: PMID:35545034
+    reference_title: Interactomic analysis reveals a homeostatic role for the HIV restriction factor TRIM5α in mitophagy.
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    snippet: We find that TRIM5 is required for Parkin-dependent and -independent mitophagy pathways
+    explanation: The abstract's statement of the mitophagy result.
+- term:
+    id: GO:0044233
+    label: mitochondria-associated endoplasmic reticulum membrane contact site
+  aspect: cellular_component
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_gap
+  insight: confirmatory
+  curator_note: >-
+    The paper compares its list with a published map of proteins at contacts
+    between the endoplasmic reticulum and mitochondria (its fourth
+    supplementary table) and shows the bait moving to calnexin-positive
+    domains after mitochondrial damage. Only two members carry this GO term (ATAD3A and CANX), so the
+    overlap the authors describe is not visible through GO annotation.
+  evidence:
+  - reference: PMID:35545034
+    reference_title: Interactomic analysis reveals a homeostatic role for the HIV restriction factor TRIM5α in mitophagy.
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    snippet: identified calnexin among several ER-localized or ER-mitochondria contact site-localized proteins
+    explanation: The authors' reading of the contact-site proteins in the interactome.
+- term:
+    id: GO:0043123
+    label: positive regulation of canonical NF-kappaB signal transduction
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: membership_gap
+  insight: confirmatory
+  curator_note: >-
+    The biology TRIM5 was known for: it activates TAK1-dependent innate
+    immune signaling. The paper found two known partners, TAB1 and UBE2N,
+    and reports immune-related Reactome pathways for the infected samples.
+    The membership does not carry the pathway: five members have this term
+    (NAMPT, PARP1, RNF31, TBK1, UBE2N), about the number expected by chance,
+    TAB1 is not annotated to it, and MAP3K7, TAB2 and TAB3 are not in the
+    list.
+  evidence:
+  - reference: PMID:35545034
+    reference_title: Interactomic analysis reveals a homeostatic role for the HIV restriction factor TRIM5α in mitophagy.
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    snippet: we identified two previously known TRIM5 interactors that are involved in TRIM5-dependent antiviral signaling
+    explanation: The two known signaling partners recovered by the screen.
+- term:
+    id: GO:0005759
+    label: mitochondrial matrix
+  aspect: cellular_component
+  category: marker_driven_plausible
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: enrichment_recovered
+  recovery_status: annotation_supported
+  curator_note: >-
+    The strongest specific term for this list: 92 members carry it, against
+    about 10 expected (mitochondrial ribosome proteins such as MRPL13 and
+    MRPS7, tRNA synthetases such as DARS2 and IARS2, and enzymes such as
+    PDHA1, OGDH, IDH2 and GLUD1). The paper's Figure 2B reports matrix
+    proteins beside outer-membrane ones. It is true of the membership, but it
+    is hard to read as biology of the bait: the paper places the bait outside
+    the organelle, and the peroxidase label does not cross the two membranes
+    between there and the matrix. Kept as plausible and low confidence, not as core.
+  evidence:
+  - reference: PMID:35545034
+    reference_title: Interactomic analysis reveals a homeostatic role for the HIV restriction factor TRIM5α in mitophagy.
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    snippet: TRIM5 was proximal to proteins designated as localizing to the outer mitochondrial membrane, the intermembrane space, the inner mitochondrial membrane, and the mitochondrial matrix
+    explanation: The authors report all four compartments without discussing how an outside bait labels the matrix.
+- term:
+    id: GO:0022625
+    label: cytosolic large ribosomal subunit
+  aspect: cellular_component
+  category: nonspecific
+  confidence: medium
+  specificity: ubiquitous
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  artifact_cause: housekeeping_contamination
+  curator_note: >-
+    22 members are large-subunit ribosomal proteins (RPL4, RPL6, RPL7, RPL8,
+    RPL9, RPL11, RPLP0, RPLP2 and others), against about one expected.
+    Ribosomal proteins are among the most abundant proteins in a cell and a
+    common background of streptavidin pulldowns. The paper makes no claim
+    about them.
+- term:
+    id: GO:1901740
+    label: negative regulation of myoblast fusion
+  aspect: biological_process
+  category: false_association
+  confidence: high
+  specificity: ubiquitous
+  seed_source: curator_added
+  recovery_status: false_association
+  artifact_cause: over_annotation
+  curator_note: >-
+    Twenty of the 47 human genes with this term are members, and all twenty
+    are large-subunit ribosomal proteins (RPL4, RPL6, RPL7, RPL8, RPL9,
+    RPL11 and others) annotated by one non-traceable author statement. The
+    cells are kidney-derived HEK293T, with no myoblasts and no fusion. Any
+    list that contains ribosomal proteins returns this term; recorded so
+    that a tool reporting it is penalised.
+published_analyses:
+- reference: PMID:35545034
+  reference_title: Interactomic analysis reveals a homeostatic role for the HIV restriction factor TRIM5α in mitophagy.
+  analysis_role: original
+  method: >-
+    Described only as Gene Ontology analysis of the mass spectrometry data.
+    Figure 2A shows the cellular localization of TRIM5-proximal proteins and
+    Figure 2B the sub-organellar localization of the mitochondrial ones. No
+    test, tool, annotation release, background or correction is given.
+  membership_size: 356
+  membership_note: >-
+    The 356 proteins the text counts, taken here to be Table S1; the paper
+    does not say which of Tables S1 to S3 the GO analysis used. This entry
+    has 345 of them after mapping to HGNC symbols.
+  correction_status: not_stated
+  flaws:
+    - type: tool_or_settings_not_reported
+      note: Neither the methods nor the legend of Figure 2 names a tool or a test.
+    - type: background_not_reported
+  data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC9136943.1/NIHMS1806837-supplement-2.xlsx
+  summary: >-
+    The authors report an unexpected excess of mitochondrial proteins and
+    follow it up experimentally. No statistics are given, so the claim cannot
+    be checked against the paper, but it holds strongly on the published
+    list with current annotations. A separate gene set enrichment analysis
+    of immune-related Reactome pathways (Figure 1D) is not a GO analysis and
+    is not recorded here.
+  snippet: The first indication that TRIM5 could be linked to mitochondria came from our finding that mitochondrial proteins were unexpectedly over-represented in the TRIM5 interactome
+  reported_terms:
+  - reported_label: mitochondrial proteins
+    term:
+      id: GO:0005739
+      label: mitochondrion
+    authors_stance: highlighted
+  - reported_label: outer mitochondrial membrane
+    term:
+      id: GO:0005741
+      label: mitochondrial outer membrane
+    authors_stance: reported
+  - reported_label: mitochondrial matrix
+    term:
+      id: GO:0005759
+      label: mitochondrial matrix
+    authors_stance: reported
