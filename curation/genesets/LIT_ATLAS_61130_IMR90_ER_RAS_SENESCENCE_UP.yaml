@@ -1,0 +1,184 @@
+gene_set_id: LIT:ATLAS_61130_IMR90_ER_RAS_SENESCENCE_UP
+gene_set_name: ATLAS_61130_IMR90_ER_RAS_SENESCENCE_UP
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 1666
+description: 'Transcripts with higher abundance after seven days of 4-hydroxytamoxifen exposure in human IMR90 lung
+  fibroblasts carrying inducible ER:RAS, relative to untreated cells of the same line. Both groups carry the empty
+  vector. The RNA-seq deposit specifies 100 nM inducer. Test g3 and reference g4 each have three replicate libraries
+  from the same cell line. The separate ZFP36L1 expression and mTOR inhibitor experiments do not contribute membership.
+  Gopuraja Dharmalingam deposited the study. EMBL-EBI Expression Atlas reanalyzed the RNA-seq data (E-GEOD-61130,
+  g4_g3, DESeq2 version: 1.10.1, CC BY 4.0). Curator-defined membership uses the released gene-level adjusted P <
+  0.05 and log2 fold change ≥ +1. Ensembl identifiers map to unique approved HGNC symbols. For an unmapped identifier,
+  the gene-name field must exactly match an approved symbol. Ambiguous or opposite-sign symbols are excluded and each
+  symbol counts once. Source table: https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-61130/E-GEOD-61130-analytics.tsv#g4_g3
+  Investigator record: https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-61130/E-GEOD-61130.idf.txt.
+  Atlas methods: https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-61130/E-GEOD-61130-analysis-methods.tsv'
+series: SERIES:ATLAS_61130_IMR90_ER_RAS_SENESCENCE
+series_role: Higher after ER:RAS induction, including senescence-associated cytokines, matrix proteases and cyclin-dependent
+  kinase inhibitors.
+contexts:
+- context_type: cell_type
+  term:
+    id: CL:0002553
+    label: fibroblast of lung
+  role_note: IMR90 human lung fibroblasts supplied both groups.
+- context_type: chemical_perturbagen
+  term:
+    id: CHEBI:44616
+    label: afimoxifene
+  role_note: The Atlas sample record maps the inducing ligand, 4-hydroxytamoxifen, to this compound. Only the test
+    group received it.
+associations:
+- term:
+    id: GO:0090402
+    label: oncogene-induced cell senescence
+  aspect: biological_process
+  category: core_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: 2 of 1666 members carry a direct human GOA annotation to this term. The annotated members are HMGA2,
+    HMGA1. Released log2 fold changes include HMGA2 (+2.0), HMGA1 (+1.3). These two chromatin-associated transcripts
+    increase after induction. The specific senescence term has narrow annotation coverage, even though the study directly
+    identifies the cell state. The experiment does not test whether either factor is necessary for arrest.
+  insight: confirmatory
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-61130/E-GEOD-61130-analytics.tsv
+    reference_title: E-GEOD-61130 signed differential expression
+    supports: NEUTRAL
+    evidence_source: COMPUTATIONAL
+    explanation: The released g4_g3 columns give the signed expression values for this association, including HMGA2
+      (+2.0), HMGA1 (+1.3). GOA supplies the term annotations.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-61130/E-GEOD-61130-configuration.xml
+    reference_title: E-GEOD-61130 Expression Atlas design XML
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    snippet: '''wild type; 4-hydroxytamoxifen; senescent cell'' vs ''wild type non-senescent cell'''
+    explanation: Atlas assigns the induced senescent group g3 as test and the non-senescent group g4 as reference.
+      The contrast ID lists the reference first.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-61130/E-GEOD-61130.idf.txt
+    reference_title: E-GEOD-61130 Expression Atlas investigator record
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    snippet: Non-senescent cells (EV - 4OHT), Senescent cells (EV + 4OHT)
+    explanation: The deposit identifies empty-vector samples in both arms. The groups expressing wild-type or mutant
+      ZFP36L1 answer different questions.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-61130/E-GEOD-61130.idf.txt
+    reference_title: E-GEOD-61130 Expression Atlas investigator record
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    snippet: To induce RAS expression, cells were treated with 4OHT [100nM]
+    explanation: The deposited RNA-seq protocol supplies the dose. The primary paper gives 125 nM as its general induction
+      protocol unless otherwise stated. The series specifies collection seven days after induction.
+  - reference: PMID:26280535
+    reference_title: mTOR regulates MAPKAPK2 translation to control the senescence-associated secretory phenotype.
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    snippet: IMR90 cells bearing an ER:RAS fusion protein (IMR90 ER:RAS) as a model of OIS
+    explanation: Herranz et al. describe the inducible fibroblast model. Specific RNA directions and membership come
+      from the signed Atlas table.
+  - reference: PMID:26280535
+    reference_title: mTOR regulates MAPKAPK2 translation to control the senescence-associated secretory phenotype.
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    snippet: activates RAS, inducing senescence and the SASP
+    explanation: The authors explicitly identify oncogene-induced senescence after ligand treatment in this model.
+      The Atlas table establishes the directions of the two annotated chromatin transcripts.
+- term:
+    id: GO:0090398
+    label: cellular senescence
+  aspect: biological_process
+  category: core_process
+  confidence: high
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: 9 of 1666 members carry this human GOA annotation (7 directly and 2 through more specific terms).
+    Examples include CDKN2B, CDKN1A, CDKN2A. Released log2 fold changes include CDKN2B (+3.4), CDKN1A (+1.4). The
+    broader senescence annotation captures three higher cyclin-dependent kinase inhibitor transcripts in addition
+    to the high-mobility group genes. This complements the loss of replication and mitosis transcripts in the lower
+    arm.
+  insight: confirmatory
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-61130/E-GEOD-61130-analytics.tsv
+    reference_title: E-GEOD-61130 signed differential expression
+    supports: NEUTRAL
+    evidence_source: COMPUTATIONAL
+    explanation: The released g4_g3 columns give the signed expression values for this association, including CDKN2B
+      (+3.4), CDKN1A (+1.4). GOA supplies the term annotations.
+- term:
+    id: GO:0005125
+    label: cytokine activity
+  aspect: molecular_function
+  category: core_process
+  confidence: high
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: 52 of 1666 members carry this human GOA annotation (39 directly and 13 through more specific terms).
+    Examples include IL1B, CSF3, CSF2, IL1A, CCL20, CXCL3. Released log2 fold changes include IL1B (+11.3), CSF3 (+10.9).
+    Interleukins, colony-stimulating factors and chemokines are among the largest transcript increases. They identify
+    an inflammatory component of the senescence-associated secretory phenotype. These RNA measurements do not quantify
+    extracellular protein.
+  insight: confirmatory
+  evidence:
+  - reference: PMID:26280535
+    reference_title: mTOR regulates MAPKAPK2 translation to control the senescence-associated secretory phenotype.
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    snippet: The expression of six robustly induced SASP components
+    explanation: The authors observed induction of the secretory phenotype in this fibroblast model. The released
+      RNA contrast supplies the individual cytokine directions and fold changes.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-61130/E-GEOD-61130-analytics.tsv
+    reference_title: E-GEOD-61130 signed differential expression
+    supports: NEUTRAL
+    evidence_source: COMPUTATIONAL
+    explanation: The released g4_g3 columns give the signed expression values for this association, including IL1B
+      (+11.3), CSF3 (+10.9). GOA supplies the term annotations.
+- term:
+    id: GO:0022617
+    label: extracellular matrix disassembly
+  aspect: biological_process
+  category: supporting_process
+  confidence: high
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: 12 of 1666 members carry a direct human GOA annotation to this term. Examples include MMP3, MMP10,
+    MMP12, MMP1. Released log2 fold changes include MMP3 (+7.2), MMP10 (+5.6). Several matrix metalloproteinases rise
+    along with the cytokines. These protease transcripts support a matrix-remodeling component of the secretory phenotype.
+    They do not measure cleavage of a particular substrate.
+  insight: confirmatory
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-61130/E-GEOD-61130-analytics.tsv
+    reference_title: E-GEOD-61130 signed differential expression
+    supports: NEUTRAL
+    evidence_source: COMPUTATIONAL
+    explanation: The released g4_g3 columns give the signed expression values for this association, including MMP3
+      (+7.2), MMP10 (+5.6). GOA supplies the term annotations.
+- term:
+    id: GO:0007265
+    label: Ras protein signal transduction
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: 10 of 1666 members carry a direct human GOA annotation to this term. Examples include RASGRP3, RALA,
+    HRAS, RALB. Released log2 fold changes include RASGRP3 (+2.4), RALA (+2.1). A Ras exchange factor and downstream
+    small GTPases rise in the induced cells. The ligand activates the engineered fusion protein. The change in total
+    HRAS RNA cannot distinguish the fusion transcript from endogenous RNA or measure GTP loading.
+  insight: confirmatory
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-61130/E-GEOD-61130-analytics.tsv
+    reference_title: E-GEOD-61130 signed differential expression
+    supports: NEUTRAL
+    evidence_source: COMPUTATIONAL
+    explanation: The released g4_g3 columns give the signed expression values for this association, including RASGRP3
+      (+2.4), RALA (+2.1). GOA supplies the term annotations.
