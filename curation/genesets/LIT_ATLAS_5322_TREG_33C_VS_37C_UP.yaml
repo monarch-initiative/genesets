@@ -1,0 +1,190 @@
+gene_set_id: LIT:ATLAS_5322_TREG_33C_VS_37C_UP
+gene_set_name: ATLAS_5322_TREG_33C_VS_37C_UP
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+series: SERIES:ATLAS_5322_TREG_33C_VS_37C
+series_role: higher at 33 °C than at 37 °C, including CXCR1, adhesion-related genes and two lipases
+n_genes: 23
+description: In human peripheral blood regulatory T cells, 23 genes had higher RNA abundance after expansion
+  at 33 °C (test g2) versus 37 °C (reference g3). Each of the same three blood donors (22, 33 and 55) contributed
+  regulatory T cells at both temperatures. The sequenced cultures were harvested at day 14. The separate effector
+  T cell arm is excluded. Membership comes from E-MTAB-5322-analytics.tsv, contrast g3_g2. Natalia Filipowicz
+  and Arkadiusz Piotrowski deposited the study. EMBL-EBI Expression Atlas reanalyzed the RNA-seq data (CC
+  BY 4.0). Atlas used DESeq2 1.10.1 at the gene level. Rows with adjusted P < 0.05 and log2 fold change ≥
+  +1 were mapped to unique approved HGNC symbols using Ensembl gene IDs and an exact approved symbol in the
+  gene-name field for unmapped IDs. Unresolved or ambiguous rows were discarded. Each symbol is counted once,
+  and symbols passing both signs were excluded.
+contexts:
+- term:
+    id: CL:0000815
+    label: regulatory T cell
+  context_type: cell_type
+  role_note: Both temperature groups contain human peripheral blood regulatory T cells from the same three
+    individuals.
+associations:
+- term:
+    id: GO:0009409
+    label: response to cold
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: membership_gap
+  insight: confirmatory
+  curator_note: Temperature defines this experiment, but none of the 23 higher members carries response to
+    cold or a descendant in pinned human GOA. CIRBP, an annotated cold-response gene, is absent from both
+    arms (log2 fold change −0.1, adjusted P 0.986). RBM3 is also absent (+0.7, adjusted P 0.304). The thresholded
+    membership therefore provides little evidence for a canonical cold-response program.
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-5322/E-MTAB-5322-analytics.tsv
+    reference_title: E-MTAB-5322 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: Membership was calculated from the signed g3_g2 table at the stated cutoffs. The measured
+      CIRBP and RBM3 rows fall outside the membership cutoffs.
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: Carrier membership for GO:0009409 uses human GOA propagated through the 2026-07-26 GO hierarchy.
+      None of the 23 higher genes carries this annotation. CIRBP carries the annotation in the background.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-5322/E-MTAB-5322-configuration.xml
+    reference_title: E-MTAB-5322 assay groups
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: For contrast g3_g2, the numerator is g2 (test, 3 assay identifiers) and the denominator is
+      g3 (reference, 3). The Atlas comparison is 'regulatory T cell; mild hypothermia (33 degree celsius)'
+      vs 'regulatory T cell; standard (37 degree celsius)'. The study design and sample metadata document
+      the comparison (https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-5322/E-MTAB-5322.idf.txt).
+  - reference: PMID:28931834
+    reference_title: Mild hypothermia provides Treg stability.
+    evidence_source: IN_VITRO
+    supports: NEUTRAL
+    snippet: RNA-seq was performed for 14-day cultures of Tregs37 and Tregs33.
+    explanation: Marek-Trzonkowska et al. identify the day of RNA collection. The signed Atlas table gives
+      the gene-level temperature contrast.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-5322/E-MTAB-5322.condensed-sdrf.tsv
+    reference_title: E-MTAB-5322 sample attributes
+    evidence_source: IN_VITRO
+    supports: NEUTRAL
+    explanation: Individuals 22, 33 and 55 supplied the three regulatory T cell samples at 33 °C (ERR1750864–ERR1750866)
+      and the three corresponding samples at 37 °C (ERR1750870–ERR1750872), respectively.
+- term:
+    id: GO:0004918
+    label: interleukin-8 receptor activity
+  aspect: molecular_function
+  category: marker_driven_plausible
+  confidence: low
+  specificity: lineage_shared
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: CXCR1 is the sole annotated member for interleukin-8 receptor activity. Its RNA is higher
+    at 33 °C. Receptor abundance at the cell surface, ligand binding and chemotaxis were not measured by this
+    RNA contrast. Pinned human GOA annotates 1 of 23 released members (21 mapped to human GOA) to this term
+    or a descendant (CXCR1).
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-5322/E-MTAB-5322-analytics.tsv
+    reference_title: E-MTAB-5322 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: The released g3_g2 rows include CXCR1 (ENSG00000163464, log2 fold change +1.9, adjusted P
+      6.6378e-09). These measurements establish the RNA differences for the annotated carriers.
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: Carrier membership for GO:0004918 uses human GOA propagated through the 2026-07-26 GO hierarchy.
+      The annotation supports the listed carrier assignments.
+- term:
+    id: GO:0007155
+    label: cell adhesion
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: PCDH8 has the largest positive log2 fold change in the set. Together with PARD3B and HMCN1
+    it marks a small adhesion-related component. The signed table provides no measure of contact between regulatory
+    T cells and their targets. Pinned human GOA annotates 3 of 23 released members (21 mapped to human GOA)
+    to this term or a descendant (HMCN1, PARD3B, PCDH8).
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-5322/E-MTAB-5322-analytics.tsv
+    reference_title: E-MTAB-5322 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: The released g3_g2 rows include PCDH8 (ENSG00000136099, log2 fold change +2.6, adjusted P
+      1.7287e-42), PARD3B (ENSG00000116117, log2 fold change +1.3, adjusted P 0.0062274), HMCN1 (ENSG00000143341,
+      log2 fold change +1.2, adjusted P 0.0084583). These measurements establish the RNA differences for the
+      annotated carriers.
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: Carrier membership for GO:0007155 uses human GOA propagated through the 2026-07-26 GO hierarchy.
+      The annotation supports the listed carrier assignments.
+- term:
+    id: GO:0016298
+    label: lipase activity
+  aspect: molecular_function
+  category: marker_driven_plausible
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: Two annotated lipase transcripts increase at 33 °C. Their expression suggests a difference
+    in lipid handling but gives no estimate of hydrolysis or flux through a common pathway. Pinned human GOA
+    annotates 2 of 23 released members (21 mapped to human GOA) to this term or a descendant (LIPN, MGLL).
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-5322/E-MTAB-5322-analytics.tsv
+    reference_title: E-MTAB-5322 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: The released g3_g2 rows include MGLL (ENSG00000074416, log2 fold change +1.2, adjusted P
+      0.019504), LIPN (ENSG00000204020, log2 fold change +1.2, adjusted P 0.02419). These measurements establish
+      the RNA differences for the annotated carriers.
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: Carrier membership for GO:0016298 uses human GOA propagated through the 2026-07-26 GO hierarchy.
+      The annotation supports the listed carrier assignments.
+published_analyses:
+- reference: PMID:28931834
+  reference_title: Mild hypothermia provides Treg stability.
+  analysis_role: original
+  tool: Ingenuity Pathway Analysis, Fall Release 2016
+  annotation_source: IPA Diseases and Functions
+  method: Fisher exact test for overlap and IPA activation z-score for the predicted direction.
+  membership_size: 238
+  membership_note: The authors analyzed 238 differentially expressed genes from their RNA-seq analysis of
+    the same temperature contrast, combining 43 higher and 195 lower genes. Atlas reprocessed the reads, and
+    the present arm also requires an absolute log2 fold change of at least 1.
+  correction_status: not_stated
+  correction: Table 2 gives p-scores and activation z-scores. The paper does not specify adjustment of the
+    function-level p-scores for multiple testing.
+  significance_threshold: 0.05
+  n_significant: 155
+  significant_unit: IPA functions and diseases predicted to decrease (p-score < 0.05 and activation z-score
+    ≤ −2)
+  flaws:
+  - type: background_not_reported
+    note: The IPA methods do not specify the gene universe for overlap testing.
+  reported_terms:
+  - reported_label: activation of leukocytes
+    p_value: 9.87e-13
+    significant: true
+    authors_stance: reported
+    note: Table 2, activation z-score −4.027. This is an IPA prediction for the combined list.
+  - reported_label: recruitment of leukocytes
+    p_value: 2.3e-11
+    significant: true
+    authors_stance: reported
+    note: Table 2, activation z-score −3.87.
