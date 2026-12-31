@@ -1,0 +1,69 @@
+study_id: PMID:41543508
+title: CX-5461 and doxorubicin activate a shared DNA damage-associated transcriptional response in human
+  cardiomyocytes.
+year: 2026
+publication_status:
+  status: current
+  checked_on: '2026-12-31'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2026-12-31'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: The study tests drug- and time-specific expression changes in iPSC-derived cardiomyocytes. Figure
+  2g analyzes the complete DEG list for each contrast. Table S10 provides the signs for 0.5 µM CX-5461
+  at 24 h.
+experiments:
+- id: expression
+  description: Human iPSC-derived cardiomyocytes from six donors, treated with 0.5 µM CX-5461 or vehicle
+    for 24 h.
+  assay: bulk_rna_seq
+  replicate_unit: donor
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  groups:
+  - id: treated
+    label: 0.5 µM CX-5461 for 24 h
+    n_samples: 6
+  - id: control
+    label: vehicle
+    n_samples: 6
+gene_lists:
+- id: supplement
+  gene_sets:
+  - LIT:PAUL_IPSC_CARDIOMYOCYTE_CX5461_24H_UP
+  - LIT:PAUL_IPSC_CARDIOMYOCYTE_CX5461_24H_DN
+  made_by: authors
+  experiment: expression
+  test_groups:
+  - treated
+  reference_groups:
+  - control
+  selection: Table S10 rows with adjusted P < 0.05, separated by the sign of logFC.
+  n_genes: 278
+enrichment_analyses:
+- id: figure_2g
+  gene_lists:
+  - supplement
+  tool: clusterProfiler 4.10.1
+  method: GO biological process overrepresentation by treatment and time point. The Results describe this
+    comparison as a Fisher exact test.
+  background: All expressed genes in this dataset
+  n_background: 14279
+  cutoff: FDR-adjusted P < 0.05
+  assessments:
+  - item: multiple_testing
+    finding: ok
+    note: Methods specify FDR for GO enrichment.
+    quotes:
+    - reference: PMID:41543508
+      snippet: GO terms with FDR-adjusted P < 0.05 are considered significant.
+  - item: direction_separated
+    finding: problem
+    note: The 24-hour CX contrast contributes one DEG list to Figure 2g. The result cannot distinguish
+      higher and lower genes.
+    effect: weakens

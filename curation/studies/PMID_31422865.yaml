@@ -1,0 +1,65 @@
+study_id: PMID:31422865
+title: CRISPR Interference-Based Platform for Multimodal Genetic Screens in Human iPSC-Derived Neurons.
+year: 2019
+publication_status:
+  status: current
+  checked_on: '2026-12-31'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2026-12-31'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: The neuronal CROP-seq analysis estimates an expression contrast within selected cells. Its significance
+  tests use cells as replicates and cannot estimate variation between independent differentiations.
+experiments:
+- id: neuron_cropseq
+  description: Day-7 human iPSC-derived neurons in the CROP-seq panel.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: single_cell_rna_seq
+  platform: CROP-seq
+  replicate_unit: cell in the authors’ edgeR test
+  data_accessions:
+  - GEO:GSE124703
+  groups:
+  - id: uba1
+    label: UBA1 CRISPRi neurons selected for strong on-target knockdown
+  - id: control
+    label: Neurons with non-targeting guides
+  assessments:
+  - item: independent_replication
+    finding: problem
+    effect: weakens
+    note: Cell-level tests do not estimate variability across differentiations.
+    quotes:
+    - reference: PMID:31422865
+      snippet: treating each cell as one replicate
+gene_lists:
+- id: uba1_neuron_up
+  made_by: curator
+  experiment: neuron_cropseq
+  test_groups:
+  - uba1
+  reference_groups:
+  - control
+  direction: UP
+  gene_sets:
+  - LIT:TIAN_I3N_DAY7_CRISPRI_UBA1_UP
+  n_genes: 155
+  selection: Table S3, Day 7_neuron_UBA1. FDR < 0.05 and logFC ≥ 1, mapped to unique approved symbols.
+- id: uba1_neuron_dn
+  made_by: curator
+  experiment: neuron_cropseq
+  test_groups:
+  - uba1
+  reference_groups:
+  - control
+  direction: DN
+  gene_sets:
+  - LIT:TIAN_I3N_DAY7_CRISPRI_UBA1_DN
+  n_genes: 23
+  selection: Table S3, Day 7_neuron_UBA1. FDR < 0.05 and logFC ≤ −1, mapped to unique approved symbols.
