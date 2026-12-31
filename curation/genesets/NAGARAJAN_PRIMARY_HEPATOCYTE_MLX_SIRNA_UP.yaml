@@ -8,12 +8,9 @@ direction: UP
 series: SERIES:NAGARAJAN_PRIMARY_HEPATOCYTE_MLX_SIRNA
 series_role: Higher expression after MLX siRNA
 n_genes: 110
-description: '110 unique approved human genes with higher transcript abundance after MLX siRNA relative
-  to non-targeting siRNA in Primary human hepatocytes. In primary human hepatocytes, compare MLX siRNA
-  with non-targeting siRNA. Retain S1 Table 2 rows at p_adj ≤ 0.05, using the sign of log2_fc. Repeated
-  rows for one gene count once. The published S1 Table 2 identifies the relevant column or comparison
-  as “log2_fc”. This arm contains 115 positive rows before HGNC normalization and deduplication. Source:
-  https://pmc-oa-opendata.s3.amazonaws.com/PMC10687193.1/mmc1.xlsx'
+description: 110 distinct approved human genes with higher RNA abundance after MLX siRNA relative to non-targeting
+  siRNA in primary human hepatocytes. S1 Table 2 supplies the signed “log2_fc” column at p_adj ≤ 0.05.
+  The 115 signed rows count each mapped symbol once. https://pmc-oa-opendata.s3.amazonaws.com/PMC10687193.1/mmc1.xlsx
 contexts:
 - term:
     id: CL:0000182
@@ -37,7 +34,8 @@ associations:
   recovery_status: annotation_supported
   curator_note: PCK1 marks a gluconeogenic component in the higher arm. The small number of annotated
     enzymes limits inference about pathway-wide expression. Human GOA assigns 3 of 110 members to this
-    term or a descendant (ENO3, PCK1, PFKFB1).
+    term or a descendant (ENO3, PCK1, PFKFB1). Total glucose production rose, while the gluconeogenesis-specific
+    tracer result was a trend (P = 0.07).
   evidence:
   - reference: url:https://pmc-oa-opendata.s3.amazonaws.com/PMC10687193.1/mmc1.xlsx
     reference_title: Nagarajan et al., S1 Table 2
@@ -48,11 +46,11 @@ associations:
   - reference: PMID:37088121
     reference_title: 'MLX plays a key role in lipid and glucose metabolism in humans: Evidence from in
       vitro and in vivo studies.'
-    snippet: a total of 200 genes were downregulated, and 110 genes upregulated
+    snippet: There was a trend for higher rates of gluconeogenesis
     evidence_source: IN_VITRO
     supports: NEUTRAL
-    explanation: The paper identifies the experiment or source list. Arm-specific measurements come from
-      the cited supplement.
+    explanation: Total glucose production increased. In the isotope experiment the gluconeogenesis difference
+      was a trend (P = 0.07).
 - term:
     id: GO:0009063
     label: amino acid catabolic process
@@ -74,5 +72,31 @@ associations:
     explanation: The signed Table2_Differential_expression rows give AASS (+0.62), GLS2 (+0.96), TAT (+0.46).
       Values are log2 fold changes relative to control.
   insight: confirmatory
+- term:
+    id: GO:0046951
+    label: ketone body biosynthetic process
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: HMGCS2, the sole annotated higher member (1 of 110), encodes the mitochondrial synthase
+    used in ketogenesis. The authors also measured increased extracellular 3-hydroxybutyrate after knockdown.
+    The narrow transcript support warrants low confidence.
+  evidence:
+  - reference: url:https://pmc-oa-opendata.s3.amazonaws.com/PMC10687193.1/mmc1.xlsx
+    reference_title: Nagarajan et al., S1 Table 2
+    evidence_source: IN_VITRO
+    supports: SUPPORT
+    explanation: The signed row for HMGCS2 gives log2 fold change +0.30 relative to non-targeting siRNA.
+  - reference: PMID:37088121
+    reference_title: 'MLX plays a key role in lipid and glucose metabolism in humans: Evidence from in
+      vitro and in vivo studies.'
+    snippet: increased fatty acid oxidation and ketogenesis
+    evidence_source: IN_VITRO
+    supports: SUPPORT
+    explanation: The authors report increased ketogenesis in the knockdown hepatocytes. This supports
+      the direction of the HMGCS2 observation.
 study_records:
 - PMID:37088121

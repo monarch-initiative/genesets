@@ -8,12 +8,9 @@ direction: DN
 series: SERIES:NAGARAJAN_PRIMARY_HEPATOCYTE_MLX_SIRNA
 series_role: Lower expression after MLX siRNA
 n_genes: 200
-description: '200 unique approved human genes with lower transcript abundance after MLX siRNA relative
-  to non-targeting siRNA in Primary human hepatocytes. In primary human hepatocytes, compare MLX siRNA
-  with non-targeting siRNA. Retain S1 Table 2 rows at p_adj ≤ 0.05, using the sign of log2_fc. Repeated
-  rows for one gene count once. The published S1 Table 2 identifies the relevant column or comparison
-  as “log2_fc”. This arm contains 218 negative rows before HGNC normalization and deduplication. Source:
-  https://pmc-oa-opendata.s3.amazonaws.com/PMC10687193.1/mmc1.xlsx'
+description: 200 distinct approved human genes with lower RNA abundance after MLX siRNA relative to non-targeting
+  siRNA in primary human hepatocytes. S1 Table 2 supplies the signed “log2_fc” column at p_adj ≤ 0.05.
+  The 218 signed rows count each mapped symbol once. https://pmc-oa-opendata.s3.amazonaws.com/PMC10687193.1/mmc1.xlsx
 contexts:
 - term:
     id: CL:0000182
@@ -64,9 +61,9 @@ associations:
   specificity: broadly_expressed
   seed_source: curator_added
   recovery_status: annotation_supported
-  curator_note: The reduced arm includes glucose phosphorylation and pyruvate kinase transcripts. These
-    three members alone cannot establish the rate of glycolysis. Human GOA assigns 3 of 200 members to
-    this term or a descendant (ALDOB, GCK, PKLR).
+  curator_note: ALDOB, GCK and PKLR are lower (3 of 200 annotated members). Glycolytic activity increased
+    in the knockdown cells without added free fatty acids. These transcripts identify glycolytic enzymes
+    with lower RNA abundance despite higher measured activity.
   evidence:
   - reference: url:https://pmc-oa-opendata.s3.amazonaws.com/PMC10687193.1/mmc1.xlsx
     reference_title: Nagarajan et al., S1 Table 2
@@ -74,6 +71,14 @@ associations:
     supports: SUPPORT
     explanation: The signed Table2_Differential_expression rows give GCK (-1.01), PKLR (-0.75), ALDOB
       (-0.35). Values are log2 fold changes relative to control.
+  - reference: PMID:37088121
+    reference_title: 'MLX plays a key role in lipid and glucose metabolism in humans: Evidence from in
+      vitro and in vivo studies.'
+    snippet: we observed an increase in glycolysis with siMLX in the absence of FFAs
+    evidence_source: IN_VITRO
+    supports: REFUTE
+    explanation: Higher glycolytic activity contradicts an inference of lower pathway flux from the three
+      lower transcripts.
 study_records:
 - PMID:37088121
 published_analyses:
@@ -82,9 +87,8 @@ published_analyses:
     and in vivo studies.'
   analysis_role: original
   method: KEGG over-representation analysis
-  summary: Figure 1e and S1 Table 3 summarize pooled KEGG over-representation across significant genes.
-    S1 Table 1 separately tests predicted transcription-factor targets by ranked GSEA. That analysis has
-    different inputs.
+  summary: Recorded once for both arms. Glycolysis / Gluconeogenesis was highlighted in the pooled KEGG
+    analysis and has no arm-specific sign.
   reported_terms:
   - reported_label: Glycolysis / Gluconeogenesis
     authors_stance: highlighted

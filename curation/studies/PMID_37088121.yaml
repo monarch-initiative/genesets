@@ -13,9 +13,9 @@ provenance:
   - full_text
   - supplement
   review_status: draft
-summary: Figure 1e and S1 Table 3 summarize pooled KEGG over-representation across significant genes.
-  S1 Table 1 separately tests predicted transcription-factor targets by ranked GSEA. That analysis has
-  different inputs.
+summary: Nagarajan et al. measured RNA expression and metabolic flux in primary human hepatocytes after
+  MLX knockdown. The functional assays found greater glycolysis and fatty acid oxidation and reduced de
+  novo lipogenesis.
 experiments:
 - id: expression
   description: Primary human hepatocytes treated with MLX siRNA versus non-targeting siRNA.
@@ -26,9 +26,11 @@ experiments:
   groups:
   - id: test
     label: MLX siRNA
+    n_samples: 14
   - id: control
     label: non-targeting siRNA
-  replicate_unit: primary culture from a human hepatocyte donor
+    n_samples: 15
+  replicate_unit: donor (three independent experiments, each with cells from a different donor)
 gene_lists:
 - id: signed_list
   made_by: authors
@@ -37,8 +39,8 @@ gene_lists:
   - test
   reference_groups:
   - control
-  selection: In primary human hepatocytes, compare MLX siRNA with non-targeting siRNA. Retain S1 Table
-    2 rows at p_adj ≤ 0.05, using the sign of log2_fc. Repeated rows for one gene count once.
+  selection: S1 Table 2, donor-adjusted Sleuth Wald test, p_adj ≤ 0.05 and sign of log2_fc. Duplicate
+    rows for a gene count once.
   gene_sets:
   - LIT:NAGARAJAN_PRIMARY_HEPATOCYTE_MLX_SIRNA_UP
   - LIT:NAGARAJAN_PRIMARY_HEPATOCYTE_MLX_SIRNA_DN
@@ -47,14 +49,17 @@ enrichment_analyses:
   gene_lists:
   - signed_list
   tool: KEGG over-representation analysis
-  method: Figure 1e and S1 Table 3 summarize pooled KEGG over-representation across significant genes.
-    S1 Table 1 separately tests predicted transcription-factor targets by ranked GSEA. That analysis has
-    different inputs.
+  method: Figure 1e and S1 Table 3 use clusterProfiler KEGG over-representation across all DEGs. The separate
+    ranked target-set GSEA in S1 Table 1 has different inputs.
   assessments:
   - item: multiple_testing
     finding: ok
     note: The pathway worksheet contains term-level p.adjust and qvalue columns and the results discuss
       adjusted P values for pathways.
+    quotes:
+    - reference: PMID:37088121
+      snippet: The Benjamini-Hochberg procedure was used for adjusting p-values for false discovery rate
+        in all sequencing data-based analyses.
   - item: direction_separated
     finding: problem
     effect: weakens
