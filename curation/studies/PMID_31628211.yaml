@@ -1,0 +1,62 @@
+study_id: PMID:31628211
+title: SILAC-based quantitative proteomics using mass spectrometry quantifies endoplasmic reticulum stress in whole
+  HeLa cells.
+year: 2019
+publication_status:
+  status: current
+  checked_on: '2026-12-31'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2026-12-31'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: Whole-cell SILAC measured protein abundance across a tunicamycin dose series. The deposited high-dose lists
+  can be read directly, although the article gives incompatible details for reproducing its selection from the underlying
+  measurements.
+experiments:
+- id: hela
+  description: HeLa cultures treated for 18 hours and compared with a common heavy SILAC internal standard.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: proteomics
+  replicate_unit: Independent biological culture experiment
+  design: Three biological replicates per condition, with technical runs and a common SILAC standard. The paired
+    test compares drug-treated and vehicle cultures.
+  groups:
+  - id: drug
+    label: 5 µg/mL tunicamycin for 18 h
+    n_replicates: 3
+  - id: vehicle
+    label: DMSO vehicle for 18 h
+    n_replicates: 3
+gene_lists:
+- id: high_dose
+  gene_sets:
+  - LIT:ITZHAK_HELA_TUNICAMYCIN_PROTEOME_UP
+  - LIT:ITZHAK_HELA_TUNICAMYCIN_PROTEOME_DN
+  made_by: authors
+  experiment: hela
+  test_groups:
+  - drug
+  reference_groups:
+  - vehicle
+  selection: Tables S8 and S9 list significantly higher and lower protein groups in the 5 µg/mL comparison. The
+    authors used a paired test with permutation-based FDR 0.05.
+  assessments:
+  - item: selection_independence
+    finding: problem
+    effect: weakens
+    acknowledged_by_authors: true
+    note: The authors chose the cutoff in part to retain calnexin, a known unfolded protein response marker confirmed
+      by immunoblot. Recovery of that marker in the discovery list is therefore not independent evidence for pathway
+      enrichment.
+  - item: error_rate_control
+    finding: problem
+    effect: unknown
+    note: The Methods specify s0 = 0.1 with a 75% valid-value filter. The Figure 4A legend gives s0 = 0.5 with a
+      50% filter in at least one group. Both give FDR 0.05. Reconstructing the exact discovery cutoff from these
+      descriptions is ambiguous. The deposited lists establish which proteins the authors retained.
