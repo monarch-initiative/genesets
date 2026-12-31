@@ -11,15 +11,17 @@ provenance:
   assessed_on: "2026-12-31"
   checklist_version: "0.1"
   sources_read: [full_text, supplement]
-  review_status: draft
+  review_status: double_assessed
 summary: >-
   RNA-Seq of retina from 32 patients with retinal detachment, split at the median of a clinical severity score. The
   immune and metabolic results rest on corrected tests. The olfactory result, which the abstract highlights as unexpected,
-  comes from a GSEA that ranks every gene by fold change, including genes the retina barely expresses. The deposited GSEA
-  p-values are adjusted ones, although the methods don't say so, and six of them are printed ten times too small.
+  comes from GSEA ranked by log2 fold change. The methods give a p-value threshold without specifying
+  adjustment. Six rows in Table S11 have a different relationship between p and q than the other rows.
 experiments:
   - id: detached_retina
-    description: Retina collected at vitrectomy from patients with rhegmatogenous retinal detachment.
+    description: >-
+      Retina collected at vitrectomy from patients with rhegmatogenous retinal detachment.
+      The paper gives the GSA-Human submission ID subHRA024610 for the raw reads.
     taxon:
       id: NCBITaxon:9606
       label: Homo sapiens
@@ -35,7 +37,7 @@ experiments:
     assay: bulk_rna_seq
     platform: Illumina NovaSeq 6000, SMART-seq2 libraries
     replicate_unit: patient
-    design: Unpaired. Patients split at the median severity score, with age and sex as covariates.
+    design: Unpaired. Patients split at the median clinical PC1 score, with age and sex as covariates.
     groups:
       - id: high_severity
         label: Severity score above the median
@@ -83,8 +85,11 @@ gene_lists:
     experiment: detached_retina
     test_groups: [high_severity]
     reference_groups: [low_severity]
-    selection: Every gene kept by the count filter, ranked by log2 fold change.
+    selection: Genes passing the count filter, ranked by log2 fold change.
     universe: Genes with 10 or more counts in at least nine samples
+    note: >-
+      Low counts can make fold changes unstable. The tables alone cannot establish that low
+      expression explains the olfactory result.
 enrichment_analyses:
   - id: over_representation
     gene_lists: [severity_up, severity_dn]
@@ -117,22 +122,13 @@ enrichment_analyses:
     background: Genes passing the count filter
     cutoff: p < 0.01
     assessments:
-      - item: background
-        finding: problem
-        effect: weakens
-        note: >-
-          The count filter is the only one given. It keeps genes that are barely expressed in retina, whose fold changes are the
-          least reliable and often the largest, so they sit at the ends of the ranking.
-        quotes:
-          - reference: PMID:42149028
-            snippet: Genes were ranked based on their log2 fold change derived from differential expression analysis
       - item: multiple_testing
-        finding: ok
+        finding: not_reported
         note: >-
-          The methods give a cutoff on "the P-value", but the tables print adjusted ones. In Table S12 every q-value is 0.924 times
-          the printed p, as expected if that p is
-          already adjusted (most likely Benjamini-Hochberg, the clusterProfiler default). In Table S11 the ratio is 9.24 in six of
-          13 rows, so their p-values appear to be printed ten times too small. This is inferred from the q-values. Corrected, they lie between 0.016 and 0.019, above the paper's cutoff but below 0.05.
+          The methods report p < 0.01 and separate FDR q-values. The q-to-p ratio is 0.924
+          throughout Table S12 and in seven rows of S11, but 9.24 in the other six rows.
+          This suggests a possible decimal shift if the p-values are adjusted. The ratios
+          alone establish neither the adjustment method nor which values are in error.
 claims:
   - id: olfactory_activation
     statement: >-
@@ -154,8 +150,9 @@ claims:
         Compared printed p-values with q-values in Tables S11 and S12. Whether the olfactory genes are expressed at all needs the
         count matrix, which is not among the supplements.
       result: >-
-        The leading olfactory term keeps an adjusted p of 0.003. "Sensory perception of smell" is printed as 0.0019 and should be
-        0.019. None of the 31 genes called higher in severe cases is an olfactory receptor.
+        The leading olfactory term has a reported p of 0.003. A tenfold shift would move
+        "Sensory perception of smell" from 0.0019 to 0.019, above the stated cutoff.
+        None of the 31 genes called higher in severe cases is an olfactory receptor.
       script: scripts/recheck_studies.py
       checked_on: "2026-12-31"
     assessments:
