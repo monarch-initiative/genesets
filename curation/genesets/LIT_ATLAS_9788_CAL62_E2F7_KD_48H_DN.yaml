@@ -7,17 +7,18 @@ taxon:
 n_genes: 134
 direction: DN
 series: SERIES:ATLAS_9788_CAL62_E2F7_KD_48H
-series_role: Lower matrix-organization and focal-adhesion transcripts in the CAL62 cells with impaired
-  cell-cycle progression
+series_role: Lower matrix-organization transcripts, including COL4A5, COL9A1 and LOXL1, after E2F7 silencing
 description: 'Gugnoni et al. compared E2F7 siRNA (g2) with scrambled siRNA (g4) in CAL62 human anaplastic
-  thyroid carcinoma cells 48 hours after transfection. Each condition has three distinct deposited samples
-  and RNA-seq runs. Only the six CAL62 runs enter this contrast. E2F7 itself is lower (released log2 fold
-  change −0.8, adjusted P 0.00513), short of the effect-size cutoff. A transcript response alone does
-  not establish direct E2F7 binding. Apply adjusted P < 0.05 and the published, rounded DESeq2 log2 fold
-  change ≥ +1 (UP) or ≤ −1 (DN) to E-MTAB-9788 g4_g2. Skip rows with missing statistics. Map Ensembl IDs
-  to a unique approved HGNC symbol, using an exact approved gene name only for unmapped IDs. Discard ambiguous
-  mappings, collapse repeated symbols within each arm and remove symbols passing both signs. Data from
-  Gugnoni et al. and EMBL-EBI Expression Atlas (CC BY 4.0). Source: https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-9788/E-MTAB-9788-analytics.tsv#g4_g2.
+  thyroid carcinoma cells 48 hours after transfection. The configuration for g4_g2 lists the reference
+  first: g4 is scrambled siRNA and g2 is E2F7 siRNA. Positive fold change means higher expression in g2.
+  Each condition has three distinct deposited samples and RNA-seq runs. Only the six CAL62 runs enter
+  this contrast. E2F7 itself is lower (released log2 fold change −0.8, adjusted P 0.00513), short of the
+  effect-size cutoff. A transcript response alone does not establish direct E2F7 binding. Apply adjusted
+  P < 0.05 and the published, rounded DESeq2 log2 fold change ≥ +1 (UP) or ≤ −1 (DN) to E-MTAB-9788 g4_g2.
+  Skip rows with missing statistics. Map Ensembl IDs to a unique approved HGNC symbol, using an exact
+  approved gene name only for unmapped IDs. Discard ambiguous mappings, collapse repeated symbols within
+  each arm and remove symbols passing both signs. Data from Gugnoni et al. and EMBL-EBI Expression Atlas
+  (CC BY 4.0). Source: https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-9788/E-MTAB-9788-analytics.tsv#g4_g2.
   SHA-256 34deee8edc2d9192d469c265d26f48306ffb93a1f4efd564ebffbf4e60c9839a.'
 contexts:
 - context_type: cell_type
@@ -32,26 +33,28 @@ associations:
     label: G1/S transition of mitotic cell cycle
   aspect: biological_process
   category: core_process
-  confidence: medium
+  confidence: low
   specificity: broadly_expressed
   seed_source: curator_added
   recovery_status: membership_gap
-  curator_note: 'Cell-cycle progression is a defining phenotype of this perturbation. Flow cytometry after
-    E2F7 silencing showed accumulation in G1. Neither signed list contains a carrier of this specific
-    transition term. The G1/S carriers CCNE1 and CDK2 are both absent from the DN membership: their released
-    log2 changes are −0.2 and −0.3. The phenotype motivates the term on the lower-progression side of
-    the series. The DN list alone does not demonstrate reduced G1/S passage.'
+  curator_note: 'Cell-cycle progression is a defining phenotype of this perturbation. The authors describe
+    G1 accumulation followed by a rise in the sub-G1 fraction across their time course. Figure 5D includes
+    a 48-hour CAL62 comparison and measures the fraction of cells in each phase rather than the rate of
+    passage into S phase. Neither signed list contains a carrier of this specific transition term. The
+    G1/S carriers CCNE1 and CDK2 are both absent from the DN membership: their released log2 changes are
+    −0.2 and −0.3. The phenotype motivates the term on the lower-progression side of the series. The DN
+    list alone does not demonstrate reduced G1/S passage.'
   evidence:
   - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-9788/E-MTAB-9788-analytics.tsv
     reference_title: Expression Atlas signed table, E-MTAB-9788
     evidence_source: COMPUTATIONAL
-    supports: SUPPORT
+    supports: NEUTRAL
     explanation: 'Two absent transition carriers fall below the thresholds: CCNE1 -0.2 (adjusted P 0.685),
       CDK2 -0.3 (adjusted P 0.398).'
   - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-9788/E-MTAB-9788-raw-counts.tsv
     reference_title: Expression Atlas raw counts, E-MTAB-9788
     evidence_source: COMPUTATIONAL
-    supports: SUPPORT
+    supports: NEUTRAL
     explanation: 'Mean size-factor-normalized counts, scrambled control to E2F7 siRNA: CCNE1 259.9 to
       226.9, CDK2 1638.1 to 1339.4. Median-of-ratios factors were calculated across 12 distinct study
       runs, counting each identical duplicate run column once. Only the three CAL62 runs per group enter
@@ -59,8 +62,9 @@ associations:
   - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
     reference_title: Human UniProt GAF, 2026-08-05 archive
     evidence_source: COMPUTATIONAL
-    supports: SUPPORT
-    explanation: 'GO 2026-07-26 propagated carriers in DN: 0 of 134. UP carriers (0 of 154): none.'
+    supports: NEUTRAL
+    explanation: 'GO 2026-07-26 propagated carriers in DN: 0 of 134. UP carriers (0 of 154): none. The
+      carrier counts document the membership gap.'
   - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-9788/E-MTAB-9788-configuration.xml
     reference_title: Expression Atlas CAL62 assay groups
     evidence_source: COMPUTATIONAL
@@ -72,9 +76,9 @@ associations:
       the oncogene E2F7.'
     evidence_source: IN_VITRO
     supports: SUPPORT
-    explanation: Figure 5C,D reports cell-cycle phase distributions in the two cell lines after E2F7 silencing.
-      G1 accumulation supports impaired progression; the assay does not assign causality to individual
-      transcripts.
+    explanation: Figure 5D reports CAL62 phase distributions at 24, 48 and 72 hours after E2F7 siRNA or
+      scrambled control. The authors interpret the time course as impaired cell-cycle progression. Phase
+      distributions do not measure transition rates or identify the responsible transcripts.
     snippet: an accumulation of cells in G1 phase
   insight: confirmatory
 - term:
@@ -157,9 +161,9 @@ published_analyses:
   method: Figure 4I groups enriched terms into a network with medium connectivity (kappa score ≥ 0.5).
   membership_size: 210
   membership_note: The authors intersected differential expression from CAL62 and 8505c with putative
-    targets assigned to CAL62 E2F7 ChIP-seq peaks. Their 210-gene intersection differs from each signed
-    CAL62-only Atlas arm. The paper reports 2,952 higher and 3,014 lower CAL62 genes from its own RNA-seq
-    pipeline at 5% FDR.
+    targets assigned to CAL62 E2F7 ChIP-seq peaks. This series-level result is recorded once here. Its
+    210-gene intersection differs from each signed CAL62-only Atlas arm. The paper reports 2,952 higher
+    and 3,014 lower CAL62 genes from its own RNA-seq pipeline at 5% FDR.
   correction: Benjamini–Hochberg
   correction_status: corrected
   significance_threshold: 0.05
