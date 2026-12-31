@@ -80,29 +80,26 @@ associations:
     evidence_source: IN_VITRO
     supports: NEUTRAL
     explanation: The full paper identifies the scrambled reference, verifies mature microRNA accumulation by
-      qRT-PCR and describes independent samples. Its Methods and Results document the historical L2L analysis.
+      qRT-PCR and describes independent samples.
 - term:
     id: GO:0042127
     label: regulation of cell population proliferation
   aspect: biological_process
-  category: supporting_process
-  confidence: medium
+  category: marker_driven_plausible
+  confidence: low
   specificity: broadly_expressed
   seed_source: curator_added
   recovery_status: annotation_supported
-  curator_note: 26 of 267 genes in this arm carry a propagated human GOA annotation to this term. FOXM1 (−1.4
-    log2), CDC20 (−1.2), BIRC5 (−1.0) and KIF14 (−1.1) decrease together. Adjusted enrichment P = 1. Medium
-    confidence rests on the named regulators and the paper’s independently measured proliferation phenotype.
-    Lower expression of this group alone does not establish slower growth.
-  insight: confirmatory
+  curator_note: 26 of 267 genes carry a propagated human GOA annotation to growth regulation. FOXM1, GJA1 and
+    CAV1 decrease. The enrichment-adjusted P is 1. The separate proliferation assay reported increased growth,
+    so these lower RNAs provide only weak evidence about regulation of proliferation in this arm.
   evidence:
   - reference: PMID:20388878
     reference_title: MicroRNA cluster 221-222 and estrogen receptor alpha interactions in breast cancer.
     evidence_source: IN_VITRO
     supports: NEUTRAL
-    explanation: The phenotype provides independent study context for growth regulation. The array establishes
-      the decreases in the listed transcripts.
-    snippet: miR-221 and -222 increased proliferation of ERalpha-positive cells
+    explanation: The abstract reports increased proliferation of ER-positive cells in a separate assay. This
+      supplies context for the mismatch with the lower growth-related RNAs.
   - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-TABM-601/E-TABM-601_A-AFFY-44-analytics.tsv
     reference_title: E-TABM-601 signed differential expression
     evidence_source: COMPUTATIONAL
@@ -119,10 +116,41 @@ published_analyses:
 - reference: PMID:20388878
   reference_title: MicroRNA cluster 221-222 and estrogen receptor alpha interactions in breast cancer.
   analysis_role: original
+  tool: Pathway-Express (Onto-Tools)
+  annotation_source: KEGG pathways
+  membership_note: The original paper used its differential-expression lists from the miR-206, miR-221 and
+    miR-222 experiments to compare affected pathways. It does not give separate pathway statistics for this
+    signed Atlas membership.
+  method: Pathway impact analysis used fold changes and pathway topology. The Methods state, “Pathways were
+    considered statistically significant if the corrected gamma P was less than .01.”
+  correction: Corrected gamma P for the pathway impact test.
+  correction_status: corrected
+  significance_threshold: 0.01
+  flaws:
+  - type: background_not_reported
+    note: The pathway methods do not identify the background gene universe used for the enrichment component
+      of the impact analysis.
+  data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC2873185/
+  summary: Supplementary Figure 4 and its accompanying Results describe overlap between the miR-221 and miR-222
+    pathway profiles, including focal adhesion and MAPK signaling.
+- reference: PMID:20388878
+  reference_title: MicroRNA cluster 221-222 and estrogen receptor alpha interactions in breast cancer.
+  analysis_role: original
   tool: L2L 2007.1
   annotation_source: TargetScan 5.1 predicted microRNA targets
-  membership_note: The source study selected transcripts using FDR < 0.1 and a 1.5-fold expression cutoff.
-    This Atlas arm uses adjusted P < 0.05 and a twofold cutoff.
+  membership_note: Figure 3A uses the original 1,014 miR-221-repressed genes. The authors applied Benjamini–Hochberg
+    FDR < 0.1 and a 1.5-fold cutoff to select differentially expressed genes. Atlas yields 267 DN genes at
+    adjusted P < 0.05 and a twofold cutoff.
   data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC2873185/
   summary: The authors report enrichment of predicted targets for the microRNAs tested. The result concerns
     the original lists and does not verify direct targeting of individual members of this arm.
+  method: The Methods describe “the L2L microarray analysis tool 2007.1” and specify TargetScan 5.1. Figure
+    3A compares predicted targets with repressed transcripts.
+  membership_size: 1014
+  correction_status: not_stated
+  correction: The paper describes the correction for input transcript selection. It gives no separate adjustment
+    for the L2L target-enrichment test.
+  flaws:
+  - type: background_not_reported
+    note: The L2L Methods and Figure 3A describe the predicted targets and repressed genes without identifying
+      the background used for enrichment.
