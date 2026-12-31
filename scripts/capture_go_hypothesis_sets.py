@@ -9,8 +9,9 @@ the bench. One GMT row is written per set, for ``curation/genesets/lit_members.g
   at least 1.6-fold with rhesus TRIM5-APEX2 over APEX2 alone. UniProt accessions
   are mapped through HGNC. Dropped: the bait row (macaque TRIM5), rows whose
   accessions HGNC assigns to more than one gene, and rows with no HGNC gene.
-  Two unreviewed accessions absent from HGNC were looked up in the EBI Proteins
-  API (``TREMBL`` below).
+  Three unreviewed accessions absent from HGNC were looked up in the EBI
+  Proteins API (``TREMBL`` below); one of them, B8ZZC5 (GLS), names a gene that
+  another row already supplies.
 * ``KHATRI_2023_U12_INTRON_GENES`` -- Khatri et al., PNAS 2023, PMID:36802443.
   The paper does not publish its list of U12-intron genes. Dataset S1
   (``pnas.2102569120.sd01.xlsx``) is its full topGO output and names, for every

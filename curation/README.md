@@ -241,6 +241,18 @@ worked example is `LIT:NSG_FAMILY_PROXIMITY_INTERACTOME` (NSG1-3 in human
 iPSC-derived neurons), whose real biology is AMPA receptor and endosomal
 recycling.
 
+A sixth, `LIT:GENOMIC_FEATURE`, holds sets defined by **gene structure**, not
+by an experiment: the members share a feature of the gene itself, such as a
+minor (U12-type) intron. Such a set has no perturbation, cell type or
+direction, so its contexts are the diseases or processes the feature matters
+for, and most of its enriched terms describe gene families that share the
+feature by descent. A family's paralogs are then one evolutionary event
+counted many times, which the notes should say. The paper may not publish
+the list itself: record exactly what the membership was rebuilt from, and what
+that leaves out. The worked example is `LIT:KHATRI_2023_U12_INTRON_GENES`,
+rebuilt from the gene columns of the paper's topGO output, which holds only
+the minor-intron genes that have a GO annotation.
+
 ### Model-organism sets
 A set is curated in the species it was defined in (`taxon`), and must be scored
 against that species' GAF, never `goa_human`. Three non-human sources are in use:
