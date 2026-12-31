@@ -1,0 +1,71 @@
+study_id: PMID:39798943
+title: 'Similar, but not the same: multiomics comparison of human valve interstitial cells and osteoblast osteogenic
+  differentiation expanded with an estimation of data-dependent and data-independent PASEF proteomics.'
+year: 2025
+publication_status:
+  status: current
+  checked_on: '2026-12-31'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2026-12-31'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: Primary valve interstitial cells from calcified human valves were compared after induction of osteogenic
+  differentiation. The paper notes that the limited biological replication restricts sensitivity to donor heterogeneity.
+experiments:
+- id: cultures
+  description: Primary human aortic valve interstitial cells from calcified valves after ten days in osteogenic
+    medium versus standard culture.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: proteomics
+  replicate_unit: Primary cell culture from a valve donor
+  design: Primary cultures from five valve donors contributed to both conditions. The authors’ DIA input matrix
+    contains one control and one differentiated sample for each of the same five donors. Each donor’s two samples
+    constitute a pair.
+  groups:
+  - id: test
+    label: Day-ten osteogenic differentiation
+    n_replicates: 5
+  - id: control
+    label: Standard cultivation
+    n_replicates: 5
+  assessments:
+  - item: independent_replication
+    finding: ok
+    note: The five distinct VIC donors provide biological replication. The authors identify the limited number of
+      biological replicates as a constraint on statistical power. The DIA input matrix lists paired samples for
+      donors 213, 431, 432, 482 and 494.
+    quotes:
+    - reference: PMID:39798943
+      snippet: Human VICs were obtained from the calcified human aortic valves (n = 5)
+gene_lists:
+- id: signed_abundance
+  made_by: curator
+  experiment: cultures
+  gene_sets:
+  - LIT:LOBOV_VALVE_INTERSTITIAL_OSTEOGENIC_PROTEOME_UP
+  - LIT:LOBOV_VALVE_INTERSTITIAL_OSTEOGENIC_PROTEOME_DN
+  test_groups:
+  - test
+  reference_groups:
+  - control
+  selection: Supplementary 1, DIA VIC worksheet. Select finite absolute limma logFC >1 and adj.P.Val <0.05. The
+    authors fitted vic_cont-vic_diff. Source logFC <−1 gives differentiation UP and source logFC >1 gives differentiation
+    DN. All 156 selected logFC values match the authors’ deposited coefficient-3 output.
+  assessments:
+  - item: error_rate_control
+    finding: ok
+    note: The DIA VIC table supplies limma-derived adjusted P values for the protein contrast. The gene list applies
+      the adjusted threshold and magnitude cutoff together.
+  - item: design_respected
+    finding: problem
+    effect: weakens
+    note: The authors recorded donor identity for both conditions but fit only the group factor in the limma design.
+      The model omits within-donor pairing, so the reported significance values do not account for that dependence.
+      See https://github.com/tniapp/Human-VICs-and-osteoblasts-osteogenic-differentiation/blob/0a3cf685a1019c323b381cb5cbb14efa27ef8803/DIA/dia_final.R
+      and the sample columns in https://github.com/tniapp/Human-VICs-and-osteoblasts-osteogenic-differentiation/blob/0a3cf685a1019c323b381cb5cbb14efa27ef8803/DIA/dia_imp.csv.

@@ -1,0 +1,69 @@
+study_id: PMID:38344408
+title: Aryl hydrocarbon receptor and IL-13 signaling crosstalk in human keratinocytes and atopic dermatitis.
+year: 2024
+publication_status:
+  status: current
+  checked_on: '2026-12-31'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2026-12-31'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: Supplementary Figure S2 reports ToppGene analysis of the original 100-gene FICZ-selected panel.
+  The panel includes genes with both signs and genes outside the present IL-13-only cutoff. Its leading
+  term was skin development.
+experiments:
+- id: expression
+  description: Human HaCaT keratinocytes treated with 10 ng/mL IL-13 for 24 h versus untreated cultures.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: bulk_rna_seq
+  groups:
+  - id: test
+    label: 10 ng/mL IL-13 for 24 h
+    n_samples: 3
+  - id: control
+    label: untreated cultures
+    n_samples: 3
+  replicate_unit: HaCaT culture
+gene_lists:
+- id: signed_list
+  made_by: curator
+  experiment: expression
+  test_groups:
+  - test
+  reference_groups:
+  - control
+  selection: Proper et al. measured IL-13 versus untreated HaCaT keratinocytes at 24 h (10 ng/mL). Table
+    S1 contains 100 genes selected for reversal with FICZ. Retain numeric CTL vs IL-13 log2 fold changes
+    with adjusted P < 0.05 in that comparison. The triplicate expression columns confirm the sign.
+  gene_sets:
+  - LIT:PROPER_HACAT_IL13_AHR_PANEL_UP
+  - LIT:PROPER_HACAT_IL13_AHR_PANEL_DN
+- id: published_input
+  made_by: authors
+  experiment: expression
+  selection: All 100 transcripts selected across the three conditions for the FICZ-reversal expression
+    panel in Fig. 5.
+enrichment_analyses:
+- id: published_enrichment
+  gene_lists:
+  - published_input
+  tool: ToppGene
+  method: Supplementary Figure S2 reports ToppGene analysis of the original 100-gene FICZ-selected panel.
+    The panel includes genes with both signs and genes outside the present IL-13-only cutoff. Its leading
+    term was skin development.
+  assessments:
+  - item: multiple_testing
+    finding: not_reported
+    note: The RNA-seq adjusted P cutoff concerns genes. The article does not specify term-level adjustment
+      for the panel analysis.
+  - item: direction_separated
+    finding: problem
+    effect: weakens
+    note: The authors report results spanning genes with both signs. A term-level result in this analysis
+      cannot establish its direction in either curated arm.

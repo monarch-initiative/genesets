@@ -1,0 +1,75 @@
+study_id: PMID:16914556
+title: >-
+  Modulation of pro- and antiapoptotic molecules in double-positive (CD4+CD8+) thymocytes following dexamethasone
+  treatment.
+year: 2006
+publication_status:
+  status: corrected
+  checked_on: "2026-12-31"
+provenance:
+  assessor: ai_agent
+  assessed_on: "2026-12-31"
+  checklist_version: "0.1"
+  sources_read: [abstract, deposited_data]
+  review_status: draft
+summary: >-
+  Arrays of mouse thymocytes after three hours of dexamethasone. GEO calls the two samples per condition technical
+  replicate extracts, so each condition was done once. ImmuneSigDB treated them as replicates when it cut its two
+  sets. The effect of dexamethasone on these cells is strong and the authors confirmed their genes by a second method,
+  so the main signal is likely real. The ends of the lists are not secure. Only the abstract and the GEO record were
+  read, and not the correction published in J Pharmacol Exp Ther 2007;321:422.
+experiments:
+  - id: thymocytes
+    description: >-
+      CD4+CD8+ thymocytes of 4-week-old mice, cultured three hours with dexamethasone or medium.
+    taxon:
+      id: NCBITaxon:10090
+      label: Mus musculus
+    contexts:
+      - term:
+          id: CHEBI:41879
+          label: dexamethasone
+        context_type: chemical_perturbagen
+    assay: expression_microarray
+    data_accessions: ['GEO:GSE5463']
+    replicate_unit: culture
+    groups:
+      - id: dex
+        label: Dexamethasone
+        n_samples: 2
+        n_replicates: 1
+        note: 'GEO: two technical replicate extracts.'
+      - id: medium
+        label: Medium
+        n_samples: 2
+        n_replicates: 1
+        note: 'GEO: two technical replicate extracts.'
+    assessments:
+      - item: comparison_group
+        finding: ok
+      - item: independent_replication
+        finding: problem
+        effect: unknown
+        note: One culture per condition, extracted twice.
+gene_lists:
+  - id: immunesigdb
+    gene_sets:
+      - "MSIGDB:GSE5463_CTRL_VS_DEXAMETHASONE_TREATED_THYMOCYTE_DN"
+      - "MSIGDB:GSE5463_CTRL_VS_DEXAMETHASONE_TREATED_THYMOCYTE_UP"
+    made_by: msigdb
+    experiment: thymocytes
+    test_groups: [medium]
+    reference_groups: [dex]
+    selection: ImmuneSigDB contrast of medium against dexamethasone, about 200 genes per direction.
+    assessments:
+      - item: design_respected
+        finding: problem
+        effect: unknown
+        note: Extracts of one culture count as replicates.
+  - id: authors_genes
+    made_by: authors
+    experiment: thymocytes
+    test_groups: [dex]
+    reference_groups: [medium]
+    selection: 163 genes changed by dexamethasone, confirmed by a second method.
+    n_genes: 163

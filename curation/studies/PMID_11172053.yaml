@@ -1,0 +1,117 @@
+study_id: PMID:11172053
+title: The effects of aging on gene expression in the hypothalamus and cortex of mice.
+year: 2001
+publication_status:
+  status: current
+  checked_on: "2026-12-31"
+provenance:
+  assessor: ai_agent
+  assessed_on: "2026-12-31"
+  checklist_version: "0.1"
+  sources_read: [full_text]
+  review_status: draft
+summary: >-
+  Arrays of hypothalamus and cortex from young and old mice. Tissue from three mice was pooled at each age, and each
+  pool was measured twice. No comparison between animals is possible, so the fold changes can't be told apart from
+  differences between two pools. No p-values are given.
+experiments:
+  - id: aging_brain
+    description: Hypothalamus and cortex from 2-month-old and 22-month-old BALB/c mice.
+    taxon:
+      id: NCBITaxon:10090
+      label: Mus musculus
+    contexts:
+      - term:
+          id: UBERON:0000955
+          label: brain
+        context_type: anatomical_structure
+    assay: expression_microarray
+    platform: Affymetrix GeneChip
+    replicate_unit: mouse
+    groups:
+      - id: old_hypothalamus
+        label: Hypothalamus, 22 months
+        n_samples: 2
+        n_replicates: 1
+        note: One pool of three mice, hybridized twice.
+      - id: young_hypothalamus
+        label: Hypothalamus, 2 months
+        n_samples: 2
+        n_replicates: 1
+        note: One pool of three mice, hybridized twice.
+      - id: old_cortex
+        label: Cortex, 22 months
+        n_samples: 2
+        n_replicates: 1
+        note: One pool of three mice, hybridized twice.
+      - id: young_cortex
+        label: Cortex, 2 months
+        n_samples: 2
+        n_replicates: 1
+        note: One pool of three mice, hybridized twice.
+    assessments:
+      - item: comparison_group
+        finding: ok
+      - item: independent_replication
+        finding: problem
+        effect: weakens
+        note: >-
+          One pool per age and region. Changes seen in both regions have more behind them, although both come from
+          the same mice.
+        quotes:
+          - reference: PMID:11172053
+            snippet: The tissues were pooled and stored
+          - reference: PMID:11172053
+            snippet: Each RNA sample was hybridized twice to two different arrays
+gene_lists:
+  - id: hypothalamus
+    gene_sets:
+      - "MSIGDB:JIANG_AGING_HYPOTHALAMUS_DN"
+      - "MSIGDB:JIANG_AGING_HYPOTHALAMUS_UP"
+    made_by: authors
+    experiment: aging_brain
+    test_groups: [old_hypothalamus]
+    reference_groups: [young_hypothalamus]
+    selection: Fold change between ages, averaged over the two arrays. No test.
+    assessments:
+      - item: error_rate_control
+        finding: problem
+        effect: unknown
+        note: Fold change alone, with no estimate of error.
+        quotes:
+          - reference: PMID:11172053
+            snippet: fold change values are averages of the duplicate measurements
+  - id: cortex
+    gene_sets:
+      - "MSIGDB:JIANG_AGING_CEREBRAL_CORTEX_DN"
+      - "MSIGDB:JIANG_AGING_CEREBRAL_CORTEX_UP"
+    made_by: authors
+    experiment: aging_brain
+    test_groups: [old_cortex]
+    reference_groups: [young_cortex]
+    selection: As for hypothalamus.
+    assessments:
+      - item: error_rate_control
+        finding: problem
+        effect: unknown
+        note: As for hypothalamus.
+claims:
+  - id: mitochondria_up
+    statement: >-
+      Old hypothalamus makes more mitochondrial respiratory enzymes and so more reactive oxygen species.
+    quote:
+      reference: PMID:11172053
+      snippet: >-
+        High levels of the expression of mitochondrial respiratory enzymes suggest that the production of hypothalamic
+        ROS is increased in aged mice
+    terms:
+      - id: GO:0022904
+        label: respiratory electron transport chain
+    rests_on: [hypothalamus]
+    strength: functional
+    other_support: prior_literature
+    assessments:
+      - item: claim_strength
+        finding: problem
+        effect: weakens
+        note: Reactive oxygen species are inferred from transcripts. They were not measured.
