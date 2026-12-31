@@ -8,12 +8,11 @@ direction: UP
 n_genes: 147
 description: 'Xu et al. measured the transcriptional response to LRPPRC CRISPRi in human HEK293-idCas9
   cells. This arm contains 147 genes with higher expression relative to non-targeting controls. Source:
-  Supplementary Table 10, supplementary_table10. Use the whole-transcriptome differential expression worksheet
-  after seven days of induced CRISPRi. The matched controls carried non-targeting guides. Retain qval
-  < 0.05, max.CPM.between.KD.NTC ≥ 5 and DEGs_FC ≥ 1.5 or ≤ 1/1.5. Check DEGs_direction against the ratio.
-  Keep HGNC-approved symbols and unambiguous previous names or aliases. The table includes perturbations
-  with at least 50 cells. Nascent RNA and RNA turnover are separate measurements. Source file SHA-256
-  23a0a3f50cec9f37046626d974d090ce0efcf74f58354adf13ae4731de04a9bc.'
+  Supplementary Table 10, supplementary_table10. The authors measured steady-state RNA after seven days
+  of induced CRISPRi and compared it with non-targeting controls. Curation retained rows with qval < 0.05,
+  max.CPM.between.KD.NTC ≥ 5 and a knockdown-to-control expression ratio ≥ 1.5 or ≤ 1/1.5. Each retained
+  ratio agreed with DEGs_direction. Membership uses approved HGNC symbols after resolving unambiguous
+  historical names. The table includes perturbations with at least 50 cells. Source file SHA-256 23a0a3f50cec9f37046626d974d090ce0efcf74f58354adf13ae4731de04a9bc.'
 series: SERIES:XU_HEK293_CRISPRI_LRPPRC
 series_role: Higher expression after LRPPRC knockdown, including genes annotated to amino acid metabolic
   process
@@ -57,6 +56,14 @@ associations:
     snippet: Filtered DEGs between perturbations with cell number ≥50 and NTC.
     explanation: The paper identifies the experiment and expression data supporting the contrast. The
       source values and member annotations ground the term interpretation.
+  - reference: PMID:37749268
+    reference_title: Dissecting key regulators of transcriptome kinetics through scalable single-cell
+      RNA profiling of pooled CRISPR screens.
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    snippet: nuclear-encoded genes were primarily regulated at the transcriptional level upon LRPPRC knockdown
+    explanation: The kinetic analysis gives context for the nuclear response. The signed expression table
+      establishes the direction of the amino acid metabolism transcripts.
   insight: confirmatory
 - term:
     id: GO:0034976
@@ -109,3 +116,28 @@ associations:
     explanation: Human GOA propagated through is_a and part_of identifies 5 annotated members in this
       arm and 0 in the paired arm.
   insight: confirmatory
+- term:
+    id: GO:0034198
+    label: cellular response to amino acid starvation
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: 4 of 147 genes carry this term, including SESN2, ATF4, SLC38A2, SAR1A. These genes are
+    annotated to adaptation to amino acid starvation. The perturbation was LRPPRC knockdown. Nutrient
+    availability was not measured, and these stress transcripts also respond to other inputs.
+  evidence:
+  - reference: url:https://pmc-oa-opendata.s3.amazonaws.com/PMC10961254.1/41587_2023_1948_MOESM3_ESM.xlsx
+    reference_title: Xu et al. Supplementary Table 10, supplementary_table10
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: The source values for these members (log2 of the reported expression ratio) are SESN2
+      +1.72, ATF4 +0.84, SLC38A2 +0.77, SAR1A +0.73.
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human UniProt Gene Ontology annotations, August 2026
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: Human GOA propagated through is_a and part_of identifies 4 annotated members in this
+      arm and 1 in the paired arm.

@@ -8,12 +8,11 @@ direction: DN
 n_genes: 144
 description: 'Xu et al. measured the transcriptional response to LRPPRC CRISPRi in human HEK293-idCas9
   cells. This arm contains 144 genes with lower expression relative to non-targeting controls. Source:
-  Supplementary Table 10, supplementary_table10. Use the whole-transcriptome differential expression worksheet
-  after seven days of induced CRISPRi. The matched controls carried non-targeting guides. Retain qval
-  < 0.05, max.CPM.between.KD.NTC ≥ 5 and DEGs_FC ≥ 1.5 or ≤ 1/1.5. Check DEGs_direction against the ratio.
-  Keep HGNC-approved symbols and unambiguous previous names or aliases. The table includes perturbations
-  with at least 50 cells. Nascent RNA and RNA turnover are separate measurements. Source file SHA-256
-  23a0a3f50cec9f37046626d974d090ce0efcf74f58354adf13ae4731de04a9bc.'
+  Supplementary Table 10, supplementary_table10. The authors measured steady-state RNA after seven days
+  of induced CRISPRi and compared it with non-targeting controls. Curation retained rows with qval < 0.05,
+  max.CPM.between.KD.NTC ≥ 5 and a knockdown-to-control expression ratio ≥ 1.5 or ≤ 1/1.5. Each retained
+  ratio agreed with DEGs_direction. Membership uses approved HGNC symbols after resolving unambiguous
+  historical names. The table includes perturbations with at least 50 cells. Source file SHA-256 23a0a3f50cec9f37046626d974d090ce0efcf74f58354adf13ae4731de04a9bc.'
 series: SERIES:XU_HEK293_CRISPRI_LRPPRC
 series_role: Lower expression after LRPPRC knockdown, including genes annotated to oxidative phosphorylation
 contexts:
@@ -56,20 +55,29 @@ associations:
     snippet: Filtered DEGs between perturbations with cell number ≥50 and NTC.
     explanation: The paper identifies the experiment and expression data supporting the contrast. The
       source values and member annotations ground the term interpretation.
+  - reference: PMID:37749268
+    reference_title: Dissecting key regulators of transcriptome kinetics through scalable single-cell
+      RNA profiling of pooled CRISPR screens.
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    snippet: substantial reduction in both turnover rates and expression levels across most mitochondrial
+      protein-coding genes
+    explanation: The authors directly report lower mitochondrial protein-coding RNA after LRPPRC knockdown.
+      Table 10 supplies the steady-state values for this pair.
   insight: confirmatory
 - term:
     id: GO:0005743
     label: mitochondrial inner membrane
   aspect: cellular_component
-  category: supporting_process
+  category: core_component
   confidence: medium
   specificity: broadly_expressed
   seed_source: curator_added
   recovery_status: annotation_supported
-  curator_note: 21 of 144 genes carry this term, including MT-ATP6, MT-CO1, MT-CO2, MRPL16, MT-ND4. A
-    distinct feature of the lower arm is the inner-membrane machinery encoded by mitochondrial RNA. Several
-    products come from the same primary transcripts, so their counts are not independent complex-level
-    observations.
+  curator_note: 21 of 144 lower transcripts encode proteins annotated to the mitochondrial inner membrane.
+    All 13 mitochondrial protein-coding transcripts fall in this arm, including MT-ATP6, MT-CO1 and MT-ND4.
+    Nuclear-encoded members include MRPL16, COQ3 and TIMM29. The mitochondrial transcripts have shared
+    precursors, so their decreases are correlated observations.
   evidence:
   - reference: url:https://pmc-oa-opendata.s3.amazonaws.com/PMC10961254.1/41587_2023_1948_MOESM3_ESM.xlsx
     reference_title: Xu et al. Supplementary Table 10, supplementary_table10
