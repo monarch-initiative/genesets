@@ -1,0 +1,97 @@
+study_id: PMID:34716922
+title: >-
+  Influence of basal media composition on barrier fidelity within human pluripotent stem cell-derived blood-brain
+  barrier models.
+year: 2021
+publication_status:
+  status: current
+  checked_on: "2026-12-31"
+provenance:
+  assessor: ai_agent
+  assessed_on: "2026-12-31"
+  checklist_version: "0.1"
+  sources_read: [full_text]
+  review_status: draft
+summary: >-
+  How the choice of medium changes stem-cell-derived brain endothelial cells. Three separate differentiations were
+  sequenced per medium. One was dropped as an outlier, which leaves two in that group. The reason given is clustering,
+  with no criterion. The pathway analysis is corrected and split by direction, but names no background. The signaling
+  differences it points to were checked by blotting.
+experiments:
+  - id: basal_media
+    description: Brain endothelial-like cells from CC3 stem cells in Neurobasal or DMEM/F12 medium.
+    taxon:
+      id: NCBITaxon:9606
+      label: Homo sapiens
+    assay: bulk_rna_seq
+    data_accessions: ['https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MTAB-8802']
+    replicate_unit: differentiation
+    groups:
+      - id: neurobasal
+        label: Neurobasal
+        n_samples: 3
+        n_replicates: 3
+      - id: dmem
+        label: DMEM/F12
+        n_samples: 3
+        n_replicates: 3
+        note: The authors left one of these out. Expression Atlas kept all three.
+    assessments:
+      - item: comparison_group
+        finding: ok
+      - item: independent_replication
+        finding: problem
+        effect: unknown
+        note: Two replicates are left in one group.
+        quotes:
+          - reference: PMID:34716922
+            snippet: a biological replicate refers to an independent iPSC differentiation
+          - reference: PMID:34716922
+            snippet: one of the DMEM samples was an outlier, so it was removed from downstream analysis
+gene_lists:
+  - id: authors_genes
+    made_by: authors
+    experiment: basal_media
+    test_groups: [dmem]
+    reference_groups: [neurobasal]
+    selection: DESeq2, higher and lower genes apart.
+  - id: atlas_up
+    gene_sets:
+      - "LIT:ATLAS_8802_CC3_BMEC_LIKE_NEUROBASAL_VS_DMEM_UP"
+    made_by: curator
+    experiment: basal_media
+    test_groups: [neurobasal]
+    reference_groups: [dmem]
+    direction: UP
+    selection: >-
+      Expression Atlas DESeq2 analysis, adjusted p < 0.05 and an absolute log2 fold change of at least 1.
+    n_genes: 1570
+    assessments:
+      - item: error_rate_control
+        finding: ok
+  - id: atlas_dn
+    gene_sets:
+      - "LIT:ATLAS_8802_CC3_BMEC_LIKE_NEUROBASAL_VS_DMEM_DN"
+    made_by: curator
+    experiment: basal_media
+    test_groups: [neurobasal]
+    reference_groups: [dmem]
+    direction: DN
+    selection: As for atlas_up.
+    n_genes: 1598
+    assessments:
+      - item: error_rate_control
+        finding: ok
+enrichment_analyses:
+  - id: kegg
+    gene_lists: [authors_genes]
+    method: KEGG pathway enrichment
+    cutoff: q < 0.1
+    assessments:
+      - item: direction_separated
+        finding: ok
+      - item: background
+        finding: not_reported
+      - item: multiple_testing
+        finding: ok
+        note: Pathways are chosen by q-value.
