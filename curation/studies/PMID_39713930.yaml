@@ -57,3 +57,31 @@ gene_lists:
       The reason for the difference from the published totals is undetermined. The direction of named hits and the
       deposited measurements remain usable.
     checked_on: '2026-12-31'
+- id: screen_ranking
+  made_by: authors
+  experiment: proteostat_sort
+  test_groups:
+  - high
+  reference_groups:
+  - low
+  direction: NA
+  selection: Rank the screen-wide results by the signed sum of standardized absolute log fold change and negative
+    log FDR. Preserve both tails of the screen.
+  universe: Gene-level results of the pooled K562 ProteoStat screen.
+enrichment_analyses:
+- id: figure_1c
+  gene_lists:
+  - screen_ranking
+  tool: GSEAPY
+  method: Preranked GSEA. The sign of the normalized enrichment score identifies the end of the screen ranking associated
+    with a term.
+  annotation_source: Gene Ontology biological process and cellular component
+  assessments:
+  - item: input_list
+    finding: ok
+    note: The methods describe the full signed MAGeCK ranking as input. Figure 1C displays a subset of terms from
+      that run.
+  - item: multiple_testing
+    finding: ok
+    note: Figure 1C encodes log10(1/FDR) by point color for each displayed GO term. The methods do not specify a term
+      inclusion cutoff. Figure 1D shows the separate gene-level results.
