@@ -1,0 +1,104 @@
+study_id: PMID:20497237
+title: >-
+  Optimization of the culturing conditions of human umbilical cord blood-derived endothelial colony-forming cells
+  under xeno-free conditions applying a transcriptomic approach.
+year: 2010
+publication_status:
+  status: current
+  checked_on: "2026-12-31"
+provenance:
+  assessor: ai_agent
+  assessed_on: "2026-12-31"
+  checklist_version: "0.1"
+  sources_read: [abstract]
+  review_status: draft
+summary: >-
+  How a serum-free medium changes endothelial colony-forming cells from cord blood. The cells come from one clone,
+  so the replicates are plates of the same cells. Only the abstract could be read here. The items on the enrichment
+  come from the notes made when the two sets were curated from the full paper.
+experiments:
+  - id: media
+    description: >-
+      Endothelial colony-forming cells of one clone in serum-containing EGM-2 or serum-free SF1 medium.
+    taxon:
+      id: NCBITaxon:9606
+      label: Homo sapiens
+    contexts:
+      - term:
+          id: CL:0009090
+          label: endothelial colony forming cell
+        context_type: cell_type
+    assay: expression_microarray
+    data_accessions: ['GEO:GSE20504']
+    replicate_unit: clone
+    groups:
+      - id: sf1
+        label: SF1, serum-free
+        n_samples: 5
+        n_replicates: 1
+        note: Five plates of one clone.
+      - id: egm2
+        label: EGM-2 with serum
+        n_samples: 5
+        n_replicates: 1
+        note: Five plates of one clone.
+    assessments:
+      - item: comparison_group
+        finding: ok
+        note: The media differ in many components, so the lists describe the whole change of medium.
+      - item: independent_replication
+        finding: problem
+        effect: unknown
+        note: >-
+          The set records describe the cells as monoclonal, from one source. Other donors could respond differently.
+gene_lists:
+  - id: authors_genes
+    made_by: authors
+    experiment: media
+    test_groups: [sf1]
+    reference_groups: [egm2]
+    selection: Twofold change and a false discovery rate below 0.01.
+    assessments:
+      - item: error_rate_control
+        finding: ok
+  - id: atlas_up
+    gene_sets:
+      - "LIT:ATLAS_20504_CORD_ECFC_SF1_UP"
+    made_by: curator
+    experiment: media
+    test_groups: [sf1]
+    reference_groups: [egm2]
+    direction: UP
+    selection: >-
+      Expression Atlas limma analysis, adjusted p < 0.05 and an absolute log2 fold change of at least 1.
+    n_genes: 510
+    assessments:
+      - item: error_rate_control
+        finding: ok
+  - id: atlas_dn
+    gene_sets:
+      - "LIT:ATLAS_20504_CORD_ECFC_SF1_DN"
+    made_by: curator
+    experiment: media
+    test_groups: [sf1]
+    reference_groups: [egm2]
+    direction: DN
+    selection: As for atlas_up.
+    n_genes: 522
+    assessments:
+      - item: error_rate_control
+        finding: ok
+enrichment_analyses:
+  - id: david
+    gene_lists: [authors_genes]
+    tool: DAVID
+    method: GO enrichment
+    assessments:
+      - item: direction_separated
+        finding: ok
+        note: Each direction has its own list.
+      - item: background
+        finding: not_reported
+      - item: multiple_testing
+        finding: not_reported
+        note: The tables label the statistic "P-value".

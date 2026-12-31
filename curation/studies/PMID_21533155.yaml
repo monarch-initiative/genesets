@@ -1,0 +1,133 @@
+study_id: PMID:21533155
+title: >-
+  Stroma regulates increased epithelial lateral cell adhesion in 3D culture: a role for actin/cadherin dynamics.
+year: 2011
+publication_status:
+  status: current
+  checked_on: "2026-12-31"
+provenance:
+  assessor: ai_agent
+  assessed_on: "2026-12-31"
+  checklist_version: "0.1"
+  sources_read: [full_text]
+  review_status: draft
+summary: >-
+  How prostate stromal cells respond to epithelial cells grown in 3D. Stromal cells of seven patients were each measured
+  with and without the epithelium, a sound paired design, and the gene list is corrected. The pathway analysis took
+  higher and lower genes together and gives impact factors, with no background and no correction. The three pathways
+  followed up were picked on several grounds and then tested.
+experiments:
+  - id: coculture
+    description: >-
+      Primary prostate stromal cells of seven patients, alone or with 3D BPH-1 acini on the other side of a culture
+      insert.
+    taxon:
+      id: NCBITaxon:9606
+      label: Homo sapiens
+    contexts:
+      - term:
+          id: CL:0002622
+          label: prostate stromal cell
+        context_type: cell_type
+    assay: expression_microarray
+    data_accessions: ['https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MEXP-2657']
+    replicate_unit: patient
+    design: Paired by patient.
+    groups:
+      - id: with_acini
+        label: With BPH-1 acini
+        n_samples: 7
+        n_replicates: 7
+      - id: alone
+        label: Stroma alone
+        n_samples: 7
+        n_replicates: 7
+    assessments:
+      - item: comparison_group
+        finding: ok
+      - item: independent_replication
+        finding: ok
+        quotes:
+          - reference: PMID:21533155
+            snippet: >-
+              we performed a microarray study using primary stroma from 7 patients (Table S1) cultured with or without
+              3D BPH-1 acini
+gene_lists:
+  - id: authors_genes
+    made_by: authors
+    experiment: coculture
+    test_groups: [with_acini]
+    reference_groups: [alone]
+    selection: >-
+      Paired test at p < 0.05 after false discovery correction, fold change above 1.5 and a difference in means above
+      50. Both directions.
+    n_genes: 4554
+    note: Counted in probes.
+    assessments:
+      - item: design_respected
+        finding: ok
+      - item: error_rate_control
+        finding: ok
+        quotes:
+          - reference: PMID:21533155
+            snippet: >-
+              adjusted to compensate for multiple testing using False discovery rate (1000 permutations)
+  - id: atlas_up
+    gene_sets:
+      - "LIT:ATLAS_2657_PROSTATE_STROMAL_BPH1_ACINI_COCULTURE_UP"
+    made_by: curator
+    experiment: coculture
+    test_groups: [with_acini]
+    reference_groups: [alone]
+    direction: UP
+    selection: >-
+      Expression Atlas limma analysis, adjusted p < 0.05 and an absolute log2 fold change of at least 1.
+    n_genes: 1195
+    assessments:
+      - item: error_rate_control
+        finding: ok
+  - id: atlas_dn
+    gene_sets:
+      - "LIT:ATLAS_2657_PROSTATE_STROMAL_BPH1_ACINI_COCULTURE_DN"
+    made_by: curator
+    experiment: coculture
+    test_groups: [with_acini]
+    reference_groups: [alone]
+    direction: DN
+    selection: As for atlas_up.
+    n_genes: 1051
+    assessments:
+      - item: error_rate_control
+        finding: ok
+enrichment_analyses:
+  - id: pathway_express
+    gene_lists: [authors_genes]
+    tool: Pathway-Express
+    method: Impact factors of KEGG pathways
+    assessments:
+      - item: direction_separated
+        finding: ok
+        note: Both directions enter together, but the method uses the fold change of each gene.
+      - item: background
+        finding: not_reported
+      - item: multiple_testing
+        finding: not_reported
+claims:
+  - id: three_pathways
+    statement: TGF-beta, chemokine and FGF signaling link stroma to epithelial adhesion.
+    quote:
+      reference: PMID:21533155
+      snippet: >-
+        Consideration of all these analyses led us to identify three interacting pathways: TGFβ, chemokine (MAPK)
+        and FGF signalling
+    rests_on: [authors_genes, pathway_express]
+    strength: hypothesis
+    other_support: independent_assay
+    assessments:
+      - item: claim_strength
+        finding: ok
+        note: Each pathway was then blocked. Only blocking TGF-beta2 had the effect.
+        quotes:
+          - reference: PMID:21533155
+            snippet: >-
+              Small molecule inhibition of TGFβ2 signalling but not of CXCL12 and FGF10 signalling led to a decrease

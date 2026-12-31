@@ -1,0 +1,107 @@
+study_id: PMID:23893515
+title: >-
+  Sumoylation at chromatin governs coordinated repression of a transcriptional program essential for cell growth and
+  proliferation.
+year: 2013
+publication_status:
+  status: current
+  checked_on: "2026-12-31"
+provenance:
+  assessor: ai_agent
+  assessed_on: "2026-12-31"
+  checklist_version: "0.1"
+  sources_read: [full_text]
+  review_status: draft
+summary: >-
+  What SUMO does on chromatin, with arrays of fibroblasts that lack its enzyme UBC9. The enrichment is run on changed
+  genes whose promoters carry SUMO, higher and lower apart. That is a good question, but the background is not stated.
+  If it was the whole genome, terms common among SUMO-marked promoters would show up whatever UBC9 does. No correction
+  is mentioned.
+experiments:
+  - id: ubc9_knockdown
+    description: WI38 lung fibroblasts with UBC9 shRNA or control shRNA.
+    taxon:
+      id: NCBITaxon:9606
+      label: Homo sapiens
+    contexts:
+      - term:
+          id: CL:0002553
+          label: fibroblast of lung
+        context_type: cell_type
+    assay: expression_microarray
+    data_accessions: ['https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MEXP-3778']
+    replicate_unit: culture
+    groups:
+      - id: shubc9
+        label: UBC9 shRNA
+        n_samples: 3
+        n_replicates: 3
+      - id: shct
+        label: Control shRNA
+        n_samples: 3
+        n_replicates: 3
+    assessments:
+      - item: comparison_group
+        finding: ok
+      - item: independent_replication
+        finding: ok
+        quotes:
+          - reference: PMID:23893515
+            snippet: Three biological replicates were run for each condition
+gene_lists:
+  - id: sumo_marked_genes
+    made_by: authors
+    experiment: ubc9_knockdown
+    test_groups: [shubc9]
+    reference_groups: [shct]
+    selection: >-
+      Of 1,945 changed genes, those with SUMO1 or SUMO2 at the promoter. Higher and lower apart.
+    assessments:
+      - item: error_rate_control
+        finding: ok
+        note: The set records give a Bonferroni cutoff for the changed genes.
+  - id: atlas_up
+    gene_sets:
+      - "LIT:ATLAS_3778_WI38_UBE2I_KNOCKDOWN_UP"
+    made_by: curator
+    experiment: ubc9_knockdown
+    test_groups: [shubc9]
+    reference_groups: [shct]
+    direction: UP
+    selection: >-
+      Expression Atlas limma analysis, adjusted p < 0.05 and an absolute log2 fold change of at least 1.
+    n_genes: 427
+    assessments:
+      - item: error_rate_control
+        finding: ok
+  - id: atlas_dn
+    gene_sets:
+      - "LIT:ATLAS_3778_WI38_UBE2I_KNOCKDOWN_DN"
+    made_by: curator
+    experiment: ubc9_knockdown
+    test_groups: [shubc9]
+    reference_groups: [shct]
+    direction: DN
+    selection: As for atlas_up.
+    n_genes: 448
+    assessments:
+      - item: error_rate_control
+        finding: ok
+enrichment_analyses:
+  - id: david
+    gene_lists: [sumo_marked_genes]
+    tool: DAVID
+    method: Functional annotation
+    assessments:
+      - item: direction_separated
+        finding: ok
+        quotes:
+          - reference: PMID:23893515
+            snippet: >-
+              DAVID ontology analysis of up-regulated (A) and down-regulated (B) genes marked by SUMO1 and/or SUMO2
+              in their promoters
+      - item: background
+        finding: not_reported
+        note: The right one would be all genes with SUMO at the promoter.
+      - item: multiple_testing
+        finding: not_reported
