@@ -10,12 +10,12 @@ series_role: Lower after 100 nM calcitriol for 24 h relative to untreated cells
 n_genes: 53
 description: '53 approved human genes with lower RNA abundance in the comparison of 100 nM calcitriol
   for 24 h versus untreated cells in purified human peripheral-blood CLL B cells. Gerousi et al., Table
-  S2, headed Table 2 on pages S4–S6 (“Down-Regulated Genes”), supplies the membership. Read all 85 rows
-  from the printed higher and lower columns, joining gene names split across lines. The authors used DESeq2,
-  nominal P ≤ 0.05 and absolute log2 fold change ≥ 1. Cells came from six patients. 57 signed source rows
-  map to 53 unique HGNC symbols. Stable gene IDs, where supplied, take precedence over symbols. Remaining
-  names require an approved symbol or an unambiguous historical mapping. Rows with unresolved identities
-  are excluded. Source: https://pmc-oa-opendata.s3.amazonaws.com/PMC7828837.1/cancers-13-00285-s001.pdf'
+  S2, headed Table 2 on pages S4–S6 (“Down-Regulated Genes”), supplies the membership. The higher and
+  lower columns contain 85 genes in total. Gene names split across printed lines were rejoined. The authors
+  used DESeq2, nominal P ≤ 0.05 and absolute log2 fold change ≥ 1. Cells came from six patients. 57 signed
+  source rows map to 53 unique HGNC symbols. Stable gene IDs, where supplied, take precedence over symbols.
+  Remaining names require an approved symbol or an unambiguous historical mapping. Rows with unresolved
+  identities are excluded. Source: https://pmc-oa-opendata.s3.amazonaws.com/PMC7828837.1/cancers-13-00285-s001.pdf'
 contexts:
 - term:
     id: CL:0000236
@@ -44,14 +44,6 @@ associations:
     evidence_source: IN_VITRO
     supports: SUPPORT
     explanation: The supplement lists SYT1, VAMP7 among the lower transcripts.
-  - reference: PMID:33466695
-    reference_title: The Calcitriol/Vitamin D Receptor System Regulates Key Immune Signaling Pathways
-      in Chronic Lymphocytic Leukemia.
-    evidence_source: IN_VITRO
-    supports: NEUTRAL
-    explanation: The primary article provides the study context. The signed membership comes from the
-      cited supplement.
-    snippet: calcitriol-treated and non-treated CLL cells from 6 patients
 - term:
     id: GO:0050900
     label: leukocyte migration
@@ -70,18 +62,38 @@ associations:
     evidence_source: IN_VITRO
     supports: SUPPORT
     explanation: The supplement lists S100A8, S100A9 among the lower transcripts.
+- term:
+    id: GO:0005509
+    label: calcium ion binding
+  aspect: molecular_function
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: Seven lower genes encode calcium-binding proteins, including the related calgranulins
+    as well as vesicle- and actin-associated members. RNA abundance gives no measure of calcium signaling.
+    Human GOA assigns 7 of 53 members to this term or a descendant (PPP2R3B, S100A8, S100A9, SCIN, STAB1,
+    SYT1, UNC13A).
+  evidence:
+  - reference: url:https://pmc-oa-opendata.s3.amazonaws.com/PMC7828837.1/cancers-13-00285-s001.pdf
+    reference_title: Gerousi et al., Table S2, headed Table 2 on pages S4–S6
+    evidence_source: IN_VITRO
+    supports: SUPPORT
+    explanation: The lower supplemental rows include S100A8, SYT1, SCIN.
 published_analyses:
 - reference: PMID:33466695
   reference_title: The Calcitriol/Vitamin D Receptor System Regulates Key Immune Signaling Pathways in
     Chronic Lymphocytic Leukemia.
   analysis_role: original
-  method: Figure 2, GO and pathway enrichment
-  correction_status: corrected
-  flaws:
-  - type: direction_pooled
-    note: The GO analysis uses the combined 85 DEGs before the split by sign.
-  summary: The authors describe calcium ion binding, leukocyte-related processes and migration for the
-    combined 85 DEGs, at q < 0.1.
+  method: Figure 2B, enrichment of the combined differential list
+  summary: The authors report localization, cell migration and motility, locomotion and secretion, plus
+    molecular functions including calcium ion binding. These results describe the entire 85-gene input.
   reported_terms:
   - reported_label: calcium ion binding
+    authors_stance: highlighted
+  - reported_label: cell migration and motility
+    authors_stance: highlighted
+  - reported_label: secretion
     authors_stance: highlighted
