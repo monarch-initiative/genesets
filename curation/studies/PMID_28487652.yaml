@@ -11,7 +11,7 @@ provenance:
   assessed_on: "2026-12-31"
   checklist_version: "0.1"
   sources_read: [full_text, supplement]
-  review_status: draft
+  review_status: double_assessed
 summary: >-
   Arrays of immortalized coronary artery endothelial cells after a single dose of X-rays. GO terms were selected at a raw
   p-value of 0.001. For the lower genes at 2 Gy that makes no difference to the main result, because the cell-cycle terms are
@@ -20,7 +20,7 @@ summary: >-
 experiments:
   - id: xray_arrays
     description: >-
-      Telomerase-immortalized human coronary artery endothelial cells 1, 7 and 14 days after 0.5 or 2 Gy of X-rays
+      Telomerase-immortalized human coronary artery endothelial cells 1, 7 and 14 days after 0.05, 0.1, 0.5 or 2 Gy of X-rays
       or sham irradiation.
     taxon:
       id: NCBITaxon:9606
@@ -31,6 +31,7 @@ experiments:
           label: endothelial cell
         context_type: cell_type
     assay: expression_microarray
+    platform: Affymetrix Human Gene 2.0 ST
     data_accessions: ["https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MTAB-5054"]
     replicate_unit: culture of one cell line
     groups:
@@ -55,7 +56,7 @@ gene_lists:
     experiment: xray_arrays
     test_groups: [irradiated_2gy_day1]
     reference_groups: [sham_day1]
-    selection: Fold change above 1.5 and Benjamini-Hochberg adjusted p < 0.05, higher and lower genes kept apart.
+    selection: Two-way ANOVA, absolute fold change above 1.5 and Benjamini-Hochberg adjusted p < 0.05, higher and lower genes kept apart.
     assessments:
       - item: error_rate_control
         finding: ok

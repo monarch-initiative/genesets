@@ -11,7 +11,7 @@ provenance:
   assessed_on: "2026-12-31"
   checklist_version: "0.1"
   sources_read: [full_text, supplement]
-  review_status: draft
+  review_status: double_assessed
 summary: >-
   Single-nucleus RNA-Seq of kidney from 15 people. The paper checks its clusters for donor and processing effects and flags
   three of them as possible artifacts. Its supplement shows a wider limit: one person supplies most of the medulla, and so 73
@@ -28,7 +28,7 @@ experiments:
           label: kidney
         context_type: anatomical_structure
     assay: single_cell_rna_seq
-    platform: snDrop-seq
+    platform: snDrop-seq, Illumina HiSeq 2500
     replicate_unit: individual
     design: Each cluster is compared with all other nuclei, pooled over individuals and tissue processing.
     groups:
@@ -71,7 +71,9 @@ gene_lists:
     made_by: msigdb
     experiment: kidney_nuclei
     test_groups: [nuclei]
-    selection: From the authors' cluster markers in Supplementary Data 7 (Wilcoxon test, adjusted p < 0.05).
+    selection: >-
+      Supplementary Data 7, Seurat Wilcoxon test on genes detected in at least 25% of nuclei
+      within a cluster, adjusted p < 0.05. Cluster labels come from Supplementary Data 5.
     note: Clusters 5, 12 and 17, which the authors set aside as possible artifacts and MSigDB kept.
     assessments:
       - item: error_rate_control
