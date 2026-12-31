@@ -13,11 +13,11 @@ provenance:
   - supplement
   review_status: draft
 summary: The global expression comparisons use complementary cells from the screen. They estimate differences
-  relative to that mixture of perturbations.
-  Table S5 reports log(pval)-hypergeom for the initial test and Significance_score for the
-  background-corrected log p-value. Its pval-empirical column counts background draws with a smaller
-  p-value. For the NKX2-5 pair, curation selected among reported rows by fold change and CPM alone,
-  without an additional p-value or FDR cutoff. The paper specifies FDR < 0.1 for its Manhattan plots.
+  relative to that mixture of perturbations. Table S5 reports log(pval)-hypergeom for the initial test
+  and Significance_score for the background-corrected log p-value. Its pval-empirical column counts background
+  draws with a smaller p-value. For the NKX2-5 pair, curation selected among reported rows by fold change
+  and CPM alone, without an additional p-value or FDR cutoff. The paper specifies FDR < 0.1 for its Manhattan
+  plots.
 experiments:
 - id: wtc11_cm_pilot
   description: Single-cell RNA profiles from WTC11 iPSC-derived differentiating cardiomyocyte cultures.
@@ -32,6 +32,10 @@ experiments:
     label: NKX2-5 CRISPRi, NKX2-5_PROM1
   - id: complement_nkx2_5
     label: All complementary cells for NKX2-5_PROM1 in this screen
+  - id: tbx5
+    label: TBX5 CRISPRi, TBX5_PROM1
+  - id: complement_tbx5
+    label: All complementary cells for TBX5_PROM1 in this screen
   assessments:
   - item: comparison_group
     finding: problem
@@ -67,4 +71,30 @@ gene_lists:
   - LIT:SIVAKUMAR_WTC11_CM_CRISPRI_NKX2-5_DN
   n_genes: 266
   selection: WTC11-lenti-CMPilot, annotation NKX2-5_PROM1, region chr5:173234812-173235812. max(cpm_perturb,cpm_bg)
+    ≥ 5 and fc ≤ 2/3, mapped to unique approved HGNC symbols.
+- id: tbx5_up
+  made_by: curator
+  experiment: wtc11_cm_pilot
+  test_groups:
+  - tbx5
+  reference_groups:
+  - complement_tbx5
+  direction: UP
+  gene_sets:
+  - LIT:SIVAKUMAR_WTC11_CM_CRISPRI_TBX5_UP
+  n_genes: 59
+  selection: WTC11-lenti-CMPilot, annotation TBX5_PROM1, region chr12:114405644-114406644. max(cpm_perturb,cpm_bg)
+    ≥ 5 and fc ≥ 1.5, mapped to unique approved HGNC symbols.
+- id: tbx5_dn
+  made_by: curator
+  experiment: wtc11_cm_pilot
+  test_groups:
+  - tbx5
+  reference_groups:
+  - complement_tbx5
+  direction: DN
+  gene_sets:
+  - LIT:SIVAKUMAR_WTC11_CM_CRISPRI_TBX5_DN
+  n_genes: 46
+  selection: WTC11-lenti-CMPilot, annotation TBX5_PROM1, region chr12:114405644-114406644. max(cpm_perturb,cpm_bg)
     ≥ 5 and fc ≤ 2/3, mapped to unique approved HGNC symbols.
