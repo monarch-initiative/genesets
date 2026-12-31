@@ -8,12 +8,12 @@ direction: NA
 n_genes: 82
 series: SERIES:TSUI_A549_XBP1S_HIGH_MANNOSE_HHL
 series_role: higher high-mannose lectin binding following genetic perturbation
-description: 'Tsui et al. screened A549 lung adenocarcinoma cells. Genome-wide knockout in XBP1s-induced cells.
+description: Tsui et al. screened A549 lung adenocarcinoma cells. Genome-wide knockout in XBP1s-induced cells.
   Compare the highest and lowest quartiles of binding to HHL, a high-mannose-binding lectin. Supplementary Dataset
-  2, Figure 2, worksheet SourceData_Fig2-2_GenomeWide_Re, supplies the gene-level results. Selection used Workbook
-  10%FDR flag equals 1, split by signed combined casTLE effect. This set contains the high phenotype hits. 84
-  selected source rows map to 82 distinct approved human symbols. The source column is labeled “10%FDR”. Unmapped
-  source identifiers excluded: AC026461.1, AP000974.1.'
+  2, Figure 2, worksheet SourceData_Fig2-2_GenomeWide_Re, supplies the gene-level results. Positive combined casTLE
+  effect and a value of 1 in the “10%FDR” column define this arm. The paper reports 109 regulators. The deposited
+  worksheet flags 107 distinct gene IDs (84 positive and 23 negative). All flagged effects have a sign. Two positive-effect
+  identifiers, AC026461.1 and AP000974.1, have no approved symbol in the HGNC mapping, leaving 82 HIGH members.
 contexts:
 - term:
     id: EFO:0001086
@@ -47,9 +47,10 @@ associations:
   - reference: PMID:39557836
     reference_title: CRISPR screens and lectin microarrays identify high mannose N-glycan regulators.
     evidence_source: IN_VITRO
-    supports: NEUTRAL
-    snippet: Genome-wide CRISPR screen uncovers the expanded network of genes regulating high mannose
-    explanation: The paper identifies the assay used to obtain the source table.
+    supports: SUPPORT
+    explanation: The paper singles out MAN1A2 and MGAT1, both in the HIGH membership. Only MAN1A2 of these two
+      carries GO:0006491 in the pinned human GOA.
+    snippet: biosynthetic enzymes directly involved in N-glycan maturation
 - term:
     id: GO:0005794
     label: Golgi apparatus
@@ -59,10 +60,9 @@ associations:
   specificity: broadly_expressed
   seed_source: enrichment_recovered
   recovery_status: annotation_supported
-  insight: mechanistic
-  curator_note: 21 of 82 hits carry this annotation, including ARF1, ARL1, COG1, MAN1A2. Golgi trafficking and
-    processing proteins both occur among the knockouts with higher HHL staining. This compartment supplies an
-    explanation for altered surface glycan display.
+  insight: confirmatory
+  curator_note: The 21 HIGH hits annotated to the Golgi apparatus include ARF1, ARL1, COG1 and MAN1A2. This is
+    an expected compartment for the trafficking and glycan-processing machinery implicated by surface HHL staining.
   evidence:
   - reference: PMID:39557836
     reference_title: CRISPR screens and lectin microarrays identify high mannose N-glycan regulators.
@@ -77,3 +77,32 @@ associations:
     p_value: 6.758104e-07
     p_adjust: 0.02836241
     overlap: 21
+- term:
+    id: GO:0071816
+    label: tail-anchored membrane protein insertion into ER membrane
+  aspect: biological_process
+  category: supporting_process
+  confidence: high
+  specificity: broadly_expressed
+  seed_source: enrichment_recovered
+  recovery_status: annotation_supported
+  insight: mechanistic
+  curator_note: GET1, GET3, GET4 and CAMLG are all four annotated hits. Disruption of each increased HHL binding,
+    and Retro-2 treatment also increased staining. These convergent results support a role for ER insertion of
+    tail-anchored proteins in glycan display. Mislocalization of Golgi proteins is the authors’ proposed explanation.
+  evidence:
+  - reference: PMID:39557836
+    reference_title: CRISPR screens and lectin microarrays identify high mannose N-glycan regulators.
+    evidence_source: IN_VITRO
+    supports: SUPPORT
+    explanation: Supplementary Dataset 2, Fig. 2b, has positive combined effects for GET1 (WRB, row 4, +2.8),
+      GET3 (ASNA1, row 18, +2.1), GET4 (row 21, +1.5) and CAMLG (row 65, +1.5). Figure 2d shows an increased HHL
+      signal with Retro-2 in A549 cells.
+  enrichment_stats:
+    method: fisher
+    p_adjust_method: bonferroni
+    p_value: 5.516344e-07
+    p_adjust: 0.02315099
+    overlap: 4
+study_records:
+- PMID:39557836
