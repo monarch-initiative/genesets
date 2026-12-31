@@ -1,0 +1,66 @@
+gene_set_id: LIT:HIJAZI_NTERA2_TRAMETINIB_PHOSPHOPROTEOME_DN
+gene_set_name: HIJAZI_NTERA2_TRAMETINIB_PHOSPHOPROTEOME_DN
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 110
+description: 'Genes encoding proteins with lower phosphopeptide signal in NTERA2 testicular carcinoma cells after
+  500 nM trametinib for 1 h versus DMSO. Dataset 1 reports three biological replicates with two technical runs per
+  condition. Join matched rows from ids, pvalues and Log2FoldChange. Require a reported P < 0.05, absolute log2 change
+  > 1, and explicit serine, threonine or tyrosine site assignments throughout the site label. Require the listed UniProt
+  accessions to resolve to one approved HGNC gene. Drop genes with qualifying sites in opposite directions. The workbook
+  labels the statistic pvalue and does not document an adjusted value for this column. Site intensity can reflect
+  protein abundance as well as phosphorylation. Dataset 1, NTERA2 MEKi_vs_NTERA2 Control. Supplement: https://pmc-oa-opendata.s3.amazonaws.com/PMC9184568.1/mmc2.zip'
+series: SERIES:HIJAZI_NTERA2_TRAMETINIB_PHOSPHOPROTEOME
+series_role: Lower phosphopeptide signal after 500 nM trametinib for 1 h versus DMSO in NTERA2.
+contexts:
+- context_type: chemical_perturbagen
+  term:
+    id: CHEBI:75998
+    label: trametinib
+  role_note: The test culture received 500 nM trametinib for 1 h.
+associations:
+- term:
+    id: GO:0000165
+    label: MAPK cascade
+  aspect: biological_process
+  category: core_process
+  confidence: high
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: ERK pathway proteins show lower site signals after MEK inhibition in these cells. 6 of 110 members
+    have human GOA annotations to this term or its descendants. Examples with signed log2 changes include MAPK1 (threonine
+    185, -15.91), RAF1 (serine 25, -11.61), JUN (threonine 231, serine 243, -7.92), MAPK3 (tyrosine 204, -5.18).
+  evidence:
+  - reference: PMID:35513296
+    reference_title: eEF2K Activity Determines Synergy to Cotreatment of Cancer Cells With PI3K and MEK Inhibitors.
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    snippet: the activity markers p-ERK1/2 for MAPK pathway
+    explanation: The authors assayed ERK phosphorylation as a pathway readout. Dataset 1 supplies the signed inhibitor-versus-DMSO
+      sites in this cell line.
+- term:
+    id: GO:0030036
+    label: actin cytoskeleton organization
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: mechanistic
+  curator_note: Lower signals extend to actin-associated proteins beyond the MAPK pathway. 9 of 110 members have human
+    GOA annotations to this term or its descendants. Examples with signed log2 changes include KRT8 (serine 15, -3.93),
+    MYO5A (threonine 1650, -2.71), EHBP1 (serine 656, -2.33), CNN3 (serine 293, tyrosine 272, -2.21).
+  evidence:
+  - reference: PMID:35513296
+    reference_title: eEF2K Activity Determines Synergy to Cotreatment of Cancer Cells With PI3K and MEK Inhibitors.
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    snippet: treated for 1 h with MEKi and PI3Ki at 500 nM individually or in combination
+    explanation: The paper documents this comparison. Membership and direction come from Dataset 1, NTERA2 MEKi_vs_NTERA2
+      Control. The GO assignment is grounded in the indicated members.
