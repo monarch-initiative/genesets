@@ -10,7 +10,7 @@ provenance:
   assessed_on: "2026-12-31"
   checklist_version: "0.1"
   sources_read: [full_text, supplement]
-  review_status: draft
+  review_status: double_assessed
 summary: >-
   Activation of young LINE-1 elements in mouse embryonic stem cells, and the genes that change with it. The abstract reports
   that the higher genes are enriched for neuronal terms. The authors' own length-corrected analysis removes that
@@ -30,10 +30,11 @@ experiments:
           label: embryonic stem cell
         context_type: cell_type
     assay: bulk_rna_seq
+    platform: Illumina NovaSeq 6000, stranded total RNA, paired-end 100 bp
     data_accessions: [GEO:GSE212329]
     replicate_unit: replicate culture of a clone
     design: >-
-      Each clone with doxycycline against the same clone without it, in two activator clones and one control clone.
+      Each clone with doxycycline against the same clone without it, in two activator clones and control clone VPR-B7.
     groups:
       - id: activated
         label: Activator clones VPR-B4 and VPR-D4 with doxycycline
@@ -62,8 +63,14 @@ gene_lists:
     test_groups: [activated]
     reference_groups: [uninduced]
     direction: UP
-    selection: DESeq2, adjusted p < 0.01 in both activator clones.
+    selection: >-
+      DESeq2 Wald statistics recalibrated with fdrtool, Benjamini-Hochberg adjusted p < 0.01
+      in both activator clones. Genes called differential in VPR-B7 were excluded.
     n_genes: 923
+    note: >-
+      The paper reports 923. The linked set reconstructs the increase from Dataset EV6d,
+      requiring a positive change in both clones and excluding repeat families. Its 922 rows
+      yield 921 distinct symbols.
     assessments:
       - item: error_rate_control
         finding: ok

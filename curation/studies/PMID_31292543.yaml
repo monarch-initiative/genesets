@@ -9,13 +9,13 @@ provenance:
   assessor: ai_agent
   assessed_on: "2026-12-31"
   checklist_version: "0.1"
-  sources_read: [full_text, supplement]
-  review_status: draft
+  sources_read: [full_text, supplement, deposited_data]
+  review_status: double_assessed
 summary: >-
   Single-cell RNA-Seq of liver from nine donors. The marker table that MSigDB's sets come from is cut at a raw p-value of 0.01,
   although it prints corrected values too. In clusters of more than about 110 cells this changes nothing, because every
   marker above twofold also passes correction. In the small clusters many don't, and those sets contain genes with no
-  statistical support.
+  support after multiple-testing correction.
 experiments:
   - id: liver_atlas
     description: >-
@@ -29,6 +29,7 @@ experiments:
           label: liver
         context_type: anatomical_structure
     assay: single_cell_rna_seq
+    platform: mCEL-Seq2, Illumina HiSeq 2500 and 3000
     data_accessions: [GEO:GSE124395]
     replicate_unit: donor
     design: Each cluster is compared with all other cells, pooled over donors and preparations.
@@ -40,7 +41,7 @@ experiments:
     assessments:
       - item: independent_replication
         finding: ok
-        note: Nine donors overall. The smallest clusters have three to eight cells.
+        note: Nine donors overall. Two clusters have only one cell each. Among the linked sets, cluster 32 has just three.
         quotes:
           - reference: PMID:31292543
             snippet: assembled an atlas consisting of 10,372 cells from nine donors
@@ -76,9 +77,9 @@ gene_lists:
     experiment: liver_atlas
     test_groups: [cells]
     selection: >-
-      From the authors' cluster markers in Supplementary Data Table 1, listed at raw p < 0.01. MSigDB kept those
+      From the authors' RaceID diffexpnb cluster markers in Supplementary Data Table 1, listed at raw p < 0.01. MSigDB kept those
       above twofold.
-    note: Clusters where every marker above twofold has a corrected p-value below 0.05.
+    note: All markers above twofold pass correction here, even in the three-cell cluster 32.
     recheck:
       outcome: holds
       method: Compared the raw and corrected p-values of every marker above twofold in Supplementary Data Table 1.

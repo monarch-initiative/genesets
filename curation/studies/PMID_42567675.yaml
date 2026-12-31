@@ -9,8 +9,8 @@ provenance:
   assessor: ai_agent
   assessed_on: "2026-12-31"
   checklist_version: "0.1"
-  sources_read: [full_text]
-  review_status: draft
+  sources_read: [full_text, deposited_data]
+  review_status: double_assessed
 summary: >-
   Genome-wide knockout screens for genes that control splicing of an XBP1 intron. Knockouts that raise and lower
   splicing were called separately and then tested for GO terms as one list. The background is the right one, the genes in the
@@ -28,14 +28,20 @@ experiments:
           label: tunicamycin
         context_type: chemical_perturbagen
     assay: crispr_or_rnai_screen
-    replicate_unit: screen (cell line and treatment)
+    platform: CRASP-seq dual Cas9/Cas12a library targeting 18,302 genes, Illumina NovaSeq 6000
+    data_accessions: [GEO:GSE312839]
+    replicate_unit: independent screen within a cell line and treatment
+    design: Three cell lines, each screened with and without tunicamycin.
     groups:
       - id: knockouts
         label: Guide-expressing cells across the six screens
+        n_samples: 6
     assessments:
       - item: independent_replication
-        finding: ok
-        note: A hit must appear in two of the six screens.
+        finding: not_reported
+        note: >-
+          GSE312839 lists one sample per cell line and treatment. Requiring a hit in two
+          screens checks recurrence across conditions. Replication within each condition is unclear.
         quotes:
           - reference: PMID:42567675
             snippet: a gene was also required to be a hit in at least two screens from a total of six screens
@@ -45,7 +51,8 @@ gene_lists:
     experiment: craspseq_screens
     test_groups: [knockouts]
     selection: >-
-      Change in intron retention at FDR 0.05, most guides agreeing, a hit in at least two screens. Both directions.
+      Change in intron retention exceeding the direction-specific FDR 0.05 threshold at gene level
+      and for more than half the guides, in at least two screens. Both directions.
     universe: Protein-coding genes in the library
     assessments:
       - item: error_rate_control
