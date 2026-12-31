@@ -1,0 +1,115 @@
+study_id: PMID:32066986
+title: >-
+  Single-cell analysis of olfactory neurogenesis and differentiation in adult humans.
+year: 2020
+publication_status:
+  status: current
+  checked_on: "2026-12-31"
+provenance:
+  assessor: ai_agent
+  assessed_on: "2026-12-31"
+  checklist_version: "0.1"
+  sources_read: [full_text, supplement]
+  review_status: draft
+summary: >-
+  Single-cell RNA-Seq of nasal mucosa from four adults. Markers were found by comparing cells, not donors, so the p-values
+  say nothing about whether a marker would recur in another person. That matters most for the six clusters below that take
+  at least 80% of their cells from one donor. One of them, the respiratory secretory cells, has no cell from anyone else.
+experiments:
+  - id: nasal_mucosa
+    description: 28,726 cells from olfactory and respiratory mucosa of four adults having nasal or skull base surgery.
+    taxon:
+      id: NCBITaxon:9606
+      label: Homo sapiens
+    contexts:
+      - term:
+          id: UBERON:0001826
+          label: nasal cavity mucosa
+        context_type: anatomical_structure
+    assay: single_cell_rna_seq
+    platform: 10x Genomics Chromium
+    replicate_unit: donor
+    design: Each cluster is compared with all other cells, pooled over donors.
+    groups:
+      - id: cells
+        label: Cells of all clusters
+        n_samples: 28726
+        n_replicates: 4
+    assessments:
+      - item: independent_replication
+        finding: ok
+        note: Four donors overall. Several clusters have fewer; see the gene lists.
+      - item: group_balance
+        finding: problem
+        effect: unknown
+        note: >-
+          Donors contribute very unequally to clusters (Supplementary Table 2), so a cluster's markers can include
+          differences between donors.
+gene_lists:
+  - id: one_donor_clusters
+    gene_sets:
+      - "MSIGDB:DURANTE_ADULT_OLFACTORY_NEUROEPITHELIUM_MATURE_NEURONS"
+      - "MSIGDB:DURANTE_ADULT_OLFACTORY_NEUROEPITHELIUM_OLFACTORY_ENSHEATHING_GLIA"
+      - "MSIGDB:DURANTE_ADULT_OLFACTORY_NEUROEPITHELIUM_RESPIRATORY_COLUMNAR_CELLS"
+      - "MSIGDB:DURANTE_ADULT_OLFACTORY_NEUROEPITHELIUM_RESPIRATORY_EPITHELIAL_CELLS"
+      - "MSIGDB:DURANTE_ADULT_OLFACTORY_NEUROEPITHELIUM_RESPIRATORY_HORIZONTAL_BASAL_CELLS"
+      - "MSIGDB:DURANTE_ADULT_OLFACTORY_NEUROEPITHELIUM_RESPIRATORY_SECRETORY_CELLS"
+    made_by: msigdb
+    experiment: nasal_mucosa
+    test_groups: [cells]
+    selection: >-
+      From the authors' cluster markers in Supplementary Table 3 (Wilcoxon test, Bonferroni). MSigDB kept average
+      log fold change above 1 and adjusted p < 0.05.
+    note: Markers of the six clusters that take at least 80% of their cells from one donor.
+    recheck:
+      outcome: not_testable
+      method: >-
+        Counted cells per donor in Supplementary Table 2. Testing the markers across donors needs the count matrix,
+        which was not reanalyzed.
+      result: >-
+        One donor supplies all 1,035 respiratory secretory cells, 163 of 164 respiratory epithelial cells, 227 of 251 ensheathing
+        glia, 200 of 222 mature neurons, 570 of 663 columnar cells and 1,237 of 1,532 respiratory horizontal basal cells.
+      script: scripts/recheck_studies.py
+      checked_on: "2026-12-31"
+    assessments:
+      - item: error_rate_control
+        finding: ok
+      - item: design_respected
+        finding: problem
+        effect: weakens
+        note: >-
+          Cells are the unit of the test. With nearly all of them from one person, a cluster's identity and that
+          person's state can't be told apart.
+        quotes:
+          - reference: PMID:32066986
+            snippet: two-sided non-parametric Wilcoxon rank sum test was utilized
+  - id: other_clusters
+    gene_sets:
+      - "MSIGDB:DURANTE_ADULT_OLFACTORY_NEUROEPITHELIUM_BOWMANS_GLAND"
+      - "MSIGDB:DURANTE_ADULT_OLFACTORY_NEUROEPITHELIUM_B_CELLS"
+      - "MSIGDB:DURANTE_ADULT_OLFACTORY_NEUROEPITHELIUM_CD4_T_CELLS"
+      - "MSIGDB:DURANTE_ADULT_OLFACTORY_NEUROEPITHELIUM_CD8_T_CELLS"
+      - "MSIGDB:DURANTE_ADULT_OLFACTORY_NEUROEPITHELIUM_FIBROBLASTS_STROMAL_CELLS"
+      - "MSIGDB:DURANTE_ADULT_OLFACTORY_NEUROEPITHELIUM_GLOBOSE_BASAL_CELLS"
+      - "MSIGDB:DURANTE_ADULT_OLFACTORY_NEUROEPITHELIUM_IMMATURE_NEURONS"
+      - "MSIGDB:DURANTE_ADULT_OLFACTORY_NEUROEPITHELIUM_MACROPHAGES"
+      - "MSIGDB:DURANTE_ADULT_OLFACTORY_NEUROEPITHELIUM_MAST_CELLS"
+      - "MSIGDB:DURANTE_ADULT_OLFACTORY_NEUROEPITHELIUM_NK_CELLS"
+      - "MSIGDB:DURANTE_ADULT_OLFACTORY_NEUROEPITHELIUM_OLFACTORY_HORIZONTAL_BASAL_CELLS"
+      - "MSIGDB:DURANTE_ADULT_OLFACTORY_NEUROEPITHELIUM_OLFACTORY_MICROVILLAR_CELLS"
+      - "MSIGDB:DURANTE_ADULT_OLFACTORY_NEUROEPITHELIUM_PLASMA_CELLS"
+      - "MSIGDB:DURANTE_ADULT_OLFACTORY_NEUROEPITHELIUM_RESPIRATORY_CILIATED_CELLS"
+      - "MSIGDB:DURANTE_ADULT_OLFACTORY_NEUROEPITHELIUM_SUSTENTACULAR_CELLS"
+      - "MSIGDB:DURANTE_ADULT_OLFACTORY_NEUROEPITHELIUM_VASCULAR_SMOOTH_MUSCLE_CELLS"
+    made_by: msigdb
+    experiment: nasal_mucosa
+    test_groups: [cells]
+    selection: As for one_donor_clusters.
+    note: In these clusters the largest donor supplies between 37% and 72% of the cells.
+    assessments:
+      - item: error_rate_control
+        finding: ok
+      - item: design_respected
+        finding: problem
+        effect: unknown
+        note: Cells are the unit of the test, not donors.

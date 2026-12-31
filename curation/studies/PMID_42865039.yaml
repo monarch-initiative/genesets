@@ -1,0 +1,166 @@
+study_id: PMID:42865039
+title: >-
+  Genome-wide CRISPR screens identify shared and context-specific regulators of podocyte resistance to
+  oxidative injury.
+year: 2026
+publication_status:
+  status: current
+  checked_on: "2026-12-31"
+provenance:
+  assessor: ai_agent
+  assessed_on: "2026-12-31"
+  checklist_version: "0.1"
+  sources_read: [full_text, supplement]
+  review_status: draft
+summary: >-
+  Genome-wide CRISPR knockout screens in cultured human podocytes given Adriamycin or hydrogen peroxide. Almost no
+  gene passes an FDR of 0.05, and the authors say so. They define hits by a nominal p-value and a twofold change instead.
+  The lists are therefore largely noise as far as the statistics can tell, and terms enriched in them inherit that doubt. The
+  authors call the screens exploratory, but the abstract presents the lists as identified genes.
+experiments:
+  - id: podocyte_screens
+    description: >-
+      Pooled knockout screens in differentiated, conditionally immortalized human podocytes. Surviving cells were collected
+      after 48 hours of Adriamycin or hydrogen peroxide, or no treatment.
+    taxon:
+      id: NCBITaxon:9606
+      label: Homo sapiens
+    contexts:
+      - term:
+          id: CL:0000653
+          label: podocyte
+        context_type: cell_type
+    assay: crispr_or_rnai_screen
+    platform: Ubigene LIBR-H001A-P100 library, 65,383 guides for 19,050 genes
+    replicate_unit: independent replicate culture
+    design: Both treatments are compared with the same untreated arm.
+    groups:
+      - id: adriamycin
+        label: Adriamycin, 0.4 uM for 48 hours
+        n_samples: 5
+        n_replicates: 5
+      - id: peroxide
+        label: Hydrogen peroxide, 200 uM for 48 hours
+        n_samples: 5
+        n_replicates: 5
+      - id: untreated
+        label: Untreated
+        n_samples: 5
+        n_replicates: 5
+    assessments:
+      - item: comparison_group
+        finding: ok
+      - item: independent_replication
+        finding: ok
+        quotes:
+          - reference: PMID:42865039
+            snippet: Each condition was performed in five independent biological replicates.
+gene_lists:
+  - id: adriamycin_depleted
+    gene_sets: ["LIT:ZHEN_2026_PODOCYTE_ADR_DEPLETED"]
+    made_by: authors
+    experiment: podocyte_screens
+    test_groups: [adriamycin]
+    reference_groups: [untreated]
+    direction: DN
+    selection: MAGeCK nominal p below 0.05 and log2 fold change at or below -1.
+    n_genes: 819
+    universe: Genes targeted by the library
+    n_universe: 19050
+    recheck:
+      outcome: does_not_hold
+      method: Read the MAGeCK FDR of every listed gene in Table S1.
+      result: None of the 819 genes has an FDR below 0.05. The lowest is 0.15.
+      script: scripts/recheck_studies.py
+      checked_on: "2026-12-31"
+    assessments:
+      - item: error_rate_control
+        finding: problem
+        effect: overturns
+        acknowledged_by_authors: true
+        note: Hits are called on nominal p-values because nothing passes correction.
+        quotes:
+          - reference: PMID:42865039
+            snippet: After correction for multiple testing, no genes met an FDR threshold of <0.05 in either screen.
+  - id: peroxide_depleted
+    gene_sets: ["LIT:ZHEN_2026_PODOCYTE_H2O2_DEPLETED"]
+    made_by: authors
+    experiment: podocyte_screens
+    test_groups: [peroxide]
+    reference_groups: [untreated]
+    direction: DN
+    selection: As for adriamycin_depleted.
+    n_genes: 277
+    universe: Genes targeted by the library
+    n_universe: 19050
+    note: The text calls these 280 genes in one place.
+    recheck:
+      outcome: does_not_hold
+      method: Read the MAGeCK FDR of every listed gene in Table S2.
+      result: >-
+        One of the 277 genes, H2AFB3, has an FDR below 0.05 (0.005), which the paper's statement overlooks. A single guide
+        supports it. The lowest FDR among the others is 0.13.
+      script: scripts/recheck_studies.py
+      checked_on: "2026-12-31"
+    assessments:
+      - item: error_rate_control
+        finding: problem
+        effect: overturns
+        acknowledged_by_authors: true
+        note: As for adriamycin_depleted.
+  - id: shared_depleted
+    gene_sets: ["LIT:ZHEN_2026_PODOCYTE_SHARED_DEPLETED"]
+    made_by: authors
+    experiment: podocyte_screens
+    test_groups: [adriamycin, peroxide]
+    reference_groups: [untreated]
+    direction: DN
+    selection: Genes in both depleted lists.
+    n_genes: 27
+    universe: Genes targeted by the library
+    n_universe: 19050
+    assessments:
+      - item: error_rate_control
+        finding: problem
+        effect: unknown
+        note: >-
+          Both parent lists are called on nominal p-values. The overlap has its own test; see the claim
+          shared_regulators.
+enrichment_analyses:
+  - id: go_kegg
+    gene_lists: [adriamycin_depleted, peroxide_depleted, shared_depleted]
+    tool: clusterProfiler 4.10.1
+    method: Over-representation of GO and KEGG terms
+    cutoff: Adjusted p < 0.05 (Benjamini-Hochberg)
+    assessments:
+      - item: direction_separated
+        finding: ok
+        note: Run on depleted genes only.
+      - item: background
+        finding: not_reported
+        note: The library is given as the background of the overlap test, not of the GO and KEGG tests.
+      - item: multiple_testing
+        finding: ok
+        quotes:
+          - reference: PMID:42865039
+            snippet: terms with an adjusted P value <0.05 were considered significantly enriched
+claims:
+  - id: shared_regulators
+    statement: >-
+      The two injuries share more depleted genes than chance would give, so those genes protect podocytes from
+      oxidative injury.
+    quote:
+      reference: PMID:42865039
+      snippet: >-
+        This overlap was significantly greater than expected by chance (27 observed versus 11.9 expected; 2.27-fold
+        enrichment; one-sided hypergeometric test
+    rests_on: [podocyte_screens, shared_depleted]
+    strength: functional
+    other_support: none
+    assessments:
+      - item: statistical_test
+        finding: problem
+        effect: unknown
+        note: >-
+          The test assumes that the two lists are independent, but both come from the same untreated arm. A guide that is high
+          there by chance looks depleted in both screens. Guide counts are needed to size the effect.

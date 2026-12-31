@@ -1,0 +1,123 @@
+study_id: PMID:32642659
+title: >-
+  The soluble form of pan-RTK inhibitor and tumor suppressor LRIG1 mediates downregulation of AXL through
+  direct protein-protein interaction in glioblastoma.
+year: 2019
+publication_status:
+  status: current
+  checked_on: "2026-12-31"
+provenance:
+  assessor: ai_agent
+  assessed_on: "2026-12-31"
+  checklist_version: "0.1"
+  sources_read: [full_text, supplement]
+  review_status: draft
+summary: >-
+  Arrays of a glioblastoma line that makes soluble LRIG1, against its parental line. Higher and lower genes were tested for GO
+  terms as one list, so the result doesn't say which way adhesion, matrix and migration genes move. The supplement's
+  heatmaps show both. Separate assays, not the enrichment, carry the paper's conclusions about invasion.
+experiments:
+  - id: soluble_lrig1
+    description: U87-EGFRvIII glioblastoma cells expressing soluble LRIG1, and the parental U87-EGFRvIII line.
+    taxon:
+      id: NCBITaxon:9606
+      label: Homo sapiens
+    contexts:
+      - term:
+          id: MONDO:0018177
+          label: glioblastoma
+        context_type: disease
+    assay: expression_microarray
+    platform: Affymetrix Human Gene 2.0 ST
+    data_accessions: ["https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MTAB-7474"]
+    replicate_unit: RNA preparation of one line
+    groups:
+      - id: slrig1
+        label: U87-EGFRvIII-sLRIG1
+        n_samples: 3
+        n_replicates: 3
+        note: Three preparations of one engineered line.
+      - id: parental
+        label: U87-EGFRvIII
+        n_samples: 3
+        n_replicates: 3
+    assessments:
+      - item: independent_replication
+        finding: problem
+        effect: unknown
+        note: >-
+          The supplementary methods describe triplicates of each of the two lines. Differences between the lines
+          that arose while the engineered one was made count as effects of LRIG1.
+gene_lists:
+  - id: authors_de
+    made_by: authors
+    experiment: soluble_lrig1
+    test_groups: [slrig1]
+    reference_groups: [parental]
+    selection: ANOVA, FDR < 0.01 and absolute fold change above 2, both directions.
+    n_genes: 750
+    assessments:
+      - item: error_rate_control
+        finding: ok
+  - id: atlas_up
+    gene_sets: ["LIT:ATLAS_7474_U87_EGFRVIII_SOLUBLE_LRIG1_UP"]
+    made_by: curator
+    experiment: soluble_lrig1
+    test_groups: [slrig1]
+    reference_groups: [parental]
+    direction: UP
+    selection: Expression Atlas limma analysis, adjusted p < 0.05 and log2 fold change of at least 1.
+    n_genes: 462
+    assessments:
+      - item: error_rate_control
+        finding: ok
+  - id: atlas_dn
+    gene_sets: ["LIT:ATLAS_7474_U87_EGFRVIII_SOLUBLE_LRIG1_DN"]
+    made_by: curator
+    experiment: soluble_lrig1
+    test_groups: [slrig1]
+    reference_groups: [parental]
+    direction: DN
+    selection: As for atlas_up, with log2 fold change of -1 or less.
+    n_genes: 367
+    assessments:
+      - item: error_rate_control
+        finding: ok
+enrichment_analyses:
+  - id: webgestalt
+    gene_lists: [authors_de]
+    tool: WebGestalt
+    method: Enrichment of GO biological process among the protein-coding genes
+    assessments:
+      - item: direction_separated
+        finding: problem
+        effect: weakens
+        note: >-
+          One result is given for all the genes. The heatmaps in Figure S3 show higher and lower genes under each
+          term.
+      - item: background
+        finding: not_reported
+      - item: multiple_testing
+        finding: ok
+        note: Figure S3A plots adjusted p-values. The method is not named.
+      - item: settings_reported
+        finding: not_reported
+        note: No version, method or cutoff.
+claims:
+  - id: adhesion_migration
+    statement: Soluble LRIG1 mainly influences cell adhesion, the extracellular matrix and migration.
+    quote:
+      reference: PMID:32642659
+      snippet: as the main biological processes influenced by sLRIG1
+    terms:
+      - id: GO:0007155
+        label: cell adhesion
+      - id: GO:0030198
+        label: extracellular matrix organization
+    rests_on: [webgestalt]
+    strength: functional
+    other_support: independent_assay
+    assessments:
+      - item: direction_of_effect
+        finding: ok
+        note: The paper says "influenced", and takes the direction from its adhesion and invasion assays.
