@@ -1,0 +1,51 @@
+study_id: PMID:33466695
+title: The Calcitriol/Vitamin D Receptor System Regulates Key Immune Signaling Pathways in Chronic Lymphocytic
+  Leukemia.
+year: 2021
+publication_status:
+  status: current
+  checked_on: '2026-12-31'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2026-12-31'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: Table S2 uses nominal p and an effect-size threshold. The full number of tested transcripts is
+  larger than the selected 85, so the per-gene p cutoff alone cannot control list-wide false discovery.
+experiments:
+- id: expression
+  description: 100 nM calcitriol for 24 h versus untreated cells in purified human peripheral-blood CLL
+    B cells.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: bulk_rna_seq
+  replicate_unit: patient
+  groups:
+  - id: treated
+    label: 100 nM calcitriol for 24 h
+  - id: control
+    label: untreated cells
+gene_lists:
+- id: supplement
+  gene_sets:
+  - LIT:GEROUSI_CLL_B_CELL_CALCITRIOL_24H_UP
+  - LIT:GEROUSI_CLL_B_CELL_CALCITRIOL_24H_DN
+  made_by: authors
+  experiment: expression
+  test_groups:
+  - treated
+  reference_groups:
+  - control
+  selection: Read all 85 rows from the printed higher and lower columns, joining gene names split across
+    lines. The authors used DESeq2, nominal P ≤ 0.05 and absolute log2 fold change ≥ 1. Cells came from
+    six patients.
+  assessments:
+  - item: error_rate_control
+    finding: problem
+    effect: weakens
+    note: Table S2 uses nominal p and an effect-size threshold. The full number of tested transcripts
+      is larger than the selected 85, so the per-gene p cutoff alone cannot control list-wide false discovery.
