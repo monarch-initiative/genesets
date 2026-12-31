@@ -12,14 +12,12 @@ provenance:
   - full_text
   - supplement
   review_status: draft
-summary: Pusapati et al. sorted mouse NIH/3T3 fibroblasts carrying a GLI-responsive fluorescent reporter after genome-wide
-  knockout and a high, near-saturating Sonic Hedgehog stimulus. This arm contains targets enriched in the bottom
-  reporter decile relative to unsorted cells.
+summary: Four knockout screens examined how fibroblasts respond to Sonic Hedgehog. The curated set captures one
+  low-reporter gate. The published DAVID result summarizes hits across all four gates.
 experiments:
 - id: screen
-  description: Pusapati et al. sorted mouse NIH/3T3 fibroblasts carrying a GLI-responsive fluorescent reporter after
-    genome-wide knockout and a high, near-saturating Sonic Hedgehog stimulus. This arm contains targets enriched
-    in the bottom reporter decile relative to unsorted cells.
+  description: Genome-wide knockout screen for positive regulators of the GLI reporter during high Sonic Hedgehog
+    stimulation in NIH/3T3-CG fibroblasts.
   taxon: &id001
     id: NCBITaxon:10090
     label: Mus musculus
@@ -27,14 +25,15 @@ experiments:
   - name: NIH/3T3
   assay: crispr_or_rnai_screen
   replicate_unit: pooled screen of a cell culture
-  design: Pusapati et al. sorted mouse NIH/3T3 fibroblasts carrying a GLI-responsive fluorescent reporter after
-    genome-wide knockout and a high, near-saturating Sonic Hedgehog stimulus. This arm contains targets enriched
-    in the bottom reporter decile relative to unsorted cells.
+  design: Within each of two screens, guide counts in the lowest fluorescence decile were compared with counts in
+    the corresponding unsorted population.
   groups:
   - id: bottom
     label: lowest reporter decile
+    n_replicates: 2
   - id: unsorted
     label: unsorted cells
+    n_replicates: 2
 - id: four_reporter_screens
   description: Four independent reporter selection conditions included in the original pooled GO analysis.
   taxon: *id001
@@ -79,3 +78,17 @@ enrichment_analyses:
     finding: ok
     note: The result for cilium morphogenesis is explicitly reported as FDR-corrected. This assessment is limited
       to the stated correction.
+  - item: direction_separated
+    finding: problem
+    effect: weakens
+    note: The Results describe the lowest 10% gate under high Sonic Hedgehog and highest 5% gates under high, low
+      or no ligand. The GO analysis Methods specify their 641-gene union. This pooling supports cilium morphogenesis
+      in the combined list but cannot establish which direction contributed the enrichment.
+  - item: background
+    finding: not_reported
+    note: The GO analysis Methods identify the 641 input genes but do not specify the reference gene universe used
+      in DAVID.
+  - item: settings_reported
+    finding: not_reported
+    note: The Methods identify the DAVID Functional Annotation Tool and GO terms. They do not give the DAVID version,
+      GO category collection or analysis settings needed to reproduce the run.
