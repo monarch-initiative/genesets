@@ -13,10 +13,11 @@ description: 1,522 genes had higher RNA abundance after 48 hours of doxycycline-
   Atlas contrast g2_g1 has g1 as test and g2 as reference. Each arm comprises three clone libraries with
   four technical sequencing runs per library. Doxycycline exposure coincides with SOX11 induction, so the
   contrast cannot isolate a response to doxycycline or assign every change to SOX11. Bieke Decaesteker deposited
-  the data. EMBL-EBI Expression Atlas provides the signed DESeq2 1.10.1 results (CC BY 4.0). Rows with adjusted
-  P < 0.05 and released log2 fold change ≥ +1 were mapped to a unique approved HGNC symbol by Ensembl ID
-  or, for unmapped IDs, an exact approved symbol in the gene-name field. Ambiguous and unresolved rows were
-  discarded. Repeated symbols were counted once and symbols passing both signs excluded.
+  E-MTAB-9338 for the study by Decaesteker et al. (PMID 36882421). EMBL-EBI Expression Atlas provides the
+  signed DESeq2 1.10.1 table at https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-9338/E-MTAB-9338-analytics.tsv
+  (CC BY 4.0). Rows with adjusted P < 0.05 and released log2 fold change ≥ +1 were mapped to a unique approved
+  HGNC symbol by Ensembl ID or, for unmapped IDs, an exact approved symbol in the gene-name field. Ambiguous
+  and unresolved rows were discarded. Repeated symbols were counted once and symbols passing both signs excluded.
 contexts:
 - term:
     id: EFO:0006294
@@ -58,6 +59,7 @@ associations:
     supports: NEUTRAL
     explanation: Each clone contributes one library to g1 and one to g2, with four runs per library. The
       configuration calls g2 wild type. Its genotype blocks show the same inducible clones in both arms.
+      The depositor narrative calls one clone F2, while the SDRF and configuration call it F6.
   - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-9338/E-MTAB-9338.idf.txt
     reference_title: E-MTAB-9338 study design
     evidence_source: IN_VITRO
@@ -82,8 +84,9 @@ associations:
   recovery_status: annotation_supported
   insight: confirmatory
   curator_note: SOX11 is the induced transgene. Increased PROX1 and DLX2 transcripts give independent membership
-    support for a neuronal differentiation program. Differentiation itself was not measured. Human GOA assigns
-    this term or a descendant to 7 of 1,522 members (DLX2, NKX2-5, PROX1, SOX11, TCF3, TCF4, ZC4H2).
+    support for a neuronal differentiation program. DLX2 sits exactly at the released +1.0 log2 cutoff (adjusted
+    P = 0.0176). Differentiation itself was not measured. Human GOA assigns this term or a descendant to
+    7 of 1,522 members (DLX2, NKX2-5, PROX1, SOX11, TCF3, TCF4, ZC4H2).
   evidence:
   - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-9338/E-MTAB-9338-analytics.tsv
     reference_title: E-MTAB-9338 g2_g1 differential expression
@@ -140,6 +143,9 @@ published_analyses:
     at nine hours. Their late-gene analysis and the thresholded 48-hour Atlas comparison have different inputs.
   correction: GSEA false discovery rate
   correction_status: corrected
+  flaws:
+  - type: none_identified
+    note: Figure 4d reports signed normalized enrichment scores and FDR for early and late genes separately.
   data_url: https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-023-36735-2/MediaObjects/41467_2023_36735_MOESM11_ESM.xlsx
   summary: SWI/SNF complex and axon development had positive normalized enrichment scores in the late-gene
     analysis.
