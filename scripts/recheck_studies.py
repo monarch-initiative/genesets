@@ -309,7 +309,8 @@ def aizarani_uncorrected() -> None:
     markers, partition = fetch("aizarani_markers", "aizarani_clusters")
     assigned = [int(line.split()[1]) for line in gzip.decompress(partition).decode().splitlines()[1:]]
     all_selected = all_missing = 0
-    for number, sheet in enumerate(xlrd.open_workbook(file_contents=markers).sheets(), start=1):
+    for sheet in xlrd.open_workbook(file_contents=markers).sheets():
+        number = int(sheet.name.removeprefix("Cluster "))
         rows = [sheet.row_values(i) for i in range(1, sheet.nrows)]
         adjusted = [row[5] for row in rows if row[3] > 2]
         missing = sum(q >= 0.05 for q in adjusted)
@@ -326,7 +327,7 @@ def lake_donors() -> None:
     for row in rows:
         if len(row) == len(header) and row is not header:
             count = {name: int(value) for name, value in zip(header[2:], row[2:])}
-            individuals = {name: count[name] for name in header[12:27]}
+            individuals = {name: count[name] for name in header[header.index("DissocTC") + 1 : header.index("Total")]}
             top = max(individuals, key=individuals.get)
             print(f"  cluster {row[1]} ({row[0]}): {individuals[top]} of {count['Total']} nuclei "
                   f"({individuals[top] / count['Total']:.0%}) from individual {top}, "
@@ -340,7 +341,7 @@ def sokhi_pathways() -> None:
     adjusted = benjamini_hochberg([p for p, _name in rows])
     print(f"  {len(rows)} pathways listed, {sum(q < 0.05 for q in adjusted)} at FDR < 0.05")
     for (p, name), q in zip(rows, adjusted):
-        if name.startswith(("EIF2 Sig", "Cholesterol Biosynthesis I ", "Integrin Sig", "Mitochondrial Dys")) or name == "Cholesterol Biosynthesis I":
+        if name.startswith(("EIF2 Sig", "Cholesterol Biosynthesis I", "Integrin Sig", "Mitochondrial Dys")):
             print(f"    {name}: p {p:.2g}, FDR {q:.2g}")
 
 

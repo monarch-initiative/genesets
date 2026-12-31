@@ -15,8 +15,8 @@ provenance:
 summary: >-
   Arrays of immortalized coronary artery endothelial cells after a single dose of X-rays. GO terms were selected at a raw
   p-value of 0.001. For the lower genes at 2 Gy that makes no difference to the main result, because the cell-cycle terms are
-  far beyond any correction. For the higher genes it can't be checked, because the deposited p-values are not
-  valid numbers.
+  far beyond any correction. For the higher genes it can't be checked, because the values
+  deposited for them are not p-values below the cutoff on either reading of their sign.
 experiments:
   - id: xray_arrays
     description: >-
@@ -107,7 +107,8 @@ enrichment_analyses:
         note: >-
           Terms are kept at raw p < 0.001, though the figure ranks them by FDR. Among the 46 lower terms at 2 Gy on day 1, -log10(p)
           runs from 3.02 to 110.94, so the leading cell-cycle terms survive any correction and the weakest may not. For the
-          nine higher terms the column holds only negative values, which can't be -log10 of a p-value.
+          nine higher terms it runs from -0.90 to -0.42. Read as log10(p) with the sign flipped, that would be p-values of 0.13 to
+          0.38, which the cutoff would have removed.
         quotes:
           - reference: PMID:28487652
             snippet: "P-value threshold: 0.001"
@@ -122,16 +123,13 @@ enrichment_analyses:
         finding: ok
         note: The supplement gives adjusted p-values.
 claims:
-  - id: cell_cycle_arrest
-    statement: >-
-      One day after 2 Gy the cells lower cell-cycle genes and raise genes for cell cycle arrest and cytokine
-      production.
+  - id: lower_cell_cycle
+    statement: One day after 2 Gy, the genes that go down are cell-cycle genes.
     quote:
       reference: PMID:28487652
       snippet: >-
-        the upregulated differentially expressed genes were involved in cell cycle arrest and cytokine production and the
-        downregulated ones in cell cycle-related processes such as mitotic cell cycle, chromosome organization and microtubule
-        dynamics
+        the downregulated ones in cell cycle-related processes such as mitotic cell cycle, chromosome organization and
+        microtubule dynamics
     terms:
       - id: GO:0000278
         label: mitotic cell cycle
@@ -140,9 +138,22 @@ claims:
     other_support: independent_assay
     recheck:
       outcome: holds
-      method: Read the p-values deposited in Data Sheet 2 for both directions.
+      method: Read the p-values deposited in Data Sheet 2 for the lower genes.
       result: >-
-        "Cell cycle process" has -log10(p) of 110.9 among the lower genes. The half about higher genes can't be checked from the
-        deposited values. The paper also measured the cell cycle and cytokine secretion directly.
+        "Cell cycle process" has -log10(p) of 110.9, far beyond any correction. The paper also measured the cell cycle directly.
+      script: scripts/recheck_studies.py
+      checked_on: "2026-12-31"
+  - id: higher_arrest_cytokines
+    statement: One day after 2 Gy, the genes that go up are for cell cycle arrest and cytokine production.
+    quote:
+      reference: PMID:28487652
+      snippet: the upregulated differentially expressed genes were involved in cell cycle arrest and cytokine production
+    rests_on: [gorilla]
+    strength: functional
+    other_support: independent_assay
+    recheck:
+      outcome: not_testable
+      method: Read the values deposited in Data Sheet 2 for the higher genes.
+      result: The nine values run from -0.90 to -0.42, which fits neither -log10(p) nor log10(p) under a cutoff of 0.001.
       script: scripts/recheck_studies.py
       checked_on: "2026-12-31"
