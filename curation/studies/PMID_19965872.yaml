@@ -1,0 +1,80 @@
+study_id: PMID:19965872
+title: >-
+  Tumor necrosis factor-alpha regulates transforming growth factor-beta-dependent epithelial-mesenchymal transition
+  by promoting hyaluronan-CD44-moesin interaction.
+year: 2010
+publication_status:
+  status: current
+  checked_on: "2026-12-31"
+provenance:
+  assessor: ai_agent
+  assessed_on: "2026-12-31"
+  checklist_version: "0.1"
+  sources_read: [full_text, deposited_data]
+  review_status: draft
+summary: >-
+  How TNF and TGF-beta together turn retinal pigment cells into motile ones. The deposited arrays hold cells given
+  one cytokine for 6 or 42 hours, with no untreated cells. A list of 42 against 6 hours of TNF mixes the late response
+  with two days in culture. That limits the sets made from the deposit. The paper mostly uses the arrays to list known
+  genes over time, and tests its conclusions otherwise.
+experiments:
+  - id: cytokine_time_course
+    description: ARPE-19 retinal pigment epithelial cells with TNF or TGF-beta for 6 or 42 hours.
+    taxon:
+      id: NCBITaxon:9606
+      label: Homo sapiens
+    contexts:
+      - term:
+          id: CL:0002586
+          label: retinal pigment epithelial cell
+        context_type: cell_type
+    assay: expression_microarray
+    platform: Affymetrix HG-U133 Plus 2.0
+    data_accessions: ['GEO:GSE15205']
+    replicate_unit: experiment
+    groups:
+      - id: tnf_42h
+        label: TNF, 42 hours
+        n_samples: 3
+        n_replicates: 3
+      - id: tnf_6h
+        label: TNF, 6 hours
+        n_samples: 3
+        n_replicates: 3
+    assessments:
+      - item: comparison_group
+        finding: problem
+        effect: unknown
+        note: >-
+          The deposit has no untreated cells at either time, so time in culture is part of the contrast.
+      - item: independent_replication
+        finding: ok
+        note: GEO says each experiment was repeated three times.
+gene_lists:
+  - id: atlas_up
+    gene_sets:
+      - "LIT:ATLAS_15205_ARPE19_TNFA_42H_VS_6H_UP"
+    made_by: curator
+    experiment: cytokine_time_course
+    test_groups: [tnf_42h]
+    reference_groups: [tnf_6h]
+    direction: UP
+    selection: >-
+      Expression Atlas limma analysis, adjusted p < 0.05 and an absolute log2 fold change of at least 1.
+    n_genes: 286
+    assessments:
+      - item: error_rate_control
+        finding: ok
+  - id: atlas_dn
+    gene_sets:
+      - "LIT:ATLAS_15205_ARPE19_TNFA_42H_VS_6H_DN"
+    made_by: curator
+    experiment: cytokine_time_course
+    test_groups: [tnf_42h]
+    reference_groups: [tnf_6h]
+    direction: DN
+    selection: As for atlas_up.
+    n_genes: 389
+    assessments:
+      - item: error_rate_control
+        finding: ok
