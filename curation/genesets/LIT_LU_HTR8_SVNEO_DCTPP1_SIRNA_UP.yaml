@@ -10,31 +10,38 @@ series_role: Higher after DCTPP1 siRNA relative to control cells
 n_genes: 506
 description: '506 approved human genes with higher RNA abundance in the comparison of DCTPP1 siRNA versus
   control cells in HTR8/SVneo human trophoblast cells. Lu et al., Table S1 (“log2 (DCTPP1_KD / Control)”),
-  supplies the membership. Use all rows in the signed tab-delimited supplement. The study uses DESeq2
-  Q ≤ 0.05 and highlights absolute log2 change > 0.8. All released rows pass both cutoffs. There are three
-  replicates per condition. 510 signed source rows map to 506 unique HGNC symbols. Stable gene IDs, where
-  supplied, take precedence over symbols. Remaining names require an approved symbol or an unambiguous
-  historical mapping. Rows with unresolved identities are excluded. Source: https://pmc-oa-opendata.s3.amazonaws.com/PMC12375105.1/41420_2025_2666_MOESM3_ESM.xls'
+  supplies the membership. The pair includes all signed rows of Table S1. The study uses DESeq2 Q ≤ 0.05
+  and highlights absolute log2 change > 0.8. All released rows pass both cutoffs. There are three replicates
+  per condition. 510 signed source rows map to 506 unique HGNC symbols. Stable gene IDs, where supplied,
+  take precedence over symbols. Remaining names require an approved symbol or an unambiguous historical
+  mapping. Rows with unresolved identities are excluded. Source: https://pmc-oa-opendata.s3.amazonaws.com/PMC12375105.1/41420_2025_2666_MOESM3_ESM.xls'
 contexts:
 - term:
     id: CL:0000351
     label: trophoblast cell
   context_type: cell_type
   role_note: Named cell type profiled in this comparison.
+- term:
+    id: PR:000006329
+    label: dCTP pyrophosphatase 1
+  context_type: genetic_perturbation
+  role_note: DCTPP1 is the siRNA target in this contrast.
 associations:
 - term:
     id: GO:0006979
     label: response to oxidative stress
   aspect: biological_process
   category: core_process
-  confidence: high
+  confidence: medium
   specificity: broadly_expressed
   seed_source: curator_added
   recovery_status: annotation_supported
   insight: confirmatory
-  curator_note: Higher peroxide- and oxidized-protein handling transcripts distinguish the redox response
-    in this arm. Human GOA assigns 15 of 506 members to this term or a descendant (ALDH3B1, CRYAB, CYGB,
-    CYP1B1, FBN1, KLF2, LONP1, MMP3, MSRA, MSRB3, NAPRT, PRDX4, PRKAA2, RHOB, SCARA3).
+  curator_note: PRDX4, MSRA and MSRB3 rise after knockdown. These peroxide- and oxidized-protein handling
+    enzymes form a coherent higher response in the context of the independent redox assay. Some other
+    stress-response transcripts fall in the companion arm. Human GOA assigns 15 of 506 members to this
+    term or a descendant (ALDH3B1, CRYAB, CYGB, CYP1B1, FBN1, KLF2, LONP1, MMP3, MSRA, MSRB3, NAPRT, PRDX4,
+    PRKAA2, RHOB, SCARA3).
   evidence:
   - reference: url:https://pmc-oa-opendata.s3.amazonaws.com/PMC12375105.1/41420_2025_2666_MOESM3_ESM.xls
     reference_title: Lu et al., Table S1
@@ -42,13 +49,13 @@ associations:
     supports: SUPPORT
     explanation: The supplement lists PRDX4 (+0.989), MSRA (+0.892) among the higher transcripts. Parentheses
       give the released log2 fold change.
-  - reference: PMID:40849295
-    reference_title: DCTPP1 regulates oxidative stress homeostasis via AUF1 in human villous trophoblasts.
+  - reference_title: DCTPP1 regulates oxidative stress homeostasis via AUF1 in human villous trophoblasts.
     evidence_source: IN_VITRO
     supports: NEUTRAL
-    explanation: The primary article provides the study context. The signed membership comes from the
-      cited supplement.
-    snippet: DCTPP1-knockdown and control cells
+    explanation: The study documents the oxidative phenotype after knockdown. Table S1 establishes the
+      direction of individual redox transcripts.
+    reference: PMID:40849295
+    snippet: A decrease in DCTPP1 expression leads to an increase in oxidative stress
 - term:
     id: GO:0043065
     label: positive regulation of apoptotic process
@@ -74,13 +81,13 @@ published_analyses:
 - reference: PMID:40849295
   reference_title: DCTPP1 regulates oxidative stress homeostasis via AUF1 in human villous trophoblasts.
   analysis_role: original
-  method: Figure 3C–D, KEGG and GO
-  correction_status: corrected
-  flaws:
-  - type: direction_pooled
-    note: The published pathway analysis uses DEGs of both signs and applies Q ≤ 0.05.
-  summary: The combined DCTPP1 DEGs yielded apoptosis and FOXO pathways, with oxidative-stress-related
-    functions in GO.
+  method: Figure 3C–D, GO and KEGG
+  summary: The authors highlight apoptosis and FOXO signaling for the full DCTPP1 contrast. The supplemental
+    rows give the expression direction.
   reported_terms:
   - reported_label: apoptosis
     authors_stance: highlighted
+  - reported_label: FOXO signaling pathway
+    authors_stance: highlighted
+study_records:
+- PMID:40849295
