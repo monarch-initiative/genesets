@@ -150,6 +150,7 @@ class GeneSetInterpretation:
     direction: str | None = None
     ranking: RankedSignature | None = None
     derived_from: str | None = None
+    study_records: list[str] = field(default_factory=list)
     series: str | None = None
     series_role: str | None = None
     n_genes: int | None = None

@@ -79,6 +79,15 @@ classes:
           For a gene set made by thresholding a ranking (e.g. an MSigDB _UP/_DN
           pair cut from one contrast), the gene_set_id of the ranked
           interpretation it was cut from, when one is curated here.
+      study_records:
+        range: uriorcurie
+        multivalued: true
+        description: >-
+          Papers whose study record (curation/studies/, schema study.yaml) lists
+          this set in `gene_lists[].gene_sets`. A flaw of the paper, or of how
+          the list was cut from its data, is assessed there once and not
+          restated here. `genesets-curate validate` checks that each record
+          exists and names this set.
       series:
         range: uriorcurie
         description: >-
@@ -182,8 +191,9 @@ classes:
         range: CorrectionStatusEnum
         description: >-
           Whether the paper's significance calls rest on values corrected for
-          multiple testing. Leave it out when the paper has not been checked;
-          an absent value means not curated, never "no correction".
+          multiple testing. Leave it out when the paper has not been checked, or
+          when a record in `study_records` assesses the run (multiple_testing);
+          an absent value never means "no correction".
       significance_threshold:
         range: float
         minimum_value: 0.0
@@ -201,7 +211,9 @@ classes:
         description: >-
           Problems with how the authors ran the analysis, coded from the
           paper's methods and result tables. Leave it out when the analysis has
-          not been checked; use `none_identified` when it has and nothing was
+          not been checked. What is true of the whole run goes in the paper's
+          study record, when it has one, and only what shows in this set's terms
+          goes here. Use `none_identified` when the analysis was checked and nothing was
           found. Each `type` appears at most once, which
           `genesets-curate validate` checks. A missing
           multiple-testing correction is not a flaw value: it is
@@ -615,7 +627,7 @@ enums:
       Problems with how a paper ran an enrichment analysis. Each value
       describes what the authors did or left out, and needs support in the
       paper or its result tables. Flaws of the study itself (no control group,
-      a gene list cut at a nominal p-value) are not listed here, and neither is
+      a gene list cut at a nominal p-value) go in its study record, and neither is
       a missing multiple-testing correction, which only `correction_status`
       records. Wijesooriya et al. 2022 (PMID:35263338) survey how common the
       main ones are.
