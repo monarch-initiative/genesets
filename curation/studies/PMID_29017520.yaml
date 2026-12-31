@@ -1,0 +1,101 @@
+study_id: PMID:29017520
+title: >-
+  The nuclear receptor ERβ engages AGO2 in regulation of gene transcription, RNA splicing and RISC loading.
+year: 2017
+publication_status:
+  status: current
+  checked_on: "2026-12-31"
+provenance:
+  assessor: ai_agent
+  assessed_on: "2026-12-31"
+  checklist_version: "0.1"
+  sources_read: [full_text]
+  review_status: draft
+summary: >-
+  What estrogen receptor beta does without hormone in breast cancer cells. The comparison uses engineered clones,
+  one with the tag at each end of the receptor and one control clone with tagged receptor alpha. Agreement between
+  the two beta clones guards against quirks of either. Both lean on the single control clone. The functional analysis
+  states neither background nor correction.
+experiments:
+  - id: tagged_receptors
+    description: >-
+      MCF-7 clones expressing tagged estrogen receptor beta, or tagged receptor alpha as control, without steroids.
+    taxon:
+      id: NCBITaxon:9606
+      label: Homo sapiens
+    assay: bulk_rna_seq
+    data_accessions: ['https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MTAB-4363']
+    replicate_unit: clone
+    groups:
+      - id: erbeta_ct
+        label: Receptor beta, C-terminal tag
+        n_samples: 3
+        n_replicates: 1
+        note: Three RNA samples of one clone.
+      - id: eralpha_ct
+        label: Receptor alpha, C-terminal tag
+        n_samples: 3
+        n_replicates: 1
+        note: Three RNA samples of one clone.
+    assessments:
+      - item: comparison_group
+        finding: ok
+        note: The control carries the same tag.
+      - item: independent_replication
+        finding: problem
+        effect: unknown
+        note: >-
+          One clone per construct. The authors look for changes shared by two different beta clones.
+        quotes:
+          - reference: PMID:29017520
+            snippet: displayed an identical trend in both cell clones
+gene_lists:
+  - id: authors_genes
+    made_by: authors
+    experiment: tagged_receptors
+    test_groups: [erbeta_ct]
+    reference_groups: [eralpha_ct]
+    selection: False discovery rate of 0.05 or less and an absolute fold change of at least 1.5.
+    assessments:
+      - item: error_rate_control
+        finding: ok
+        quotes:
+          - reference: PMID:29017520
+            snippet: adjusted p values (FDR ≤ 0.05), computed according to Benjamini–Hochberg
+  - id: atlas_up
+    gene_sets:
+      - "LIT:ATLAS_4363_MCF7_TAGGED_ERBETA_VS_ERALPHA_UP"
+    made_by: curator
+    experiment: tagged_receptors
+    test_groups: [erbeta_ct]
+    reference_groups: [eralpha_ct]
+    direction: UP
+    selection: >-
+      Expression Atlas DESeq2 analysis, adjusted p < 0.05 and an absolute log2 fold change of at least 1.
+    n_genes: 2302
+    assessments:
+      - item: error_rate_control
+        finding: ok
+  - id: atlas_dn
+    gene_sets:
+      - "LIT:ATLAS_4363_MCF7_TAGGED_ERBETA_VS_ERALPHA_DN"
+    made_by: curator
+    experiment: tagged_receptors
+    test_groups: [erbeta_ct]
+    reference_groups: [eralpha_ct]
+    direction: DN
+    selection: As for atlas_up.
+    n_genes: 3021
+    assessments:
+      - item: error_rate_control
+        finding: ok
+enrichment_analyses:
+  - id: ipa
+    gene_lists: [authors_genes]
+    tool: Ingenuity Pathway Analysis
+    method: Comparative analysis, right-tailed Fisher's exact test
+    assessments:
+      - item: background
+        finding: not_reported
+      - item: multiple_testing
+        finding: not_reported
