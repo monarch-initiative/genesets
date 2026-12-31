@@ -1,0 +1,55 @@
+study_id: PMID:35672350
+title: Quantitative proteomics and in-cell cross-linking reveal cellular reorganisation during early neuronal differentiation
+  of SH-SY5Y cells.
+year: 2022
+publication_status:
+  status: current
+  checked_on: '2026-12-31'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2026-12-31'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: The five-day differentiation regimen changes retinoic acid and serum together. The experiment measures
+  the combined response. The number of higher proteins obtained from the stated workbook cutoffs differs slightly
+  from the main-text count.
+experiments:
+- id: cultures
+  description: Human SH-SY5Y cells after five days of retinoic acid differentiation in low serum versus undifferentiated
+    cells under standard culture conditions.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: proteomics
+  replicate_unit: Independently cultured biological replicate
+  design: The undifferentiated culture used 15% serum, whereas the differentiation medium contained 2.5% serum and
+    10 µM retinoic acid. The design does not isolate the contribution of retinoic acid alone.
+  groups:
+  - id: test
+    label: Five days with retinoic acid in low serum
+    n_replicates: 6
+  - id: control
+    label: Undifferentiated cells under standard conditions
+    n_replicates: 6
+gene_lists:
+- id: signed_abundance
+  made_by: curator
+  experiment: cultures
+  gene_sets:
+  - LIT:BARTH_SHSY5Y_RA_DIFFERENTIATION_PROTEOME_UP
+  - LIT:BARTH_SHSY5Y_RA_DIFFERENTIATION_PROTEOME_DN
+  test_groups:
+  - test
+  reference_groups:
+  - control
+  selection: Supplementary Data 2, Proteome analysis worksheet, RA-undiff rows with finite numeric log2FC, abs(log2FC)>0.8
+    and adj.pvalue <0.05. UP and DN follow the signed log2FC.
+  assessments:
+  - item: error_rate_control
+    finding: ok
+    note: The paper specifies adjusted significance of 5% and an absolute log2 fold change >0.8. The finite RA-undiff
+      entries meeting these criteria yield 74 higher proteins before gene mapping, compared with 71 in the text.
+      The workbook supplies the reproducible membership used here.
