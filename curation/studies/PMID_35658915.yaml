@@ -1,0 +1,54 @@
+study_id: PMID:35658915
+title: Exposure of human cerebral microvascular endothelial cells hCMEC/D3 to laminar shear stress induces vascular
+  protective responses.
+year: 2022
+publication_status:
+  status: current
+  checked_on: '2026-12-31'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2026-12-31'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: Label-free proteomics compared static culture with two laminar shear stresses in an immortalized human
+  brain microvascular endothelial cell line. The deposited table allows the 10 dyn/cm² comparison to be extracted
+  separately.
+experiments:
+- id: shear
+  description: hCMEC/D3 cells from static and laminar-flow microslides were compared after 72 hours.
+  assay: proteomics
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  replicate_unit: A lysate pooled from two microslides
+  design: Four or five pooled lysates per condition. The report gives a range for the global proteomics experiment.
+    The targeted assays used separate measurements.
+  groups:
+  - id: static
+    label: Static culture
+  - id: flow
+    label: 10 dyn/cm² laminar shear for 72 hours
+gene_lists:
+- id: flow_vs_static
+  experiment: shear
+  made_by: curator
+  gene_sets:
+  - LIT:CHOUBLIER_HCMEC_D3_SHEAR_10DYN_PROTEOME_UP
+  - LIT:CHOUBLIER_HCMEC_D3_SHEAR_10DYN_PROTEOME_DN
+  test_groups:
+  - flow
+  reference_groups:
+  - static
+  selection: Additional file 1, proteomic table. Require a numeric 10 dyn/cm² versus static signed fold change
+    of absolute magnitude >1.2, the overall ANOVA P <0.01 and the 10 dyn/cm² versus static t-test P <0.01. Exclude
+    condition-only identifications and the separate 5 dyn/cm² comparison.
+  assessments:
+  - item: error_rate_control
+    finding: problem
+    effect: weakens
+    note: The differential-abundance rule thresholds nominal ANOVA and t-test P values across proteins. The reported
+      1% FDR applies to peptide and protein identification. The fraction of false discoveries among the abundance
+      changes is unknown.
