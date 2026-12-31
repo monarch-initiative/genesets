@@ -10,12 +10,12 @@ series_role: Lower after 0.5 µM CX-5461 for 24 h relative to vehicle
 n_genes: 257
 description: '257 approved human genes with lower RNA abundance in the comparison of 0.5 µM CX-5461 for
   24 h versus vehicle in human iPSC-derived cardiomyocytes. Paul et al., Table_S10_G3-2025-406393.xlsx,
-  Table S10 (“logFC > 0 = up in drug”), supplies the membership. Retain adj.P.Val < 0.05 among the 14,279
-  measured rows, using logFC for direction. The six-donor experiment also includes other doses, drugs
-  and time points. Only the 0.5 µM CX-5461 contrast at 24 h enters this pair. 259 signed source rows map
-  to 257 unique HGNC symbols. Stable gene IDs, where supplied, take precedence over symbols. Remaining
-  names require an approved symbol or an unambiguous historical mapping. Rows with unresolved identities
-  are excluded. Source: https://pmc-oa-opendata.s3.amazonaws.com/PMC12958809.1/jkag008_supplementary_data.zip'
+  Table S10 (“logFC > 0 = up in drug”), supplies the membership. The pair contains Table S10 rows with
+  adj.P.Val < 0.05 among 14,279 measured genes, separated by the sign of logFC. The six-donor experiment
+  also includes other doses, drugs and time points. Only the 0.5 µM CX-5461 contrast at 24 h enters this
+  pair. 259 signed source rows map to 257 unique HGNC symbols. Stable gene IDs, where supplied, take precedence
+  over symbols. Remaining names require an approved symbol or an unambiguous historical mapping. Rows
+  with unresolved identities are excluded. Source: https://pmc-oa-opendata.s3.amazonaws.com/PMC12958809.1/jkag008_supplementary_data.zip'
 contexts:
 - term:
     id: CL:0000746
@@ -44,14 +44,6 @@ associations:
     supports: SUPPORT
     explanation: The supplement lists CDC20 (-2.54), NDC80 (-2.46) among the lower transcripts. Parentheses
       give the released log2 fold change.
-  - reference: PMID:41543508
-    reference_title: CX-5461 and doxorubicin activate a shared DNA damage-associated transcriptional response
-      in human cardiomyocytes.
-    evidence_source: IN_VITRO
-    supports: NEUTRAL
-    explanation: The primary article provides the study context. The signed membership comes from the
-      cited supplement.
-    snippet: chromosome segregation and DNA replication
 - term:
     id: GO:1902975
     label: mitotic DNA replication initiation
@@ -73,36 +65,47 @@ associations:
     explanation: The supplement lists CDT1 (-1.56), MCM2 (-1.4) among the lower transcripts. Parentheses
       give the released log2 fold change.
 - term:
-    id: GO:0009410
-    label: response to xenobiotic stimulus
+    id: GO:0006260
+    label: DNA replication
   aspect: biological_process
-  category: marker_driven_plausible
-  confidence: low
+  category: core_process
+  confidence: high
   specificity: broadly_expressed
   seed_source: curator_added
   recovery_status: annotation_supported
-  curator_note: These members carry a general xenobiotic-response annotation. It provides exposure context
-    and does not identify the particular compound. Human GOA assigns 4 of 257 members to this term or
-    a descendant (CCNB1, CENPF, MCM7, RAD51).
+  insight: confirmatory
+  curator_note: Lower transcripts span licensing, helicase and DNA synthesis functions. This signed subset
+    provides a direction for the replication machinery implicated in the pooled study result. Human GOA
+    assigns 50 of 257 members to this term or a descendant (BLM, BRCA1, BRCA2, CDC45, CDC6, CDK1, CDT1,
+    CHEK1, CHTF18, DBF4, DDX11, DNA2, DSCC1, DTL, EME1, EXO1, FAM111B, GINS1, GINS2, MCM10, MCM2, MCM3,
+    MCM4, MCM5, MCM6, MCM7, MMS22L, MSH2, ORC1, PCLAF, POLA2, POLD3, POLE, POLE2, POLQ, PRIM1, RAD51,
+    RBBP8, RFC2, RFC3, RFC4, RFC5, RRM1, TICRR, TIMELESS, TIPIN, TK1, TOPBP1, TRAIP, WDHD1).
   evidence:
   - reference: url:https://pmc-oa-opendata.s3.amazonaws.com/PMC12958809.1/jkag008_supplementary_data.zip
     reference_title: Paul et al., Table_S10_G3-2025-406393.xlsx, Table S10
     evidence_source: IN_VITRO
     supports: SUPPORT
-    explanation: The supplement lists MCM7 (-0.768), RAD51 (-1.62) among the lower transcripts. Parentheses
-      give the released log2 fold change.
+    explanation: The lower supplemental rows include CDC45, CDT1, MCM10.
+  - reference_title: CX-5461 and doxorubicin activate a shared DNA damage-associated transcriptional response
+      in human cardiomyocytes.
+    evidence_source: IN_VITRO
+    supports: NEUTRAL
+    explanation: Figure 2g concerns the pooled DEG contrast. Table S10 and the replication-gene annotations
+      support the lower-arm interpretation.
+    reference: PMID:41543508
+    snippet: The top processes enriched amongst CX DEGs relate to chromosome segregation and DNA replication
 published_analyses:
 - reference: PMID:41543508
   reference_title: CX-5461 and doxorubicin activate a shared DNA damage-associated transcriptional response
     in human cardiomyocytes.
   analysis_role: original
-  method: Figure 2g, GO biological process
-  correction_status: corrected
-  flaws:
-  - type: direction_pooled
-    note: The authors tested both directions together for each treatment and time point.
-  summary: The authors report chromosome segregation and DNA replication among CX-responsive DEGs at 24
-    and 48 h. They used expressed genes as background, Fisher testing and FDR < 0.05.
+  method: Figure 2g, clusterProfiler GO biological process enrichment
+  summary: The full CX DEG lists at 24 and 48 h highlight chromosome segregation and DNA replication.
+    The study record gives the input, background and correction.
   reported_terms:
+  - reported_label: chromosome segregation
+    authors_stance: highlighted
   - reported_label: DNA replication
     authors_stance: highlighted
+study_records:
+- PMID:41543508

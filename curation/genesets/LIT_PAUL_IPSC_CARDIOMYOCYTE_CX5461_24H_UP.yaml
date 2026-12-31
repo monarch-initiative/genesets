@@ -10,12 +10,12 @@ series_role: Higher after 0.5 µM CX-5461 for 24 h relative to vehicle
 n_genes: 18
 description: '18 approved human genes with higher RNA abundance in the comparison of 0.5 µM CX-5461 for
   24 h versus vehicle in human iPSC-derived cardiomyocytes. Paul et al., Table_S10_G3-2025-406393.xlsx,
-  Table S10 (“logFC > 0 = up in drug”), supplies the membership. Retain adj.P.Val < 0.05 among the 14,279
-  measured rows, using logFC for direction. The six-donor experiment also includes other doses, drugs
-  and time points. Only the 0.5 µM CX-5461 contrast at 24 h enters this pair. 19 signed source rows map
-  to 18 unique HGNC symbols. Stable gene IDs, where supplied, take precedence over symbols. Remaining
-  names require an approved symbol or an unambiguous historical mapping. Rows with unresolved identities
-  are excluded. Source: https://pmc-oa-opendata.s3.amazonaws.com/PMC12958809.1/jkag008_supplementary_data.zip'
+  Table S10 (“logFC > 0 = up in drug”), supplies the membership. The pair contains Table S10 rows with
+  adj.P.Val < 0.05 among 14,279 measured genes, separated by the sign of logFC. The six-donor experiment
+  also includes other doses, drugs and time points. Only the 0.5 µM CX-5461 contrast at 24 h enters this
+  pair. 19 signed source rows map to 18 unique HGNC symbols. Stable gene IDs, where supplied, take precedence
+  over symbols. Remaining names require an approved symbol or an unambiguous historical mapping. Rows
+  with unresolved identities are excluded. Source: https://pmc-oa-opendata.s3.amazonaws.com/PMC12958809.1/jkag008_supplementary_data.zip'
 contexts:
 - term:
     id: CL:0000746
@@ -42,20 +42,20 @@ associations:
     supports: SUPPORT
     explanation: The supplement lists CDKN1A (+0.783), RPS27L (+0.647) among the higher transcripts. Parentheses
       give the released log2 fold change.
-  - reference: PMID:41543508
-    reference_title: CX-5461 and doxorubicin activate a shared DNA damage-associated transcriptional response
+  - reference_title: CX-5461 and doxorubicin activate a shared DNA damage-associated transcriptional response
       in human cardiomyocytes.
     evidence_source: IN_VITRO
     supports: NEUTRAL
-    explanation: The primary article provides the study context. The signed membership comes from the
-      cited supplement.
-    snippet: chromosome segregation and DNA replication
+    explanation: The passage summarizes the combined gene lists across concentrations and signs. Table
+      S10 independently identifies the two higher damage-response transcripts.
+    reference: PMID:41543508
+    snippet: enriched for genes in the DNA damage response pathway similar to DOX
 - term:
     id: GO:0005743
     label: mitochondrial inner membrane
   aspect: cellular_component
   category: supporting_process
-  confidence: medium
+  confidence: low
   specificity: broadly_expressed
   seed_source: curator_added
   recovery_status: annotation_supported
@@ -76,13 +76,13 @@ published_analyses:
   reference_title: CX-5461 and doxorubicin activate a shared DNA damage-associated transcriptional response
     in human cardiomyocytes.
   analysis_role: original
-  method: Figure 2g, GO biological process
-  correction_status: corrected
-  flaws:
-  - type: direction_pooled
-    note: The authors tested both directions together for each treatment and time point.
-  summary: The authors report chromosome segregation and DNA replication among CX-responsive DEGs at 24
-    and 48 h. They used expressed genes as background, Fisher testing and FDR < 0.05.
+  method: Figure 2g, clusterProfiler GO biological process enrichment
+  summary: The full CX DEG lists at 24 and 48 h highlight chromosome segregation and DNA replication.
+    The study record gives the input, background and correction.
   reported_terms:
+  - reported_label: chromosome segregation
+    authors_stance: highlighted
   - reported_label: DNA replication
     authors_stance: highlighted
+study_records:
+- PMID:41543508
