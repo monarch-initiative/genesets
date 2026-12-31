@@ -1,0 +1,109 @@
+gene_set_id: LIT:ATLAS_10423_NAIVE_CD4_TH1_STIMULATION_1H_PROGESTERONE_BACKGROUND_DN
+gene_set_name: ATLAS_10423_NAIVE_CD4_TH1_STIMULATION_1H_PROGESTERONE_BACKGROUND_DN
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+series: SERIES:ATLAS_10423_NAIVE_CD4_TH1_STIMULATION_1H_PROGESTERONE_BACKGROUND
+series_role: lower after one hour of stimulation than at baseline, including ASCL2 and BMP pathway component
+  transcripts
+n_genes: 82
+description: In primary human naive CD4 T cells, 82 genes had lower RNA abundance after one hour of Th1-polarizing
+  stimulation (test g2) than at the unstimulated hour-zero baseline (reference g6). The samples come from
+  donors K, L and M at both time points. Progesterone preincubation was shared and progesterone was present
+  during stimulation. The contrast measures stimulation together with elapsed time on that background. Membership
+  comes from E-MTAB-10423-analytics.tsv, contrast g6_g2. Olof Rundquist and colleagues deposited the study.
+  EMBL-EBI Expression Atlas reanalyzed the RNA-seq data (CC BY 4.0). Atlas used DESeq2 1.22.1 at the gene
+  level. Rows with adjusted P < 0.05 and log2 fold change ≤ −1 were mapped to unique approved HGNC symbols
+  using Ensembl gene IDs and an exact approved symbol in the gene-name field for unmapped IDs. Unresolved
+  or ambiguous rows were discarded. Each symbol is counted once, and symbols passing both signs were excluded.
+contexts:
+- term:
+    id: CL:0000895
+    label: naive thymus-derived CD4-positive, alpha-beta T cell
+  context_type: cell_type
+  role_note: Naive CD4 T cells isolated from human peripheral blood supplied both groups.
+- term:
+    id: CHEBI:17026
+    label: progesterone
+  context_type: chemical_perturbagen
+  role_note: Progesterone exposure was shared by the baseline and stimulated samples.
+associations:
+- term:
+    id: GO:0045626
+    label: negative regulation of T-helper 1 cell differentiation
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  specificity: lineage_shared
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: ASCL2 is the sole lower member annotated as a negative regulator of T-helper 1 cell differentiation.
+    Its lower RNA abundance is consistent with a change in expression of a lineage regulator. The data do
+    not show that reduced ASCL2 drove commitment. Pinned human GOA annotates 1 of 82 released members (53
+    mapped to human GOA) to this term or a descendant (ASCL2).
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-10423/E-MTAB-10423-analytics.tsv
+    reference_title: E-MTAB-10423 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: The released g6_g2 rows include ASCL2 (ENSG00000183734, log2 fold change -1, adjusted P 0.0058308).
+      These measurements establish the RNA differences for the annotated carriers.
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: Carrier membership for GO:0045626 uses human GOA propagated through the 2026-07-26 GO hierarchy.
+      The annotation supports the listed carrier assignments.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-10423/E-MTAB-10423-configuration.xml
+    reference_title: E-MTAB-10423 assay groups
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: For contrast g6_g2, the numerator is g2 (test, 3 assay identifiers) and the denominator is
+      g6 (reference, 3). The Atlas comparison is 'Th1 differentiation' at '1 hour' vs 'none' at '0 hour'.
+      The study design and sample metadata document the comparison (https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-10423/E-MTAB-10423.idf.txt).
+  - reference: PMID:35185927
+    reference_title: Progesterone Inhibits the Establishment of Activation-Associated Chromatin During T(H)1
+      Differentiation.
+    evidence_source: IN_VITRO
+    supports: NEUTRAL
+    snippet: The pre-incubated cells were activated and differentiated towards TH1
+    explanation: Rundquist et al. describe the activation time series and analyze progesterone effects in
+      additional comparisons. The one-hour versus baseline direction for the progesterone-exposed samples
+      comes from Atlas.
+  - reference: url:https://www.ebi.ac.uk/ena/browser/view/ERP128849
+    reference_title: ENA sample titles for the progesterone Th1 RNA-seq series
+    evidence_source: IN_VITRO
+    supports: NEUTRAL
+    explanation: Runs ERR5882611–ERR5882613 are labelled progesterone at zero hours for donors K, L and M.
+      ERR5882614–ERR5882616 are labelled progesterone at one hour for the same three donors.
+- term:
+    id: GO:0030509
+    label: BMP signaling pathway
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: The BMP4 ligand, the signaling mediator SMAD9 and the extracellular antagonist NOG all have
+    lower RNA abundance at one hour. These three members support a change in expression of BMP pathway components.
+    The shared direction of a ligand and its antagonist leaves the direction of pathway activity unresolved.
+    Pinned human GOA annotates 3 of 82 released members (53 mapped to human GOA) to this term or a descendant
+    (BMP4, NOG, SMAD9).
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-10423/E-MTAB-10423-analytics.tsv
+    reference_title: E-MTAB-10423 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: The released g6_g2 rows include BMP4 (ENSG00000125378, log2 fold change -1.5, adjusted P
+      0.0043027), SMAD9 (ENSG00000120693, log2 fold change -1.7, adjusted P 0.029683), NOG (ENSG00000183691,
+      log2 fold change -1.2, adjusted P 2.2292e-06). These measurements establish the RNA differences for
+      the annotated carriers.
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: Carrier membership for GO:0030509 uses human GOA propagated through the 2026-07-26 GO hierarchy.
+      The annotation supports the listed carrier assignments.
