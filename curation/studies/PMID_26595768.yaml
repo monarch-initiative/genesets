@@ -1,0 +1,98 @@
+study_id: PMID:26595768
+title: >-
+  The primate-specific noncoding RNA HPAT5 regulates pluripotency during human preimplantation development and nuclear
+  reprogramming.
+year: 2016
+publication_status:
+  status: current
+  checked_on: "2026-12-31"
+provenance:
+  assessor: ai_agent
+  assessed_on: "2026-12-31"
+  checklist_version: "0.1"
+  sources_read: [full_text]
+  review_status: draft
+summary: >-
+  HPAT5, a noncoding RNA of primates, in early development. Stem cells without it were given let-7 and compared with
+  normal cells given the same. A search for short sequences enriched among the lowered genes found the let-7 seed,
+  as expected if HPAT5 soaks up let-7. The tool's version and background model are missing. How many separate knockout
+  clones were measured isn't clear.
+experiments:
+  - id: hpat5_knockout
+    description: H1 embryonic stem cells with or without HPAT5, 48 hours after let-7 overexpression.
+    taxon:
+      id: NCBITaxon:9606
+      label: Homo sapiens
+    contexts:
+      - term:
+          id: CL:0002322
+          label: embryonic stem cell
+        context_type: cell_type
+    assay: expression_microarray
+    data_accessions: ['https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MTAB-2994']
+    replicate_unit: culture
+    groups:
+      - id: knockout
+        label: HPAT5 knockout with let-7
+        n_samples: 3
+      - id: wild_type
+        label: Wild type with let-7
+        n_samples: 3
+    assessments:
+      - item: comparison_group
+        finding: ok
+        note: Both arms received let-7, and rescue with normal and mutant HPAT5 was also measured.
+        quotes:
+          - reference: PMID:26595768
+            snippet: >-
+              we overexpressed let-7 in HPAT5-KO and wild-type cells and examined gene expression changes 48 h after
+              treatment
+      - item: independent_replication
+        finding: not_reported
+        note: >-
+          Three samples per arm. The record of the deposit does not say whether they are separate clones.
+gene_lists:
+  - id: ranked_genes
+    made_by: authors
+    experiment: hpat5_knockout
+    test_groups: [knockout]
+    reference_groups: [wild_type]
+    selection: All genes, ranked by differential expression.
+  - id: atlas_up
+    gene_sets:
+      - "LIT:ATLAS_2994_H1_HPAT5_KO_LET7_UP"
+    made_by: curator
+    experiment: hpat5_knockout
+    test_groups: [knockout]
+    reference_groups: [wild_type]
+    direction: UP
+    selection: >-
+      Expression Atlas limma analysis, adjusted p < 0.05 and an absolute log2 fold change of at least 1.
+    n_genes: 539
+    assessments:
+      - item: error_rate_control
+        finding: ok
+  - id: atlas_dn
+    gene_sets:
+      - "LIT:ATLAS_2994_H1_HPAT5_KO_LET7_DN"
+    made_by: curator
+    experiment: hpat5_knockout
+    test_groups: [knockout]
+    reference_groups: [wild_type]
+    direction: DN
+    selection: As for atlas_up.
+    n_genes: 231
+    assessments:
+      - item: error_rate_control
+        finding: ok
+enrichment_analyses:
+  - id: cwords
+    gene_lists: [ranked_genes]
+    tool: cWords
+    method: Sequence words enriched among lowered genes
+    assessments:
+      - item: multiple_testing
+        finding: not_reported
+      - item: settings_reported
+        finding: not_reported
+        note: No version and no sequence background model.

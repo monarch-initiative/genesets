@@ -1,0 +1,88 @@
+study_id: PMID:32312847
+title: >-
+  Endothelial Pannexin 1 Channels Control Inflammation by Regulating Intracellular Calcium.
+year: 2020
+publication_status:
+  status: current
+  checked_on: "2026-12-31"
+provenance:
+  assessor: ai_agent
+  assessed_on: "2026-12-31"
+  checklist_version: "0.1"
+  sources_read: [full_text]
+  review_status: draft
+summary: >-
+  RNA-Seq of umbilical vein endothelial cells with and without TNF. The paper calls its three libraries per condition
+  technical replicates, so the corrected p-values describe one experiment. TNF's effect on these cells is well known,
+  and the paper follows its own conclusions up with other experiments. The lists are good for the strong responders
+  and less so for the rest.
+experiments:
+  - id: tnf
+    description: Umbilical vein endothelial cells untreated or given 2.5 ng/mL TNF for 24 hours.
+    taxon:
+      id: NCBITaxon:9606
+      label: Homo sapiens
+    contexts:
+      - term:
+          id: CL:0002618
+          label: endothelial cell of umbilical vein
+        context_type: cell_type
+    assay: bulk_rna_seq
+    data_accessions: ['https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MTAB-8299']
+    replicate_unit: independent culture
+    groups:
+      - id: tnf_24h
+        label: TNF, 24 hours
+        n_samples: 3
+        n_replicates: 1
+        note: Three technical replicates.
+      - id: none
+        label: No treatment
+        n_samples: 3
+        n_replicates: 1
+        note: Three technical replicates.
+    assessments:
+      - item: comparison_group
+        finding: ok
+      - item: independent_replication
+        finding: problem
+        effect: unknown
+        note: No independent cultures or donors.
+        quotes:
+          - reference: PMID:32312847
+            snippet: >-
+              three technical replicates (HUVEC no treatment and HUVEC TNF 2.5 ng/mL 24 h) were sequenced
+gene_lists:
+  - id: atlas_up
+    gene_sets:
+      - "LIT:ATLAS_8299_HUVEC_TNF_UP"
+    made_by: curator
+    experiment: tnf
+    test_groups: [tnf_24h]
+    reference_groups: [none]
+    direction: UP
+    selection: >-
+      Expression Atlas analysis, adjusted p < 0.05 and an absolute log2 fold change of at least 1.
+    n_genes: 132
+    assessments:
+      - item: error_rate_control
+        finding: ok
+      - &id001
+        item: design_respected
+        finding: problem
+        effect: unknown
+        note: Technical replicates count as independent.
+  - id: atlas_dn
+    gene_sets:
+      - "LIT:ATLAS_8299_HUVEC_TNF_DN"
+    made_by: curator
+    experiment: tnf
+    test_groups: [tnf_24h]
+    reference_groups: [none]
+    direction: DN
+    selection: As for atlas_up.
+    n_genes: 30
+    assessments:
+      - item: error_rate_control
+        finding: ok
+      - *id001

@@ -1,0 +1,118 @@
+study_id: PMID:30948750
+title: >-
+  Cell cycle genes are downregulated after adipogenic triggering in human adipose tissue-derived stem cells by regulation
+  of mRNA abundance.
+year: 2019
+publication_status:
+  status: current
+  checked_on: "2026-12-31"
+provenance:
+  assessor: ai_agent
+  assessed_on: "2026-12-31"
+  checklist_version: "0.1"
+  sources_read: [full_text]
+  review_status: draft
+summary: >-
+  The first day of fat-cell formation in stromal cells from three donors. The gene lists are corrected and split by
+  direction. The two enrichment tables give no background, and the g:Profiler one doesn't say whether its p-values
+  are corrected. The fall in cell-cycle genes is confirmed by measuring the cells.
+experiments:
+  - id: adipogenesis
+    description: Adipose stromal cells after 24 hours in adipogenic or maintenance medium.
+    taxon:
+      id: NCBITaxon:9606
+      label: Homo sapiens
+    contexts:
+      - term:
+          id: CL:0002570
+          label: mesenchymal stem cell of adipose tissue
+        context_type: cell_type
+    assay: bulk_rna_seq
+    data_accessions: ['https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MTAB-6298']
+    replicate_unit: donor
+    design: Each donor supplies both conditions.
+    groups:
+      - id: induced
+        label: Adipogenic medium
+        n_samples: 3
+        n_replicates: 3
+      - id: maintained
+        label: Maintenance medium
+        n_samples: 3
+        n_replicates: 3
+    assessments:
+      - item: comparison_group
+        finding: ok
+      - item: independent_replication
+        finding: ok
+        quotes:
+          - reference: PMID:30948750
+            snippet: >-
+              All experiments were performed with hASCs from 3 different donors (biological replicates)
+gene_lists:
+  - id: authors_genes
+    made_by: authors
+    experiment: adipogenesis
+    test_groups: [induced]
+    reference_groups: [maintained]
+    selection: >-
+      False discovery rate below 0.01 and an absolute log2 fold change above 1, higher and lower genes apart.
+    assessments:
+      - item: error_rate_control
+        finding: ok
+        quotes:
+          - reference: PMID:30948750
+            snippet: transcripts with log(FC) > 1 and FDR < 0.01
+  - id: atlas_up
+    gene_sets:
+      - "LIT:ATLAS_6298_ADIPOSE_STROMAL_ADIPOGENIC_MEDIUM_24H_UP"
+    made_by: curator
+    experiment: adipogenesis
+    test_groups: [induced]
+    reference_groups: [maintained]
+    direction: UP
+    selection: >-
+      Expression Atlas DESeq2 analysis, adjusted p < 0.05 and an absolute log2 fold change of at least 1.
+    n_genes: 636
+    assessments:
+      - item: error_rate_control
+        finding: ok
+  - id: atlas_dn
+    gene_sets:
+      - "LIT:ATLAS_6298_ADIPOSE_STROMAL_ADIPOGENIC_MEDIUM_24H_DN"
+    made_by: curator
+    experiment: adipogenesis
+    test_groups: [induced]
+    reference_groups: [maintained]
+    direction: DN
+    selection: As for atlas_up.
+    n_genes: 856
+    assessments:
+      - item: error_rate_control
+        finding: ok
+enrichment_analyses:
+  - id: gprofiler
+    gene_lists: [authors_genes]
+    tool: g:Profiler
+    method: GO biological process
+    assessments:
+      - item: direction_separated
+        finding: ok
+      - item: background
+        finding: not_reported
+      - item: multiple_testing
+        finding: not_reported
+        note: Table S4 prints a p-value and does not say if it is corrected.
+  - id: david_kegg
+    gene_lists: [authors_genes]
+    tool: DAVID
+    method: KEGG pathways
+    assessments:
+      - item: direction_separated
+        finding: ok
+      - item: background
+        finding: not_reported
+        note: Table S5 gives the size of the background, 6,910 genes, but not what it is.
+      - item: multiple_testing
+        finding: ok
+        note: Table S5 prints corrected values.
