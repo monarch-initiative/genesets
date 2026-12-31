@@ -1,0 +1,62 @@
+study_id: PMID:37088121
+title: 'MLX plays a key role in lipid and glucose metabolism in humans: Evidence from in vitro and in
+  vivo studies.'
+year: 2023
+publication_status:
+  status: current
+  checked_on: '2026-12-31'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2026-12-31'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: Figure 1e and S1 Table 3 summarize pooled KEGG over-representation across significant genes.
+  S1 Table 1 separately tests predicted transcription-factor targets by ranked GSEA. That analysis has
+  different inputs.
+experiments:
+- id: expression
+  description: Primary human hepatocytes treated with MLX siRNA versus non-targeting siRNA.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: bulk_rna_seq
+  groups:
+  - id: test
+    label: MLX siRNA
+  - id: control
+    label: non-targeting siRNA
+  replicate_unit: primary culture from a human hepatocyte donor
+gene_lists:
+- id: signed_list
+  made_by: authors
+  experiment: expression
+  test_groups:
+  - test
+  reference_groups:
+  - control
+  selection: In primary human hepatocytes, compare MLX siRNA with non-targeting siRNA. Retain S1 Table
+    2 rows at p_adj ≤ 0.05, using the sign of log2_fc. Repeated rows for one gene count once.
+  gene_sets:
+  - LIT:NAGARAJAN_PRIMARY_HEPATOCYTE_MLX_SIRNA_UP
+  - LIT:NAGARAJAN_PRIMARY_HEPATOCYTE_MLX_SIRNA_DN
+enrichment_analyses:
+- id: published_enrichment
+  gene_lists:
+  - signed_list
+  tool: KEGG over-representation analysis
+  method: Figure 1e and S1 Table 3 summarize pooled KEGG over-representation across significant genes.
+    S1 Table 1 separately tests predicted transcription-factor targets by ranked GSEA. That analysis has
+    different inputs.
+  assessments:
+  - item: multiple_testing
+    finding: ok
+    note: The pathway worksheet contains term-level p.adjust and qvalue columns and the results discuss
+      adjusted P values for pathways.
+  - item: direction_separated
+    finding: problem
+    effect: weakens
+    note: The authors report results spanning genes with both signs. A term-level result in this analysis
+      cannot establish its direction in either curated arm.
