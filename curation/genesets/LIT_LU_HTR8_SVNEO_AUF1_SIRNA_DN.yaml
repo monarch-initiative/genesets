@@ -1,0 +1,83 @@
+gene_set_id: LIT:LU_HTR8_SVNEO_AUF1_SIRNA_DN
+gene_set_name: LU_HTR8_SVNEO_AUF1_SIRNA_DN
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+series: SERIES:LU_HTR8_SVNEO_AUF1_SIRNA
+series_role: Lower after AUF1 (HNRNPD) siRNA relative to control siRNA
+n_genes: 600
+description: '600 approved human genes with lower RNA abundance in the comparison of AUF1 (HNRNPD) siRNA
+  versus control siRNA in HTR8/SVneo human trophoblast cells. Lu et al., Table S2 (“log2 (AUF1_KD / Control)”),
+  supplies the membership. Use all signed rows in the AUF1-specific tab-delimited supplement. The study
+  uses DESeq2 Q ≤ 0.05 and highlights absolute log2 change > 0.8. All released rows pass both cutoffs.
+  601 signed source rows map to 600 unique HGNC symbols. Stable gene IDs, where supplied, take precedence
+  over symbols. Remaining names require an approved symbol or an unambiguous historical mapping. Rows
+  with unresolved identities are excluded. Source: https://pmc-oa-opendata.s3.amazonaws.com/PMC12375105.1/41420_2025_2666_MOESM4_ESM.xls'
+contexts:
+- term:
+    id: CL:0000351
+    label: trophoblast cell
+  context_type: cell_type
+  role_note: Named cell type profiled in this comparison.
+associations:
+- term:
+    id: GO:0061157
+    label: mRNA destabilization
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: HNRNPD is the RNA-binding protein targeted by the siRNA. Its own lower transcript and
+    one additional carrier offer limited evidence about turnover of other RNAs. Human GOA assigns 2 of
+    600 members to this term or a descendant (CNOT11, HNRNPD).
+  evidence:
+  - reference: url:https://pmc-oa-opendata.s3.amazonaws.com/PMC12375105.1/41420_2025_2666_MOESM4_ESM.xls
+    reference_title: Lu et al., Table S2
+    evidence_source: IN_VITRO
+    supports: SUPPORT
+    explanation: The supplement lists HNRNPD (-2.36), CNOT11 (-0.887) among the lower transcripts. Parentheses
+      give the released log2 fold change.
+  - reference: PMID:40849295
+    reference_title: DCTPP1 regulates oxidative stress homeostasis via AUF1 in human villous trophoblasts.
+    evidence_source: IN_VITRO
+    supports: NEUTRAL
+    explanation: The primary article provides the study context. The signed membership comes from the
+      cited supplement.
+    snippet: decreased expression of 601 genes and increased expression of 586 genes
+- term:
+    id: GO:0006979
+    label: response to oxidative stress
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: Lower redox-linked transcripts coexist with higher redox-linked transcripts in the opposite
+    arm. Their abundances do not specify the steady-state redox balance. Human GOA assigns 8 of 600 members
+    to this term or a descendant (BNIP3, CHUK, HIF1A, MAPK9, PDGFD, TRPM2, TXNIP, VNN1).
+  evidence:
+  - reference: url:https://pmc-oa-opendata.s3.amazonaws.com/PMC12375105.1/41420_2025_2666_MOESM4_ESM.xls
+    reference_title: Lu et al., Table S2
+    evidence_source: IN_VITRO
+    supports: SUPPORT
+    explanation: The supplement lists TXNIP (-1.38), HIF1A (-1.72) among the lower transcripts. Parentheses
+      give the released log2 fold change.
+published_analyses:
+- reference: PMID:40849295
+  reference_title: DCTPP1 regulates oxidative stress homeostasis via AUF1 in human villous trophoblasts.
+  analysis_role: original
+  method: Figure 6C–D, KEGG and GO
+  correction_status: corrected
+  flaws:
+  - type: direction_pooled
+    note: Figure 6 uses DEGs from both directions before enrichment, with Q ≤ 0.05.
+  summary: The AUF1 comparison yielded apoptosis and FOXO pathways and oxidative-stress-related functions.
+  reported_terms:
+  - reported_label: apoptosis
+    authors_stance: highlighted
