@@ -1,0 +1,49 @@
+study_id: PMID:27709814
+title: Determination of differentially regulated proteins upon proteasome inhibition in AML cell lines by the
+  combination of large-scale and targeted quantitative proteomics.
+year: 2017
+publication_status:
+  status: current
+  checked_on: '2026-12-31'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2026-12-31'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: Matondo et al. measured cytoplasmic SILAC protein abundance in Human KG1a acute myeloid leukemia cells.
+experiments:
+- id: comparison
+  description: Human KG1a acute myeloid leukemia cells. 5 µM lactacystin for 6 h versus DMSO, cytoplasmic fraction.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: proteomics
+  replicate_unit: Cell culture
+  groups:
+  - id: test
+    label: Lactacystin, 6 h
+  - id: reference
+    label: DMSO vehicle, 6 h
+gene_lists:
+- id: signed_proteins
+  experiment: comparison
+  made_by: authors
+  gene_sets:
+  - LIT:MATONDO_KG1A_LACTACYSTIN_CYTOSOL_PROTEOME_UP
+  - LIT:MATONDO_KG1A_LACTACYSTIN_CYTOSOL_PROTEOME_DN
+  test_groups:
+  - test
+  reference_groups:
+  - reference
+  selection: Supporting Information Table S3, KG1acyto. Use all rows in the authors’ regulated-protein sheet.
+    Positive log2 H/L is higher in lactacystin; heavy was treated and light was vehicle. Collapse groups only
+    when mapped accessions identify one gene.
+  assessments:
+  - item: error_rate_control
+    finding: problem
+    effect: weakens
+    note: The authors split proteins by heavy/light abundance ratios of at least 1.5 or at most 0.7. These effect-size
+      thresholds provide no estimate of the false discovery rate among differential proteins.
