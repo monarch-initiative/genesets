@@ -1,0 +1,94 @@
+study_id: PMID:29290584
+title: CRISPR Screens Uncover Genes that Regulate Target Cell Sensitivity to the Morphogen Sonic Hedgehog.
+year: 2018
+publication_status:
+  status: current
+  checked_on: '2026-12-31'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2026-12-31'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: Four knockout screens examined how fibroblasts respond to Sonic Hedgehog. The curated set captures one
+  low-reporter gate. The published DAVID result summarizes hits across all four gates.
+experiments:
+- id: screen
+  description: Genome-wide knockout screen for positive regulators of the GLI reporter during high Sonic Hedgehog
+    stimulation in NIH/3T3-CG fibroblasts.
+  taxon: &id001
+    id: NCBITaxon:10090
+    label: Mus musculus
+  cell_lines:
+  - name: NIH/3T3
+  assay: crispr_or_rnai_screen
+  replicate_unit: pooled screen of a cell culture
+  design: Within each of two screens, guide counts in the lowest fluorescence decile were compared with counts in
+    the corresponding unsorted population.
+  groups:
+  - id: bottom
+    label: lowest reporter decile
+    n_replicates: 2
+  - id: unsorted
+    label: unsorted cells
+    n_replicates: 2
+- id: four_reporter_screens
+  description: Four independent reporter selection conditions included in the original pooled GO analysis.
+  taxon: *id001
+  cell_lines:
+  - name: NIH/3T3
+  assay: crispr_or_rnai_screen
+  replicate_unit: pooled reporter screen
+  groups:
+  - id: sorted
+    label: Reporter-selected populations across four screens
+  - id: unsorted
+    label: Corresponding unsorted populations
+gene_lists:
+- id: selected_hits
+  gene_sets:
+  - LIT:PUSAPATI_NIH3T3_HISHH_LOW_GLI_GFP_ENRICHED
+  made_by: curator
+  experiment: screen
+  test_groups:
+  - bottom
+  reference_groups:
+  - unsorted
+  direction: NA
+  selection: Table S1, worksheet HiSHH_Bot10%, using “pos|fdr” < 0.10 and “pos|lfc” > 0.
+- id: four_screens
+  made_by: authors
+  experiment: four_reporter_screens
+  selection: Union of genes enriched in any of four sorted populations at the reported gene-level FDR threshold
+    of 0.1, giving 641 genes.
+enrichment_analyses:
+- id: pooled_go
+  gene_lists:
+  - four_screens
+  tool: DAVID Functional Annotation Tool
+  method: GO over-representation
+  annotation_source: Gene Ontology
+  assessments:
+  - item: input_list
+    finding: ok
+    note: The methods explicitly identify the union of four screens as the input.
+  - item: multiple_testing
+    finding: ok
+    note: The result for cilium morphogenesis is explicitly reported as FDR-corrected. This assessment is limited
+      to the stated correction.
+  - item: direction_separated
+    finding: problem
+    effect: weakens
+    note: The Results describe the lowest 10% gate under high Sonic Hedgehog and highest 5% gates under high, low
+      or no ligand. The GO analysis Methods specify their 641-gene union. This pooling supports cilium morphogenesis
+      in the combined list but cannot establish which direction contributed the enrichment.
+  - item: background
+    finding: not_reported
+    note: The GO analysis Methods identify the 641 input genes but do not specify the reference gene universe used
+      in DAVID.
+  - item: settings_reported
+    finding: not_reported
+    note: The Methods identify the DAVID Functional Annotation Tool and GO terms. They do not give the DAVID version,
+      GO category collection or analysis settings needed to reproduce the run.
