@@ -1,0 +1,203 @@
+gene_set_id: LIT:ATLAS_2232_CD14_MONOCYTE_IFNG_24H_DN
+gene_set_name: ATLAS_2232_CD14_MONOCYTE_IFNG_24H_DN
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 322
+description: 'Transcripts with lower abundance in primary human CD14-positive monocytes treated with interferon-gamma
+  for 24 hours relative to monocytes incubated for 24 hours without stimulus. The Atlas design assigns 371 treated
+  arrays to test g1 and 63 time-matched untreated arrays to reference g5. The configured g5_g1 analysis is unpaired:
+  the Atlas design compares the groups without a donor block. Seiko Makino deposited the study. EMBL-EBI Expression
+  Atlas reanalyzed the microarray data (E-MTAB-2232, g5_g1, limma 3.28.21, probe-level Benjamini–Hochberg adjusted
+  P values, CC BY 4.0). Curator-defined membership uses the released probe-level adjusted P < 0.05 and log2 fold change
+  ≤ −1. Ensembl identifiers map to unique approved HGNC symbols. For an unmapped identifier, the gene-name field must
+  exactly match an approved symbol. Ambiguous or opposite-sign symbols are excluded and each symbol counts once. Source
+  table: https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-2232/E-MTAB-2232_A-MEXP-2210-analytics.tsv#g5_g1
+  Investigator record: https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-2232/E-MTAB-2232.idf.txt.
+  Atlas methods: https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-2232/E-MTAB-2232-analysis-methods.tsv'
+series: SERIES:ATLAS_2232_CD14_MONOCYTE_IFNG_24H
+series_role: Lower after interferon-gamma treatment, including cholesterol-handling, scavenger receptor and selected
+  chemokine transcripts.
+contexts:
+- context_type: cell_type
+  term:
+    id: CL:0001054
+    label: CD14-positive monocyte
+  role_note: The investigators magnetically selected CD14-positive monocytes from peripheral blood mononuclear cells.
+- context_type: anatomical_structure
+  term:
+    id: UBERON:0000178
+    label: blood
+  role_note: Peripheral blood from healthy volunteers provided the cells for both groups.
+- context_type: chemical_perturbagen
+  term:
+    id: PR:000000017
+    label: interferon gamma
+  role_note: The study compares exposure to interferon-gamma with unstimulated culture at the same time point.
+associations:
+- term:
+    id: GO:0033344
+    label: cholesterol efflux
+  aspect: biological_process
+  category: core_process
+  confidence: medium
+  specificity: lineage_shared
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: 4 of 322 members carry a direct human GOA annotation to this term. The annotated members are APOE,
+    APOC1, ABCA1, SCARB1. Released log2 fold changes include APOE (−3.7), APOC1 (−2.7). Two apolipoprotein transcripts
+    and two transcripts encoding membrane proteins annotated to cholesterol efflux are lower in treated monocytes.
+    These four expression measurements do not establish the direction of cholesterol flux.
+  insight: confirmatory
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-2232/E-MTAB-2232_A-MEXP-2210-analytics.tsv
+    reference_title: E-MTAB-2232 signed differential expression
+    supports: NEUTRAL
+    evidence_source: COMPUTATIONAL
+    explanation: The released g5_g1 columns give the signed expression values for this association, including APOE
+      (−3.7), APOC1 (−2.7). GOA supplies the term annotations.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-2232/E-MTAB-2232-configuration.xml
+    reference_title: E-MTAB-2232 Expression Atlas design XML
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    snippet: '''interferon gamma; 20 nanogram per milliliter; stimulated'' vs ''none; unstimulated'' in ''24 hour'''
+    explanation: The XML names the 24-hour comparison and assigns the treated samples to g1 and the incubated controls
+      to g5. The separate baseline group is outside this contrast.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-2232/E-MTAB-2232.idf.txt
+    reference_title: E-MTAB-2232 Expression Atlas investigator record
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    snippet: Magnetic activating cell sorting methods (MACS) were used to separate CD14+ cells as monocytes (Miltenyi).
+    explanation: The isolation record identifies monocytes selected from blood, explaining the CD14-positive phenotype
+      in the sample annotations.
+  - reference: PMID:24604202
+    reference_title: Innate immune activity conditions the effect of regulatory variants upon monocyte gene expression.
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    snippet: we exposed primary monocytes from 432 healthy Europeans to interferon-γ (IFN-γ)
+    explanation: Fairfax and colleagues describe the source cohort and stimulation in a study of regulatory variants.
+      The Atlas table supplies the expression estimates for the 24-hour comparison. The cohort size in the abstract
+      covers the broader study.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-2232/E-MTAB-2232-analysis-methods.tsv
+    reference_title: E-MTAB-2232 Expression Atlas analysis methods
+    supports: NEUTRAL
+    evidence_source: COMPUTATIONAL
+    snippet: Benjamini & Hochberg (1995)
+    explanation: Atlas reports probe-level limma estimates with multiple-testing correction.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-2232/E-MTAB-2232.condensed-sdrf.tsv
+    reference_title: E-MTAB-2232 sample annotations
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    explanation: The sample annotations record individual identifiers, treatment and time for each array. The design
+      XML gives the assay lists and defines the 24-hour test and reference groups.
+- term:
+    id: GO:0005044
+    label: scavenger receptor activity
+  aspect: molecular_function
+  category: supporting_process
+  confidence: high
+  specificity: lineage_shared
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: 5 of 322 members carry a direct human GOA annotation to this term. The annotated members are STAB1,
+    CD163, CD163L1, SCARB1, CD36. Released log2 fold changes include STAB1 (−2.5), CD163 (−2.3). Several distinct
+    receptors have lower transcript abundance in the treated monocytes. These RNA changes cannot quantify ligand uptake
+    or receptor abundance on the cell surface.
+  insight: confirmatory
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-2232/E-MTAB-2232-configuration.xml
+    reference_title: E-MTAB-2232 Expression Atlas design XML
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    snippet: '''interferon gamma; 20 nanogram per milliliter; stimulated'' vs ''none; unstimulated'' in ''24 hour'''
+    explanation: The XML names the 24-hour comparison and assigns the treated samples to g1 and the incubated controls
+      to g5. The separate baseline group is outside this contrast.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-2232/E-MTAB-2232_A-MEXP-2210-analytics.tsv
+    reference_title: E-MTAB-2232 signed differential expression
+    supports: NEUTRAL
+    evidence_source: COMPUTATIONAL
+    explanation: The released g5_g1 columns give the signed expression values for this association, including STAB1
+      (−2.5), CD163 (−2.3). GOA supplies the term annotations.
+- term:
+    id: GO:0008009
+    label: chemokine activity
+  aspect: molecular_function
+  category: supporting_process
+  confidence: high
+  specificity: lineage_shared
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: 5 of 322 members carry a direct human GOA annotation to this term. The annotated members are CXCL8,
+    CCL24, CXCL2, CCL3, PPBP. Released log2 fold changes include CXCL8 (−2.9), CCL24 (−1.7). These five ligand transcripts
+    are lower in the treated samples. Other chemokines are higher, so the signed comparison supports selective regulation
+    across the chemokine family.
+  insight: confirmatory
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-2232/E-MTAB-2232-configuration.xml
+    reference_title: E-MTAB-2232 Expression Atlas design XML
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    snippet: '''interferon gamma; 20 nanogram per milliliter; stimulated'' vs ''none; unstimulated'' in ''24 hour'''
+    explanation: The XML names the 24-hour comparison and assigns the treated samples to g1 and the incubated controls
+      to g5. The separate baseline group is outside this contrast.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-2232/E-MTAB-2232_A-MEXP-2210-analytics.tsv
+    reference_title: E-MTAB-2232 signed differential expression
+    supports: NEUTRAL
+    evidence_source: COMPUTATIONAL
+    explanation: The released g5_g1 columns give the signed expression values for this association, including CXCL8
+      (−2.9), CCL24 (−1.7). GOA supplies the term annotations.
+- term:
+    id: GO:0030574
+    label: collagen catabolic process
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: medium
+  specificity: lineage_shared
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: 4 of 322 members carry a direct human GOA annotation to this term. The annotated members are MMP9,
+    CTSK, MMP7, CTSB. Released log2 fold changes include MMP9 (−3.0), CTSK (−2.9). The four lower transcripts encode
+    proteases with several substrates. Their collagen annotations make this a marker-driven possibility. The expression
+    data do not establish collagen degradation in these cultures.
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-2232/E-MTAB-2232-configuration.xml
+    reference_title: E-MTAB-2232 Expression Atlas design XML
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    snippet: '''interferon gamma; 20 nanogram per milliliter; stimulated'' vs ''none; unstimulated'' in ''24 hour'''
+    explanation: The XML names the 24-hour comparison and assigns the treated samples to g1 and the incubated controls
+      to g5. The separate baseline group is outside this contrast.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-2232/E-MTAB-2232_A-MEXP-2210-analytics.tsv
+    reference_title: E-MTAB-2232 signed differential expression
+    supports: NEUTRAL
+    evidence_source: COMPUTATIONAL
+    explanation: The released g5_g1 columns give the signed expression values for this association, including MMP9
+      (−3.0), CTSK (−2.9). GOA supplies the term annotations.
+- term:
+    id: GO:0071346
+    label: cellular response to type II interferon
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: medium
+  specificity: lineage_shared
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: CCL3 is the only annotated member among the 322 transcripts. GOA supports the annotation directly.
+    Its released log2 fold change is −1.4. This single chemokine accounts for the marker-driven call. It provides
+    insufficient evidence for a separate confirmatory or mechanistic interpretation of the lower arm.
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-2232/E-MTAB-2232-configuration.xml
+    reference_title: E-MTAB-2232 Expression Atlas design XML
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    snippet: '''interferon gamma; 20 nanogram per milliliter; stimulated'' vs ''none; unstimulated'' in ''24 hour'''
+    explanation: The XML names the 24-hour comparison and assigns the treated samples to g1 and the incubated controls
+      to g5. The separate baseline group is outside this contrast.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-2232/E-MTAB-2232_A-MEXP-2210-analytics.tsv
+    reference_title: E-MTAB-2232 signed differential expression
+    supports: NEUTRAL
+    evidence_source: COMPUTATIONAL
+    explanation: The released g5_g1 columns give the signed expression values for this association, including CCL3
+      (−1.4). GOA supplies the term annotations.
