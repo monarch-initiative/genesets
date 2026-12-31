@@ -1,0 +1,80 @@
+study_id: PMID:38550381
+title: Stable knockdown of Drp1 improves retinoic acid-BDNF-induced neuronal differentiation through global
+  transcriptomic changes and results in reduced phosphorylation of ERK1/2 independently of DUSP1 and 6.
+year: 2024
+publication_status:
+  status: current
+  checked_on: '2026-12-31'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2026-12-31'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: Ghani et al. profiled RNA in control and Drp1-depleted SH-SY5Y cells. The two arms reproduce
+  the source worksheet and preserve its distinction between signed regulation and the reported significance
+  column.
+experiments:
+- id: expression
+  description: The RNA-seq comparison used constitutively depleted cells and matched control cells. The
+    separately induced neuronal differentiation assays do not define this membership.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: bulk_rna_seq
+  replicate_unit: SH-SY5Y cell culture from one of three independent RNA-seq experiments.
+  groups:
+  - id: test
+    label: stable Drp1 (DNM1L) knockdown
+    n_samples: 3
+  - id: control
+    label: cells carrying the empty pGIPZ-GFP vector
+    n_samples: 3
+gene_lists:
+- id: up
+  made_by: authors
+  experiment: expression
+  test_groups:
+  - test
+  reference_groups:
+  - control
+  selection: Supplementary Table S5 (Table1.XLSX), shDrp1_vs_control_noMTC.txt, higher expression. Use
+    the authors’ released Regulation assignments. The sheet reports a P-value column, and the Figure 2
+    legend describes BH correction; adjusted gene-level values are unavailable in the worksheet.
+  gene_sets:
+  - LIT:GHANI_SHSY5Y_DRP1_KNOCKDOWN_UP
+- id: dn
+  made_by: authors
+  experiment: expression
+  test_groups:
+  - test
+  reference_groups:
+  - control
+  selection: Supplementary Table S5 (Table1.XLSX), shDrp1_vs_control_noMTC.txt, lower expression. Use
+    the authors’ released Regulation assignments. The sheet reports a P-value column, and the Figure 2
+    legend describes BH correction; adjusted gene-level values are unavailable in the worksheet.
+  gene_sets:
+  - LIT:GHANI_SHSY5Y_DRP1_KNOCKDOWN_DN
+enrichment_analyses:
+- id: go_up
+  gene_lists:
+  - up
+  tool: ClueGO
+  method: Sign-specific GO enrichment, Supplementary Table S6 (Table2.XLSX). The table reports Bonferroni
+    step-down.
+  assessments:
+  - item: direction_separated
+    finding: ok
+    note: Separate published workbooks or sheets report the higher and lower gene lists.
+- id: go_dn
+  gene_lists:
+  - dn
+  tool: ClueGO
+  method: Sign-specific GO enrichment, Supplementary Table S7 (Table3.XLSX). The table reports Bonferroni
+    step-down.
+  assessments:
+  - item: direction_separated
+    finding: ok
+    note: Separate published workbooks or sheets report the higher and lower gene lists.
