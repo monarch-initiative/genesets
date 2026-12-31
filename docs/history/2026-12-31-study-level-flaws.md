@@ -59,8 +59,19 @@ Both kinds go in the study record. The second goes on the `gene_lists` entry, wi
 
 1. Papers with a real problem on two or more sets and open full text. The first batch is 12 papers: 32066986,
    31292543, 31249312, 42865039, 42149028, 42420667, 28487652, 30054533, 32642659, 42567675, 24143183 and 32319113.
+   Their records were added the same day.
    31249312 has its problem noted on one set only, but its donor table shows that it affects many more.
 2. The three remaining papers whose fault is in the derived sets: 20620947, 21743478 and 24604202.
 3. The rest of the table. Several have only an abstract available, which is enough for the design
    but not for the methods.
 4. The 18 papers with reporting gaps only, when someone is working on them anyway.
+
+## What writing the first 12 records changed
+
+- **One coding was wrong.** The GSEA in PMID:42149028 was coded `uncorrected` on both sets, because the methods give a
+  cutoff on "the P-value". The deposited p-values are adjusted. Both sets now say `corrected`.
+- **Two atlases have a wider problem than their sets say.** In PMID:31249312 one person supplies 73 to 98% of the nuclei in
+  eight clusters. None of those eight sets mentioned it. In PMID:31292543, 597 of 2,413 markers above twofold in 14 small
+  clusters miss a corrected p-value of 0.05.
+- **Some flaws make no difference.** The pathways named in PMID:24143183 survive correction, and so do the leading
+  cell-cycle terms in PMID:28487652.

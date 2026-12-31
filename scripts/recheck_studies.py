@@ -24,6 +24,7 @@ from pathlib import Path
 from statistics import mean, median
 
 import openpyxl
+import xlrd
 
 CACHE = Path(".cache/rechecks")
 PMC = "https://pmc-oa-opendata.s3.amazonaws.com"
@@ -38,6 +39,14 @@ SOURCES = {
     "kin_expression": f"{PMC}/PMC6198379.1/12864_2018_5146_MOESM2_ESM.xlsx",
     "kin_go": f"{PMC}/PMC6198379.1/12864_2018_5146_MOESM3_ESM.xlsx",
     "kin_clusters": f"{PMC}/PMC6198379.1/12864_2018_5146_MOESM5_ESM.xlsx",
+    "zhen": f"{PMC}/PMC13665701.1/IRNF_A_2729639_SM5892.xlsx",
+    "retina_terms": f"{PMC}/PMC13193212.1/iovs-67-5-44_s002.xlsx",
+    "durante": f"{PMC}/PMC7065961.1/NIHMS1548185-supplement-Sup_Tables.xlsx",
+    "aizarani_markers": f"{PMC}/PMC6687507.1/EMS83302-supplement-Suppl_Data_Table_1.xls",
+    "aizarani_clusters": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE124nnn/GSE124395/suppl/GSE124395_clusterpartition.txt.gz",
+    "lake_clusters": f"{PMC}/PMC6597610.1/41467_2019_10861_MOESM8_ESM.xlsx",
+    "sokhi_ipa": f"{PMC}/PMC3797080.1/pone.0076284.s011.xlsx",
+    "baselet_go": f"{PMC}/PMC5404649.1/DataSheet2.XLSX",
     "go": f"{GO_RELEASE}/ontology/go-basic.obo",
     "dicty_gaf": f"{GO_RELEASE}/annotations/gaf/DICDI-mod.gaf.gz",
 }
@@ -257,10 +266,103 @@ def kin_go_correction() -> None:
                   f"p {p:.2g}, Bonferroni over {n_terms} terms {min(1, p * n_terms):.2g}")
 
 
+def sheet_rows(content: bytes, sheet: str) -> list[tuple]:
+    book = openpyxl.load_workbook(io.BytesIO(content), read_only=True, data_only=True)
+    return list(book[sheet].iter_rows(values_only=True))
+
+
+def zhen_fdr() -> None:
+    """Zhen 2026: how many genes in each CRISPR list pass FDR 0.05?"""
+    (tables,) = fetch("zhen")
+    for screen, sheet in (("Adriamycin", "Table S1"), ("H2O2", "Table S2")):
+        _title, header, *rows = sheet_rows(tables, sheet)
+        genes = [dict(zip(header, row)) for row in rows if row[0] is not None]
+        for side, label in (("neg", "depleted"), ("pos", "enriched")):
+            listed = [g for g in genes if g["direction"] == side]
+            passing = [(g["gene"], g["num"]) for g in listed if float(g[f"{side}|fdr"]) < 0.05]
+            others = [float(g[f"{side}|fdr"]) for g in listed if float(g[f"{side}|fdr"]) >= 0.05]
+            print(f"  {screen}, {label}: {len(listed)} genes, FDR < 0.05 (gene, guides): {passing}, lowest other FDR {min(others):.2f}")
+
+
+def retina_adjusted_p() -> None:
+    """Molinero-Sicilia 2026: are the GSEA p-values adjusted, and how many genes carry each term?"""
+    (tables,) = fetch("retina_terms")
+    for sheet in ("Table S11", "Table S12"):
+        rows = [row for row in sheet_rows(tables, sheet)[3:] if row[1]]
+        ratios = [round(float(row[6]) / float(row[4]), 3) for row in rows]
+        print(f"  {sheet}: {len(rows)} terms, q-value / printed p-value (count): "
+              f"{ {ratio: ratios.count(ratio) for ratio in sorted(set(ratios))} }, highest q {max(float(row[6]) for row in rows):.3f}")
+    for sheet in ("Table S7", "Table S8"):
+        rows = [row for row in sheet_rows(tables, sheet)[3:] if row[1]]
+        print(f"  {sheet}: {sum(int(row[2]) <= 3 for row in rows)} of {len(rows)} terms rest on two or three genes")
+
+
+def durante_donors() -> None:
+    """Durante 2020: what share of each cluster comes from one of the four donors?"""
+    (tables,) = fetch("durante")
+    for cluster, *cells in sheet_rows(tables, "SI Table 2")[2:]:
+        print(f"  {cluster}: {max(cells)} of {sum(cells)} cells ({max(cells) / sum(cells):.0%}) from one donor")
+
+
+def aizarani_uncorrected() -> None:
+    """Aizarani 2019: how many markers above twofold miss FDR 0.05, by cluster size?"""
+    markers, partition = fetch("aizarani_markers", "aizarani_clusters")
+    assigned = [int(line.split()[1]) for line in gzip.decompress(partition).decode().splitlines()[1:]]
+    all_selected = all_missing = 0
+    for number, sheet in enumerate(xlrd.open_workbook(file_contents=markers).sheets(), start=1):
+        rows = [sheet.row_values(i) for i in range(1, sheet.nrows)]
+        adjusted = [row[5] for row in rows if row[3] > 2]
+        missing = sum(q >= 0.05 for q in adjusted)
+        all_selected, all_missing = all_selected + len(adjusted), all_missing + missing
+        print(f"  cluster {number}: {assigned.count(number)} cells, {len(adjusted)} markers above twofold, {missing} at FDR >= 0.05")
+    print(f"  all clusters: {all_missing} of {all_selected} at FDR >= 0.05")
+
+
+def lake_donors() -> None:
+    """Lake 2019: what share of each cluster comes from one of the 15 individuals, and from dissociated tissue?"""
+    (table,) = fetch("lake_clusters")
+    rows = [[cell for cell in row if cell is not None] for row in sheet_rows(table, "Supplementary Data 6")]
+    header = next(row for row in rows if row and row[0] == "Abbn")
+    for row in rows:
+        if len(row) == len(header) and row is not header:
+            count = {name: int(value) for name, value in zip(header[2:], row[2:])}
+            individuals = {name: count[name] for name in header[12:27]}
+            top = max(individuals, key=individuals.get)
+            print(f"  cluster {row[1]} ({row[0]}): {individuals[top]} of {count['Total']} nuclei "
+                  f"({individuals[top] / count['Total']:.0%}) from individual {top}, "
+                  f"{(count['DissocPC'] + count['DissocTC']) / count['Total']:.0%} from dissociated tissue")
+
+
+def sokhi_pathways() -> None:
+    """Sokhi 2013: do the named IPA pathways survive correction over every pathway listed?"""
+    (tables,) = fetch("sokhi_ipa")
+    rows = sorted((10 ** -float(row[1]), row[0]) for row in sheet_rows(tables, "S1c")[2:] if row[0])
+    adjusted = benjamini_hochberg([p for p, _name in rows])
+    print(f"  {len(rows)} pathways listed, {sum(q < 0.05 for q in adjusted)} at FDR < 0.05")
+    for (p, name), q in zip(rows, adjusted):
+        if name.startswith(("EIF2 Sig", "Cholesterol Biosynthesis I ", "Integrin Sig", "Mitochondrial Dys")) or name == "Cholesterol Biosynthesis I":
+            print(f"    {name}: p {p:.2g}, FDR {q:.2g}")
+
+
+def baselet_p_values() -> None:
+    """Baselet 2017: what do the deposited GO p-values look like one day after 2 Gy?"""
+    (tables,) = fetch("baselet_go")
+    for sheet in ("D1 2 Gy UP", "D1 2 Gy Down"):
+        values = sorted(float(row[3]) for row in sheet_rows(tables, sheet)[1:] if row[0])
+        print(f"  {sheet}: {len(values)} terms, printed -log10(p) from {values[0]:.2f} to {values[-1]:.2f}, {sum(v < 0 for v in values)} negative")
+
+
 STUDIES = {
     "PMID:15516835": pgf_donor_sex,
+    "PMID:24143183": sokhi_pathways,
+    "PMID:28487652": baselet_p_values,
     "PMID:30348074": kin_go_correction,
+    "PMID:31249312": lake_donors,
+    "PMID:31292543": aizarani_uncorrected,
+    "PMID:32066986": durante_donors,
+    "PMID:42149028": retina_adjusted_p,
     "PMID:42192833": kidder_common_variants,
+    "PMID:42865039": zhen_fdr,
 }
 
 if __name__ == "__main__":

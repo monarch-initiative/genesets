@@ -1,0 +1,136 @@
+study_id: PMID:30054533
+title: >-
+  Immunophenotyping and transcriptional profiling of in vitro cultured human adipose tissue derived stem
+  cells.
+year: 2018
+publication_status:
+  status: current
+  checked_on: "2026-12-31"
+provenance:
+  assessor: ai_agent
+  assessed_on: "2026-12-31"
+  checklist_version: "0.1"
+  sources_read: [full_text, supplement]
+  review_status: draft
+summary: >-
+  RNA-Seq of adipose stromal cells from five donors, with and without serum. Functions were called from Ingenuity Pathway
+  Analysis at a raw p-value of 0.05. The three movement functions have p-values near 1e-15 and are safe. The two
+  cytoskeletal ones, near 1e-4, depend on how many functions were tested, which the paper doesn't give.
+experiments:
+  - id: serum_withdrawal
+    description: >-
+      Stromal cells from subcutaneous fat at passage 2, in 10% serum for 72 hours, or in 5% serum for 24 hours and then none for 48.
+    taxon:
+      id: NCBITaxon:9606
+      label: Homo sapiens
+    contexts:
+      - term:
+          id: CL:0002570
+          label: mesenchymal stem cell of adipose tissue
+        context_type: cell_type
+    assay: bulk_rna_seq
+    platform: Illumina HiSeq 2500
+    data_accessions: ["https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MTAB-6436"]
+    replicate_unit: donor
+    design: Paired. Cells of each donor were grown in both conditions.
+    groups:
+      - id: serum_free
+        label: Serum withdrawn
+        n_samples: 5
+        n_replicates: 5
+      - id: serum
+        label: 10% serum
+        n_samples: 5
+        n_replicates: 5
+    assessments:
+      - item: comparison_group
+        finding: ok
+      - item: independent_replication
+        finding: ok
+        quotes:
+          - reference: PMID:30054533
+            snippet: primary ASCs cultures from five donors
+gene_lists:
+  - id: authors_de
+    made_by: authors
+    experiment: serum_withdrawal
+    test_groups: [serum_free]
+    reference_groups: [serum]
+    selection: Cuffdiff, q < 0.05, both directions.
+    note: Ingenuity kept 433 molecules for analysis.
+    assessments:
+      - item: error_rate_control
+        finding: ok
+        quotes:
+          - reference: PMID:30054533
+            snippet: (FDR corrected p-value, q-value < 0.05)
+  - id: atlas_up
+    gene_sets: ["LIT:ATLAS_6436_ADIPOSE_STROMAL_SERUM_WITHDRAWAL_UP"]
+    made_by: curator
+    experiment: serum_withdrawal
+    test_groups: [serum_free]
+    reference_groups: [serum]
+    direction: UP
+    selection: >-
+      Expression Atlas DESeq2 analysis with donor as a block, adjusted p < 0.05 and log2 fold change of at least 1.
+    n_genes: 610
+    assessments:
+      - item: design_respected
+        finding: ok
+      - item: error_rate_control
+        finding: ok
+  - id: atlas_dn
+    gene_sets: ["LIT:ATLAS_6436_ADIPOSE_STROMAL_SERUM_WITHDRAWAL_DN"]
+    made_by: curator
+    experiment: serum_withdrawal
+    test_groups: [serum_free]
+    reference_groups: [serum]
+    direction: DN
+    selection: As for atlas_up, with log2 fold change of -1 or less.
+    n_genes: 468
+    assessments:
+      - item: design_respected
+        finding: ok
+      - item: error_rate_control
+        finding: ok
+enrichment_analyses:
+  - id: ipa_functions
+    gene_lists: [authors_de]
+    tool: Ingenuity Pathway Analysis, Spring 2017
+    method: Diseases and Functions, Fisher's exact test with an activation z-score
+    cutoff: Raw p < 0.05 and z-score of -2 or less
+    assessments:
+      - item: direction_separated
+        finding: ok
+        note: Both directions enter together, but the z-score uses the sign of each gene.
+      - item: background
+        finding: not_reported
+      - item: multiple_testing
+        finding: problem
+        effect: unknown
+        note: >-
+          Table S4 gives Fisher p-values only. Three functions are at 2e-15 or below and two at 1.1e-4 and 5.4e-4. The number
+          tested is not given. The table's caption itself advises caution with the weaker ones.
+claims:
+  - id: less_movement
+    statement: Serum withdrawal lowers cell movement, migration, invasion and cytoskeletal organization.
+    quote:
+      reference: PMID:30054533
+      snippet: >-
+        Disease and function mode implemented in IPA resulted in the list of several phenomena from which 5 were
+        significantly downregulated
+    rests_on: [ipa_functions]
+    strength: functional
+    other_support: none
+    recheck:
+      outcome: weakened
+      method: Read the p-values in Table S4 and asked how many tests each would survive under Bonferroni.
+      result: >-
+        Cell movement (1.8e-15), migration (8.3e-16) and invasion (1.8e-15) survive any plausible number of tests. Organization of
+        cytoskeleton (1.1e-4) survives up to about 440 tests, and organization of cytoplasm (5.4e-4) up to about 90.
+      checked_on: "2026-12-31"
+    assessments:
+      - item: claim_strength
+        finding: problem
+        effect: weakens
+        note: These are predictions from expression. No migration or invasion assay was run.

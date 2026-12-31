@@ -1,0 +1,118 @@
+study_id: PMID:42567675
+title: >-
+  RBM39 modulates UPR signaling through alternative splicing of IRE1α/ERN1.
+year: 2026
+publication_status:
+  status: current
+  checked_on: "2026-12-31"
+provenance:
+  assessor: ai_agent
+  assessed_on: "2026-12-31"
+  checklist_version: "0.1"
+  sources_read: [full_text]
+  review_status: draft
+summary: >-
+  Genome-wide knockout screens for genes that control splicing of an XBP1 intron. Knockouts that raise and lower
+  splicing were called separately and then tested for GO terms as one list. The background is the right one, the genes in the
+  library. Pooling hides that the two halves are different: stress in the endoplasmic reticulum in one, RNA splicing in the other.
+experiments:
+  - id: craspseq_screens
+    description: >-
+      CRASP-seq screens of an XBP1 intron-4 reporter in HAP1, RPE1 and HepG2 cells, with and without tunicamycin.
+    taxon:
+      id: NCBITaxon:9606
+      label: Homo sapiens
+    contexts:
+      - term:
+          id: CHEBI:29699
+          label: tunicamycin
+        context_type: chemical_perturbagen
+    assay: crispr_or_rnai_screen
+    replicate_unit: screen (cell line and treatment)
+    groups:
+      - id: knockouts
+        label: Guide-expressing cells across the six screens
+    assessments:
+      - item: independent_replication
+        finding: ok
+        note: A hit must appear in two of the six screens.
+        quotes:
+          - reference: PMID:42567675
+            snippet: a gene was also required to be a hit in at least two screens from a total of six screens
+gene_lists:
+  - id: all_hits
+    made_by: authors
+    experiment: craspseq_screens
+    test_groups: [knockouts]
+    selection: >-
+      Change in intron retention at FDR 0.05, most guides agreeing, a hit in at least two screens. Both directions.
+    universe: Protein-coding genes in the library
+    assessments:
+      - item: error_rate_control
+        finding: ok
+  - id: positive_regulators
+    gene_sets: ["LIT:KIM_2026_XBP1_SPLICING_CRASPSEQ_POSITIVE"]
+    made_by: curator
+    experiment: craspseq_screens
+    test_groups: [knockouts]
+    selection: >-
+      Single-gene hits whose loss raised intron retention in every screen where they scored (Supplemental Table S2).
+    n_genes: 126
+    universe: Protein-coding genes in the library
+    assessments:
+      - item: error_rate_control
+        finding: ok
+  - id: negative_regulators
+    gene_sets: ["LIT:KIM_2026_XBP1_SPLICING_CRASPSEQ_NEGATIVE"]
+    made_by: curator
+    experiment: craspseq_screens
+    test_groups: [knockouts]
+    selection: >-
+      Single-gene hits whose loss lowered intron retention in every screen where they scored (Supplemental Table
+      S2).
+    n_genes: 42
+    universe: Protein-coding genes in the library
+    assessments:
+      - item: error_rate_control
+        finding: ok
+enrichment_analyses:
+  - id: gprofiler
+    gene_lists: [all_hits]
+    tool: g:Profiler
+    method: Over-representation of GO terms (called GSEA in the methods)
+    background: Protein-coding genes in the library
+    assessments:
+      - item: direction_separated
+        finding: problem
+        effect: none
+        note: >-
+          Hits were called separately by direction but tested together. The expected stress terms are real, and come from the
+          knockouts that lower intron retention. A reader can't tell that from the pooled result.
+        quotes:
+          - reference: PMID:42567675
+            snippet: considering both positive and negative regulation of splicing separately
+      - item: background
+        finding: ok
+        quotes:
+          - reference: PMID:42567675
+            snippet: CRASP-seq library protein coding genes serving as background gene set
+      - item: multiple_testing
+        finding: not_reported
+        note: The paper doesn't say which g:Profiler threshold it used.
+claims:
+  - id: screen_finds_xbp1_biology
+    statement: >-
+      The hits are enriched for the endoplasmic reticulum stress terms expected of XBP1 regulators, so the screen
+      works.
+    quote:
+      reference: PMID:42567675
+      snippet: revealed strong enrichment for expected terms
+    terms:
+      - id: GO:0034976
+        label: response to endoplasmic reticulum stress
+    rests_on: [gprofiler]
+    strength: descriptive
+    other_support: prior_literature
+    assessments:
+      - item: claim_strength
+        finding: ok

@@ -1,0 +1,134 @@
+study_id: PMID:31292543
+title: >-
+  A human liver cell atlas reveals heterogeneity and epithelial progenitors.
+year: 2019
+publication_status:
+  status: current
+  checked_on: "2026-12-31"
+provenance:
+  assessor: ai_agent
+  assessed_on: "2026-12-31"
+  checklist_version: "0.1"
+  sources_read: [full_text, supplement]
+  review_status: draft
+summary: >-
+  Single-cell RNA-Seq of liver from nine donors. The marker table that MSigDB's sets come from is cut at a raw p-value of 0.01,
+  although it prints corrected values too. In clusters of more than about 110 cells this changes nothing, because every
+  marker above twofold also passes correction. In the small clusters many don't, and those sets contain genes with no
+  statistical support.
+experiments:
+  - id: liver_atlas
+    description: >-
+      10,372 cells from normal liver of nine donors, some sorted for particular cell types, fresh or frozen.
+    taxon:
+      id: NCBITaxon:9606
+      label: Homo sapiens
+    contexts:
+      - term:
+          id: UBERON:0002107
+          label: liver
+        context_type: anatomical_structure
+    assay: single_cell_rna_seq
+    data_accessions: [GEO:GSE124395]
+    replicate_unit: donor
+    design: Each cluster is compared with all other cells, pooled over donors and preparations.
+    groups:
+      - id: cells
+        label: Cells of all 39 clusters
+        n_samples: 10372
+        n_replicates: 9
+    assessments:
+      - item: independent_replication
+        finding: ok
+        note: Nine donors overall. The smallest clusters have three to eight cells.
+        quotes:
+          - reference: PMID:31292543
+            snippet: assembled an atlas consisting of 10,372 cells from nine donors
+      - item: group_balance
+        finding: problem
+        effect: unknown
+        acknowledged_by_authors: true
+        note: Cell type, donor and preparation are entangled, because some samples were sorted for one cell type.
+        quotes:
+          - reference: PMID:31292543
+            snippet: we observed compositional differences both between fresh and cryopreserved samples
+gene_lists:
+  - id: large_cluster_markers
+    gene_sets:
+      - "MSIGDB:AIZARANI_LIVER_C10_MVECS_1"
+      - "MSIGDB:AIZARANI_LIVER_C11_HEPATOCYTES_1"
+      - "MSIGDB:AIZARANI_LIVER_C12_NK_NKT_CELLS_4"
+      - "MSIGDB:AIZARANI_LIVER_C13_LSECS_2"
+      - "MSIGDB:AIZARANI_LIVER_C14_HEPATOCYTES_2"
+      - "MSIGDB:AIZARANI_LIVER_C17_HEPATOCYTES_3"
+      - "MSIGDB:AIZARANI_LIVER_C1_NK_NKT_CELLS_1"
+      - "MSIGDB:AIZARANI_LIVER_C20_LSECS_3"
+      - "MSIGDB:AIZARANI_LIVER_C22_RESIDENT_B_CELLS_2"
+      - "MSIGDB:AIZARANI_LIVER_C2_KUPFFER_CELLS_1"
+      - "MSIGDB:AIZARANI_LIVER_C32_MVECS_3"
+      - "MSIGDB:AIZARANI_LIVER_C3_NK_NKT_CELLS_2"
+      - "MSIGDB:AIZARANI_LIVER_C4_EPCAM_POS_BILE_DUCT_CELLS_1"
+      - "MSIGDB:AIZARANI_LIVER_C5_NK_NKT_CELLS_3"
+      - "MSIGDB:AIZARANI_LIVER_C6_KUPFFER_CELLS_2"
+      - "MSIGDB:AIZARANI_LIVER_C7_EPCAM_POS_BILE_DUCT_CELLS_2"
+      - "MSIGDB:AIZARANI_LIVER_C9_LSECS_1"
+    made_by: msigdb
+    experiment: liver_atlas
+    test_groups: [cells]
+    selection: >-
+      From the authors' cluster markers in Supplementary Data Table 1, listed at raw p < 0.01. MSigDB kept those
+      above twofold.
+    note: Clusters where every marker above twofold has a corrected p-value below 0.05.
+    recheck:
+      outcome: holds
+      method: Compared the raw and corrected p-values of every marker above twofold in Supplementary Data Table 1.
+      result: None of these clusters has a marker above twofold with a corrected p-value of 0.05 or more.
+      script: scripts/recheck_studies.py
+      checked_on: "2026-12-31"
+    assessments:
+      - item: error_rate_control
+        finding: problem
+        effect: none
+        note: The table is cut on raw p-values, but every marker that MSigDB would keep passes correction.
+      - item: design_respected
+        finding: problem
+        effect: unknown
+        note: Cells are the unit of the test, not donors.
+  - id: small_cluster_markers
+    gene_sets:
+      - "MSIGDB:AIZARANI_LIVER_C18_NK_NKT_CELLS_5"
+      - "MSIGDB:AIZARANI_LIVER_C21_STELLATE_CELLS_1"
+      - "MSIGDB:AIZARANI_LIVER_C23_KUPFFER_CELLS_3"
+      - "MSIGDB:AIZARANI_LIVER_C24_EPCAM_POS_BILE_DUCT_CELLS_3"
+      - "MSIGDB:AIZARANI_LIVER_C25_KUPFFER_CELLS_4"
+      - "MSIGDB:AIZARANI_LIVER_C28_NK_NKT_CELLS_6"
+      - "MSIGDB:AIZARANI_LIVER_C29_MVECS_2"
+      - "MSIGDB:AIZARANI_LIVER_C30_HEPATOCYTES_4"
+      - "MSIGDB:AIZARANI_LIVER_C31_KUPFFER_CELLS_5"
+      - "MSIGDB:AIZARANI_LIVER_C33_STELLATE_CELLS_2"
+      - "MSIGDB:AIZARANI_LIVER_C34_MHC_II_POS_B_CELLS"
+      - "MSIGDB:AIZARANI_LIVER_C38_RESIDENT_B_CELLS_3"
+      - "MSIGDB:AIZARANI_LIVER_C39_EPCAM_POS_BILE_DUCT_CELLS_4"
+      - "MSIGDB:AIZARANI_LIVER_C8_RESIDENT_B_CELLS_1"
+    made_by: msigdb
+    experiment: liver_atlas
+    test_groups: [cells]
+    selection: As for large_cluster_markers.
+    note: Clusters of 8 to 102 cells with at least one marker above twofold that misses a corrected p-value of 0.05.
+    recheck:
+      outcome: weakened
+      method: As for large_cluster_markers.
+      result: >-
+        Of 2,413 markers above twofold in these clusters, 597 (25%) have a corrected p-value of 0.05 or more. The worst is
+        cluster 31, with 81 of 124.
+      script: scripts/recheck_studies.py
+      checked_on: "2026-12-31"
+    assessments:
+      - item: error_rate_control
+        finding: problem
+        effect: weakens
+        note: Genes with a raw p-value below 0.01 were kept whatever their corrected value.
+      - item: design_respected
+        finding: problem
+        effect: unknown
+        note: Cells are the unit of the test, not donors.

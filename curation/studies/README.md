@@ -89,6 +89,11 @@ or cite it.
 | `PMID_15516835` | A sound paired design. The fault is in the lists MSigDB derived from it, which mostly capture differences between donors, including sex. |
 | `PMID_30348074` | Uncorrected p-values, with full tables deposited. The headline survives correction and other claims don't. |
 | `PMID_42192833` | A filter that selects common variants, so the enriched terms aren't about the disease. The authors state the main limitation. |
+| `PMID_31249312` | A cell atlas. One person supplies most nuclei in eight clusters, which the supplement shows and the marker tests ignore. |
+| `PMID_31292543` | Markers listed at raw p-values. Harmless for large clusters, not for small ones. |
+| `PMID_42865039` | Gene lists with almost nothing past correction. The authors say so. |
+| `PMID_42420667` | The authors' own second analysis removes the enrichment that the abstract reports. |
+| `PMID_24143183` | Three replicate arrays of a single clone, and pathway p-values that hold up when corrected. |
 
 ```bash
 just curate-validate-studies              # schema, cross-references, term labels, PMID and title, quotes

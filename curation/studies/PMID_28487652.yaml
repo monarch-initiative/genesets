@@ -1,0 +1,148 @@
+study_id: PMID:28487652
+title: >-
+  Functional Gene Analysis Reveals Cell Cycle Changes and Inflammation in Endothelial Cells Irradiated with a
+  Single X-ray Dose.
+year: 2017
+publication_status:
+  status: current
+  checked_on: "2026-12-31"
+provenance:
+  assessor: ai_agent
+  assessed_on: "2026-12-31"
+  checklist_version: "0.1"
+  sources_read: [full_text, supplement]
+  review_status: draft
+summary: >-
+  Arrays of immortalized coronary artery endothelial cells after a single dose of X-rays. GO terms were selected at a raw
+  p-value of 0.001. For the lower genes at 2 Gy that makes no difference to the main result, because the cell-cycle terms are
+  far beyond any correction. For the higher genes it can't be checked, because the deposited p-values are not
+  valid numbers.
+experiments:
+  - id: xray_arrays
+    description: >-
+      Telomerase-immortalized human coronary artery endothelial cells 1, 7 and 14 days after 0.5 or 2 Gy of X-rays
+      or sham irradiation.
+    taxon:
+      id: NCBITaxon:9606
+      label: Homo sapiens
+    contexts:
+      - term:
+          id: CL:0000115
+          label: endothelial cell
+        context_type: cell_type
+    assay: expression_microarray
+    data_accessions: ["https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MTAB-5054"]
+    replicate_unit: culture of one cell line
+    groups:
+      - id: irradiated_2gy_day1
+        label: 2 Gy, day 1
+        n_samples: 3
+        n_replicates: 3
+      - id: sham_day1
+        label: Sham irradiation, day 1
+        n_samples: 3
+        n_replicates: 3
+    assessments:
+      - item: comparison_group
+        finding: ok
+        note: Sham-irradiated cultures at each time.
+      - item: independent_replication
+        finding: ok
+        note: Three cultures per group, all of one immortalized line.
+gene_lists:
+  - id: authors_2gy_day1
+    made_by: authors
+    experiment: xray_arrays
+    test_groups: [irradiated_2gy_day1]
+    reference_groups: [sham_day1]
+    selection: Fold change above 1.5 and Benjamini-Hochberg adjusted p < 0.05, higher and lower genes kept apart.
+    assessments:
+      - item: error_rate_control
+        finding: ok
+        quotes:
+          - reference: PMID:28487652
+            snippet: P < 0.05 after correction for multiple testing according to Benjamini and Hochberg
+  - id: atlas_up
+    gene_sets: ["LIT:ATLAS_5054_CORONARY_ENDOTHELIAL_XRAY_2GY_DAY1_UP"]
+    made_by: curator
+    experiment: xray_arrays
+    test_groups: [irradiated_2gy_day1]
+    reference_groups: [sham_day1]
+    direction: UP
+    selection: Expression Atlas limma analysis, adjusted p < 0.05 and log2 fold change of at least 1.
+    n_genes: 34
+    assessments:
+      - item: error_rate_control
+        finding: ok
+  - id: atlas_dn
+    gene_sets: ["LIT:ATLAS_5054_CORONARY_ENDOTHELIAL_XRAY_2GY_DAY1_DN"]
+    made_by: curator
+    experiment: xray_arrays
+    test_groups: [irradiated_2gy_day1]
+    reference_groups: [sham_day1]
+    direction: DN
+    selection: Expression Atlas limma analysis, adjusted p < 0.05 and log2 fold change of -1 or less.
+    n_genes: 199
+    assessments:
+      - item: error_rate_control
+        finding: ok
+enrichment_analyses:
+  - id: gorilla
+    gene_lists: [authors_2gy_day1]
+    tool: GOrilla, reduced with REViGO
+    method: Over-representation of GO terms, two unranked lists
+    background: Genes expressed above background in at least 33% of samples
+    cutoff: Raw p < 0.001
+    assessments:
+      - item: direction_separated
+        finding: ok
+      - item: background
+        finding: ok
+        quotes:
+          - reference: PMID:28487652
+            snippet: "background list: genes expressed above background in at least 33% of all samples"
+      - item: multiple_testing
+        finding: problem
+        effect: weakens
+        note: >-
+          Terms are kept at raw p < 0.001, though the figure ranks them by FDR. Among the 46 lower terms at 2 Gy on day 1, -log10(p)
+          runs from 3.02 to 110.94, so the leading cell-cycle terms survive any correction and the weakest may not. For the
+          nine higher terms the column holds only negative values, which can't be -log10 of a p-value.
+        quotes:
+          - reference: PMID:28487652
+            snippet: "P-value threshold: 0.001"
+  - id: enrichr_chea
+    gene_lists: [authors_2gy_day1]
+    tool: Enrichr
+    method: Overlap with published ChIP target lists
+    assessments:
+      - item: background
+        finding: not_reported
+      - item: multiple_testing
+        finding: ok
+        note: The supplement gives adjusted p-values.
+claims:
+  - id: cell_cycle_arrest
+    statement: >-
+      One day after 2 Gy the cells lower cell-cycle genes and raise genes for cell cycle arrest and cytokine
+      production.
+    quote:
+      reference: PMID:28487652
+      snippet: >-
+        the upregulated differentially expressed genes were involved in cell cycle arrest and cytokine production and the
+        downregulated ones in cell cycle-related processes such as mitotic cell cycle, chromosome organization and microtubule
+        dynamics
+    terms:
+      - id: GO:0000278
+        label: mitotic cell cycle
+    rests_on: [gorilla]
+    strength: functional
+    other_support: independent_assay
+    recheck:
+      outcome: holds
+      method: Read the p-values deposited in Data Sheet 2 for both directions.
+      result: >-
+        "Cell cycle process" has -log10(p) of 110.9 among the lower genes. The half about higher genes can't be checked from the
+        deposited values. The paper also measured the cell cycle and cytokine secretion directly.
+      script: scripts/recheck_studies.py
+      checked_on: "2026-12-31"

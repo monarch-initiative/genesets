@@ -1,0 +1,123 @@
+study_id: PMID:32319113
+title: >-
+  In vitro long-term repeated exposure and exposure switching of a novel tobacco vapor product in a human
+  organotypic culture of bronchial epithelial cells.
+year: 2020
+publication_status:
+  status: current
+  checked_on: "2026-12-31"
+provenance:
+  assessor: ai_agent
+  assessed_on: "2026-12-31"
+  checklist_version: "0.1"
+  sources_read: [full_text]
+  review_status: draft
+summary: >-
+  Arrays of a bronchial epithelial culture model exposed to cigarette smoke particulate for up to 40 days. Every culture comes
+  from one donor, a healthy non-smoker aged 53, so the results describe that donor's cells. The authors say so. The pathway
+  analysis uses corrected p-values and the direction of each gene.
+experiments:
+  - id: smoke_time_course
+    description: >-
+      Air-liquid interface cultures of bronchial epithelium given medium with cigarette smoke particulate or clean medium,
+      with arrays at days 1, 10, 20, 30 and 40.
+    taxon:
+      id: NCBITaxon:9606
+      label: Homo sapiens
+    contexts:
+      - term:
+          id: CL:0002328
+          label: bronchial epithelial cell
+        context_type: cell_type
+    assay: expression_microarray
+    data_accessions: ["https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MTAB-8155"]
+    replicate_unit: donor
+    design: Exposed and unexposed cultures compared at each day.
+    groups:
+      - id: smoke_day20
+        label: Smoke particulate, day 20
+        n_samples: 3
+        n_replicates: 1
+        note: Three culture inserts from one donor.
+      - id: unexposed_day20
+        label: Unexposed, day 20
+        n_samples: 3
+        n_replicates: 1
+        note: Three culture inserts from the same donor.
+    assessments:
+      - item: comparison_group
+        finding: ok
+        note: Unexposed cultures at every time point.
+      - item: independent_replication
+        finding: problem
+        effect: weakens
+        acknowledged_by_authors: true
+        note: The p-values describe variation between inserts, not between people.
+        quotes:
+          - reference: PMID:32319113
+            snippet: the tissues we used in the current study were derived from a single donor
+gene_lists:
+  - id: authors_de
+    made_by: authors
+    experiment: smoke_time_course
+    test_groups: [smoke_day20]
+    reference_groups: [unexposed_day20]
+    selection: Moderated t-test, FDR-corrected p < 0.05, both directions.
+    assessments:
+      - item: error_rate_control
+        finding: ok
+  - id: atlas_up
+    gene_sets: ["LIT:ATLAS_8155_BRONCHIAL_EPITHELIUM_CIGARETTE_PARTICULATE_DAY20_UP"]
+    made_by: curator
+    experiment: smoke_time_course
+    test_groups: [smoke_day20]
+    reference_groups: [unexposed_day20]
+    direction: UP
+    selection: Expression Atlas limma analysis, adjusted p < 0.05 and log2 fold change of at least 1.
+    n_genes: 412
+    assessments:
+      - item: error_rate_control
+        finding: ok
+  - id: atlas_dn
+    gene_sets: ["LIT:ATLAS_8155_BRONCHIAL_EPITHELIUM_CIGARETTE_PARTICULATE_DAY20_DN"]
+    made_by: curator
+    experiment: smoke_time_course
+    test_groups: [smoke_day20]
+    reference_groups: [unexposed_day20]
+    direction: DN
+    selection: As for atlas_up, with log2 fold change of -1 or less.
+    n_genes: 71
+    assessments:
+      - item: error_rate_control
+        finding: ok
+enrichment_analyses:
+  - id: ipa_pathways
+    gene_lists: [authors_de]
+    tool: Ingenuity Pathway Analysis
+    method: Canonical pathways with an activation z-score
+    cutoff: Corrected p < 0.0005 and absolute z-score above 2
+    assessments:
+      - item: direction_separated
+        finding: ok
+        note: The z-score uses the sign of each gene.
+      - item: background
+        finding: not_reported
+      - item: multiple_testing
+        finding: ok
+        note: The correction method is not named.
+        quotes:
+          - reference: PMID:32319113
+            snippet: corrected P < .0005 was used as the strict threshold for continuing CS exposure
+claims:
+  - id: inflammation_throughout
+    statement: Inflammatory pathways stay active for as long as the cultures are exposed to smoke.
+    quote:
+      reference: PMID:32319113
+      snippet: were predicted to be activated throughout the CS exposure period
+    rests_on: [smoke_time_course, ipa_pathways]
+    strength: functional
+    other_support: independent_assay
+    assessments:
+      - item: claim_strength
+        finding: ok
+        note: Worded as a prediction. The paper also measured IL-8 and MMP-9 secretion.
