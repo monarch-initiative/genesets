@@ -1,0 +1,55 @@
+study_id: PMID:35627267
+title: A Comparative Genome-Wide Transcriptome Analysis of Glucocorticoid Responder and Non-Responder
+  Primary Human Trabecular Meshwork Cells.
+year: 2022
+publication_status:
+  status: current
+  checked_on: '2026-12-31'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2026-12-31'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: Kathirvel et al. used pressure changes in the paired donor eye to classify cultures by glucocorticoid
+  responsiveness. Tables S5a and S5b report the largest signed expression changes within each donor stratum.
+  DAVID results for shared or group-exclusive DEGs refer to other lists.
+experiments:
+- id: responder
+  description: Primary human trabecular meshwork cultures from four glucocorticoid responders received
+    dexamethasone or ethanol vehicle for seven days.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: bulk_rna_seq
+  groups:
+  - id: dex
+    label: 100 nM dexamethasone
+    n_samples: 4
+  - id: vehicle
+    label: 0.1% ethanol
+    n_samples: 4
+  replicate_unit: donor, with matched treatment and vehicle cultures
+gene_lists:
+- id: responder_top50
+  made_by: authors
+  experiment: responder
+  test_groups:
+  - dex
+  reference_groups:
+  - vehicle
+  selection: Table S5a (Group 1), the 50 highest and 50 lowest signed DEGs. Methods describe exclusion
+    below 10 reads, absolute log2 fold change > 2 and P < 0.05. Membership uses the two released columns.
+  gene_sets:
+  - LIT:KATHIRVEL_TM_GC_RESPONDER_DEX_TOP_UP
+  - LIT:KATHIRVEL_TM_GC_RESPONDER_DEX_TOP_DN
+  assessments:
+  - item: error_rate_control
+    finding: not_reported
+    note: The authors calculated Bonferroni-adjusted gene-level values. The selection sentence and the
+      rounded P Value columns in S5a do not identify whether the threshold used those adjusted values.
+    quotes:
+    - reference: PMID:35627267
+      snippet: Bonferroni correction was used to calculate the adjusted p value within the EdgeR package.
