@@ -1,0 +1,116 @@
+gene_set_id: LIT:BUSH_MCF7_HYPOXIA_PROTEOME_UP
+gene_set_name: BUSH_MCF7_HYPOXIA_PROTEOME_UP
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 160
+description: 'Genes encoding proteins with higher protein abundance in MCF-7 breast cancer cells after 0.5% oxygen
+  for 16 h versus normoxia. The supplement lists significant protein groups from the Perseus one-sample comparison
+  at Benjamini–Hochberg FDR < 0.05. Retain the authors’ signed tables and collapse uniquely resolved groups to approved
+  HGNC symbols. Drop unresolved multi-gene groups and genes appearing on both sides. Tables S6 and S7. Supplement:
+  https://pmc-oa-opendata.s3.amazonaws.com/PMC7317498.1/CBIC-21-1647-s001.pdf'
+series: SERIES:BUSH_MCF7_HYPOXIA_PROTEOME
+series_role: Higher protein abundance after 0.5% oxygen for 16 h versus normoxia in MCF-7.
+contexts:
+- context_type: cell_line
+  term:
+    id: EFO:0001203
+    label: MCF-7
+  role_note: The investigators measured the response in MCF-7 breast cancer cells.
+- context_type: experimental_condition
+  term:
+    id: EFO:0009444
+    label: hypoxia
+  role_note: Reduced oxygen was the experimental exposure.
+associations:
+- term:
+    id: GO:0001666
+    label: response to hypoxia
+  aspect: biological_process
+  category: core_process
+  confidence: high
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: NDRG1 and BNIP3L rise alongside oxygen-sensitive metabolic proteins. 9 of 160 members have human GOA
+    annotations to this term or its descendants. Examples with signed log2 changes include NDRG1 (+3.65), BNIP3L (+2.63),
+    AK4 (+1.35), PLOD2 (+1.12).
+  evidence:
+  - reference: PMID:31919953
+    reference_title: 'Quantitative MS-Based Proteomics: Comparing the MCF-7 Cellular Response to Hypoxia and a 2-Oxoglutarate
+      Analogue.'
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    snippet: 163 upregulated and 154 downregulated proteins
+    explanation: The paper documents this comparison. Membership and direction come from Tables S6 and S7. The GO
+      assignment is grounded in the indicated members.
+- term:
+    id: GO:0006096
+    label: glycolytic process
+  aspect: biological_process
+  category: core_process
+  confidence: high
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: mechanistic
+  curator_note: Enzymes spanning multiple steps of glycolysis accumulate in the 16 h hypoxia arm. 14 of 160 members
+    have human GOA annotations to this term or its descendants. Examples with signed log2 changes include HK2 (+1.26),
+    ENO2 (+1.04), TPI1 (+0.92), PGK1 (+0.83).
+  evidence:
+  - reference: PMID:31919953
+    reference_title: 'Quantitative MS-Based Proteomics: Comparing the MCF-7 Cellular Response to Hypoxia and a 2-Oxoglutarate
+      Analogue.'
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    snippet: 163 upregulated and 154 downregulated proteins
+    explanation: The paper documents this comparison. Membership and direction come from Tables S6 and S7. The GO
+      assignment is grounded in the indicated members.
+- term:
+    id: GO:0006457
+    label: protein folding
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: mechanistic
+  curator_note: The increase also includes chaperones and oxidoreductases involved in protein folding. 12 of 160 members
+    have human GOA annotations to this term or its descendants. Examples with signed log2 changes include ERO1A (+0.92),
+    AGR2 (+0.84), HSPE1 (+0.60), PPIA (+0.59).
+  evidence:
+  - reference: PMID:31919953
+    reference_title: 'Quantitative MS-Based Proteomics: Comparing the MCF-7 Cellular Response to Hypoxia and a 2-Oxoglutarate
+      Analogue.'
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    snippet: 163 upregulated and 154 downregulated proteins
+    explanation: The paper documents this comparison. Membership and direction come from Tables S6 and S7. The GO
+      assignment is grounded in the indicated members.
+published_analyses:
+- reference: PMID:31919953
+  reference_title: 'Quantitative MS-Based Proteomics: Comparing the MCF-7 Cellular Response to Hypoxia and a 2-Oxoglutarate
+    Analogue.'
+  analysis_role: original
+  annotation_source: Gene Ontology
+  data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC7317498.1/CBIC-21-1647-s001.pdf
+  tool: Perseus
+  method: Fisher exact test
+  membership_size: 169
+  membership_note: Table S1 prints 169 in the enrichment header, whereas Table S6 and the results section contain
+    163 higher proteins.
+  correction: Benjamini–Hochberg FDR
+  correction_status: corrected
+  significance_threshold: 0.02
+  summary: Table S1 reports overrepresentation against the quantified proteome.
+  reported_terms:
+  - reported_label: glycolysis
+    p_adjust: 1.27e-09
+  flaws:
+  - type: input_differs_from_published_list
+    note: The enrichment table labels its input as 169 upregulated proteins, while the paper and Table S6 report 163.
+      The reason for the difference is unclear.

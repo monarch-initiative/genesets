@@ -1,0 +1,115 @@
+gene_set_id: LIT:BUSH_MCF7_HYPOXIA_PROTEOME_DN
+gene_set_name: BUSH_MCF7_HYPOXIA_PROTEOME_DN
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 152
+description: 'Genes encoding proteins with lower protein abundance in MCF-7 breast cancer cells after 0.5% oxygen
+  for 16 h versus normoxia. The supplement lists significant protein groups from the Perseus one-sample comparison
+  at Benjamini–Hochberg FDR < 0.05. Retain the authors’ signed tables and collapse uniquely resolved groups to approved
+  HGNC symbols. Drop unresolved multi-gene groups and genes appearing on both sides. Tables S6 and S7. Supplement:
+  https://pmc-oa-opendata.s3.amazonaws.com/PMC7317498.1/CBIC-21-1647-s001.pdf'
+series: SERIES:BUSH_MCF7_HYPOXIA_PROTEOME
+series_role: Lower protein abundance after 0.5% oxygen for 16 h versus normoxia in MCF-7.
+contexts:
+- context_type: cell_line
+  term:
+    id: EFO:0001203
+    label: MCF-7
+  role_note: The investigators measured the response in MCF-7 breast cancer cells.
+- context_type: experimental_condition
+  term:
+    id: EFO:0009444
+    label: hypoxia
+  role_note: Reduced oxygen was the experimental exposure.
+associations:
+- term:
+    id: GO:0002181
+    label: cytoplasmic translation
+  aspect: biological_process
+  category: core_process
+  confidence: high
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: mechanistic
+  curator_note: Lower abundance extends across both subunits of the cytosolic ribosome. Protein abundance alone does
+    not quantify the rate of translation. 34 of 152 members have human GOA annotations to this term or its descendants.
+    Examples with signed log2 changes include RPL29 (-0.85), RPL24 (-0.68), RPL36A (-0.68), RPS10 (-0.63).
+  evidence:
+  - reference: PMID:31919953
+    reference_title: 'Quantitative MS-Based Proteomics: Comparing the MCF-7 Cellular Response to Hypoxia and a 2-Oxoglutarate
+      Analogue.'
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    snippet: 163 upregulated and 154 downregulated proteins
+    explanation: The paper documents this comparison. Membership and direction come from Tables S6 and S7. The GO
+      assignment is grounded in the indicated members.
+- term:
+    id: GO:0022626
+    label: cytosolic ribosome
+  aspect: cellular_component
+  category: core_component
+  confidence: high
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: mechanistic
+  curator_note: The large and small cytosolic subunits supply a coherent structural signal. 30 of 152 members have
+    human GOA annotations to this term or its descendants. Examples with signed log2 changes include RPL29 (-0.85),
+    RPL24 (-0.68), RPL36A (-0.68), RPS10 (-0.63).
+  evidence:
+  - reference: PMID:31919953
+    reference_title: 'Quantitative MS-Based Proteomics: Comparing the MCF-7 Cellular Response to Hypoxia and a 2-Oxoglutarate
+      Analogue.'
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    snippet: 163 upregulated and 154 downregulated proteins
+    explanation: The paper documents this comparison. Membership and direction come from Tables S6 and S7. The GO
+      assignment is grounded in the indicated members.
+- term:
+    id: GO:0001666
+    label: response to hypoxia
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: A small subset carries oxygen-response annotations in this arm. The array of ribosomal proteins is
+    the more prominent pattern. 3 of 152 members have human GOA annotations to this term or its descendants. Examples
+    with signed log2 changes include NOP53 (-0.69), TFRC (-0.26), ATP1B1 (-0.23).
+  evidence:
+  - reference: PMID:31919953
+    reference_title: 'Quantitative MS-Based Proteomics: Comparing the MCF-7 Cellular Response to Hypoxia and a 2-Oxoglutarate
+      Analogue.'
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    snippet: 163 upregulated and 154 downregulated proteins
+    explanation: The paper documents this comparison. Membership and direction come from Tables S6 and S7. The GO
+      assignment is grounded in the indicated members.
+published_analyses:
+- reference: PMID:31919953
+  reference_title: 'Quantitative MS-Based Proteomics: Comparing the MCF-7 Cellular Response to Hypoxia and a 2-Oxoglutarate
+    Analogue.'
+  analysis_role: original
+  annotation_source: Gene Ontology
+  data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC7317498.1/CBIC-21-1647-s001.pdf
+  tool: Perseus
+  method: Fisher exact test
+  membership_size: 154
+  membership_note: Table S2 uses the significant lower-protein list from Table S7.
+  correction: Benjamini–Hochberg FDR
+  correction_status: corrected
+  significance_threshold: 0.02
+  summary: Table S2 reports overrepresentation against the quantified proteome.
+  reported_terms:
+  - reported_label: translational elongation
+    p_adjust: 1.33e-15
+  flaws:
+  - type: none_identified
+    note: The authors used the quantified proteins as background and controlled enrichment FDR. The table lists the
+      same input size as the matching signed protein list.
