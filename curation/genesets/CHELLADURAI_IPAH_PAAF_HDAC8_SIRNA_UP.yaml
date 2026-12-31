@@ -8,13 +8,11 @@ direction: UP
 series: SERIES:CHELLADURAI_IPAH_PAAF_HDAC8_SIRNA
 series_role: Higher expression after HDAC8 siRNA
 n_genes: 12
-description: '12 unique approved human genes with higher transcript abundance after HDAC8 siRNA relative
-  to scrambled siRNA in Human pulmonary artery adventitial fibroblasts from IPAH donors. In IPAH pulmonary
-  artery adventitial fibroblasts, compare HDAC8 siRNA with scrambled siRNA on the IPAH+siHDAC8_DEGs worksheet,
-  Supplementary Table 3. Use the Figure 4 expression cutoffs of absolute logFC ≥ 1 and adj.P.Val < 0.05.
-  Other HDAC knockdowns have separate worksheets. The published Supplementary Table 3 identifies the relevant
-  column or comparison as “IPAH PAAF+HDAC8 siRNA versus IPAH-PAAF+Scrambled”. This arm contains 14 positive
-  rows before HGNC normalization and deduplication. Source: https://pmc-oa-opendata.s3.amazonaws.com/PMC7393135.1/41598_2020_69737_MOESM4_ESM.xlsx'
+description: 12 distinct human genes with higher RNA abundance after HDAC8 siRNA versus scrambled siRNA
+  in pulmonary artery adventitial fibroblasts from patients with idiopathic pulmonary arterial hypertension.
+  The published Supplementary Table 3 worksheet “IPAH+siHDAC8_DEGs” contains 127 rows. Filtering that
+  sheet by absolute logFC ≥ 1 and adj.P.Val < 0.05 gives 14 rows in this direction before symbol mapping.
+  The separate Figure 4F worksheet contains a selected heatmap. https://pmc-oa-opendata.s3.amazonaws.com/PMC7393135.1/41598_2020_69737_MOESM4_ESM.xlsx
 contexts:
 - term:
     id: CL:4052030
@@ -75,6 +73,31 @@ associations:
     supports: SUPPORT
     explanation: The signed IPAH+siHDAC8_DEGs rows give DICER1 (+1.06). Values are log2 fold changes relative
       to control.
+- term:
+    id: GO:0071499
+    label: cellular response to laminar fluid shear stress
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: KLF2 is the sole annotated higher gene (1 of 12). Its transcript rose after knockdown.
+    The authors identify it as flow-responsive. Their siRNA experiment did not test the response to laminar
+    flow.
+  evidence:
+  - reference: url:https://pmc-oa-opendata.s3.amazonaws.com/PMC7393135.1/41598_2020_69737_MOESM4_ESM.xlsx
+    reference_title: Chelladurai et al., Supplementary Table 3
+    evidence_source: IN_VITRO
+    supports: SUPPORT
+    explanation: KLF2 increases by +1.74 log2 relative to scrambled siRNA in the released HDAC8 sheet.
+  - reference: PMID:32733053
+    reference_title: Isoform-specific characterization of class I histone deacetylases and their therapeutic
+      modulation in pulmonary hypertension.
+    snippet: Reduced transcript levels of KLF2 in IPAH-PAAFs was augmented by HDAC8 siRNA
+    evidence_source: IN_VITRO
+    supports: SUPPORT
+    explanation: The paper confirms the increase in this flow-responsive marker after knockdown.
 study_records:
 - PMID:32733053
 published_analyses:
@@ -83,9 +106,8 @@ published_analyses:
     modulation in pulmonary hypertension.
   analysis_role: original
   method: Enrichr
-  summary: Supplementary Table 4 reports Enrichr GO terms for HDAC8 targets passing a tighter gene-level
-    FDR (< 0.01). The GO worksheet combines directions and gives transformed P values. Its input differs
-    from the Figure 4 heatmap threshold used here.
+  summary: Reported once for both arms. The pooled HDAC8 Enrichr analysis in Supplementary Table 4 uses
+    a tighter gene-level FDR (< 0.01) than the present signed lists.
   reported_terms:
   - reported_label: cellular response to laminar fluid shear stress
     authors_stance: reported
