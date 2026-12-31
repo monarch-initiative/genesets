@@ -1,0 +1,66 @@
+study_id: PMID:41237780
+title: Benchmarking and optimizing Perturb-seq in differentiating human pluripotent stem cells.
+year: 2025
+publication_status:
+  status: current
+  checked_on: '2026-12-31'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2026-12-31'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: The global expression comparisons use complementary cells from the screen. They estimate differences
+  relative to that mixture of perturbations.
+experiments:
+- id: wtc11_cm_pilot
+  description: Single-cell RNA profiles from WTC11 iPSC-derived differentiating cardiomyocyte cultures.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: single_cell_rna_seq
+  platform: Perturb-seq
+  replicate_unit: Guide-bearing cells pooled by targeted region in Table S5.
+  groups:
+  - id: nkx2_5
+    label: NKX2-5 CRISPRi, NKX2-5_PROM1
+  - id: complement_nkx2_5
+    label: All complementary cells for NKX2-5_PROM1 in this screen
+  assessments:
+  - item: comparison_group
+    finding: problem
+    effect: weakens
+    note: The published reference includes other perturbations. This limits attribution of the contrast
+      to the difference from otherwise unperturbed cells.
+    quotes:
+    - reference: PMID:41237780
+      snippet: Complementary cells are used for the background.
+gene_lists:
+- id: nkx2_5_up
+  made_by: curator
+  experiment: wtc11_cm_pilot
+  test_groups:
+  - nkx2_5
+  reference_groups:
+  - complement_nkx2_5
+  direction: UP
+  gene_sets:
+  - LIT:SIVAKUMAR_WTC11_CM_CRISPRI_NKX2-5_UP
+  n_genes: 246
+  selection: WTC11-lenti-CMPilot, annotation NKX2-5_PROM1, region chr5:173234812-173235812. max(cpm_perturb,cpm_bg)
+    ≥ 5 and fc ≥ 1.5, mapped to unique approved HGNC symbols.
+- id: nkx2_5_dn
+  made_by: curator
+  experiment: wtc11_cm_pilot
+  test_groups:
+  - nkx2_5
+  reference_groups:
+  - complement_nkx2_5
+  direction: DN
+  gene_sets:
+  - LIT:SIVAKUMAR_WTC11_CM_CRISPRI_NKX2-5_DN
+  n_genes: 266
+  selection: WTC11-lenti-CMPilot, annotation NKX2-5_PROM1, region chr5:173234812-173235812. max(cpm_perturb,cpm_bg)
+    ≥ 5 and fc ≤ 2/3, mapped to unique approved HGNC symbols.
