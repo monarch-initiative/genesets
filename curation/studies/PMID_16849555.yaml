@@ -1,0 +1,107 @@
+study_id: PMID:16849555
+title: >-
+  Gene expression signature in organized and growth-arrested mammary acini predicts good outcome in breast cancer.
+year: 2006
+publication_status:
+  status: current
+  checked_on: "2026-12-31"
+provenance:
+  assessor: ai_agent
+  assessed_on: "2026-12-31"
+  checklist_version: "0.1"
+  sources_read: [full_text]
+  review_status: draft
+summary: >-
+  Arrays of two breast epithelial cell models forming acini in 3D culture. Each time point has two cultures per model,
+  few for a time course, but genes had to change in both models. The gene lists use p-values corrected for false discovery.
+  The uncorrected p < 0.05 in the paper belongs to a separate count of genes linked to survival.
+experiments:
+  - id: acini
+    description: >-
+      S1 (HMT3522) and 184 mammary epithelial cells after 3, 5 and 7 days in laminin-rich matrix.
+    taxon:
+      id: NCBITaxon:9606
+      label: Homo sapiens
+    contexts:
+      - term:
+          id: CL:0002327
+          label: mammary gland epithelial cell
+        context_type: cell_type
+    assay: expression_microarray
+    platform: Affymetrix HG-U133A
+    replicate_unit: culture
+    groups:
+      - id: day3
+        label: Day 3, two per model
+        n_samples: 4
+        n_replicates: 4
+      - id: day5
+        label: Day 5, two per model
+        n_samples: 4
+        n_replicates: 4
+      - id: day7
+        label: Day 7, two per model
+        n_samples: 4
+        n_replicates: 4
+    assessments:
+      - item: comparison_group
+        finding: ok
+      - item: independent_replication
+        finding: ok
+        note: Two per model and time point, the least that allows a test.
+        quotes:
+          - reference: PMID:16849555
+            snippet: Microarray experiments were done with biological duplicates
+gene_lists:
+  - id: method_1
+    gene_sets:
+      - "MSIGDB:FOURNIER_ACINAR_DEVELOPMENT_EARLY_DN"
+      - "MSIGDB:FOURNIER_ACINAR_DEVELOPMENT_EARLY_UP"
+      - "MSIGDB:FOURNIER_ACINAR_DEVELOPMENT_LATE_DN"
+      - "MSIGDB:FOURNIER_ACINAR_DEVELOPMENT_LATE_UP"
+    made_by: authors
+    experiment: acini
+    test_groups: [day5, day7]
+    reference_groups: [day3]
+    selection: >-
+      1.5-fold change and ANOVA over time in both models, p < 0.05 after Benjamini-Hochberg correction, then split
+      into early and late.
+    universe: Genes on the HG-U133A array
+    assessments:
+      - item: error_rate_control
+        finding: ok
+        quotes:
+          - reference: PMID:16849555
+            snippet: 'Ps cutoff 0.05 (multiple testing correction: Benjamini-Hochberg false discovery rate)'
+  - id: method_2
+    gene_sets:
+      - "MSIGDB:FOURNIER_ACINAR_DEVELOPMENT_LATE_2"
+    made_by: authors
+    experiment: acini
+    test_groups: [day7]
+    reference_groups: [day3]
+    direction: DN
+    selection: >-
+      1.5-fold change at day 5 or 7 and Welch ANOVA over time in both models, p < 0.05 after Benjamini-Hochberg correction.
+    n_genes: 277
+    universe: Genes on the HG-U133A array
+    assessments:
+      - item: error_rate_control
+        finding: ok
+claims:
+  - id: late_genes_prognostic
+    statement: Genes that fall late in acinar development are often linked to breast cancer survival.
+    quote:
+      reference: PMID:16849555
+      snippet: >-
+        The percentage of genes with survival-associated expression changes was highest for those genes down-regulated
+        late
+    rests_on: [method_1]
+    strength: descriptive
+    other_support: independent_assay
+    assessments:
+      - item: statistical_test
+        finding: ok
+        note: >-
+          Genes linked to survival are counted at uncorrected p < 0.05. That is sound here, because the same count
+          is made for all genes and for random lists: 68% against 9.4%.

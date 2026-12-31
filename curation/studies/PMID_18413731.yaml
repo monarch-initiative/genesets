@@ -1,0 +1,154 @@
+study_id: PMID:18413731
+title: >-
+  Analysis of the mechanisms mediating tumor-specific changes in gene expression in human liver tumors.
+year: 2008
+publication_status:
+  status: current
+  checked_on: "2026-12-31"
+provenance:
+  assessor: ai_agent
+  assessed_on: "2026-12-31"
+  checklist_version: "0.1"
+  sources_read: [full_text]
+  review_status: draft
+summary: >-
+  Expression and promoter ChIP arrays of two liver cancers, the tissue beside each, and other normal liver. With two
+  patients, a change seen in both is consistent, not general. The pairs also disagree on most promoters: about 1 to
+  2% change the same way in both.
+experiments:
+  - id: expression
+    description: >-
+      Expression arrays of tumor and adjacent liver from two patients with hepatocellular carcinoma, and of liver
+      from people without cancer.
+    taxon:
+      id: NCBITaxon:9606
+      label: Homo sapiens
+    contexts:
+      - term:
+          id: UBERON:0002107
+          label: liver
+        context_type: anatomical_structure
+    assay: expression_microarray
+    platform: Illumina expression arrays
+    replicate_unit: patient
+    design: Tumor and adjacent tissue are paired.
+    groups:
+      - id: tumor
+        label: Hepatocellular carcinoma
+        n_replicates: 2
+      - id: adjacent
+        label: Non-tumor liver of the same patients
+        n_replicates: 2
+      - id: normal
+        label: Liver without cancer
+        note: The gene set records describe one person as the reference for these lists.
+    assessments:
+      - item: comparison_group
+        finding: ok
+      - item: independent_replication
+        finding: problem
+        effect: weakens
+        note: >-
+          Two patients. The lists against normal liver also lean on a single reference, so differences between that
+          person and the patients count as cancer.
+  - id: promoter_chip
+    description: >-
+      ChIP on promoter arrays for RNA polymerase II, H3K27me3 and H3K9me3 in the same two pairs.
+    taxon:
+      id: NCBITaxon:9606
+      label: Homo sapiens
+    assay: chromatin_profiling
+    replicate_unit: patient
+    design: Paired.
+    groups:
+      - id: tumor_chip
+        label: Tumor
+        n_replicates: 2
+      - id: adjacent_chip
+        label: Adjacent liver
+        n_replicates: 2
+    assessments:
+      - item: independent_replication
+        finding: problem
+        effect: weakens
+        note: >-
+          Two patients, who mostly disagree. Lists keep only the promoters that change the same way in both.
+        quotes:
+          - reference: PMID:18413731
+            snippet: >-
+              only ~1% of the promoters showed consistent increases or decreases in H3me3K27 binding in both tumor
+              samples
+gene_lists:
+  - id: tumor_vs_normal
+    gene_sets:
+      - "MSIGDB:ACEVEDO_LIVER_CANCER_DN"
+      - "MSIGDB:ACEVEDO_LIVER_CANCER_UP"
+    made_by: authors
+    experiment: expression
+    test_groups: [tumor]
+    reference_groups: [normal]
+    selection: Fold change above 1.5 and a Bead Studio p-value of 0, in both patients.
+    assessments:
+      - item: error_rate_control
+        finding: not_reported
+        note: The software p-value is given as 0, with no word on correction.
+        quotes:
+          - reference: PMID:18413731
+            snippet: greater than 1.5-fold change and a p-value=0
+  - id: tumor_vs_adjacent
+    gene_sets:
+      - "MSIGDB:ACEVEDO_LIVER_TUMOR_VS_NORMAL_ADJACENT_TISSUE_DN"
+      - "MSIGDB:ACEVEDO_LIVER_TUMOR_VS_NORMAL_ADJACENT_TISSUE_UP"
+    made_by: authors
+    experiment: expression
+    test_groups: [tumor]
+    reference_groups: [adjacent]
+    selection: As for tumor_vs_normal.
+    assessments:
+      - item: design_respected
+        finding: ok
+        note: Each tumor is compared with its own adjacent tissue.
+  - id: adjacent_vs_normal
+    gene_sets:
+      - "MSIGDB:ACEVEDO_NORMAL_TISSUE_ADJACENT_TO_LIVER_TUMOR_DN"
+      - "MSIGDB:ACEVEDO_NORMAL_TISSUE_ADJACENT_TO_LIVER_TUMOR_UP"
+    made_by: authors
+    experiment: expression
+    test_groups: [adjacent]
+    reference_groups: [normal]
+    selection: As for tumor_vs_normal.
+  - id: histone_marks
+    gene_sets:
+      - "MSIGDB:ACEVEDO_LIVER_CANCER_WITH_H3K27ME3_DN"
+      - "MSIGDB:ACEVEDO_LIVER_CANCER_WITH_H3K27ME3_UP"
+      - "MSIGDB:ACEVEDO_LIVER_CANCER_WITH_H3K9ME3_DN"
+      - "MSIGDB:ACEVEDO_LIVER_CANCER_WITH_H3K9ME3_UP"
+    made_by: authors
+    experiment: promoter_chip
+    test_groups: [tumor_chip]
+    reference_groups: [adjacent_chip]
+    selection: Difference above 0.2 and at least half of the reference signal, in both pairs.
+    assessments:
+      - item: error_rate_control
+        finding: problem
+        effect: unknown
+        note: Fixed cutoffs on the signal, with no test. The authors call the criteria generous.
+        quotes:
+          - reference: PMID:18413731
+            snippet: To generate a generous list of promoters
+enrichment_analyses:
+  - id: david
+    gene_lists: [tumor_vs_adjacent]
+    tool: DAVID 2.1
+    method: Gene Ontology categories of the higher and the lower genes
+    background: Genes in the genome
+    assessments:
+      - item: background
+        finding: problem
+        effect: unknown
+        note: Whole genome, not the genes on the array or expressed in liver.
+        quotes:
+          - reference: PMID:18413731
+            snippet: based on the number of genes in the genome that fall into that particular category
+      - item: multiple_testing
+        finding: not_reported
