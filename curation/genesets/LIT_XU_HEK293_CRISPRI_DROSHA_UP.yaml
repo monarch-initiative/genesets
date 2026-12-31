@@ -8,14 +8,14 @@ direction: UP
 n_genes: 116
 description: 'Xu et al. measured the transcriptional response to DROSHA CRISPRi in human HEK293-idCas9
   cells. This arm contains 116 genes with higher expression relative to non-targeting controls. Source:
-  Supplementary Table 10, supplementary_table10. Use the whole-transcriptome differential expression worksheet
-  after seven days of induced CRISPRi. The matched controls carried non-targeting guides. Retain qval
-  < 0.05, max.CPM.between.KD.NTC ≥ 5 and DEGs_FC ≥ 1.5 or ≤ 1/1.5. Check DEGs_direction against the ratio.
-  Keep HGNC-approved symbols and unambiguous previous names or aliases. The table includes perturbations
-  with at least 50 cells. Nascent RNA and RNA turnover are separate measurements. Source file SHA-256
+  Supplementary Table 10, supplementary_table10. The authors measured total RNA after seven days of induced
+  CRISPRi. Curation retained rows with qval < 0.05, max.CPM.between.KD.NTC ≥ 5 and a knockdown-to-control
+  ratio ≥ 1.5 or ≤ 1/1.5. The sign agreed with DEGs_direction for each retained row. Membership uses approved
+  HGNC symbols after resolving unambiguous historical names. This table includes perturbations with at
+  least 50 cells. Steady-state expression alone cannot distinguish synthesis from decay. Source file SHA-256
   23a0a3f50cec9f37046626d974d090ce0efcf74f58354adf13ae4731de04a9bc.'
 series: SERIES:XU_HEK293_CRISPRI_DROSHA
-series_role: Higher expression after DROSHA knockdown, including genes annotated to miRNA processing
+series_role: Higher expression after DROSHA CRISPRi
 contexts:
 - context_type: cell_line
   term:
@@ -32,17 +32,20 @@ associations:
   specificity: broadly_expressed
   seed_source: curator_added
   recovery_status: annotation_supported
-  curator_note: 2 of 116 genes carry this term, including DGCR8, TNRC6A. DGCR8 and TNRC6A are annotated
-    carriers. Several primary microRNA host transcripts also accumulate, including MIR22HG and MIR17HG.
-    Higher host RNA can accompany impaired processing and does not demonstrate higher mature microRNA
-    abundance.
+  curator_note: 'DGCR8 and TNRC6A are the two annotated carriers among 116 higher transcripts. Eight miRNA
+    host genes also have higher RNA abundance: MIR17HG, MIR181A1HG, MIR222HG, MIR22HG, MIR31HG, MIR9-2HG,
+    MIRLET7A1HG, MIRLET7BHG. None of these eight carries the miRNA processing term in the human GOA release
+    used here. Their total-RNA scores cannot establish the direction of mature miRNA abundance. Increased
+    DGCR8 RNA is compatible with Microprocessor feedback, a hypothesis for this contrast.'
   evidence:
   - reference: url:https://pmc-oa-opendata.s3.amazonaws.com/PMC10961254.1/41587_2023_1948_MOESM3_ESM.xlsx
     reference_title: Xu et al. Supplementary Table 10, supplementary_table10
     evidence_source: COMPUTATIONAL
     supports: SUPPORT
     explanation: The source values for these members (log2 of the reported expression ratio) are DGCR8
-      +1.83, TNRC6A +0.72.
+      +1.83, TNRC6A +0.72. The log2 fold changes for the host transcripts are MIR17HG +1.44, MIR181A1HG
+      +2.64, MIR222HG +1.08, MIR22HG +6.86, MIR31HG +1.71, MIR9-2HG +2.38, MIRLET7A1HG +2.14, MIRLET7BHG
+      +2.13.
   - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
     reference_title: Human UniProt Gene Ontology annotations, August 2026
     evidence_source: COMPUTATIONAL
@@ -57,18 +60,24 @@ associations:
     snippet: Filtered DEGs between perturbations with cell number ≥50 and NTC.
     explanation: The paper identifies the experiment and expression data supporting the contrast. The
       source values and member annotations ground the term interpretation.
+  - reference: PMID:19135890
+    reference_title: Posttranscriptional crossregulation between Drosha and DGCR8.
+    evidence_source: IN_VITRO
+    supports: NEUTRAL
+    explanation: Han et al. demonstrated Microprocessor cleavage of DGCR8 mRNA in separate experiments.
+      The Xu et al. expression ratio does not identify the cause of the DGCR8 increase in this contrast.
 - term:
     id: GO:0006886
     label: intracellular protein transport
   aspect: biological_process
-  category: supporting_process
-  confidence: medium
+  category: marker_driven_plausible
+  confidence: low
   specificity: broadly_expressed
   seed_source: curator_added
   recovery_status: annotation_supported
-  curator_note: 6 of 116 genes carry this term, including UNC93B1, AP1G2, IGF2R, RAB18, CLU. The higher
-    arm also contains cargo trafficking factors. Their individual signed changes support a secondary transport
-    component.
+  curator_note: 6 of 116 genes carry this term, including UNC93B1, AP1G2, IGF2R, RAB18, CLU. These cargo-trafficking
+    transcripts form a small subset. Their higher RNA levels alone give limited evidence for a broader
+    transport response.
   evidence:
   - reference: url:https://pmc-oa-opendata.s3.amazonaws.com/PMC10961254.1/41587_2023_1948_MOESM3_ESM.xlsx
     reference_title: Xu et al. Supplementary Table 10, supplementary_table10
@@ -82,19 +91,17 @@ associations:
     supports: SUPPORT
     explanation: Human GOA propagated through is_a and part_of identifies 6 annotated members in this
       arm and 2 in the paired arm.
-  insight: confirmatory
 - term:
     id: GO:0007155
     label: cell adhesion
   aspect: biological_process
-  category: supporting_process
-  confidence: medium
+  category: marker_driven_plausible
+  confidence: low
   specificity: broadly_expressed
   seed_source: curator_added
   recovery_status: annotation_supported
-  curator_note: 6 of 116 genes carry this term, including PRTG, NEDD9, NCAM1, PXDN, NID1. Several adhesion-related
-    genes increase, including extracellular and cell-surface components. The culture assay does not measure
-    adhesion.
+  curator_note: 6 of 116 genes carry this term, including PRTG, NEDD9, NCAM1, PXDN, NID1. The extracellular
+    and cell-surface genes are markers within the higher arm. The screen did not measure cell adhesion.
   evidence:
   - reference: url:https://pmc-oa-opendata.s3.amazonaws.com/PMC10961254.1/41587_2023_1948_MOESM3_ESM.xlsx
     reference_title: Xu et al. Supplementary Table 10, supplementary_table10
@@ -108,4 +115,3 @@ associations:
     supports: SUPPORT
     explanation: Human GOA propagated through is_a and part_of identifies 6 annotated members in this
       arm and 0 in the paired arm.
-  insight: confirmatory
