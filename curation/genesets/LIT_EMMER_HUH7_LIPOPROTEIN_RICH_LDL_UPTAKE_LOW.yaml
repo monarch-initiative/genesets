@@ -38,12 +38,6 @@ associations:
     supports: SUPPORT
     explanation: S1 Table, worksheet LP-rich_gene, reports LDLR (row 7, MAGeCK log2 fold change -2.084), SCARB1
       (row 20, MAGeCK log2 fold change -1.418). These values document the selected phenotype of the targeted genes.
-  - reference: PMID:33513160
-    reference_title: Genome-scale CRISPR screening for modifiers of cellular LDL uptake.
-    evidence_source: IN_VITRO
-    supports: NEUTRAL
-    snippet: modifiers of cellular LDL uptake
-    explanation: The paper identifies the assay used to obtain the source table.
 - term:
     id: GO:0006897
     label: endocytosis
@@ -53,10 +47,11 @@ associations:
   specificity: broadly_expressed
   seed_source: curator_added
   recovery_status: annotation_supported
-  insight: mechanistic
-  curator_note: 7 of 75 hits carry this annotation, including LDLR, SCARB1, PIK3C3, ATP6V1H. The assay directly
-    selects on internalized LDL. Receptors and endocytic trafficking factors contribute to the lower-uptake gate.
-    The interpretation rests on the named hits and assay design. This term did not pass the Bonferroni cutoff.
+  insight: confirmatory
+  curator_note: Seven of 75 hits carry this annotation. Lower uptake following LDLR or SCARB1 disruption connects
+    the endocytic readout to its cargo receptors. PIK3C3 and ATP6V1H are annotated trafficking factors. Their
+    selection does not establish a general endocytosis defect. The interpretation rests on the assay and these
+    members; the term fell outside significant enrichment.
   evidence:
   - reference: PMID:33513160
     reference_title: Genome-scale CRISPR screening for modifiers of cellular LDL uptake.
@@ -77,6 +72,7 @@ associations:
   insight: mechanistic
   curator_note: 4 of 75 hits carry this annotation, including EXOC4, EXOC7, EXOC8. The coordinated loss of multiple
     exocyst subunits implicates vesicle tethering in LDL uptake. The screen did not localize the transport step.
+    The secondary transferrin assay showed the opposite effect, supporting cargo selectivity.
   evidence:
   - reference: PMID:33513160
     reference_title: Genome-scale CRISPR screening for modifiers of cellular LDL uptake.
@@ -85,9 +81,35 @@ associations:
     explanation: S1 Table, worksheet LP-rich_gene, reports EXOC4 (row 37, MAGeCK log2 fold change -1.024), EXOC7
       (row 3, MAGeCK log2 fold change -1.735), EXOC8 (row 6, MAGeCK log2 fold change -1.695). These values document
       the selected phenotype of the targeted genes.
+  - reference: PMID:33513160
+    reference_title: Genome-scale CRISPR screening for modifiers of cellular LDL uptake.
+    evidence_source: IN_VITRO
+    supports: SUPPORT
+    explanation: Figure 7A compares the LDL and transferrin assays. The opposite effects of exocyst disruption
+      qualify the meaning of the primary LDL hit.
+    snippet: an opposite effect on the uptake of transferrin
   enrichment_stats:
     method: fisher
     p_adjust_method: bonferroni
     p_value: 4.459324e-07
     p_adjust: 0.009357447
     overlap: 4
+- term:
+    id: GO:0032933
+    label: SREBP signaling pathway
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: SCAP is the sole annotated carrier among the 75 hits. Reduced uptake after SCAP knockout supports
+    a possible sterol-regulatory contribution. The sort did not measure SREBP activity, and the term was outside
+    significant enrichment.
+  evidence:
+  - reference: PMID:33513160
+    reference_title: Genome-scale CRISPR screening for modifiers of cellular LDL uptake.
+    evidence_source: IN_VITRO
+    supports: SUPPORT
+    explanation: S1 Table, LP-rich_gene, records SCAP at row 4 with MAGeCK log2 fold change -2.915. The paper
+      identifies SCAP as the sterol-sensitive regulator of SREBP transport.
