@@ -332,8 +332,10 @@ def nakaya_baseline() -> None:
             probes = best_probes(set_genes(sets[arm]), symbol, lambda p: sign * difference(p, "Day7"))
             day7, day0 = ([sign * difference(p, day) for p in probes] for day in ("Day7", "Day0"))
             half = sum(before >= after / 2 for after, before in zip(day7, day0))
+            # Noise on day 0 is as likely to point the other way, so this count is what noise alone would give.
+            reverse = sum(before <= -after / 2 for after, before in zip(day7, day0))
             print(f"  {cell} {arm}: {len(probes)} genes, median LAIV minus TIV {median(day7):.2f} log2 on day 7 and "
-                  f"{median(day0):.2f} on day 0; {half} show at least half of it on day 0")
+                  f"{median(day0):.2f} on day 0; {half} show at least half of it on day 0, {reverse} as much in the other direction")
 
 
 def elo_activation() -> None:
