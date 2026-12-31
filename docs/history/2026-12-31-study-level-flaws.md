@@ -50,7 +50,7 @@ Ask whether the paper's own comparison has the problem.
 | PMID:32319113, bronchial cultures | study | Every culture came from one donor, so any list from it has the limit. |
 | PMID:15516835, `PGF_UP.V1_UP` | set | The paper paired each donor with its own control. MSigDB pooled the controls. |
 | PMID:20620947, 14 GSE17974 sets | set | ImmuneSigDB set 0-hour cells against later stimulated ones, so time and treatment can't be separated. |
-| PMID:21743478, 8 GSE29618 sets | set | Each donor had a day 0 sample. ImmuneSigDB compared two vaccine groups on day 7 without it. The data show that this did no harm. |
+| PMID:21743478, 8 GSE29618 sets | set | Each donor had a day 0 sample. ImmuneSigDB compared two vaccine groups on day 7 without it. The data show that this did little harm. |
 
 Both kinds go in the study record. The second goes on the `gene_lists` entry, with `made_by: msigdb` or
 `curator`, so the paper isn't blamed for it.
