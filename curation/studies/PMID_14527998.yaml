@@ -1,0 +1,124 @@
+study_id: PMID:14527998
+title: Gene expression profiling in Werner syndrome closely resembles that of normal aging.
+year: 2003
+publication_status:
+  status: current
+  checked_on: "2026-12-31"
+provenance:
+  assessor: ai_agent
+  assessed_on: "2026-12-31"
+  checklist_version: "0.1"
+  sources_read: [full_text]
+  review_status: draft
+summary: >-
+  Arrays of skin fibroblasts from young people, old people and people with Werner syndrome. RNA was pooled within
+  each group, so the four measurements per group repeat one pool. The false discovery rate covers noise in growing
+  and measuring the cells, not variation between people. The authors checked single donors against the pools and found
+  them similar, more so for Werner syndrome than for the young. MSigDB then divided the genes at a fixed difference
+  of 0.5 between two fold changes, with no test.
+experiments:
+  - id: fibroblasts
+    description: >-
+      Primary skin fibroblasts from six young donors, five old donors and four people with Werner syndrome.
+    taxon:
+      id: NCBITaxon:9606
+      label: Homo sapiens
+    contexts:
+      - term:
+          id: CL:0002620
+          label: skin fibroblast
+        context_type: cell_type
+    assay: expression_microarray
+    platform: cDNA array of 6,912 genes and ESTs
+    replicate_unit: donor
+    groups:
+      - id: young
+        label: Young donors
+        n_samples: 4
+        n_replicates: 1
+        note: One pool of six donors, grown twice and hybridized twice.
+      - id: old
+        label: Old donors
+        n_samples: 4
+        n_replicates: 1
+        note: One pool of five donors, as for young.
+      - id: werner
+        label: Werner syndrome
+        n_samples: 4
+        n_replicates: 1
+        note: One pool of four donors, as for young.
+    assessments:
+      - item: comparison_group
+        finding: ok
+      - item: independent_replication
+        finding: problem
+        effect: unknown
+        note: >-
+          Replicates repeat a pool. The authors defend this, and compared a few single donors with the pools.
+        quotes:
+          - reference: PMID:14527998
+            snippet: RNA samples were pooled within each group before microarray hybridization
+          - reference: PMID:14527998
+            snippet: resulting in a total of four replicates
+gene_lists:
+  - id: similar_in_both
+    gene_sets:
+      - "MSIGDB:KYNG_WERNER_SYNDROM_AND_NORMAL_AGING_DN"
+      - "MSIGDB:KYNG_WERNER_SYNDROM_AND_NORMAL_AGING_UP"
+    made_by: msigdb
+    experiment: fibroblasts
+    test_groups: [old, werner]
+    reference_groups: [young]
+    selection: >-
+      From the 435 genes in Supplementary Table 7: same direction in old donors and Werner syndrome, and fold differences
+      within 0.5 of each other.
+    universe: Genes on the array
+    assessments:
+      - item: error_rate_control
+        finding: problem
+        effect: unknown
+        note: >-
+          The rate of 0.9% is estimated from variation between replicates of a pool, so it leaves out variation between
+          people.
+        quotes:
+          - reference: PMID:14527998
+            snippet: >-
+              resulting in a low false discovery rate (false positives/true positives) of 4.1/435 = 0.9%
+  - id: one_group_only
+    gene_sets:
+      - "MSIGDB:KYNG_NORMAL_AGING_DN"
+      - "MSIGDB:KYNG_NORMAL_AGING_UP"
+      - "MSIGDB:KYNG_WERNER_SYNDROM_DN"
+      - "MSIGDB:KYNG_WERNER_SYNDROM_UP"
+    made_by: msigdb
+    experiment: fibroblasts
+    test_groups: [old, werner]
+    reference_groups: [young]
+    selection: >-
+      From the same table: fold differences in old donors and in Werner syndrome that are at least 0.5 apart.
+    universe: Genes on the array
+    assessments:
+      - item: error_rate_control
+        finding: problem
+        effect: weakens
+        note: >-
+          The names suggest genes specific to normal aging or to Werner syndrome. The 0.5 cut on two fold differences
+          has no test behind it, and the sets hold 15 to 19 genes each.
+claims:
+  - id: werner_resembles_aging
+    statement: Werner syndrome resembles normal aging closely enough to be a model of it.
+    quote:
+      reference: PMID:14527998
+      snippet: >-
+        The remarkable similarity between WS and normal aging suggests that WS causes the acceleration of a normal
+        aging mechanism
+    rests_on: [similar_in_both]
+    strength: descriptive
+    other_support: none
+    assessments:
+      - item: statistical_test
+        finding: problem
+        effect: weakens
+        note: >-
+          Old donors and Werner syndrome are both compared with the same young pool. Anything odd about that pool
+          moves both fold changes the same way and makes the two look alike.

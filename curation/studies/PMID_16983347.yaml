@@ -1,0 +1,62 @@
+study_id: PMID:16983347
+title: >-
+  Imatinib enhances human melanoma cell susceptibility to TRAIL-induced cell death: Relationship to Bcl-2 family and
+  caspase activation.
+year: 2006
+publication_status:
+  status: corrected
+  checked_on: "2026-12-31"
+provenance:
+  assessor: ai_agent
+  assessed_on: "2026-12-31"
+  checklist_version: "0.1"
+  sources_read: [abstract]
+  review_status: draft
+summary: >-
+  Arrays of two melanoma lines from one patient, one from the primary tumor and one from a metastasis. The primary
+  line is killed by TRAIL and the metastatic one is not. The sets describe how the two lines differ. The names credit
+  the difference to TRAIL sensitivity, but anything else that separates the lines is in there too. The paper tests
+  single genes by knockdown. Only the abstract was read, and not the correction published in Oncogene 2007;26:1256.
+experiments:
+  - id: melanoma_lines
+    description: >-
+      TRAIL-sensitive T1 (primary) and TRAIL-resistant G1 (metastatic) melanoma lines. TRAIL-treated samples were
+      also measured but are not in the sets, so they are left out here.
+    taxon:
+      id: NCBITaxon:9606
+      label: Homo sapiens
+    contexts:
+      - term:
+          id: MONDO:0005105
+          label: melanoma
+        context_type: disease
+    assay: expression_microarray
+    data_accessions: ['https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MEXP-247']
+    replicate_unit: cell line
+    groups:
+      - id: t1
+        label: T1, primary tumor
+        n_replicates: 1
+      - id: g1
+        label: G1, metastasis
+        n_replicates: 1
+    assessments:
+      - item: independent_replication
+        finding: problem
+        effect: weakens
+        note: >-
+          One line per state, from one patient. Metastasis, resistance and the history of each line go together.
+        quotes:
+          - reference: PMID:16983347
+            snippet: T1 and G1 cells are isogenic melanoma cell subclones
+gene_lists:
+  - id: t1_against_g1
+    gene_sets:
+      - "MSIGDB:HAMAI_APOPTOSIS_VIA_TRAIL_DN"
+      - "MSIGDB:HAMAI_APOPTOSIS_VIA_TRAIL_UP"
+    made_by: authors
+    experiment: melanoma_lines
+    test_groups: [g1]
+    reference_groups: [t1]
+    selection: Spots that differ between untreated T1 and G1 cells.
+    note: UP is higher in G1, DN is higher in T1.

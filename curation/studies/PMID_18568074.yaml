@@ -1,0 +1,105 @@
+study_id: PMID:18568074
+title: >-
+  Acquired resistance to EGFR tyrosine kinase inhibitors in cancer cells is mediated by loss of IGF-binding proteins.
+year: 2008
+publication_status:
+  status: current
+  checked_on: "2026-12-31"
+provenance:
+  assessor: ai_agent
+  assessed_on: "2026-12-31"
+  checklist_version: "0.1"
+  sources_read: [full_text, deposited_data]
+  review_status: draft
+summary: >-
+  How A431 cancer cells become resistant to gefitinib. The arrays compare the parental cells with one resistant population,
+  grown over months in rising doses. Three samples of each measure those two populations well, but resistance arose
+  once, so the lists mix its causes with chance changes along the way. The paper picks out two genes and shows by
+  experiment that one matters.
+experiments:
+  - id: resistance
+    description: A431 carcinoma cells and a gefitinib-resistant population raised from them.
+    taxon:
+      id: NCBITaxon:9606
+      label: Homo sapiens
+    contexts:
+      - term:
+          id: CHEBI:49668
+          label: gefitinib
+        context_type: chemical_perturbagen
+    assay: expression_microarray
+    platform: Affymetrix HG-U133 Plus 2.0
+    data_accessions: ['GEO:GSE10696']
+    replicate_unit: independently selected population
+    groups:
+      - id: resistant
+        label: Gefitinib-resistant A431
+        n_samples: 3
+        n_replicates: 1
+        note: Three samples of one resistant population.
+      - id: parental
+        label: Parental A431
+        n_samples: 3
+        n_replicates: 1
+        note: Three samples of the parental line.
+    assessments:
+      - item: comparison_group
+        finding: not_reported
+        note: >-
+          The paper does not say whether parental cells were kept in culture for the same months without drug.
+      - item: independent_replication
+        finding: problem
+        effect: weakens
+        note: One selection.
+        quotes:
+          - reference: PMID:18568074
+            snippet: >-
+              A431 GR cells were generated in culture by growing A431 cells in increasing concentrations of gefitinib
+              over a period of several months
+gene_lists:
+  - id: atlas_up
+    gene_sets:
+      - "LIT:ATLAS_10696_A431_GEFITINIB_RESISTANT_UP"
+    made_by: curator
+    experiment: resistance
+    test_groups: [resistant]
+    reference_groups: [parental]
+    direction: UP
+    selection: >-
+      Expression Atlas limma analysis, adjusted p < 0.05 and an absolute log2 fold change of at least 1.
+    n_genes: 896
+    assessments:
+      - item: error_rate_control
+        finding: ok
+  - id: atlas_dn
+    gene_sets:
+      - "LIT:ATLAS_10696_A431_GEFITINIB_RESISTANT_DN"
+    made_by: curator
+    experiment: resistance
+    test_groups: [resistant]
+    reference_groups: [parental]
+    direction: DN
+    selection: As for atlas_up.
+    n_genes: 810
+    assessments:
+      - item: error_rate_control
+        finding: ok
+claims:
+  - id: igfbp_loss
+    statement: Loss of IGF-binding proteins lets resistant cells signal through the IGF1 receptor.
+    quote:
+      reference: PMID:18568074
+      snippet: >-
+        Gene expression analyses revealed that GR cells exhibited markedly reduced IGF-binding protein 3 (IGFBP-3)
+        and IGFBP-4 RNA
+    rests_on: [resistance]
+    strength: causal
+    other_support: independent_assay
+    assessments:
+      - item: claim_strength
+        finding: ok
+        note: Adding IGFBP-3 back restored the response to gefitinib.
+        quotes:
+          - reference: PMID:18568074
+            snippet: >-
+              Addition of recombinant IGFBP-3 restored the ability of gefitinib to downregulate PI3K/Akt signaling

@@ -1,0 +1,74 @@
+study_id: PMID:20497237
+title: >-
+  Optimization of the culturing conditions of human umbilical cord blood-derived endothelial colony-forming cells
+  under xeno-free conditions applying a transcriptomic approach.
+year: 2010
+publication_status:
+  status: current
+  checked_on: "2026-12-31"
+provenance:
+  assessor: ai_agent
+  assessed_on: "2026-12-31"
+  checklist_version: "0.1"
+  sources_read: [abstract, deposited_data]
+  review_status: draft
+summary: >-
+  How a serum-free medium changes endothelial colony-forming cells from cord blood. Only the abstract and the GEO
+  record could be read, so the methods, the enrichment analysis and the source of the replicates are not assessed.
+  What earlier curators noted from the full paper stays coded on the two sets.
+experiments:
+  - id: media
+    description: >-
+      Endothelial colony-forming cells from cord blood in serum-containing EGM-2 or serum-free SF1 medium.
+    taxon:
+      id: NCBITaxon:9606
+      label: Homo sapiens
+    contexts:
+      - term:
+          id: CL:0009090
+          label: endothelial colony forming cell
+        context_type: cell_type
+    assay: expression_microarray
+    data_accessions: ['GEO:GSE20504']
+    replicate_unit: replicate, as GEO calls it
+    groups:
+      - id: sf1
+        label: SF1, serum-free
+        n_samples: 5
+        note: 'GEO: five replicates. The set records describe them as plates of one clone.'
+      - id: egm2
+        label: EGM-2 with serum
+        n_samples: 5
+        note: As for sf1.
+    assessments:
+      - item: comparison_group
+        finding: ok
+        note: The media differ in many components, so the lists describe the whole change of medium.
+gene_lists:
+  - id: atlas_up
+    gene_sets:
+      - "LIT:ATLAS_20504_CORD_ECFC_SF1_UP"
+    made_by: curator
+    experiment: media
+    test_groups: [sf1]
+    reference_groups: [egm2]
+    direction: UP
+    selection: >-
+      Expression Atlas limma analysis, adjusted p < 0.05 and an absolute log2 fold change of at least 1.
+    n_genes: 510
+    assessments:
+      - item: error_rate_control
+        finding: ok
+  - id: atlas_dn
+    gene_sets:
+      - "LIT:ATLAS_20504_CORD_ECFC_SF1_DN"
+    made_by: curator
+    experiment: media
+    test_groups: [sf1]
+    reference_groups: [egm2]
+    direction: DN
+    selection: As for atlas_up.
+    n_genes: 522
+    assessments:
+      - item: error_rate_control
+        finding: ok

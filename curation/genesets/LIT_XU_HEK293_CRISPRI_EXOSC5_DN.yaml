@@ -1,0 +1,84 @@
+gene_set_id: LIT:XU_HEK293_CRISPRI_EXOSC5_DN
+gene_set_name: XU_HEK293_CRISPRI_EXOSC5_DN
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 26
+description: Xu et al. measured the transcriptional response to EXOSC5 CRISPRi in human HEK293-idCas9
+  cells. This arm contains 26 genes with lower expression relative to non-targeting guide controls. In
+  Supplementary Table 10, use supplementary_table10, perturbation EXOSC5. After seven days of CRISPRi,
+  select steady-state transcripts at qval < 0.05 and max.CPM.between.KD.NTC ≥ 5 with DEGs_FC ≥ 1.5 or
+  ≤ 2/3. Check DEGs_direction against each ratio. The table includes perturbations with at least 50 cells.
+  Keep approved HGNC symbols or unique historical names and collapse same-direction duplicates. HGNC complete
+  set downloaded 2026-12-26. Source file SHA-256 23a0a3f50cec9f37046626d974d090ce0efcf74f58354adf13ae4731de04a9bc.
+series: SERIES:XU_HEK293_CRISPRI_EXOSC5
+series_role: Lower expression after EXOSC5 CRISPRi
+contexts:
+- context_type: cell_line
+  term:
+    id: CLO:0001230
+    label: HEK293
+  role_note: Inducible CRISPRi derivative of HEK293.
+- context_type: genetic_perturbation
+  term:
+    id: PR:000007262
+    label: exosome complex component RRP46
+  role_note: CRISPRi targeted the human gene EXOSC5 encoding this protein.
+associations:
+- term:
+    id: GO:0042254
+    label: ribosome biogenesis
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: EXOSC5, GTF3A and NHP2 are the three ribosome biogenesis genes among the 26 lower transcripts.
+    EXOSC5 is the CRISPRi target. Only GTF3A and NHP2 provide evidence for a response beyond target depletion.
+  evidence:
+  - reference: url:https://pmc-oa-opendata.s3.amazonaws.com/PMC10961254.1/41587_2023_1948_MOESM3_ESM.xlsx
+    reference_title: Xu et al., Supplementary Table 10, supplementary_table10, perturbation EXOSC5
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: Reported fold change from the published data for these members is EXOSC5 0.0972, GTF3A
+      0.481, NHP2 0.566.
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human UniProt Gene Ontology annotations, August 2026
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: Propagating member annotations through is_a and part_of gives 3 annotated genes in this
+      arm and 19 in the paired arm. Counts use each full arm, including genes with no matching annotation.
+  - reference: PMID:37749268
+    reference_title: Dissecting key regulators of transcriptome kinetics through scalable single-cell
+      RNA profiling of pooled CRISPR screens.
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    snippet: Filtered DEGs between perturbations with cell number ≥50 and NTC.
+    explanation: The paper establishes the assay or its comparison group. The source file and GO annotations
+      establish the member-level interpretation.
+- term:
+    id: GO:0006401
+    label: RNA catabolic process
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: EXOSC5 is the only one of the 26 lower transcripts annotated to RNA catabolism. Its abundance
+    fell to 0.0972 times the non-targeting control level. This call records the on-target knockdown.
+  evidence:
+  - reference: url:https://pmc-oa-opendata.s3.amazonaws.com/PMC10961254.1/41587_2023_1948_MOESM3_ESM.xlsx
+    reference_title: Xu et al., Supplementary Table 10, supplementary_table10, perturbation EXOSC5
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: Supplementary Table 10 reports an EXOSC5 expression ratio of 0.0971562 and qval of 0.03555879.
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human UniProt Gene Ontology annotations, August 2026
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: Human GOA annotations propagated through is_a and part_of identify one RNA catabolism
+      gene in the 26-member DN arm and eight in the 420-member UP arm.
