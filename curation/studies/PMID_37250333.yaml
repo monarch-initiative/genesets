@@ -1,0 +1,68 @@
+study_id: PMID:37250333
+title: Glucocorticoid-mediated induction of ZBTB16 affects insulin secretion in human islets and EndoC-βH1
+  β-cells.
+year: 2023
+publication_status:
+  status: current
+  checked_on: '2026-12-31'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2026-12-31'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: Figure 1C and Table S3 report separate analyses of genes shared with islets and genes specific
+  to each model. The cell-line-specific and shared subsets both contain higher and lower transcripts.
+  These tests describe subsets of the present contrast.
+experiments:
+- id: expression
+  description: Human EndoC-βH1 pancreatic beta cells treated with 2 µM dexamethasone for 24 h versus DMSO.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: bulk_rna_seq
+  groups:
+  - id: test
+    label: 2 µM dexamethasone for 24 h
+    n_samples: 4
+  - id: control
+    label: DMSO
+    n_samples: 4
+  replicate_unit: EndoC-βH1 culture
+gene_lists:
+- id: signed_list
+  made_by: authors
+  experiment: expression
+  test_groups:
+  - test
+  reference_groups:
+  - control
+  selection: Dexamethasone (2 µM, 24 h) versus DMSO in EndoC-βH1 cells. Use the EndoC_cells worksheet
+    of Table S2, padj < 0.05 and the sign of log2FoldChange. The human islet worksheet is a separate experiment.
+  gene_sets:
+  - LIT:KARAGIANNOPOULOS_ENDOC_BH1_DEX_24H_UP
+  - LIT:KARAGIANNOPOULOS_ENDOC_BH1_DEX_24H_DN
+- id: published_input
+  made_by: authors
+  experiment: expression
+  selection: EndoC-βH1-specific differentially expressed genes after excluding the overlap with human
+    islets (2,566 genes).
+enrichment_analyses:
+- id: published_enrichment
+  gene_lists:
+  - published_input
+  tool: WebGestaltR v0.4.4 over-representation analysis
+  method: Figure 1C and Table S3 report separate analyses of genes shared with islets and genes specific
+    to each model. The cell-line-specific and shared subsets both contain higher and lower transcripts.
+    These tests describe subsets of the present contrast.
+  assessments:
+  - item: multiple_testing
+    finding: ok
+    note: The functional annotation methods specify Benjamini–Hochberg FDR < 0.05 for terms.
+  - item: direction_separated
+    finding: problem
+    effect: weakens
+    note: The authors report results spanning genes with both signs. A term-level result in this analysis
+      cannot establish its direction in either curated arm.

@@ -1,0 +1,90 @@
+gene_set_id: LIT:KARAGIANNOPOULOS_ENDOC_BH1_DEX_24H_DN
+gene_set_name: KARAGIANNOPOULOS_ENDOC_BH1_DEX_24H_DN
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+series: SERIES:KARAGIANNOPOULOS_ENDOC_BH1_DEX_24H
+series_role: Lower expression after 2 µM dexamethasone for 24 h
+n_genes: 1451
+description: '1451 unique approved human genes with lower transcript abundance after 2 µM dexamethasone
+  for 24 h relative to DMSO in Human EndoC-βH1 pancreatic beta cells. Dexamethasone (2 µM, 24 h) versus
+  DMSO in EndoC-βH1 cells. Use the EndoC_cells worksheet of Table S2, padj < 0.05 and the sign of log2FoldChange.
+  The human islet worksheet is a separate experiment. The published Table S2 identifies the relevant column
+  or comparison as “log2FoldChange”. This arm contains 1478 negative rows before HGNC normalization and
+  deduplication. Source: https://pmc-oa-opendata.s3.amazonaws.com/PMC10214295.1/mmc2.xlsx'
+contexts:
+- term:
+    id: CL:0000169
+    label: type B pancreatic cell
+  context_type: cell_type
+  role_note: Human EndoC-βH1 pancreatic beta cells.
+- term:
+    id: CHEBI:41879
+    label: dexamethasone
+  context_type: chemical_perturbagen
+  role_note: Dexamethasone was the test compound.
+associations:
+- term:
+    id: GO:0071548
+    label: response to dexamethasone
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: NR3C1, encoding the glucocorticoid receptor, and CLDN1 provide limited annotation support
+    for the exposure in the lower arm. Reduced receptor RNA cannot establish reduced receptor activation.
+    Human GOA assigns 2 of 1451 members to this term or a descendant (CLDN1, NR3C1).
+  evidence:
+  - reference: url:https://pmc-oa-opendata.s3.amazonaws.com/PMC10214295.1/mmc2.xlsx
+    reference_title: Karagiannopoulos et al., Table S2
+    evidence_source: IN_VITRO
+    supports: SUPPORT
+    explanation: The signed EndoC_cells rows give CLDN1 (-1.22), NR3C1 (-0.50). Values are log2 fold changes
+      relative to control.
+  - reference: PMID:37250333
+    reference_title: Glucocorticoid-mediated induction of ZBTB16 affects insulin secretion in human islets
+      and EndoC-βH1 β-cells.
+    snippet: the human insulin-secreting cell line EndoC-βH1
+    evidence_source: IN_VITRO
+    supports: NEUTRAL
+    explanation: The paper identifies the experiment or source list. Arm-specific measurements come from
+      the cited supplement.
+- term:
+    id: GO:0031018
+    label: endocrine pancreas development
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: The lower arm includes several transcription factors used in endocrine pancreas development.
+    In a cultured beta-cell line they mark a change in the expression of identity-related genes. Human
+    GOA assigns 7 of 1451 members to this term or a descendant (CDH2, DLL1, FOXA2, MNX1, NKX6-1, PAX6,
+    PDX1).
+  evidence:
+  - reference: url:https://pmc-oa-opendata.s3.amazonaws.com/PMC10214295.1/mmc2.xlsx
+    reference_title: Karagiannopoulos et al., Table S2
+    evidence_source: IN_VITRO
+    supports: SUPPORT
+    explanation: The signed EndoC_cells rows give PDX1 (-2.57), NKX6-1 (-3.23), PAX6 (-0.78). Values are
+      log2 fold changes relative to control.
+  insight: confirmatory
+study_records:
+- PMID:37250333
+published_analyses:
+- reference: PMID:37250333
+  reference_title: Glucocorticoid-mediated induction of ZBTB16 affects insulin secretion in human islets
+    and EndoC-βH1 β-cells.
+  analysis_role: original
+  method: WebGestaltR v0.4.4 over-representation analysis
+  summary: Figure 1C and Table S3 report separate analyses of genes shared with islets and genes specific
+    to each model. The cell-line-specific and shared subsets both contain higher and lower transcripts.
+    These tests describe subsets of the present contrast.
+  reported_terms:
+  - reported_label: insulin secretion
+    authors_stance: highlighted
