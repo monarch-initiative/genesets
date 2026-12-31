@@ -119,10 +119,10 @@ def curated_sets(curation_dir: Path) -> dict[str, Path]:
     }
 
 
-def known_gene_sets(curation_dir: Path) -> set[str]:
+def known_gene_sets(curation_dir: Path, curated: Collection[str]) -> set[str]:
     """Ids a gene list may name: every indexed MSigDB set, and every set curated here."""
     index = msigdb_index.read_index(Path(curation_dir) / "conf" / "msigdb_set_names.tsv.gz")
-    return {msigdb_index.PREFIX + name for name in index} | curated_sets(curation_dir).keys()
+    return {msigdb_index.PREFIX + name for name in index} | set(curated)
 
 
 def listed_sets(study: dict) -> set[str]:
@@ -178,8 +178,8 @@ def validate_studies(paths: list[Path], curation_dir: Path, *, offline: bool = F
 
     ``offline`` skips reference snippets, citations, and every ontology term but the species.
     """
-    known = known_gene_sets(curation_dir)
     curated = curated_sets(curation_dir)
+    known = known_gene_sets(curation_dir, curated)
     problems = validate.term_problems(paths, curation_dir / "conf" / "oak_config.yaml", offline=offline)
     citation_problems = {} if offline else citations.check_files(paths)
     failed = 0

@@ -23,7 +23,8 @@ def schema_validator():
 @pytest.fixture(scope="module")
 def committed_sets():
     """The ids a record may name, and the files of the sets curated here."""
-    return studies.known_gene_sets(ROOT / "curation"), studies.curated_sets(ROOT / "curation")
+    curated = studies.curated_sets(ROOT / "curation")
+    return studies.known_gene_sets(ROOT / "curation", curated), curated
 
 
 @pytest.fixture
@@ -160,10 +161,21 @@ def test_coded_flaws_count_the_papers_own_runs_only(corpus):
     assert studies.coded_flaws(corpus) == {"PMID:1": {"LIT:X": {"direction_pooled", "uncorrected"}}}
 
 
-@pytest.mark.parametrize("args, n_papers", [([], 1), (["PMID:9"], 0), (["--min-sets", "2"], 0)])
-def test_study_flaws_command(corpus, args, n_papers):
+@pytest.mark.parametrize(
+    "args, expected",
+    [
+        ([], ["PMID:1\t1\tdirection_pooled (1), uncorrected (1)\t{0}/PMID_1.yaml"]),
+        (["--min-sets", "2"], []),
+        (["PMID:1"], ["PMID:1\t1\tdirection_pooled (1), uncorrected (1)\t{0}/PMID_1.yaml"]),
+        # Named papers are listed with nothing coded, whether they have a record or not.
+        (["PMID:7"], ["PMID:7\t0\t-\t{0}/PMID_7.yaml"]),
+        (["PMID:9"], ["PMID:9\t0\t-\t-"]),
+    ],
+)
+def test_study_flaws_command(corpus, args, expected):
+    (corpus / "studies" / "PMID_7.yaml").write_text("study_id: PMID:7\n")
     result = CliRunner().invoke(cli.app, ["study-flaws", *args, "--curation-dir", str(corpus)])
     assert result.exit_code == 0, result.output
     header, *rows = result.output.splitlines()
     assert header.split("\t") == ["paper", "n_sets", "flaws", "study_record"]
-    assert rows == [f"PMID:1\t1\tdirection_pooled (1), uncorrected (1)\t{corpus}/studies/PMID_1.yaml"][:n_papers]
+    assert rows == [row.format(corpus / "studies") for row in expected]
