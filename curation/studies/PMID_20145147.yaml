@@ -1,0 +1,99 @@
+study_id: PMID:20145147
+title: p53 is a direct transcriptional target of MYCN in neuroblastoma.
+year: 2010
+publication_status:
+  status: current
+  checked_on: "2026-12-31"
+provenance:
+  assessor: ai_agent
+  assessed_on: "2026-12-31"
+  checklist_version: "0.1"
+  sources_read: [full_text]
+  review_status: draft
+summary: >-
+  Whether MYCN raises p53 in neuroblastoma. The arrays use a line whose MYCN is switched off by tetracycline. The
+  drug and the gene change together, and the paper describes no array of cells given tetracycline without the switch.
+  Some genes in the lists may answer to the antibiotic. The paper's claim about p53 doesn't depend on that, because
+  knocking MYCN down in other lines gives the same answer.
+experiments:
+  - id: mycn_switch
+    description: SHEP Tet21N neuroblastoma cells with MYCN on, or off after 48 hours of tetracycline.
+    taxon:
+      id: NCBITaxon:9606
+      label: Homo sapiens
+    contexts:
+      - term:
+          id: MONDO:0005072
+          label: neuroblastoma
+        context_type: disease
+    assay: expression_microarray
+    platform: Affymetrix HG-U133 Plus 2.0
+    data_accessions: ['https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MEXP-2340']
+    replicate_unit: harvest
+    groups:
+      - id: mycn_on
+        label: MYCN on, no tetracycline
+        n_samples: 3
+        n_replicates: 3
+      - id: mycn_off
+        label: MYCN off, 1 ug/mL tetracycline
+        n_samples: 3
+        n_replicates: 3
+    assessments:
+      - item: comparison_group
+        finding: problem
+        effect: unknown
+        note: No control for tetracycline itself.
+        quotes:
+          - reference: PMID:20145147
+            snippet: >-
+              To switch off MYCN expression, Tet21N cells were cultured in the presence of 1μg/ml of tetracycline
+              (Sigma) for 48 hours
+      - item: independent_replication
+        finding: ok
+        quotes:
+          - reference: PMID:20145147
+            snippet: Cells were harvested from Tet21N MYCN− and Tet21N MYCN+ cells in triplicate
+gene_lists:
+  - id: atlas_up
+    gene_sets:
+      - "LIT:ATLAS_2340_SHEP_TET21N_MYCN_ON_VS_OFF_UP"
+    made_by: curator
+    experiment: mycn_switch
+    test_groups: [mycn_on]
+    reference_groups: [mycn_off]
+    direction: UP
+    selection: >-
+      Expression Atlas limma analysis, adjusted p < 0.05 and an absolute log2 fold change of at least 1.
+    n_genes: 281
+    assessments:
+      - item: error_rate_control
+        finding: ok
+  - id: atlas_dn
+    gene_sets:
+      - "LIT:ATLAS_2340_SHEP_TET21N_MYCN_ON_VS_OFF_DN"
+    made_by: curator
+    experiment: mycn_switch
+    test_groups: [mycn_on]
+    reference_groups: [mycn_off]
+    direction: DN
+    selection: As for atlas_up.
+    n_genes: 287
+    assessments:
+      - item: error_rate_control
+        finding: ok
+claims:
+  - id: mycn_raises_p53
+    statement: MYCN raises p53 and its target genes in neuroblastoma.
+    quote:
+      reference: PMID:20145147
+      snippet: >-
+        Microarray analysis of Tet21N MYCN+/- cells identified several p53-regulated genes that were upregulated in
+        the presence of MYCN
+    rests_on: [mycn_switch]
+    strength: causal
+    other_support: independent_assay
+    assessments:
+      - item: claim_strength
+        finding: ok
+        note: Backed by promoter binding, reporter assays and knockdown in other lines.

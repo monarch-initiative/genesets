@@ -1,0 +1,113 @@
+study_id: PMID:21852960
+title: >-
+  Glutamine synthetase is a genetic determinant of cell type-specific glutamine independence in breast epithelia.
+year: 2011
+publication_status:
+  status: current
+  checked_on: "2026-12-31"
+provenance:
+  assessor: ai_agent
+  assessed_on: "2026-12-31"
+  checklist_version: "0.1"
+  sources_read: [full_text]
+  review_status: draft
+summary: >-
+  How breast cell lines depend on glutamine, with arrays of two lines given or denied it for 24 hours. A score for
+  the amino acid response was compared between media with a t-test in each line. That is one test per line, so no
+  correction for multiple testing is due. No fault was found in the part behind the sets. The paper ran no enrichment
+  analysis on these genes.
+experiments:
+  - id: glutamine
+    description: MCF7 and MDA-MB-231 breast cancer cells for 24 hours with 4 mM glutamine or none.
+    taxon:
+      id: NCBITaxon:9606
+      label: Homo sapiens
+    contexts:
+      - term:
+          id: CHEBI:18050
+          label: L-glutamine
+        context_type: chemical_perturbagen
+    assay: expression_microarray
+    data_accessions: ['GEO:GSE26370']
+    replicate_unit: culture plate
+    groups:
+      - id: mb231_glutamine
+        label: MDA-MB-231, 4 mM glutamine
+        n_samples: 3
+        n_replicates: 3
+      - id: mb231_none
+        label: MDA-MB-231, no glutamine
+        n_samples: 3
+        n_replicates: 3
+      - id: mcf7_glutamine
+        label: MCF7, 4 mM glutamine
+        n_samples: 3
+        n_replicates: 3
+      - id: mcf7_none
+        label: MCF7, no glutamine
+        n_samples: 3
+        n_replicates: 3
+    assessments:
+      - item: comparison_group
+        finding: ok
+      - item: independent_replication
+        finding: ok
+gene_lists:
+  - id: clustered_probes
+    made_by: authors
+    experiment: glutamine
+    selection: At least a twofold change in at least two samples, over both lines.
+    n_genes: 405
+    assessments:
+      - item: error_rate_control
+        finding: problem
+        effect: none
+        note: Fold change alone. The list serves only to draw a heatmap.
+        quotes:
+          - reference: PMID:21852960
+            snippet: >-
+              Probes sets showing at least two fold changes in at least two samples (n = 405) were selected
+  - id: atlas_up
+    gene_sets:
+      - "LIT:ATLAS_26370_MDA_MB_231_GLUTAMINE_24H_UP"
+    made_by: curator
+    experiment: glutamine
+    test_groups: [mb231_glutamine]
+    reference_groups: [mb231_none]
+    direction: UP
+    selection: >-
+      Expression Atlas limma analysis, adjusted p < 0.05 and an absolute log2 fold change of at least 1.
+    n_genes: 33
+    assessments:
+      - item: error_rate_control
+        finding: ok
+  - id: atlas_dn
+    gene_sets:
+      - "LIT:ATLAS_26370_MDA_MB_231_GLUTAMINE_24H_DN"
+    made_by: curator
+    experiment: glutamine
+    test_groups: [mb231_glutamine]
+    reference_groups: [mb231_none]
+    direction: DN
+    selection: As for atlas_up.
+    n_genes: 95
+    assessments:
+      - item: error_rate_control
+        finding: ok
+claims:
+  - id: amino_acid_response
+    statement: Glutamine loss sets off the amino acid response in MDA-MB-231 but not in MCF7.
+    quote:
+      reference: PMID:21852960
+      snippet: >-
+        exhibited a significantly higher probability of AAR after glutamine deprivation using this approach
+    terms:
+      - id: GO:0034198
+        label: cellular response to amino acid starvation
+    rests_on: [glutamine]
+    strength: functional
+    other_support: independent_assay
+    assessments:
+      - item: statistical_test
+        finding: ok
+        note: One t-test per line on a score trained on other data.

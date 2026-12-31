@@ -1,0 +1,72 @@
+study_id: PMID:12969976
+title: >-
+  Identification of genes modulated in multiple myeloma using genetically identical twin samples.
+year: 2004
+publication_status:
+  status: current
+  checked_on: "2026-12-31"
+provenance:
+  assessor: ai_agent
+  assessed_on: "2026-12-31"
+  checklist_version: "0.1"
+  sources_read: [abstract]
+  review_status: draft
+summary: >-
+  Arrays of myeloma cells from one patient and plasma cells from the patient's healthy identical twin. The twin removes
+  inherited differences, which is the point of the design. It also means a single pair: nothing separates myeloma
+  from whatever else was particular to these two people or samples. Only the abstract was read, so the methods were
+  not assessed.
+experiments:
+  - id: twins
+    description: >-
+      CD138+ marrow cells from a patient with multiple myeloma and from a healthy identical twin.
+    taxon:
+      id: NCBITaxon:9606
+      label: Homo sapiens
+    contexts:
+      - term:
+          id: MONDO:0009693
+          label: plasma cell myeloma
+        context_type: disease
+    assay: expression_microarray
+    replicate_unit: person
+    design: One matched pair.
+    groups:
+      - id: myeloma
+        label: Myeloma cells
+        n_replicates: 1
+      - id: twin
+        label: Plasma cells of the twin
+        n_replicates: 1
+    assessments:
+      - item: comparison_group
+        finding: ok
+        note: Same genotype, so inherited differences are ruled out.
+      - item: independent_replication
+        finding: problem
+        effect: weakens
+        note: One pair of people. The abstract mentions confirming selected genes by other methods.
+        quotes:
+          - reference: PMID:12969976
+            snippet: >-
+              we compared the gene expression profile of CD138+ MM cells from a patient bone marrow (BM) sample with
+              CD138+ PCs from a genetically identical twin BM sample
+gene_lists:
+  - id: twofold_genes
+    gene_sets:
+      - "MSIGDB:MUNSHI_MULTIPLE_MYELOMA_DN"
+      - "MSIGDB:MUNSHI_MULTIPLE_MYELOMA_UP"
+    made_by: authors
+    experiment: twins
+    test_groups: [myeloma]
+    reference_groups: [twin]
+    selection: At least a twofold change. The sets are the part shown in Table 1.
+    assessments:
+      - item: error_rate_control
+        finding: problem
+        effect: unknown
+        note: The abstract gives a fold change and no test. One pair would not support one.
+        quotes:
+          - reference: PMID:12969976
+            snippet: >-
+              were up-regulated and 103 genes were down-regulated at least 2-fold in MM cells versus normal twin PCs
