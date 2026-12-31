@@ -1,0 +1,102 @@
+gene_set_id: LIT:ATLAS_1131_MEC2_MIR125B_TRANSFECTION_UP
+gene_set_name: ATLAS_1131_MEC2_MIR125B_TRANSFECTION_UP
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+series: SERIES:ATLAS_1131_MEC2_MIR125B_TRANSFECTION
+series_role: higher after miR-125b transfection than in the reference cultures, including glucose-metabolism
+  and oxygen-responsive transcripts
+n_genes: 45
+description: In the human MEC2 B-cell leukemia line, 45 genes had higher RNA abundance in the miR-125b-transfected
+  cultures (test g2) than in the MEC2 reference cultures (g1, labeled “none” for genetic modification). The
+  deposit records three biological replicates per condition. The Affymetrix array measures downstream mRNA
+  abundance. It does not quantify mature miR-125b or distinguish direct microRNA targets from secondary responses.
+  Membership comes from E-MTAB-1131_A-AFFY-44-analytics.tsv, contrast g1_g2. Stefano Volinia, Cecilia Fernandez
+  and colleagues deposited the study. EMBL-EBI Expression Atlas reanalyzed the microarray data (CC BY 4.0).
+  Atlas used limma 3.28.21 at the probe level. Rows with adjusted P < 0.05 and log2 fold change ≥ +1 were
+  mapped to unique approved HGNC symbols using Ensembl gene IDs and an exact approved symbol in the gene-name
+  field for unmapped IDs. Unresolved or ambiguous rows were discarded. Each symbol is counted once, and symbols
+  passing both signs were excluded.
+contexts:
+- term:
+    id: EFO:0006285
+    label: MEC2
+  context_type: cell_type
+  role_note: MEC2 is the human B-cell leukemia line used for all six arrays.
+associations:
+- term:
+    id: GO:0006006
+    label: glucose metabolic process
+  aspect: biological_process
+  category: core_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: PFKFB4 and ALDOC place glucose metabolism in the higher arm. All four annotated transcripts
+    increase in the released comparison. HK2 RNA increases here, whereas the study reports a decrease in the
+    protein. These expression measurements leave the net glycolytic flux unresolved. Pinned human GOA annotates
+    4 of 45 released members (43 mapped to human GOA) to this term or a descendant (ALDOC, HK2, PDK1, PFKFB4).
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-1131/E-MTAB-1131_A-AFFY-44-analytics.tsv
+    reference_title: E-MTAB-1131 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: The released g1_g2 rows include PFKFB4 (probe 228499_at, log2 fold change +2.3, adjusted
+      P 0.0017362), HK2 (probe 202934_at, log2 fold change +1.5, adjusted P 0.0010457), ALDOC (probe 202022_at,
+      log2 fold change +1.5, adjusted P 0.0032671), PDK1 (probe 226452_at, log2 fold change +1.2, adjusted
+      P 0.0040378). These measurements establish the RNA differences for the annotated carriers.
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: Carrier membership for GO:0006006 uses human GOA propagated through the 2026-07-26 GO hierarchy.
+      The annotation supports the listed carrier assignments.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-1131/E-MTAB-1131-configuration.xml
+    reference_title: E-MTAB-1131 assay groups
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: For contrast g1_g2, the numerator is g2 (test, 3 assay identifiers) and the denominator is
+      g1 (reference, 3). The Atlas comparison is 'transfected with mir-125b' vs 'none'. The study design and
+      sample metadata document the comparison (https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-1131/E-MTAB-1131.idf.txt).
+  - reference: PMID:22723551
+    reference_title: The down-regulation of miR-125b in chronic lymphocytic leukemias leads to metabolic adaptation
+      of cells to a transformed state.
+    evidence_source: IN_VITRO
+    supports: NEUTRAL
+    snippet: Overexpressing miR-125b in MEC2 cells decreased the levels of PCTP, LIPA, ACCS1, GSS, HK2 and
+      SCD1
+    explanation: Figure 2B reports lower HK2 protein. The signed Atlas probe for HK2 is higher. These assays
+      disagree in direction for HK2 and do not measure glycolytic flux.
+- term:
+    id: GO:0071456
+    label: cellular response to hypoxia
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: BNIP3, BNIP3L and VEGFA anchor a group of oxygen-responsive transcripts in the higher arm.
+    Both groups were defined by transfection status. This term describes the genes’ annotations and does not
+    imply that oxygen availability changed. Pinned human GOA annotates 6 of 45 released members (43 mapped
+    to human GOA) to this term or a descendant (AK4, BNIP3, BNIP3L, CCND1, PDK1, VEGFA).
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-1131/E-MTAB-1131_A-AFFY-44-analytics.tsv
+    reference_title: E-MTAB-1131 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: The released g1_g2 rows include AK4 (probe 225342_at, log2 fold change +2.3, adjusted P 0.0025348),
+      BNIP3 (probe 201849_at, log2 fold change +1.8, adjusted P 0.0017362), VEGFA (probe 210512_s_at, log2
+      fold change +1.3, adjusted P 0.0067645). These measurements establish the RNA differences for the annotated
+      carriers.
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: Carrier membership for GO:0071456 uses human GOA propagated through the 2026-07-26 GO hierarchy.
+      The annotation supports the listed carrier assignments.
