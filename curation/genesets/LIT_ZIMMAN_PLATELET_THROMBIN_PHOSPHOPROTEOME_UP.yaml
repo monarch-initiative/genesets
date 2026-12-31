@@ -8,8 +8,9 @@ direction: UP
 n_genes: 127
 description: 'Genes encoding proteins bearing higher phosphopeptide signals after three minutes of thrombin (0.05
   U/mL) versus buffer in gel-filtered human platelets. File S2, Table S1 flags changing entries in Changed by Thrombin.
-  Split Ratio (Thr/Rest) by direction, including its bounded values. Map one gene per unambiguous entry and exclude
-  the 15 genes with qualifying changes of opposite signs. Supplement: https://pmc-oa-opendata.s3.amazonaws.com/PMC3882224.1/pone.0084488.s002.xlsx'
+  Split Ratio (Thr/Rest) by direction, using >10 for higher and <0.1 for lower signal when the peak in one condition
+  was negligible. Map one gene per unambiguous entry and exclude the 15 genes with qualifying changes of opposite
+  signs. Supplement: https://pmc-oa-opendata.s3.amazonaws.com/PMC3882224.1/pone.0084488.s002.xlsx'
 study_records:
 - PMID:24400094
 series: SERIES:ZIMMAN_PLATELET_THROMBIN_PHOSPHOPROTEOME
@@ -26,7 +27,7 @@ associations:
     label: platelet activation
   aspect: biological_process
   category: core_process
-  confidence: high
+  confidence: medium
   specificity: cell_type_specific
   seed_source: curator_added
   recovery_status: annotation_supported
@@ -56,14 +57,6 @@ associations:
   curator_note: 12 of 127 members have human GOA annotations to this term or its descendants, including PTK2, FERMT3,
     TLN1, SYK. The supplementary phosphopeptide table reports a higher PTK2 Tyr688 signal (ratio >10) and a higher
     talin TLN1 Tyr127 signal in two peptide entries (2.26 and 2.50).
-  evidence:
-  - reference: PMID:24400094
-    reference_title: Phosphoproteomic analysis of platelets activated by pro-thrombotic oxidized phospholipids and
-      thrombin.
-    supports: NEUTRAL
-    evidence_source: IN_VITRO
-    explanation: The authors establish the platelet comparison. File S2 Table S1 gives the signed phosphopeptide
-      measurements. Human GOA provides the member annotations.
 - term:
     id: GO:0030036
     label: actin cytoskeleton organization
@@ -77,24 +70,18 @@ associations:
   curator_note: 27 of 127 members have human GOA annotations to this term or its descendants, including WIPF1, CTTN,
     CFL1, VASP. The higher-arm cytoskeletal sites link the signaling response to proteins involved in platelet shape
     change.
-  evidence:
-  - reference: PMID:24400094
-    reference_title: Phosphoproteomic analysis of platelets activated by pro-thrombotic oxidized phospholipids and
-      thrombin.
-    supports: NEUTRAL
-    evidence_source: IN_VITRO
-    explanation: The authors establish the platelet comparison. File S2 Table S1 gives the signed phosphopeptide
-      measurements. Human GOA provides the member annotations.
 published_analyses:
 - reference: PMID:24400094
   reference_title: Phosphoproteomic analysis of platelets activated by pro-thrombotic oxidized phospholipids and
     thrombin.
   analysis_role: original
   tool: DAVID
-  method: KEGG pathway enrichment against proteins detected by mass spectrometry.
+  method: DAVID KEGG overrepresentation against phosphoproteins detected in the same thrombin experiment.
   annotation_source: KEGG
-  membership_note: File S2 Table S3 uses proteins with at least one thrombin-responsive site and pools directions.
-    The present arm retains only one direction per gene.
+  membership_note: The authors report 181 proteins with a thrombin-responsive site, pooled across both directions.
+    The count and percentage columns throughout the thrombin block of Table S3 imply an enrichment denominator of
+    176 (14 / 176 = 7.95% for both pathways shown here). Membership size refers to this table denominator. The signed
+    curation additionally excludes ambiguous mappings and proteins with opposing site changes.
   data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC3882224.1/pone.0084488.s002.xlsx
   summary: The thrombin section of Table S3 reports enrichment of regulation of actin cytoskeleton and focal adhesion
     across the pooled list.
@@ -107,3 +94,5 @@ published_analyses:
     reported_label: Focal adhesion
     p_value: 2.02190874052072e-11
     significant: true
+  membership_size: 176
+  correction_status: not_stated
