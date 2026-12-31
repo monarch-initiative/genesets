@@ -12,8 +12,8 @@ provenance:
   - full_text
   - supplement
   review_status: draft
-summary: Table 2 supplies nominal p_value and the paper selects DEGs at p < 0.05 and absolute log2 fold
-  change > 1. False discovery across the tested transcripts is uncontrolled by that rule.
+summary: Hermes 3C melanocytes were profiled after MITF-M siRNA. Table S2 gives distinct higher and lower
+  expression lists.
 experiments:
 - id: expression
   description: MITF-M siRNA versus 3C control cells in human Hermes 3C melanocytes.
@@ -38,12 +38,29 @@ gene_lists:
   - treated
   reference_groups:
   - control
-  selection: Use the two Hermes 3C worksheets. The expression columns identify 3C_contr as sample_1 and
-    3C_siMITF as sample_2. The authors selected nominal P < 0.05 and absolute log2 fold change > 1. The
-    4C cultures and MITF overexpression experiments have separate lists.
+  selection: Table S2 supplies separate Hermes 3C worksheets for higher and lower transcripts. The expression
+    columns identify 3C_contr as sample_1 and 3C_siMITF as sample_2. The authors selected nominal P <
+    0.05 and absolute log2 fold change > 1. The 4C cultures and MITF overexpression experiments have separate
+    lists.
   assessments:
   - item: error_rate_control
     finding: problem
     effect: weakens
-    note: Table 2 supplies nominal p_value and the paper selects DEGs at p < 0.05 and absolute log2 fold
+    note: Table S2 supplies nominal p_value and the paper selects DEGs at p < 0.05 and absolute log2 fold
       change > 1. False discovery across the tested transcripts is uncontrolled by that rule.
+enrichment_analyses:
+- id: hermes_3c_directional_go
+  gene_lists:
+  - supplement
+  method: Separate functional analyses of higher and lower transcripts in Figures 2A and S2B–C.
+  assessments:
+  - item: direction_separated
+    finding: ok
+    note: The Results explicitly separate 144 higher from 91 lower genes in the Hermes 3C comparison.
+  - item: background
+    finding: not_reported
+    note: The paper names the analysis tools but does not identify the input universe for this comparison.
+  - item: multiple_testing
+    finding: not_reported
+    note: The paper gives a gene-level P cutoff but does not identify an enrichment correction for this
+      analysis.
