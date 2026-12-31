@@ -15,7 +15,8 @@ description: 'Sokhi et al. compared HO-1 human melanoma cells with stable PNPT1 
   row. Replicate arrays from one selected knockdown clone cannot distinguish effects of depletion from
   clone selection or long-term adaptation. RNA abundance does not establish which transcripts PNPT1 degrades
   directly. From the released RMA/limma probe table, select rows with Benjamini–Hochberg adjusted P <
-  0.05 and signed log2 fold change ≥ +1 for UP or ≤ −1 for DN. Skip missing statistics. Map to unique
+  0.05 and signed log2 fold change ≥ +1 for UP or ≤ −1 for DN, using the rounded fold changes as published
+  in the signed table. Normalized-expression means verify direction. Skip missing statistics. Map to unique
   approved HGNC symbols by Ensembl gene ID, falling back to exact approved gene names for unmapped IDs.
   Discard ambiguous mappings, collapse repeated symbols within each arm and remove symbols passing both
   signs. Data from Sokhi et al. and EMBL-EBI Expression Atlas (CC BY 4.0). Source: https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-46884/E-GEOD-46884_A-AFFY-37-analytics.tsv#g5_g4.
@@ -46,7 +47,8 @@ associations:
     supports: SUPPORT
     explanation: 'Clone 4 relative to scrambled control, log2 fold change: PHF14 +1.2 (adjusted P 0.000471),
       SALL1 +1 (adjusted P 0.00111), TRPS1 +1 (adjusted P 0.0073), WT1 +1 (adjusted P 0.00165), ZNF430
-      +1 (adjusted P 0.00152).'
+      +1 (adjusted P 0.00152). TRPS1 meets the cutoff at the released value of +1.0. The unrounded difference
+      between normalized-expression means is +0.980.'
   - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-46884/E-GEOD-46884_A-AFFY-37-normalized-expressions.tsv
     reference_title: Expression Atlas normalized expression, E-GEOD-46884
     evidence_source: COMPUTATIONAL
@@ -114,8 +116,9 @@ published_analyses:
   method: The authors submitted Affymetrix probe-set identifiers and their P and q values to IPA. They
     report canonical pathways and toxicogenomic categories for the knockdown comparison.
   membership_note: The paper reports 1,025 higher and 1,364 lower transcripts at q ≤ 0.05. IPA assessed
-    this broader knockdown profile. The Atlas lists apply a separate limma analysis and a twofold effect
-    cutoff. The IPA result is not an enrichment test of either signed Atlas arm.
+    this broader knockdown profile. The Atlas lists apply a separate limma analysis and an effect-size
+    cutoff applied to the rounded, released log2 fold changes. The IPA result is not an enrichment test
+    of either signed Atlas arm.
   correction_status: not_stated
   correction: The reported 5% FDR applies to input probe selection. The methods do not specify a multiple-testing
     correction for the IPA pathway calls.
@@ -132,10 +135,11 @@ published_analyses:
     authors_stance: reported
   - reported_label: Cholesterol Biosynthesis III (via Desmosterol)
     authors_stance: reported
-  summary: IPA toxicity lists in Table S1b give −log(P) of 7.62 for Cholesterol Biosynthesis and 5.63
-    for Mitochondrial Dysfunction. Canonical pathways in Table S1c give 10.7 for EIF2 Signaling, 7.99
-    for each of the three cholesterol biosynthesis pathways and 5.37 for Mitochondrial Dysfunction. Both
-    tables report −log(P) without specifying a pathway-level adjustment.
+  summary: The following values were transcribed from the S1b and S1c worksheets of the linked supplementary
+    Table S1 workbook. IPA toxicity lists in Table S1b give −log(P) of 7.62 for Cholesterol Biosynthesis
+    and 5.63 for Mitochondrial Dysfunction. Canonical pathways in Table S1c give 10.7 for EIF2 Signaling,
+    7.99 for each of the three cholesterol biosynthesis pathways and 5.37 for Mitochondrial Dysfunction.
+    Both tables report −log(P) without specifying a pathway-level adjustment.
   flaws:
   - type: background_not_reported
     note: The IPA methods identify the input probes and their q-value cutoff but do not specify the enrichment

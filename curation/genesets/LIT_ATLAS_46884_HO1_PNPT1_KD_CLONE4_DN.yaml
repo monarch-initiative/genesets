@@ -15,7 +15,8 @@ description: 'Sokhi et al. compared HO-1 human melanoma cells with stable PNPT1 
   row. Replicate arrays from one selected knockdown clone cannot distinguish effects of depletion from
   clone selection or long-term adaptation. RNA abundance does not establish which transcripts PNPT1 degrades
   directly. From the released RMA/limma probe table, select rows with Benjamini–Hochberg adjusted P <
-  0.05 and signed log2 fold change ≥ +1 for UP or ≤ −1 for DN. Skip missing statistics. Map to unique
+  0.05 and signed log2 fold change ≥ +1 for UP or ≤ −1 for DN, using the rounded fold changes as published
+  in the signed table. Normalized-expression means verify direction. Skip missing statistics. Map to unique
   approved HGNC symbols by Ensembl gene ID, falling back to exact approved gene names for unmapped IDs.
   Discard ambiguous mappings, collapse repeated symbols within each arm and remove symbols passing both
   signs. Data from Sokhi et al. and EMBL-EBI Expression Atlas (CC BY 4.0). Source: https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-46884/E-GEOD-46884_A-AFFY-37-analytics.tsv#g5_g4.
@@ -37,9 +38,10 @@ associations:
   seed_source: curator_added
   recovery_status: annotation_supported
   curator_note: 'DN carriers (1 of 38): IDI1. The paper reports lower cholesterol-biosynthesis transcripts
-    in the knockdown experiment. IDI1 is the sole retained carrier. Two other enzymes highlighted in the
-    paper fall below the twofold cutoff. IDI1 alone cannot establish pathway-wide suppression or reduced
-    sterol production.'
+    in the knockdown experiment. IDI1 is the sole retained carrier. The released IDI1 log2 fold change
+    is −1.0, at the inclusion boundary. The unrounded difference between group means is −0.985. Two other
+    enzymes highlighted in the paper fall short of the released-table cutoff. IDI1 alone cannot establish
+    pathway-wide suppression or reduced sterol production.'
   evidence:
   - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-46884/E-GEOD-46884_A-AFFY-37-analytics.tsv
     reference_title: Expression Atlas signed table, E-GEOD-46884
@@ -79,9 +81,10 @@ associations:
   specificity: broadly_expressed
   seed_source: curator_added
   recovery_status: annotation_supported
-  curator_note: 'DN carriers (1 of 38): UCP2. UCP2 is a mitochondrial inner-membrane carrier. Its lower
-    RNA abundance agrees with the authors’ independent measurement. It provides one marker of the mitochondrial
-    response and gives no measurement of membrane potential or respiratory activity.'
+  curator_note: 'DN carriers (1 of 38): UCP2. UCP2 is a mitochondrial inner-membrane carrier. The original
+    supplementary figure plots lower UCP2 mRNA in knockdown clone 4 than in scrambled controls by qRT-PCR.
+    It provides one marker of the mitochondrial response and gives no measurement of membrane potential
+    or respiratory activity.'
   evidence:
   - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-46884/E-GEOD-46884_A-AFFY-37-analytics.tsv
     reference_title: Expression Atlas signed table, E-GEOD-46884
@@ -104,8 +107,16 @@ associations:
       (hPNPase old-35) using melanoma as a model.
     evidence_source: IN_VITRO
     supports: SUPPORT
-    explanation: The authors report a decrease in UCP2 after knockdown, with qRT-PCR verification in Figure
-      S2B. This supports its transcript direction.
+    explanation: Table 3 reports UCP2 as 3.22-fold lower by microarray (probe 208998_at). The Figure S2
+      caption identifies the assay used for verification.
+    snippet: qRT-PCR verification of two most significant genes
+  - reference: url:https://doi.org/10.1371/journal.pone.0076284.s002
+    reference_title: Sokhi et al., supplementary Figure S2, panel B
+    evidence_source: IN_VITRO
+    supports: SUPPORT
+    explanation: Panel B labels the measured transcript UCP2 and shows relative mRNA near 0.26 for HO-1
+      PNPsh1 cl4 compared with 1.0 for HO-1 Csh. The qRT-PCR assay confirms the direction in the profiled
+      clone.
 - term:
     id: GO:0031012
     label: extracellular matrix
@@ -149,8 +160,9 @@ published_analyses:
   method: The authors submitted Affymetrix probe-set identifiers and their P and q values to IPA. They
     report canonical pathways and toxicogenomic categories for the knockdown comparison.
   membership_note: The paper reports 1,025 higher and 1,364 lower transcripts at q ≤ 0.05. IPA assessed
-    this broader knockdown profile. The Atlas lists apply a separate limma analysis and a twofold effect
-    cutoff. The IPA result is not an enrichment test of either signed Atlas arm.
+    this broader knockdown profile. The Atlas lists apply a separate limma analysis and an effect-size
+    cutoff applied to the rounded, released log2 fold changes. The IPA result is not an enrichment test
+    of either signed Atlas arm.
   correction_status: not_stated
   correction: The reported 5% FDR applies to input probe selection. The methods do not specify a multiple-testing
     correction for the IPA pathway calls.
@@ -167,10 +179,11 @@ published_analyses:
     authors_stance: reported
   - reported_label: Cholesterol Biosynthesis III (via Desmosterol)
     authors_stance: reported
-  summary: IPA toxicity lists in Table S1b give −log(P) of 7.62 for Cholesterol Biosynthesis and 5.63
-    for Mitochondrial Dysfunction. Canonical pathways in Table S1c give 10.7 for EIF2 Signaling, 7.99
-    for each of the three cholesterol biosynthesis pathways and 5.37 for Mitochondrial Dysfunction. Both
-    tables report −log(P) without specifying a pathway-level adjustment.
+  summary: The following values were transcribed from the S1b and S1c worksheets of the linked supplementary
+    Table S1 workbook. IPA toxicity lists in Table S1b give −log(P) of 7.62 for Cholesterol Biosynthesis
+    and 5.63 for Mitochondrial Dysfunction. Canonical pathways in Table S1c give 10.7 for EIF2 Signaling,
+    7.99 for each of the three cholesterol biosynthesis pathways and 5.37 for Mitochondrial Dysfunction.
+    Both tables report −log(P) without specifying a pathway-level adjustment.
   flaws:
   - type: background_not_reported
     note: The IPA methods identify the input probes and their q-value cutoff but do not specify the enrichment
