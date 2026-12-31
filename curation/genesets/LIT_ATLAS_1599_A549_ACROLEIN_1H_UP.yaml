@@ -1,0 +1,176 @@
+gene_set_id: LIT:ATLAS_1599_A549_ACROLEIN_1H_UP
+gene_set_name: ATLAS_1599_A549_ACROLEIN_1H_UP
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 47
+description: 'Transcripts with higher abundance in human A549 lung adenocarcinoma cells after one hour of acrolein
+  exposure relative to unexposed cells collected at hour zero. The HG-U133 Plus 2.0 comparison has three biological
+  replicates per arm (test g1, reference g4). Exposure and elapsed time both differ. The two- and four-hour assays
+  belong to separate comparisons. Colin Thompson deposited the study. EMBL-EBI Expression Atlas reanalyzed the microarray
+  data (E-MEXP-1599, g4_g1, limma 3.28.21, probe-level Benjamini–Hochberg adjusted P values, CC BY 4.0). Curator-defined
+  membership uses the released probe-level adjusted P < 0.05 and log2 fold change ≥ +1. Ensembl identifiers map to
+  unique approved HGNC symbols. For an unmapped identifier, the gene-name field must exactly match an approved symbol.
+  Ambiguous or opposite-sign symbols are excluded and each symbol counts once. The authors’ Supplementary Table 1
+  includes ATF3 and GADD45B in its induction list for all three exposure times. JUN and FOSL1 decrease in the paired
+  arm, so a uniform increase in AP-1 subunits cannot be inferred. The reported HMOX1 response across the study does
+  not qualify here (+0.2 log2, adjusted P = 0.099). Source table: https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MEXP-1599/E-MEXP-1599_A-AFFY-44-analytics.tsv#g4_g1
+  Investigator record: https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MEXP-1599/E-MEXP-1599.idf.txt.
+  Atlas methods: https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MEXP-1599/E-MEXP-1599-analysis-methods.tsv'
+series: SERIES:ATLAS_1599_A549_ACROLEIN_1H
+series_role: Higher at one hour, including immediate-early transcription factors and stress-response transcripts.
+contexts:
+- context_type: cell_line
+  term:
+    id: EFO:0001086
+    label: A549
+  role_note: The same human lung adenocarcinoma cell line supplied both groups.
+- context_type: chemical_perturbagen
+  term:
+    id: CHEBI:15368
+    label: acrolein
+  role_note: Atlas designates acrolein as the test compound and records no compound at baseline.
+associations:
+- term:
+    id: GO:0110096
+    label: cellular response to aldehyde
+  aspect: biological_process
+  category: core_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_gap
+  curator_note: None of the 47 members has a direct or inherited human GOA annotation to cellular response to aldehyde.
+    Acrolein is an aldehyde, and the deposited experiment directly measures transcript abundance after exposure. Examples
+    include GADD45B, ATF3. Released log2 fold changes include GADD45B (+1.4), ATF3 (+2.2). Both transcripts rise at
+    one hour and also appear in the authors’ induction list at all three exposure times. The design supports an early
+    response in the exposed cultures, with elapsed time as a second difference from baseline.
+  insight: confirmatory
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MEXP-1599/E-MEXP-1599_A-AFFY-44-analytics.tsv
+    reference_title: E-MEXP-1599 signed differential expression
+    supports: NEUTRAL
+    evidence_source: COMPUTATIONAL
+    explanation: The released g4_g1 columns give the signed expression values for this association, including GADD45B
+      (+1.4), ATF3 (+2.2). The exposure is documented in the design. These are measured expression changes without
+      a corresponding human GOA annotation to this aldehyde-response term.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MEXP-1599/E-MEXP-1599-configuration.xml
+    reference_title: E-MEXP-1599 Expression Atlas design XML
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    snippet: '''acrolein; 100 micromolar; 1 hour'' vs ''none; 0 hour'''
+    explanation: The design XML assigns g1 as test and g4 as reference. The sample annotations identify the 1a–1c
+      and 0a–0c series respectively.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MEXP-1599/E-MEXP-1599.idf.txt
+    reference_title: E-MEXP-1599 Expression Atlas investigator record
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    snippet: biological_replicate
+    explanation: The investigator record designates biological replication. The three arrays per arm sample one cell
+      line.
+  - reference: PMID:19548348
+    reference_title: Genome-wide transcriptional responses to acrolein.
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    snippet: short-term transcriptional responses of A549 human lung cells to acrolein
+    explanation: Thompson and Burcham studied a multi-time-point exposure series. The Atlas g4_g1 columns establish
+      membership at one hour.
+  - reference: url:https://doi.org/10.1021/tx8001934.s001
+    reference_title: Thompson and Burcham, Supplementary Table 1
+    supports: SUPPORT
+    evidence_source: COMPUTATIONAL
+    explanation: For the same A549 time course the authors list GADD45B (NM_015675, genes upregulated at 1, 2 and
+      4 hours) and ATF3 (NM_001674, genes upregulated at 1, 2 and 4 hours). These sections include hour one. The authors
+      use a separate expression analysis of the same samples.
+- term:
+    id: GO:0001228
+    label: DNA-binding transcription activator activity, RNA polymerase II-specific
+  aspect: molecular_function
+  category: core_process
+  confidence: high
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: 6 of 47 members carry a direct human GOA annotation to this term. Examples include ATF3, NR4A2, FOS,
+    FOSB, NR4A1. Released log2 fold changes include ATF3 (+2.2), NR4A2 (+2.1). These transcripts encode immediate-early
+    regulators, including two Fos family members and two nuclear receptors. They identify a transcriptional response.
+    The array does not measure promoter occupancy or target activation.
+  insight: confirmatory
+  evidence:
+  - reference: url:https://doi.org/10.1021/tx8001934.s001
+    reference_title: Thompson and Burcham, Supplementary Table 1
+    supports: NEUTRAL
+    evidence_source: COMPUTATIONAL
+    explanation: For the same A549 time course the authors list NR4A2 (NM_006186, genes upregulated at 1, 2 and 4
+      hours) and FOSB (NM_006732, genes upregulated at 1, 2 and 4 hours). These sections include hour one. The authors
+      use a separate expression analysis of the same samples.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MEXP-1599/E-MEXP-1599_A-AFFY-44-analytics.tsv
+    reference_title: E-MEXP-1599 signed differential expression
+    supports: NEUTRAL
+    evidence_source: COMPUTATIONAL
+    explanation: The released g4_g1 columns give the signed expression values for this association, including ATF3
+      (+2.2), NR4A2 (+2.1). GOA supplies the term annotations.
+- term:
+    id: GO:0034976
+    label: response to endoplasmic reticulum stress
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: 2 of 47 members carry a direct human GOA annotation to this term. The annotated members are PPP1R15A,
+    ATF3. Released log2 fold changes include PPP1R15A (+2.3), ATF3 (+2.2). These two stress-response transcripts are
+    both higher at one hour. They support a component shared with endoplasmic reticulum stress. The array does not
+    establish which stress sensor was activated.
+  insight: confirmatory
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MEXP-1599/E-MEXP-1599_A-AFFY-44-analytics.tsv
+    reference_title: E-MEXP-1599 signed differential expression
+    supports: NEUTRAL
+    evidence_source: COMPUTATIONAL
+    explanation: The released g4_g1 columns give the signed expression values for this association, including PPP1R15A
+      (+2.3), ATF3 (+2.2). GOA supplies the term annotations.
+- term:
+    id: GO:0042981
+    label: regulation of apoptotic process
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: 6 of 47 members carry this human GOA annotation (1 directly and 5 through more specific terms). Examples
+    include GADD45B, ATF3, NR4A2, TNFSF10. Released log2 fold changes include GADD45B (+1.4), ATF3 (+2.2). Damage-responsive
+    transcripts and a death-ligand transcript increase together. Their annotations include regulation in either direction.
+    RNA abundance alone cannot establish that apoptosis occurred at one hour.
+  insight: confirmatory
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MEXP-1599/E-MEXP-1599_A-AFFY-44-analytics.tsv
+    reference_title: E-MEXP-1599 signed differential expression
+    supports: NEUTRAL
+    evidence_source: COMPUTATIONAL
+    explanation: The released g4_g1 columns give the signed expression values for this association, including GADD45B
+      (+1.4), ATF3 (+2.2). GOA supplies the term annotations.
+- term:
+    id: GO:0000165
+    label: MAPK cascade
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: 2 of 47 members carry a direct human GOA annotation to this term. The annotated members are MAP3K8,
+    MAP2K6. Released log2 fold changes include MAP3K8 (+2.3), MAP2K6 (+1.0). Two kinase transcripts increase. Their
+    abundance supports representation of this signaling cascade in the response. It does not measure kinase phosphorylation.
+  insight: confirmatory
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MEXP-1599/E-MEXP-1599_A-AFFY-44-analytics.tsv
+    reference_title: E-MEXP-1599 signed differential expression
+    supports: NEUTRAL
+    evidence_source: COMPUTATIONAL
+    explanation: The released g4_g1 columns give the signed expression values for this association, including MAP3K8
+      (+2.3), MAP2K6 (+1.0). GOA supplies the term annotations.
