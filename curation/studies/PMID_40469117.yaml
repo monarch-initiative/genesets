@@ -1,0 +1,58 @@
+study_id: PMID:40469117
+title: DNA-damage-associated protein co-expression network in cardiomyocytes informs on tolerance to genetic variation
+  and disease.
+year: 2025
+publication_status:
+  status: current
+  checked_on: '2026-12-31'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2026-12-31'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: This paired comparison measures the 24-hour proteomic response to a single doxorubicin concentration in
+  cardiomyocytes derived from three female donors. As the authors note, a single exposure does not establish how
+  the response varies with dose or time, or how closely it represents adult myocardium.
+experiments:
+- id: ipsc_cm
+  description: Matched iPSC-derived cardiomyocyte cultures from three healthy female donors received doxorubicin
+    or vehicle.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: proteomics
+  replicate_unit: Donor
+  design: The differential-abundance model used one sample per condition from each donor, including one randomly
+    selected technical replicate per treatment group for donor 3. The limma model blocked on donor.
+  groups:
+  - id: dox
+    label: 0.5 µM doxorubicin, 24 hours
+    n_replicates: 3
+  - id: veh
+    label: Vehicle for 24 hours
+    n_replicates: 3
+gene_lists:
+- id: differential_abundance
+  made_by: authors
+  experiment: ipsc_cm
+  gene_sets:
+  - LIT:JOHNSON_IPSC_CM_DOXORUBICIN_PROTEOME_UP
+  - LIT:JOHNSON_IPSC_CM_DOXORUBICIN_PROTEOME_DN
+  test_groups:
+  - dox
+  reference_groups:
+  - veh
+  selection: Table S2, Is_DA_at_adj.p = 1, Benjamini–Hochberg adjusted P < 0.05. The sign of logFC assigns the direction.
+    Data S1 supplies the accession-to-gene crosswalk.
+  assessments:
+  - item: design_respected
+    finding: ok
+    note: The authors analyzed six samples in the paired contrasts. The extra measurements from donor 3 do not increase
+      the number of independent donors.
+  - item: error_rate_control
+    finding: ok
+    note: The deposited Table S2 distinguishes nominal hits from proteins passing adjusted P < 0.05. This pair uses
+      the adjusted column.

@@ -50,21 +50,32 @@ Ask whether the paper's own comparison has the problem.
 | PMID:32319113, bronchial cultures | study | Every culture came from one donor, so any list from it has the limit. |
 | PMID:15516835, `PGF_UP.V1_UP` | set | The paper paired each donor with its own control. MSigDB pooled the controls. |
 | PMID:20620947, 14 GSE17974 sets | set | ImmuneSigDB set 0-hour cells against later stimulated ones, so time and treatment can't be separated. |
-| PMID:21743478, 8 GSE29618 sets | set | Each donor had a day 0 sample. ImmuneSigDB compared two vaccine groups on day 7 without it. |
+| PMID:21743478, 8 GSE29618 sets | set | Each donor had a day 0 sample. ImmuneSigDB compared two vaccine groups on day 7 without it. The data show that this did little harm. |
 
 Both kinds go in the study record. The second goes on the `gene_lists` entry, with `made_by: msigdb` or
 `curator`, so the paper isn't blamed for it.
 
-## Order of work
+## Status
 
-1. Papers with a real problem on two or more sets and open full text. The first batch is 12 papers: 32066986,
-   31292543, 31249312, 42865039, 42149028, 42420667, 28487652, 30054533, 32642659, 42567675, 24143183 and 32319113.
-   Their records were added the same day.
-   31249312 has its problem noted on one set only, but its donor table shows that it affects many more.
-2. The three remaining papers whose fault is in the derived sets: 20620947, 21743478 and 24604202.
-3. The rest of the table. Several have only an abstract available, which is enough for the design
-   but not for the methods.
-4. The 18 papers with reporting gaps only, when someone is working on them anyway.
+**Every paper in this report now has a study record.** The counts above are from before most of
+them were written.
+
+| Group | Papers | Record |
+|---|---|---|
+| In the table | 37 | all |
+| Reporting gaps only, on two or more sets | 18, one of them also in the table | all |
+| PMID:31249312, noted on one set only | 1 | yes |
+
+With PMID:42192833, which has a single set, that makes 56 records.
+
+Two columns in the table say whether a paper has a record and whether its flaw held up when the
+paper was read. All the records are drafts. Papers curated after
+31 December may have new flaws: `just curate-study-flaws --min-sets 2` lists them.
+
+The papers with reporting gaps only are PMID 18276018, 20388878, 20497237, 21533155, 22914623, 23175708, 23893515,
+24018557, 24068959, 24143183, 25885555, 26595768, 28931834, 29017520, 30948750, 31515493, 34716922 and 36882421.
+Several turned out to have more than a gap. For example, 18276018 called genes on uncorrected p-values,
+24143183 and 29017520 compare single clones, and 34716922 has two replicates left in one group.
 
 ## What writing the first 12 records changed
 
@@ -75,3 +86,18 @@ Both kinds go in the study record. The second goes on the `gene_lists` entry, wi
   clusters miss a corrected p-value of 0.05.
 - **Some flaws make no difference.** The pathways named in PMID:24143183 survive correction, and so do the leading
   cell-cycle terms in PMID:28487652.
+
+## What the other 41 changed
+
+- **Four suspected flaws did not hold up**, because the note on the set was wrong or the design was sound:
+  PMID:16849555, 21852960, 21645573 and 18519682. The table says why. In 18519682 reading turned up two other problems.
+- **One was worse than noted.** PMID:32416070 reports two COVID-19 patients. GEO says that both lung samples come
+  from one man and are technical replicates.
+- **Two faults in ImmuneSigDB sets were tested on the deposited data, with opposite results.** The eight GSE17974
+  sets named for IL-4 are lists of T-cell activation: IL-4 adds a median of -0.04 to 0.09 log2 to changes of about 1.
+  The eight GSE29618 vaccine sets are mostly sound: the two groups differ by at most 0.11 log2 before vaccination.
+- **Coded flaws moved.** Where a new record assesses a run, `correction_status` and `flaws` are now only there, and no
+  longer on the sets. PMID:20497237 keeps them on its sets, because only its abstract could be read.
+
+The lesson for curators is that a flaw noted from an abstract or a data deposit is a lead, not a finding.
+Read the methods before recording it.

@@ -1,0 +1,116 @@
+study_id: PMID:28931834
+title: Mild hypothermia provides Treg stability.
+year: 2017
+publication_status:
+  status: corrected
+  checked_on: "2026-12-31"
+  notice: PMID:29247202
+provenance:
+  assessor: ai_agent
+  assessed_on: "2026-12-31"
+  checklist_version: "0.1"
+  sources_read: [full_text]
+  review_status: draft
+summary: >-
+  Regulatory T cells grown for two weeks at 33 or 37 degrees. The same three donors supply both, but the Cuffdiff
+  test treats the samples as unrelated. Functions come from Ingenuity at p < 0.05 with a z-score cutoff, with no correction
+  mentioned. The ten functions shown have p-values of about 1e-6 or far below, so correction would hardly touch them.
+  For the other 145 on the list it might.
+experiments:
+  - id: temperature
+    description: Regulatory T cells from blood, expanded 14 days at 33 or 37 degrees.
+    taxon:
+      id: NCBITaxon:9606
+      label: Homo sapiens
+    contexts:
+      - term:
+          id: CL:0000815
+          label: regulatory T cell
+        context_type: cell_type
+    assay: bulk_rna_seq
+    data_accessions: ['https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MTAB-5322']
+    replicate_unit: donor
+    design: Paired. Each donor supplies both temperatures.
+    groups:
+      - id: cool
+        label: 33 degrees
+        n_samples: 3
+        n_replicates: 3
+      - id: warm
+        label: 37 degrees
+        n_samples: 3
+        n_replicates: 3
+    assessments:
+      - item: comparison_group
+        finding: ok
+      - item: independent_replication
+        finding: ok
+gene_lists:
+  - id: authors_genes
+    made_by: authors
+    experiment: temperature
+    test_groups: [cool]
+    reference_groups: [warm]
+    selection: Cuffdiff, p and corrected q both below 0.05. 43 genes higher and 195 lower.
+    n_genes: 238
+    assessments:
+      - item: error_rate_control
+        finding: ok
+        quotes:
+          - reference: PMID:28931834
+            snippet: uncorrected p-value and FDR-adjusted q-value were both < 0.05
+      - item: design_respected
+        finding: problem
+        effect: unknown
+        note: >-
+          Cuffdiff was run with the donors as plain replicates of each temperature. It has no option for pairs.
+        quotes:
+          - reference: PMID:28931834
+            snippet: >-
+              to look for significant changes in transcript expression in Tregs37 and Tregs33 with three replicates
+              for each condition
+  - id: atlas_up
+    gene_sets:
+      - "LIT:ATLAS_5322_TREG_33C_VS_37C_UP"
+    made_by: curator
+    experiment: temperature
+    test_groups: [cool]
+    reference_groups: [warm]
+    direction: UP
+    selection: >-
+      Expression Atlas DESeq2 analysis, adjusted p < 0.05 and an absolute log2 fold change of at least 1.
+    n_genes: 23
+    assessments:
+      - item: error_rate_control
+        finding: ok
+  - id: atlas_dn
+    gene_sets:
+      - "LIT:ATLAS_5322_TREG_33C_VS_37C_DN"
+    made_by: curator
+    experiment: temperature
+    test_groups: [cool]
+    reference_groups: [warm]
+    direction: DN
+    selection: As for atlas_up.
+    n_genes: 61
+    assessments:
+      - item: error_rate_control
+        finding: ok
+enrichment_analyses:
+  - id: ipa_functions
+    gene_lists: [authors_genes]
+    tool: Ingenuity Pathway Analysis, Fall 2016
+    method: Fisher's exact test with an activation z-score
+    cutoff: p < 0.05 and z-score of -2 or less
+    assessments:
+      - item: direction_separated
+        finding: ok
+        note: Both directions enter together, but the z-score uses the sign of each gene.
+      - item: background
+        finding: not_reported
+      - item: multiple_testing
+        finding: not_reported
+        note: The text gives p-score < 0.05 with no word on correction.
+        quotes:
+          - reference: PMID:28931834
+            snippet: Disease and function mode resulted in the list of 155 phenomena

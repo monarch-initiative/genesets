@@ -1,0 +1,62 @@
+study_id: PMID:18799618
+title: >-
+  Snail and Slug promote epithelial-mesenchymal transition through beta-catenin-T-cell factor-4-dependent expression
+  of transforming growth factor-beta3.
+year: 2008
+publication_status:
+  status: current
+  checked_on: "2026-12-31"
+provenance:
+  assessor: ai_agent
+  assessed_on: "2026-12-31"
+  checklist_version: "0.1"
+  sources_read: [full_text, deposited_data]
+  review_status: draft
+summary: >-
+  How Snail and Slug drive epithelial-mesenchymal transition through LEF-1. MSigDB's two LEF1 sets come from a small
+  array deposit, GSE3229, with one array of colon cancer cells given a LEF-1 virus and one of cells given nothing.
+  From two arrays no measure of error is possible, and the untreated cells had no control virus. The sets are weak
+  evidence for what LEF-1 does. The paper shows its own conclusions by other means.
+experiments:
+  - id: lef1_arrays
+    description: DLD1 colon cancer cells with an adenovirus carrying LEF-1, or untreated.
+    taxon:
+      id: NCBITaxon:9606
+      label: Homo sapiens
+    assay: expression_microarray
+    data_accessions: ['GEO:GSE3229']
+    replicate_unit: culture
+    groups:
+      - id: lef1
+        label: LEF-1 adenovirus
+        n_samples: 1
+        n_replicates: 1
+      - id: untreated
+        label: Untreated
+        n_samples: 1
+        n_replicates: 1
+    assessments:
+      - item: comparison_group
+        finding: problem
+        effect: unknown
+        note: >-
+          GEO describes untreated cells, not cells given an empty virus, so infection itself is part of the contrast.
+      - item: independent_replication
+        finding: problem
+        effect: weakens
+        note: One array per condition.
+gene_lists:
+  - id: lef1_sets
+    gene_sets:
+      - "MSIGDB:LEF1_UP.V1_DN"
+      - "MSIGDB:LEF1_UP.V1_UP"
+    made_by: msigdb
+    experiment: lef1_arrays
+    test_groups: [lef1]
+    reference_groups: [untreated]
+    selection: MSigDB C6 contrast of LEF-1 against untreated cells, about 200 genes per direction.
+    assessments:
+      - item: error_rate_control
+        finding: problem
+        effect: unknown
+        note: A fixed number of genes from a ranking of two arrays.
