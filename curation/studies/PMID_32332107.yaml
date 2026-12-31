@@ -22,15 +22,27 @@ experiments:
     id: NCBITaxon:9606
     label: Homo sapiens
   assay: proteomics
-  replicate_unit: Culture split from a pool of cells from three donors
-  design: The pool was split in three before expansion and exposure. Culturing times were synchronized.
+  replicate_unit: Independently assembled donor pool
+  design: Cells from three healthy donors were pooled before the SILAC cultures were split in three and expanded.
+    Each condition has three culture measurements from the same biological source pool.
   groups:
   - id: test
     label: 48 hours of flow
-    n_replicates: 3
+    n_replicates: 1
+    n_samples: 3
   - id: control
     label: Time-matched static culture
-    n_replicates: 3
+    n_replicates: 1
+    n_samples: 3
+  assessments:
+  - item: independent_replication
+    finding: problem
+    effect: weakens
+    note: The three cultures were split from one pool before exposure. The whole-cell SILAC contrast estimates the
+      response of that pool; between-donor or between-pool variation cannot be estimated.
+    quotes:
+    - reference: PMID:32332107
+      snippet: a pool of BOECs from 3 healthy donors was split in 3
 gene_lists:
 - id: signed_abundance
   made_by: authors
@@ -42,10 +54,19 @@ gene_lists:
   - test
   reference_groups:
   - control
-  selection: Table S1, ProteinData, 48h Significant flag. Direction is the sign of the mean of the available 48h
-    A–C log2 SILAC ratios.
+  selection: Table S1, ProteinData, 48h Significant flag. The authors required at least three valid ratios in at
+    least one condition, modeled log2 SILAC ratios and used a Benjamini–Hochberg-adjusted P <0.05 and a greater-than-twofold
+    abundance difference. The table provides the flag and replicate ratios. All 102 flagged rows had three numeric
+    48h A–C ratios with concordant signs and an absolute mean >1. The sign of that mean determines the arm.
   assessments:
   - item: design_respected
     finding: ok
-    note: The three labeled replicates are cultures from a common pool. The contrast is interpretable within this
-      pool.
+    note: Within-pool split cultures support the timed flow versus static comparison. This design does not support
+      an inference about variation among donors.
+  - item: error_rate_control
+    finding: ok
+    note: The SILAC methods specify a linear model and Benjamini–Hochberg adjustment in addition to the fold-change
+      threshold. Membership uses the deposited significance flag.
+    quotes:
+    - reference: PMID:32332107
+      snippet: A Benjamini-Hochberg multiple testing correction was applied to the p values.
