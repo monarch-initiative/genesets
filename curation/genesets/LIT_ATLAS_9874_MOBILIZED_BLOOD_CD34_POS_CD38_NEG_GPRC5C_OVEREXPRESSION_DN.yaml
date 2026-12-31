@@ -65,13 +65,19 @@ associations:
     explanation: For contrast g2_g1, the numerator is g1 (test, 4 assay identifiers) and the denominator is
       g2 (reference, 4). The Atlas comparison is 'GPRC5C overexpression' vs 'wild type genotype'. The study
       design and sample metadata document the comparison (https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-9874/E-MTAB-9874.idf.txt).
+  - reference: url:https://www.nature.com/articles/s41556-022-00931-x/figures/4
+    reference_title: 'Fig. 4: GPRC5C OE enhances stemness. | Nature Cell Biology | Nature Cell Biology'
+    evidence_source: IN_VITRO
+    supports: NEUTRAL
+    snippet: FACS validation of GPRC5C OE at protein level
+    explanation: Figure 4b shows more receptor-positive cells in the overexpression group. This validates
+      the perturbation in a separate protein assay. The Atlas gene-level measurement is below threshold.
   - reference: PMID:35725769
     reference_title: Hyaluronic acid-GPRC5C signalling promotes dormancy in haematopoietic stem cells.
-    snippet: FACS validation of GPRC5C OE at protein level
-    supports: NEUTRAL
     evidence_source: IN_VITRO
-    explanation: Figure 4b verifies receptor protein overexpression in the progenitor model. The signed RNA
-      table gives the membership of this arm.
+    supports: NEUTRAL
+    snippet: We identify the orphan receptor GPRC5C, which enriches for dormant human HSCs.
+    explanation: The abstract provides the study context. The Atlas deposit defines the two RNA groups.
 - term:
     id: GO:0005201
     label: extracellular matrix structural constituent
@@ -127,40 +133,50 @@ associations:
     supports: NEUTRAL
     explanation: Carrier membership for GO:0005840 uses human GOA propagated through the 2026-07-26 GO hierarchy.
       None of the 285 lower genes maps to this term in the pinned annotations, including after ancestor propagation.
-  - reference: PMID:35725769
-    reference_title: Hyaluronic acid-GPRC5C signalling promotes dormancy in haematopoietic stem cells.
-    snippet: ‘ribosome’ and ‘translational initiation’ were downregulated in GPRC5C-OE cells
-    supports: NEUTRAL
+  - reference: url:https://www.nature.com/articles/s41556-022-00931-x/figures/4
+    reference_title: 'Fig. 4: GPRC5C OE enhances stemness. | Nature Cell Biology | Nature Cell Biology'
     evidence_source: COMPUTATIONAL
-    explanation: The authors report this direction in their pathway analysis. Its ranked input differs from
-      the thresholded lower Atlas list.
+    supports: NEUTRAL
+    snippet: GSEA of KEGG pathways in GPRC5C OE compared with control.
+    explanation: Figure 4j shows negative enrichment for the KEGG Ribosome pathway. GO:0005840 is the curator’s
+      component-level mapping. The ranked pathway analysis supplies context for the gap in the thresholded
+      list.
+  - reference: url:https://www.nature.com/articles/s41556-022-00931-x/figures/12
+    reference_title: Extended Data Fig. 6 | Nature Cell Biology | Nature Cell Biology
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    snippet: GSEA of GO terms in GPRC5C-OE compared to control.
+    explanation: Extended Data Figure 6g shows negative enrichment for translational initiation in the GO
+      biological-process analysis.
 published_analyses:
 - reference: PMID:35725769
   reference_title: Hyaluronic acid-GPRC5C signalling promotes dormancy in haematopoietic stem cells.
   analysis_role: original
   method: Ranked gene set enrichment analysis of the overexpression versus control profiles.
-  tool: fgsea
-  annotation_source: MSigDB v7.2 KEGG and GO biological process collections
+  tool: GSEA
+  annotation_source: KEGG pathways (Figure 4j) and GO biological processes (Extended Data Figure 6g).
   correction_status: corrected
-  correction: False discovery rate
-  significance_threshold: 0.1
+  correction: Benjamini–Hochberg-adjusted P values (Figure 4 legend).
   flaws:
   - type: none_identified
-    note: The defining study compared the two expression conditions on ranked profiles and specified the gene-set
-      collections and multiple-testing threshold.
+    note: The authors display the direction of normalized enrichment against the control and report multiple-testing
+      correction.
   membership_note: The authors analyzed the wider expression profiles. The Atlas membership here also requires
     adjusted P < 0.05 and an absolute log2 fold change of at least 1.
-  snippet: ‘ribosome’ and ‘translational initiation’ were downregulated in GPRC5C-OE cells
   summary: The authors report lower ribosome and translation-initiation signatures in the overexpression group.
     The signed Atlas list contains no annotated member of either term.
   reported_terms:
-  - reported_label: ribosome
+  - reported_label: Ribosome
     term:
       id: GO:0005840
       label: ribosome
     authors_stance: highlighted
-  - reported_label: translational initiation
+    note: Figure 4j reports a KEGG pathway. GO:0005840 is the curator’s cross-resource mapping to the cellular
+      component.
+  - reported_label: TRANSLATIONAL_INITIATION
     term:
       id: GO:0006413
       label: translational initiation
     authors_stance: highlighted
+    note: Extended Data Figure 6g reports this GO biological process.
+  data_url: https://www.nature.com/articles/s41556-022-00931-x/figures/4

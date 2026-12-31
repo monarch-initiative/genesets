@@ -37,10 +37,10 @@ associations:
   seed_source: curator_added
   recovery_status: annotation_gap
   insight: confirmatory
-  curator_note: The higher arm includes PROCR, which the authors identify as a stemness-associated marker
-    in these cells. Figure 4 links the overexpression condition to a larger resting fraction and a slower
-    first division. Those independent assays support quiescence in the population. PROCR alone cannot establish
-    that state or a causal role. No higher member has a propagated human GOA annotation to cell quiescence.
+  curator_note: The higher arm includes PROCR, which is higher in both Atlas and the authors’ expression plot.
+    Figure 4 links the overexpression condition to a larger resting fraction and a slower first division.
+    Those independent assays support quiescence in the population. PROCR alone cannot establish that state
+    or a causal role. No higher member has a propagated human GOA annotation to cell quiescence.
   evidence:
   - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-9874/E-MTAB-9874-analytics.tsv
     reference_title: E-MTAB-9874 signed differential expression
@@ -61,27 +61,34 @@ associations:
     explanation: For contrast g2_g1, the numerator is g1 (test, 4 assay identifiers) and the denominator is
       g2 (reference, 4). The Atlas comparison is 'GPRC5C overexpression' vs 'wild type genotype'. The study
       design and sample metadata document the comparison (https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-9874/E-MTAB-9874.idf.txt).
-  - reference: PMID:35725769
-    reference_title: Hyaluronic acid-GPRC5C signalling promotes dormancy in haematopoietic stem cells.
+  - reference: url:https://www.nature.com/articles/s41556-022-00931-x/figures/4
+    reference_title: 'Fig. 4: GPRC5C OE enhances stemness. | Nature Cell Biology | Nature Cell Biology'
+    evidence_source: IN_VITRO
+    supports: NEUTRAL
     snippet: FACS validation of GPRC5C OE at protein level
-    supports: NEUTRAL
-    evidence_source: IN_VITRO
-    explanation: Figure 4b verifies receptor protein overexpression in the progenitor model. The signed RNA
-      table gives the membership of this arm.
+    explanation: Figure 4b shows more receptor-positive cells in the overexpression group. This validates
+      the perturbation in a separate protein assay. The Atlas gene-level measurement is below threshold.
   - reference: PMID:35725769
     reference_title: Hyaluronic acid-GPRC5C signalling promotes dormancy in haematopoietic stem cells.
-    snippet: increase of G0 cells, a slower first division rate
+    evidence_source: IN_VITRO
+    supports: NEUTRAL
+    snippet: We identify the orphan receptor GPRC5C, which enriches for dormant human HSCs.
+    explanation: The abstract provides the study context. The Atlas deposit defines the two RNA groups.
+  - reference: url:https://www.nature.com/articles/s41556-022-00931-x/figures/4
+    reference_title: 'Fig. 4: GPRC5C OE enhances stemness. | Nature Cell Biology | Nature Cell Biology'
+    evidence_source: IN_VITRO
     supports: SUPPORT
-    evidence_source: IN_VITRO
-    explanation: Figure 4c–e reports cell-cycle and division measurements in overexpression versus control
-      cells. These independent assays support the quiescence interpretation.
-  - reference: PMID:35725769
-    reference_title: Hyaluronic acid-GPRC5C signalling promotes dormancy in haematopoietic stem cells.
-    snippet: upregulation of stemness-associated genes (PROCR) in GPRC5C-OE cells
-    supports: NEUTRAL
+    snippet: FACS-based cell cycle analysis of GPRC5C OE and control.
+    explanation: Figure 4c shows a larger G0 fraction with overexpression. Panel d shows a larger fraction
+      still undivided at 48 hours. Together these observations support quiescence in the population.
+  - reference: url:https://www.nature.com/articles/s41556-022-00931-x/figures/4
+    reference_title: 'Fig. 4: GPRC5C OE enhances stemness. | Nature Cell Biology | Nature Cell Biology'
     evidence_source: COMPUTATIONAL
-    explanation: The paper identifies higher PROCR RNA in the overexpression cells. Its direction agrees with
-      Atlas. This marker provides context for the quiescence phenotype.
+    supports: NEUTRAL
+    snippet: Volcano plot depicting DEGs between GPRC5C OE and control.
+    explanation: Panel h labels PROCR in the higher-expression group, consistent with the Atlas estimate.
+      Unlike Atlas, the authors’ analysis also shows a large increase in GPRC5C RNA. The membership uses the
+      released Atlas result.
 - term:
     id: GO:0008009
     label: chemokine activity
@@ -112,6 +119,14 @@ associations:
     supports: SUPPORT
     explanation: Carrier membership for GO:0008009 uses human GOA propagated through the 2026-07-26 GO hierarchy.
       The annotation supports the listed carrier assignments.
+  - reference: url:https://www.nature.com/articles/s41556-022-00931-x/figures/12
+    reference_title: Extended Data Fig. 6 | Nature Cell Biology | Nature Cell Biology
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    snippet: GSEA of GO terms in GPRC5C-OE compared to control.
+    explanation: Extended Data Figure 6g shows positive enrichment for response to chemokine and regulation
+      of inflammatory response. This provides context for the higher ligand transcripts. Their molecular function
+      assignments come from GOA.
 - term:
     id: GO:0019827
     label: stem cell population maintenance
