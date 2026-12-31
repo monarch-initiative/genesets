@@ -1,0 +1,49 @@
+study_id: PMID:37682817
+title: TGF-β1 activates neutrophil signaling and gene expression but not migration.
+year: 2023
+publication_status:
+  status: current
+  checked_on: '2026-12-31'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2026-12-31'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: S1 Table selects genes from three Reactome pathways after differential expression testing. Using
+  this subset to test enrichment for the selecting pathways would be circular.
+experiments:
+- id: expression
+  description: 2 ng/mL TGF-β1 for 30 min versus IMDM in human differentiated HL-60 neutrophil-like cells.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: bulk_rna_seq
+  replicate_unit: cell culture
+  groups:
+  - id: treated
+    label: 2 ng/mL TGF-β1 for 30 min
+  - id: control
+    label: IMDM
+gene_lists:
+- id: supplement
+  gene_sets:
+  - LIT:HEIN_DHL60_TGFB1_30MIN_REACTOME_SUBSET_UP
+  - LIT:HEIN_DHL60_TGFB1_30MIN_REACTOME_SUBSET_DN
+  made_by: authors
+  experiment: expression
+  test_groups:
+  - treated
+  reference_groups:
+  - control
+  selection: Read all rows in the three Reactome groups, collapse repeated JUNB and S1PR1 within direction
+    and map PAI1 to SERPINE1. The article reports 117 DEGs in the time-matched comparison. These lists
+    capture the selected pathway rows.
+  assessments:
+  - item: selection_independence
+    finding: problem
+    effect: weakens
+    note: S1 Table selects genes from three Reactome pathways after differential expression testing. Using
+      this subset to test enrichment for the selecting pathways would be circular.
