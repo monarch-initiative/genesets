@@ -109,8 +109,9 @@ records, and the quotes against the committed reference cache.
 `published_analyses` stays in the gene set files: it holds what a run returned
 for that set, term by term. What is true of the whole run belongs here, so leave
 `correction_status` and `flaws` out of the set's entry when the record assesses
-the run. Sets coded before their record was written keep both fields. If the
-two disagree, correct the set.
+the run. When the sets already carry them, move both fields into the new record,
+after checking each against the paper. A flaw that shows only in one set's terms
+stays on that set.
 
 Every flaw `type` has an item here, which also records that an item was
 checked and found sound:

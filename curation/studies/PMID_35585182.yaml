@@ -1,0 +1,135 @@
+study_id: PMID:35585182
+title: >-
+  Short and long-term effect of dexamethasone on the transcriptome profile of primary human trabecular meshwork cells
+  in vitro.
+year: 2022
+publication_status:
+  status: corrected
+  checked_on: "2026-12-31"
+  notice: PMID:35902722
+provenance:
+  assessor: ai_agent
+  assessed_on: "2026-12-31"
+  checklist_version: "0.1"
+  sources_read: [full_text, supplement]
+  review_status: draft
+summary: >-
+  RNA-Seq of trabecular meshwork cells from human donor eyes, treated with dexamethasone for 16 hours or 7 days. The
+  design is sound: each donor has its own vehicle control. The paper gives two accounts of its cutoff, a corrected
+  p-value in the methods and a plain one in the results. The supplement settles it. The table's p-values are too large
+  to pass correction, at least at 16 hours. The best-known glucocorticoid genes are far beyond doubt either way.
+experiments:
+  - id: dexamethasone
+    description: Primary trabecular meshwork cells given 100 nM dexamethasone or vehicle.
+    taxon:
+      id: NCBITaxon:9606
+      label: Homo sapiens
+    contexts:
+      - term:
+          id: CHEBI:41879
+          label: dexamethasone
+        context_type: chemical_perturbagen
+    assay: bulk_rna_seq
+    replicate_unit: donor eye culture
+    design: Paired. Each donor supplies treated and vehicle cultures.
+    groups:
+      - id: dex_16h
+        label: Dexamethasone, 16 hours
+        n_samples: 6
+        n_replicates: 6
+      - id: vehicle_16h
+        label: Vehicle, 16 hours
+        n_samples: 6
+        n_replicates: 6
+      - id: dex_7d
+        label: Dexamethasone, 7 days
+        n_samples: 8
+        n_replicates: 8
+        note: Different donors from the 16-hour group.
+      - id: vehicle_7d
+        label: Vehicle, 7 days
+        n_samples: 8
+        n_replicates: 8
+    assessments:
+      - item: comparison_group
+        finding: ok
+        quotes:
+          - reference: PMID:35585182
+            snippet: >-
+              including appropriate vehicle controls for each DEX-treated HTM cells from the same donor
+      - item: independent_replication
+        finding: ok
+      - item: group_balance
+        finding: ok
+        note: >-
+          Balanced within each time. The two times used different donors, so a gene found at one time only may reflect
+          the donors.
+gene_lists:
+  - id: hours_16
+    gene_sets:
+      - "LIT:KATHIRVEL_TRABECULAR_MESHWORK_DEXAMETHASONE_16H_TOP50_DN"
+      - "LIT:KATHIRVEL_TRABECULAR_MESHWORK_DEXAMETHASONE_16H_TOP50_UP"
+    made_by: authors
+    experiment: dexamethasone
+    test_groups: [dex_16h]
+    reference_groups: [vehicle_16h]
+    selection: >-
+      Absolute fold change of 2 and p < 0.05. The sets are the top 50 in each direction by fold change.
+    recheck:
+      outcome: weakened
+      method: Read the p-values printed in Supplementary Table S3a, by hand.
+      result: >-
+        They run up to 0.048, and 37 of 99 are above 0.01. For p = 0.048 to pass Benjamini-Hochberg at 0.05, about
+        15,700 of the 16,335 genes tested would need a p-value that small. The paper reports 199. The strongest rows,
+        such as OLAH (3e-10) and ZBTB16 (4e-06), pass any correction.
+      checked_on: "2026-12-31"
+    assessments:
+      - item: error_rate_control
+        finding: problem
+        effect: weakens
+        note: >-
+          The results give a plain p-value where the methods give a corrected one. The deposited values fit the results.
+        quotes:
+          - reference: PMID:35585182
+            snippet: with absolute fold change 2 and probability value lesser than 0.05
+          - reference: PMID:35585182
+            snippet: >-
+              Genes with absolute fold change (log2) value 2, and BH P value ≤ 0.05 were considered as DEGs
+  - id: days_7
+    gene_sets:
+      - "LIT:KATHIRVEL_TRABECULAR_MESHWORK_DEXAMETHASONE_7D_TOP50_DN"
+      - "LIT:KATHIRVEL_TRABECULAR_MESHWORK_DEXAMETHASONE_7D_TOP50_UP"
+    made_by: authors
+    experiment: dexamethasone
+    test_groups: [dex_7d]
+    reference_groups: [vehicle_7d]
+    selection: As for hours_16.
+    recheck:
+      outcome: not_testable
+      method: Read the p-values printed in Supplementary Table S3b, by hand.
+      result: >-
+        They run up to 0.012, and 99 of 100 are at or below 0.01. Whether those near 0.01 pass correction depends
+        on the full list, which is not in the supplement.
+      checked_on: "2026-12-31"
+    assessments:
+      - item: error_rate_control
+        finding: problem
+        effect: unknown
+        note: The same cutoff. The printed top 50 are stronger here.
+enrichment_analyses:
+  - id: david
+    gene_lists: [hours_16, days_7]
+    tool: DAVID 6.8
+    method: Pathway enrichment
+    cutoff: Raw p < 0.05 and more than three genes
+    assessments:
+      - item: multiple_testing
+        finding: problem
+        effect: weakens
+        note: Raw p-values. In Table 1 the drug metabolism pathway has p = 0.051.
+        quotes:
+          - reference: PMID:35585182
+            snippet: >-
+              Pathways with significant P value (less than 0.05) and gene count greater than three were considered
+      - item: background
+        finding: not_reported

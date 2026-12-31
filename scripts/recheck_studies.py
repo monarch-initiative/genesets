@@ -18,6 +18,7 @@ import sys
 import urllib.request
 import zipfile
 from collections import defaultdict
+from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from math import comb, exp, lgamma, log2
 from pathlib import Path
@@ -47,8 +48,25 @@ SOURCES = {
     "lake_clusters": f"{PMC}/PMC6597610.1/41467_2019_10861_MOESM8_ESM.xlsx",
     "sokhi_ipa": f"{PMC}/PMC3797080.1/pone.0076284.s011.xlsx",
     "baselet_go": f"{PMC}/PMC5404649.1/DataSheet2.XLSX",
+    "u133": "https://data.broadinstitute.org/gsea-msigdb/msigdb/annotations/human/Human_AFFY_HG_U133_MSigDB.v2026.2.Hs.chip",
+    "gse29618": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE29nnn/GSE29618/matrix/GSE29618_series_matrix.txt.gz",
+    "gse17974": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE17nnn/GSE17974/suppl/GSE17974_probesetlevel_normalized_data.txt.gz",
     "go": f"{GO_RELEASE}/ontology/go-basic.obo",
     "dicty_gaf": f"{GO_RELEASE}/annotations/gaf/DICDI-mod.gaf.gz",
+}
+
+
+ARMS = {"UP": 1, "DN": -1}
+FLU_SETS = {
+    cell: {arm: f"GSE29618_LAIV_VS_TIV_FLU_VACCINE_DAY7_{name}_{arm}" for arm in ARMS}
+    for cell, name in (("Bcells", "BCELL"), ("mDC", "MDC"), ("Monocytes", "MONOCYTE"), ("pDC", "PDC"))
+}
+IL4_SETS = {
+    hours: {arm: f"GSE17974_CTRL_VS_ACT_IL4_AND_ANTI_IL12_{hours}H_CD4_TCELL_{arm}" for arm in ARMS}
+    for hours in (6, 12, 24, 72)
+}
+SOURCES |= {
+    name: MSIGDB_SET.format(name) for sets in (FLU_SETS, IL4_SETS) for arms in sets.values() for name in arms.values()
 }
 
 
@@ -96,6 +114,22 @@ def fisher_p(k: int, term: int, query: int, universe: int) -> float:
         exp(log_comb(term, i) + log_comb(universe - term, query - i) - total)
         for i in range(k, min(term, query) + 1)
     )
+
+
+def set_genes(name: str) -> set[str]:
+    """The human symbols of an MSigDB set."""
+    (content,) = fetch(name)
+    (entry,) = json.loads(content).values()
+    return set(entry["geneSymbols"])
+
+
+def best_probes(members: set[str], symbol: dict[str, str], change: Callable[[str], float]) -> list[str]:
+    """For each member gene, the probe with the largest change."""
+    best: dict[str, str] = {}
+    for probe, gene in symbol.items():
+        if gene in members and (gene not in best or change(probe) > change(best[gene])):
+            best[gene] = probe
+    return list(best.values())
 
 
 def pgf_donor_sex() -> None:
@@ -266,6 +300,70 @@ def kin_go_correction() -> None:
                   f"p {p:.2g}, Bonferroni over {n_terms} terms {min(1, p * n_terms):.2g}")
 
 
+def nakaya_baseline() -> None:
+    """GSE29618: is the day 7 difference between the vaccine groups already there on day 0?"""
+    matrix, chip = fetch("gse29618", "u133")
+    traits: list[list[str]] = []
+    values: dict[str, list[float]] = {}
+    in_table = False
+    for row in csv.reader(io.StringIO(gzip.decompress(matrix).decode()), delimiter="\t"):
+        if not row:
+            continue
+        if row[0] == "!Sample_characteristics_ch1":
+            traits.append(row[1:])
+        elif row[0] == "ID_REF":
+            in_table = True
+        elif row[0].startswith("!series_matrix_table_end"):
+            break
+        elif in_table:
+            values[row[0]] = [float(value) for value in row[1:]]
+    samples = [dict(trait.split(": ", 1) for trait in sample if ": " in trait) for sample in zip(*traits)]
+    symbol = {row[0]: row[1] for row in csv.reader(io.StringIO(chip.decode()), delimiter="\t") if row[0] in values}
+    for cell, sets in FLU_SETS.items():
+
+        def difference(probe: str, day: str) -> float:
+            groups: dict[bool, list[float]] = {True: [], False: []}
+            for sample, value in zip(samples, values[probe]):
+                if sample["cell type"] == cell and sample["time point"] == day:
+                    groups["FluMist" in sample["vaccine"]].append(value)
+            return mean(groups[True]) - mean(groups[False])
+
+        for arm, sign in ARMS.items():
+            probes = best_probes(set_genes(sets[arm]), symbol, lambda p: sign * difference(p, "Day7"))
+            day7, day0 = ([sign * difference(p, day) for p in probes] for day in ("Day7", "Day0"))
+            half = sum(before >= after / 2 for after, before in zip(day7, day0))
+            print(f"  {cell} {arm}: {len(probes)} genes, median LAIV minus TIV {median(day7):.2f} log2 on day 7 and "
+                  f"{median(day0):.2f} on day 0; {half} show at least half of it on day 0")
+
+
+def elo_activation() -> None:
+    """GSE17974: how much of the IL-4 sets' change does activation alone produce?"""
+    table, chip = fetch("gse17974", "u133")
+    symbols = {row[0]: row[1] for row in csv.reader(io.StringIO(chip.decode()), delimiter="\t")}
+    _titles, header, *rows = (line.split("\t") for line in gzip.decompress(table).decode().splitlines())
+    values = {row[0]: [float(value) for value in row[1:]] for row in rows if row[0] in symbols}
+    symbol = {probe: symbols[probe] for probe in values}
+    # GEO: these two samples were left out of the analysis for poor quality.
+    discarded = {"Th0.4h.1", "Th2.6h.1"}
+    for hours, sets in IL4_SETS.items():
+        columns = {
+            treatment: [i for i, name in enumerate(header[1:]) if name.startswith(f"{treatment}.{hours}h.") and name not in discarded]
+            for treatment in ("Th0", "Th2")
+        }
+
+        def change(probe: str, treatment: str) -> float:
+            return mean(values[probe][i] for i in columns[treatment])
+
+        for arm, sign in ARMS.items():
+            # The sets put resting cells first, so UP means lower after treatment.
+            probes = best_probes(set_genes(sets[arm]), symbol, lambda p: -sign * change(p, "Th2"))
+            il4, alone = ([-sign * change(p, treatment) for p in probes] for treatment in ("Th2", "Th0"))
+            half = sum(a >= b / 2 for a, b in zip(alone, il4))
+            print(f"  {hours} h {arm}: {len(probes)} genes, median change {median(il4):.2f} log2 with IL-4 and {median(alone):.2f} "
+                  f"without; median IL-4 effect {median(b - a for a, b in zip(alone, il4)):.2f}; "
+                  f"{half} reach at least half through activation alone")
+
+
 def sheet_rows(content: bytes, sheet: str) -> list[tuple]:
     book = openpyxl.load_workbook(io.BytesIO(content), read_only=True, data_only=True)
     return list(book[sheet].iter_rows(values_only=True))
@@ -355,6 +453,8 @@ def baselet_p_values() -> None:
 
 STUDIES = {
     "PMID:15516835": pgf_donor_sex,
+    "PMID:20620947": elo_activation,
+    "PMID:21743478": nakaya_baseline,
     "PMID:24143183": sokhi_pathways,
     "PMID:28487652": baselet_p_values,
     "PMID:30348074": kin_go_correction,
