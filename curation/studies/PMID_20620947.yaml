@@ -1,0 +1,115 @@
+study_id: PMID:20620947
+title: >-
+  Genome-wide profiling of interleukin-4 and STAT6 transcription factor regulation of human Th2 cell programming.
+year: 2010
+publication_status:
+  status: current
+  checked_on: "2026-12-31"
+provenance:
+  assessor: ai_agent
+  assessed_on: "2026-12-31"
+  checklist_version: "0.1"
+  sources_read: [abstract, deposited_data]
+  review_status: draft
+summary: >-
+  A time course of human cord blood CD4 T cells activated with or without IL-4 and anti-IL-12. The study has the control
+  it needs: cells activated without the cytokine, sampled at every time. Eight ImmuneSigDB sets named for IL-4 treatment
+  were cut against resting cells at 0 hours instead. They are lists of what activation does, and IL-4 adds almost
+  nothing to them. The fault is in the derived sets. The paper's own analysis was not assessed, because only the abstract
+  was available.
+experiments:
+  - id: il4_time_course
+    description: >-
+      Cord blood CD4 T cells activated through CD3 and CD28, alone or with IL-4 and anti-IL-12, from 0.5 to 72 hours.
+    taxon:
+      id: NCBITaxon:9606
+      label: Homo sapiens
+    contexts:
+      - term:
+          id: CL:0000624
+          label: CD4-positive, alpha-beta T cell
+        context_type: cell_type
+    assay: expression_microarray
+    data_accessions: ['GEO:GSE17974']
+    replicate_unit: culture
+    design: Each treated culture has a culture at the same time that was only activated.
+    groups:
+      - id: resting
+        label: Resting cells, 0 hours
+        n_samples: 3
+        n_replicates: 3
+      - id: activated
+        label: Activated, all times
+        n_samples: 27
+        n_replicates: 3
+        note: One 4-hour sample was discarded for quality.
+      - id: activated_il4
+        label: Activated with IL-4 and anti-IL-12, all times
+        n_samples: 27
+        n_replicates: 3
+        note: One 6-hour sample was discarded for quality.
+    assessments:
+      - item: comparison_group
+        finding: ok
+        note: GEO describes the design as treated cells compared with cells that were only activated.
+      - item: independent_replication
+        finding: ok
+gene_lists:
+  - id: il4_against_resting
+    gene_sets:
+      - "MSIGDB:GSE17974_CTRL_VS_ACT_IL4_AND_ANTI_IL12_12H_CD4_TCELL_DN"
+      - "MSIGDB:GSE17974_CTRL_VS_ACT_IL4_AND_ANTI_IL12_12H_CD4_TCELL_UP"
+      - "MSIGDB:GSE17974_CTRL_VS_ACT_IL4_AND_ANTI_IL12_24H_CD4_TCELL_DN"
+      - "MSIGDB:GSE17974_CTRL_VS_ACT_IL4_AND_ANTI_IL12_24H_CD4_TCELL_UP"
+      - "MSIGDB:GSE17974_CTRL_VS_ACT_IL4_AND_ANTI_IL12_6H_CD4_TCELL_DN"
+      - "MSIGDB:GSE17974_CTRL_VS_ACT_IL4_AND_ANTI_IL12_6H_CD4_TCELL_UP"
+      - "MSIGDB:GSE17974_CTRL_VS_ACT_IL4_AND_ANTI_IL12_72H_CD4_TCELL_DN"
+      - "MSIGDB:GSE17974_CTRL_VS_ACT_IL4_AND_ANTI_IL12_72H_CD4_TCELL_UP"
+    made_by: msigdb
+    experiment: il4_time_course
+    test_groups: [resting]
+    reference_groups: [activated_il4]
+    selection: >-
+      ImmuneSigDB contrasts of resting cells against activated, IL-4-treated cells at 6, 12, 24 or 72 hours, about
+      200 genes per direction. At 6 hours two samples are left after one was discarded.
+    recheck:
+      outcome: does_not_hold
+      method: >-
+        For the genes of each list, compared the change since 0 hours in treated cells and in cells that were only
+        activated at the same time, using the deposited probe-set changes and the best probe per gene.
+      result: >-
+        The median gene changes by 0.79 to 1.29 log2 with IL-4 and by 0.76 to 1.25 without it. The median difference
+        between the two is between -0.04 and 0.09. In the eight lists, 174 to 193 of about 194 genes (91 to 98%) reach
+        at least half of their change through activation alone.
+      script: scripts/recheck_studies.py
+      checked_on: "2026-12-31"
+    assessments:
+      - item: design_respected
+        finding: problem
+        effect: overturns
+        note: >-
+          The matched control, activated cells at the same time, was not used. The names credit the cytokines with
+          changes that activation makes alone.
+  - id: activation
+    gene_sets:
+      - "MSIGDB:GSE17974_0H_VS_12H_IN_VITRO_ACT_CD4_TCELL_DN"
+      - "MSIGDB:GSE17974_0H_VS_12H_IN_VITRO_ACT_CD4_TCELL_UP"
+      - "MSIGDB:GSE17974_0H_VS_24H_IN_VITRO_ACT_CD4_TCELL_DN"
+      - "MSIGDB:GSE17974_0H_VS_24H_IN_VITRO_ACT_CD4_TCELL_UP"
+      - "MSIGDB:GSE17974_0H_VS_4H_IN_VITRO_ACT_CD4_TCELL_DN"
+      - "MSIGDB:GSE17974_0H_VS_4H_IN_VITRO_ACT_CD4_TCELL_UP"
+      - "MSIGDB:GSE17974_0H_VS_6H_IN_VITRO_ACT_CD4_TCELL_DN"
+      - "MSIGDB:GSE17974_0H_VS_6H_IN_VITRO_ACT_CD4_TCELL_UP"
+    made_by: msigdb
+    experiment: il4_time_course
+    test_groups: [resting]
+    reference_groups: [activated]
+    selection: >-
+      ImmuneSigDB contrasts of resting cells against activated cells at 4, 6, 12 or 24 hours, about 200 genes per
+      direction.
+    assessments:
+      - item: design_respected
+        finding: ok
+        note: >-
+          The names say what was compared. Activation and time in culture change together, because no resting culture
+          was kept alongside.

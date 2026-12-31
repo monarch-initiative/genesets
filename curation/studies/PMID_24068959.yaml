@@ -1,0 +1,113 @@
+study_id: PMID:24068959
+title: >-
+  System-wide analysis reveals a complex network of tumor-fibroblast interactions involved in tumorigenicity.
+year: 2013
+publication_status:
+  status: current
+  checked_on: "2026-12-31"
+provenance:
+  assessor: ai_agent
+  assessed_on: "2026-12-31"
+  checklist_version: "0.1"
+  sources_read: [full_text]
+  review_status: draft
+summary: >-
+  What tumor cells do to neighboring fibroblasts. The enrichment pools several pairs of fibroblast and cancer lines,
+  and the paper shows the top ten pathways against those of fibroblasts from patients. It doesn't say how genes were
+  ranked, how permutations were done, or whether pathways were chosen by raw or corrected values. The supplement prints
+  both. The factors it singles out are tested in mice.
+experiments:
+  - id: fibroblast_coculture
+    description: Fibroblast strains grown six days with breast cancer cells or alone, then sorted.
+    taxon:
+      id: NCBITaxon:9606
+      label: Homo sapiens
+    contexts:
+      - term:
+          id: CL:0000057
+          label: fibroblast
+        context_type: cell_type
+    assay: expression_microarray
+    data_accessions: ['GEO:GSE41678']
+    replicate_unit: culture
+    groups:
+      - id: hff1_cal51
+        label: HFF1 fibroblasts with CAL51 cells
+        n_samples: 4
+      - id: hff1_alone
+        label: HFF1 fibroblasts alone
+        n_samples: 4
+    assessments:
+      - item: comparison_group
+        finding: ok
+      - item: independent_replication
+        finding: ok
+        note: Independent cultures, by the deposit. Each contrast uses one fibroblast strain.
+gene_lists:
+  - id: coculture_ranking
+    made_by: authors
+    experiment: fibroblast_coculture
+    test_groups: [hff1_cal51]
+    reference_groups: [hff1_alone]
+    selection: Genes ranked by the response of tumor-promoting fibroblasts to cancer cells.
+    note: Combines several strains. The groups named are those behind the sets here.
+  - id: atlas_up
+    gene_sets:
+      - "LIT:ATLAS_41678_HFF1_CAL51_COCULTURE_UP"
+    made_by: curator
+    experiment: fibroblast_coculture
+    test_groups: [hff1_cal51]
+    reference_groups: [hff1_alone]
+    direction: UP
+    selection: >-
+      Expression Atlas limma analysis, adjusted p < 0.05 and an absolute log2 fold change of at least 1.
+    n_genes: 684
+    assessments:
+      - item: error_rate_control
+        finding: ok
+  - id: atlas_dn
+    gene_sets:
+      - "LIT:ATLAS_41678_HFF1_CAL51_COCULTURE_DN"
+    made_by: curator
+    experiment: fibroblast_coculture
+    test_groups: [hff1_cal51]
+    reference_groups: [hff1_alone]
+    direction: DN
+    selection: As for atlas_up.
+    n_genes: 458
+    assessments:
+      - item: error_rate_control
+        finding: ok
+enrichment_analyses:
+  - id: gsea
+    gene_lists: [coculture_ranking]
+    tool: GSEA
+    method: Pathway gene sets
+    assessments:
+      - item: multiple_testing
+        finding: not_reported
+        note: >-
+          The supplement prints nominal and corrected values. The rule for listing a pathway is not given.
+      - item: settings_reported
+        finding: not_reported
+        note: No ranking statistic and no permutation settings.
+claims:
+  - id: resembles_patients
+    statement: >-
+      Fibroblasts grown with cancer cells turn on the pathways seen in fibroblasts from patients.
+    quote:
+      reference: PMID:24068959
+      snippet: the overlap in all significantly activated pathways is 44%
+    rests_on: [gsea]
+    strength: descriptive
+    other_support: same_data
+    assessments:
+      - item: term_selection
+        finding: ok
+        note: >-
+          The text leads with the top four pathways, all shared, and also gives the overlap over all of them.
+        quotes:
+          - reference: PMID:24068959
+            snippet: >-
+              the top four pathways identified by gene-set enrichment analysis (GSEA) that are activated by exposure
+              of tumor-promoting human fibroblasts to breast cancer cells are also amongst the top ten pathways

@@ -1,0 +1,86 @@
+study_id: PMID:24604202
+title: >-
+  Innate immune activity conditions the effect of regulatory variants upon monocyte gene expression.
+year: 2014
+publication_status:
+  status: current
+  checked_on: "2026-12-31"
+provenance:
+  assessor: ai_agent
+  assessed_on: "2026-12-31"
+  checklist_version: "0.1"
+  sources_read: [full_text]
+  review_status: draft
+summary: >-
+  Monocytes of 432 people, resting or stimulated, to map how variants act on genes. Many people gave cells for several
+  conditions. The sets come from Expression Atlas, which compared 371 interferon-treated samples with 63 cultured
+  untreated ones and ignored who gave them. The paper dealt with time in culture in its own way and is not at fault.
+  Only the part behind the sets was assessed.
+experiments:
+  - id: monocytes
+    description: CD14+ monocytes cultured 24 hours with interferon-gamma or without.
+    taxon:
+      id: NCBITaxon:9606
+      label: Homo sapiens
+    contexts:
+      - term:
+          id: CL:0001054
+          label: CD14-positive monocyte
+        context_type: cell_type
+    assay: expression_microarray
+    platform: Illumina HumanHT-12 v4
+    data_accessions: ['https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MTAB-2232']
+    replicate_unit: person
+    design: Many people appear in more than one condition.
+    groups:
+      - id: ifng
+        label: Interferon-gamma, 24 hours
+        n_samples: 371
+      - id: cultured
+        label: Cultured without stimulus, 24 hours
+        n_samples: 63
+    assessments:
+      - item: comparison_group
+        finding: ok
+        note: Untreated cells were cultured for the same time.
+        quotes:
+          - reference: PMID:24604202
+            snippet: >-
+              expression data from untreated, incubated samples from a subset of 59 individuals were used to regress
+              out expression changes
+      - item: independent_replication
+        finding: ok
+gene_lists:
+  - id: atlas_up
+    gene_sets:
+      - "LIT:ATLAS_2232_CD14_MONOCYTE_IFNG_24H_UP"
+    made_by: curator
+    experiment: monocytes
+    test_groups: [ifng]
+    reference_groups: [cultured]
+    direction: UP
+    selection: >-
+      Expression Atlas limma analysis, adjusted p < 0.05 and an absolute log2 fold change of at least 1.
+    n_genes: 343
+    assessments:
+      - item: error_rate_control
+        finding: ok
+      - &id001
+        item: design_respected
+        finding: problem
+        effect: unknown
+        note: Donors are not a factor in the Atlas model, so pairs from one person count as unrelated.
+  - id: atlas_dn
+    gene_sets:
+      - "LIT:ATLAS_2232_CD14_MONOCYTE_IFNG_24H_DN"
+    made_by: curator
+    experiment: monocytes
+    test_groups: [ifng]
+    reference_groups: [cultured]
+    direction: DN
+    selection: As for atlas_up.
+    n_genes: 322
+    assessments:
+      - item: error_rate_control
+        finding: ok
+      - *id001
