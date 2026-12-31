@@ -1,0 +1,106 @@
+study_id: PMID:20388878
+title: MicroRNA cluster 221-222 and estrogen receptor alpha interactions in breast cancer.
+year: 2010
+publication_status:
+  status: current
+  checked_on: "2026-12-31"
+provenance:
+  assessor: ai_agent
+  assessed_on: "2026-12-31"
+  checklist_version: "0.1"
+  sources_read: [full_text]
+  review_status: draft
+summary: >-
+  What the microRNAs miR-221 and miR-222 do in breast cancer cells. The gene lists are corrected for multiple testing
+  and so are the pathway results. Neither enrichment names its background, and the test for predicted microRNA targets
+  doesn't mention correction. No fault was found in what is reported.
+experiments:
+  - id: mirna_transfection
+    description: MCF7 cells transfected with miR-206, miR-221, miR-222 or a scrambled control.
+    taxon:
+      id: NCBITaxon:9606
+      label: Homo sapiens
+    assay: expression_microarray
+    data_accessions: ['https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-TABM-601']
+    replicate_unit: transfected culture
+    groups:
+      - id: mir221
+        label: miR-221
+        n_samples: 3
+        n_replicates: 3
+      - id: scrambled
+        label: Scrambled control
+        n_samples: 3
+        n_replicates: 3
+    assessments:
+      - item: comparison_group
+        finding: ok
+      - item: independent_replication
+        finding: ok
+gene_lists:
+  - id: authors_genes
+    made_by: authors
+    experiment: mirna_transfection
+    test_groups: [mir221]
+    reference_groups: [scrambled]
+    selection: Benjamini-Hochberg false discovery rate below 0.1 and an absolute fold change above 1.5.
+    assessments:
+      - item: error_rate_control
+        finding: ok
+        quotes:
+          - reference: PMID:20388878
+            snippet: the false discovery rate was calculated according to Benjamini and Hochberg
+  - id: atlas_up
+    gene_sets:
+      - "LIT:ATLAS_601_MCF7_MIR221_UP"
+    made_by: curator
+    experiment: mirna_transfection
+    test_groups: [mir221]
+    reference_groups: [scrambled]
+    direction: UP
+    selection: >-
+      Expression Atlas limma analysis, adjusted p < 0.05 and an absolute log2 fold change of at least 1.
+    n_genes: 293
+    assessments:
+      - item: error_rate_control
+        finding: ok
+  - id: atlas_dn
+    gene_sets:
+      - "LIT:ATLAS_601_MCF7_MIR221_DN"
+    made_by: curator
+    experiment: mirna_transfection
+    test_groups: [mir221]
+    reference_groups: [scrambled]
+    direction: DN
+    selection: As for atlas_up.
+    n_genes: 267
+    assessments:
+      - item: error_rate_control
+        finding: ok
+enrichment_analyses:
+  - id: pathway_express
+    gene_lists: [authors_genes]
+    tool: Pathway-Express
+    method: Pathway impact analysis
+    cutoff: Corrected gamma P < 0.01
+    assessments:
+      - item: background
+        finding: not_reported
+      - item: multiple_testing
+        finding: ok
+        quotes:
+          - reference: PMID:20388878
+            snippet: >-
+              Pathways were considered statistically significant if the corrected gamma P was less than .01
+  - id: l2l_targets
+    gene_lists: [authors_genes]
+    tool: L2L 2007.1
+    method: Overlap with TargetScan 5.1 predictions
+    assessments:
+      - item: direction_separated
+        finding: ok
+        note: Run on the lowered genes, where targets are expected.
+      - item: background
+        finding: not_reported
+      - item: multiple_testing
+        finding: not_reported
