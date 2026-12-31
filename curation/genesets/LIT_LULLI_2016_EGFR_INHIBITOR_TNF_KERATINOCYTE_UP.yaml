@@ -1,0 +1,293 @@
+gene_set_id: LIT:LULLI_2016_EGFR_INHIBITOR_TNF_KERATINOCYTE_UP
+gene_set_name: LULLI_2016_EGFR_INHIBITOR_TNF_KERATINOCYTE_UP
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 121
+description: >-
+  Literature-defined perturbation set: genes more than 2-fold higher in
+  normal human keratinocytes treated for six hours with TNF-alpha plus the
+  EGFR tyrosine kinase inhibitor PD168393 than in keratinocytes treated with
+  TNF-alpha alone (Lulli et al., Oncotarget 2016, PMID:27322144,
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC5216978/; arrays in GEO series
+  GSE74407). This is a set where a Gene Ontology grouping set the direction
+  of the study. The authors were looking for the cause of the skin
+  inflammation that EGFR inhibitors produce in patients. When they sorted
+  the up-regulated genes into GO biological processes, the largest group
+  was the type I interferon response, which they call quite unexpected.
+  They went on to show that EGFR or MEK inhibition activates IRF1 and
+  STAT1, that IRF1 drives expression of interferon-kappa, and that
+  interferon-kappa is abundant in skin lesions of patients on cetuximab.
+  MEMBERSHIP: Supplementary Table S4
+  (https://pmc-oa-opendata.s3.amazonaws.com/PMC5216978.1/oncotarget-07-47777-s005.xls,
+  sheet "with gene descr."), the high-stringency comparison of three arrays
+  per class (two-sample t test at p below 0.001 on 9,022 filtered
+  transcripts). The members are the rows with a fold change above 2.0, the
+  cutoff the paper uses for its Table 2: 140 probe rows and 124 distinct
+  symbols. Symbols were mapped to the HGNC complete set (2026-10-06); 11
+  were renamed (among them CXCR7 to ACKR3, SEPX1 to MSRB1 and FAM134B to
+  RETREG1) and three with no current symbol were dropped (LOC387763,
+  LOC653110, LOC283267), leaving 121 members. Every gene the paper's Table 2
+  lists as up-regulated is a member.
+  DIRECTION: class 1 in the table is PD168393 plus TNF-alpha and class 2 is
+  TNF-alpha alone, so UP means higher with the inhibitor. Both arms
+  received TNF-alpha.
+  INTERPRETATION: three programs are in the list. The interferon-stimulated
+  genes are the paper's subject. A second group, CYP1A1, CYP1A2, CYP1B1 and
+  ALDH3A1, is the aryl hydrocarbon receptor battery; the paper shows that
+  the antibody cetuximab does not induce CYP1A1, so this group reflects the
+  small molecule and not loss of EGFR signaling. The third is growth arrest
+  (CDKN1C, CDKN2B, IGFBP3, BTG1), the expected result of blocking a mitogen
+  receptor. IRF1, interferon-kappa (IFNK) and TNF itself, which the paper's
+  mechanism rests on, are not members: they pass only the lower-stringency
+  analysis in Supplementary Table S3.
+contexts:
+- term:
+    id: CHEBI:131504
+    label: PD 168393
+  context_type: chemical_perturbagen
+  role_note: >-
+    EGFR tyrosine kinase inhibitor, 2 micromolar for six hours.
+    The paper reproduces the main changes with gefitinib, erlotinib and the
+    antibody cetuximab.
+- term:
+    id: PR:000000134
+    label: tumor necrosis factor
+  context_type: experimental_condition
+  role_note: >-
+    TNF-alpha at 50 ng/ml was given to both arms; the authors added it to
+    magnify the effect of the inhibitor.
+- term:
+    id: CL:0000312
+    label: keratinocyte
+  context_type: cell_type
+  role_note: Cultured normal human skin keratinocytes.
+associations:
+- term:
+    id: GO:0060337
+    label: type I interferon-mediated signaling pathway
+  aspect: biological_process
+  category: core_process
+  confidence: high
+  specificity: broadly_expressed
+  seed_source: enrichment_recovered
+  recovery_status: annotation_supported
+  insight: mechanistic
+  curator_note: >-
+    The paper's GO finding. Five members carry the term (IFITM1, OAS1,
+    OASL, STAT1, STAT2), where 0.3 would be expected. Nothing in the design
+    entails it: no interferon or virus was added, and the perturbation is a
+    growth factor receptor inhibitor. The authors confirmed it by
+    quantitative PCR, by nuclear accumulation of interferon regulatory
+    factor 1 and phosphorylated STAT1, and with three other drugs that
+    block the same receptor, so the term is core and
+    is tagged mechanistic.
+  evidence:
+  - reference: PMID:27322144
+    reference_title: Epidermal growth factor receptor inhibitors trigger a type I interferon response in human skin.
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    snippet: Quite unexpectedly, the most enriched group of up-regulated transcripts belonged to the type I IFN response
+    explanation: The GO grouping that turned the study toward interferon signaling.
+  - reference: PMID:27322144
+    reference_title: Epidermal growth factor receptor inhibitors trigger a type I interferon response in human skin.
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    snippet: Here we showed that keratinocytes respond to anti-EGFR drugs with the development of a type I interferon molecular signature
+    explanation: The abstract's statement of the result.
+- term:
+    id: GO:0051607
+    label: defense response to virus
+  aspect: biological_process
+  category: supporting_process
+  confidence: high
+  specificity: broadly_expressed
+  seed_source: enrichment_recovered
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: >-
+    The strongest term for this list: 15 members carry it (APOBEC3B, CXCL10,
+    GBP2, HERC5, IFI44L, IFIH1, IFIT1, IFIT2, IFIT3, IFITM1, OAS1, OASL,
+    RSAD2, STAT1, STAT2), where 1.4 would be expected. These are the
+    effector genes of the interferon response, and most of them are
+    annotated to antiviral defense and not to interferon signaling, which
+    is why this term outranks the core one. No virus is present in the
+    experiment, so the term is read as the downstream arm of the interferon
+    program and not as a finding of its own.
+  evidence:
+  - reference: PMID:27322144
+    reference_title: Epidermal growth factor receptor inhibitors trigger a type I interferon response in human skin.
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    snippet: further amplification of downstream interferon-induced genes, including anti-viral effectors and chemokines
+    explanation: The authors describe the antiviral genes as downstream of interferon-kappa and STAT1.
+- term:
+    id: GO:0032481
+    label: positive regulation of type I interferon production
+  aspect: biological_process
+  category: core_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: membership_gap
+  insight: mechanistic
+  curator_note: >-
+    The mechanism the follow-up experiments establish: EGFR or MEK
+    inhibition raises IRF1, and IRF1 raises interferon-kappa, the type I
+    interferon keratinocytes make. Neither IRF1 nor IFNK is a member; both
+    pass only the lower-stringency analysis in Supplementary Table S3.
+    Three members carry the term (IFIH1, OAS1, STAT1), about the number
+    that would follow from the interferon-stimulated genes alone and not
+    enough for a test to report it.
+  evidence:
+  - reference: PMID:27322144
+    reference_title: Epidermal growth factor receptor inhibitors trigger a type I interferon response in human skin.
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    snippet: Upregulation of the transcription factor IRF1 is early implicated in the enhanced expression of interferon-kappa, leading to persistent activation of STAT1
+    explanation: The abstract's statement of the upstream mechanism.
+- term:
+    id: GO:0006805
+    label: xenobiotic metabolic process
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: >-
+    The second group in the paper's Table 2. Four members carry the term
+    (ALDH3A1, CYP1A1, CYP1A2, CYP1B1), where 0.8 would be expected, an
+    excess that is nominal (p 0.007) and does not pass correction across
+    all terms; CYP1A1 is the most induced gene in the source table. The paper's group also
+    names AKR1C2, AKR1C3, AKR1C4 and UGT1A6, which are members but are not
+    annotated to this term. The response belongs to the compound: the
+    antibody cetuximab, which blocks the same receptor from outside the
+    cell, does not induce CYP1A1. It is real biology of the treatment and
+    says nothing about EGFR.
+  evidence:
+  - reference: PMID:27322144
+    reference_title: Epidermal growth factor receptor inhibitors trigger a type I interferon response in human skin.
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    snippet: with this last drug acting extracellularly and hence ineffective on CYP1A1 induction
+    explanation: Cetuximab reproduced the interferon genes but not CYP1A1.
+- term:
+    id: GO:0045786
+    label: negative regulation of cell cycle
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: >-
+    The expected effect of blocking a mitogen receptor, and the nearest
+    current term to the "cell cycle arrest" group of the paper's Table 2,
+    whose own GO term is obsolete and replaced by the broader regulation
+    of cell cycle. Six members carry it (BCL6, CCL2, CDKN1C,
+    CDKN2B, DUSP1, NUPR1), where 2.0 would be expected, a nominal excess
+    (p 0.015) that does not pass correction. IGFBP3 and BTG1,
+    which the paper lists in that group, are members without this
+    annotation.
+- term:
+    id: GO:0006914
+    label: autophagy
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: >-
+    A group of three genes in the paper's Table 2 (GABARAPL1, ULK1, RAB9A).
+    Three members carry the term on current annotation (GABARAPL1, RETREG1,
+    ULK1), where 1.5 would be expected, so there is no excess. The paper
+    makes no claim about autophagy beyond listing the group. Kept as
+    plausible and low confidence, to record a published grouping that rests
+    on three genes.
+- term:
+    id: GO:0043065
+    label: positive regulation of apoptotic process
+  aspect: biological_process
+  category: nonspecific
+  confidence: medium
+  specificity: ubiquitous
+  seed_source: enrichment_recovered
+  recovery_status: annotation_supported
+  artifact_cause: multifunctional_gene_bias
+  curator_note: >-
+    17 members carry the term (AKR1C3, ATF3, BCL6, BTG1, CCL2, CYP1B1,
+    DUSP1, ID3, IFIT2, IGFBP3, LTB, NUPR1, SOD2, SOX4, TNFAIP8, TNFSF10,
+    TXNIP), where 2.7 would be expected. The carriers are immediate-early
+    transcription factors, stress genes and cytokines that carry very many
+    annotations each and come from all three programs in the list. The
+    paper measures no cell death. Recorded as nonspecific.
+published_analyses:
+- reference: PMID:27322144
+  reference_title: Epidermal growth factor receptor inhibitors trigger a type I interferon response in human skin.
+  analysis_role: original
+  method: >-
+    Not an enrichment test. Differentially expressed transcripts were
+    filtered to GO-annotated genes with a fold change above 2.0 or below
+    0.5 and sorted by hand into biological processes (the paper's Table 2).
+    The methods name only tools and databases of the Gene Ontology
+    Consortium; no statistic, background or correction applies.
+  membership_size: 92
+  membership_note: >-
+    The 92 up-regulated GO-annotated genes the text counts. This entry has
+    121 members because it keeps every row of Supplementary Table S4 above
+    2-fold, annotated or not. A further 104 down-regulated genes were
+    grouped in the same table and are not part of this set.
+  correction_status: not_stated
+  flaws:
+    - type: tool_or_settings_not_reported
+      note: >-
+        The methods say only that tools and databases of the Gene Ontology
+        Consortium were used for functional categorization. Table 2 gives
+        gene groups without counts, p-values or a reference set.
+  data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC5216978.1/oncotarget-07-47777-s005.xls
+  summary: >-
+    The authors call the type I interferon response the most enriched group
+    among up-regulated transcripts, on the strength of a hand-sorted table
+    with no test behind it. The claim holds on the published list with
+    current annotation: type I interferon signaling is 18-fold enriched
+    and antiviral defense is the top term. The smaller groups in the same
+    table are uneven: xenobiotic metabolism has four annotated carriers and
+    autophagy shows no excess.
+  snippet: Tools and databases provided by the Gene Ontology Consortium were used for functional categorization of genes into major biological processes
+  reported_terms:
+  - reported_label: Type 1 interferon response
+    term:
+      id: GO:0034340
+      label: response to type I interferon
+    authors_stance: highlighted
+    note: >-
+      18 genes listed, among them STAT1, STAT2, IFIT1, IFIT2, IFIT3, OAS1,
+      OASL and RSAD2. Six members carry the mapped term on current
+      annotation.
+  - reported_label: Xenobiotic metabolic process
+    term:
+      id: GO:0006805
+      label: xenobiotic metabolic process
+    authors_stance: reported
+    note: Eight genes listed.
+  - reported_label: Cell cycle arrest
+    term:
+      id: GO:0051726
+      label: regulation of cell cycle
+    authors_stance: reported
+    note: >-
+      Five genes listed (IGFBP3, CDKN2B, BTG1, DST, CDKN1C). The GO term of
+      that name (GO:0007050) is obsolete; the mapping is the broader term
+      GO names as its replacement.
+  - reported_label: Autophagy
+    term:
+      id: GO:0006914
+      label: autophagy
+    authors_stance: reported
+    note: Three genes listed (GABARAPL1, ULK1, RAB9A).

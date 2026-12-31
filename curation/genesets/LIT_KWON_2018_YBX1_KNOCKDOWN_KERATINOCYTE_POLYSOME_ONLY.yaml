@@ -1,0 +1,317 @@
+gene_set_id: LIT:KWON_2018_YBX1_KNOCKDOWN_KERATINOCYTE_POLYSOME_ONLY
+gene_set_name: KWON_2018_YBX1_KNOCKDOWN_KERATINOCYTE_POLYSOME_ONLY
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: NA
+n_genes: 38
+description: >-
+  Literature-defined perturbation set: transcripts whose level in the
+  polysome fraction changed after siRNA knockdown of YBX1 in proliferating
+  primary human keratinocytes while their level in total RNA did not (Kwon
+  et al., Nat Commun 2018, PMID:29712925,
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC5928080/). This is a set where a
+  Gene Ontology result set the direction of the study. The knockdown left
+  epidermal differentiation genes largely unchanged, and the authors' GO
+  analysis of this list returned chemokine and cytokine terms, which they
+  call surprising. The rest of the paper follows from it: YBX1 binds the CXCL8 and CXCL1 transcripts, represses
+  reporters carrying their 3' untranslated regions, and its loss makes
+  keratinocytes senescent in a way that blocking the chemokine receptor
+  CXCR2 partly reverses.
+  MEMBERSHIP: Supplementary Data 4
+  (https://pmc-oa-opendata.s3.amazonaws.com/PMC5928080.1/41467_2018_4092_MOESM7_ESM.xlsx),
+  which lists 115 transcripts changed in polysomal RNA. The members are the
+  first 39 rows, the block the table labels "Changing Differentially in
+  Polysome" (one merged cell, J3 to J41) and the text calls the 39 most
+  discriminatory between polysomal and total RNA. Symbols were mapped to the HGNC complete set (2026-10-06):
+  six were renamed (IL8 to CXCL8, FLJ42969 to SLEAR, MGC16121 to MIR503HG,
+  C1orf68 to KPLCE, KIAA1644 to SHISAL1, GPR124 to ADGRA2) and one,
+  FLJ35024, has no current symbol and was dropped, leaving 38 members: 32
+  protein-coding genes, five non-coding RNA genes and one pseudogene.
+  DIRECTION: the list pools both directions, as the paper's GO analysis did.
+  By the mean of the two polysome replicates in the table, 22 members rise
+  after knockdown (among them CXCL8, CXCL1, CXCL2, CCL20, TNF and IL36G) and
+  16 fall (among them TGFB2, STC2, INPP5D and ADGRA2). YBX1 is not a member;
+  it is in a later row of the table, because its total RNA falls too.
+  CAUTION: the table shows two polysome samples and one total RNA value per
+  condition, and gives coefficients of variation in place of a test
+  statistic. Treat single members as weak
+  evidence. The cytokine result itself was confirmed by quantitative PCR of
+  gradient fractions.
+contexts:
+- term:
+    id: PR:000017525
+    label: Y-box-binding protein 1
+  context_type: genetic_perturbation
+  role_note: >-
+    Knocked down by siRNA for four days. The members are transcripts whose
+    polysome association changed; YBX1 itself is not a member.
+- term:
+    id: CL:0000312
+    label: keratinocyte
+  context_type: cell_type
+  role_note: >-
+    Proliferating primary human keratinocytes, two cultures from independent
+    donors.
+associations:
+- term:
+    id: GO:0008009
+    label: chemokine activity
+  aspect: molecular_function
+  category: core_process
+  confidence: high
+  specificity: broadly_expressed
+  seed_source: enrichment_recovered
+  recovery_status: annotation_supported
+  insight: mechanistic
+  curator_note: >-
+    The paper's GO finding, in the form current annotation carries it. Four
+    of the 29 annotated members are chemokines (CCL20, CXCL1, CXCL2, CXCL8),
+    where 0.1 would be expected, and all four rise in polysomes after
+    knockdown. Nothing in the design entails it: the perturbed protein is a
+    general RNA-binding protein and the cells were not stimulated. The
+    authors confirmed CXCL8 and CXCL1 by quantitative PCR of gradient
+    fractions and by RNA immunoprecipitation, so the term is core and is
+    tagged mechanistic.
+  evidence:
+  - reference: PMID:29712925
+    reference_title: The RNA-binding protein YBX1 regulates epidermal progenitors at a posttranscriptional level.
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    snippet: Surprisingly, GO analysis indicated that the YBX1 driven global changes in the actively translating portion of the transcriptome corresponded mainly to those genes associated with chemokine and cytokine signaling
+    explanation: The GO result that turned the study toward cytokine translation.
+  - reference: PMID:29712925
+    reference_title: The RNA-binding protein YBX1 regulates epidermal progenitors at a posttranscriptional level.
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    snippet: qRT-PCR confirmed that KD of YBX1 in proliferating epidermal cells indeed leads to increased polysomal association of a defined subset of cytokines including CXCL1 and its structural homolog IL-8
+    explanation: Independent confirmation of two chemokine members in gradient fractions.
+- term:
+    id: GO:0070098
+    label: chemokine-mediated signaling pathway
+  aspect: biological_process
+  category: core_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_gap
+  insight: mechanistic
+  curator_note: >-
+    The process the paper's own GO table names (4 of its 30 mapped genes in
+    2016). No member carries the term in the 2026-08-05 annotation release,
+    although the four chemokines are still in the list: CXCL8, CXCL1, CXCL2
+    and CCL20 are now annotated with chemokine activity and chemotaxis terms
+    but not with the signaling pathway, while many other chemokines still
+    are. The paper shows the pathway matters here, since blocking the
+    receptor for CXCL8 and CXCL1 partly reverses the senescence that follows
+    knockdown. Recorded as an annotation gap so that the published result
+    and its loss under current annotation are both visible.
+  evidence:
+  - reference: PMID:29712925
+    reference_title: The RNA-binding protein YBX1 regulates epidermal progenitors at a posttranscriptional level.
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    snippet: rescue the effect of YBX1 depletion for the development of senescence phenotype in primary human keratinocytes
+    explanation: An antagonist of the chemokine receptor CXCR2 partly reversed the phenotype, tying it to chemokine signaling.
+- term:
+    id: GO:0006954
+    label: inflammatory response
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: enrichment_recovered
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: >-
+    Seven members carry the term (CCL20, CXCL1, CXCL2, CXCL8, HMOX1, IL36G,
+    TNF), where 0.6 would be expected, and the paper's table reports it too
+    (8 of 30). It is the broad reading of the same cytokine genes that carry
+    chemokine activity, with TNF, IL36G and HMOX1 added, so it supports the
+    core finding and adds no mechanism of its own.
+- term:
+    id: GO:2000774
+    label: positive regulation of cellular senescence
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_gap
+  insight: mechanistic
+  curator_note: >-
+    The functional conclusion of the paper: the knockdown raises secretion
+    of CXCL1 and CXCL8, and medium from knockdown cells drives other
+    keratinocytes into senescence. The cytokines that do this are members,
+    but none of them carries a senescence term; the one member annotated
+    here is HLA-G, which the paper does not discuss. So the genes are in the
+    list and GO does not connect them to the process.
+  evidence:
+  - reference: PMID:29712925
+    reference_title: The RNA-binding protein YBX1 regulates epidermal progenitors at a posttranscriptional level.
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    snippet: our findings indicate that the ability of YBX1 to bind to a subset of cytokine transcripts and prevent their translation protects proliferating epidermal progenitors from undergoing replicative senescence
+    explanation: The authors' statement of the senescence result.
+- term:
+    id: GO:0017148
+    label: negative regulation of translation
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: membership_gap
+  insight: confirmatory
+  curator_note: >-
+    How the list was made: YBX1 represses translation of the transcripts
+    that rise in polysomes when it is removed. No member carries the term,
+    and none should, because the members are the repressed transcripts and
+    not the repressor. YBX1 is absent from the list by construction. Kept so
+    that the set's defining mechanism is on record with an honest status.
+  evidence:
+  - reference: PMID:29712925
+    reference_title: The RNA-binding protein YBX1 regulates epidermal progenitors at a posttranscriptional level.
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    snippet: Consistent with an established function of YBX1 as a translational repressor, the majority of transcripts detected in the polysomal fraction of YBX1 knockdown (KD) cells were increased as compared to control cells
+    explanation: The authors read the direction of the changes as loss of repression.
+- term:
+    id: GO:0008285
+    label: negative regulation of cell population proliferation
+  aspect: biological_process
+  category: nonspecific
+  confidence: medium
+  specificity: ubiquitous
+  seed_source: enrichment_recovered
+  recovery_status: annotation_supported
+  artifact_cause: multifunctional_gene_bias
+  curator_note: >-
+    The most significant process term for this list on current annotation:
+    eight members carry it (CXCL1, CXCL8, HLA-G, HMOX1, HSPA1B, NDRG4, TGFB2,
+    TNF), where 0.9 would be expected. It rests on heavily annotated
+    cytokines and stress genes that carry hundreds of terms each, and it
+    mixes members that rise after knockdown with TGFB2, which falls. The
+    knockdown cells do proliferate less, but the paper traces that to
+    senescence driven by the chemokines, not to these annotations.
+- term:
+    id: GO:0048566
+    label: embryonic digestive tract development
+  aspect: biological_process
+  category: false_association
+  confidence: high
+  specificity: ubiquitous
+  seed_source: enrichment_recovered
+  recovery_status: false_association
+  artifact_cause: multifunctional_gene_bias
+  curator_note: >-
+    Three members carry the term (CXCL8, TGFB2, TNF) out of 21 human genes
+    annotated to it, a 92-fold excess that passes correction on a list this
+    small. The cells are cultured adult keratinocytes, two of the three genes
+    rise after knockdown and one falls, and all three are among the most
+    heavily annotated genes in the genome. Recorded so that a tool reporting
+    it is penalised.
+published_analyses:
+- reference: PMID:29712925
+  reference_title: The RNA-binding protein YBX1 regulates epidermal progenitors at a posttranscriptional level.
+  analysis_role: original
+  tool: PANTHER Overrepresentation Test (release 20160321)
+  method: >-
+    Overrepresentation test on GO biological process complete, with all
+    Homo sapiens genes in the PANTHER database (20,814) as the reference
+    list. Settings are printed at the top of Supplementary Data 5; the
+    methods section does not describe the analysis.
+  annotation_source: GO Ontology database, as distributed with PANTHER
+  annotation_date: '2016-05-20'
+  membership_size: 30
+  membership_note: >-
+    PANTHER mapped 30 of the uploaded transcripts. The upload is taken here
+    to be the 39 flagged rows of Supplementary Data 4, which is this entry's
+    membership before mapping to current symbols. The paper does not say
+    which nine were not mapped; seven of the 39 are non-coding or unnamed
+    transcripts. Both directions of change were tested as one list.
+  correction: Bonferroni
+  correction_status: corrected
+  significance_threshold: 0.05
+  flaws:
+    - type: inappropriate_background
+      note: >-
+        The reference list is every human gene in the database, where the
+        list could only contain transcripts detected in keratinocyte
+        polysomes.
+    - type: direction_pooled
+      note: >-
+        Transcripts that rise in polysomes after knockdown and transcripts
+        that fall were uploaded together (22 and 17 of the 39 rows).
+    - type: terms_driven_by_few_genes
+      note: >-
+        The two most enriched terms in Supplementary Data 5 rest on three
+        genes each, and the chemokine signaling term on four.
+  n_significant: 22
+  significant_unit: GO terms
+  data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC5928080.1/41467_2018_4092_MOESM8_ESM.xlsx
+  summary: >-
+    Twenty-two biological process terms pass Bonferroni correction, most of
+    them nested terms for cell migration and its regulation, with chemokine
+    and cytokine signaling among them. The authors summarize the table as
+    chemokine and cytokine signaling and build the rest of the study on it.
+    On the 2026-08-05 annotation release the cytokine reading still holds
+    through chemokine activity and inflammatory response, but the chemokine
+    signaling pathway term no longer has any carrier in this list.
+  snippet: Surprisingly, GO analysis indicated that the YBX1 driven global changes in the actively translating portion of the transcriptome corresponded mainly to those genes associated with chemokine and cytokine signaling
+  reported_terms:
+  - reported_id: GO:0070098
+    reported_label: chemokine-mediated signaling pathway
+    term:
+      id: GO:0070098
+      label: chemokine-mediated signaling pathway
+    p_adjust: 0.0278
+    significant: true
+    authors_stance: highlighted
+    note: 4 of 30 genes, 39-fold. No carrier among the members on current annotation.
+  - reported_id: GO:0019221
+    reported_label: cytokine-mediated signaling pathway
+    term:
+      id: GO:0019221
+      label: cytokine-mediated signaling pathway
+    p_adjust: 0.0254
+    significant: true
+    authors_stance: highlighted
+    note: 7 of 30 genes, 10.7-fold.
+  - reported_id: GO:0002719
+    reported_label: negative regulation of cytokine production involved in immune response
+    term:
+      id: GO:0002719
+      label: negative regulation of cytokine production involved in immune response
+    p_adjust: 0.0377
+    significant: true
+    authors_stance: reported
+    note: The most enriched term, 3 of 30 genes, 94.6-fold.
+  - reported_id: GO:0090023
+    reported_label: positive regulation of neutrophil chemotaxis
+    term:
+      id: GO:0090023
+      label: positive regulation of neutrophil chemotaxis
+    p_adjust: 0.043
+    significant: true
+    authors_stance: reported
+    note: 3 of 30 genes, 90.5-fold.
+  - reported_id: GO:0006954
+    reported_label: inflammatory response
+    term:
+      id: GO:0006954
+      label: inflammatory response
+    p_adjust: 0.00165
+    significant: true
+    authors_stance: reported
+    note: 8 of 30 genes, 12.2-fold.
+  - reported_id: GO:0030335
+    reported_label: positive regulation of cell migration
+    term:
+      id: GO:0030335
+      label: positive regulation of cell migration
+    p_adjust: 0.00908
+    significant: true
+    authors_stance: reported
+    note: 7 of 30 genes, 12.5-fold. One of more than a dozen nested migration and motility terms in the table.
