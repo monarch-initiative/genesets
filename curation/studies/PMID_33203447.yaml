@@ -1,0 +1,64 @@
+study_id: PMID:33203447
+title: Widespread regulation of gene expression by glucocorticoids in chondrocytes from patients with
+  osteoarthritis as determined by RNA-Seq.
+year: 2020
+publication_status:
+  status: current
+  checked_on: '2026-12-31'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2026-12-31'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: Table 2 summarizes a ranked GOrilla GO analysis across changes in either direction. Its extracellular
+  matrix organization result is a whole-contrast result, distinct from the signed changes in Table S2.
+experiments:
+- id: expression
+  description: Primary human osteoarthritic chondrocytes treated with 1 µM dexamethasone for 24 h versus
+    untreated.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: bulk_rna_seq
+  groups:
+  - id: test
+    label: 1 µM dexamethasone for 24 h
+    n_samples: 10
+  - id: control
+    label: untreated
+    n_samples: 10
+  replicate_unit: patient-derived chondrocyte culture
+gene_lists:
+- id: signed_list
+  made_by: authors
+  experiment: expression
+  test_groups:
+  - test
+  reference_groups:
+  - control
+  selection: Primary human chondrocytes from osteoarthritic cartilage were exposed to 1 µM dexamethasone
+    for 24 h or cultured untreated. Use every row of Additional file 2, Table S2 (gene-level FDR < 0.05).
+    This is the full list. The paper also discusses a smaller subset passing a twofold cutoff. Table S2
+    gives signed linear fold changes.
+  gene_sets:
+  - LIT:PEMMARI_OA_CHONDROCYTE_DEX_24H_UP
+  - LIT:PEMMARI_OA_CHONDROCYTE_DEX_24H_DN
+enrichment_analyses:
+- id: published_enrichment
+  gene_lists:
+  - signed_list
+  tool: GOrilla ranked list enrichment
+  method: Table 2 summarizes a ranked GOrilla GO analysis across changes in either direction. Its extracellular
+    matrix organization result is a whole-contrast result, distinct from the signed changes in Table S2.
+  assessments:
+  - item: multiple_testing
+    finding: ok
+    note: Table 2 labels its term-level probability column FDR p-value.
+  - item: direction_separated
+    finding: problem
+    effect: weakens
+    note: The authors report results spanning genes with both signs. A term-level result in this analysis
+      cannot establish its direction in either curated arm.
