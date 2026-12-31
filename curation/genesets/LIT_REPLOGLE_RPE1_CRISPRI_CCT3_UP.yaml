@@ -6,15 +6,14 @@ taxon:
   label: Homo sapiens
 direction: UP
 n_genes: 140
-description: 'Replogle et al. measured the transcriptional response to CCT3 CRISPRi in human hTERT RPE1
+description: Replogle et al. measured the transcriptional response to CCT3 CRISPRi in human hTERT RPE1
   retinal pigment epithelial cells. This arm contains 140 genes with higher expression relative to non-targeting
-  controls. Source: Figure S4C and deposited RPE1 day-7 pseudobulk table, 1347_CCT3_P1P2_ENSG00000163468.
-  Select the indicated obs/gene_transcript row from X in rpe1_normalized_bulk_01.h5ad. It represents 58
-  filtered cells. The authors normalized expression relative to non-targeting cells within gem groups.
-  Map var/gene_id to unique approved protein-coding HGNC symbols, average finite scores for duplicate
-  symbols, and select mean Z ≥ +1 or ≤ −1. This is a curator-defined effect-size threshold on 8,518 measured
-  symbols. Figure S4C compares expression profiles across datasets. Its clustering and correlations do
-  not define the two gene lists. Source file SHA-256 a3c5bfd0f15d63938bc80c9b8874b9cd761e3a23caf5ffe7966bae4e887ec89d.'
+  controls. Membership comes from the deposited day-7 pseudobulk matrix rpe1_normalized_bulk_01.h5ad,
+  row 1347_CCT3_P1P2_ENSG00000163468 in X. The row represents 58 filtered cells. The authors normalized
+  expression to non-targeting cells within gem groups. Mapping var/gene_id to unique approved protein-coding
+  HGNC symbols and averaging finite scores for duplicate symbols yielded 8,518 measured symbols. Curation
+  selected genes with mean Z ≥ +1 for UP and ≤ −1 for DN. Figure S4C compares perturbation profiles across
+  datasets. Source file SHA-256 a3c5bfd0f15d63938bc80c9b8874b9cd761e3a23caf5ffe7966bae4e887ec89d.
 series: SERIES:REPLOGLE_RPE1_CRISPRI_CCT3
 series_role: Higher expression after CCT3 knockdown, including genes annotated to cytosolic ribosome
 contexts:
@@ -107,5 +106,31 @@ associations:
     evidence_source: COMPUTATIONAL
     supports: SUPPORT
     explanation: Human GOA propagated through is_a and part_of identifies 4 annotated members in this
+      arm and 0 in the paired arm.
+  insight: confirmatory
+- term:
+    id: GO:0072331
+    label: signal transduction by p53 class mediator
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: 5 of 140 genes carry this term, including CDKN1A, RPS27L, MDM2, RPL26, PLK2. CDKN1A, MDM2
+    and other p53-associated transcripts rise alongside the ribosomal signature. The RNA scores alone
+    cannot establish p53 protein activity.
+  evidence:
+  - reference: url:https://ndownloader.figshare.com/files/35775512
+    reference_title: Replogle et al., RPE1 day-7 normalized pseudobulk data, 1347_CCT3_P1P2_ENSG00000163468
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: The source values for these members (control-normalized expression Z) are CDKN1A +2.35,
+      RPS27L +1.95, MDM2 +1.93, RPL26 +1.46, PLK2 +1.03.
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human UniProt Gene Ontology annotations, August 2026
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: Human GOA propagated through is_a and part_of identifies 5 annotated members in this
       arm and 0 in the paired arm.
   insight: confirmatory
