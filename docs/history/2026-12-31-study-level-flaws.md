@@ -50,7 +50,7 @@ Ask whether the paper's own comparison has the problem.
 | PMID:32319113, bronchial cultures | study | Every culture came from one donor, so any list from it has the limit. |
 | PMID:15516835, `PGF_UP.V1_UP` | set | The paper paired each donor with its own control. MSigDB pooled the controls. |
 | PMID:20620947, 14 GSE17974 sets | set | ImmuneSigDB set 0-hour cells against later stimulated ones, so time and treatment can't be separated. |
-| PMID:21743478, 8 GSE29618 sets | set | Each donor had a day 0 sample. ImmuneSigDB compared two vaccine groups on day 7 without it. The data show that this did little harm. |
+| PMID:21743478, 8 GSE29618 sets | set | Each donor had a day 0 sample. ImmuneSigDB compared two vaccine groups on day 7 without it. The data show that this did no harm. |
 
 Both kinds go in the study record. The second goes on the `gene_lists` entry, with `made_by: msigdb` or
 `curator`, so the paper isn't blamed for it.
@@ -97,7 +97,7 @@ Several turned out to have more than a gap. For example, 18276018 called genes o
   sets named for IL-4 are lists of T-cell activation: IL-4 adds a median of -0.04 to 0.09 log2 to changes of about 1.
   The eight GSE29618 vaccine sets are mostly sound: the two groups differ by at most 0.11 log2 before vaccination.
 - **Coded flaws moved.** Where a new record assesses a run, `correction_status` and `flaws` are now only there, and no
-  longer on the sets.
+  longer on the sets. PMID:20497237 keeps them on its sets, because only its abstract could be read.
 
 The lesson for curators is that a flaw noted from an abstract or a data deposit is a lead, not a finding.
 Read the methods before recording it.
