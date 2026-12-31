@@ -1,0 +1,69 @@
+study_id: PMID:27034619
+title: Investigation of proteome changes in osteoclastogenesis in low serum culture system using quantitative
+  proteomics.
+year: 2016
+publication_status:
+  status: current
+  checked_on: '2026-12-31'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2026-12-31'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: Xiong et al. measured whole-cell TMT protein abundance in Mouse RAW264.7 osteoclast precursors.
+experiments:
+- id: comparison
+  description: Mouse RAW264.7 osteoclast precursors. 30 ng/mL RANKL for 5 days versus no RANKL, both in 1% serum.
+  taxon:
+    id: NCBITaxon:10090
+    label: Mus musculus
+  assay: proteomics
+  replicate_unit: Pooled culture lysate
+  groups:
+  - id: test
+    label: RANKL in 1% serum
+  - id: reference
+    label: 1% serum without RANKL
+  design: Triplicate cultures per condition were pooled on day 5 before quantitative proteomics.
+  assessments:
+  - item: independent_replication
+    finding: problem
+    effect: weakens
+    note: Pooling the cultures before protein measurement yielded one proteomic channel per condition. Between-culture
+      variance cannot be estimated from the TMT ratios.
+gene_lists:
+- id: signed_proteins
+  experiment: comparison
+  made_by: authors
+  gene_sets:
+  - LIT:XIONG_RAW2647_RANKL_DAY5_PROTEOME_UP
+  - LIT:XIONG_RAW2647_RANKL_DAY5_PROTEOME_DN
+  test_groups:
+  - test
+  reference_groups:
+  - reference
+  selection: Additional file 1, Table S1, Sheet1. Use Tubulin Adjust at ≥2 or ≤0.5 (TMT 128 osteoclast/127 precursor);
+    map the worksheet Entrez ID and UniProt accession to a single official MGI symbol.
+enrichment_analyses:
+- id: cluego_reactome
+  gene_lists:
+  - signed_proteins
+  tool: ClueGO 2.1.7
+  annotation_source: Reactome
+  annotation_date: '2015-05-05'
+  method: Two-sided hypergeometric tests on the combined differential proteins. Of the 549 input proteins, 548
+    mapped to Reactome.
+  cutoff: Benjamini–Hochberg adjusted P ≤0.01
+  assessments:
+  - item: direction_separated
+    finding: problem
+    effect: weakens
+    note: The paper submitted 541 higher and eight lower protein entries together. Its results describe the combined
+      list and do not test enrichment in the small lower arm separately.
+  - item: multiple_testing
+    finding: ok
+    note: The Methods specify two-sided hypergeometric tests with Benjamini–Hochberg correction for the ClueGO
+      analysis.
