@@ -8,14 +8,11 @@ direction: DN
 series: SERIES:PEMMARI_OA_CHONDROCYTE_DEX_24H
 series_role: Lower expression after 1 µM dexamethasone for 24 h
 n_genes: 3753
-description: '3753 unique approved human genes with lower transcript abundance after 1 µM dexamethasone
-  for 24 h relative to untreated in Primary human osteoarthritic chondrocytes. Primary human chondrocytes
-  from osteoarthritic cartilage were exposed to 1 µM dexamethasone for 24 h or cultured untreated. Use
-  every row of Additional file 2, Table S2 (gene-level FDR < 0.05). This is the full list. The paper also
-  discusses a smaller subset passing a twofold cutoff. Table S2 gives signed linear fold changes. The
-  published Additional file 2, Table S2 identifies the relevant column or comparison as “Fold Change”.
-  This arm contains 3759 negative rows before HGNC normalization and deduplication. Complete HGNC accessions
-  take precedence. Clipped accessions fall back to unambiguous gene symbols. Source: https://pmc-oa-opendata.s3.amazonaws.com/PMC7670667.1/13075_2020_2289_MOESM2_ESM.pdf'
+description: 3753 distinct genes with lower RNA abundance in primary human osteoarthritic chondrocytes
+  treated with 1 µM dexamethasone for 24 h relative to untreated cells. Additional file 2, Table S2 reports
+  signed linear “Fold Change” values for all 7,371 genes with FDR < 0.05. The separate twofold subset
+  contains 480 higher and 755 lower genes. This arm has 3759 source rows before HGNC mapping and deduplication.
+  Complete accessions take precedence, with gene symbols used when an accession is clipped. https://pmc-oa-opendata.s3.amazonaws.com/PMC7670667.1/13075_2020_2289_MOESM2_ESM.pdf
 contexts:
 - term:
     id: CL:0000138
@@ -96,6 +93,26 @@ associations:
     explanation: The signed Table S2 rows give CCL2 (-5.43), CX3CL1 (-2.58), CXCL8 (-1.39). Values are
       signed linear fold changes.
   insight: confirmatory
+- term:
+    id: GO:0022617
+    label: extracellular matrix disassembly
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: MMP1 and MMP13 are lower collagenase transcripts after dexamethasone. Their decrease supports
+    an anticatabolic expression response in chondrocytes. Human GOA assigns 5 of 3753 lower members to
+    this term or a descendant (ADAMTS5, ENG, MMP1, MMP13, MMP14).
+  evidence:
+  - reference: url:https://pmc-oa-opendata.s3.amazonaws.com/PMC7670667.1/13075_2020_2289_MOESM2_ESM.pdf
+    reference_title: Pemmari et al., Additional file 2, Table S2
+    evidence_source: IN_VITRO
+    supports: SUPPORT
+    explanation: Table S2 reports signed linear fold changes of −2.85 for MMP1 and −4.08 for MMP13 relative
+      to untreated cells.
+  insight: confirmatory
 study_records:
 - PMID:33203447
 published_analyses:
@@ -104,8 +121,8 @@ published_analyses:
     with osteoarthritis as determined by RNA-Seq.
   analysis_role: original
   method: GOrilla ranked list enrichment
-  summary: Table 2 summarizes a ranked GOrilla GO analysis across changes in either direction. Its extracellular
-    matrix organization result is a whole-contrast result, distinct from the signed changes in Table S2.
+  summary: Recorded once for both signs. Table 2 reports extracellular matrix organization among GOrilla
+    results for large fold changes in either direction. The exact input ranking is unspecified.
   reported_terms:
   - reported_label: extracellular matrix organization
     authors_stance: highlighted

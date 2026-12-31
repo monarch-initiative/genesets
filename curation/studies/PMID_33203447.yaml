@@ -13,8 +13,8 @@ provenance:
   - full_text
   - supplement
   review_status: draft
-summary: Table 2 summarizes a ranked GOrilla GO analysis across changes in either direction. Its extracellular
-  matrix organization result is a whole-contrast result, distinct from the signed changes in Table S2.
+summary: Pemmari et al. measured RNA responses to dexamethasone in osteoarthritic chondrocytes. Supplementary
+  Table S2 supplies the signed membership. Table 2 separately reports ranked-list functional analysis.
 experiments:
 - id: expression
   description: Primary human osteoarthritic chondrocytes treated with 1 µM dexamethasone for 24 h versus
@@ -39,20 +39,23 @@ gene_lists:
   - test
   reference_groups:
   - control
-  selection: Primary human chondrocytes from osteoarthritic cartilage were exposed to 1 µM dexamethasone
-    for 24 h or cultured untreated. Use every row of Additional file 2, Table S2 (gene-level FDR < 0.05).
-    This is the full list. The paper also discusses a smaller subset passing a twofold cutoff. Table S2
-    gives signed linear fold changes.
+  selection: All 7,371 Table S2 rows with gene-level FDR < 0.05, split by the sign of linear fold change
+    relative to untreated cells.
   gene_sets:
   - LIT:PEMMARI_OA_CHONDROCYTE_DEX_24H_UP
   - LIT:PEMMARI_OA_CHONDROCYTE_DEX_24H_DN
+- id: gorilla_ranking
+  experiment: expression
+  made_by: authors
+  selection: The authors describe a ranking by fold-change magnitude across both directions. They do not
+    specify the complete input gene list or whether it was restricted to the twofold subset.
 enrichment_analyses:
 - id: published_enrichment
   gene_lists:
-  - signed_list
+  - gorilla_ranking
   tool: GOrilla ranked list enrichment
-  method: Table 2 summarizes a ranked GOrilla GO analysis across changes in either direction. Its extracellular
-    matrix organization result is a whole-contrast result, distinct from the signed changes in Table S2.
+  method: GOrilla ranked-list GO analysis. Table 2 summarizes terms associated with large changes in either
+    direction.
   assessments:
   - item: multiple_testing
     finding: ok
@@ -62,3 +65,9 @@ enrichment_analyses:
     effect: weakens
     note: The authors report results spanning genes with both signs. A term-level result in this analysis
       cannot establish its direction in either curated arm.
+  - item: input_list
+    finding: not_reported
+    note: The ranking is described qualitatively. Its size and exact membership are unspecified.
+    quotes:
+    - reference: PMID:33203447
+      snippet: genes with the largest fold changes into either direction
