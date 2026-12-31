@@ -13,7 +13,8 @@ description: Coukos et al. screened K562 erythroleukemia cells. Genome-wide CRIS
   affect fluorescence. Supplementary file 2, worksheet TA_WGS, supplies the gene-level results. Selection used
   Workbook 10% FDR flag equals 1, split by signed combined casTLE effect. This set contains the low phenotype
   hits. 214 selected source rows map to 214 distinct approved human symbols. The source column is labeled “10%
-  FDR”.
+  FDR”. Source symbols NCL and C3ORF17 map to NUCLEOLIN and RMP64, respectively. TAF10 and TAF12 also carry the
+  SAGA complex annotation. These shared TAFs alone provide little evidence for a distinct SAGA contribution.
 contexts:
 - term:
     id: EFO:0002067
@@ -31,10 +32,9 @@ associations:
   specificity: broadly_expressed
   seed_source: curator_added
   recovery_status: annotation_supported
-  curator_note: 1 of 214 hits carry this annotation, including DNAJC19. Mitochondrial localization is the biological
-    question motivating the reporter. DNAJC19 is the sole annotated hit, and loss of fluorescence can also arise
-    through altered reporter production. The interpretation rests on the named hits and assay design. This term
-    did not pass the Bonferroni cutoff.
+  curator_note: DNAJC19 is the sole member among 214 LOW hits carrying this annotation. Its signed workbook result
+    supports a possible contribution from mitochondrial protein localization. The sorted fluorescence readout
+    also depends on reporter production, and there is no gene-specific localization measurement here.
   evidence:
   - reference: PMID:34414886
     reference_title: An engineered transcriptional reporter of protein localization identifies regulators of mitochondrial
@@ -43,13 +43,6 @@ associations:
     supports: SUPPORT
     explanation: Supplementary file 2, worksheet TA_WGS, reports DNAJC19 (row 95, combined casTLE effect -4.4).
       These values document the selected phenotype of the targeted genes.
-  - reference: PMID:34414886
-    reference_title: An engineered transcriptional reporter of protein localization identifies regulators of mitochondrial
-      and ER membrane protein trafficking in high-throughput CRISPRi screens.
-    evidence_source: IN_VITRO
-    supports: NEUTRAL
-    snippet: three distinct HiLITR configurations to investigate mitochondrial TA protein insertion
-    explanation: The paper identifies the assay used to obtain the source table.
 - term:
     id: GO:0042254
     label: ribosome biogenesis
@@ -60,9 +53,9 @@ associations:
   seed_source: enrichment_recovered
   recovery_status: annotation_supported
   artifact_cause: screen_or_assay_artifact
-  curator_note: 63 of 214 hits carry this annotation, including BMS1, BOP1, DDX27, ESF1. Disrupting ribosome assembly
-    can reduce expression of the reporter itself. The numerous assembly-factor hits and strong enrichment make
-    this a prominent, broadly acting contribution to low signal.
+  curator_note: Sixty-three of 214 hits carry this annotation. BMS1, BOP1, DDX27 and ESF1 link the LOW phenotype
+    to ribosome assembly. The breadth of assembly-factor coverage and the dependence of this reporter on protein
+    synthesis support high confidence in a general contribution to signal.
   evidence:
   - reference: PMID:34414886
     reference_title: An engineered transcriptional reporter of protein localization identifies regulators of mitochondrial
@@ -82,14 +75,14 @@ associations:
     id: GO:0000502
     label: proteasome complex
   aspect: cellular_component
-  category: marker_driven_plausible
-  confidence: low
+  category: nonspecific
+  confidence: medium
   specificity: broadly_expressed
   seed_source: enrichment_recovered
   recovery_status: annotation_supported
-  curator_note: 12 of 214 hits carry this annotation, including PSMA1, PSMA3, PSMB1, PSMB2. Proteasome subunits
-    span both ring families. Protein turnover can alter reporter output through several routes, and this screen
-    does not determine which substrate changed.
+  curator_note: Twelve of 214 hits carry this annotation, including PSMA1, PSMA3, PSMB1 and PSMB2. The authors
+    report proteasome function among LOW hits. The subunits span both ring families, supporting a general contribution
+    from protein turnover. The screen leaves the relevant substrate and any contribution from cell fitness unresolved.
   evidence:
   - reference: PMID:34414886
     reference_title: An engineered transcriptional reporter of protein localization identifies regulators of mitochondrial
@@ -99,9 +92,233 @@ associations:
     explanation: Supplementary file 2, worksheet TA_WGS, reports PSMA1 (row 46, combined casTLE effect -5.8),
       PSMA3 (row 160, combined casTLE effect -4), PSMB1 (row 139, combined casTLE effect -5.2). These values document
       the selected phenotype of the targeted genes.
+  - reference: PMID:34414886
+    reference_title: An engineered transcriptional reporter of protein localization identifies regulators of mitochondrial
+      and ER membrane protein trafficking in high-throughput CRISPRi screens.
+    evidence_source: IN_VITRO
+    supports: SUPPORT
+    explanation: The authors report this LOW population result in Figure 2—figure supplement 1. A general turnover
+      contribution is a curator interpretation.
+    snippet: proteasome function in the low mCherry cell population
   enrichment_stats:
     method: fisher
     p_adjust_method: bonferroni
     p_value: 7.712639e-13
     p_adjust: 3.23684e-08
     overlap: 12
+  artifact_cause: screen_or_assay_artifact
+- term:
+    id: GO:0016592
+    label: mediator complex
+  aspect: cellular_component
+  category: nonspecific
+  confidence: high
+  specificity: broadly_expressed
+  seed_source: enrichment_recovered
+  recovery_status: annotation_supported
+  artifact_cause: screen_or_assay_artifact
+  curator_note: 10 of 214 hits carry this annotation, including MED16, MED25, MED7, MED12. Multiple Mediator subunits
+    have the same LOW phenotype. The authors specifically identify Mediator among the gene-expression hits that
+    can lower the transcriptional reporter signal.
+  evidence:
+  - reference: PMID:34414886
+    reference_title: An engineered transcriptional reporter of protein localization identifies regulators of mitochondrial
+      and ER membrane protein trafficking in high-throughput CRISPRi screens.
+    evidence_source: IN_VITRO
+    supports: SUPPORT
+    explanation: Supplementary file 2, worksheet TA_WGS, gives the signed combined casTLE effects for MED16 (row
+      8, effect -5.3), MED25 (row 9, effect -6.4), MED7 (row 134, effect -4.8), MED12 (row 51, effect -4.1).
+  - reference: PMID:34414886
+    reference_title: An engineered transcriptional reporter of protein localization identifies regulators of mitochondrial
+      and ER membrane protein trafficking in high-throughput CRISPRi screens.
+    evidence_source: IN_VITRO
+    supports: SUPPORT
+    explanation: The Figure 2 results identify these groups among the gene-expression-related false positives.
+    snippet: including ribosome subunits, mediator complex subunits, and mRNA binding proteins
+  enrichment_stats:
+    method: fisher
+    p_adjust_method: bonferroni
+    p_value: 5.255284e-12
+    p_adjust: 2.205538e-07
+    overlap: 10
+- term:
+    id: GO:0005669
+    label: transcription factor TFIID complex
+  aspect: cellular_component
+  category: nonspecific
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  artifact_cause: screen_or_assay_artifact
+  curator_note: 6 of 214 hits carry this annotation, including TAF4, TAF5, TAF10, TAF12, TAF13. Multiple TFIID
+    subunits implicate basal transcription, which the fluorescent readout requires. Several targeted TAFs are
+    shared between complexes, limiting attribution to a particular transcriptional mechanism. This judgment rests
+    on the named members and assay design. The term fell outside significant enrichment.
+  evidence:
+  - reference: PMID:34414886
+    reference_title: An engineered transcriptional reporter of protein localization identifies regulators of mitochondrial
+      and ER membrane protein trafficking in high-throughput CRISPRi screens.
+    evidence_source: IN_VITRO
+    supports: SUPPORT
+    explanation: Supplementary file 2, worksheet TA_WGS, gives the signed combined casTLE effects for TAF4 (row
+      128, effect -4), TAF5 (row 220, effect -5.1), TAF10 (row 123, effect -5.1), TAF12 (row 154, effect -5).
+- term:
+    id: GO:0032039
+    label: integrator complex
+  aspect: cellular_component
+  category: nonspecific
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  artifact_cause: screen_or_assay_artifact
+  curator_note: 4 of 214 hits carry this annotation, including INTS2, INTS3, INTS5, INTS8. Four Integrator subunits
+    have concordant effects. Their roles in RNA production provide a plausible route to reduced reporter output.
+    The sort cannot distinguish this effect from changes in protein trafficking. This judgment rests on the named
+    members and assay design. The term fell outside significant enrichment.
+  evidence:
+  - reference: PMID:34414886
+    reference_title: An engineered transcriptional reporter of protein localization identifies regulators of mitochondrial
+      and ER membrane protein trafficking in high-throughput CRISPRi screens.
+    evidence_source: IN_VITRO
+    supports: SUPPORT
+    explanation: Supplementary file 2, worksheet TA_WGS, gives the signed combined casTLE effects for INTS2 (row
+      36, effect -4.7), INTS3 (row 52, effect -4.2), INTS5 (row 54, effect -5.2), INTS8 (row 26, effect -5.4).
+- term:
+    id: GO:0016593
+    label: Cdc73/Paf1 complex
+  aspect: cellular_component
+  category: nonspecific
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: enrichment_recovered
+  recovery_status: annotation_supported
+  artifact_cause: screen_or_assay_artifact
+  curator_note: 4 of 214 hits carry this annotation, including CTR9, LEO1, PAF1, RTF1. Four subunits of the PAF1
+    transcriptional complex yield the same LOW phenotype. Perturbing transcription of a reporter can lower its
+    signal independently of targeting.
+  evidence:
+  - reference: PMID:34414886
+    reference_title: An engineered transcriptional reporter of protein localization identifies regulators of mitochondrial
+      and ER membrane protein trafficking in high-throughput CRISPRi screens.
+    evidence_source: IN_VITRO
+    supports: SUPPORT
+    explanation: Supplementary file 2, worksheet TA_WGS, gives the signed combined casTLE effects for CTR9 (row
+      25, effect -5.7), LEO1 (row 14, effect -5.9), PAF1 (row 75, effect -5.4), RTF1 (row 111, effect -4.2).
+  enrichment_stats:
+    method: fisher
+    p_adjust_method: bonferroni
+    p_value: 4.71726e-07
+    p_adjust: 0.0197974
+    overlap: 4
+- term:
+    id: GO:0006354
+    label: DNA-templated transcription elongation
+  aspect: biological_process
+  category: nonspecific
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: enrichment_recovered
+  recovery_status: annotation_supported
+  artifact_cause: screen_or_assay_artifact
+  curator_note: 11 of 214 hits carry this annotation, including ELL, SUPT5H, SUPT6H, POLR2C. Elongation factors
+    and polymerase subunits extend the transcriptional signal beyond the PAF1 complex. Dependence of reporter
+    production on transcription makes this a plausible general effect.
+  evidence:
+  - reference: PMID:34414886
+    reference_title: An engineered transcriptional reporter of protein localization identifies regulators of mitochondrial
+      and ER membrane protein trafficking in high-throughput CRISPRi screens.
+    evidence_source: IN_VITRO
+    supports: SUPPORT
+    explanation: Supplementary file 2, worksheet TA_WGS, gives the signed combined casTLE effects for ELL (row
+      189, effect -4.4), SUPT5H (row 13, effect -5.9), SUPT6H (row 7, effect -7.5), POLR2C (row 77, effect -4.9).
+  enrichment_stats:
+    method: fisher
+    p_adjust_method: bonferroni
+    p_value: 5.402151e-10
+    p_adjust: 2.267175e-05
+    overlap: 11
+- term:
+    id: GO:0022626
+    label: cytosolic ribosome
+  aspect: cellular_component
+  category: nonspecific
+  confidence: high
+  specificity: broadly_expressed
+  seed_source: enrichment_recovered
+  recovery_status: annotation_supported
+  artifact_cause: screen_or_assay_artifact
+  curator_note: 44 of 214 hits carry this annotation, including RPL4, RPL5, RPS5, RPS6. The LOW hits span both
+    cytosolic ribosome subunits. The paper identifies ribosomal subunits as a source of gene-expression effects
+    in this reporter.
+  evidence:
+  - reference: PMID:34414886
+    reference_title: An engineered transcriptional reporter of protein localization identifies regulators of mitochondrial
+      and ER membrane protein trafficking in high-throughput CRISPRi screens.
+    evidence_source: IN_VITRO
+    supports: SUPPORT
+    explanation: Supplementary file 2, worksheet TA_WGS, gives the signed combined casTLE effects for RPL4 (row
+      176, effect -3.6), RPL5 (row 94, effect -3.3), RPS5 (row 90, effect -3.8), RPS6 (row 184, effect -3.4).
+  - reference: PMID:34414886
+    reference_title: An engineered transcriptional reporter of protein localization identifies regulators of mitochondrial
+      and ER membrane protein trafficking in high-throughput CRISPRi screens.
+    evidence_source: IN_VITRO
+    supports: SUPPORT
+    explanation: The Figure 2 results identify these groups among the gene-expression-related false positives.
+    snippet: including ribosome subunits, mediator complex subunits, and mRNA binding proteins
+  enrichment_stats:
+    method: fisher
+    p_adjust_method: bonferroni
+    p_value: 7.010095e-56
+    p_adjust: 2.941997e-51
+    overlap: 44
+- term:
+    id: GO:0002181
+    label: cytoplasmic translation
+  aspect: biological_process
+  category: nonspecific
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: enrichment_recovered
+  recovery_status: annotation_supported
+  artifact_cause: screen_or_assay_artifact
+  curator_note: 45 of 214 hits carry this annotation, including EIF3G, EIF3I, RPL4, RPS6. Initiation factors EIF3G
+    and EIF3I accompany many of the same ribosomal proteins. These hits support reporter sensitivity to translation.
+    The translation and ribosome annotations substantially overlap.
+  evidence:
+  - reference: PMID:34414886
+    reference_title: An engineered transcriptional reporter of protein localization identifies regulators of mitochondrial
+      and ER membrane protein trafficking in high-throughput CRISPRi screens.
+    evidence_source: IN_VITRO
+    supports: SUPPORT
+    explanation: Supplementary file 2, worksheet TA_WGS, gives the signed combined casTLE effects for EIF3G (row
+      148, effect -2.6), EIF3I (row 28, effect -5.3), RPL4 (row 176, effect -3.6), RPS6 (row 184, effect -3.4).
+  enrichment_stats:
+    method: fisher
+    p_adjust_method: bonferroni
+    p_value: 4.01837e-50
+    p_adjust: 1.686429e-45
+    overlap: 45
+- term:
+    id: GO:0009165
+    label: nucleotide biosynthetic process
+  aspect: biological_process
+  category: nonspecific
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  artifact_cause: screen_or_assay_artifact
+  curator_note: 11 of 214 hits carry this annotation, including ADSL, GART, PFAS, CAD, UMPS, CTPS1. The named
+    purine and pyrimidine biosynthetic enzymes support a metabolic contribution to the LOW arm. An indirect effect
+    on growth or reporter production is plausible. This screen supplies no nucleotide-pool measurement. This judgment
+    rests on the named members and assay design. The term fell outside significant enrichment.
+  evidence:
+  - reference: PMID:34414886
+    reference_title: An engineered transcriptional reporter of protein localization identifies regulators of mitochondrial
+      and ER membrane protein trafficking in high-throughput CRISPRi screens.
+    evidence_source: IN_VITRO
+    supports: SUPPORT
+    explanation: Supplementary file 2, worksheet TA_WGS, gives the signed combined casTLE effects for ADSL (row
+      195, effect -2.6), GART (row 170, effect -4.8), PFAS (row 23, effect -4.8), CAD (row 6, effect -6.1).
