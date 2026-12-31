@@ -1,0 +1,129 @@
+gene_set_id: LIT:KIRMAN_2026_HERC3_KO_FEMALE_VS_MALE_RETINA_DN
+gene_set_name: KIRMAN_2026_HERC3_KO_FEMALE_VS_MALE_RETINA_DN
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:10090
+  label: Mus musculus
+direction: DN
+n_genes: 90
+description: >-
+  Genes lower in the neuroretinas of young Herc3 knockout female mice than in
+  knockout males (n = 4 females, 5 males, 8 to 10 weeks, before any
+  thinning), from Kirman et al. (Biol Sex Differ 2026, PMID:43229251,
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC13898252/).
+  MEMBERSHIP: Supplementary Table 3, edgeR nominal p below 0.01, log2CPM
+  above 0 and at least twofold lower, after removing the five Y-linked and
+  testis genes shared with the wild-type sex comparison (Myoz3, Kdm5d, Uty,
+  Ddx3y, Eif2s3y). No false discovery cut was applied. Uba1y, also on the Y
+  chromosome, was not removed and is kept here as published.
+  DESIGN AND BACKGROUND: the driving hypothesis was that female sex speeds
+  outer retinal degeneration in Herc3 knockouts, which the imaging and ERG
+  data support at 12 to 16 months. The transcriptome only compares knockout
+  females with knockout males; genes were dropped only when they also changed
+  the same way between wild-type females and males at the same cut, which is
+  not a test of a genotype by sex interaction. Samples came from two
+  sequencing batches combined with ComBat-seq.
+  INTERPRETATION: the clearest signal is pigment cell genes (Dct, Tyrp1,
+  Pmel, Mlana, Mlph), 14-fold over the genome for melanosome. These are made
+  by the retinal pigment epithelium and choroidal melanocytes, not the
+  neuroretina, so they most likely track how much pigmented tissue came away
+  with each dissected retina. The authors read the same genes as reduced
+  pigment and lipid transport. Inflammatory genes (Il1a, Il23a, Ccr1, Tlr7,
+  Tlr8, Clec4e, Cd163) are also lower in young females, while the authors
+  report more microglial activation in old females.
+contexts:
+- term:
+    id: UBERON:0000966
+    label: retina
+  context_type: anatomical_structure
+  role_note: Neuroretinas from both eyes of each 8 to 10 week old mouse, pooled per animal after PBS perfusion.
+- term:
+    id: PR:000032644
+    label: probable E3 ubiquitin-protein ligase HERC3
+  context_type: genetic_perturbation
+  role_note: Both groups are Herc3 knockout (CRISPR-Cas9); the comparison is female against male.
+associations:
+- term:
+    id: GO:0042470
+    label: melanosome
+  seed_source: curator_added
+  aspect: cellular_component
+  category: nonspecific
+  confidence: medium
+  specificity: cell_type_specific
+  recovery_status: annotation_supported
+  artifact_cause: screen_or_assay_artifact
+  curator_note: >-
+    Five carriers (Dct, Mlana, Mlph, Pmel, Tyrp1), 14-fold over the mouse
+    genome (p about 3e-5); melanin biosynthetic process carries three of them
+    at 86-fold. These genes belong to pigmented cells outside the
+    neuroretina, so a difference in carried-over tissue between the two
+    groups explains them better than a sex effect on the retina.
+  evidence:
+  - reference: PMID:43229251
+    reference_title: "Female sex accelerates retinal neurodegeneration in Herc3-deficient mice."
+    supports: SUPPORT
+    evidence_source: MODEL_ORGANISM
+    snippet: metabolism and transport of lipids/pigments/hormones
+    explanation: The authors fold these pigment genes into a downregulated lipid and pigment metabolism theme.
+- term:
+    id: GO:0006954
+    label: inflammatory response
+  seed_source: curator_added
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  specificity: broadly_expressed
+  recovery_status: annotation_supported
+  curator_note: >-
+    Ten carriers (Bmp2, Ccl21a, Ccr1, Dsg1b, Fosl2, Gja1, Il1a, Ms4a6d,
+    Sod3, Timp1), 6.0-fold over the genome (p about 6e-6). Myeloid genes in
+    the list (Ccr1, Clec4e, Cd163, Tlr7, Tlr8) may come from perivascular or
+    choroidal macrophages as much as from microglia. Lower in young females,
+    the opposite of the authors' microglial activation in old females.
+- term:
+    id: GO:0031012
+    label: extracellular matrix
+  seed_source: curator_added
+  aspect: cellular_component
+  category: marker_driven_plausible
+  confidence: low
+  specificity: broadly_expressed
+  recovery_status: annotation_supported
+  curator_note: >-
+    Seven carriers, including Fbln1, Fbn2 and Timp1, 3.8-fold over the genome
+    (p about 0.002); the authors' extracellular matrix theme. Matrix
+    organization itself is not enriched (one carrier).
+published_analyses:
+- reference: PMID:43229251
+  reference_title: "Female sex accelerates retinal neurodegeneration in Herc3-deficient mice."
+  analysis_role: original
+  tool: GSEA
+  method: >-
+    Gene set enrichment analysis with GO biological process and Reactome
+    collections, top 30 terms in each direction kept at absolute NES above
+    1.5 and FDR below 0.25, then grouped by hand into themes shared by both
+    collections.
+  annotation_source: GO
+  membership_size: 90
+  membership_note: GSEA used the ranked comparison, not these 90 genes; this file holds the published down list.
+  correction: GSEA FDR
+  correction_status: corrected
+  flaws:
+  - type: input_differs_from_published_list
+    note: >-
+      GSEA ranks all genes, so its themes need not show in the 90 genes; the
+      pigment and inflammatory genes here are what carries the authors'
+      lipid and pigment and immune themes in the DEG list.
+  - type: tool_or_settings_not_reported
+    note: >-
+      No GSEA version, ranking metric, permutation type or gene set release is
+      given.
+  significance_threshold: 0.25
+  data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13898252/
+  summary: >-
+    Figure 5: four down themes in knockout females, extracellular matrix and
+    structural development, cell differentiation and organ development, lipid,
+    pigment and hormone metabolism and transport, and inflammatory and immune
+    processes.
+  snippet: Top 30 pathways were selected for GOBP and REACTOME bubble plots after normalized enrichment score, |NES| >1.5, FDR < 0.25 cutoffs

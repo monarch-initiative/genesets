@@ -1,0 +1,107 @@
+gene_set_id: LIT:KIRMAN_2026_HERC3_KO_FEMALE_VS_MALE_RETINA_UP
+gene_set_name: KIRMAN_2026_HERC3_KO_FEMALE_VS_MALE_RETINA_UP
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:10090
+  label: Mus musculus
+direction: UP
+n_genes: 53
+description: >-
+  Genes higher in the neuroretinas of young Herc3 knockout female mice than
+  in knockout males (n = 4 females, 5 males, 8 to 10 weeks, before any
+  thinning), from Kirman et al. (Biol Sex Differ 2026, PMID:43229251,
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC13898252/).
+  MEMBERSHIP: Supplementary Table 3, edgeR nominal p below 0.01, log2CPM
+  above 0 and at least twofold higher, after removing Xist, which also
+  differs between wild-type females and males. No false discovery cut was
+  applied.
+  DESIGN AND BACKGROUND: as for the paired down set; the comparison is
+  knockout females against knockout males, with no test of a genotype by sex
+  interaction.
+  INTERPRETATION: the authors' headline up themes from GSEA, mitochondrial
+  respiration and translation, have no support in this list: 3 of the 53
+  genes are annotated to the mitochondrion (fewer than expected), and none to
+  translation. Genome maintenance has three carriers (Eme1, Orc1, Ticrr).
+  Much of the rest is tissue that is not neuroretina: Krt12 is a corneal
+  keratin, F2, F10, Fgg and Spp2 are plasma proteins made by the liver, and
+  Tnp1 and Sycp3 are germ cell genes, which points to carryover or count
+  noise at a nominal cut rather than a coherent retinal program. Oxtr, the
+  oxytocin receptor, is the most significant gene after Xist.
+contexts:
+- term:
+    id: UBERON:0000966
+    label: retina
+  context_type: anatomical_structure
+  role_note: Neuroretinas from both eyes of each 8 to 10 week old mouse, pooled per animal after PBS perfusion.
+- term:
+    id: PR:000032644
+    label: probable E3 ubiquitin-protein ligase HERC3
+  context_type: genetic_perturbation
+  role_note: Both groups are Herc3 knockout (CRISPR-Cas9); the comparison is female against male.
+associations:
+- term:
+    id: GO:0006260
+    label: DNA replication
+  seed_source: curator_added
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  specificity: broadly_expressed
+  recovery_status: annotation_supported
+  curator_note: >-
+    Three carriers (Eme1, Orc1, Ticrr), 9.4-fold over the mouse genome (p
+    about 0.004). The only part of the authors' genome maintenance theme
+    present in the DEG list.
+  evidence:
+  - reference: PMID:43229251
+    reference_title: "Female sex accelerates retinal neurodegeneration in Herc3-deficient mice."
+    supports: SUPPORT
+    evidence_source: MODEL_ORGANISM
+    snippet: downregulation of baseline structural, metabolic, and inflammatory programs, alongside a robust upregulation of mitochondrial, translational, and genomic maintenance networks
+    explanation: The authors' up themes, of which only genome maintenance has carriers in this list.
+- term:
+    id: GO:0007596
+    label: blood coagulation
+  seed_source: curator_added
+  aspect: biological_process
+  category: nonspecific
+  confidence: low
+  specificity: cell_type_specific
+  recovery_status: annotation_supported
+  artifact_cause: screen_or_assay_artifact
+  curator_note: >-
+    Four carriers (Angptl7, F10, F2, Fgg), 18-fold over the genome (p about
+    7e-5). F2, F10 and Fgg are liver plasma proteins that retina does not
+    normally make, so this more likely reflects contamination or low counts
+    than a female retinal program. Not discussed by the authors.
+published_analyses:
+- reference: PMID:43229251
+  reference_title: "Female sex accelerates retinal neurodegeneration in Herc3-deficient mice."
+  analysis_role: original
+  tool: GSEA
+  method: >-
+    Gene set enrichment analysis with GO biological process and Reactome
+    collections, top 30 terms in each direction kept at absolute NES above
+    1.5 and FDR below 0.25, then grouped by hand into themes shared by both
+    collections.
+  annotation_source: GO
+  membership_size: 53
+  membership_note: GSEA used the ranked comparison, not these 53 genes; this file holds the published up list.
+  correction: GSEA FDR
+  correction_status: corrected
+  flaws:
+  - type: input_differs_from_published_list
+    note: >-
+      The headline mitochondrial and translation themes come from the GSEA
+      ranking and have almost no carriers among the 53 up genes.
+  - type: tool_or_settings_not_reported
+    note: >-
+      No GSEA version, ranking metric, permutation type or gene set release is
+      given.
+  significance_threshold: 0.25
+  data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13898252/
+  summary: >-
+    Figure 5: three up themes in knockout females, mitochondrial energy
+    metabolism and respiratory chain, protein translation and RNA processing,
+    and DNA replication, repair and genome maintenance.
+  snippet: enrichment analyses revealed three major categories of upregulated networks in Herc3-/- females
