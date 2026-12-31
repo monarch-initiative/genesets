@@ -1,0 +1,74 @@
+gene_set_id: LIT:HIJAZI_HL60_TRAMETINIB_PHOSPHOPROTEOME_DN
+gene_set_name: HIJAZI_HL60_TRAMETINIB_PHOSPHOPROTEOME_DN
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 58
+description: 'Genes encoding proteins with lower phosphopeptide signal in HL-60 myeloid leukemia cells after 500 nM
+  trametinib for 1 h versus DMSO. Dataset 1 reports three biological replicates with two technical runs per condition.
+  Join matched rows from ids, pvalues and Log2FoldChange. Require a reported P < 0.05, absolute log2 change > 1, and
+  explicit serine, threonine or tyrosine site assignments throughout the site label. Require the listed UniProt accessions
+  to resolve to one approved HGNC gene. Drop genes with qualifying sites in opposite directions. The workbook labels
+  the statistic pvalue and does not document an adjusted value for this column. Site intensity can reflect protein
+  abundance as well as phosphorylation. Dataset 1, HL60 MEKi_vs_HL60 Control. Supplement: https://pmc-oa-opendata.s3.amazonaws.com/PMC9184568.1/mmc2.zip'
+series: SERIES:HIJAZI_HL60_TRAMETINIB_PHOSPHOPROTEOME
+series_role: Lower phosphopeptide signal after 500 nM trametinib for 1 h versus DMSO in HL60.
+contexts:
+- context_type: cell_line
+  term:
+    id: EFO:0002793
+    label: HL-60
+  role_note: The investigators measured the response in HL-60 myeloid leukemia cells.
+- context_type: chemical_perturbagen
+  term:
+    id: CHEBI:75998
+    label: trametinib
+  role_note: The test culture received 500 nM trametinib for 1 h.
+associations:
+- term:
+    id: GO:0070371
+    label: ERK1 and ERK2 cascade
+  aspect: biological_process
+  category: core_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: Dataset 1 reports lower activation-loop phosphosite signals for MAPK1 at threonine 185 (−4.57) and
+    tyrosine 187 (−3.63), and MAPK3 at tyrosine 204 (−10.35), in log2 units. Both proteins carry human GOA annotations
+    to the ERK cascade or its descendants, accounting for 2 of 58 lower-arm members.
+  evidence:
+  - reference: PMID:35513296
+    reference_title: eEF2K Activity Determines Synergy to Cotreatment of Cancer Cells With PI3K and MEK Inhibitors.
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    snippet: the activity markers p-ERK1/2 for MAPK pathway
+    explanation: The authors report lower ERK phosphorylation in their inhibitor time point and compare single and
+      combined treatments. Dataset 1 confirms the direction and individual residues for trametinib alone versus DMSO
+      in HL-60 cells.
+- term:
+    id: GO:0006417
+    label: regulation of translation
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: Translation regulators, including RPS6KA1 and RPS6KB1, carry sites with lower signal. The phosphopeptide
+    measurements do not quantify translation rate. 7 of 58 members have human GOA annotations to this term or its
+    descendants. Examples with signed log2 changes include RPS6KA1 (threonine 359, -5.60), LARP4B (threonine 566,
+    -3.65), NPM1 (serine 243, -3.12), RPS6KB1 (threonine 444, -2.06).
+  evidence:
+  - reference: PMID:35513296
+    reference_title: eEF2K Activity Determines Synergy to Cotreatment of Cancer Cells With PI3K and MEK Inhibitors.
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    snippet: ERK2 (MAPK1), and RSK1 (RPS6KA1)
+    explanation: This passage identifies MAPK pathway phosphoproteins across inhibitor comparisons. The trametinib-only
+      worksheet column documents the lower RPS6KA1 signal in this arm. Human GOA links these members to regulation
+      of translation.
