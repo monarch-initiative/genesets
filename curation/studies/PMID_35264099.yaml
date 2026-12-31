@@ -1,0 +1,77 @@
+study_id: PMID:35264099
+title: Transcriptomic profiling of the telomerase transformed Mesenchymal stromal cells derived adipocytes
+  in response to rosiglitazone.
+year: 2022
+publication_status:
+  status: current
+  checked_on: '2026-12-31'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2026-12-31'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: Al-Ali et al. compared RNA in iMSC3-derived adipocytes after distinct induction regimens. The
+  BvsC worksheet contrasts induction-only rosiglitazone with a drug-free regimen.
+experiments:
+- id: expression
+  description: Group C received rosiglitazone only during induction. Both arms differentiated. The normalized
+    replicate columns establish the sign as C relative to B.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: bulk_rna_seq
+  replicate_unit: Independent iMSC3 adipocyte differentiation experiment, three per condition.
+  groups:
+  - id: test
+    label: 2 µM rosiglitazone during induction (group C)
+    n_samples: 3
+  - id: control
+    label: drug-free adipogenic differentiation (group B)
+    n_samples: 3
+gene_lists:
+- id: up
+  made_by: authors
+  experiment: expression
+  test_groups:
+  - test
+  reference_groups:
+  - control
+  selection: Additional file 2, BvsC, higher expression. Read the released signed DESeq2 rows with adjusted
+    P < 0.05. No additional fold-change threshold.
+  gene_sets:
+  - LIT:AL_ALI_IMSC3_ADIPOCYTE_ROSIGLITAZONE_INDUCTION_UP
+- id: dn
+  made_by: authors
+  experiment: expression
+  test_groups:
+  - test
+  reference_groups:
+  - control
+  selection: Additional file 2, BvsC, lower expression. Read the released signed DESeq2 rows with adjusted
+    P < 0.05. No additional fold-change threshold.
+  gene_sets:
+  - LIT:AL_ALI_IMSC3_ADIPOCYTE_ROSIGLITAZONE_INDUCTION_DN
+enrichment_analyses:
+- id: go_up
+  gene_lists:
+  - up
+  tool: clusterProfiler
+  method: Sign-specific GO enrichment, CvsB_Up. The table reports adjusted P-value as reported in the
+    signed worksheet.
+  assessments:
+  - item: direction_separated
+    finding: ok
+    note: Separate published workbooks or sheets report the higher and lower gene lists.
+- id: go_dn
+  gene_lists:
+  - dn
+  tool: clusterProfiler
+  method: Sign-specific GO enrichment, CvsB_Down. The table reports adjusted P-value as reported in the
+    signed worksheet.
+  assessments:
+  - item: direction_separated
+    finding: ok
+    note: Separate published workbooks or sheets report the higher and lower gene lists.
