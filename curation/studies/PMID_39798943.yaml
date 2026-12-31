@@ -1,0 +1,51 @@
+study_id: PMID:39798943
+title: 'Similar, but not the same: multiomics comparison of human valve interstitial cells and osteoblast osteogenic
+  differentiation expanded with an estimation of data-dependent and data-independent PASEF proteomics.'
+year: 2025
+publication_status:
+  status: current
+  checked_on: '2026-12-31'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2026-12-31'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: Primary valve interstitial cells from calcified human valves were compared after induction of osteogenic
+  differentiation. The paper notes that the limited biological replication restricts sensitivity to donor heterogeneity.
+experiments:
+- id: cultures
+  description: Primary human aortic valve interstitial cells from calcified valves after ten days in osteogenic
+    medium versus standard culture.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: proteomics
+  replicate_unit: Primary cell culture from a valve donor
+  design: The same donor material was used for transcriptomics and proteomics. The deposited DIA contrast reports
+    changes at day ten.
+  groups:
+  - id: test
+    label: Day-ten osteogenic differentiation
+  - id: control
+    label: Standard cultivation
+gene_lists:
+- id: signed_abundance
+  made_by: curator
+  experiment: cultures
+  gene_sets:
+  - LIT:LOBOV_VALVE_INTERSTITIAL_OSTEOGENIC_PROTEOME_UP
+  - LIT:LOBOV_VALVE_INTERSTITIAL_OSTEOGENIC_PROTEOME_DN
+  test_groups:
+  - test
+  reference_groups:
+  - control
+  selection: Supplementary 1, DIA VIC worksheet. Use finite limma logFC with absolute magnitude >1 and adj.P.Val
+    <0.05. Both directions use this single DIA contrast.
+  assessments:
+  - item: error_rate_control
+    finding: ok
+    note: The DIA VIC table supplies limma-derived adjusted P values for the protein contrast. The gene list applies
+      the adjusted threshold and magnitude cutoff together.
