@@ -1,0 +1,84 @@
+study_id: PMID:29459627
+title: Understanding the functional role of genistein in the bone differentiation in mouse osteoblastic
+  cell line MC3T3-E1 by RNA-seq analysis.
+year: 2018
+publication_status:
+  status: corrected
+  checked_on: '2026-12-31'
+  notice: PMID:29666378
+provenance:
+  assessor: ai_agent
+  assessed_on: '2026-12-31'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: Kim et al. profiled differentiation in genistein-treated osteoblast-like cells. Table 5 supplies
+  the signed genes. The journal corrected the qPCR figure (PMID:29666378).
+experiments:
+- id: expression
+  description: RNA sequencing of three MC3T3-E1 cultures per condition during osteoblast differentiation.
+  taxon:
+    id: NCBITaxon:10090
+    label: Mus musculus
+  assay: bulk_rna_seq
+  replicate_unit: MC3T3-E1 cell culture RNA sample, three per condition.
+  groups:
+  - id: treated
+    label: 10 µM genistein
+    n_samples: 3
+  - id: control
+    label: untreated control
+    n_samples: 3
+gene_lists:
+- id: up
+  made_by: authors
+  experiment: expression
+  test_groups:
+  - treated
+  reference_groups:
+  - control
+  selection: Supplementary Table 5, UP rows. Read the sign of log2FC in Supplementary_Table5. The published
+    list uses q < 0.05 and a greater than 1.5-fold difference. Rows without a unique official mouse symbol
+    were excluded, including unnamed loci and compound gene labels.
+  gene_sets:
+  - LIT:KIM_MC3T3_E1_GENISTEIN_UP
+- id: down
+  made_by: authors
+  experiment: expression
+  test_groups:
+  - treated
+  reference_groups:
+  - control
+  selection: Supplementary Table 5, DN rows. Read the sign of log2FC in Supplementary_Table5. The published
+    list uses q < 0.05 and a greater than 1.5-fold difference. Rows without a unique official mouse symbol
+    were excluded, including unnamed loci and compound gene labels.
+  gene_sets:
+  - LIT:KIM_MC3T3_E1_GENISTEIN_DN
+- id: combined
+  made_by: authors
+  experiment: expression
+  test_groups:
+  - treated
+  reference_groups:
+  - control
+  selection: Both signs of the 132 author-released DEG rows supplied the pooled DAVID input.
+enrichment_analyses:
+- id: pooled_david
+  gene_lists:
+  - combined
+  tool: DAVID
+  method: KEGG and GO over-representation on the combined DEGs. Supplementary Table 6 reports Benjamini-adjusted
+    values.
+  assessments:
+  - item: direction_separated
+    finding: problem
+    effect: weakens
+    note: Pooling both signs prevents attribution of the reported enrichment to either arm.
+  - item: multiple_testing
+    finding: ok
+    note: The authors evaluated enrichment with Benjamini-adjusted values.
+    quotes:
+    - reference: PMID:29459627
+      snippet: also significantly enriched (Benjamini p-value < 0.05) in several GO terms.
