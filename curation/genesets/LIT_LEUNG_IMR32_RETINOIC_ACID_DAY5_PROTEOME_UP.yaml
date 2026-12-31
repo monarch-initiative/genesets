@@ -6,13 +6,20 @@ taxon:
   label: Homo sapiens
 direction: UP
 n_genes: 560
-description: 'Genes encoding proteins with higher abundance in IMR-32 human neuroblastoma cells on day 5 of differentiation
-  with 8 µM all-trans-retinoic acid versus their day-zero baseline. Table S4 IMR DEPs, day-five/day-zero abundance
-  ratio and its Benjamini-adjusted P ≤0.05. Ratios above one enter UP and ratios below one enter DN. Membership
-  source: https://pmc-oa-opendata.s3.amazonaws.com/PMC10816102.1/ijms-25-01047-s001.zip'
+description: 'Leung et al. (PMID:38256121) measured protein abundance in human IMR-32 neuroblastoma cells during
+  differentiation with 8 µM all-trans-retinoic acid. Supplementary Table S4 compares day five with the day-zero
+  baseline. Time in culture therefore accompanies retinoic acid exposure. This arm contains proteins with higher
+  abundance on day five, using a day-five/day-zero ratio above one and Benjamini-adjusted P ≤0.05. Of 564 qualifying
+  protein entries, 4 lacked an unambiguous approved gene assignment (A0A0B4J2D5, P12532, P22392, Q7Z4V5), leaving
+  560 distinct genes. Membership source: https://pmc-oa-opendata.s3.amazonaws.com/PMC10816102.1/ijms-25-01047-s001.zip'
 series: SERIES:LEUNG_IMR32_RETINOIC_ACID_DAY5_PROTEOME
-series_role: Proteins with higher abundance in the experimental group relative to its reference.
+series_role: Proteins with higher abundance on day five relative to day zero.
 contexts:
+- context_type: cell_type
+  term:
+    id: CL:0000031
+    label: neuroblast (sensu Vertebrata)
+  role_note: IMR-32 is a human neuroblastoma cell line used to model neuronal differentiation.
 - context_type: chemical_perturbagen
   term:
     id: CHEBI:15367
@@ -62,24 +69,43 @@ associations:
     evidence_source: IN_VITRO
     explanation: The article gives the experiment and the comparison. The linked supplement supplies the signed
       protein values, and human GOA supplies the term assignments.
-- term:
-    id: GO:0032526
-    label: response to retinoic acid
-  aspect: biological_process
-  category: supporting_process
-  confidence: medium
-  specificity: broadly_expressed
-  seed_source: curator_added
-  recovery_status: annotation_supported
-  insight: confirmatory
-  curator_note: 3 of 560 members have human GOA annotations to this term or its descendants. The supplementary log2
-    abundance ratios include TWF2 (+0.96), GSK3B (+0.47), SNRNP70 (+0.31). The exposure is explicit and CRABP2 also
-    increases in the source table. These annotations support a component of the broader five-day response.
-  evidence:
-  - reference: PMID:38256121
-    reference_title: Temporal Quantitative Proteomic and Phosphoproteomic Profiling of SH-SY5Y and IMR-32 Neuroblastoma
-      Cells during All-Trans-Retinoic Acid-Induced Neuronal Differentiation.
-    supports: NEUTRAL
-    evidence_source: IN_VITRO
-    explanation: The article gives the experiment and the comparison. The linked supplement supplies the signed
-      protein values, and human GOA supplies the term assignments.
+published_analyses:
+- reference: PMID:38256121
+  reference_title: Temporal Quantitative Proteomic and Phosphoproteomic Profiling of SH-SY5Y and IMR-32 Neuroblastoma
+    Cells during All-Trans-Retinoic Acid-Induced Neuronal Differentiation.
+  analysis_role: original
+  tool: DAVID 2021
+  annotation_source: Gene Ontology biological process
+  membership_size: 541
+  membership_note: Table S5 reports a DAVID List Total of 541 before curation in the IMR-32 5 Days Upregulated DEPs
+    block and a Pop Total of 4,196 for the identified-proteome background. The 560 curated genes come from mapping
+    the 564 qualifying protein entries in Table S4.
+  correction_status: not_stated
+  summary: The three terms shown have the smallest reported PValue in the specified day-five block. The authors
+    identify enriched biological processes against the proteins detected in the experiment; the enrichment table
+    does not give an adjusted term-level P value.
+  data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC10816102.1/ijms-25-01047-s001.zip
+  flaws:
+  - type: none_identified
+  reported_terms:
+  - reported_id: GO:0006120
+    reported_label: mitochondrial electron transport, NADH to ubiquinone
+    p_value: 0.000252375588143445
+    authors_stance: reported
+    term:
+      id: GO:0006120
+      label: mitochondrial electron transport, NADH to ubiquinone
+  - reported_id: GO:0006099
+    reported_label: tricarboxylic acid cycle
+    p_value: 0.000612809174683937
+    authors_stance: reported
+    term:
+      id: GO:0006099
+      label: tricarboxylic acid cycle
+  - reported_id: GO:0021762
+    reported_label: substantia nigra development
+    p_value: 0.00138734289722227
+    authors_stance: reported
+    term:
+      id: GO:0021762
+      label: substantia nigra development
