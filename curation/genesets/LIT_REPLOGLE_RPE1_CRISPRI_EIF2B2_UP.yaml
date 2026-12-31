@@ -6,17 +6,16 @@ taxon:
   label: Homo sapiens
 direction: UP
 n_genes: 133
-description: 'Replogle et al. measured the transcriptional response to EIF2B2 CRISPRi in human hTERT RPE1
+description: Replogle et al. measured the transcriptional response to EIF2B2 CRISPRi in human hTERT RPE1
   retinal pigment epithelial cells. This arm contains 133 genes with higher expression relative to non-targeting
-  controls. Source: Figure S4C and deposited RPE1 day-7 pseudobulk table, 2536_EIF2B2_P1P2_ENSG00000119718.
-  Select the indicated obs/gene_transcript row from X in rpe1_normalized_bulk_01.h5ad. It represents 148
-  filtered cells. The authors normalized expression relative to non-targeting cells within gem groups.
-  Map var/gene_id to unique approved protein-coding HGNC symbols, average finite scores for duplicate
-  symbols, and select mean Z ≥ +1 or ≤ −1. This is a curator-defined effect-size threshold on 8,518 measured
-  symbols. Figure S4C compares expression profiles across datasets. Its clustering and correlations do
-  not define the two gene lists. Source file SHA-256 a3c5bfd0f15d63938bc80c9b8874b9cd761e3a23caf5ffe7966bae4e887ec89d.'
+  controls. Membership comes from the deposited day-7 pseudobulk matrix rpe1_normalized_bulk_01.h5ad,
+  row 2536_EIF2B2_P1P2_ENSG00000119718 in X. The row represents 148 filtered cells. The authors normalized
+  expression to non-targeting cells within gem groups. Mapping var/gene_id to unique approved protein-coding
+  HGNC symbols and averaging finite scores for duplicate symbols yielded 8,518 measured symbols. Curation
+  selected genes with mean Z ≥ +1 for UP and ≤ −1 for DN. Figure S4C compares perturbation profiles across
+  datasets. Source file SHA-256 a3c5bfd0f15d63938bc80c9b8874b9cd761e3a23caf5ffe7966bae4e887ec89d.
 series: SERIES:REPLOGLE_RPE1_CRISPRI_EIF2B2
-series_role: Higher expression after EIF2B2 knockdown, including genes annotated to translation
+series_role: Higher expression after EIF2B2 CRISPRi
 contexts:
 - context_type: cell_type
   term:
@@ -109,4 +108,31 @@ associations:
     supports: SUPPORT
     explanation: Human GOA propagated through is_a and part_of identifies 61 annotated members in this
       arm and 1 in the paired arm.
+  insight: confirmatory
+- term:
+    id: GO:0006520
+    label: amino acid metabolic process
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: 5 of 133 genes carry this term, including PHGDH, PSAT1, GARS1, SARS1, WARS1. PHGDH and
+    PSAT1 participate in serine biosynthesis. GARS1, SARS1 and WARS1 attach amino acids to tRNAs. Together
+    with higher ATF4 RNA, the changes are consistent with an integrated stress response. The screen measured
+    neither ATF4 occupancy nor amino acid flux.
+  evidence:
+  - reference: url:https://ndownloader.figshare.com/files/35775512
+    reference_title: Replogle et al., RPE1 day-7 normalized pseudobulk data, 2536_EIF2B2_P1P2_ENSG00000119718
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: The source values for these members (control-normalized expression Z) are PHGDH +1.34,
+      PSAT1 +3.04, GARS1 +2.33, SARS1 +1.73, WARS1 +1.24.
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human UniProt Gene Ontology annotations, August 2026
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: Human GOA propagated through is_a and part_of identifies 5 annotated members in this
+      arm and 0 in the paired arm.
   insight: confirmatory
