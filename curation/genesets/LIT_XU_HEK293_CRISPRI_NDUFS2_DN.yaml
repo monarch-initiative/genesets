@@ -8,12 +8,11 @@ direction: DN
 n_genes: 60
 description: 'Xu et al. measured the transcriptional response to NDUFS2 CRISPRi in human HEK293-idCas9
   cells. This arm contains 60 genes with lower expression relative to non-targeting controls. Source:
-  Supplementary Table 10, supplementary_table10. Use the whole-transcriptome differential expression worksheet
-  after seven days of induced CRISPRi. The matched controls carried non-targeting guides. Retain qval
-  < 0.05, max.CPM.between.KD.NTC ≥ 5 and DEGs_FC ≥ 1.5 or ≤ 1/1.5. Check DEGs_direction against the ratio.
-  Keep HGNC-approved symbols and unambiguous previous names or aliases. The table includes perturbations
-  with at least 50 cells. Nascent RNA and RNA turnover are separate measurements. Source file SHA-256
-  23a0a3f50cec9f37046626d974d090ce0efcf74f58354adf13ae4731de04a9bc.'
+  Supplementary Table 10, supplementary_table10. The authors measured steady-state RNA after seven days
+  of induced CRISPRi. Curation retained rows with qval < 0.05, max.CPM.between.KD.NTC ≥ 5 and a knockdown-to-control
+  ratio ≥ 1.5 or ≤ 1/1.5. Each retained ratio agreed with DEGs_direction. Membership uses approved HGNC
+  symbols after resolving unambiguous historical names. The source table includes perturbations with at
+  least 50 cells. Source file SHA-256 23a0a3f50cec9f37046626d974d090ce0efcf74f58354adf13ae4731de04a9bc.'
 series: SERIES:XU_HEK293_CRISPRI_NDUFS2
 series_role: Lower expression after NDUFS2 knockdown, including genes annotated to endosome
 contexts:
@@ -34,7 +33,8 @@ associations:
   recovery_status: annotation_supported
   curator_note: 4 of 60 genes carry this term, including RAB8B, SLC9A6, TFRC, CTSB. Several endosome-associated
     transcripts decrease, spanning membrane traffic, ion exchange and iron delivery. The result describes
-    an expression subset.
+    an expression subset. These four genes encode functionally distinct endosome-associated proteins,
+    supporting a secondary cellular-component interpretation.
   evidence:
   - reference: url:https://pmc-oa-opendata.s3.amazonaws.com/PMC10961254.1/41587_2023_1948_MOESM3_ESM.xlsx
     reference_title: Xu et al. Supplementary Table 10, supplementary_table10
@@ -86,8 +86,8 @@ associations:
     id: GO:0006325
     label: chromatin organization
   aspect: biological_process
-  category: supporting_process
-  confidence: medium
+  category: marker_driven_plausible
+  confidence: low
   specificity: broadly_expressed
   seed_source: curator_added
   recovery_status: annotation_supported
@@ -107,4 +107,28 @@ associations:
     supports: SUPPORT
     explanation: Human GOA propagated through is_a and part_of identifies 5 annotated members in this
       arm and 1 in the paired arm.
-  insight: confirmatory
+- term:
+    id: GO:0008610
+    label: lipid biosynthetic process
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: 2 of 60 genes carry this term, including FASN, SQLE. FASN contributes to fatty acid synthesis
+    and SQLE to sterol synthesis. The two lower transcripts provide limited evidence for a coordinated
+    lipid biosynthetic response.
+  evidence:
+  - reference: url:https://pmc-oa-opendata.s3.amazonaws.com/PMC10961254.1/41587_2023_1948_MOESM3_ESM.xlsx
+    reference_title: Xu et al. Supplementary Table 10, supplementary_table10
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: The source values for these members (log2 of the reported knockdown-to-control ratio)
+      are FASN -0.74, SQLE -0.71.
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human UniProt Gene Ontology annotations, August 2026
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: Human GOA propagated through is_a and part_of identifies 2 annotated members in this
+      arm and 0 in the paired arm.
