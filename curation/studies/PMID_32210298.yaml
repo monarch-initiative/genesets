@@ -1,0 +1,66 @@
+study_id: PMID:32210298
+title: CYP2J2 Modulates Diverse Transcriptional Programs in Adult Human Cardiomyocytes.
+year: 2020
+publication_status:
+  status: current
+  checked_on: '2026-12-31'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2026-12-31'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: Evangelista et al. sequenced adult-derived ventricular myocytes after CYP2J2 silencing. The signed
+  heatmap panel and the transcriptome-wide ranked enrichment analysis have different memberships.
+experiments:
+- id: expression
+  description: Human adult-derived ventricular myocytes, CYP2J2 siRNA versus scrambled siRNA.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: bulk_rna_seq
+  replicate_unit: culture sample (three per condition)
+  groups:
+  - id: treated
+    label: CYP2J2 siRNA
+    n_samples: 3
+  - id: control
+    label: scrambled siRNA
+    n_samples: 3
+gene_lists:
+- id: signed_expression
+  made_by: authors
+  experiment: expression
+  test_groups:
+  - treated
+  reference_groups:
+  - control
+  selection: Table S1, the 25 higher and 25 lower transcripts shown in the Figure 4 heatmap. Table S1
+    contains a selected top-25 panel per sign. The paper used DESeq2 with BH FDR < 0.01 for gene-level
+    significance.
+  gene_sets:
+  - LIT:EVANGELISTA_CYP2J2_SIRNA_TOP25_UP
+  - LIT:EVANGELISTA_CYP2J2_SIRNA_TOP25_DN
+- id: published_input
+  made_by: authors
+  experiment: expression
+  selection: All identified unique transcripts, ranked by the DESeq2 test statistic for CYP2J2 siRNA relative
+    to scrambled siRNA.
+enrichment_analyses:
+- id: published_analysis
+  gene_lists:
+  - published_input
+  tool: GSEA
+  method: All identified unique transcripts, ranked by the DESeq2 test statistic for CYP2J2 siRNA relative
+    to scrambled siRNA. Table S2 reports cation channel complex among gene sets enriched toward higher
+    expression in the full transcriptome ranking.
+  assessments:
+  - item: multiple_testing
+    finding: ok
+    note: The paper specifies FDR < 0.05 for gene-set enrichment. The gene-level DESeq2 analysis used
+      a separate threshold.
+    quotes:
+    - reference: PMID:32210298
+      snippet: An FDR < 0.05 threshold for significant enrichment
