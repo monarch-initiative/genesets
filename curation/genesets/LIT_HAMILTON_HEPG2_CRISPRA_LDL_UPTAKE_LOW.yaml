@@ -7,13 +7,12 @@ taxon:
 direction: NA
 n_genes: 12
 series: SERIES:HAMILTON_HEPG2_CRISPRA_LDL_UPTAKE
-series_role: lower LDL uptake CRISPRa following genetic perturbation
-description: Hamilton et al. screened HepG2 hepatoma cells. Targeted CRISPR activation followed by fluorescent
-  LDL-C uptake sorting. Positive effects indicate that activating the target increased uptake. Table S4, related
-  to Figure 2, worksheet data, supplies the gene-level results. Selection used MAGeCK directional FDR < 0.10 with
-  matching fold-change sign. This set contains the low phenotype hits. 12 selected source rows map to 12 distinct
-  approved human symbols. The worksheets use “neg|fdr” and “pos|fdr” for the two directions. Membership follows
-  the deposited Table S4 with both the signed effect and directional FDR filters.
+series_role: lower fluorescent LDL-C uptake after target gene activation
+description: Hamilton et al. measured fluorescent LDL-C uptake in HepG2 hepatoma cells using a 200-gene CRISPRa
+  library (Figure 2D). The candidates came from earlier knockout screens, including one focused on transcription
+  factors. The authors sorted cells in the top and bottom 30% of uptake. This arm contains the 12 genes whose
+  activation decreased uptake under the Table S4 filter. On worksheet data, the negative MAGeCK directional FDR
+  is below 0.10 and the corresponding log2 fold change is negative.
 contexts:
 - term:
     id: EFO:0001187
@@ -31,9 +30,9 @@ associations:
   specificity: broadly_expressed
   seed_source: curator_added
   recovery_status: annotation_supported
-  curator_note: 1 of 12 hits carry this annotation, including MYLIP. MYLIP activation lowered cellular LDL uptake.
-    This single annotated hit supports a receptor-clearance hypothesis for one perturbation. The interpretation
-    rests on the named hits and assay design. This term did not pass the Bonferroni cutoff.
+  curator_note: One of 12 hits carries this annotation (MYLIP). Its activation lowered fluorescent LDL uptake.
+    This supports a clearance interpretation for one target. The sort measured cellular uptake and cannot establish
+    a change in circulating LDL clearance.
   evidence:
   - reference: PMID:37228746
     reference_title: Systematic elucidation of genetic mechanisms underlying cholesterol uptake.
@@ -44,23 +43,22 @@ associations:
   - reference: PMID:37228746
     reference_title: Systematic elucidation of genetic mechanisms underlying cholesterol uptake.
     evidence_source: IN_VITRO
-    supports: NEUTRAL
-    snippet: CRISPR activation screening reveals tunable regulators of LDL-C uptake
-    explanation: The paper identifies the assay used to obtain the source table.
+    supports: SUPPORT
+    explanation: Figure 2D identifies MYLIP activation as the strongest decrease in LDL-C uptake.
+    snippet: MYLIP upregulation most robustly decreasing uptake
 - term:
     id: GO:0003700
     label: DNA-binding transcription factor activity
   aspect: molecular_function
-  category: supporting_process
-  confidence: medium
+  category: nonspecific
+  confidence: low
   specificity: broadly_expressed
   seed_source: curator_added
   recovery_status: annotation_supported
-  insight: mechanistic
-  curator_note: 6 of 12 hits carry this annotation, including ETV4, SIX4, SOX12, TGIF1, YY1, ZNF217. Half of the
-    selected targets encode DNA-binding regulators. Their activation reduced uptake. The assay supports a shared
-    regulatory capacity while leaving the downstream target genes unresolved. The interpretation rests on the
-    named hits and assay design. This term did not pass the Bonferroni cutoff.
+  insight: confirmatory
+  curator_note: 6 of 12 targets carry this annotation, including ETV4, SIX4 and SOX12. Transcription factors were
+    represented by design in the candidate selection, and targets with this activity occur in both gates. Their
+    shared annotation does not explain the direction of uptake.
   evidence:
   - reference: PMID:37228746
     reference_title: Systematic elucidation of genetic mechanisms underlying cholesterol uptake.
@@ -69,3 +67,11 @@ associations:
     explanation: Table S4, related to Figure 2, worksheet data, reports ETV4 (row 153, MAGeCK log2 fold change
       -0.5406), SIX4 (row 186, MAGeCK log2 fold change -0.9644), SOX12 (row 194, MAGeCK log2 fold change -0.9741).
       These values document the selected phenotype of the targeted genes.
+  - reference: PMID:37228746
+    reference_title: Systematic elucidation of genetic mechanisms underlying cholesterol uptake.
+    evidence_source: IN_VITRO
+    supports: NEUTRAL
+    explanation: Figure 2D gives the size of the targeted library. The earlier knockout discovery screens included
+      a transcription-factor library, introducing selection bias into the available targets.
+    snippet: the 200 genes in the CRISPRa library
+  artifact_cause: screen_or_assay_artifact

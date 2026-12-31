@@ -7,13 +7,12 @@ taxon:
 direction: NA
 n_genes: 14
 series: SERIES:HAMILTON_HEPG2_CRISPRA_LDL_UPTAKE
-series_role: higher LDL uptake CRISPRa following genetic perturbation
-description: Hamilton et al. screened HepG2 hepatoma cells. Targeted CRISPR activation followed by fluorescent
-  LDL-C uptake sorting. Positive effects indicate that activating the target increased uptake. Table S4, related
-  to Figure 2, worksheet data, supplies the gene-level results. Selection used MAGeCK directional FDR < 0.10 with
-  matching fold-change sign. This set contains the high phenotype hits. 14 selected source rows map to 14 distinct
-  approved human symbols. The worksheets use “neg|fdr” and “pos|fdr” for the two directions. Membership follows
-  the deposited Table S4 with both the signed effect and directional FDR filters.
+series_role: higher fluorescent LDL-C uptake after target gene activation
+description: Hamilton et al. measured fluorescent LDL-C uptake in HepG2 hepatoma cells using a 200-gene CRISPRa
+  library (Figure 2D). The candidates came from earlier knockout screens, including one focused on transcription
+  factors. The authors sorted cells in the top and bottom 30% of uptake. This arm contains the 14 genes whose
+  activation increased uptake under the Table S4 filter. On worksheet data, the positive MAGeCK directional FDR
+  is below 0.10 and the corresponding log2 fold change is positive.
 contexts:
 - term:
     id: EFO:0001187
@@ -31,9 +30,9 @@ associations:
   specificity: broadly_expressed
   seed_source: curator_added
   recovery_status: annotation_supported
-  curator_note: 2 of 14 hits carry this annotation, including LDLR, SCARB1. Activation of two cargo-binding receptors
-    increased LDL uptake. These hits give a concrete explanation for a subset of the high gate. The interpretation
-    rests on the named hits and assay design. This term did not pass the Bonferroni cutoff.
+  curator_note: Two of 14 hits carry this annotation (LDLR and SCARB1). Activation of each receptor increased
+    fluorescent LDL uptake. Their binding activity offers a direct explanation for these two hits. The sort measured
+    uptake across the cell population.
   evidence:
   - reference: PMID:37228746
     reference_title: Systematic elucidation of genetic mechanisms underlying cholesterol uptake.
@@ -45,24 +44,51 @@ associations:
   - reference: PMID:37228746
     reference_title: Systematic elucidation of genetic mechanisms underlying cholesterol uptake.
     evidence_source: IN_VITRO
-    supports: NEUTRAL
-    snippet: CRISPR activation screening reveals tunable regulators of LDL-C uptake
-    explanation: The paper identifies the assay used to obtain the source table.
+    supports: SUPPORT
+    explanation: Figure 2D reports the direction of the LDLR activation result. The two signed receptor results
+      are in Table S4.
+    snippet: LDLR upregulation most robustly increasing
 - term:
-    id: GO:0003700
-    label: DNA-binding transcription factor activity
-  aspect: molecular_function
+    id: GO:0072659
+    label: protein localization to plasma membrane
+  aspect: biological_process
   category: supporting_process
   confidence: medium
   specificity: broadly_expressed
   seed_source: curator_added
   recovery_status: annotation_supported
   insight: mechanistic
-  curator_note: 7 of 14 hits carry this annotation, including HNF1A, PROX1, NR5A1, SPDEF. Several independently
-    targeted DNA-binding regulators increased fluorescent LDL uptake when activated. Their abundance in this selected
-    library limits generalization to a genome-wide screen. Downstream transcriptional targets were not identified
-    by the sort. The interpretation rests on the named hits and assay design. This term did not pass the Bonferroni
-    cutoff.
+  curator_note: Two of 14 hits carry this annotation (RAB10 and DENND4C). Activation of either target increased
+    uptake. In separate HepG2 knockout experiments, loss of either reduced surface LDLR. That independent receptor
+    measurement supports a trafficking contribution at medium confidence. The activation screen itself did not
+    distinguish initial delivery from recycling.
+  evidence:
+  - reference: PMID:37228746
+    reference_title: Systematic elucidation of genetic mechanisms underlying cholesterol uptake.
+    evidence_source: IN_VITRO
+    supports: SUPPORT
+    explanation: Table S4, worksheet data, reports positive MAGeCK log2 fold changes for RAB10 (row 9, 0.61478)
+      and DENND4C (row 11, 0.67750).
+  - reference: PMID:37228746
+    reference_title: Systematic elucidation of genetic mechanisms underlying cholesterol uptake.
+    evidence_source: IN_VITRO
+    supports: SUPPORT
+    explanation: Figure 5A measured cell-surface LDLR after individual knockouts in HepG2. It independently links
+      these targets to receptor localization.
+    snippet: knockout of RAB10 and DENND4C have decreased surface LDLR levels
+- term:
+    id: GO:0003700
+    label: DNA-binding transcription factor activity
+  aspect: molecular_function
+  category: nonspecific
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: 7 of 14 targets carry this annotation, including HNF1A, PROX1 and NR5A1. Transcription factors
+    were represented by design in the candidate selection, and targets with this activity occur in both gates.
+    Their shared annotation does not explain the direction of uptake.
   evidence:
   - reference: PMID:37228746
     reference_title: Systematic elucidation of genetic mechanisms underlying cholesterol uptake.
@@ -71,3 +97,11 @@ associations:
     explanation: Table S4, related to Figure 2, worksheet data, reports HNF1A (row 17, MAGeCK log2 fold change
       0.5919), PROX1 (row 8, MAGeCK log2 fold change 0.5504), NR5A1 (row 16, MAGeCK log2 fold change 0.6904).
       These values document the selected phenotype of the targeted genes.
+  - reference: PMID:37228746
+    reference_title: Systematic elucidation of genetic mechanisms underlying cholesterol uptake.
+    evidence_source: IN_VITRO
+    supports: NEUTRAL
+    explanation: Figure 2D gives the size of the targeted library. The earlier knockout discovery screens included
+      a transcription-factor library, introducing selection bias into the available targets.
+    snippet: the 200 genes in the CRISPRa library
+  artifact_cause: screen_or_assay_artifact
