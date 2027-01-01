@@ -1,0 +1,49 @@
+study_id: PMID:34857819
+title: A single dose of Ultraviolet-A induces proteome remodeling and senescence in primary human keratinocytes.
+year: 2021
+publication_status:
+  status: current
+  checked_on: '2027-01-01'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2027-01-01'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: Valerio et al. measured whole-cell protein abundance in Normal human epidermal keratinocytes.
+experiments:
+- id: comparison
+  description: Normal human epidermal keratinocytes. Seven days after one 6 J/cm² UVA exposure versus mock irradiation.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: proteomics
+  replicate_unit: Keratinocyte culture lysate, three samples per group
+  groups:
+  - id: test
+    label: UVA-exposed NHEK, day 7
+    n_samples: 3
+  - id: reference
+    label: Mock-irradiated NHEK, day 7
+    n_samples: 3
+  assessments:
+  - item: independent_replication
+    finding: problem
+    effect: weakens
+    note: Figure 2D reports three samples per group. The donor identities and number of independent donors represented
+      by the three primary-cell cultures are unspecified.
+gene_lists:
+- id: signed_proteins
+  experiment: comparison
+  made_by: authors
+  gene_sets:
+  - LIT:VALERIO_PRIMARY_KERATINOCYTE_UVA_DAY7_PROTEOME_UP
+  - LIT:VALERIO_PRIMARY_KERATINOCYTE_UVA_DAY7_PROTEOME_DN
+  test_groups:
+  - test
+  reference_groups:
+  - reference
+  selection: Supplementary Table S1, t-test NHEK 7 days worksheet. The authors flagged differential protein groups
+    by a two-tailed t-test with 5% permutation FDR and S0 = 0.1. The signed log2 LFQ difference is UVA minus mock.
