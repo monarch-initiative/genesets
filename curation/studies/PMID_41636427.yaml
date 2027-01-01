@@ -34,6 +34,21 @@ experiments:
   - id: sce_6h_control
     label: six-hour ethanol vehicle
     n_samples: 4
+- id: tm_6h
+  description: Primary human trabecular meshwork cells. Four donor-derived trabecular meshwork strains
+    were studied at six hours, with a treated culture and a vehicle culture from each donor.
+  assay: bulk_rna_seq
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  replicate_unit: Donor-derived cell strain
+  groups:
+  - id: tm_6h_test
+    label: 100 nM dexamethasone for 6 h
+    n_samples: 4
+  - id: tm_6h_ref
+    label: ethanol vehicle for 6 h
+    n_samples: 4
 - id: expression
   description: Primary human Schlemm’s canal endothelial cells, 100 nM dexamethasone versus ethanol vehicle.
   taxon:
@@ -85,6 +100,19 @@ gene_lists:
   gene_sets:
   - LIT:MEHROTRA_SCHLEMM_ENDOTHELIAL_DEX_6H_UP
   - LIT:MEHROTRA_SCHLEMM_ENDOTHELIAL_DEX_6H_DN
+- id: tm_6h_signed
+  experiment: tm_6h
+  made_by: authors
+  test_groups:
+  - tm_6h_test
+  reference_groups:
+  - tm_6h_ref
+  selection: Use all 248 rows of Supplementary Table 40, selected at adjusted P < 0.05. Positive log2FoldChange
+    denotes higher RNA with dexamethasone. The selected Ensembl IDs and signed values agree with full
+    Table 41.
+  gene_sets:
+  - LIT:MEHROTRA_TRABECULAR_MESHWORK_DEX_6H_UP
+  - LIT:MEHROTRA_TRABECULAR_MESHWORK_DEX_6H_DN
 - id: signed_expression
   made_by: authors
   experiment: expression
@@ -146,6 +174,16 @@ enrichment_analyses:
   - item: multiple_testing
     finding: ok
     note: The supplementary captions give an adjusted P threshold specifically for the GO analyses.
+- id: tm_6h_pooled_go
+  gene_lists:
+  - tm_6h_signed
+  method: Supplementary Figure 14 and Tables 42–44 report GO enrichment for the combined set of six-hour
+    trabecular meshwork DEGs. The Table 42 caption specifies adjusted P < 0.05.
+  assessments:
+  - item: direction_separated
+    finding: problem
+    effect: weakens
+    note: The pooled GO results cannot identify which expression direction contributed to a reported term.
 - id: published_analysis
   gene_lists:
   - published_input

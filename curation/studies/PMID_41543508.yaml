@@ -17,6 +17,21 @@ summary: The study tests drug- and time-specific expression changes in iPSC-deri
   2g analyzes the complete DEG list for each contrast. Table S10 provides the signs for 0.5 µM CX-5461
   at 24 h.
 experiments:
+- id: dox3h
+  description: Human iPSC-derived cardiomyocytes. 0.5 µM doxorubicin for three hours versus time-matched
+    vehicle. Cultures were derived from six donors.
+  assay: bulk_rna_seq
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  replicate_unit: iPSC donor
+  groups:
+  - id: dox3h_test
+    label: 0.5 µM doxorubicin for three hours
+    n_samples: 6
+  - id: dox3h_control
+    label: time-matched vehicle
+    n_samples: 6
 - id: dox24
   description: Human iPSC-derived cardiomyocytes. 0.5 µM doxorubicin for 24 h versus vehicle for 24 h.
     This six-donor experiment also tests other doses and exposure times. Only the 24-hour 0.5 µM doxorubicin
@@ -49,6 +64,18 @@ experiments:
     label: vehicle
     n_samples: 6
 gene_lists:
+- id: dox3h_both
+  experiment: dox3h
+  made_by: authors
+  test_groups:
+  - dox3h_test
+  reference_groups:
+  - dox3h_control
+  selection: Supplementary Table S12, “0.5 µM DOX vs VEH at 3 hours (logFC > 0 = up in drug)”. Select
+    BH-adjusted P < 0.05 and separate by the sign of logFC.
+  gene_sets:
+  - LIT:PAUL_IPSC_CARDIOMYOCYTE_DOXORUBICIN_3H_UP
+  - LIT:PAUL_IPSC_CARDIOMYOCYTE_DOXORUBICIN_3H_DN
 - id: dox24_list
   experiment: dox24
   made_by: authors
@@ -75,6 +102,30 @@ gene_lists:
   selection: Table S10 rows with adjusted P < 0.05, separated by the sign of logFC.
   n_genes: 278
 enrichment_analyses:
+- id: dox3h_pooled_go
+  gene_lists:
+  - dox3h_both
+  tool: clusterProfiler 4.10.1
+  method: Figure 2g tests all 533 differentially expressed genes and reports processes related to heart
+    development.
+  background: All expressed genes in the main experiment
+  n_background: 14279
+  cutoff: FDR-adjusted P < 0.05
+  assessments:
+  - item: direction_separated
+    finding: problem
+    note: The input combines higher and lower transcripts. The reported enrichment cannot be assigned
+      to either arm.
+    effect: weakens
+    quotes:
+    - reference: PMID:41543508
+      snippet: Samples treated with 0.5 µM DOX for 3 h are enriched for processes related to heart development
+  - item: multiple_testing
+    finding: ok
+    note: The enrichment methods specify an FDR-adjusted threshold.
+    quotes:
+    - reference: PMID:41543508
+      snippet: GO terms with FDR-adjusted P < 0.05 are considered significant.
 - id: dox24_pooled
   gene_lists:
   - dox24_list
