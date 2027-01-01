@@ -1,0 +1,84 @@
+gene_set_id: LIT:XU_HEK293_CRISPRI_MCM3_DN
+gene_set_name: XU_HEK293_CRISPRI_MCM3_DN
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 19
+description: 19 genes met the lower-expression cutoff in the Xu et al. data after MCM3 CRISPRi in human HEK293-idCas9
+  cells, compared with cells with non-targeting guides. Use Supplementary Table 10, worksheet supplementary_table10,
+  perturbation MCM3, after seven days of CRISPRi. Retain steady-state DEGs with qval < 0.05 and max.CPM.between.KD.NTC
+  ≥ 5. Select DEGs_FC ≥ 1.5 (UP) or ≤ 2/3 (DN) and verify DEGs_direction. The authors included perturbations
+  with at least 50 cells. Map approved HGNC symbols and unambiguous historical names, then collapse duplicates
+  per arm. HGNC snapshot 2026-12-26. Data file SHA-256 23a0a3f50cec9f37046626d974d090ce0efcf74f58354adf13ae4731de04a9bc.
+  HGNC locus groups in this arm include 2 non-coding RNA, 17 protein-coding gene.
+series: SERIES:XU_HEK293_CRISPRI_MCM3
+series_role: Lower target transcript and a small mitochondrial subset
+contexts:
+- context_type: cell_line
+  term:
+    id: CLO:0001230
+    label: HEK293
+  role_note: The authors used the inducible CRISPRi derivative of HEK293.
+- context_type: genetic_perturbation
+  term:
+    id: PR:P25205
+    label: DNA replication licensing factor MCM3 (human)
+  role_note: Supplementary Table 10 reports MCM3 RNA at a ratio of 0.297 relative to non-targeting cells.
+associations:
+- term:
+    id: GO:0042555
+    label: MCM complex
+  aspect: cellular_component
+  category: marker_driven_plausible
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: One of the 19 genes carries this annotation. MCM3 itself is the only lower member of the MCM
+    complex. Its RNA ratio records repression of the targeted transcript.
+  evidence:
+  - reference: url:https://pmc-oa-opendata.s3.amazonaws.com/PMC10961254.1/41587_2023_1948_MOESM3_ESM.xlsx
+    reference_title: Xu et al., Supplementary Table 10, supplementary_table10, perturbation MCM3
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: 'Perturbed to control RNA abundance ratio for annotated members: MCM3 0.2971.'
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human UniProt Gene Ontology annotations, August 2026
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: With is_a and part_of propagation, 1/19 DN genes and 0/71 UP genes have this annotation. Denominators
+      include all selected genes.
+  - reference: PMID:37749268
+    reference_title: Dissecting key regulators of transcriptome kinetics through scalable single-cell RNA profiling
+      of pooled CRISPR screens.
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    snippet: Filtered DEGs between perturbations with cell number ≥50 and NTC.
+    explanation: The paper identifies the screen or comparison. The deposited data and GAF supply the member
+      evidence.
+- term:
+    id: GO:0005739
+    label: mitochondrion
+  aspect: cellular_component
+  category: marker_driven_plausible
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: 4 of 19 genes carry this annotation. TRAK2, NME6, OPA3 and FOXK2 have mitochondrial annotations.
+    Their lower RNA abundance alone does not establish a change in respiration.
+  evidence:
+  - reference: url:https://pmc-oa-opendata.s3.amazonaws.com/PMC10961254.1/41587_2023_1948_MOESM3_ESM.xlsx
+    reference_title: Xu et al., Supplementary Table 10, supplementary_table10, perturbation MCM3
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: 'Perturbed to control RNA abundance ratio for annotated members: TRAK2 0.5229, NME6 0.5841,
+      OPA3 0.6114, FOXK2 0.6234.'
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human UniProt Gene Ontology annotations, August 2026
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: With is_a and part_of propagation, 4/19 DN genes and 4/71 UP genes have this annotation. Denominators
+      include all selected genes.
