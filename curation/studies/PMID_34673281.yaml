@@ -1,0 +1,49 @@
+study_id: PMID:34673281
+title: Proteogenomics Reveals Perturbed Signaling Networks in Malignant Melanoma Cells Resistant to BRAF Inhibition.
+year: 2021
+publication_status:
+  status: current
+  checked_on: '2027-01-01'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2027-01-01'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: Schmitt et al. measured whole-cell protein abundance in Human A375 melanoma cells.
+experiments:
+- id: comparison
+  description: Human A375 melanoma cells. PLX4720-selected BRAF-inhibitor-resistant A375 R versus the parental
+    sensitive A375 S line.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: proteomics
+  replicate_unit: Cell culture
+  groups:
+  - id: test
+    label: PLX4720-selected resistant A375 R
+  - id: reference
+    label: Parental sensitive A375 S
+  assessments:
+  - item: comparison_group
+    finding: problem
+    effect: weakens
+    note: The comparison uses an established resistant line and its parental sensitive line. Three biological
+      measurements per line do not replicate drug selection across independent lines, so differences can include
+      lineage drift during selection.
+gene_lists:
+- id: signed_proteins
+  experiment: comparison
+  made_by: authors
+  gene_sets:
+  - LIT:SCHMITT_A375_PLX4720_SELECTED_PROTEOME_UP
+  - LIT:SCHMITT_A375_PLX4720_SELECTED_PROTEOME_DN
+  test_groups:
+  - test
+  reference_groups:
+  - reference
+  selection: Supplemental Table S1, worksheet S2 (Proteome). Use the significant Resistant_Sensitive t-test flag
+    and signed Difference. Remove reverse, contaminant and site-only entries and exclude ambiguous gene groups.
