@@ -47,6 +47,26 @@ experiments:
     quotes:
     - reference: PMID:41565813
       snippet: pipeline using NT cells as reference and individual as replicates.
+- id: arx_inhibitory_neurons
+  description: CRISPRi in primary human cortical radial glia with donor-pseudobulk RNA measurement in
+    day-7 inhibitory neuron progeny (IN).
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: single_cell_rna_seq
+  platform: Perturb-seq
+  replicate_unit: Individual donor.
+  groups:
+  - id: arx
+    label: Effective ARX guides
+    n_samples: 204
+    n_replicates: 4
+    note: Day-7 IN-cell metadata give 37, 50, 54 and 63 guide-bearing cells across four donors.
+  - id: nt
+    label: Non-targeting day-7 inhibitory neurons
+    n_samples: 918
+    n_replicates: 4
+  design: The same four donors contributed both groups. Cell counts come from the deposited metadata (https://cells.ucsc.edu/cortical-lineage-perturb-44tf/tf-perturb-seq/meta.tsv).
 gene_lists:
 - id: neurod2_up
   made_by: curator
@@ -68,3 +88,29 @@ gene_lists:
   n_genes: 21
   selection: Supplementary Table 5, worksheet “TableS5. DEG-human”, NEUROD2 in EN_ImN,
     padj < 0.05 and log2FoldChange ≤ −log2(1.5), mapped to unique approved HGNC symbols.
+- id: arx_up
+  made_by: curator
+  experiment: arx_inhibitory_neurons
+  test_groups:
+  - arx
+  reference_groups:
+  - nt
+  direction: UP
+  gene_sets:
+  - LIT:DING_CORTICAL_IN_CRISPRI_ARX_UP
+  n_genes: 117
+  selection: Supplementary Table 5, TableS5. DEG-human, Target.Gene ARX and Cell.Type IN. padj < 0.05
+    and log2FoldChange ≥ log2(1.5). Map to unique approved HGNC symbols.
+- id: arx_dn
+  made_by: curator
+  experiment: arx_inhibitory_neurons
+  test_groups:
+  - arx
+  reference_groups:
+  - nt
+  direction: DN
+  gene_sets:
+  - LIT:DING_CORTICAL_IN_CRISPRI_ARX_DN
+  n_genes: 16
+  selection: Supplementary Table 5, TableS5. DEG-human, Target.Gene ARX and Cell.Type IN. padj < 0.05
+    and log2FoldChange ≤ −log2(1.5). Map to unique approved HGNC symbols.
