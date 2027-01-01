@@ -1,0 +1,93 @@
+study_id: PMID:38519482
+title: Proteomic profiling reveals that ESR1 mutations enhance cyclin-dependent kinase signaling.
+year: 2024
+publication_status:
+  status: current
+  checked_on: '2027-01-01'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2027-01-01'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: Wild-type MCF7 cells were compared after estradiol or ethanol treatment. Table S5 supplies the thresholded
+  protein entries. Tables S7 and S9 report GSEA of the ranked proteome.
+experiments:
+- id: wt_e2
+  description: Wild-type ESR1 MCF7 cells were cultured in estrogen-depleted medium for 72 h before a 6 h exposure.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: proteomics
+  replicate_unit: Biological cell culture replicate
+  groups:
+  - id: estradiol
+    label: 1 nM estradiol
+    n_replicates: 3
+  - id: vehicle
+    label: Ethanol vehicle
+    n_replicates: 3
+gene_lists:
+- experiment: wt_e2
+  made_by: authors
+  test_groups: &id001
+  - estradiol
+  reference_groups: &id002
+  - vehicle
+  id: signed_proteins
+  gene_sets:
+  - LIT:DEMARCHI_MCF7_WT_ESTRADIOL_6H_PROTEOME_UP
+  - LIT:DEMARCHI_MCF7_WT_ESTRADIOL_6H_PROTEOME_DN
+  selection: Table S5 uses a Benjamini–Hochberg adjusted t-test P <0.05 in the MCF7-wt E2.EtOH block. The sign
+    of the median log2 ratio determines the arm.
+  note: Table S1 reproduces all 485 qualifying signed ratios as median log2 intensity after estradiol minus median
+    log2 intensity after ethanol. The Methods report zero imputation after log transformation. All three vehicle
+    replicates are zero for 158 of 296 higher entries, and all three estradiol replicates are zero for 123 of
+    189 lower entries. In these cases the ratios reflect treatment-specific detection and do not quantify a fold
+    change between two measured intensities.
+- experiment: wt_e2
+  made_by: authors
+  test_groups: *id001
+  reference_groups: *id002
+  id: ranked_proteome
+  selection: Proteins in the wild-type E2 versus ethanol comparison ranked by the t-test metric for GSEA, including
+    proteins outside the two significant arms.
+enrichment_analyses:
+- id: wt_gsea
+  gene_lists:
+  - ranked_proteome
+  tool: GSEA
+  method: Classic scoring with gene-set permutations and t-test ranking.
+  annotation_source: Hallmark and Reactome, both version 5.2
+  cutoff: FDR 0.25
+  assessments:
+  - item: multiple_testing
+    finding: ok
+    note: The Methods specify an FDR cutoff of 0.25. Tables S7 and S9 include FDR q values and identify the enriched
+      condition.
+claims:
+- id: wt_pathway_directions
+  statement: The Results describe oxidative phosphorylation, mTORC1 signaling and MYC targets as higher in wild-type
+    cells after estradiol and also report cell-cycle enrichment.
+  quote:
+    reference: PMID:38519482
+    snippet: while in wt cells these gene sets were upregulated after E2 stimulation
+  rests_on:
+  - wt_gsea
+  strength: descriptive
+  other_support: same_data
+  recheck:
+    outcome: weakened
+    checked_on: '2027-01-01'
+    method: Compared the wild-type rows and their ENRICHMENT labels in Tables S7 and S9 with the Results text.
+    result: Table S7 places oxidative phosphorylation (NES −3.31) and mTORC1 signaling (−1.70) on the ethanol
+      side and MYC targets V1 (+2.53) on the estradiol side. In Table S9, DNA replication (+3.13) and cell cycle
+      (+2.33) favor estradiol, while respiratory electron transport (−3.61) favors ethanol.
+  assessments:
+  - item: direction_of_effect
+    finding: problem
+    effect: weakens
+    note: The text reverses the condition reported for two of the three named Hallmark pathways in the wild-type
+      comparison. The deposited signs support the MYC and cell-cycle statements.

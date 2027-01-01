@@ -1,0 +1,190 @@
+gene_set_id: LIT:ATLAS_9788_CAL62_E2F7_KD_48H_DN
+gene_set_name: ATLAS_9788_CAL62_E2F7_KD_48H_DN
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+n_genes: 134
+direction: DN
+series: SERIES:ATLAS_9788_CAL62_E2F7_KD_48H
+series_role: Lower matrix-organization transcripts, including COL4A5, COL9A1 and LOXL1, after E2F7 silencing
+description: 'Gugnoni et al. compared E2F7 siRNA (g2) with scrambled siRNA (g4) in CAL62 human anaplastic
+  thyroid carcinoma cells 48 hours after transfection. The configuration for g4_g2 lists the reference
+  first: g4 is scrambled siRNA and g2 is E2F7 siRNA. Positive fold change means higher expression in g2.
+  Each condition has three distinct deposited samples and RNA-seq runs. Only the six CAL62 runs enter
+  this contrast. E2F7 itself is lower (released log2 fold change −0.8, adjusted P 0.00513), short of the
+  effect-size cutoff. A transcript response alone does not establish direct E2F7 binding. Apply adjusted
+  P < 0.05 and the published, rounded DESeq2 log2 fold change ≥ +1 (UP) or ≤ −1 (DN) to E-MTAB-9788 g4_g2.
+  Skip rows with missing statistics. Map Ensembl IDs to a unique approved HGNC symbol, using an exact
+  approved gene name only for unmapped IDs. Discard ambiguous mappings, collapse repeated symbols within
+  each arm and remove symbols passing both signs. Data from Gugnoni et al. and EMBL-EBI Expression Atlas
+  (CC BY 4.0). Source: https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-9788/E-MTAB-9788-analytics.tsv#g4_g2.
+  SHA-256 34deee8edc2d9192d469c265d26f48306ffb93a1f4efd564ebffbf4e60c9839a.'
+contexts:
+- context_type: cell_type
+  term:
+    id: CL:0002258
+    label: thyroid follicular cell
+  role_note: The depositor describes the CAL62 anaplastic carcinoma cell line as thyrocyte-derived. This
+    term records lineage.
+associations:
+- term:
+    id: GO:0000082
+    label: G1/S transition of mitotic cell cycle
+  aspect: biological_process
+  category: core_process
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: membership_gap
+  curator_note: 'Cell-cycle progression is a defining phenotype of this perturbation. The authors describe
+    G1 accumulation followed by a rise in the sub-G1 fraction across their time course. The x-axis of
+    Figure 5D identifies the 48-hour CAL62 comparison. The bars show the fraction of cells in each phase.
+    Neither signed list contains a carrier of this specific transition term. The G1/S carriers CCNE1 and
+    CDK2 are both absent from the DN membership: their released log2 changes are −0.2 and −0.3. The phenotype
+    motivates the term on the lower-progression side of the series. The DN list alone does not demonstrate
+    reduced G1/S passage.'
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-9788/E-MTAB-9788-analytics.tsv
+    reference_title: Expression Atlas signed table, E-MTAB-9788
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: 'Two absent transition carriers fall below the thresholds: CCNE1 -0.2 (adjusted P 0.685),
+      CDK2 -0.3 (adjusted P 0.398).'
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-9788/E-MTAB-9788-raw-counts.tsv
+    reference_title: Expression Atlas raw counts, E-MTAB-9788
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: 'Mean size-factor-normalized counts, scrambled control to E2F7 siRNA: CCNE1 259.9 to
+      226.9, CDK2 1638.1 to 1339.4. Median-of-ratios factors were calculated across 12 distinct study
+      runs, counting each identical duplicate run column once. Only the three CAL62 runs per group enter
+      these means.'
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human UniProt GAF, 2026-08-05 archive
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: 'GO 2026-07-26 propagated carriers in DN: 0 of 134. UP carriers (0 of 154): none. The
+      carrier counts document the membership gap.'
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-9788/E-MTAB-9788-configuration.xml
+    reference_title: Expression Atlas CAL62 assay groups
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The contrast assigns CAL62 E2F7 siRNA to the test group g2 and CAL62 scrambled siRNA
+      to the reference group g4.
+  - reference: PMID:36765037
+    reference_title: 'Adding pieces to the puzzle of differentiated-to-anaplastic thyroid cancer evolution:
+      the oncogene E2F7.'
+    evidence_source: IN_VITRO
+    supports: SUPPORT
+    explanation: The authors report G1 accumulation after E2F7 silencing and interpret it as impaired
+      cell-cycle progression. Phase distributions do not measure transition rates or identify the responsible
+      transcripts.
+    snippet: an accumulation of cells in G1 phase
+  - reference: url:https://www.nature.com/articles/s41419-023-05603-8/figures/5
+    reference_title: Gugnoni et al., Figure 5D (Cal-62)
+    evidence_source: IN_VITRO
+    supports: NEUTRAL
+    explanation: The x-axis of panel D labels the siE2F7 and siCTRL comparisons at 24, 48 and 72 hours.
+      The y-axis gives cell-cycle distribution as a percentage.
+  insight: confirmatory
+- term:
+    id: GO:0030198
+    label: extracellular matrix organization
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: The DN carriers are COL4A5, COL9A1, CTSV, LOXL1, SH3PXD2B. Two collagen-chain transcripts
+    and the cross-linking enzyme LOXL1 decrease together. This supports a matrix-remodeling component
+    of the lower arm, while other matrix-associated transcripts rise. RNA abundance does not establish
+    a change in deposited collagen.
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-9788/E-MTAB-9788-analytics.tsv
+    reference_title: Expression Atlas signed table, E-MTAB-9788
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: 'CAL62 knockdown versus control log2 fold changes: COL4A5 -1.2 (adjusted P 0.000209),
+      COL9A1 -1.2 (adjusted P 0.000274), CTSV -1.2 (adjusted P 0.000115), LOXL1 -1.1 (adjusted P 0.000325),
+      SH3PXD2B -1 (adjusted P 0.0281).'
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-9788/E-MTAB-9788-raw-counts.tsv
+    reference_title: Expression Atlas raw counts, E-MTAB-9788
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: 'Mean size-factor-normalized counts, scrambled control to E2F7 siRNA: COL4A5 205.3 to
+      73.1, COL9A1 76.4 to 25.6, CTSV 93.1 to 34.1, LOXL1 738.8 to 283.9, SH3PXD2B 54.0 to 18.9. Median-of-ratios
+      factors were calculated across 12 distinct study runs, counting each identical duplicate run column
+      once. Only the three CAL62 runs per group enter these means.'
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human UniProt GAF, 2026-08-05 archive
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: 'GO 2026-07-26 propagated carriers in DN: 5 of 134. UP carriers (4 of 154): CTSS, GREM1,
+      HAS2, NTN4.'
+  insight: confirmatory
+- term:
+    id: GO:0005925
+    label: focal adhesion
+  aspect: cellular_component
+  category: marker_driven_plausible
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: The DN carriers are CAPN5, GJA1, PDIA3, SORBS1, TLN2, TNS1. Lower talin and tensin transcripts
+    support a focal-adhesion component of the response. Higher carriers of the same term in the opposite
+    arm limit interpretation of the direction of the cellular phenotype.
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-9788/E-MTAB-9788-analytics.tsv
+    reference_title: Expression Atlas signed table, E-MTAB-9788
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: 'CAL62 knockdown versus control log2 fold changes: CAPN5 -1.6 (adjusted P 2.13e-05),
+      GJA1 -1.2 (adjusted P 2.72e-05), PDIA3 -1.5 (adjusted P 3.92e-13), SORBS1 -1.2 (adjusted P 0.00194),
+      TLN2 -1.5 (adjusted P 7.73e-07), TNS1 -1.2 (adjusted P 0.000429).'
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-9788/E-MTAB-9788-raw-counts.tsv
+    reference_title: Expression Atlas raw counts, E-MTAB-9788
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: 'Mean size-factor-normalized counts, scrambled control to E2F7 siRNA: CAPN5 291.2 to
+      63.3, GJA1 857.6 to 338.7, PDIA3 5600.0 to 1842.3, SORBS1 65.2 to 21.6, TLN2 261.4 to 69.6, TNS1
+      113.8 to 36.1. Median-of-ratios factors were calculated across 12 distinct study runs, counting
+      each identical duplicate run column once. Only the three CAL62 runs per group enter these means.'
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human UniProt GAF, 2026-08-05 archive
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: 'GO 2026-07-26 propagated carriers in DN: 6 of 134. UP carriers (8 of 154): ACTN2, CD151,
+      FLII, HSPB1, ITGB2, LCP1, MPRIP, RHOB.'
+published_analyses:
+- reference: PMID:36765037
+  reference_title: 'Adding pieces to the puzzle of differentiated-to-anaplastic thyroid cancer evolution:
+    the oncogene E2F7.'
+  analysis_role: original
+  tool: ClueGO in Cytoscape 3.7.1
+  annotation_source: GO Biological Process, KEGG and Reactome
+  method: Figure 4I groups enriched terms into a network with medium connectivity (kappa score ≥ 0.5).
+  membership_size: 210
+  membership_note: The authors intersected differential expression from CAL62 and 8505c with putative
+    targets assigned to CAL62 E2F7 ChIP-seq peaks. This series-level result is recorded once here. Its
+    210-gene intersection differs from each signed CAL62-only Atlas arm. The paper reports 2,952 higher
+    and 3,014 lower CAL62 genes from its own RNA-seq pipeline at 5% FDR.
+  correction: Benjamini–Hochberg
+  correction_status: corrected
+  significance_threshold: 0.05
+  reported_terms:
+  - reported_label: Cell Cycle
+    authors_stance: reported
+  - reported_label: DNA replication
+    authors_stance: reported
+  - reported_label: DNA transcription
+    authors_stance: reported
+  - reported_label: DNA damage/repair
+    authors_stance: reported
+  summary: The authors describe these four groupings for the shared, binding-filtered response. They do
+    not report them as direction-specific enrichment of these Atlas memberships.
+  flaws:
+  - type: background_not_reported
+    note: The ClueGO methods give the databases, correction and kappa cutoff but do not identify the reference
+      gene universe used for Figure 4I.

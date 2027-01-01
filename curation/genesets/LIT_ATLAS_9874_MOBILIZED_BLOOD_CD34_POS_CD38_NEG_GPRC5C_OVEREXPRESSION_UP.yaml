@@ -1,0 +1,156 @@
+gene_set_id: LIT:ATLAS_9874_MOBILIZED_BLOOD_CD34_POS_CD38_NEG_GPRC5C_OVEREXPRESSION_UP
+gene_set_name: ATLAS_9874_MOBILIZED_BLOOD_CD34_POS_CD38_NEG_GPRC5C_OVEREXPRESSION_UP
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+series: SERIES:ATLAS_9874_MOBILIZED_BLOOD_CD34_POS_CD38_NEG_GPRC5C_OVEREXPRESSION
+series_role: higher with GPRC5C overexpression relative to control, including a quiescence-associated marker
+  and chemokine transcripts
+n_genes: 734
+description: In human mobilized-blood CD34-positive, CD38-negative progenitors, 734 genes had higher RNA abundance
+  in the GPRC5C-overexpression group (test g1) than in the control group (reference g2). The deposit labels
+  the controls Empty and Atlas calls them wild type genotype. Each group contains four RNA-seq samples. The
+  GPRC5C gene estimate is +0.2 log2 (adjusted P = 0.564), so the receptor transcript is absent from both lists.
+  Membership comes from E-MTAB-9874-analytics.tsv, contrast g2_g1. Mari Carmen Romero-Mulero, Nina Cabezas-Wallscheid,
+  Yu Wei Zhang and colleagues deposited the study. EMBL-EBI Expression Atlas reanalyzed the RNA-seq data (CC
+  BY 4.0). Atlas used DESeq2 1.22.1 at the gene level. Rows with adjusted P < 0.05 and log2 fold change ≥
+  +1 were mapped to unique approved HGNC symbols using Ensembl gene IDs and an exact approved symbol in the
+  gene-name field for unmapped IDs. Unresolved or ambiguous rows were discarded. Each symbol is counted once,
+  and symbols passing both signs were excluded.
+contexts:
+- term:
+    id: CL:0002043
+    label: CD34-positive, CD38-negative multipotent progenitor cell
+  context_type: cell_type
+  role_note: Both groups comprise human CD34-positive, CD38-negative progenitors from mobilized peripheral
+    blood. The marker gate includes heterogeneous progenitors.
+associations:
+- term:
+    id: GO:0044838
+    label: cell quiescence
+  aspect: biological_process
+  category: core_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_gap
+  insight: confirmatory
+  curator_note: The higher arm includes PROCR, which is higher in both Atlas and the authors’ expression plot.
+    Figure 4 links the overexpression condition to a larger resting fraction and a slower first division.
+    Those independent assays support quiescence in the population. PROCR alone cannot establish that state
+    or a causal role. No higher member has a propagated human GOA annotation to cell quiescence.
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-9874/E-MTAB-9874-analytics.tsv
+    reference_title: E-MTAB-9874 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: The released g2_g1 rows include PROCR (ENSG00000101000, log2 fold change +2.4, adjusted P
+      1.5472e-26). The gene-level results define membership at the stated cutoffs.
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: Carrier membership for GO:0044838 uses human GOA propagated through the 2026-07-26 GO hierarchy.
+      None of the 734 higher genes maps to this term in the pinned annotations, including after ancestor propagation.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-9874/E-MTAB-9874-configuration.xml
+    reference_title: E-MTAB-9874 assay groups
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: For contrast g2_g1, the numerator is g1 (test, 4 assay identifiers) and the denominator is
+      g2 (reference, 4). The Atlas comparison is 'GPRC5C overexpression' vs 'wild type genotype'. The study
+      design and sample metadata document the comparison (https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-9874/E-MTAB-9874.idf.txt).
+  - reference: url:https://www.nature.com/articles/s41556-022-00931-x/figures/4
+    reference_title: 'Fig. 4: GPRC5C OE enhances stemness. | Nature Cell Biology | Nature Cell Biology'
+    evidence_source: IN_VITRO
+    supports: NEUTRAL
+    snippet: FACS validation of GPRC5C OE at protein level
+    explanation: Figure 4b shows more receptor-positive cells in the overexpression group. This validates
+      the perturbation in a separate protein assay. The Atlas gene-level measurement is below threshold.
+  - reference: PMID:35725769
+    reference_title: Hyaluronic acid-GPRC5C signalling promotes dormancy in haematopoietic stem cells.
+    evidence_source: IN_VITRO
+    supports: NEUTRAL
+    snippet: We identify the orphan receptor GPRC5C, which enriches for dormant human HSCs.
+    explanation: The abstract provides the study context. The Atlas deposit defines the two RNA groups.
+  - reference: url:https://www.nature.com/articles/s41556-022-00931-x/figures/4
+    reference_title: 'Fig. 4: GPRC5C OE enhances stemness. | Nature Cell Biology | Nature Cell Biology'
+    evidence_source: IN_VITRO
+    supports: SUPPORT
+    snippet: FACS-based cell cycle analysis of GPRC5C OE and control.
+    explanation: Figure 4c shows a larger G0 fraction with overexpression. Panel d shows a larger fraction
+      still undivided at 48 hours. Together these observations support quiescence in the population.
+  - reference: url:https://www.nature.com/articles/s41556-022-00931-x/figures/4
+    reference_title: 'Fig. 4: GPRC5C OE enhances stemness. | Nature Cell Biology | Nature Cell Biology'
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    snippet: Volcano plot depicting DEGs between GPRC5C OE and control.
+    explanation: Panel h labels PROCR in the higher-expression group, consistent with the Atlas estimate.
+      Unlike Atlas, the authors’ analysis also shows a large increase in GPRC5C RNA. The membership uses the
+      released Atlas result.
+- term:
+    id: GO:0008009
+    label: chemokine activity
+  aspect: molecular_function
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: Multiple CCL and CXCL ligand transcripts are higher in the overexpression arm. This gives
+    the inflammatory expression signature a specific molecular basis. Bulk RNA does not determine secreted
+    chemokine concentrations or cell recruitment. Pinned human GOA annotates 14 of 734 released members (656
+    mapped to human GOA) to this term or a descendant (C3, CCL1, CCL13, CCL2, CCL24, CCL3, CCL4, CCL7, CXCL1,
+    CXCL14, CXCL3, CXCL5, CXCL6, CXCL8).
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-9874/E-MTAB-9874-analytics.tsv
+    reference_title: E-MTAB-9874 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: The released g2_g1 rows include CCL7 (ENSG00000108688, log2 fold change +6.1, adjusted P
+      9.2471e-07), CXCL5 (ENSG00000163735, log2 fold change +5.5, adjusted P 2.091e-105), CCL2 (ENSG00000108691,
+      log2 fold change +4.5, adjusted P 3.1166e-147), CXCL8 (ENSG00000169429, log2 fold change +3.2, adjusted
+      P 3.9987e-107). These measurements establish the RNA differences for the annotated carriers.
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: Carrier membership for GO:0008009 uses human GOA propagated through the 2026-07-26 GO hierarchy.
+      The annotation supports the listed carrier assignments.
+  - reference: url:https://www.nature.com/articles/s41556-022-00931-x/figures/12
+    reference_title: Extended Data Fig. 6 | Nature Cell Biology | Nature Cell Biology
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    snippet: GSEA of GO terms in GPRC5C-OE compared to control.
+    explanation: Extended Data Figure 6g shows positive enrichment for response to chemokine and regulation
+      of inflammatory response. This provides context for the higher ligand transcripts. Their molecular function
+      assignments come from GOA.
+- term:
+    id: GO:0019827
+    label: stem cell population maintenance
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: DLL1 and KLF4 are the only two higher members annotated to stem cell population maintenance.
+    They give limited support for this term. The bulk comparison cannot assign either transcript a functional
+    role in maintaining these progenitors. Pinned human GOA annotates 2 of 734 released members (656 mapped
+    to human GOA) to this term or a descendant (DLL1, KLF4).
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-9874/E-MTAB-9874-analytics.tsv
+    reference_title: E-MTAB-9874 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: The released g2_g1 rows include DLL1 (ENSG00000198719, log2 fold change +1.8, adjusted P
+      1.1669e-15), KLF4 (ENSG00000136826, log2 fold change +1.5, adjusted P 4.9004e-08). These measurements
+      establish the RNA differences for the annotated carriers.
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: Carrier membership for GO:0019827 uses human GOA propagated through the 2026-07-26 GO hierarchy.
+      The annotation supports the listed carrier assignments.

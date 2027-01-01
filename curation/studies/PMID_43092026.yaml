@@ -1,0 +1,68 @@
+study_id: PMID:43092026
+title: Adipose Specific Kat2a Knockdown Reveals Divergent Lipid Metabolic Regulation in an In Vivo Mouse
+  Model and Isolated Human Adipocytes.
+year: 2026
+publication_status:
+  status: current
+  checked_on: '2026-12-31'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2026-12-31'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: Sharma et al. sequenced differentiated human adipocytes after KAT2A depletion. Table S1 supplies
+  signed changes. Figure 2D highlights lipid-related terms from the authors’ pooled enrichment analysis,
+  for which the full results appear on the Table S3 worksheet.
+experiments:
+- id: human_adipocyte_sirna
+  description: Bulk RNA sequencing of differentiated human adipocytes harvested 64–68 h after transfection.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: bulk_rna_seq
+  replicate_unit: biological replicate culture
+  groups:
+  - id: sirna
+    label: KAT2A siRNA
+    n_samples: 3
+  - id: control
+    label: Scrambled siRNA
+    n_samples: 3
+gene_lists:
+- id: signed_degs
+  made_by: authors
+  experiment: human_adipocyte_sirna
+  test_groups:
+  - sirna
+  reference_groups:
+  - control
+  selection: Table S1 contains all 1,806 DESeq2 rows passing absolute log2 fold change ≥ 1 and FDR <
+    0.05. The sign is relative to scrambled siRNA.
+  n_genes: 1806
+  gene_sets:
+  - LIT:SHARMA_ADIPOCYTE_KAT2A_SIRNA_UP
+  - LIT:SHARMA_ADIPOCYTE_KAT2A_SIRNA_DN
+enrichment_analyses:
+- id: pooled_go_bp
+  gene_lists:
+  - signed_degs
+  tool: goseq v1.62.0
+  method: Over-representation analysis with gene-length bias correction. The Table S3 worksheet reports
+    14,180 biological processes tested and 734 passing the cutoff.
+  annotation_source: Gene Ontology biological process
+  cutoff: Benjamini–Hochberg FDR < 0.05 for enrichment.
+  assessments:
+  - item: multiple_testing
+    finding: ok
+    note: The enrichment methods specify adjustment of GO term P values.
+    quotes:
+    - reference: PMID:43092026
+      snippet: p-values were adjusted for multiple testing using the Benjamini–Hochberg method.
+  - item: direction_separated
+    finding: problem
+    effect: weakens
+    note: The authors pooled higher and lower transcripts for this test. Its term-level P values cannot
+      establish which genes or direction drove each enrichment.

@@ -1,0 +1,93 @@
+study_id: PMID:34034859
+title: Genome-wide CRISPRi screening identifies OCIAD1 as a prohibitin client and regulatory determinant of
+  mitochondrial Complex III assembly in human cells.
+year: 2021
+publication_status:
+  status: current
+  checked_on: '2027-01-01'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2027-01-01'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: A pooled CRISPR interference screen in human K562 erythroleukemia cells compared growth during antimycin
+  A selection in galactose medium with growth under vehicle.
+experiments:
+- id: screen
+  description: A pooled CRISPR interference screen in human K562 erythroleukemia cells compared growth during
+    antimycin A selection in galactose medium with growth under vehicle.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: crispr_or_rnai_screen
+  replicate_unit: pooled cell culture
+  groups:
+  - id: selected
+    label: antimycin A treatment cycles
+  - id: baseline
+    label: vehicle treatment cycles
+  cell_lines:
+  - name: K562
+gene_lists:
+- id: sensitive
+  gene_sets:
+  - LIT:LE_VASSEUR_K562_ANTIMYCIN_REPLICATED_SENSITIVE
+  made_by: curator
+  experiment: screen
+  test_groups:
+  - selected
+  reference_groups:
+  - baseline
+  direction: NA
+  selection: Figure 1 and Supplementary file 1, Gene-level rho values. Both replicates show the same direction,
+    nominal Mann–Whitney P < 0.01, and an absolute strongest-three-guide phenotype ≥ 0.5. Synthetic controls
+    are excluded. This arm contains targets with negative drug-versus-vehicle growth phenotype.
+- id: protective
+  gene_sets:
+  - LIT:LE_VASSEUR_K562_ANTIMYCIN_REPLICATED_PROTECTIVE
+  made_by: curator
+  experiment: screen
+  test_groups:
+  - selected
+  reference_groups:
+  - baseline
+  direction: NA
+  selection: Figure 1 and Supplementary file 1, Gene-level rho values. Both replicates show the same direction,
+    nominal Mann–Whitney P < 0.01, and an absolute strongest-three-guide phenotype ≥ 0.5. Synthetic controls
+    are excluded. This arm contains targets with positive drug-versus-vehicle growth phenotype.
+- id: authors_sensitizing
+  made_by: authors
+  experiment: screen
+  selection: The authors’ sensitizing hits for the GO analysis of differential growth.
+- id: authors_protecting
+  made_by: authors
+  experiment: screen
+  selection: The authors’ protecting hits for the GO analysis of differential growth.
+enrichment_analyses:
+- id: topgo
+  gene_lists:
+  - authors_sensitizing
+  - authors_protecting
+  tool: topGO 2.42.0
+  method: elim algorithm with Fisher’s exact test
+  annotation_source: GO BP, CC and MF
+  assessments:
+  - item: direction_separated
+    finding: ok
+    note: Figure 1 supplement 2 presents terms for sensitizing hits. Figure 1 supplement 1 presents the protecting
+      hits separately.
+  - item: settings_reported
+    finding: ok
+    note: The Methods name topGO 2.42.0, the elim algorithm and Fisher’s exact test. The figure legends identify
+      the three GO domains.
+  - item: multiple_testing
+    finding: not_reported
+    note: The figure legends order terms by P value. The Methods specify FDR correction for western blots and
+      proteomics but give no multiplicity correction for the topGO term tests.
+  - item: background
+    finding: not_reported
+    note: The statistical Methods identify the topGO settings but do not define the reference gene set for
+      those tests.

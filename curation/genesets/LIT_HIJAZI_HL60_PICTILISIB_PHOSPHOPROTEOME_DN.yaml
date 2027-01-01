@@ -1,0 +1,95 @@
+gene_set_id: LIT:HIJAZI_HL60_PICTILISIB_PHOSPHOPROTEOME_DN
+gene_set_name: HIJAZI_HL60_PICTILISIB_PHOSPHOPROTEOME_DN
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 485
+description: 'Genes encoding proteins with lower phosphopeptide signal in HL-60 myeloid leukemia cells after 500 nM
+  pictilisib (GDC-0941) for 1 h versus DMSO. Dataset 1 reports three biological replicates with two technical runs
+  per condition. Join matched rows from ids, pvalues and Log2FoldChange. Require a reported P < 0.05, absolute log2
+  change > 1, and explicit serine, threonine or tyrosine site assignments throughout the site label. Require the listed
+  UniProt accessions to resolve to one approved HGNC gene. Drop genes with qualifying sites in opposite directions.
+  The workbook labels the statistic pvalue and does not document an adjusted value for this column. Site intensity
+  can reflect protein abundance as well as phosphorylation. Dataset 1, HL60 PI3Ki_vs_HL60 Control. Supplement: https://pmc-oa-opendata.s3.amazonaws.com/PMC9184568.1/mmc2.zip'
+series: SERIES:HIJAZI_HL60_PICTILISIB_PHOSPHOPROTEOME
+series_role: Lower phosphopeptide signal after 500 nM pictilisib (GDC-0941) for 1 h versus DMSO in HL60.
+contexts:
+- context_type: cell_line
+  term:
+    id: EFO:0002793
+    label: HL-60
+  role_note: The investigators measured the response in HL-60 myeloid leukemia cells.
+- context_type: chemical_perturbagen
+  term:
+    id: CHEBI:65326
+    label: pictrelisib
+  role_note: The test culture received 500 nM pictilisib (GDC-0941) for 1 h.
+associations:
+- term:
+    id: GO:0031929
+    label: TOR signaling
+  aspect: biological_process
+  category: core_process
+  confidence: high
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: 11 of 485 lower-arm members carry human GOA annotations to TOR signaling or its descendants. The pictilisib-versus-vehicle
+    column reports lower signals on AKT1 (tyrosine 437, −2.78), LAMTOR1 (threonine 100, −5.06), RICTOR (serine 21,
+    −2.06) and RPS6KB1 (threonine 444, −2.62), in log2 units. These proteins connect the response to TOR pathway regulation
+    and its effectors. The measurements do not assign an activating or inhibitory role to each site.
+  evidence:
+  - reference: PMID:35513296
+    reference_title: eEF2K Activity Determines Synergy to Cotreatment of Cancer Cells With PI3K and MEK Inhibitors.
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    snippet: p-AKT, p-PRAS40, p-p70S6K, and p-4EBP1 for PI3K-mTOR pathway decreased as expected in all cell models
+    explanation: The authors independently measured decreased phosphorylation of pathway markers after inhibitor exposure.
+      Dataset 1 supplies the HL-60 site-specific fold changes.
+- term:
+    id: GO:0006417
+    label: regulation of translation
+  aspect: biological_process
+  category: core_process
+  confidence: high
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: Phosphorylation declines on translation regulators including EIF4EBP1 and EEF2K. Different sites can
+    have different functional effects. 31 of 485 members have human GOA annotations to this term or its descendants.
+    Examples with signed log2 changes include EIF4EBP1 (serine 86, serine 85, -15.58), NIBAN1 (serine 602, -11.87),
+    EIF4G2 (serine 381, -10.95), AJUBA (serine 133, -9.26).
+  evidence:
+  - reference: PMID:35513296
+    reference_title: eEF2K Activity Determines Synergy to Cotreatment of Cancer Cells With PI3K and MEK Inhibitors.
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    snippet: p-4EBP1 for PI3K-mTOR pathway decreased as expected in all cell models
+    explanation: The article independently reports lower pathway-marker phosphorylation, including 4E-BP1. Dataset
+      1 identifies the sites retained here.
+- term:
+    id: GO:0004674
+    label: protein serine/threonine kinase activity
+  aspect: molecular_function
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: Sites on several kinases lose signal. This identifies phosphorylated kinases in the sample. Catalytic
+    activity was not measured for each member. 30 of 485 members have human GOA annotations to this term or its descendants.
+    Examples with signed log2 changes include BCR (serine 461, serine 468, -11.85), PHKA2 (serine 1043, -6.33), PAK2
+    (serine 152, -5.93), PRKCD (serine 647, -5.04).
+  evidence:
+  - reference: PMID:35513296
+    reference_title: eEF2K Activity Determines Synergy to Cotreatment of Cancer Cells With PI3K and MEK Inhibitors.
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    snippet: treated for 1 h with MEKi and PI3Ki at 500 nM individually or in combination
+    explanation: The paper documents this comparison. Membership and direction come from Dataset 1, HL60 PI3Ki_vs_HL60
+      Control. The GO assignment is grounded in the indicated members.

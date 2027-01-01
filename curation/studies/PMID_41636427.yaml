@@ -1,0 +1,220 @@
+study_id: PMID:41636427
+title: Time-Dependent Glucocorticoid-Induced Transcriptomic Changes in Human Trabecular Meshwork and Schlemm's
+  Canal Cells.
+year: 2026
+publication_status:
+  status: current
+  checked_on: '2026-12-31'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2027-01-01'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: Mehrotra et al. profiled paired primary ocular cell strains after dexamethasone exposure. The
+  two-day trabecular meshwork and Schlemm’s canal endothelial comparisons have separate signed worksheets
+  and separate enrichment analyses.
+experiments:
+- id: sce_6h
+  description: Primary human Schlemm’s canal endothelial cells. 100 nM dexamethasone for six hours versus
+    six-hour ethanol vehicle. The comparison used four primary donor-derived strains paired across conditions.
+    Table S55 confirms each signed entry in S54. The Figure S12B caption reverses the two totals, while
+    the plotted gene labels agree with the signed worksheets.
+  assay: bulk_rna_seq
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  replicate_unit: Donor-derived SCE strain
+  groups:
+  - id: sce_6h_test
+    label: 100 nM dexamethasone for six hours
+    n_samples: 4
+  - id: sce_6h_control
+    label: six-hour ethanol vehicle
+    n_samples: 4
+- id: tm_6h
+  description: Primary human trabecular meshwork cells. Four donor-derived trabecular meshwork strains
+    were studied at six hours, with a treated culture and a vehicle culture from each donor.
+  assay: bulk_rna_seq
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  replicate_unit: Donor-derived cell strain
+  groups:
+  - id: tm_6h_test
+    label: 100 nM dexamethasone for 6 h
+    n_samples: 4
+  - id: tm_6h_ref
+    label: ethanol vehicle for 6 h
+    n_samples: 4
+- id: expression
+  description: Primary human Schlemm’s canal endothelial cells, 100 nM dexamethasone versus ethanol vehicle.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: bulk_rna_seq
+  replicate_unit: Donor-derived cell strain, paired across treatments. Four of five SCE strains passed
+    quality control.
+  groups:
+  - id: treated
+    label: 100 nM dexamethasone
+    n_samples: 4
+  - id: control
+    label: ethanol vehicle
+    n_samples: 4
+- id: tm_2d
+  description: Primary human trabecular meshwork cells were treated for two days with 100 nM dexamethasone
+    or ethanol vehicle.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: bulk_rna_seq
+  replicate_unit: Donor-derived trabecular meshwork cell strain, paired across conditions. Nine of ten
+    strains passed quality control.
+  groups:
+  - id: tm_dex
+    label: 100 nM dexamethasone
+    n_samples: 9
+  - id: tm_vehicle
+    label: ethanol vehicle
+    n_samples: 9
+  assessments:
+  - item: independent_replication
+    finding: ok
+    note: Nine donor strains contributed a treated culture and its vehicle control.
+    quotes:
+    - reference: PMID:41636427
+      snippet: Nine TM and four SCE paired samples from 2-day GC exposure passed quality control
+gene_lists:
+- id: sce_6h_both
+  experiment: sce_6h
+  made_by: authors
+  test_groups:
+  - sce_6h_test
+  reference_groups:
+  - sce_6h_control
+  selection: Supplementary Table 54, “SuppTable54_SC6Hrs_SigConfDEGs”. Use the released DESeq2-adjusted
+    P < 0.05 subset, retaining the sign in S54 and the full S55.
+  gene_sets:
+  - LIT:MEHROTRA_SCHLEMM_ENDOTHELIAL_DEX_6H_UP
+  - LIT:MEHROTRA_SCHLEMM_ENDOTHELIAL_DEX_6H_DN
+- id: tm_6h_signed
+  experiment: tm_6h
+  made_by: authors
+  test_groups:
+  - tm_6h_test
+  reference_groups:
+  - tm_6h_ref
+  selection: Use all 248 rows of Supplementary Table 40, selected at adjusted P < 0.05. Positive log2FoldChange
+    denotes higher RNA with dexamethasone. The selected Ensembl IDs and signed values agree with full
+    Table 41.
+  gene_sets:
+  - LIT:MEHROTRA_TRABECULAR_MESHWORK_DEX_6H_UP
+  - LIT:MEHROTRA_TRABECULAR_MESHWORK_DEX_6H_DN
+- id: signed_expression
+  made_by: authors
+  experiment: expression
+  test_groups:
+  - treated
+  reference_groups:
+  - control
+  selection: Supplementary Table S6, worksheet SuppTable6_SC2Days_HighConfDEGs. Table S6 lists DESeq2-adjusted
+    P < 0.05 after donor-paired comparison. Every sign was cross-checked against full Table S7.
+  gene_sets:
+  - LIT:MEHROTRA_SCHLEMM_ENDOTHELIAL_DEX_2D_UP
+  - LIT:MEHROTRA_SCHLEMM_ENDOTHELIAL_DEX_2D_DN
+- id: published_input
+  made_by: authors
+  experiment: expression
+  selection: All significant two-day SCE DEGs of both signs before HGNC normalization. The analysis used
+    the genes expressed in SCE cells as background.
+- id: tm_signed
+  made_by: authors
+  experiment: tm_2d
+  test_groups:
+  - tm_dex
+  reference_groups:
+  - tm_vehicle
+  selection: Supplementary Table S3 supplies the 857 significantly changed rows after two days. Positive
+    log2FoldChange_TM_2Days denotes higher RNA after dexamethasone. Both Table S3 and the full Table S4
+    give 404 positive and 453 negative rows, the reverse of the counts in the Results text. Both tables
+    agree on all 857 individual signs. The released signs define the UP and DN memberships.
+  gene_sets:
+  - LIT:MEHROTRA_TRABECULAR_MESHWORK_DEX_2D_UP
+  - LIT:MEHROTRA_TRABECULAR_MESHWORK_DEX_2D_DN
+  assessments:
+  - item: design_respected
+    finding: ok
+    note: DESeq2 used the donor-paired contrast. MYOC is positive in the signed tables and is described
+      as increased in the paper.
+    quotes:
+    - reference: PMID:41636427
+      snippet: upregulation of MYOC in TM cells
+- id: tm_pooled
+  made_by: authors
+  experiment: tm_2d
+  selection: All significant trabecular meshwork DEGs at two days, pooled across the two directions before
+    HGNC mapping.
+enrichment_analyses:
+- id: sce_6h_pooled_go
+  gene_lists:
+  - sce_6h_both
+  tool: g:Profiler
+  background: Genes expressed in SCE cells
+  method: Figure S15 and Tables S56–S58 report GO results for the full six-hour SCE DEG list.
+  cutoff: Adjusted P < 0.05
+  assessments:
+  - item: direction_separated
+    finding: problem
+    note: The GO analysis pooled the higher and lower SCE transcripts. Its terms cannot establish a result
+      specific to either arm.
+    effect: weakens
+  - item: multiple_testing
+    finding: ok
+    note: The supplementary captions give an adjusted P threshold specifically for the GO analyses.
+- id: tm_6h_pooled_go
+  gene_lists:
+  - tm_6h_signed
+  method: Supplementary Figure 14 and Tables 42–44 report GO enrichment for the combined set of six-hour
+    trabecular meshwork DEGs. The Table 42 caption specifies adjusted P < 0.05.
+  assessments:
+  - item: direction_separated
+    finding: problem
+    effect: weakens
+    note: The pooled GO results cannot identify which expression direction contributed to a reported term.
+- id: published_analysis
+  gene_lists:
+  - published_input
+  tool: g:Profiler
+  method: All significant two-day SCE DEGs of both signs before HGNC normalization. The analysis used
+    the genes expressed in SCE cells as background. The paper highlights vasculature development after
+    two-day dexamethasone exposure in Schlemm’s canal cells. The input pooled both signs. Its enrichment
+    has no arm-specific direction.
+  assessments:
+  - item: direction_separated
+    finding: problem
+    effect: weakens
+    note: The input spans higher and lower transcripts. The published terms cannot be attributed to either
+      pole separately.
+- id: tm_pooled_go
+  gene_lists:
+  - tm_pooled
+  tool: g:Profiler
+  background: Genes expressed in trabecular meshwork cells.
+  method: Supplementary Table S10 reports the pooled GO analysis. Extracellular matrix organization had
+    adjusted P = 1.48e-11 and extracellular matrix structural constituent had adjusted P = 3.55e-10. These
+    values describe the combined input.
+  assessments:
+  - item: direction_separated
+    finding: problem
+    effect: weakens
+    note: The enrichment tested higher and lower transcripts together, so its significance values cannot
+      be attributed to either direction.
+  - item: background
+    finding: ok
+    note: The authors specified a cell-type-specific background.
+    quotes:
+    - reference: PMID:41636427
+      snippet: a custom background gene list that included all genes expressed in TM and SCE cells, respectively

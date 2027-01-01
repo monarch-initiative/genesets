@@ -1,0 +1,116 @@
+study_id: PMID:41565813
+title: Dissecting gene regulatory networks governing human cortical cell fate.
+year: 2026
+publication_status:
+  status: current
+  checked_on: '2027-01-01'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2027-01-01'
+  checklist_version: '0.1'
+  sources_read: [full_text, supplement, deposited_data]
+  review_status: draft
+experiments:
+- id: neurod2_immature_excitatory
+  description: Ding et al. perturbed primary human cortical radial glia and measured RNA
+    in their day-7 immature excitatory neuron progeny (EN_ImN).
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: single_cell_rna_seq
+  platform: Perturb-seq
+  replicate_unit: Individual donor.
+  design: Both groups contain cells from the same four donors. The authors used donor
+    pseudobulks within cell types for differential expression.
+  groups:
+  - id: neurod2
+    label: Effective NEUROD2 guides
+    n_samples: 67
+    n_replicates: 4
+    note: The four donors contributed 6, 13, 15 and 33 guide-bearing cells. The
+      smallest donor pseudobulk therefore represents only six cells. Counts use
+      timepoint D7, supervised_name EN_ImN, Gene_target NEUROD2 and an effective
+      NEUROD2 guide in the UCSC metadata
+      (https://cells.ucsc.edu/cortical-lineage-perturb-44tf/tf-perturb-seq/meta.tsv,
+      retrieved 2027-01-01).
+  - id: nt
+    label: Non-targeting guides in the same cell class and time point
+    n_samples: 358
+    n_replicates: 4
+  assessments:
+  - item: independent_replication
+    finding: ok
+    note: All four donors contributed cells to both groups. Even the smallest NEUROD2
+      donor pseudobulk (six cells) exceeds the five-cell minimum stated in the Methods.
+      Those six cells provide a less precise estimate of that donor’s expression than
+      a larger pseudobulk would. The donor is the independent replicate.
+    quotes:
+    - reference: PMID:41565813
+      snippet: pipeline using NT cells as reference and individual as replicates.
+- id: arx_inhibitory_neurons
+  description: CRISPRi in primary human cortical radial glia with donor-pseudobulk RNA measurement in
+    day-7 inhibitory neuron progeny (IN).
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: single_cell_rna_seq
+  platform: Perturb-seq
+  replicate_unit: Individual donor.
+  groups:
+  - id: arx
+    label: Effective ARX guides
+    n_samples: 204
+    n_replicates: 4
+    note: Day-7 IN-cell metadata give 37, 50, 54 and 63 guide-bearing cells across four donors.
+  - id: nt
+    label: Non-targeting day-7 inhibitory neurons
+    n_samples: 918
+    n_replicates: 4
+  design: The same four donors contributed both groups. Cell counts come from the deposited metadata (https://cells.ucsc.edu/cortical-lineage-perturb-44tf/tf-perturb-seq/meta.tsv).
+gene_lists:
+- id: neurod2_up
+  made_by: curator
+  experiment: neurod2_immature_excitatory
+  test_groups: [neurod2]
+  reference_groups: [nt]
+  direction: UP
+  gene_sets: [LIT:DING_CORTICAL_EN_IMN_CRISPRI_NEUROD2_UP]
+  n_genes: 17
+  selection: Supplementary Table 5, worksheet “TableS5. DEG-human”, NEUROD2 in EN_ImN,
+    padj < 0.05 and log2FoldChange ≥ log2(1.5), mapped to unique approved HGNC symbols.
+- id: neurod2_dn
+  made_by: curator
+  experiment: neurod2_immature_excitatory
+  test_groups: [neurod2]
+  reference_groups: [nt]
+  direction: DN
+  gene_sets: [LIT:DING_CORTICAL_EN_IMN_CRISPRI_NEUROD2_DN]
+  n_genes: 21
+  selection: Supplementary Table 5, worksheet “TableS5. DEG-human”, NEUROD2 in EN_ImN,
+    padj < 0.05 and log2FoldChange ≤ −log2(1.5), mapped to unique approved HGNC symbols.
+- id: arx_up
+  made_by: curator
+  experiment: arx_inhibitory_neurons
+  test_groups:
+  - arx
+  reference_groups:
+  - nt
+  direction: UP
+  gene_sets:
+  - LIT:DING_CORTICAL_IN_CRISPRI_ARX_UP
+  n_genes: 117
+  selection: Supplementary Table 5, TableS5. DEG-human, Target.Gene ARX and Cell.Type IN. padj < 0.05
+    and log2FoldChange ≥ log2(1.5). Map to unique approved HGNC symbols.
+- id: arx_dn
+  made_by: curator
+  experiment: arx_inhibitory_neurons
+  test_groups:
+  - arx
+  reference_groups:
+  - nt
+  direction: DN
+  gene_sets:
+  - LIT:DING_CORTICAL_IN_CRISPRI_ARX_DN
+  n_genes: 16
+  selection: Supplementary Table 5, TableS5. DEG-human, Target.Gene ARX and Cell.Type IN. padj < 0.05
+    and log2FoldChange ≤ −log2(1.5). Map to unique approved HGNC symbols.

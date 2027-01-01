@@ -1,0 +1,114 @@
+study_id: PMID:25885555
+title: >-
+  Methylation-dependent SOX9 expression mediates invasion in human melanoma cells and is a negative prognostic factor
+  in advanced melanoma.
+year: 2015
+publication_status:
+  status: current
+  checked_on: "2026-12-31"
+provenance:
+  assessor: ai_agent
+  assessed_on: "2026-12-31"
+  checklist_version: "0.1"
+  sources_read: [full_text]
+  review_status: draft
+summary: >-
+  SOX9 in melanoma invasion. Three cultures of one melanoma line were made to express SOX9 or a fluorescent protein.
+  The overlap of the changed genes with an invasion signature is tested without saying which genes could have been
+  drawn. The authors read it modestly, as covering about a tenth of the signature. Invasion itself is measured in
+  cells and mice.
+experiments:
+  - id: sox9_expression
+    description: M010817 melanoma cells expressing SOX9 or eGFP.
+    taxon:
+      id: NCBITaxon:9606
+      label: Homo sapiens
+    contexts:
+      - term:
+          id: MONDO:0005105
+          label: melanoma
+        context_type: disease
+    assay: expression_microarray
+    data_accessions: ['GEO:GSE57463']
+    replicate_unit: culture
+    groups:
+      - id: sox9
+        label: SOX9
+        n_samples: 3
+        n_replicates: 3
+      - id: egfp
+        label: eGFP
+        n_samples: 3
+        n_replicates: 3
+    assessments:
+      - item: comparison_group
+        finding: ok
+      - item: independent_replication
+        finding: ok
+        note: Three cultures of one line.
+gene_lists:
+  - id: authors_genes
+    made_by: authors
+    experiment: sox9_expression
+    test_groups: [sox9]
+    reference_groups: [egfp]
+    selection: At least twofold, P < 0.05. 450 genes higher and 643 lower.
+    assessments:
+      - item: error_rate_control
+        finding: ok
+        quotes:
+          - reference: PMID:25885555
+            snippet: P values were adjusted by FDR multiple hypothesis test correction
+  - id: atlas_up
+    gene_sets:
+      - "LIT:ATLAS_57463_M010817_SOX9_OVEREXPRESSION_UP"
+    made_by: curator
+    experiment: sox9_expression
+    test_groups: [sox9]
+    reference_groups: [egfp]
+    direction: UP
+    selection: >-
+      Expression Atlas limma analysis, adjusted p < 0.05 and an absolute log2 fold change of at least 1.
+    n_genes: 616
+    assessments:
+      - item: error_rate_control
+        finding: ok
+  - id: atlas_dn
+    gene_sets:
+      - "LIT:ATLAS_57463_M010817_SOX9_OVEREXPRESSION_DN"
+    made_by: curator
+    experiment: sox9_expression
+    test_groups: [sox9]
+    reference_groups: [egfp]
+    direction: DN
+    selection: As for atlas_up.
+    n_genes: 360
+    assessments:
+      - item: error_rate_control
+        finding: ok
+enrichment_analyses:
+  - id: signature_overlap
+    gene_lists: [authors_genes]
+    method: Hypergeometric overlap with a signature of invasive melanoma cultures
+    assessments:
+      - item: direction_separated
+        finding: ok
+        note: Higher and lower genes are matched to their own side of the signature.
+      - item: background
+        finding: not_reported
+      - item: multiple_testing
+        finding: not_reported
+        note: One P value covers the overlaps of the higher and the lower genes.
+claims:
+  - id: part_of_invasion
+    statement: SOX9 accounts for part of the invasive program.
+    quote:
+      reference: PMID:25885555
+      snippet: >-
+        This suggests that SOX9 activation contributes to the invasive phenotype but other factors are also required
+    rests_on: [signature_overlap]
+    strength: functional
+    other_support: independent_assay
+    assessments:
+      - item: claim_strength
+        finding: ok

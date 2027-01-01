@@ -39,6 +39,10 @@ just curate-report
    `specificity`, and `recovery_status`. Add curator-only core terms and
    literature evidence where needed.
 
+   If the source paper itself has a flaw, or the set was cut wrongly from its data,
+   record it once in the paper's study record and point the set to it with
+   `study_records`. See [Study records](../../curation/studies/README.md).
+
 4. Validate every curated YAML file:
 
    ```bash

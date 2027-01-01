@@ -1,0 +1,127 @@
+study_id: PMID:24143183
+title: >-
+  Identification of genes potentially regulated by human polynucleotide phosphorylase (hPNPase old-35) using
+  melanoma as a model.
+year: 2013
+publication_status:
+  status: current
+  checked_on: "2026-12-31"
+provenance:
+  assessor: ai_agent
+  assessed_on: "2026-12-31"
+  checklist_version: "0.1"
+  sources_read: [full_text, supplement]
+  review_status: double_assessed
+summary: >-
+  Arrays of a melanoma line with PNPT1 knocked down, and of the same line overexpressing it. The three knockdown arrays all
+  come from one selected clone, so an effect of the knockdown can't be told apart from a peculiarity of that clone. The paper
+  doesn't say whether its pathway p-values are corrected. That turns out not to matter: the pathways it names survive
+  correction over all 405 it lists.
+experiments:
+  - id: knockdown
+    description: HO-1 melanoma cells with stable PNPT1 shRNA (clone 4) or scrambled shRNA.
+    taxon:
+      id: NCBITaxon:9606
+      label: Homo sapiens
+    assay: expression_microarray
+    platform: Affymetrix GeneChip Human Genome U133A 2.0
+    data_accessions: [GEO:GSE46884]
+    replicate_unit: culture of one clone
+    groups:
+      - id: pnpt1_shrna
+        label: PNPT1 shRNA-1, clone 4
+        n_samples: 3
+        n_replicates: 3
+        note: Three cultures of a single clone.
+      - id: scrambled
+        label: Scrambled shRNA
+        n_samples: 3
+        n_replicates: 3
+    assessments:
+      - item: comparison_group
+        finding: ok
+      - item: independent_replication
+        finding: problem
+        effect: unknown
+        note: >-
+          Clones from a second shRNA were made, but only one knockdown clone was put on arrays. The paper
+          acknowledges only that a stable line can adapt over time.
+        quotes:
+          - reference: PMID:24143183
+            snippet: PNPshRNA-1 clone 4 was used for microarray analysis.
+          - reference: PMID:24143183
+            snippet: >-
+              certain compensatory changes could be acquired over time as opposed to primary effects of gene
+              knockdown
+gene_lists:
+  - id: authors_de
+    made_by: authors
+    experiment: knockdown
+    test_groups: [pnpt1_shrna]
+    reference_groups: [scrambled]
+    selection: q-value of 0.05 or less, both directions (1,025 higher and 1,364 lower transcripts).
+    assessments:
+      - item: error_rate_control
+        finding: ok
+        quotes:
+          - reference: PMID:24143183
+            snippet: the resulting p-values were used to obtain the false discovery rates using the q-value method
+  - id: atlas_up
+    gene_sets: ["LIT:ATLAS_46884_HO1_PNPT1_KD_CLONE4_UP"]
+    made_by: curator
+    experiment: knockdown
+    test_groups: [pnpt1_shrna]
+    reference_groups: [scrambled]
+    direction: UP
+    selection: Expression Atlas limma analysis, adjusted p < 0.05 and log2 fold change of at least 1.
+    n_genes: 17
+    assessments:
+      - item: error_rate_control
+        finding: ok
+  - id: atlas_dn
+    gene_sets: ["LIT:ATLAS_46884_HO1_PNPT1_KD_CLONE4_DN"]
+    made_by: curator
+    experiment: knockdown
+    test_groups: [pnpt1_shrna]
+    reference_groups: [scrambled]
+    direction: DN
+    selection: As for atlas_up, with log2 fold change of -1 or less.
+    n_genes: 38
+    assessments:
+      - item: error_rate_control
+        finding: ok
+enrichment_analyses:
+  - id: ipa_pathways
+    gene_lists: [authors_de]
+    tool: Ingenuity Pathway Analysis
+    method: Canonical pathways and toxicity lists
+    assessments:
+      - item: background
+        finding: not_reported
+      - item: multiple_testing
+        finding: not_reported
+        note: Table S1c prints -log(p) and doesn't say whether it is adjusted. See the recheck of the claim.
+claims:
+  - id: mitochondria_cholesterol
+    statement: Losing PNPT1 changes genes for mitochondrial function and cholesterol synthesis.
+    quote:
+      reference: PMID:24143183
+      snippet: >-
+        resulted in significant gene expression changes associated with mitochondrial dysfunction and cholesterol biosynthesis
+    terms:
+      - id: GO:0006695
+        label: cholesterol biosynthetic process
+    rests_on: [knockdown, ipa_pathways]
+    strength: functional
+    other_support: same_data
+    recheck:
+      outcome: holds
+      method: >-
+        Treated the 405 p-values in Table S1c as raw and applied Benjamini-Hochberg over
+        those alone; Ingenuity may have tested more. This tests the statistics, not
+        the clone.
+      result: >-
+        Cholesterol Biosynthesis I has an FDR of 1.0e-06 and Mitochondrial Dysfunction 1.4e-04. In all, 135 of 405 pathways are
+        below 0.05. All 12 cholesterol genes in Table 1 are lower in the knockdown.
+      script: scripts/recheck_studies.py
+      checked_on: "2026-12-31"

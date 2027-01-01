@@ -1,0 +1,188 @@
+study_id: PMID:21743478
+title: Systems biology of vaccination for seasonal influenza in humans.
+year: 2011
+publication_status:
+  status: current
+  checked_on: "2026-12-31"
+provenance:
+  assessor: ai_agent
+  assessed_on: "2026-12-31"
+  checklist_version: "0.1"
+  sources_read: [full_text, deposited_data]
+  review_status: draft
+summary: >-
+  Blood responses to live (LAIV) and inactivated (TIV) flu vaccine. The arrays behind most sets here are of four sorted
+  cell types from about six people per vaccine, on day 0 and day 7. The paper compares each person's day 7 with their
+  own day 0. Eight MSigDB sets instead compare the two vaccine groups on day 7 alone, which could mistake standing
+  differences between people for a vaccine effect. The deposited data show little sign of that. Only the sorted-cell
+  arrays were assessed, not the paper's prediction of antibody responses.
+experiments:
+  - id: sorted_cells
+    description: >-
+      Monocytes, B cells, and myeloid and plasmacytoid dendritic cells sorted from blood before vaccination and seven
+      days after.
+    taxon:
+      id: NCBITaxon:9606
+      label: Homo sapiens
+    contexts:
+      - term:
+          id: CL:0000576
+          label: monocyte
+        context_type: cell_type
+      - term:
+          id: CL:0000236
+          label: B cell
+        context_type: cell_type
+    assay: expression_microarray
+    platform: Affymetrix HT HG-U133A
+    data_accessions: ['GEO:GSE29618']
+    replicate_unit: vaccinated person
+    design: Paired in time. The two vaccines were given to different people.
+    groups:
+      - id: laiv_day7
+        label: LAIV, day 7
+        n_samples: 22
+        n_replicates: 6
+        note: >-
+          Six people for monocytes and plasmacytoid dendritic cells, five for the other two cell types.
+      - id: laiv_day0
+        label: LAIV, day 0
+        n_samples: 22
+        n_replicates: 6
+      - id: tiv_day7
+        label: TIV, day 7
+        n_samples: 20
+        n_replicates: 5
+        note: Counted from GEO, by the day 0 and day 7 samples of each cell type.
+      - id: tiv_day0
+        label: TIV, day 0
+        n_samples: 20
+        n_replicates: 5
+    assessments:
+      - item: comparison_group
+        finding: ok
+        note: >-
+          Each person's own day 0 sample is the baseline. No unvaccinated group was followed over the same week.
+        quotes:
+          - reference: PMID:21743478
+            snippet: separately comparing the day 7 values with the corresponding baseline values
+      - item: independent_replication
+        finding: ok
+gene_lists:
+  - id: vaccines_day7
+    gene_sets:
+      - "MSIGDB:GSE29618_LAIV_VS_TIV_FLU_VACCINE_DAY7_BCELL_DN"
+      - "MSIGDB:GSE29618_LAIV_VS_TIV_FLU_VACCINE_DAY7_BCELL_UP"
+      - "MSIGDB:GSE29618_LAIV_VS_TIV_FLU_VACCINE_DAY7_MDC_DN"
+      - "MSIGDB:GSE29618_LAIV_VS_TIV_FLU_VACCINE_DAY7_MDC_UP"
+      - "MSIGDB:GSE29618_LAIV_VS_TIV_FLU_VACCINE_DAY7_MONOCYTE_DN"
+      - "MSIGDB:GSE29618_LAIV_VS_TIV_FLU_VACCINE_DAY7_MONOCYTE_UP"
+      - "MSIGDB:GSE29618_LAIV_VS_TIV_FLU_VACCINE_DAY7_PDC_DN"
+      - "MSIGDB:GSE29618_LAIV_VS_TIV_FLU_VACCINE_DAY7_PDC_UP"
+    made_by: msigdb
+    experiment: sorted_cells
+    test_groups: [laiv_day7]
+    reference_groups: [tiv_day7]
+    selection: >-
+      ImmuneSigDB contrast of LAIV against TIV samples on day 7, about 200 genes per direction.
+    recheck:
+      outcome: holds
+      method: >-
+        Compared the same LAIV and TIV groups on day 0 for the genes of each list, using each gene's best probe in
+        the deposited matrix.
+      result: >-
+        In all eight lists the median gene differs by 0.30 to 0.71 log2 on day 7 and by -0.03 to 0.11 on day 0. In
+        each list, 32 to 55 of about 190 genes show at least half of their day 7 difference on day 0, and 16 to 53
+        show as much in the opposite direction, a measure of noise. The two counts are similar in five lists. In both
+        B cell lists and the one of genes higher in LAIV monocytes, 28 to 36 more genes agree than disagree, so some
+        standing difference is likely there.
+      script: scripts/recheck_studies.py
+      checked_on: "2026-12-31"
+    assessments:
+      - item: design_respected
+        finding: problem
+        effect: none
+        note: >-
+          The day 0 samples were ignored, so differences between the two groups of people that existed before vaccination
+          can enter the lists. The recheck finds little of that.
+  - id: before_and_after
+    gene_sets:
+      - "MSIGDB:GSE29618_PRE_VS_DAY7_FLU_VACCINE_BCELL_DN"
+      - "MSIGDB:GSE29618_PRE_VS_DAY7_FLU_VACCINE_BCELL_UP"
+      - "MSIGDB:GSE29618_PRE_VS_DAY7_FLU_VACCINE_MDC_DN"
+      - "MSIGDB:GSE29618_PRE_VS_DAY7_FLU_VACCINE_MDC_UP"
+      - "MSIGDB:GSE29618_PRE_VS_DAY7_FLU_VACCINE_MONOCYTE_DN"
+      - "MSIGDB:GSE29618_PRE_VS_DAY7_FLU_VACCINE_MONOCYTE_UP"
+      - "MSIGDB:GSE29618_PRE_VS_DAY7_FLU_VACCINE_PDC_DN"
+      - "MSIGDB:GSE29618_PRE_VS_DAY7_FLU_VACCINE_PDC_UP"
+      - "MSIGDB:GSE29618_PRE_VS_DAY7_POST_LAIV_FLU_VACCINE_BCELL_DN"
+      - "MSIGDB:GSE29618_PRE_VS_DAY7_POST_LAIV_FLU_VACCINE_BCELL_UP"
+      - "MSIGDB:GSE29618_PRE_VS_DAY7_POST_LAIV_FLU_VACCINE_MDC_DN"
+      - "MSIGDB:GSE29618_PRE_VS_DAY7_POST_LAIV_FLU_VACCINE_MDC_UP"
+      - "MSIGDB:GSE29618_PRE_VS_DAY7_POST_LAIV_FLU_VACCINE_MONOCYTE_DN"
+      - "MSIGDB:GSE29618_PRE_VS_DAY7_POST_LAIV_FLU_VACCINE_MONOCYTE_UP"
+      - "MSIGDB:GSE29618_PRE_VS_DAY7_POST_LAIV_FLU_VACCINE_PDC_DN"
+      - "MSIGDB:GSE29618_PRE_VS_DAY7_POST_LAIV_FLU_VACCINE_PDC_UP"
+      - "MSIGDB:GSE29618_PRE_VS_DAY7_POST_TIV_FLU_VACCINE_BCELL_DN"
+      - "MSIGDB:GSE29618_PRE_VS_DAY7_POST_TIV_FLU_VACCINE_BCELL_UP"
+      - "MSIGDB:GSE29618_PRE_VS_DAY7_POST_TIV_FLU_VACCINE_MDC_DN"
+      - "MSIGDB:GSE29618_PRE_VS_DAY7_POST_TIV_FLU_VACCINE_MDC_UP"
+      - "MSIGDB:GSE29618_PRE_VS_DAY7_POST_TIV_FLU_VACCINE_MONOCYTE_DN"
+      - "MSIGDB:GSE29618_PRE_VS_DAY7_POST_TIV_FLU_VACCINE_MONOCYTE_UP"
+      - "MSIGDB:GSE29618_PRE_VS_DAY7_POST_TIV_FLU_VACCINE_PDC_DN"
+      - "MSIGDB:GSE29618_PRE_VS_DAY7_POST_TIV_FLU_VACCINE_PDC_UP"
+    made_by: msigdb
+    experiment: sorted_cells
+    test_groups: [laiv_day0, tiv_day0]
+    reference_groups: [laiv_day7, tiv_day7]
+    selection: >-
+      ImmuneSigDB contrasts of day 0 against day 7, for each vaccine and for both together, about 200 genes per direction.
+    note: >-
+      MSigDB does not say whether it used the pairing. In these names UP means higher before vaccination.
+  - id: cell_types
+    gene_sets:
+      - "MSIGDB:GSE29618_BCELL_VS_MDC_DAY7_FLU_VACCINE_DN"
+      - "MSIGDB:GSE29618_BCELL_VS_MDC_DAY7_FLU_VACCINE_UP"
+      - "MSIGDB:GSE29618_BCELL_VS_MDC_DN"
+      - "MSIGDB:GSE29618_BCELL_VS_MDC_UP"
+      - "MSIGDB:GSE29618_BCELL_VS_MONOCYTE_DAY7_FLU_VACCINE_DN"
+      - "MSIGDB:GSE29618_BCELL_VS_MONOCYTE_DAY7_FLU_VACCINE_UP"
+      - "MSIGDB:GSE29618_BCELL_VS_MONOCYTE_DN"
+      - "MSIGDB:GSE29618_BCELL_VS_MONOCYTE_UP"
+      - "MSIGDB:GSE29618_BCELL_VS_PDC_DAY7_FLU_VACCINE_DN"
+      - "MSIGDB:GSE29618_BCELL_VS_PDC_DAY7_FLU_VACCINE_UP"
+      - "MSIGDB:GSE29618_BCELL_VS_PDC_DN"
+      - "MSIGDB:GSE29618_BCELL_VS_PDC_UP"
+      - "MSIGDB:GSE29618_MONOCYTE_VS_MDC_DAY7_FLU_VACCINE_DN"
+      - "MSIGDB:GSE29618_MONOCYTE_VS_MDC_DAY7_FLU_VACCINE_UP"
+      - "MSIGDB:GSE29618_MONOCYTE_VS_MDC_DN"
+      - "MSIGDB:GSE29618_MONOCYTE_VS_MDC_UP"
+      - "MSIGDB:GSE29618_MONOCYTE_VS_PDC_DAY7_FLU_VACCINE_DN"
+      - "MSIGDB:GSE29618_MONOCYTE_VS_PDC_DAY7_FLU_VACCINE_UP"
+      - "MSIGDB:GSE29618_MONOCYTE_VS_PDC_DN"
+      - "MSIGDB:GSE29618_MONOCYTE_VS_PDC_UP"
+      - "MSIGDB:GSE29618_PDC_VS_MDC_DAY7_FLU_VACCINE_DN"
+      - "MSIGDB:GSE29618_PDC_VS_MDC_DAY7_FLU_VACCINE_UP"
+      - "MSIGDB:GSE29618_PDC_VS_MDC_DN"
+      - "MSIGDB:GSE29618_PDC_VS_MDC_UP"
+    made_by: msigdb
+    experiment: sorted_cells
+    test_groups: [laiv_day0, tiv_day0]
+    selection: ImmuneSigDB contrasts of one sorted cell type against another, on day 0 or on day 7.
+    note: >-
+      The groups named are those on day 0. The sets with DAY7 in the name use the day 7 samples.
+  - id: tiv_monocytes
+    gene_sets:
+      - "MSIGDB:NAKAYA_MONOCYTE_FLUARIX_FLUVIRIN_AGE_18_50YO_7DY_DN"
+      - "MSIGDB:NAKAYA_MONOCYTE_FLUARIX_FLUVIRIN_AGE_18_50YO_7DY_UP"
+    made_by: authors
+    experiment: sorted_cells
+    test_groups: [tiv_day7]
+    reference_groups: [tiv_day0]
+    selection: The authors' SAM test of day 7 against baseline in monocytes of six TIV recipients.
+    assessments:
+      - item: design_respected
+        finding: ok
+        quotes:
+          - reference: PMID:21743478
+            snippet: SAM 17 was performed for each subset

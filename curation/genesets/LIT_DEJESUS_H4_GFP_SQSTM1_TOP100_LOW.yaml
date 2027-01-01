@@ -1,0 +1,118 @@
+gene_set_id: LIT:DEJESUS_H4_GFP_SQSTM1_TOP100_LOW
+gene_set_name: DEJESUS_H4_GFP_SQSTM1_TOP100_LOW
+collection: LIT:GENETIC
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: NA
+n_genes: 100
+description: Human H4 neuroglioma cells carrying GFP-SQSTM1 were sorted by reporter fluorescence after pooled
+  knockout. Figure 2 source data 1, sheet "GFP low versus GFP high", ranks knockout targets by Log2 FC (MAX).
+  The 100 highest values define this arm, with distinct values at ranks 100 and 101. The GMT uses updated HGNC
+  symbols for 2 source labels. All 100 targets were retained. RHEB, MTOR and RPTOR ranked 9th through 11th in
+  LOW. TSC2 and TSC1 scored in the opposite reporter fraction, ranking 20th and 44th in HIGH.
+contexts:
+- term:
+    id: EFO:0002184
+    label: H4
+  context_type: cell_line
+  role_note: Human H4 neuroglioma cells.
+associations:
+- term:
+    id: GO:0016592
+    label: mediator complex
+  aspect: cellular_component
+  category: false_association
+  confidence: high
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: Seven LOW hits are annotated Mediator components, including MED1, MED10, MED12 and MED19. The
+    weak replication with endogenous protein in the secondary screen supports an effect on reporter expression.
+    Mediator membership alone does not establish a role in endogenous cargo turnover.
+  evidence:
+  - reference: PMID:27351204
+    reference_title: Functional CRISPR screening identifies the ufmylation pathway as a regulator of SQSTM1/p62.
+    evidence_source: IN_VITRO
+    supports: SUPPORT
+    snippet: failed to robustly score which suggests that these specifically regulate the GFP-SQSTM1 reporter
+    explanation: The endogenous SQSTM1 follow-up in Figure 2F–G distinguished the Mediator hits from hits that
+      reproduced with both readouts.
+  enrichment_stats:
+    method: fisher
+    p_adjust_method: bonferroni
+    p_value: 7.057415e-10
+    p_adjust: 2.961856e-05
+    overlap: 7
+  artifact_cause: screen_or_assay_artifact
+- term:
+    id: GO:0016241
+    label: regulation of macroautophagy
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: The authors interpret depletion of MTOR, RHEB and RPTOR as consistent with activation of
+    autophagy and degradation of the reporter. Five of 100 LOW members carry regulation of macroautophagy
+    annotations.
+  insight: mechanistic
+  evidence:
+  - reference: PMID:27351204
+    reference_title: Functional CRISPR screening identifies the ufmylation pathway as a regulator of SQSTM1/p62.
+    evidence_source: IN_VITRO
+    supports: SUPPORT
+    snippet: in line with their depletion activating autophagy and inducing degradation of SQSTM1
+    explanation: In Figure 2A the authors identify MTOR, RPTOR and RHEB among the LOW hits and propose a degradation-based
+      explanation for this subset.
+- term:
+    id: GO:0006357
+    label: regulation of transcription by RNA polymerase II
+  aspect: biological_process
+  category: nonspecific
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: Twenty-six LOW hits carry RNA polymerase II transcription regulation annotations, including
+    ELOA, LEO1, MED1 and SMARCA4. The authors linked the Mediator subset to reporter expression. The endogenous
+    retest does not establish a common turnover mechanism across all 26.
+  evidence:
+  - reference: PMID:27351204
+    reference_title: Functional CRISPR screening identifies the ufmylation pathway as a regulator of SQSTM1/p62.
+    evidence_source: IN_VITRO
+    supports: SUPPORT
+    snippet: an enrichment analysis of the top ranked 100 genes revealed transcriptional regulation by RNA polymerase
+      II as significantly enriched GO biological process (Figure 2C).
+    explanation: Figure 2C identifies transcription regulation in the published LOW list, which also contains
+      26 carriers in the pinned human annotations. Figures 2F–G specifically tested the reporter dependence
+      of the Mediator hits.
+  artifact_cause: screen_or_assay_artifact
+series: SERIES:DEJESUS_H4_GFP_SQSTM1_TOP100
+series_role: lower GFP-SQSTM1 reporter fluorescence after knockout
+study_records:
+- PMID:27351204
+published_analyses:
+- reference: PMID:27351204
+  reference_title: Functional CRISPR screening identifies the ufmylation pathway as a regulator of SQSTM1/p62.
+  analysis_role: original
+  tool: Hypergeometric test
+  method: Figure 2C GO Biological Process enrichment
+  annotation_source: Gene Ontology
+  membership_note: The authors analyzed the 100 highest-ranked genes in the LOW reporter fraction.
+  summary: Figure 2C lists transcription initiation as the leading LOW result and also reports regulation of
+    transcription from the RNA polymerase II promoter. The authors tested whether the Mediator component of
+    this signal depended on the reporter.
+  correction_status: corrected
+  membership_size: 100
+  correction: Benjamini–Hochberg
+  reported_terms:
+  - reported_label: transcription initiation from RNA polymerase II promoter
+    term:
+      id: GO:0006367
+      label: transcription initiation at RNA polymerase II promoter
+  - reported_label: regulation of transcription from RNA polymerase II promoter
+    term:
+      id: GO:0006357
+      label: regulation of transcription by RNA polymerase II

@@ -1,0 +1,109 @@
+study_id: PMID:36882421
+title: >-
+  SOX11 regulates SWI/SNF complex components as member of the adrenergic neuroblastoma core regulatory circuitry.
+year: 2023
+publication_status:
+  status: current
+  checked_on: "2026-12-31"
+provenance:
+  assessor: ai_agent
+  assessed_on: "2026-12-31"
+  checklist_version: "0.1"
+  sources_read: [full_text]
+  review_status: draft
+summary: >-
+  SOX11 in neuroblastoma. SH-EP cells were made to express it under doxycycline, in three separate clones. The drug
+  and the gene go on together, and no doxycycline-only cells are described for this experiment. GSEA is reported with
+  false discovery rates, but without the release of the gene sets or the permutation settings.
+experiments:
+  - id: sox11_induction
+    description: SH-EP clones with doxycycline-inducible SOX11, with and without 48 hours of doxycycline.
+    taxon:
+      id: NCBITaxon:9606
+      label: Homo sapiens
+    assay: bulk_rna_seq
+    data_accessions: ['https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MTAB-9338']
+    replicate_unit: clone
+    design: Each clone with and without doxycycline.
+    groups:
+      - id: induced
+        label: Doxycycline, 48 hours
+        n_samples: 3
+        n_replicates: 3
+      - id: uninduced
+        label: No doxycycline
+        n_samples: 3
+        n_replicates: 3
+    assessments:
+      - item: comparison_group
+        finding: problem
+        effect: unknown
+        note: No control for doxycycline itself is described for the sequencing.
+      - item: independent_replication
+        finding: ok
+        note: Three clones, by the deposit.
+gene_lists:
+  - id: late_genes
+    made_by: authors
+    experiment: sox11_induction
+    test_groups: [induced]
+    reference_groups: [uninduced]
+    selection: Adjusted p < 0.05 after 48 hours but not after 9.
+    assessments:
+      - item: error_rate_control
+        finding: ok
+        quotes:
+          - reference: PMID:36882421
+            snippet: (adj p value <0.05)
+  - id: ranked_genes
+    made_by: authors
+    experiment: sox11_induction
+    test_groups: [induced]
+    reference_groups: [uninduced]
+    selection: Genes ranked by the t statistic for differential expression.
+    note: >-
+      The methods say GSEA used a ranking. The legend of Figure 4 says it used the early and late genes.
+  - id: atlas_up
+    gene_sets:
+      - "LIT:ATLAS_9338_SH_EP_SOX11_INDUCTION_48H_UP"
+    made_by: curator
+    experiment: sox11_induction
+    test_groups: [induced]
+    reference_groups: [uninduced]
+    direction: UP
+    selection: >-
+      Expression Atlas analysis, adjusted p < 0.05 and an absolute log2 fold change of at least 1.
+    n_genes: 1522
+    assessments:
+      - item: error_rate_control
+        finding: ok
+  - id: atlas_dn
+    gene_sets:
+      - "LIT:ATLAS_9338_SH_EP_SOX11_INDUCTION_48H_DN"
+    made_by: curator
+    experiment: sox11_induction
+    test_groups: [induced]
+    reference_groups: [uninduced]
+    direction: DN
+    selection: As for atlas_up.
+    n_genes: 795
+    assessments:
+      - item: error_rate_control
+        finding: ok
+enrichment_analyses:
+  - id: gsea
+    gene_lists: [ranked_genes]
+    tool: GSEA
+    method: MSigDB ontology sets (C5)
+    assessments:
+      - item: multiple_testing
+        finding: ok
+        note: False discovery rates are plotted.
+      - item: settings_reported
+        finding: not_reported
+        note: No MSigDB release and no permutation settings.
+        quotes:
+          - reference: PMID:36882421
+            snippet: >-
+              Gene Set Enrichment Analysis was performed on the genes ordered according to differential expression
+              statistic value (t)

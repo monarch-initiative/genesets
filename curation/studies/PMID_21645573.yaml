@@ -1,0 +1,80 @@
+study_id: PMID:21645573
+title: >-
+  Pneumococcal conjugate vaccination at birth in a high-risk setting: no evidence for neonatal T-cell tolerance.
+year: 2011
+publication_status:
+  status: current
+  checked_on: "2026-12-31"
+provenance:
+  assessor: ai_agent
+  assessed_on: "2026-12-31"
+  checklist_version: "0.1"
+  sources_read: [full_text]
+  review_status: draft
+summary: >-
+  Blood cells of vaccinated infants in Papua New Guinea, stimulated with the vaccine's carrier protein. Each array
+  holds RNA pooled from five infants. That is no fault here: there are five separate pools for each group and condition,
+  so 25 infants per group and real replication. The authors also checked key genes in single infants.
+experiments:
+  - id: recall
+    description: >-
+      Blood mononuclear cells from 9-month-old infants, vaccinated as newborns or as infants, with and without CRM197.
+    taxon:
+      id: NCBITaxon:9606
+      label: Homo sapiens
+    contexts:
+      - term:
+          id: CL:2000001
+          label: peripheral blood mononuclear cell
+        context_type: cell_type
+    assay: expression_microarray
+    platform: Affymetrix Human Gene 1.0 ST
+    replicate_unit: pool of five infants
+    design: Stimulated and unstimulated cells of the same infants.
+    groups:
+      - id: infant_crm
+        label: Infant group, CRM197
+        n_samples: 5
+        n_replicates: 5
+      - id: infant_medium
+        label: Infant group, medium
+        n_samples: 5
+        n_replicates: 5
+      - id: neonatal_crm
+        label: Neonatal group, CRM197
+        n_samples: 5
+        n_replicates: 5
+      - id: neonatal_medium
+        label: Neonatal group, medium
+        n_samples: 5
+        n_replicates: 5
+    assessments:
+      - item: comparison_group
+        finding: ok
+      - item: independent_replication
+        finding: ok
+        note: >-
+          Five pools of five different infants. Pooling hides single outliers, which the authors address with PCR
+          on individual samples.
+        quotes:
+          - reference: PMID:21645573
+            snippet: >-
+              150 ng of pooled RNA of 5 subjects belonging to the same study arm was labelled and hybridized
+          - reference: PMID:21645573
+            snippet: (total of 20 microarrays)
+gene_lists:
+  - id: crm197_infant
+    gene_sets:
+      - "MSIGDB:VAN_DEN_BIGGELAAR_PBMC_PREVNAR_9MO_INFANT_STIMULATED_VS_UNSTIMULATED_9MO_DN"
+      - "MSIGDB:VAN_DEN_BIGGELAAR_PBMC_PREVNAR_9MO_INFANT_STIMULATED_VS_UNSTIMULATED_9MO_UP"
+    made_by: authors
+    experiment: recall
+    test_groups: [infant_crm]
+    reference_groups: [infant_medium]
+    selection: SAM test of stimulated against unstimulated cells in the infant group.
+    assessments:
+      - item: error_rate_control
+        finding: ok
+        quotes:
+          - reference: PMID:21645573
+            snippet: SAM uses an internal procedure to estimate the false discovery rate (FDR)

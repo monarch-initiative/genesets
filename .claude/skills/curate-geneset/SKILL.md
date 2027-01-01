@@ -181,13 +181,28 @@ many there are, give every noise term an `artifact_cause`, and add a
   is the paper you read. (The Descartes fetal atlas is
   `PMID:33184181`, not `32848094` — a recurring trap.)
 
+## Flaws of the paper go in its study record
+
+When a problem belongs to the paper, or to how the set was cut from its data (one
+donor, no control, genes called on raw p, pooled directions, donor pairing dropped
+by MSigDB), write it once in `curation/studies/PMID_<id>.yaml` and add
+`study_records: [PMID:<id>]` to every curated set from that paper. Don't restate it on
+each set. Before curating a set, check whether its paper has a record:
+
+```bash
+just curate-study-flaws PMID:<id>     # flaws already coded on the paper's sets, and its record
+```
+
+`curation/studies/README.md` has the steps and says which problems stay on the set.
+
 ## Prior enrichment results (`published_analyses`)
 
 If the defining paper, or a later paper, ran enrichment on the set, record
 each run under `published_analyses`, one entry per paper and setting: tool,
 annotation source and date, membership size and how it differs from yours,
 correction, threshold, number significant, and the terms the argument rests
-on (`reported_terms`, with `authors_stance`). Always set `correction_status`
+on (`reported_terms`, with `authors_stance`). Unless the paper's study record
+assesses the run, set `correction_status`
 (`corrected` / `uncorrected` / `not_stated`) and `flaws`, from the paper's
 methods and result tables: check the correction, the background, the input
 list, pooled directions, loci or gene clusters, and terms resting on one to

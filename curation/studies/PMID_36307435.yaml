@@ -1,0 +1,88 @@
+study_id: PMID:36307435
+title: The N6-methyladenosine methyltransferase METTL16 enables erythropoiesis through safeguarding genome integrity
+year: 2022
+publication_status:
+  status: current
+  checked_on: '2027-01-01'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2027-01-01'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: Yoshinaga et al. screened for regulators of surface transferrin receptor (TfR1/CD71) in K562 cells and
+  retested selected RNA-binding proteins individually.
+experiments:
+- id: screen
+  description: The authors sorted genome-wide Cas9 knockout K562 pools by high or low anti-CD71 staining. They
+    analyzed guide enrichment with casTLE and identified 894 targets at 1% Benjamini–Hochberg FDR.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  cell_lines:
+  - name: K562
+  assay: crispr_or_rnai_screen
+  replicate_unit: independent pooled cell culture screen
+  groups:
+  - id: high
+    label: high surface CD71 staining
+  - id: low
+    label: low surface CD71 staining
+gene_lists:
+- id: high_surface
+  gene_sets:
+  - LIT:YOSHINAGA_K562_SURFACE_TFR1_HIGH
+  made_by: curator
+  experiment: screen
+  test_groups:
+  - high
+  reference_groups:
+  - low
+  direction: NA
+  selection: Supplementary Data 1, ACOC_Combo_Low_vs_High. Targets passing the deposited 1% FDR flag with a positive
+    combined casTLE effect define the high-surface phenotype after knockout.
+- id: low_surface
+  gene_sets:
+  - LIT:YOSHINAGA_K562_SURFACE_TFR1_LOW
+  made_by: curator
+  experiment: screen
+  test_groups:
+  - low
+  reference_groups:
+  - high
+  direction: NA
+  selection: Supplementary Data 1, ACOC_Combo_Low_vs_High. Targets passing the deposited 1% FDR flag with a negative
+    combined casTLE effect define the low-surface phenotype after knockout.
+- id: published_input
+  made_by: authors
+  experiment: screen
+  selection: All 894 gene hits passing the screen-level 1% FDR threshold.
+enrichment_analyses:
+- id: published_pathways
+  gene_lists:
+  - published_input
+  tool: Immuno-Navigator
+  method: Figure 1c reports enriched RNA binding and modification functions. The Methods name Immuno-Navigator
+    for GO analysis and REVIGO for visualization.
+  annotation_source: Gene Ontology
+  assessments:
+  - item: input_list
+    finding: ok
+    note: Figure 1c uses the 894 hits reported in the Results.
+  - item: multiple_testing
+    finding: not_reported
+    note: The 1% Benjamini–Hochberg FDR applies to screen hits. The GO analysis Methods give no pathway-level
+      correction.
+  - item: settings_reported
+    finding: not_reported
+    note: The Methods name the analysis and visualization tools and give no run-specific parameter values.
+  - item: direction_separated
+    finding: problem
+    note: Figure 1c pools targets with increased and decreased surface TfR1. Its pathway results cannot be assigned
+      to either pole separately.
+    effect: weakens
+  - item: background
+    finding: not_reported
+    note: The GO analysis Methods do not identify the background gene list.
