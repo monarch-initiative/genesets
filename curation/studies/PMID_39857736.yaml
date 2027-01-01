@@ -16,21 +16,50 @@ provenance:
 summary: Long et al. measured protein-normalized phosphosite abundance in Human HepG2 cells.
 experiments:
 - id: comparison
-  description: Human HepG2 cells. 2 µM regorafenib for 48 hours versus DMSO vehicle.
+  description: Human HepG2 cells. 2 µM regorafenib for 48 hours versus DMSO vehicle. The authors searched unenriched
+    proteome measurements for phosphosites and identified 1,239 sites with localization probability above 0.75.
+    They acknowledge that extracting sites from protein expression profiles limits phosphosite coverage.
   taxon:
     id: NCBITaxon:9606
     label: Homo sapiens
   assay: proteomics
-  replicate_unit: HepG2 culture
+  replicate_unit: HepG2 sample labeled in one TMT channel. The paper does not specify whether each sample came
+    from an independently grown culture.
   groups:
   - id: test
     label: 2 µM regorafenib for 48 hours
+    n_samples: 2
+    note: TMT channels 130C (regorafenib2) and 131 (regorafenib3).
   - id: reference
     label: DMSO vehicle for 48 hours
+    n_samples: 3
+    note: TMT channels 126 (Control 2), 127N (Control 3) and 127C (Control 4).
+  assessments:
+  - item: independent_replication
+    finding: not_reported
+    note: The two treated channels and three vehicle channels provide little information about within-group variation
+      for the t-test. The channel assignments establish the number of samples analyzed, but biological independence
+      is undocumented.
 gene_lists:
-- id: signed_proteins
+- id: signed_sites
   experiment: comparison
   made_by: authors
+  test_groups:
+  - test
+  reference_groups:
+  - reference
+  selection: Supplementary Table S2 reports regorafenib P values and fold changes after normalization to parent-protein
+    abundance. Applying the reported P < 0.05 and fold-change thresholds (> 1.2 or < 0.83) gives 108 higher and
+    119 lower site rows.
+  assessments:
+  - item: error_rate_control
+    finding: problem
+    effect: weakens
+    note: The nominal P value and fold-change thresholds provide no multiple-testing adjustment for differential
+      site abundance. The paper reports separate FDR thresholds for identification and for functional enrichment.
+- id: mapped_genes
+  experiment: comparison
+  made_by: curator
   gene_sets:
   - LIT:LONG_HEPG2_REGORAFENIB_48H_PHOSPHOPROTEOME_UP
   - LIT:LONG_HEPG2_REGORAFENIB_48H_PHOSPHOPROTEOME_DN
@@ -38,19 +67,13 @@ gene_lists:
   - test
   reference_groups:
   - reference
-  selection: Supplementary Table S2, regorafenib columns. Protein-normalized site measurements with regorafenib
-    P < 0.05 and a fold change > 1.2 or < 0.83 supplied the two arms. Genes with qualifying sites of both signs
-    were excluded.
-  assessments:
-  - item: error_rate_control
-    finding: problem
-    effect: weakens
-    note: The nominal site-level P < 0.05 and fold-change thresholds do not control false discoveries across the
-      phosphosites tested. The FDR reported for functional enrichment addresses a different test.
+  selection: Protein groups from the signed Table S2 rows were mapped to unique gene symbols and deduplicated
+    within each direction. Seven higher and four lower rows lacked a unique mapping. Four genes with qualifying
+    sites in both directions were excluded, leaving 68 UP and 94 DN genes.
 enrichment_analyses:
 - id: signed_site_enrichment
   gene_lists:
-  - signed_proteins
+  - signed_sites
   tool: WebGestalt
   annotation_source: Gene Ontology biological process
   method: Overrepresentation analysis of proteins with upregulated or downregulated phosphorylation sites in the
