@@ -6,11 +6,11 @@ taxon:
   label: Homo sapiens
 direction: UP
 n_genes: 91
-description: 'Human corneal keratocytes pretreated with TGF-β1. 20% plasma rich in growth factors versus 20% autologous
-  serum for 30 min, with continued TGF-β1 in both groups. S1 File, Table C (PRGF vs AS) supplies the proteins
-  with higher protein abundance in harvested cultures in the test group. Use T1/T2, ANOVA P < 0.05, at least two
-  quantifying peptides and a ratio > 1.5 in either direction. Confirm polarity against the published directions
-  for septin-9 and actin-related protein 3. 92 qualifying entries yielded 91 distinct mapped genes. Source: https://pmc-oa-opendata.s3.amazonaws.com/PMC6193583.1/pone.0205073.s001.xlsx'
+description: 'Human corneal keratocytes received TGF-β1 for 60 minutes and then 20% PRGF or 20% autologous serum
+  for 30 minutes with continued TGF-β1. Proteins in this arm were higher in harvested PRGF-treated cultures. In
+  Table C of S1 File, 92 entries had a PRGF/serum ratio (T1/T2) above 1.5, ANOVA P < 0.05 and at least two non-conflicting
+  quantifying peptides. They yielded 91 distinct mapped genes. Profilin-1 was higher with PRGF, whereas actin-related
+  protein 3 was lower, in both the table and paper. Source: https://pmc-oa-opendata.s3.amazonaws.com/PMC6193583.1/pone.0205073.s001.xlsx'
 study_records:
 - PMID:30312303
 contexts:
@@ -36,10 +36,11 @@ associations:
   - reference: PMID:30312303
     reference_title: Differential profile of protein expression on human keratocytes treated with autologous serum
       and plasma rich in growth factors (PRGF).
-    supports: NEUTRAL
+    supports: SUPPORT
     evidence_source: IN_VITRO
-    explanation: The paper documents the experimental comparison. The signed membership comes from S1 File, Table
-      C (PRGF vs AS). The GO interpretation is based on the listed proteins.
+    explanation: The authors identify lower profilin-1 abundance with serum, matching the higher PRGF/serum ratio
+      in Table C. It is one of the actin-binding members in the upper arm.
+    snippet: profilin 1 (PFN1) downregulated after AS-treament
 - term:
     id: GO:0007155
     label: cell adhesion
@@ -58,8 +59,8 @@ associations:
       and plasma rich in growth factors (PRGF).
     supports: NEUTRAL
     evidence_source: IN_VITRO
-    explanation: The paper documents the experimental comparison. The signed membership comes from S1 File, Table
-      C (PRGF vs AS). The GO interpretation is based on the listed proteins.
+    explanation: Table C gives the higher PRGF/serum direction for paxillin, talin and zyxin. The paper discusses
+      treatment-associated adhesion pathways without giving those three directions individually.
 - term:
     id: GO:0006956
     label: complement activation
@@ -79,17 +80,39 @@ associations:
       and plasma rich in growth factors (PRGF).
     supports: NEUTRAL
     evidence_source: IN_VITRO
-    explanation: The paper documents the experimental comparison. The signed membership comes from S1 File, Table
-      C (PRGF vs AS). The GO interpretation is based on the listed proteins.
+    explanation: The paper describes the blood-derived treatments. The complement proteins and their directions
+      come from Table C, which did not assay complement activation.
+- term:
+    id: GO:0072562
+    label: blood microparticle
+  aspect: cellular_component
+  category: marker_driven_plausible
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: 26 of 91 higher proteins have human GO annotations to blood microparticle or its descendants,
+    including ALB, APOA1, C3, HPX, PLG and TF. These carriers identify a plasma-associated component in the harvested
+    material. The experiment did not isolate microparticles or measure their production by keratocytes.
+  insight: confirmatory
+  evidence:
+  - reference: PMID:30312303
+    reference_title: Differential profile of protein expression on human keratocytes treated with autologous serum
+      and plasma rich in growth factors (PRGF).
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    explanation: The plasma-derived treatment provides context. Table C identifies the proteins in the harvested
+      cell fraction, and GO annotations identify the compartment.
 published_analyses:
 - reference: PMID:30312303
   reference_title: Differential profile of protein expression on human keratocytes treated with autologous serum
     and plasma rich in growth factors (PRGF).
   analysis_role: original
   tool: Ingenuity Pathway Analysis
-  method: Canonical pathway analysis of signed protein lists, Figure 4.
+  method: Ingenuity canonical pathway comparison (Figure 3 and S3 File, Table J). The Discussion interprets these
+    pathways in relation to the higher and lower proteins.
   annotation_source: Ingenuity Knowledge Base
   correction_status: not_stated
-  membership_note: Proteins more abundant after PRGF exposure than after autologous serum were analyzed as an
-    arm.
+  membership_note: Table J reports T1/C, T2/C and T1/T2 contrasts. It does not report an independent enrichment
+    test on this curated arm.
   summary: The authors reported EIF2 signaling, EIF4 regulation and mTOR signaling.
