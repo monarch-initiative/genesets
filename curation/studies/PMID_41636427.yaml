@@ -17,6 +17,22 @@ summary: Mehrotra et al. profiled paired primary ocular cell strains after dexam
   two-day trabecular meshwork and Schlemm’s canal endothelial comparisons have separate signed worksheets
   and separate enrichment analyses.
 experiments:
+- id: sce_1h
+  description: One-hour dexamethasone response in primary human Schlemm’s canal endothelial cells. Each
+    donor cell strain supplied treated and vehicle cultures. The differential-expression model accounts
+    for donor pairing and one surrogate variable.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: bulk_rna_seq
+  replicate_unit: Donor-derived Schlemm’s canal endothelial strain
+  groups:
+  - id: sce_1h_dex
+    label: 100 nM dexamethasone for one hour
+    n_samples: 3
+  - id: sce_1h_vehicle
+    label: Ethanol vehicle for one hour
+    n_samples: 3
 - id: sce_6h
   description: Primary human Schlemm’s canal endothelial cells. 100 nM dexamethasone for six hours versus
     six-hour ethanol vehicle. The comparison used four primary donor-derived strains paired across conditions.
@@ -104,6 +120,38 @@ experiments:
     - reference: PMID:41636427
       snippet: Nine TM and four SCE paired samples from 2-day GC exposure passed quality control
 gene_lists:
+- id: sce_1h_up
+  experiment: sce_1h
+  made_by: authors
+  test_groups:
+  - sce_1h_dex
+  reference_groups:
+  - sce_1h_vehicle
+  direction: UP
+  n_genes: 34
+  selection: Supplementary Table 65 contains the high-confidence DEGs. Take the higher direction of log2FoldChange.
+    The full Table 66 confirms each sign.
+  gene_sets:
+  - LIT:MEHROTRA_SCHLEMM_ENDOTHELIAL_DEX_1H_UP
+- id: sce_1h_dn
+  experiment: sce_1h
+  made_by: authors
+  test_groups:
+  - sce_1h_dex
+  reference_groups:
+  - sce_1h_vehicle
+  direction: DN
+  n_genes: 21
+  selection: Supplementary Table 65 contains the high-confidence DEGs. Take the lower direction of log2FoldChange.
+    The full Table 66 confirms each sign.
+  gene_sets:
+  - LIT:MEHROTRA_SCHLEMM_ENDOTHELIAL_DEX_1H_DN
+- id: sce_1h_pooled
+  experiment: sce_1h
+  made_by: authors
+  n_genes: 55
+  selection: All 55 one-hour SCE DEGs across both directions. Supplementary Results identifies this input
+    for the enrichment in Tables 75–81.
 - id: sce_6h_both
   experiment: sce_6h
   made_by: authors
@@ -207,6 +255,21 @@ gene_lists:
   selection: All significant trabecular meshwork DEGs at two days, pooled across the two directions before
     HGNC mapping.
 enrichment_analyses:
+- id: sce_1h_pooled_go
+  gene_lists:
+  - sce_1h_pooled
+  method: Supplementary Results and Tables 75–81 describe the one-hour SCE enrichment. The authors highlight
+    NGF-stimulated transcription and response to metal ions in Reactome. Those results characterize the
+    pooled 55-gene input.
+  assessments:
+  - item: direction_separated
+    finding: problem
+    effect: weakens
+    note: The authors tested all 55 higher and lower genes together. The analysis cannot assign the reported
+      terms to one pole.
+  - item: multiple_testing
+    finding: ok
+    note: Supplementary Results explicitly labels both highlighted Reactome P values as adjusted.
 - id: sce_6h_pooled_go
   gene_lists:
   - sce_6h_both
