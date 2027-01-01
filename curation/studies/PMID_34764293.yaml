@@ -50,13 +50,12 @@ gene_lists:
   assessments:
   - item: selection_neutrality
     finding: problem
-    note: The screen deliberately includes multiple lipid-metabolism genes. This applies to both score directions,
-      so genome-wide enrichment alone cannot establish pathway specificity.
+    note: The paired library deliberately sampled lipid metabolism. Positive-scoring lipid genes therefore
+      come from an enriched starting pool.
     effect: weakens
   - item: error_rate_control
     finding: ok
-    note: The analysis uses the reported Benjamini–Hochberg FDR for each paired score. The day-21 condition
-      is evaluated separately from day 14.
+    note: Positive ACACA pairs in MOLM13_21 were retained only when the deposited fdr_bh was below 0.05.
 - id: negative
   gene_sets:
   - LIT:LENOIR_MOLM13_ACACA_DAY21_INTERACTIONS_NEGATIVE
@@ -72,3 +71,12 @@ gene_lists:
     expected fitness. This arm contains targets with a negative genetic interaction score.
   universe: Selected paired-library targets including lipid and other metabolic pathways, query genes and fitness
     controls (Supplementary Data S4–S5).
+  assessments:
+  - item: selection_neutrality
+    finding: problem
+    note: The negative arm was drawn from the same lipid-focused paired library. The sampling design limits
+      interpretation of lipid genes among negative scores.
+    effect: weakens
+  - item: error_rate_control
+    finding: ok
+    note: Negative ACACA pairs in MOLM13_21 were retained only when the deposited fdr_bh was below 0.05.
