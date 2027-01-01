@@ -1,0 +1,83 @@
+study_id: PMID:40897805
+title: Genome-wide CRISPR screen identifies Menin and SUZ12 as regulators of human developmental timing
+year: 2025
+publication_status:
+  status: current
+  checked_on: '2027-01-01'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2027-01-01'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: Human H9 embryonic stem cells undergoing neuroectoderm differentiation. Genome-wide knockout with a
+  PAX6 reporter. Compare early PAX6-high and PAX6-low cells.
+experiments:
+- id: screen
+  description: Genome-wide knockout with a PAX6 reporter. Compare early PAX6-high and PAX6-low cells.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: crispr_or_rnai_screen
+  replicate_unit: pooled cell culture
+  groups:
+  - id: test
+    label: early PAX6-GFP-high differentiating H9 cells
+  - id: reference
+    label: early PAX6-GFP-low differentiating H9 cells
+  cell_lines:
+  - name: Human H9 embryonic stem cells undergoing neuroectoderm differentiation
+  contexts:
+  - term:
+      id: CL:0002322
+      label: embryonic stem cell
+    context_type: cell_type
+gene_lists:
+- id: high
+  gene_sets:
+  - LIT:XU_H9_NEUROECTODERM_EARLY_PAX6_HIGH
+  made_by: authors
+  experiment: screen
+  test_groups:
+  - test
+  reference_groups:
+  - reference
+  direction: NA
+  selection: knockouts enriched in the early PAX6-high population. Supplementary Table 2, SuppTable2, Rank through
+    P value. Use the 27 Figure 1g hits with Z score > 1 and nominal P < 0.05. The essential-gene column is a
+    separate list.
+  assessments:
+  - item: error_rate_control
+    finding: problem
+    effect: weakens
+    note: Figure 1g uses a nominal P-value threshold. The 27 primary candidates have a different evidential
+      basis from the individual MEN1 and SUZ12 follow-ups.
+- id: published_input
+  experiment: screen
+  made_by: authors
+  selection: 18,897 genes ordered by their screen Z-scores
+enrichment_analyses:
+- id: published
+  gene_lists:
+  - published_input
+  tool: GSEAPreranked
+  method: Figure 1f on the ranked early PAX6 screen
+  assessments:
+  - item: input_list
+    finding: ok
+    note: 18,897 genes ordered by their screen Z-scores
+  - item: direction_separated
+    finding: ok
+    note: The sign of the ranking distinguishes early high and low reporter enrichment.
+  - item: background
+    finding: ok
+    note: The input is the full ranked list and the gene sets were C5.go.v2024.1.Hs.symbols.
+  - item: multiple_testing
+    finding: not_reported
+    note: The Methods describe the top 100 positive pathways. A pathway-level significance cutoff was not established
+      for that display.
+  - item: settings_reported
+    finding: not_reported
+    note: The checked passage identifies the analysis; a full reproducible configuration was not established.
