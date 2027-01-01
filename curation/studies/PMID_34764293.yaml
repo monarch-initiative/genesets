@@ -1,0 +1,74 @@
+study_id: PMID:34764293
+title: Discovery of putative tumor suppressors from CRISPR screens reveals rewired lipid metabolism in acute
+  myeloid leukemia cells.
+year: 2021
+publication_status:
+  status: current
+  checked_on: '2027-01-01'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2027-01-01'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: Lenoir and colleagues used a pooled double-knockout screen to test which perturbations modify the
+  fitness effect of ACACA loss in human acute myeloid leukemia cells.
+experiments:
+- id: screen
+  description: Lenoir and colleagues used a pooled double-knockout screen to test which perturbations modify
+    the fitness effect of ACACA loss in human acute myeloid leukemia cells.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: crispr_or_rnai_screen
+  replicate_unit: pooled cell culture
+  groups:
+  - id: selected
+    label: Paired gene knockouts including ACACA in MOLM13 at day 21
+  - id: baseline
+    label: Expected double-knockout fitness from single-gene phenotypes
+  cell_lines:
+  - name: MOLM13
+gene_lists:
+- id: positive
+  gene_sets:
+  - LIT:LENOIR_MOLM13_ACACA_DAY21_INTERACTIONS_POSITIVE
+  made_by: curator
+  experiment: screen
+  test_groups:
+  - selected
+  reference_groups:
+  - baseline
+  direction: NA
+  selection: Supplementary Data S7, condition MOLM13_21. Among pairs containing ACACA, the partner belongs
+    to the list if fdr_bh < 0.05. The sign is the deposited pair_z_score. These scores measure departure from
+    expected fitness. This arm contains targets with a positive genetic interaction score.
+  universe: Selected paired-library targets including lipid and other metabolic pathways, query genes and fitness
+    controls (Supplementary Data S4–S5).
+  assessments:
+  - item: selection_neutrality
+    finding: problem
+    note: The screen deliberately includes multiple lipid-metabolism genes. This applies to both score directions,
+      so genome-wide enrichment alone cannot establish pathway specificity.
+    effect: weakens
+  - item: error_rate_control
+    finding: ok
+    note: The analysis uses the reported Benjamini–Hochberg FDR for each paired score. The day-21 condition
+      is evaluated separately from day 14.
+- id: negative
+  gene_sets:
+  - LIT:LENOIR_MOLM13_ACACA_DAY21_INTERACTIONS_NEGATIVE
+  made_by: curator
+  experiment: screen
+  test_groups:
+  - selected
+  reference_groups:
+  - baseline
+  direction: NA
+  selection: Supplementary Data S7, condition MOLM13_21. Among pairs containing ACACA, the partner belongs
+    to the list if fdr_bh < 0.05. The sign is the deposited pair_z_score. These scores measure departure from
+    expected fitness. This arm contains targets with a negative genetic interaction score.
+  universe: Selected paired-library targets including lipid and other metabolic pathways, query genes and fitness
+    controls (Supplementary Data S4–S5).
