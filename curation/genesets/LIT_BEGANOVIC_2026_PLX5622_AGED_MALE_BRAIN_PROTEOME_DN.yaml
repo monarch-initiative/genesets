@@ -1,0 +1,116 @@
+gene_set_id: LIT:BEGANOVIC_2026_PLX5622_AGED_MALE_BRAIN_PROTEOME_DN
+gene_set_name: BEGANOVIC_2026_PLX5622_AGED_MALE_BRAIN_PROTEOME_DN
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:10090
+  label: Mus musculus
+direction: DN
+n_genes: 112
+description: >-
+  Proteins lower in the aged male mouse brain after microglial depletion with
+  PLX5622 chow for 3 weeks against control chow in 21-month-old male mice (n = 6 treated, 4
+  control), from Beganovic et al. (Commun Biol 2026, PMID:43228857,
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC13896244/).
+  MEMBERSHIP: Supplementary Data 8 (sheet Proteins_M_Down), two-sided t-test,
+  BH adjusted p below 0.05 and at least twofold, among 4,848 detected
+  proteins. Protein groups are given by their first gene (H2ac11 for the
+  shared H2A histone group). Fxr2 is listed both here and in the up set, as
+  published.
+  DESIGN AND BACKGROUND: as for the paired up set. Missing values were
+  imputed before testing, and several large changes are proteins not
+  expected in forebrain (Kif2b and Boll from testis, the vomeronasal channel
+  Trpc2, the muscle protein Xirp2).
+  INTERPRETATION: the authors read this list as mitochondrial energy
+  metabolism. That holds for ATP synthase itself: four subunits (Atp5f1c,
+  Atp5f1d, Atp5pf, Mtatp8) fall, 39-fold over the genome, with respiratory
+  chain members Cox6a1, Ndufv3 and Uqcrb. Mitochondrion as a whole is barely
+  more enriched here (2.1-fold) than in the up list (1.8-fold). Few
+  microglial proteins fall (C1qc only), so the male list says little about
+  the depleted cells themselves.
+contexts:
+- term:
+    id: UBERON:0000955
+    label: brain
+  context_type: anatomical_structure
+  role_note: Bulk proteomics of 10 µm coronal sections just behind bregma -2.06 from 21-month-old male C57BL/6J mice.
+- term:
+    id: CHEBI:230497
+    label: PLX5622
+  context_type: chemical_perturbagen
+  role_note: CSF1R inhibitor chow at 1200 ppm for 3 weeks against control chow, to deplete microglia.
+associations:
+- term:
+    id: GO:0045259
+    label: proton-transporting ATP synthase complex
+  seed_source: curator_added
+  aspect: cellular_component
+  category: core_component
+  confidence: medium
+  specificity: ubiquitous
+  recovery_status: annotation_supported
+  curator_note: >-
+    Four carriers (Atp5f1c, Atp5f1d, Atp5pf, Mtatp8), 39-fold over the mouse
+    genome (p about 3e-6). The most specific part of the authors'
+    mitochondrial cluster; subunits of one complex move together, so this is
+    close to one observation.
+  evidence:
+  - reference: PMID:43228857
+    reference_title: "Sex divergent responses to microglial depletion suggest distinct regulatory dependencies in the aged brain."
+    supports: SUPPORT
+    evidence_source: MODEL_ORGANISM
+    snippet: Downregulated proteins (Fig. 4E) formed an interconnected network of mitochondrial energy metabolism components
+    explanation: The authors' reading of the male down proteins, led by ATP synthase subunits.
+- term:
+    id: GO:0022900
+    label: electron transport chain
+  seed_source: curator_added
+  aspect: biological_process
+  category: supporting_process
+  confidence: low
+  specificity: ubiquitous
+  recovery_status: annotation_supported
+  curator_note: >-
+    Five carriers (Cox6a1, Fdx1, Fdx2, Ndufv3, Uqcrb), 9.9-fold over the
+    genome (p about 2e-4). Fdx1 and Fdx2 are ferredoxins for iron-sulfur and
+    steroid chemistry rather than the respiratory chain.
+- term:
+    id: GO:0045202
+    label: synapse
+  seed_source: curator_added
+  aspect: cellular_component
+  category: nonspecific
+  confidence: medium
+  specificity: broadly_expressed
+  recovery_status: annotation_supported
+  artifact_cause: overly_general_term
+  curator_note: >-
+    22 carriers, 2.1-fold over the genome (p about 6e-4), such as Cdh2,
+    Slc6a1, Sst and Gnai1. Synaptic proteins fall as well as rise, so the
+    authors' direction split does not hold at this level.
+published_analyses:
+- reference: PMID:43228857
+  reference_title: "Sex divergent responses to microglial depletion suggest distinct regulatory dependencies in the aged brain."
+  analysis_role: original
+  tool: STRING
+  method: >-
+    STRING protein interaction network of all 268 male DEPs, read as two
+    clusters by direction; no enrichment test, background, version or score
+    threshold reported.
+  annotation_source: OTHER
+  correction_status: not_stated
+  flaws:
+  - type: background_not_reported
+    note: >-
+      No background is given; the 4,848 detected proteins would be the right
+      one. Against the mouse genome both lists are enriched for synapse
+      (2.5-fold up, 2.1-fold down) and for mitochondrion (1.8-fold up,
+      2.1-fold down), as any brain proteome would be, so neither theme is
+      specific to one direction.
+  - type: tool_or_settings_not_reported
+    note: No STRING version, interaction score cut-off or enrichment output is given; the clusters are read from the network picture.
+  data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13896244/
+  membership_size: 112
+  summary: >-
+    Figure 4E: the male down proteins form a mitochondrial energy metabolism
+    network of ATP synthase subunits and respiratory chain complexes.
+  snippet: Downregulated proteins (Fig. 4E) formed an interconnected network of mitochondrial energy metabolism components

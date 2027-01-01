@@ -1,0 +1,120 @@
+gene_set_id: LIT:BEGANOVIC_2026_PLX5622_AGED_MALE_BRAIN_PROTEOME_UP
+gene_set_name: BEGANOVIC_2026_PLX5622_AGED_MALE_BRAIN_PROTEOME_UP
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:10090
+  label: Mus musculus
+direction: UP
+n_genes: 156
+description: >-
+  Proteins higher in the aged male mouse brain after microglial depletion with
+  PLX5622 chow for 3 weeks against control chow in 21-month-old male mice (n = 6 treated, 4
+  control), from Beganovic et al. (Commun Biol 2026, PMID:43228857,
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC13896244/).
+  MEMBERSHIP: Supplementary Data 8 (sheet Proteins_M_Up), DIA-NN and Perseus,
+  two-sided t-test, BH adjusted p below 0.05 and at least twofold, among
+  4,848 detected proteins. Protein groups are given by their first gene
+  (Nudt10 for Nudt10;Nudt11). Fxr2 is listed both here and in the down set,
+  as published.
+  DESIGN AND BACKGROUND: the driving hypothesis was that microglial depletion
+  in the aged brain has sex-dimorphic molecular consequences. Males had 268
+  DEPs and females 2 with the same group sizes. Missing values were imputed
+  from a downshifted normal distribution before the t-tests, and several of
+  the largest changes are proteins not expected in forebrain (the
+  vomeronasal receptor Vmn2r23, the muscle protein Myh8, Ighm), which fits
+  imputation or carryover more than biology.
+  INTERPRETATION: the authors read this list as synaptic activity and vesicle
+  trafficking. Synaptic vesicle exocytosis holds against the genome (Syt1,
+  Syt2, Syt5, Prkaca, 8.9-fold), but synapse as a whole is as enriched here
+  (2.5-fold) as in the down list (2.1-fold), and this list also holds more
+  mitochondrial proteins than expected (Mpc2, Timm22, Bcs1l, Mrpl11), so
+  the "synapse up, mitochondria down" split is weaker than the network
+  picture suggests.
+contexts:
+- term:
+    id: UBERON:0000955
+    label: brain
+  context_type: anatomical_structure
+  role_note: Bulk proteomics of 10 µm coronal sections just behind bregma -2.06 from 21-month-old male C57BL/6J mice.
+- term:
+    id: CHEBI:230497
+    label: PLX5622
+  context_type: chemical_perturbagen
+  role_note: CSF1R inhibitor chow at 1200 ppm for 3 weeks against control chow, to deplete microglia.
+associations:
+- term:
+    id: GO:0016079
+    label: synaptic vesicle exocytosis
+  seed_source: curator_added
+  aspect: biological_process
+  category: core_process
+  confidence: medium
+  specificity: cell_type_specific
+  recovery_status: annotation_supported
+  curator_note: >-
+    Four carriers (Prkaca, Syt1, Syt2, Syt5), 8.9-fold over the mouse genome
+    (p about 0.001). The authors' synaptic vesicle cluster; Synpr and Slc30a3
+    add to synaptic vesicle (7 carriers, 3.1-fold).
+  evidence:
+  - reference: PMID:43228857
+    reference_title: "Sex divergent responses to microglial depletion suggest distinct regulatory dependencies in the aged brain."
+    supports: SUPPORT
+    evidence_source: MODEL_ORGANISM
+    snippet: Upregulated proteins (Fig. 4D) clustered in pathways related to synaptic activity and vesicle trafficking
+    explanation: The authors' reading of the male up proteins.
+- term:
+    id: GO:0045202
+    label: synapse
+  seed_source: curator_added
+  aspect: cellular_component
+  category: nonspecific
+  confidence: medium
+  specificity: broadly_expressed
+  recovery_status: annotation_supported
+  artifact_cause: overly_general_term
+  curator_note: >-
+    37 carriers, 2.5-fold over the genome (p about 1e-7), including Camk2a,
+    Camk2g, Gabra1 and Gabra3. The down list is enriched for synapse almost
+    as much (2.1-fold), so against the genome this term reflects brain tissue
+    rather than direction of change.
+- term:
+    id: GO:0005739
+    label: mitochondrion
+  seed_source: curator_added
+  aspect: cellular_component
+  category: nonspecific
+  confidence: medium
+  specificity: ubiquitous
+  recovery_status: annotation_supported
+  artifact_cause: overly_general_term
+  curator_note: >-
+    26 carriers, 1.8-fold over the genome (p about 0.002), such as Mpc2,
+    Timm22 and Bcs1l, in the list the authors read as synaptic. Mitochondrial
+    proteins are not confined to the down list.
+published_analyses:
+- reference: PMID:43228857
+  reference_title: "Sex divergent responses to microglial depletion suggest distinct regulatory dependencies in the aged brain."
+  analysis_role: original
+  tool: STRING
+  method: >-
+    STRING protein interaction network of all 268 male DEPs, read as two
+    clusters by direction; no enrichment test, background, version or score
+    threshold reported.
+  annotation_source: OTHER
+  correction_status: not_stated
+  flaws:
+  - type: background_not_reported
+    note: >-
+      No background is given; the 4,848 detected proteins would be the right
+      one. Against the mouse genome both lists are enriched for synapse
+      (2.5-fold up, 2.1-fold down) and for mitochondrion (1.8-fold up,
+      2.1-fold down), as any brain proteome would be, so neither theme is
+      specific to one direction.
+  - type: tool_or_settings_not_reported
+    note: No STRING version, interaction score cut-off or enrichment output is given; the clusters are read from the network picture.
+  data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13896244/
+  membership_size: 156
+  summary: >-
+    Figure 4D: the male up proteins cluster as synaptic activity and vesicle
+    trafficking, including Syt1, Syt2 and Synpr.
+  snippet: Upregulated proteins (Fig. 4D) clustered in pathways related to synaptic activity and vesicle trafficking
