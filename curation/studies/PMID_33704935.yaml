@@ -1,0 +1,66 @@
+study_id: PMID:33704935
+title: Proteomics reveals the function reverse of MPSSS-treated prostate cancer-associated fibroblasts to suppress
+  PC-3 cell viability via the FoxO pathway.
+year: 2021
+publication_status:
+  status: current
+  checked_on: '2027-01-01'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2027-01-01'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: Zhang et al. measured recipient cell protein abundance in Human PC-3 prostate cancer cells.
+experiments:
+- id: comparison
+  description: Human PC-3 prostate cancer cells. Exposure for 24 hours to 200 µg/mL of 3–100 kDa secretome from
+    MPSSS-treated versus untreated prostate cancer-associated fibroblasts.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: proteomics
+  replicate_unit: TMT worksheet reports three measurements per group
+  groups:
+  - id: test
+    label: PC-3 cells receiving secretome from MPSSS-treated fibroblasts
+  - id: reference
+    label: PC-3 cells receiving secretome from untreated fibroblasts
+gene_lists:
+- id: signed_proteins
+  experiment: comparison
+  made_by: authors
+  gene_sets:
+  - LIT:ZHANG_PC3_MPSSS_FIBROBLAST_SECRETOME_24H_PROTEOME_UP
+  - LIT:ZHANG_PC3_MPSSS_FIBROBLAST_SECRETOME_24H_PROTEOME_DN
+  test_groups:
+  - test
+  reference_groups:
+  - reference
+  selection: Supplementary Table S5, PC-3 protein abundance worksheet (CAM4-10-2509-s001.xlsx). The authors selected
+    protein groups with P < 0.05 and a treated-secretome to control-secretome abundance ratio above 1.3 or below
+    0.77. UP and DN follow the ratio in the recipient PC-3 cells.
+  assessments:
+  - item: error_rate_control
+    finding: problem
+    effect: weakens
+    note: The authors selected proteins by fold change and a nominal t-test P value. Although the worksheet also
+      supplies adjusted P values, those values did not define the published 188-protein list.
+enrichment_analyses:
+- id: recipient_bp
+  gene_lists:
+  - signed_proteins
+  annotation_source: Gene Ontology biological process
+  method: Functional analysis of the combined 188 differential recipient-cell proteins in Figure 4D.
+  assessments:
+  - item: direction_separated
+    finding: problem
+    effect: weakens
+    note: Figure 4D pools proteins that increase and decrease. Its biological-process results cannot establish
+      which direction contains the contributing proteins.
+  - item: multiple_testing
+    finding: not_reported
+    note: The paper describes biological processes in Figure 4D without specifying an adjustment procedure for
+      those terms.
