@@ -1,0 +1,69 @@
+study_id: PMID:41210961
+title: Mapping atherogenesis mechanisms in smooth muscle cells by targeting genes linked to coronary artery
+  disease.
+year: 2025
+publication_status:
+  status: current
+  checked_on: '2027-01-01'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2027-01-01'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: Table S8 defines the SMC response to TNF. In Figure 3 the authors use the response as a signature
+  to score other experimental conditions.
+experiments:
+- id: tnf24
+  description: Human aortic smooth muscle cells. 10 ng/mL TNF for 24 hours versus untreated cultures.
+    The Stimulation column distinguishes TNF from the separately profiled cytokine.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: bulk_rna_seq
+  replicate_unit: Pool of three culture wells. The four replicates per condition are technical.
+  groups:
+  - id: treated
+    label: 10 ng/mL TNF for 24 hours
+    n_samples: 4
+  - id: control
+    label: untreated cultures
+    n_samples: 4
+  assessments:
+  - item: independent_replication
+    finding: problem
+    effect: weakens
+    note: Four technical RNA samples per group do not establish independent donor replication.
+    quotes:
+    - reference: PMID:41210961
+      snippet: Every RNA sample was a pool of three wells (12-well plates), and we used four technical
+        replicates per condition.
+gene_lists:
+- id: tnf24_up
+  experiment: tnf24
+  made_by: curator
+  test_groups:
+  - treated
+  reference_groups:
+  - control
+  direction: UP
+  selection: Table S8, “TNF- and IFN-regulated genes”, TNF rows. Use all published TNF rows with a signed
+    log2 fold change. The table rounds adjusted P values; the membership uses the released list. Keep
+    the higher arm.
+  gene_sets:
+  - LIT:AORTIC_SMC_TNF_24H_UP
+- id: tnf24_dn
+  experiment: tnf24
+  made_by: curator
+  test_groups:
+  - treated
+  reference_groups:
+  - control
+  direction: DN
+  selection: Table S8, “TNF- and IFN-regulated genes”, TNF rows. Use all published TNF rows with a signed
+    log2 fold change. The table rounds adjusted P values; the membership uses the released list. Keep
+    the lower arm.
+  gene_sets:
+  - LIT:AORTIC_SMC_TNF_24H_DN

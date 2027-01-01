@@ -1,0 +1,94 @@
+study_id: PMID:27378374
+title: Distinct and shared functions of ALS-associated proteins TDP-43, FUS and TAF15 revealed by multisystem
+  analyses.
+year: 2016
+publication_status:
+  status: current
+  checked_on: '2027-01-01'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2027-01-01'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: The Methods print a less-than inequality for the absolute fold-change cutoff. All signed rows
+  of the FUS sheet have adjusted P below 0.05 and absolute log2 fold change at least log2(1.5). The released
+  worksheet defines membership. Figure 6 also considers genes unique to joint FUS/TAF15 depletion, whose
+  enrichment has a different input.
+experiments:
+- id: expression
+  description: Human CVB iPSC-derived motor-neuron cultures. FUS shRNA versus matched control shRNA. The
+    cultures were harvested on differentiation day 34. A minor oligodendrocyte population contributed
+    to the bulk RNA.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: bulk_rna_seq
+  replicate_unit: Culture differentiated from the CVB line. Separate cultures are not independent donors.
+  groups:
+  - id: treated
+    label: FUS shRNA
+  - id: control
+    label: matched control shRNA
+  assessments:
+  - item: comparison_group
+    finding: ok
+    note: The comparison used a control sequence delivered in the same construct background.
+  - item: independent_replication
+    finding: not_reported
+    note: The motor-neuron experiment used one CVB iPSC line. Independent donors are absent and the text
+      does not specify how many independent differentiations contributed to each RNA-seq arm.
+    quotes:
+    - reference: PMID:27378374
+      snippet: Human MNs used in the shRNA knockdown experiments were differentiated from iPSCs (CVB)
+gene_lists:
+- id: up
+  experiment: expression
+  made_by: curator
+  test_groups:
+  - treated
+  reference_groups:
+  - control
+  direction: UP
+  selection: Kapeli et al., Supplementary Data 6, worksheet “FUS”. Separate the released rows by the sign
+    of log2 fold change relative to the matched control. Keep the higher arm. All worksheet rows have
+    adjusted P < 0.05 and absolute log2 fold change ≥ log2(1.5).
+  gene_sets:
+  - LIT:KAPELI_IPSC_MOTOR_NEURON_FUS_KNOCKDOWN_UP
+- id: dn
+  experiment: expression
+  made_by: curator
+  test_groups:
+  - treated
+  reference_groups:
+  - control
+  direction: DN
+  selection: Kapeli et al., Supplementary Data 6, worksheet “FUS”. Separate the released rows by the sign
+    of log2 fold change relative to the matched control. Keep the lower arm. All worksheet rows have adjusted
+    P < 0.05 and absolute log2 fold change ≥ log2(1.5).
+  gene_sets:
+  - LIT:KAPELI_IPSC_MOTOR_NEURON_FUS_KNOCKDOWN_DN
+- id: fus_worksheet
+  experiment: expression
+  made_by: authors
+  test_groups:
+  - treated
+  reference_groups:
+  - control
+  n_genes: 484
+  selection: Genes released in the FUS worksheet of Supplementary Data 6 before splitting or identifier
+    mapping.
+  recheck:
+    outcome: does_not_hold
+    method: Tested the absolute fold-change inequality printed in the Methods against every numeric row
+      of the FUS worksheet.
+    result: Zero of 484 rows meet the printed less-than threshold. All 484 meet the opposite fold-change
+      criterion and adjusted P < 0.05. The 57 positive and 427 negative rows remain reproducible directly
+      from the released file.
+    checked_on: '2027-01-01'
+  assessments:
+  - item: error_rate_control
+    finding: ok
+    note: Every row has adjusted P < 0.05. The discrepancy concerns the fold-change inequality alone.

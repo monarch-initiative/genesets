@@ -1,0 +1,74 @@
+study_id: PMID:33257658
+title: Identification of regulators of poly-ADP-ribose polymerase inhibitor response through complementary
+  CRISPR knockout and activation screens.
+year: 2020
+publication_status:
+  status: current
+  checked_on: '2027-01-01'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2027-01-01'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: A genome-wide CRISPR knockout screen compared human BRCA2-proficient HeLa cells grown under olaparib
+  with vehicle controls.
+experiments:
+- id: screen
+  description: A genome-wide CRISPR knockout screen compared human BRCA2-proficient HeLa cells grown under
+    olaparib with vehicle controls.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: crispr_or_rnai_screen
+  replicate_unit: pooled cell culture
+  groups:
+  - id: selected
+    label: olaparib-treated wild-type HeLa
+  - id: baseline
+    label: DMSO-treated wild-type HeLa
+  cell_lines:
+  - name: HeLa
+gene_lists:
+- id: sensitive
+  gene_sets:
+  - LIT:CLEMENTS_HELA_OLAPARIB_DROPOUT_SENSITIVE
+  made_by: curator
+  experiment: screen
+  test_groups:
+  - selected
+  reference_groups:
+  - baseline
+  direction: NA
+  selection: Figure 1b and Supplementary Data 1, Gene rank. The five genes have negative-selection FDR < 0.10
+    and negative log2 fold change. This curator-defined subset uses the negative-selection fields of the wild-type
+    knockout screen.
+- id: source_sensitive
+  experiment: screen
+  made_by: authors
+  selection: Parental HeLa negative selection, log(MAGeCK negative-selection score) < −2.5.
+enrichment_analyses:
+- id: enrichment_sensitive
+  gene_lists:
+  - source_sensitive
+  tool: DAVID
+  method: DAVID enrichment with plotted LogP ≤ −2
+  annotation_source: GO biological process and KEGG
+  assessments:
+  - item: direction_separated
+    finding: ok
+    note: Supplementary Figure 1 uses wild-type sensitizers. The resistance screen in BRCA2 knockout cells
+      is separate.
+  - item: settings_reported
+    finding: ok
+    note: The caption gives the MAGeCK input threshold, DAVID, GO_BP and KEGG_PATHWAY, and the term display
+      threshold.
+  - item: background
+    finding: not_reported
+    note: Supplementary Figure 1a–b and the accompanying enrichment description do not identify the reference
+      gene universe.
+  - item: multiple_testing
+    finding: not_reported
+    note: The caption reports LogP without identifying an adjustment across terms.
