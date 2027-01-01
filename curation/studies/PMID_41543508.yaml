@@ -18,6 +18,21 @@ summary: The study tests drug- and time-specific expression changes in iPSC-deri
   comparisons at 24 and 48 hours, respectively. The high-dose, 48-hour doxorubicin contrast has 10,128
   significant source rows. Figure 2g considers higher and lower DEGs together.
 experiments:
+- id: dox100nm_48h
+  description: Human iPSC-derived cardiomyocytes from six donors. Vehicle volume was matched to the highest
+    drug dose. 100 nM doxorubicin at 48 hours versus DMSO vehicle at 48 hours.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: bulk_rna_seq
+  replicate_unit: iPSC donor
+  groups:
+  - id: dox100nm_48h_test
+    label: 100 nM doxorubicin at 48 hours
+    n_samples: 6
+  - id: dox100nm_48h_ref
+    label: DMSO vehicle at 48 hours
+    n_samples: 6
 - id: dox100nm_24h
   description: Human iPSC-derived cardiomyocytes. 100 nM doxorubicin, 24 hours versus DMSO vehicle, 24
     hours. Six iPSC donors contributed cardiomyocyte samples. The DMSO vehicle was volume-matched to the
@@ -135,6 +150,38 @@ experiments:
     finding: ok
     note: The 48-hour vehicle comparison controls for culture duration.
 gene_lists:
+- id: dox100nm_48h_up
+  experiment: dox100nm_48h
+  made_by: curator
+  test_groups:
+  - dox100nm_48h_test
+  reference_groups:
+  - dox100nm_48h_ref
+  direction: UP
+  n_genes: 1745
+  selection: Supplementary Table S8, worksheet “Table S8”. Select rows at BH-adjusted P < 0.05. The title
+    specifies “logFC > 0 = up in drug”. This list contains the higher rows after mapping.
+  gene_sets:
+  - LIT:PAUL_IPSC_CARDIOMYOCYTE_DOXORUBICIN_100NM_48H_UP
+- id: dox100nm_48h_dn
+  experiment: dox100nm_48h
+  made_by: curator
+  test_groups:
+  - dox100nm_48h_test
+  reference_groups:
+  - dox100nm_48h_ref
+  direction: DN
+  n_genes: 1688
+  selection: Supplementary Table S8, worksheet “Table S8”. Select rows at BH-adjusted P < 0.05. The title
+    specifies “logFC > 0 = up in drug”. This list contains the lower rows after mapping.
+  gene_sets:
+  - LIT:PAUL_IPSC_CARDIOMYOCYTE_DOXORUBICIN_100NM_48H_DN
+- id: dox100nm_48h_pooled
+  experiment: dox100nm_48h
+  made_by: authors
+  n_genes: 3461
+  selection: All significantly changed genes at 100 nM and 48 hours before HGNC mapping, both directions
+    combined.
 - id: dox100nm_24h_up
   experiment: dox100nm_24h
   made_by: curator
@@ -272,6 +319,24 @@ gene_lists:
   - LIT:PAUL_IPSC_CARDIOMYOCYTE_CX5461_48H_UP
   - LIT:PAUL_IPSC_CARDIOMYOCYTE_CX5461_48H_DN
 enrichment_analyses:
+- id: dox100nm_48h_pooled_go
+  gene_lists:
+  - dox100nm_48h_pooled
+  tool: clusterProfiler 4.10.1
+  background: Expressed genes in the cardiomyocyte dataset
+  n_background: 14279
+  method: Figure 2g. Pooled analysis of differentially expressed genes for the drug-versus-vehicle contrast.
+  assessments:
+  - item: direction_separated
+    finding: problem
+    effect: weakens
+    note: The pooled inputs prevent assignment of the reported enrichment to either arm.
+  - item: multiple_testing
+    finding: ok
+    note: The methods specify FDR correction for GO terms.
+    quotes:
+    - reference: PMID:41543508
+      snippet: GO terms with FDR-adjusted P < 0.05 are considered significant.
 - id: dox100nm_24h_pooled_go
   gene_lists:
   - dox100nm_24h_pooled
