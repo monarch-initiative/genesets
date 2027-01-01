@@ -1,0 +1,65 @@
+study_id: PMID:39857736
+title: Proteomic Characterization of Liver Cancer Cells Treated with Clinical Targeted Drugs for Hepatocellular
+  Carcinoma.
+year: 2025
+publication_status:
+  status: current
+  checked_on: '2027-01-01'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2027-01-01'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: Long et al. measured protein-normalized phosphosite abundance in Human HepG2 cells.
+experiments:
+- id: comparison
+  description: Human HepG2 cells. 2 µM regorafenib for 48 hours versus DMSO vehicle.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: proteomics
+  replicate_unit: HepG2 culture
+  groups:
+  - id: test
+    label: 2 µM regorafenib for 48 hours
+  - id: reference
+    label: DMSO vehicle for 48 hours
+gene_lists:
+- id: signed_proteins
+  experiment: comparison
+  made_by: authors
+  gene_sets:
+  - LIT:LONG_HEPG2_REGORAFENIB_48H_PHOSPHOPROTEOME_UP
+  - LIT:LONG_HEPG2_REGORAFENIB_48H_PHOSPHOPROTEOME_DN
+  test_groups:
+  - test
+  reference_groups:
+  - reference
+  selection: Supplementary Table S2, regorafenib columns. Protein-normalized site measurements with regorafenib
+    P < 0.05 and a fold change > 1.2 or < 0.83 supplied the two arms. Genes with qualifying sites of both signs
+    were excluded.
+  assessments:
+  - item: error_rate_control
+    finding: problem
+    effect: weakens
+    note: The nominal site-level P < 0.05 and fold-change thresholds do not control false discoveries across the
+      phosphosites tested. The FDR reported for functional enrichment addresses a different test.
+enrichment_analyses:
+- id: signed_site_enrichment
+  gene_lists:
+  - signed_proteins
+  tool: WebGestalt
+  annotation_source: Gene Ontology biological process
+  method: Overrepresentation analysis of proteins with upregulated or downregulated phosphorylation sites in the
+    48-hour treatment.
+  cutoff: FDR < 0.05
+  assessments:
+  - item: direction_separated
+    finding: ok
+    note: Figure 5c and 5d present the two directions separately.
+  - item: multiple_testing
+    finding: ok
+    note: The functional analysis methods specify FDR < 0.05.
