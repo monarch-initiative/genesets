@@ -1,0 +1,53 @@
+study_id: PMID:35328776
+title: Hepatocyte Proteome Alterations Induced by Individual and Combinations of Common Free Fatty Acids.
+year: 2022
+publication_status:
+  status: current
+  checked_on: '2027-01-01'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2027-01-01'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: Gindlhuber et al. profiled HepG2 cells after single and combined fatty-acid treatments. Missing LFQ values
+  were imputed after filtering for three valid measurements in at least one group. The published workbook does
+  not distinguish imputed and measured values within each group.
+experiments:
+- id: comparison
+  description: Human HepG2 hepatoma cells. 500 µM myristic acid for 24 hours versus fatty-acid-free bovine serum
+    albumin vehicle.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: proteomics
+  replicate_unit: Independent culture, three per treatment group
+  groups:
+  - id: test
+    label: 500 µM myristic acid for 24 hours
+  - id: reference
+    label: Fatty-acid-free bovine serum albumin vehicle
+gene_lists:
+- id: signed_proteins
+  experiment: comparison
+  made_by: curator
+  gene_sets:
+  - LIT:GINDLHUBER_HEPG2_MYRISTIC_ACID_24H_PROTEOME_UP
+  - LIT:GINDLHUBER_HEPG2_MYRISTIC_ACID_24H_PROTEOME_DN
+  test_groups:
+  - test
+  reference_groups:
+  - reference
+  selection: Supplementary workbook, Control-MA worksheet. Following the 1.5-fold cutoff for the paper’s 500 µM
+    STRING inputs, the curator separated proteins by the difference between mean MA500 and vehicle log2 LFQ intensities
+    (three biological replicates per group). No omnibus ANOVA flag was required.
+  assessments:
+  - item: error_rate_control
+    finding: problem
+    effect: weakens
+    note: The study reports a corrected omnibus ANOVA across the dose series. Membership here instead reproduces
+      the effect-size criterion used for the 500 µM STRING analysis. A fold-change cutoff does not control false
+      discoveries for this specific two-group comparison.
+  note: The selection and symbol-mapping choices above were made during curation.
