@@ -16,7 +16,9 @@ provenance:
 summary: The Methods print a less-than inequality for the absolute fold-change cutoff. All signed rows
   of the FUS sheet have adjusted P below 0.05 and absolute log2 fold change at least log2(1.5). The released
   worksheet defines membership. Figure 6 also considers genes unique to joint FUS/TAF15 depletion, whose
-  enrichment has a different input.
+  enrichment has a different input. Supplementary Data 6 reports the joint FUS and TAF15 depletion on
+  its own worksheet. Figure 6f distinguishes a subset of genes downregulated only under double knockdown.
+  The entire lower arm includes genes shared with the single-target conditions.
 experiments:
 - id: expression
   description: Human CVB iPSC-derived motor-neuron cultures. FUS shRNA versus matched control shRNA. The
@@ -43,6 +45,25 @@ experiments:
     quotes:
     - reference: PMID:27378374
       snippet: Human MNs used in the shRNA knockdown experiments were differentiated from iPSCs (CVB)
+- id: double_fus_taf15
+  description: Human CVB iPSC-derived motor-neuron cultures. joint FUS and TAF15 shRNA depletion versus
+    matched control construct. The culture includes a minority of non-neuronal cells. The joint knockdown
+    cannot assign effects to either target separately.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: bulk_rna_seq
+  replicate_unit: Culture from the CVB iPSC line
+  groups:
+  - id: treated
+    label: joint FUS and TAF15 shRNA depletion
+  - id: control
+    label: matched control construct
+  assessments:
+  - item: comparison_group
+    finding: ok
+    note: The combined knockdown and control use the same CVB culture background. Single knockdowns have
+      separate experimental groups.
 gene_lists:
 - id: up
   experiment: expression
@@ -92,3 +113,31 @@ gene_lists:
   - item: error_rate_control
     finding: ok
     note: Every row has adjusted P < 0.05. The discrepancy concerns the fold-change inequality alone.
+- id: double_fus_taf15_up
+  experiment: double_fus_taf15
+  made_by: curator
+  test_groups:
+  - treated
+  reference_groups:
+  - control
+  direction: UP
+  n_genes: 63
+  selection: Supplementary Data 6, worksheet “FUS TAF15”. Use the signed log2 fold changes on the indicated
+    single- or double-knockdown worksheet. All released rows have adjusted P below 0.05 and absolute fold
+    change at least 1.5. Keep the higher arm.
+  gene_sets:
+  - LIT:KAPELI_IPSC_MOTOR_NEURON_FUS_TAF15_DOUBLE_KNOCKDOWN_UP
+- id: double_fus_taf15_dn
+  experiment: double_fus_taf15
+  made_by: curator
+  test_groups:
+  - treated
+  reference_groups:
+  - control
+  direction: DN
+  n_genes: 483
+  selection: Supplementary Data 6, worksheet “FUS TAF15”. Use the signed log2 fold changes on the indicated
+    single- or double-knockdown worksheet. All released rows have adjusted P below 0.05 and absolute fold
+    change at least 1.5. Keep the lower arm.
+  gene_sets:
+  - LIT:KAPELI_IPSC_MOTOR_NEURON_FUS_TAF15_DOUBLE_KNOCKDOWN_DN
