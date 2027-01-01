@@ -17,8 +17,8 @@ summary: Vassallo et al. measured cellular TMT protein abundance in Primary syno
   synovial fluid.
 experiments:
 - id: comparison
-  description: Primary synoviocytes from human osteoarthritic synovial fluid. Fish-derived sulfated chondroitin
-    (CSf) versus untreated pathological synoviocytes.
+  description: Primary synoviocytes from osteoarthritic human knee synovial fluid were exposed for 24 hours to
+    fish-derived sulfated or biofermentative unsulfated chondroitin (3.2 mg/mL), or cultured without chondroitin.
   taxon:
     id: NCBITaxon:9606
     label: Homo sapiens
@@ -29,6 +29,14 @@ experiments:
     label: Fish-derived sulfated chondroitin
   - id: reference
     label: Untreated pathological synoviocytes
+  - id: bc
+    label: Biofermentative unsulfated chondroitin
+  assessments:
+  - item: independent_replication
+    finding: not_reported
+    note: The authors describe patient-derived cells and require measurements in at least two replicates. They
+      do not specify how many patients supplied the proteomics samples, how donors map to the measurements, or
+      whether material was pooled.
 gene_lists:
 - id: signed_proteins
   experiment: comparison
@@ -48,3 +56,34 @@ gene_lists:
     effect: weakens
     note: The paper selects cellular proteins by abundance ratios. The worksheet gives identification q values
       but no multiple-testing-adjusted treatment comparison, so the signed lists are descriptive.
+- id: combined_treatment_proteins
+  experiment: comparison
+  made_by: authors
+  test_groups:
+  - test
+  - bc
+  reference_groups:
+  - reference
+  selection: Tables 2 and 3 give 75 proteins meeting a fold-change criterion in either direction for at least
+    one treatment. Figure 4a uses this collective input.
+enrichment_analyses:
+- id: cluego_figure4a
+  gene_lists:
+  - combined_treatment_proteins
+  tool: ClueGO 2.5.8 with CluePedia 1.5.4 (Cytoscape 3.8.2)
+  method: Two-sided hypergeometric enrichment/depletion tests. ClueGO grouped related terms.
+  annotation_source: Gene Ontology biological processes
+  cutoff: Bonferroni step-down adjusted P ≤0.05
+  assessments:
+  - item: multiple_testing
+    finding: ok
+    note: The authors state that the Bonferroni step-down procedure was applied to terms and groups.
+  - item: direction_separated
+    finding: problem
+    effect: weakens
+    note: Figure 4a pools proteins that increased or decreased in either treatment. An enriched term cannot be
+      assigned to a single direction or treatment from this run.
+  - item: background
+    finding: not_reported
+    note: The paper gives the number of proteins identified by mass spectrometry but does not specify the reference
+      universe passed to ClueGO.
