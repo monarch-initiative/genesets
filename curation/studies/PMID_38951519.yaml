@@ -1,0 +1,142 @@
+study_id: PMID:38951519
+title: CRISPR screens reveal convergent targeting strategies against evolutionarily distinct chemoresistance
+  in cancer.
+year: 2024
+publication_status:
+  status: current
+  checked_on: '2027-01-01'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2027-01-01'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: Zhong and colleagues screened genome-wide knockouts in human HCT116 colorectal carcinoma cells for
+  changes in fitness under oxaliplatin relative to DMSO.
+experiments:
+- id: screen
+  description: Zhong and colleagues screened genome-wide knockouts in human HCT116 colorectal carcinoma cells
+    for changes in fitness under oxaliplatin relative to DMSO.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: crispr_or_rnai_screen
+  replicate_unit: pooled cell culture
+  groups:
+  - id: selected
+    label: oxaliplatin-treated HCT116 cells in the first-round screen
+  - id: baseline
+    label: DMSO-treated HCT116 cells from the first-round screen
+  cell_lines:
+  - name: HCT116
+- id: oxaliplatin_screens
+  description: First-round colorectal screens contributing to the drug-level enrichment panels.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: crispr_or_rnai_screen
+  replicate_unit: pooled cell culture
+  cell_lines:
+  - name: HCT116
+  - name: DLD1
+  groups:
+  - id: drug
+    label: oxaliplatin-treated cultures
+  - id: vehicle
+    label: DMSO-treated cultures
+gene_lists:
+- id: resistant
+  gene_sets:
+  - LIT:ZHONG_HCT116_OXALIPLATIN_RESISTANT
+  made_by: authors
+  experiment: screen
+  test_groups:
+  - selected
+  reference_groups:
+  - baseline
+  direction: NA
+  selection: Supplementary Data 1, HCT116 oxaliplatin columns of “chemoresistance genes” and “chemosensitizer
+    genes”. The authors selected resistance hits when both the signed drug RRA score and the drug score minus
+    the DMSO score exceeded 3. Both values had to be below −3 for sensitizers. The two lists were reconstructed
+    from the “RRA Score” worksheet. This arm contains targets with knockout enrichment under oxaliplatin.
+- id: drug_resistant
+  made_by: authors
+  experiment: oxaliplatin_screens
+  test_groups:
+  - drug
+  reference_groups:
+  - vehicle
+  selection: Oxaliplatin resistance hits grouped by drug in Figure 2a. Supplementary Data 1 includes DLD1 and
+    HCT116 for oxaliplatin. The HCT116 arm curated here is one cell-line contribution.
+- id: sensitive
+  gene_sets:
+  - LIT:ZHONG_HCT116_OXALIPLATIN_SENSITIVE
+  made_by: authors
+  experiment: screen
+  test_groups:
+  - selected
+  reference_groups:
+  - baseline
+  direction: NA
+  selection: Supplementary Data 1, HCT116 oxaliplatin columns of “chemoresistance genes” and “chemosensitizer
+    genes”. The authors selected resistance hits when both the signed drug RRA score and the drug score minus
+    the DMSO score exceeded 3. Both values had to be below −3 for sensitizers. The two lists were reconstructed
+    from the “RRA Score” worksheet. This arm contains targets with knockout depletion under oxaliplatin.
+- id: drug_sensitive
+  made_by: authors
+  experiment: oxaliplatin_screens
+  test_groups:
+  - drug
+  reference_groups:
+  - vehicle
+  selection: Oxaliplatin sensitizers grouped by drug in Supplementary Figure 3d. Supplementary Data 1 includes
+    DLD1 and HCT116 for oxaliplatin. The HCT116 arm curated here is one cell-line contribution.
+enrichment_analyses:
+- id: enrich_resistant
+  gene_lists:
+  - drug_resistant
+  method: clusterProfiler 3.18.1 enricher on gene lists with GO biological process and KEGG collections
+  tool: clusterProfiler 3.18.1
+  annotation_source: GO biological process and KEGG
+  assessments:
+  - item: direction_separated
+    finding: ok
+    note: Figure 2a reports only resistance hits, grouped by drug. The opposite sign has a separate panel.
+  - item: multiple_testing
+    finding: ok
+    note: Figure 2a specifies Benjamini–Hochberg adjustment. The Methods give an FDR cutoff of 0.05 for enrichment.
+  - item: background
+    finding: not_reported
+    note: The enrichment Methods and panel legend do not specify the reference universe for this gene-list
+      analysis.
+  - item: settings_reported
+    finding: ok
+    note: The Methods specify the package version, enricher function, GOBP and KEGG libraries, and FDR cutoff.
+      The figure legend describes an unpaired two-sided t test for plotted P values. Its relation to the enricher
+      statistic is unspecified.
+- id: enrich_sensitive
+  gene_lists:
+  - drug_sensitive
+  method: clusterProfiler 3.18.1 enricher on gene lists with GO biological process and KEGG collections
+  tool: clusterProfiler 3.18.1
+  annotation_source: GO biological process and KEGG
+  assessments:
+  - item: direction_separated
+    finding: ok
+    note: Supplementary Figure 3d reports only sensitizers, grouped by drug. The opposite sign has a separate
+      panel.
+  - item: multiple_testing
+    finding: ok
+    note: Supplementary Figure 3d specifies Benjamini–Hochberg adjustment. The Methods give an FDR cutoff of
+      0.05 for enrichment.
+  - item: background
+    finding: not_reported
+    note: The enrichment Methods and panel legend do not specify the reference universe for this gene-list
+      analysis.
+  - item: settings_reported
+    finding: ok
+    note: The Methods specify the package version, enricher function, GOBP and KEGG libraries, and FDR cutoff.
+      The figure legend describes an unpaired two-sided t test for plotted P values. Its relation to the enricher
+      statistic is unspecified.
