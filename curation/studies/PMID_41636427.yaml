@@ -34,6 +34,22 @@ experiments:
   - id: sce_6h_control
     label: six-hour ethanol vehicle
     n_samples: 4
+- id: tm_1h
+  description: Primary human trabecular meshwork cells. 100 nM dexamethasone, one hour versus ethanol
+    vehicle, one hour. Three donor-derived cell strains were paired across dexamethasone and ethanol.
+    The supplement describes adjustment for two surrogate variables.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: bulk_rna_seq
+  replicate_unit: Donor-derived trabecular meshwork strain
+  groups:
+  - id: tm_1h_test
+    label: 100 nM dexamethasone, one hour
+    n_samples: 3
+  - id: tm_1h_control
+    label: ethanol vehicle, one hour
+    n_samples: 3
 - id: tm_6h
   description: Primary human trabecular meshwork cells. Four donor-derived trabecular meshwork strains
     were studied at six hours, with a treated culture and a vehicle culture from each donor.
@@ -100,6 +116,39 @@ gene_lists:
   gene_sets:
   - LIT:MEHROTRA_SCHLEMM_ENDOTHELIAL_DEX_6H_UP
   - LIT:MEHROTRA_SCHLEMM_ENDOTHELIAL_DEX_6H_DN
+- id: tm_1h_up
+  experiment: tm_1h
+  made_by: authors
+  test_groups:
+  - tm_1h_test
+  reference_groups:
+  - tm_1h_control
+  direction: UP
+  n_genes: 23
+  selection: Supplementary Table 63, “SuppTable63_TM1Hr_HighConf_DEGs”. Use the high-confidence DEG worksheet
+    and its signed DESeq2 log2 fold changes; three paired donor strains per cell type. Retain the higher
+    direction.
+  gene_sets:
+  - LIT:MEHROTRA_TRABECULAR_MESHWORK_DEX_1H_UP
+- id: tm_1h_dn
+  experiment: tm_1h
+  made_by: authors
+  test_groups:
+  - tm_1h_test
+  reference_groups:
+  - tm_1h_control
+  direction: DN
+  n_genes: 10
+  selection: Supplementary Table 63, “SuppTable63_TM1Hr_HighConf_DEGs”. Use the high-confidence DEG worksheet
+    and its signed DESeq2 log2 fold changes; three paired donor strains per cell type. Retain the lower
+    direction.
+  gene_sets:
+  - LIT:MEHROTRA_TRABECULAR_MESHWORK_DEX_1H_DN
+- id: tm_1h_pooled
+  experiment: tm_1h
+  made_by: authors
+  n_genes: 33
+  selection: All significantly changed source genes from both directions before HGNC mapping.
 - id: tm_6h_signed
   experiment: tm_6h
   made_by: authors
@@ -174,6 +223,20 @@ enrichment_analyses:
   - item: multiple_testing
     finding: ok
     note: The supplementary captions give an adjusted P threshold specifically for the GO analyses.
+- id: tm_1h_pooled_go
+  gene_lists:
+  - tm_1h_pooled
+  method: Supplementary Results and Tables 68–72 describe enrichment of the 33 one-hour trabecular meshwork
+    DEGs. The authors report IL-17 and TNF signaling among the KEGG results.
+  assessments:
+  - item: direction_separated
+    finding: problem
+    effect: weakens
+    note: The authors tested both directions together. The pooled result cannot be assigned to either
+      arm separately.
+  - item: multiple_testing
+    finding: ok
+    note: Supplementary Results gives adjusted P values for KEGG and the nonredundant GO results.
 - id: tm_6h_pooled_go
   gene_lists:
   - tm_6h_signed
