@@ -1,0 +1,66 @@
+study_id: PMID:41636427
+title: Time-Dependent Glucocorticoid-Induced Transcriptomic Changes in Human Trabecular Meshwork and Schlemm's
+  Canal Cells.
+year: 2026
+publication_status:
+  status: current
+  checked_on: '2026-12-31'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2026-12-31'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: Mehrotra et al. studied the time course of dexamethasone exposure in primary ocular cell strains.
+  This pair uses the two-day Schlemm’s canal endothelial-cell experiment. The published enrichment pools
+  signs at a fixed cell type and time.
+experiments:
+- id: expression
+  description: Primary human Schlemm’s canal endothelial cells, 100 nM dexamethasone versus ethanol vehicle.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: bulk_rna_seq
+  replicate_unit: Donor-derived cell strain, paired across treatments. Four of five SCE strains passed quality control.
+  groups:
+  - id: treated
+    label: 100 nM dexamethasone
+    n_samples: 4
+  - id: control
+    label: ethanol vehicle
+    n_samples: 4
+gene_lists:
+- id: signed_expression
+  made_by: authors
+  experiment: expression
+  test_groups:
+  - treated
+  reference_groups:
+  - control
+  selection: Supplementary Table S6, worksheet SuppTable6_SC2Days_HighConfDEGs. Table S6 lists DESeq2-adjusted
+    P < 0.05 after donor-paired comparison. Every sign was cross-checked against full Table S7.
+  gene_sets:
+  - LIT:MEHROTRA_SCHLEMM_ENDOTHELIAL_DEX_2D_UP
+  - LIT:MEHROTRA_SCHLEMM_ENDOTHELIAL_DEX_2D_DN
+- id: published_input
+  made_by: authors
+  experiment: expression
+  selection: All significant two-day SCE DEGs of both signs before HGNC normalization. The analysis used
+    the genes expressed in SCE cells as background.
+enrichment_analyses:
+- id: published_analysis
+  gene_lists:
+  - published_input
+  tool: g:Profiler
+  method: All significant two-day SCE DEGs of both signs before HGNC normalization. The analysis used
+    the genes expressed in SCE cells as background. The paper highlights vasculature development after
+    two-day dexamethasone exposure in Schlemm’s canal cells. The input pooled both signs. Its enrichment
+    has no arm-specific direction.
+  assessments:
+  - item: direction_separated
+    finding: problem
+    effect: weakens
+    note: The input spans higher and lower transcripts. The published terms cannot be attributed to either
+      pole separately.
