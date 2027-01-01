@@ -13,12 +13,12 @@ provenance:
   - full_text
   - supplement
   review_status: draft
-summary: Mouse 3T3-L1 preadipocytes after adipogenic induction. Targeted pooled knockout follow-up contrasting
-  day-four lipid-low and lipid-high cells.
+summary: Turn et al. used separate secondary-screen contrasts for mitotic clonal expansion and day-four lipid
+  accumulation in 3T3-L1 cells. Table S2 reports a signed phenotype for each measured gene.
 experiments:
 - id: screen
-  description: Mouse 3T3-L1 preadipocytes after adipogenic induction. Targeted pooled knockout follow-up contrasting
-    day-four lipid-low and lipid-high cells.
+  description: The secondary screen compared BODIPY-low and BODIPY-high cells four days after adipogenic induction.
+    The LIPID score describes lipid accumulation among the day-four cells available for sorting.
   taxon:
     id: NCBITaxon:10090
     label: Mus musculus
@@ -27,24 +27,16 @@ experiments:
   assay: crispr_or_rnai_screen
   replicate_unit: independent pooled cell culture screen
   groups:
-  - id: selected
-    label: day-four cells with low BODIPY lipid staining
-  - id: comparison
-    label: day-four cells with high BODIPY lipid staining
+  - id: day4_high
+    label: day-four high BODIPY staining
+  - id: day4_low
+    label: day-four low BODIPY staining
 gene_lists:
-- id: screen_hits
-  gene_sets:
-  - LIT:TURN_3T3L1_DAY4_LIPID_POSITIVE_SCORE
-  - LIT:TURN_3T3L1_DAY4_LIPID_NEGATIVE_SCORE
-  made_by: curator
+- id: secondary_library
   experiment: screen
-  test_groups:
-  - selected
-  reference_groups:
-  - comparison
-  direction: NA
-  selection: Supplemental Table S2, Lipid Uptake 4Lvs4H (pZ) and 4Lvs4H_q-val. Curator cutoff of q < 0.05 in this
-    day-four contrast, split by signed LIPID score. Keep distinct from day-zero differentiation and clonal expansion.
+  made_by: authors
+  selection: The authors selected targets for the secondary screen from their primary screen. Table S2 reports
+    the measured phenotypes.
   assessments:
   - item: selection_neutrality
     finding: problem
@@ -52,32 +44,68 @@ gene_lists:
     note: The secondary screen tested a library selected from primary-screen candidates. A genome-wide enrichment
       background does not reproduce this selection. The Table S2 day-four contrast isolates the LIPID component
       of the secondary screen.
+- id: positive_lipid
+  gene_sets:
+  - LIT:TURN_3T3L1_DAY4_LIPID_POSITIVE_SCORE
+  made_by: curator
+  experiment: screen
+  test_groups:
+  - day4_high
+  reference_groups:
+  - day4_low
+  direction: NA
+  n_genes: 376
+  selection: The curator selected Table S2 targets with 4Lvs4H_q-val < 0.05 and a positive Lipid Uptake 4Lvs4H
+    (pZ) score. This pole has greater day-four lipid accumulation after knockout.
+- id: negative_lipid
+  gene_sets:
+  - LIT:TURN_3T3L1_DAY4_LIPID_NEGATIVE_SCORE
+  made_by: curator
+  experiment: screen
+  test_groups:
+  - day4_low
+  reference_groups:
+  - day4_high
+  direction: NA
+  n_genes: 194
+  selection: The curator selected Table S2 targets with 4Lvs4H_q-val < 0.05 and a negative Lipid Uptake 4Lvs4H
+    (pZ) score. This pole has lower day-four lipid accumulation after knockout.
 - id: published_input
   made_by: authors
   experiment: screen
-  selection: LIPID hits from the secondary screen. The publication describes enrichment for LIPID hits collectively.
+  selection: Significant LIPID hits in the targeted secondary screen. The Methods give adjusted P < 0.05 for the
+    colored pathway overlays. They do not identify the exact gene list passed to the collective KEGG analysis.
 enrichment_analyses:
 - id: published_pathways
   gene_lists:
   - published_input
   tool: KEGG pathway analysis
-  method: LIPID hits from the secondary screen
+  method: KEGG analysis of LIPID hits highlighted the TCA cycle and oxidative phosphorylation.
   annotation_source: KEGG
   assessments:
   - item: input_list
-    finding: ok
-    note: LIPID hits from the secondary screen. The publication describes enrichment for LIPID hits collectively.
+    finding: not_reported
+    note: The KEGG Methods identify LIPID hits separately from MCE and SCREEN hits and report the LIPID pathways.
+      They do not give an exact input gene list.
+    quotes:
+    - reference: PMID:40675820
+      snippet: the hits from the LIPID screen were mainly involved in TCA cycle and oxidative phosphorylation
   - item: multiple_testing
     finding: not_reported
-    note: The enrichment methods inspected do not specify a pathway-level correction for this run. A threshold
-      on screen hits does not establish correction for pathway tests.
+    note: The screen uses adjusted P values for gene hits. The KEGG Methods do not specify pathway-level multiple-testing
+      correction.
   - item: settings_reported
     finding: not_reported
-    note: The paper identifies the approach. I could not establish a complete set of run parameters from the described
-      enrichment method.
+    note: The Methods identify KEGG and the recovered-gene background. They do not give the complete pathway test
+      settings.
   - item: direction_separated
     finding: not_reported
-    note: The publication describes enrichment for LIPID hits collectively.
+    note: The Methods report one LIPID pathway result. They give no separate KEGG results for positive and negative
+      scores.
   - item: background
     finding: ok
     note: The authors specify all genes recovered in the second screen as the KEGG analysis background.
+    quotes:
+    - reference: PMID:40675820
+      snippet: All the genes recovered in the second screen were used as background for the enrichment analysis.
+  background: All genes recovered in the second screen.

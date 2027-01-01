@@ -6,11 +6,10 @@ taxon:
   label: Mus musculus
 direction: NA
 n_genes: 376
-description: Mouse 3T3-L1 preadipocytes after adipogenic induction. Targeted pooled knockout follow-up contrasting
-  day-four lipid-low and lipid-high cells. This set records positive day-four LIPID score (greater lipid accumulation
-  after knockout). Supplemental Table S2, Lipid Uptake 4Lvs4H (pZ) and 4Lvs4H_q-val. Curator cutoff of q < 0.05
-  in this day-four contrast, split by signed LIPID score. Keep distinct from day-zero differentiation and clonal
-  expansion. 376 selected source targets yielded 376 distinct approved mouse symbols.
+description: Turn et al. (2025, PMID:40675820) compared BODIPY-high and BODIPY-low mouse 3T3-L1 cells four days
+  after adipogenic induction. Supplemental Table S2 reports the LIPID phenotype separately from mitotic clonal
+  expansion. The curator selected genes with 4Lvs4H_q-val < 0.05 and a positive Lipid Uptake 4Lvs4H (pZ) score.
+  These 376 distinct mouse genes scored for greater day-four lipid accumulation after knockout.
 contexts:
 - term:
     id: CL:0002334
@@ -29,7 +28,8 @@ associations:
   recovery_status: annotation_supported
   curator_note: 3 of 376 members carry this annotation. Day-four fluorescent lipid staining defines the selection.
     The authors identify Pnpla2 as the strongest positive LIPID score, consistent with greater lipid accumulation
-    after loss of a lipase. This direct phenotype supports the term despite a small annotated subset.
+    after loss of a lipase. This direct phenotype supports the term despite a small annotated subset. Lipid storage
+    is shared by both arms because the high and low selections measure opposite ends of the same staining distribution.
   evidence:
   - reference: PMID:40675820
     reference_title: A genome-wide, CRISPR-based screen reveals new requirements for translation initiation and
@@ -51,14 +51,14 @@ associations:
     id: GO:0006119
     label: oxidative phosphorylation
   aspect: biological_process
-  category: supporting_process
-  confidence: medium
+  category: marker_driven_plausible
+  confidence: low
   specificity: broadly_expressed
   seed_source: curator_added
   recovery_status: annotation_supported
-  curator_note: 9 of 376 members carry this annotation. Multiple respiratory-chain components score in this pole.
-    The authors also describe oxidative phosphorylation among LIPID-screen pathways. The association concerns
-    mitochondrial energy metabolism among the selected targets.
+  curator_note: Nine members carry this annotation, including Ndufb3, Ndufb8 and Atp5f1b. Their positive LIPID
+    scores link these knockouts to greater day-four lipid staining. The sort did not measure respiratory flux
+    or distinguish a direct lipid effect from differences in growth or differentiation.
   evidence:
   - reference: PMID:40675820
     reference_title: A genome-wide, CRISPR-based screen reveals new requirements for translation initiation and
@@ -68,7 +68,6 @@ associations:
     explanation: Supplemental Table S2, Lipid Uptake 4Lvs4H (pZ) and 4Lvs4H_q-val records Ndufb3 at row 3166 (LIPID
       pZ 1.017), Ndufb8 at row 3499 (LIPID pZ 1.069), Atp5f1b (Atp5b in the source) at row 4411 (LIPID pZ 3.143).
       The worksheet establishes hit membership and direction. GO annotations identify the shared function.
-  insight: mechanistic
 - term:
     id: GO:0006511
     label: ubiquitin-dependent protein catabolic process
@@ -78,8 +77,9 @@ associations:
   specificity: broadly_expressed
   seed_source: curator_added
   recovery_status: annotation_supported
-  curator_note: 19 of 376 members carry this annotation. Several ubiquitin-pathway components share this score
-    direction. The authors distinguish the day-four LIPID phenotype from effects on early clonal expansion.
+  curator_note: Nineteen members carry this annotation. Cul1 and Cul5 have positive LIPID scores. The cullin-specific
+    results in Figure 6 support a role for ubiquitin-dependent turnover in restraining lipid accumulation in this
+    subset.
   evidence:
   - reference: PMID:40675820
     reference_title: A genome-wide, CRISPR-based screen reveals new requirements for translation initiation and
@@ -89,18 +89,15 @@ associations:
     explanation: Supplemental Table S2, Lipid Uptake 4Lvs4H (pZ) and 4Lvs4H_q-val records Cul1 at row 4524 (LIPID
       pZ 1.122), Cul5 at row 4585 (LIPID pZ 1.279), Skp1 (Skp1a in the source) at row 949 (LIPID pZ 1.669). The
       worksheet establishes hit membership and direction. GO annotations identify the shared function.
+  - reference: PMID:40675820
+    reference_title: A genome-wide, CRISPR-based screen reveals new requirements for translation initiation and
+      ubiquitination in driving adipogenic fate change
+    evidence_source: IN_VITRO
+    supports: SUPPORT
+    explanation: Figure 6A links the positive Cul1 and Cul5 phenotypes to the lipid arm of the cullin follow-up.
+    snippet: CUL1, CUL5, and CUL5 adapter proteins ELOB and ELOC all showed strong LIPID scores
   insight: mechanistic
 study_records:
 - PMID:40675820
 series: SERIES:TURN_3T3L1_DAY4_LIPID
 series_role: positive day-four LIPID score (greater lipid accumulation after knockout)
-published_analyses:
-- reference: PMID:40675820
-  reference_title: A genome-wide, CRISPR-based screen reveals new requirements for translation initiation and
-    ubiquitination in driving adipogenic fate change
-  analysis_role: original
-  tool: KEGG pathway analysis
-  method: LIPID hits from the secondary screen
-  annotation_source: KEGG
-  membership_note: The publication describes enrichment for LIPID hits collectively.
-  summary: The authors report TCA cycle and oxidative phosphorylation for the LIPID contrast.
