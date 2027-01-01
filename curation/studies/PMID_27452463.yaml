@@ -22,12 +22,21 @@ experiments:
     id: NCBITaxon:9606
     label: Homo sapiens
   assay: proteomics
-  replicate_unit: Stage-specific copy-number estimates from erythroid cultures
+  replicate_unit: Independently established erythroid culture from one cord-blood sample.
   groups:
   - id: test
     label: Orthochromatic erythroblasts in the differentiation culture
   - id: reference
     label: Proerythroblasts in the differentiation culture
+  design: Four cultures from four cord-blood samples were followed through differentiation. Daily proteomic samples
+    were grouped by developmental stage.
+  assessments:
+  - item: group_balance
+    finding: problem
+    effect: weakens
+    note: Culture conditions changed with time and maturation. The staged protocol included daily feeding with
+      EPO and human serum and the addition of fetal calf serum from day six. The endpoints describe differentiation
+      under that protocol. The design cannot isolate an effect of medium from an effect of stage.
 gene_lists:
 - id: signed_proteins
   experiment: comparison
@@ -39,13 +48,20 @@ gene_lists:
   - test
   reference_groups:
   - reference
-  selection: Supplementary Table S3, ANOVA positive worksheet. Among proteins in the authors’ stage-series ANOVA
-    list, a curator-selected difference of at least one log2 unit in estimated copy number per cell between Ortho
-    and ProE defined the arms. Both stage values had to be numeric.
+  selection: The authors’ Table S3 ANOVA-positive worksheet selects proteins varying across all seven stages at
+    FDR < 0.05. Curation required numeric ProE and Ortho values and an absolute endpoint difference of at least
+    one in log2 estimated copies per cell.
   assessments:
   - item: error_rate_control
     finding: problem
     effect: weakens
     note: The omnibus ANOVA concerns the complete stage series. The twofold endpoint filter supplies a descriptive
       difference for Ortho versus ProE and has no pairwise adjusted P value.
+  - item: selection_neutrality
+    finding: problem
+    effect: weakens
+    note: The cutoff acts on absolute copies per cell. The paper reports a 75% reduction in protein per cell between
+      ProE and Ortho. A protein that maintains its share of that smaller proteome can therefore meet the twofold
+      DN cutoff. This contributes to the 2,041-DN versus 37-UP asymmetry and limits claims of selective regulation
+      or changed concentration.
   note: The selection and symbol-mapping choices above were made during curation.

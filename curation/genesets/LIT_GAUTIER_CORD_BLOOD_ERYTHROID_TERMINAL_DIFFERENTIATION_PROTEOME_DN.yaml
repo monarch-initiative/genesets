@@ -8,52 +8,55 @@ direction: DN
 n_genes: 2041
 description: 'Erythroid cultures derived from human cord-blood CD34-positive progenitors. Orthochromatic erythroblasts
   versus proerythroblasts during ex vivo erythroid differentiation. Supplementary Table S3, ANOVA positive worksheet.
-  Among proteins in the authors’ stage-series ANOVA list, a curator-selected difference of at least one log2 unit
-  in estimated copy number per cell between Ortho and ProE defined the arms. Both stage values had to be numeric.
-  A decrease of one log2 unit means at most half as many estimated copies per cell at the orthochromatic stage.
-  Of 2132 qualifying source rows, 2041 distinct genes were retained in this arm after mapping.  Source: https://pmc-oa-opendata.s3.amazonaws.com/PMC5274717.1/NIHMS843601-supplement-Table_S3.xlsx'
+  The worksheet contains proteins varying across the seven-stage series at ANOVA FDR < 0.05. Within it, a curator-selected
+  difference of at least one log2 unit in estimated copy number per cell between Ortho and ProE defined the arms.
+  Both stage values had to be numeric. A decrease of one log2 unit means at most half as many estimated copies
+  per cell at the orthochromatic stage. Of 2132 qualifying source rows, 2041 distinct genes were retained in this
+  arm after mapping. Source: https://pmc-oa-opendata.s3.amazonaws.com/PMC5274717.1/NIHMS843601-supplement-Table_S3.xlsx'
 study_records:
 - PMID:27452463
 series: SERIES:GAUTIER_CORD_BLOOD_ERYTHROID_TERMINAL_DIFFERENTIATION_PROTEOME
-series_role: Fewer copies per cell of translation and cell division machinery.
+series_role: Lower copies per cell during the overall loss of erythroblast protein
 associations:
 - term:
     id: GO:0002181
     label: cytoplasmic translation
-  aspect: biological_process
-  category: core_process
-  confidence: high
-  specificity: broadly_expressed
-  seed_source: curator_added
-  recovery_status: annotation_supported
-  curator_note: 100 of 2041 members carry human GO annotations to this term or its descendants, including ABCE1,
-    DENR, EEF1D, EIF2B2 and EIF2B4. The lower arm contains recycling, elongation and initiation machinery. The
-    measurements report estimated molecules per cell as cellular protein content decreases.
-  insight: confirmatory
-  evidence:
-  - reference: PMID:27452463
-    reference_title: Comprehensive Proteomic Analysis of Human Erythropoiesis.
-    supports: SUPPORT
-    evidence_source: IN_VITRO
-    explanation: The paper describes the decline in translation machinery across erythroid differentiation. The
-      workbook provides the endpoint copy-number estimates.
-    snippet: Most proteins involved in the translation machinery undergo the same 4-fold decrease
-- term:
-    id: GO:0000278
-    label: mitotic cell cycle
   aspect: biological_process
   category: supporting_process
   confidence: medium
   specificity: broadly_expressed
   seed_source: curator_added
   recovery_status: annotation_supported
-  curator_note: 116 of 2041 members carry human GO annotations to this term or its descendants, including ANAPC1,
-    BUB3, CCNB1 and CCNB2. Cell-cycle regulators decline as the cultures progress toward terminal erythroid maturation.
+  curator_note: 100 of 2041 lower-arm members are annotated to cytoplasmic translation or its descendants, including
+    ABCE1, DENR, EEF1D, EIF2B2 and EIF2B4. Most translation machinery tracks the roughly fourfold fall in protein
+    per cell. These absolute quantities do not establish a selective decline in translation or in translation
+    rate.
+  insight: confirmatory
+  evidence:
+  - reference: PMID:27452463
+    reference_title: Comprehensive Proteomic Analysis of Human Erythropoiesis.
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    explanation: The authors explicitly compare translation machinery to the overall decrease in protein per cell
+      across maturation.
+    snippet: Most proteins involved in the translation machinery undergo the same 4-fold decrease
+- term:
+    id: GO:0000278
+    label: mitotic cell cycle
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: 116 of 2041 lower-arm members carry annotations to mitotic cell cycle or its descendants, including
+    ANAPC1, BUB3, CCNB1 and CCNB2. Their copy numbers fall as the cells mature and lose protein. The endpoint
+    filter does not establish that mitotic proteins as a group decline disproportionately.
   insight: confirmatory
   evidence:
   - reference: PMID:27452463
     reference_title: Comprehensive Proteomic Analysis of Human Erythropoiesis.
     supports: NEUTRAL
     evidence_source: IN_VITRO
-    explanation: The paper documents the experimental comparison. The signed membership comes from Supplementary
-      Table S3, ANOVA positive worksheet. The GO interpretation is based on the listed proteins.
+    explanation: The table supplies lower per-cell quantities for these proteins. The cited experiment does not
+      establish a selective decline of the mitotic machinery from those quantities alone.

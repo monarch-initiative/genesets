@@ -8,10 +8,11 @@ direction: UP
 n_genes: 37
 description: 'Erythroid cultures derived from human cord-blood CD34-positive progenitors. Orthochromatic erythroblasts
   versus proerythroblasts during ex vivo erythroid differentiation. Supplementary Table S3, ANOVA positive worksheet.
-  Among proteins in the authors’ stage-series ANOVA list, a curator-selected difference of at least one log2 unit
-  in estimated copy number per cell between Ortho and ProE defined the arms. Both stage values had to be numeric.
-  An increase of one log2 unit means at least twice as many estimated copies per cell at the orthochromatic stage.
-  Of 37 qualifying source rows, 37 distinct genes were retained in this arm after mapping.  Source: https://pmc-oa-opendata.s3.amazonaws.com/PMC5274717.1/NIHMS843601-supplement-Table_S3.xlsx'
+  The worksheet contains proteins varying across the seven-stage series at ANOVA FDR < 0.05. Within it, a curator-selected
+  difference of at least one log2 unit in estimated copy number per cell between Ortho and ProE defined the arms.
+  Both stage values had to be numeric. An increase of one log2 unit means at least twice as many estimated copies
+  per cell at the orthochromatic stage. Of 37 qualifying source rows, 37 distinct genes were retained in this
+  arm after mapping. Source: https://pmc-oa-opendata.s3.amazonaws.com/PMC5274717.1/NIHMS843601-supplement-Table_S3.xlsx'
 study_records:
 - PMID:27452463
 series: SERIES:GAUTIER_CORD_BLOOD_ERYTHROID_TERMINAL_DIFFERENTIATION_PROTEOME
@@ -52,7 +53,47 @@ associations:
   evidence:
   - reference: PMID:27452463
     reference_title: Comprehensive Proteomic Analysis of Human Erythropoiesis.
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    explanation: The authors report accumulation of hemoglobin chains and their chaperone in the orthochromatic
+      cells. Both groups appear in the higher endpoint list and support the differentiation interpretation.
+    snippet: At the Ortho stage, Hb chains and AHSP, the molecular chaperone of Hbα chains, constituted 50% of
+      the total cellular protein content
+- term:
+    id: GO:0014731
+    label: spectrin-associated cytoskeleton
+  aspect: cellular_component
+  category: marker_driven_plausible
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: DMTN and SPTB are the two annotated members among 37 higher proteins. More dematin and beta-spectrin
+    per cell is consistent with assembly of the erythroid membrane skeleton.
+  insight: confirmatory
+  evidence:
+  - reference: PMID:27452463
+    reference_title: Comprehensive Proteomic Analysis of Human Erythropoiesis.
     supports: NEUTRAL
     evidence_source: IN_VITRO
-    explanation: The paper documents the experimental comparison. The signed membership comes from Supplementary
-      Table S3, ANOVA positive worksheet. The GO interpretation is based on the listed proteins.
+    explanation: Table S3 supplies the quantitative direction. The biological interpretation comes from the annotations
+      of the two proteins.
+- term:
+    id: GO:1901524
+    label: regulation of mitophagy
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: BNIP3L and EIF2AK1 are the two annotated regulators among 37 higher proteins. Their abundance
+    provides a marker of mitochondrial remodeling. It does not measure clearance of mitochondria.
+  insight: confirmatory
+  evidence:
+  - reference: PMID:27452463
+    reference_title: Comprehensive Proteomic Analysis of Human Erythropoiesis.
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    explanation: Table S3 supplies the quantitative direction. The biological interpretation comes from the annotations
+      of the two proteins.
