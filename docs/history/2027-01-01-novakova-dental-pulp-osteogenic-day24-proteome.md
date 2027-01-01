@@ -1,6 +1,6 @@
 # Curate the day-24 osteogenic proteome of dental pulp stem cells
 
-Human dental pulp stem cells. Osteogenic differentiation medium for 24 days versus parallel undifferentiated controls in growth medium. The supplement labels the source “DIFF/CTRL”. Use all published Table S2 rows and the DIFF/CTRL sign. Verify the reported log2 ratios against the group means, absolute log2 ratio ≥ 1 and ANOVA P ≤ 0.01.
+Human dental pulp stem cells. Osteogenic differentiation medium for 24 days versus parallel undifferentiated controls in growth medium. The supplement labels the source “DIFF/CTRL”. All entries came from the published Table S2 list. The sign of DIFF/CTRL agreed with the ratio of the group means, and every selected row had an absolute log2 ratio of at least 1 and ANOVA P ≤ 0.01.
 
 Qualifying source entries: 280 higher and 152 lower. After gene mapping and deduplication: **246 UP and 129 DN**. 33 higher and 19 lower entries lacked unique mappings. The heading says adjusted P ≤ 0.01, but ten listed proteins have q > 0.01. The authors’ 432-row list matches the ANOVA P criterion in Methods. Endpoint protein abundance does not measure bone formation. The study record documents the difference between the Table S2 heading and the q values in the listed rows.
 
