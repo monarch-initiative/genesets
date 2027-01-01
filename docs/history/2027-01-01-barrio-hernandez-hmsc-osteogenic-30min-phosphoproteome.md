@@ -1,6 +1,6 @@
 # Curate the early osteogenic phosphoproteome of hMSC-TERT stromal cells
 
-Human hMSC-TERT bone marrow stromal cells. Osteoblast differentiation induction for 30 min versus unstimulated cells. The supplement labels the source “Ratio.combined30min (norm by protein)”. Require localization probability ≥ 0.75, a complete four-time-point protein-normalized profile, 30 min Significance A P < 0.05 and 30 min ratio ≥ 2 or ≤ 0.5. Exclude genes represented on both sides.
+Human hMSC-TERT bone marrow stromal cells. Osteoblast differentiation induction for 30 min versus unstimulated cells. The supplement labels the source “Ratio.combined30min (norm by protein)”. Qualifying sites had localization probability ≥ 0.75, a complete protein-normalized profile at all four time points, 30-minute Significance A P < 0.05 and a 30-minute ratio ≥ 2 or ≤ 0.5. Genes with qualifying sites in both directions were excluded.
 
 Qualifying source entries: 342 higher and 124 lower. After gene mapping and deduplication: **191 UP and 71 DN**. 12 higher and 2 lower entries lacked unique mappings. This is early phosphosite regulation in an immortalized cell line. Later alkaline phosphatase assays are separate. The gene assignment uses the worksheet’s leading protein and Gene.name.first. Conflicting site directions were removed at the gene level after selecting sites.
 
