@@ -6,4 +6,6 @@ Qualifying source entries: 97 higher and 269 lower. After gene mapping and dedup
 
 [Table S3, Diff Proteins Rot vs Ctrl](https://pmc-oa-opendata.s3.amazonaws.com/PMC11767228.1/metabolites-15-00029-s001.zip) · SHA-256 `f33b7417abea7aa1dd930f19d2bc862f1b0cc9fa193607eaadb3c77fda90820e`.
 
+The study record documents the whole-genome DAVID background for a fractionated proteome. Table S3 protein accessions verify the historical-to-current symbol mappings NCL to NUCLEOLIN, TMEM206 to PACC1, and SLC22A18 to SLC67A1. The upper arm includes stress-granule proteins and tubulins. Lysosomal hydrolases and V-ATPase subunits are prominent in the lower arm.
+
 Curated with OpenAI Codex (`gpt-6.2-astra`, reasoning effort `xhigh`).
