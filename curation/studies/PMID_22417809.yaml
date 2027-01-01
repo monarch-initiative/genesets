@@ -1,0 +1,66 @@
+study_id: PMID:22417809
+title: Proteomic analysis of acquired tamoxifen resistance in MCF-7 cells reveals expression signatures associated
+  with enhanced migration.
+year: 2012
+publication_status:
+  status: current
+  checked_on: '2027-01-01'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2027-01-01'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: Zhou et al. measured relative protein abundance in Human MCF-7 breast carcinoma cells.
+experiments:
+- id: comparison
+  description: Human MCF-7 breast carcinoma cells. A 4-hydroxytamoxifen-selected resistant population versus parental
+    control cells.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: proteomics
+  replicate_unit: Cultured cells from the selected and control populations
+  groups:
+  - id: test
+    label: 4-hydroxytamoxifen-selected MCF-7-TamR population
+  - id: reference
+    label: Parental MCF-7 control cells
+gene_lists:
+- id: signed_proteins
+  experiment: comparison
+  made_by: authors
+  gene_sets:
+  - LIT:ZHOU_MCF7_ACQUIRED_4_HYDROXYTAMOXIFEN_RESISTANCE_PROTEOME_UP
+  - LIT:ZHOU_MCF7_ACQUIRED_4_HYDROXYTAMOXIFEN_RESISTANCE_PROTEOME_DN
+  test_groups:
+  - test
+  reference_groups:
+  - reference
+  selection: Supplementary Table S2, 628 ENSG IDs worksheet. The authors selected proteins with P < 0.05 and changes
+    beyond twice the control ratio standard deviation. Signed resistance-to-control ratios in the Ratios column
+    define the two directions.
+  assessments:
+  - item: error_rate_control
+    finding: problem
+    effect: weakens
+    note: The authors applied a nominal P < 0.05 and a control-derived fold-change filter. Neither supplies protein-level
+      false-discovery control for this selected list.
+enrichment_analyses:
+- id: panther_pathways
+  gene_lists:
+  - signed_proteins
+  tool: PANTHER
+  annotation_source: PANTHER pathways
+  method: Pathway overrepresentation in the combined set of altered proteins.
+  assessments:
+  - item: direction_separated
+    finding: problem
+    effect: weakens
+    note: Figure S4 reports pathways for the altered proteins together. A pathway result from this run does not
+      establish which arm carries it.
+  - item: multiple_testing
+    finding: not_reported
+    note: The reported pathway P values are below 0.0001. The text does not identify an adjustment procedure.
