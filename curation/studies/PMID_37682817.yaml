@@ -1,0 +1,81 @@
+study_id: PMID:37682817
+title: TGF-β1 activates neutrophil signaling and gene expression but not migration.
+year: 2023
+publication_status:
+  status: current
+  checked_on: '2026-12-31'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2026-12-31'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: Table 2 tests ten prespecified Reactome pathways in the full 117-gene comparison. S1 Table prints
+  the contributing genes for the three significant pathways. The pathway selection limits interpretations
+  of the smaller curated lists.
+experiments:
+- id: expression
+  description: 2 ng/mL TGF-β1 for 30 min versus IMDM in human differentiated HL-60 neutrophil-like cells.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: bulk_rna_seq
+  replicate_unit: cell culture
+  groups:
+  - id: treated
+    label: 2 ng/mL TGF-β1 for 30 min
+  - id: control
+    label: IMDM
+gene_lists:
+- id: supplement
+  gene_sets:
+  - LIT:HEIN_DHL60_TGFB1_30MIN_REACTOME_SUBSET_UP
+  - LIT:HEIN_DHL60_TGFB1_30MIN_REACTOME_SUBSET_DN
+  made_by: authors
+  experiment: expression
+  test_groups:
+  - treated
+  reference_groups:
+  - control
+  selection: S1 Table contains the signed rows selected from three Reactome pathways. JUNB and S1PR1 each
+    occur in two groups and count once per gene.
+  assessments:
+  - item: selection_independence
+    finding: problem
+    effect: weakens
+    note: S1 Table selects genes from three Reactome pathways after differential expression testing. Using
+      this subset to test enrichment for the selecting pathways would be circular.
+- id: full_117
+  made_by: authors
+  experiment: expression
+  test_groups:
+  - treated
+  reference_groups:
+  - control
+  selection: Full TGF-β1 versus time-matched IMDM differential list. Methods report BH-adjusted P < 0.1
+    and a 1.5-fold change threshold.
+  n_genes: 117
+enrichment_analyses:
+- id: table_2_reactome
+  gene_lists:
+  - full_117
+  method: Fisher exact overrepresentation test of ten Reactome pathways for TGF-β1 versus IMDM.
+  annotation_source: Reactome
+  cutoff: Bonferroni adjustment across ten pathways.
+  assessments:
+  - item: multiple_testing
+    finding: ok
+    note: Methods and the Table 2 header specify Bonferroni adjustment.
+    quotes:
+    - reference: PMID:37682817
+      snippet: P-values for these 10 reactome pathways were adjusted using the Bonferroni method
+  - item: input_list
+    finding: ok
+    note: The input is the complete 117-gene contrast. S1 Table contains selected pathways from that analysis.
+  - item: direction_separated
+    finding: problem
+    note: Table 2 counts all eight Class A1 hits in one test. The signed S1 Table includes both higher
+      and lower receptor rows among those eight. The test cannot give a direction.
+    effect: weakens

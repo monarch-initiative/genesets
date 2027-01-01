@@ -1,0 +1,167 @@
+gene_set_id: LIT:ATLAS_38007_BRAF_V600E_MELANOCYTE_MITF_EXPRESSION_UP
+gene_set_name: ATLAS_38007_BRAF_V600E_MELANOCYTE_MITF_EXPRESSION_UP
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+series: SERIES:ATLAS_38007_BRAF_V600E_MELANOCYTE_MITF_EXPRESSION
+series_role: higher with stable MITF expression in the shared BRAF(V600E) background, including oxidative
+  phosphorylation and melanosome membrane transcripts
+n_genes: 381
+description: In the human melanocyte-derived lines, 381 genes had higher RNA abundance in cells with stable
+  MITF expression (test g2) than in their isogenic controls (reference g1). Both lines carry BRAF(V600E),
+  with three expression samples per arm. The MITF probe is +2.3 log2 with adjusted P = 0.118, outside the
+  membership threshold. This comparison measures expression differences between the lines without an inhibitor
+  treatment. Membership comes from E-GEOD-38007_A-AFFY-37-analytics.tsv, contrast g1_g2. Hans Widlund, David
+  Fisher and colleagues deposited the study. EMBL-EBI Expression Atlas reanalyzed the microarray data (CC
+  BY 4.0). Atlas used limma 3.28.21 at the probe level. Rows with adjusted P < 0.05 and log2 fold change ≥
+  +1 were mapped to unique approved HGNC symbols using Ensembl gene IDs and an exact approved symbol in the
+  gene-name field for unmapped IDs. Unresolved or ambiguous rows were discarded. Each symbol is counted once,
+  and symbols passing both signs were excluded.
+contexts:
+- term:
+    id: CL:0000148
+    label: melanocyte
+  context_type: cell_type
+  role_note: Lineage of the two matched cell lines. The Atlas sample sheet and the study identify human melanocyte-derived
+    lines. GEO sample titles describe engineered melanomas, although its sample characteristic says mammary
+    epithelial cells.
+associations:
+- term:
+    id: GO:0006119
+    label: oxidative phosphorylation
+  aspect: biological_process
+  category: core_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: Five higher transcripts encode subunits of respiratory complexes I, II and IV. This is the
+    part of the published oxidative phosphorylation signature that meets the Atlas cutoffs and carries the
+    GO annotation. RNA abundance alone does not measure respiratory flux. Pinned human GOA annotates 5 of
+    381 released members (376 mapped to human GOA) to this term or a descendant (COX5B, COX6C, NDUFS1, NDUFS3,
+    SDHB).
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-38007/E-GEOD-38007_A-AFFY-37-analytics.tsv
+    reference_title: E-GEOD-38007 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: The released g1_g2 rows include SDHB (probe 202675_at, log2 fold change +1.6, adjusted P
+      0.0018316), NDUFS1 (probe 203039_s_at, log2 fold change +1.2, adjusted P 0.010469), COX5B (probe 202343_x_at,
+      log2 fold change +1.1, adjusted P 0.0058272), NDUFS3 (probe 201740_at, log2 fold change +1, adjusted
+      P 0.0067511), COX6C (probe 201754_at, log2 fold change +1, adjusted P 0.01133). These measurements establish
+      the RNA differences for the annotated carriers.
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: Carrier membership for GO:0006119 uses human GOA propagated through the 2026-07-26 GO hierarchy.
+      The annotation supports the listed carrier assignments.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-38007/E-GEOD-38007-configuration.xml
+    reference_title: E-GEOD-38007 assay groups
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: For contrast g1_g2, the numerator is g2 (test, 3 assay identifiers) and the denominator is
+      g1 (reference, 3). The Atlas comparison is 'expression of BRAF(V600E) and MITF' vs 'expression of BRAF(V600E)'.
+      The study design and sample metadata document the comparison (https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-38007/E-GEOD-38007.idf.txt).
+  - reference: PMID:23477830
+    reference_title: Oncogenic BRAF regulates oxidative metabolism via PGC1α and MITF.
+    evidence_source: IN_VITRO
+    supports: NEUTRAL
+    snippet: expression of M-MITF protein was undetectable in pmel*+BRAF(V600E) cells, but strongly expressed
+      in the derived MITFexpressing cells
+    explanation: Figure 6B documents the MITF protein difference between the paired lines. It establishes
+      the expression background used for the arrays.
+  - reference: PMID:23477830
+    reference_title: Oncogenic BRAF regulates oxidative metabolism via PGC1α and MITF.
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    snippet: induction of oxidative phosphorylation gene set in MITF expressing cells compared to control
+      cells
+    explanation: The authors report higher expression of the oxidative phosphorylation gene set in the paired-line
+      profiles. Their analysis used the wider microarray profiles. The five GO carriers listed here come from
+      the thresholded Atlas table.
+- term:
+    id: GO:0033162
+    label: melanosome membrane
+  aspect: cellular_component
+  category: core_component
+  confidence: medium
+  specificity: lineage_shared
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: PMEL and MLANA are among the largest increases in the pair. Together with the other membrane-associated
+    members, they connect the higher arm to the pigment organelle in this melanocyte-derived model. Pinned
+    human GOA annotates 10 of 381 released members (376 mapped to human GOA) to this term or a descendant
+    (CTNS, GPNMB, GPR143, MFSD12, MLANA, MREG, PMEL, RAB27A, RAB38, SLC45A2).
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-38007/E-GEOD-38007_A-AFFY-37-analytics.tsv
+    reference_title: E-GEOD-38007 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: The released g1_g2 rows include PMEL (probe 209848_s_at, log2 fold change +6.6, adjusted
+      P 0.00025537), MLANA (probe 206427_s_at, log2 fold change +6.1, adjusted P 0.01037), SLC45A2 (probe
+      220245_at, log2 fold change +2.4, adjusted P 0.014922). These measurements establish the RNA differences
+      for the annotated carriers.
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: Carrier membership for GO:0033162 uses human GOA propagated through the 2026-07-26 GO hierarchy.
+      The annotation supports the listed carrier assignments.
+- term:
+    id: GO:0032402
+    label: melanosome transport
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: lineage_shared
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: Higher expression of MREG, RAB27A and MLPH adds a transport component to the pigment-organelle
+    signature. The arrays measure transcripts rather than movement of melanosomes. Pinned human GOA annotates
+    5 of 381 released members (376 mapped to human GOA) to this term or a descendant (GPR143, MLPH, MREG,
+    RAB17, RAB27A).
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-38007/E-GEOD-38007_A-AFFY-37-analytics.tsv
+    reference_title: E-GEOD-38007 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: The released g1_g2 rows include MREG (probe 219648_at, log2 fold change +5, adjusted P 0.0001491),
+      RAB27A (probe 209515_s_at, log2 fold change +2.3, adjusted P 0.0020041), MLPH (probe 218211_s_at, log2
+      fold change +1.5, adjusted P 0.005514). These measurements establish the RNA differences for the annotated
+      carriers.
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: Carrier membership for GO:0032402 uses human GOA propagated through the 2026-07-26 GO hierarchy.
+      The annotation supports the listed carrier assignments.
+published_analyses:
+- reference: PMID:23477830
+  reference_title: Oncogenic BRAF regulates oxidative metabolism via PGC1α and MITF.
+  analysis_role: original
+  tool: GSEA
+  method: Gene set enrichment analysis of the microarray profiles of the two matched lines.
+  membership_note: The authors analyzed the paired expression profiles. The 381-member UP list uses separate
+    Atlas fold-change and adjusted-P cutoffs.
+  correction_status: corrected
+  correction: The paper reports a q-value alongside the nominal P-value.
+  flaws:
+  - type: none_identified
+    note: The authors compared the matched line profiles and reported both nominal and multiple-testing statistics.
+      Their reported enrichment applies to that analysis.
+  summary: The oxidative phosphorylation set was higher in the MITF-expressing line (Figure 6C and Figure
+    S4A). The paper reports q ≈ 0 and nominal P < 0.0005.
+  snippet: induction of oxidative phosphorylation gene set in MITF expressing cells compared to control cells
+  reported_terms:
+  - reported_label: oxidative phosphorylation
+    term:
+      id: GO:0006119
+      label: oxidative phosphorylation
+    significant: true
+    authors_stance: highlighted

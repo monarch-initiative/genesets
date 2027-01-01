@@ -1,0 +1,70 @@
+study_id: PMID:33466695
+title: The Calcitriol/Vitamin D Receptor System Regulates Key Immune Signaling Pathways in Chronic Lymphocytic
+  Leukemia.
+year: 2021
+publication_status:
+  status: current
+  checked_on: '2026-12-31'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2026-12-31'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: Six patient-derived CLL B-cell preparations were compared after 24 hours with calcitriol and
+  under untreated conditions. The source lists 85 differentially expressed genes.
+experiments:
+- id: expression
+  description: 100 nM calcitriol for 24 h versus untreated cells in purified human peripheral-blood CLL
+    B cells.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: bulk_rna_seq
+  replicate_unit: patient
+  groups:
+  - id: treated
+    label: 100 nM calcitriol for 24 h
+  - id: control
+    label: untreated cells
+gene_lists:
+- id: supplement
+  gene_sets:
+  - LIT:GEROUSI_CLL_B_CELL_CALCITRIOL_24H_UP
+  - LIT:GEROUSI_CLL_B_CELL_CALCITRIOL_24H_DN
+  made_by: authors
+  experiment: expression
+  test_groups:
+  - treated
+  reference_groups:
+  - control
+  selection: Table S2 lists 85 genes at absolute log2 fold change ≥ 1 and P ≤ 0.05. The higher and lower
+    columns were transcribed separately.
+  assessments:
+  - item: error_rate_control
+    finding: problem
+    effect: weakens
+    note: Table S2 uses nominal p and an effect-size threshold. The full number of tested transcripts
+      is larger than the selected 85, so the per-gene p cutoff alone cannot control list-wide false discovery.
+  n_genes: 85
+enrichment_analyses:
+- id: figure_2b_go
+  gene_lists:
+  - supplement
+  tool: GenCLiP3 and gProfiler are named in the Methods.
+  method: GO and pathway enrichment on the combined 85-gene differential list.
+  cutoff: q < 0.1 for the reported GO terms.
+  assessments:
+  - item: direction_separated
+    finding: problem
+    note: Figure 2B uses both expression directions together. Enrichment cannot assign a GO term to one
+      arm of the comparison.
+    effect: weakens
+  - item: multiple_testing
+    finding: ok
+    note: The GO results explicitly report q values.
+    quotes:
+    - reference: PMID:33466695
+      snippet: pronounced enrichment (q value < 0.1)

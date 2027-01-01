@@ -11,6 +11,9 @@ This repo holds curated gene set interpretations.
 - **`curation/`** — a hand-curated **GO-interpretation gold standard**: one
   `genesets/<SET>.yaml` per non-GO gene set recording, per GO term, a curator
   judgment. It doubles as a precision/recall benchmark for enrichment methods.
+- **`curation/studies/`** — one record per source paper (draft): its experiments, how each
+  gene list was cut, its enrichment runs and claims, each assessed for rigor. Sets
+  point to it with `study_records`.
 - **`src/genesets_curation`** — the curation tooling, a small Rust-free Python
   (uv) package with a `genesets-curate` CLI (typer): validate, drift/migrate,
   manifest, report, rankings, drafting. Run it via `uv run genesets-curate …`.
@@ -28,6 +31,7 @@ evals read `curation/` here at a pinned tag or commit. Drafting needs the
 | Task | Skill | Deep doc |
 |---|---|---|
 | Add/review a curated GO interpretation of a gene set | `.claude/skills/curate-geneset/SKILL.md` | `curation/README.md` + `curation/schema/genesets_interpretation.yaml` |
+| Record a flaw in a paper, or in how its sets were cut | `.claude/skills/curate-geneset/SKILL.md` | `curation/studies/README.md` |
 | Review a curation PR (or self-review before opening one) | `.claude/skills/review-curation-pr/SKILL.md` | `curation/README.md` |
 | Evaluate an enrichment method / GOA evidence variant vs the gold | `evaluate-enrichment`, in genesets-rs | `evals/iba_vs_benchmark/README.md` in genesets-rs |
 
@@ -77,6 +81,10 @@ categories, and the findings. Don't duplicate — extend.
   (`trust_cached_entries`). Before committing a new file, check that it holds the
   paper, not a PMC bot-check or publisher landing page. CI validates snippets
   against this cache with no network, so a missing file fails the PR.
+- **A flaw of the paper is recorded once.** Write it in the paper's study record
+  (`curation/studies/PMID_<id>.yaml`) and link every curated set from that paper with
+  `study_records`, instead of restating it per set. `just curate-study-flaws` lists
+  papers whose flaws are repeated on their sets.
 - **The eval measures the gold; it must never refit it.** `category` (biology) is
   the scored authority. `recovery_status`/`insight` are curator judgments
   adjudicated on GOA facts, never auto-updated to match a tool's output — that
@@ -86,7 +94,8 @@ categories, and the findings. Don't duplicate — extend.
 
 ## Before you open / extend a PR
 
-1. `just curate-validate` — all interpretation YAMLs pass the 5 gates
+1. `just curate-validate` — all interpretation YAMLs pass the 5 gates, and
+   `just curate-validate-studies` if you touched a study record
    (`just curate-drift` must report no unresolved drift).
 2. `just curate-test` — unit + doctests pass.
    Report the results of 1 and 2 in the PR description (the CI reviewer

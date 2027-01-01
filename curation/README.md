@@ -29,8 +29,9 @@ future curated gene set browser.
 - `ontology_migrations.tsv` - audit log of every ontology-drift migration (see "Ontology drift").
 - `genesets/manifest.tsv` - index of curated sets (id, collection, biological context term, series, series_role). Derived from the YAML by `just curate-manifest`; gitignored, never edited by hand.
 - `genesets/<SET>.yaml` - one interpretation per gene set or ranked signature.
-- `studies/<PMID>.yaml` - draft: one record per paper, with its experiments, gene lists, enrichment
-  analyses and claims, and an assessment of rigor at each level. See [`studies/README.md`](studies/README.md).
+- `studies/<PMID>.yaml` - one record per paper, with its experiments, gene lists, enrichment
+  analyses and claims, and an assessment of rigor at each level (draft). A flaw of the paper is recorded there
+  once, and its sets point to it with `study_records`. See [`studies/README.md`](studies/README.md).
 - `rankings/<NAME>.rnk.gz` - scores of ranked signatures (gzipped `gene`/`score` TSV).
 - `references_cache/` - committed cache of the papers quoted by snippets, one markdown file
   per reference (title, abstract and PMC full text where open access). The
@@ -332,7 +333,7 @@ what the paper's significance calls rest on:
 | `corrected` | adjusted p-values, FDR or q-values |
 | `uncorrected` | raw p-values, even if adjusted values are printed beside them |
 | `not_stated` | the curator checked, and the paper does not say |
-| (absent) | not curated yet; never read it as "no correction" |
+| (absent) | not curated yet, or assessed in the paper's study record; never read it as "no correction" |
 
 `significance_threshold` is on the same scale: an adjusted cutoff when
 `corrected`, a raw p-value cutoff when `uncorrected`. When `correction_status`
@@ -388,8 +389,8 @@ for insertions, and the 555 hits have a median length of 277 kb against 24 kb
 for all tested genes. The paper ran a Fisher's exact test and reports no length
 control for it. Against random sets matched for length, glutamatergic synapse
 falls from 3.6-fold to 1.2-fold enriched, and synaptic membrane is no longer
-clearly enriched (1.1-fold, p = 0.18). That supports the flaw, which would be
-written like this (the file doesn't have `flaws` yet):
+clearly enriched (1.1-fold, p = 0.18). That supports the flaw, which the file
+records like this, next to two others:
 
 ```yaml
 flaws:
@@ -406,7 +407,8 @@ confidence.
 A flaw describes the analysis. Why one enriched term is noise for the set is
 that association's `artifact_cause`; an analysis with a poor background can
 still report terms that are real. Problems with the study or the gene list
-itself (no control group, a list cut at nominal p) go in the `description`.
+itself (no control group, a list cut at nominal p), and problems with a whole run
+that several sets share, go in the paper's [study record](studies/README.md).
 `LIT_KIDDER_2026_REFRACTORY_GGE_SHARED_VARIANTS` is the worked example: one run
 with no stated correction and one called on raw p-values.
 

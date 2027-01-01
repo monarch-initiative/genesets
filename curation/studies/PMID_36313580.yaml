@@ -1,0 +1,96 @@
+study_id: PMID:36313580
+title: CREB3L1 and CREB3L2 control Golgi remodelling during decidualization of endometrial stromal cells.
+year: 2022
+publication_status:
+  status: current
+  checked_on: '2027-01-01'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2027-01-01'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+experiments:
+- id: thesc_6h
+  description: Human immortalized T-HESC endometrial stromal cells. six hours of 0.5 mM 8-bromo-cAMP plus
+    1 µM MPA versus basal cultures collected before stimulation. The authors sampled T-HESC cultures in
+    duplicate at baseline and after induction. Treatment and elapsed time differ together. The paper calls
+    the second reagent MPA (medroxyprogesterone).
+  assay: bulk_rna_seq
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  replicate_unit: T-HESC culture sample
+  groups:
+  - id: thesc_6h_test
+    label: six hours of 0.5 mM 8-bromo-cAMP plus 1 µM MPA
+    n_samples: 2
+  - id: thesc_6h_control
+    label: basal cultures collected before stimulation
+    n_samples: 2
+  assessments:
+  - item: comparison_group
+    finding: problem
+    effect: weakens
+    note: Both groups have two samples. The control was collected before stimulation. With no six-hour
+      vehicle control, the contrast cannot distinguish elapsed time from the treatment response.
+    quotes:
+    - reference: PMID:36313580
+      snippet: Cell samples were collected in duplicate before the stimulus (0 h) and at time 6, 18 h
+gene_lists:
+- id: thesc_6h_up
+  experiment: thesc_6h
+  made_by: curator
+  test_groups:
+  - thesc_6h_test
+  reference_groups:
+  - thesc_6h_control
+  selection: Supplementary Table S1 (Table1.XLSX), worksheet “6 vs 0”. Use DESeq2 padj < 0.01 and absolute
+    log2FoldChange > 0.5, with positive values higher at six hours. Keep the positive rows. The signed
+    pair was derived here from the authors’ DESeq2 results using their published cutoffs.
+  gene_sets:
+  - LIT:PITTARI_THESC_DECIDUALIZATION_6H_UP
+- id: thesc_6h_dn
+  experiment: thesc_6h
+  made_by: curator
+  test_groups:
+  - thesc_6h_test
+  reference_groups:
+  - thesc_6h_control
+  selection: Supplementary Table S1 (Table1.XLSX), worksheet “6 vs 0”. Use DESeq2 padj < 0.01 and absolute
+    log2FoldChange > 0.5, with positive values higher at six hours. Keep the negative rows. The signed
+    pair was derived here from the authors’ DESeq2 results using their published cutoffs.
+  gene_sets:
+  - LIT:PITTARI_THESC_DECIDUALIZATION_6H_DN
+enrichment_analyses:
+- id: thesc_6h_go_up
+  gene_lists:
+  - thesc_6h_up
+  tool: enrichR 3.0
+  method: Figure 2C and Table6.XLSX, worksheet “MF 6 vs 0”. Molecular-function over-representation for
+    higher six-hour transcripts.
+  assessments:
+  - item: direction_separated
+    finding: ok
+    note: Every gene listed for glucocorticoid receptor binding (5/5) and cyclic-AMP phosphodiesterase
+      activity (4/4) in Table6.XLSX has positive log2FoldChange in Table1.XLSX, “6 vs 0”, at the reported
+      cutoffs.
+  - item: multiple_testing
+    finding: ok
+    note: The workbook gives raw and adjusted P values for each reported GO term.
+- id: thesc_6h_go_dn
+  gene_lists:
+  - thesc_6h_dn
+  tool: enrichR 3.0
+  method: Figure 2C and Table5.XLSX, worksheet “CC 6 vs 0”. Cellular-component over-representation for
+    lower six-hour transcripts.
+  assessments:
+  - item: direction_separated
+    finding: ok
+    note: All 43 genes listed for focal adhesion in Table5.XLSX have negative log2FoldChange in Table1.XLSX,
+      “6 vs 0”, at the reported cutoffs.
+  - item: multiple_testing
+    finding: ok
+    note: The workbook gives raw and adjusted P values for each reported GO term.

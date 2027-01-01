@@ -264,12 +264,13 @@ def validate_file(
     ref_config: Path | None = None,
     offline: bool = False,
     msigdb_index: Path = Path("curation/conf/msigdb_set_names.tsv.gz"),
+    studies_dir: Path = Path("curation/studies"),
 ) -> int:
     """Run each validator; return 0 if all succeed, else the first non-zero code.
 
     ``offline`` runs only the gates that need no download: the schema, the
     species, the MSigDB set id, the membership, the ranking, the published
-    analyses, the noise labels and the warnings.
+    analyses, the study records, the noise labels and the warnings.
     It skips the other ontology terms, the citations and the reference
     snippets, which need ontologies, PubMed and papers.
     """
@@ -310,6 +311,7 @@ def validate_file(
     from genesets_curation import model
     from genesets_curation.msigdb_index import read_index, set_id_problems
     from genesets_curation.ranking import ranking_errors
+    from genesets_curation.studies import study_record_errors
 
     interp = model.load_interpretation(path)
     print("$ set id check (an MSIGDB: id names a set in an MSigDB release)")
@@ -324,6 +326,8 @@ def validate_file(
     errors += ranking_errors(interp, Path(path).parent)
     print("$ published-analysis check (flaws)")
     errors += published_analysis_errors(interp)
+    print("$ study-record check (each record exists and names this set)")
+    errors += study_record_errors(interp.gene_set_id, interp.study_records, studies_dir)
     print("$ noise-label check (artifact_cause, hit_adjudication)")
     errors += noise_label_errors(interp)
     print("$ curation warnings (enrichment-only seeds, lone series, note symbols)")

@@ -1,0 +1,115 @@
+study_id: PMID:22914623
+title: Targeted disruption of the BCL9/β-catenin complex inhibits oncogenic Wnt signaling.
+year: 2012
+publication_status:
+  status: corrected
+  checked_on: "2026-12-31"
+  notice: PMID:42054497
+provenance:
+  assessor: ai_agent
+  assessed_on: "2026-12-31"
+  checklist_version: "0.1"
+  sources_read: [full_text]
+  review_status: draft
+summary: >-
+  A stapled peptide that breaks up the BCL9 and beta-catenin complex. Arrays of colon cancer cells after 12 hours
+  show that the genes it lowers are those lowered by blocking TCF, with corrected statistics. The arrays compare peptide
+  with vehicle, not with the inactive mutant peptide that the paper uses elsewhere, so effects of any such peptide
+  can be in the lists. A correction to the paper was published in 2026 and was not read here.
+experiments:
+  - id: peptide
+    description: DLD-1 colon cancer cells for 12 hours with SAH-BCL9B peptide or vehicle.
+    taxon:
+      id: NCBITaxon:9606
+      label: Homo sapiens
+    assay: expression_microarray
+    platform: Affymetrix HG-U133 Plus 2.0
+    data_accessions: ['GEO:GSE33143']
+    replicate_unit: culture
+    groups:
+      - id: peptide_12h
+        label: SAH-BCL9B, 12 hours
+        n_samples: 3
+        n_replicates: 3
+      - id: vehicle
+        label: Vehicle
+        n_samples: 3
+        n_replicates: 3
+    assessments:
+      - item: comparison_group
+        finding: problem
+        effect: unknown
+        note: >-
+          No arrays with the mutant control peptide. Its use in other assays of the paper supports specificity there.
+        quotes:
+          - reference: PMID:22914623
+            snippet: We first generated triplicate data sets from SAH-BCL9B- and vehicle-treated DLD1 samples
+      - item: independent_replication
+        finding: ok
+gene_lists:
+  - id: ranked_genes
+    made_by: authors
+    experiment: peptide
+    test_groups: [peptide_12h]
+    reference_groups: [vehicle]
+    selection: All measured genes, ranked by the difference between peptide and vehicle.
+  - id: atlas_up
+    gene_sets:
+      - "LIT:ATLAS_33143_DLD1_SAH_BCL9B_12H_UP"
+    made_by: curator
+    experiment: peptide
+    test_groups: [peptide_12h]
+    reference_groups: [vehicle]
+    direction: UP
+    selection: >-
+      Expression Atlas limma analysis, adjusted p < 0.05 and an absolute log2 fold change of at least 1.
+    n_genes: 21
+    assessments:
+      - item: error_rate_control
+        finding: ok
+  - id: atlas_dn
+    gene_sets:
+      - "LIT:ATLAS_33143_DLD1_SAH_BCL9B_12H_DN"
+    made_by: curator
+    experiment: peptide
+    test_groups: [peptide_12h]
+    reference_groups: [vehicle]
+    direction: DN
+    selection: As for atlas_up.
+    n_genes: 56
+    assessments:
+      - item: error_rate_control
+        finding: ok
+enrichment_analyses:
+  - id: gsea_tcf
+    gene_lists: [ranked_genes]
+    tool: GSEA
+    method: Gene sets lowered by dominant-negative TCF1 and TCF4
+    assessments:
+      - item: multiple_testing
+        finding: ok
+        quotes:
+          - reference: PMID:22914623
+            snippet: family-wise error (FWER) p-value <0.001; false discovery rate (FDR) q-value <0.001
+      - item: settings_reported
+        finding: not_reported
+        note: The number and kind of permutations are not given.
+claims:
+  - id: blocks_wnt
+    statement: The peptide specifically blocks Wnt transcription.
+    quote:
+      reference: PMID:22914623
+      snippet: highlighting the specificity of SAH-BCL9B in blocking Wnt transcriptional activity
+    terms:
+      - id: GO:0060070
+        label: canonical Wnt signaling pathway
+    rests_on: [gsea_tcf]
+    strength: functional
+    other_support: independent_assay
+    assessments:
+      - item: claim_strength
+        finding: problem
+        effect: unknown
+        note: >-
+          Agreement with TCF-blocked cells shows that Wnt targets fall. It does not show that little else does. The
+          word specificity rests on other assays.

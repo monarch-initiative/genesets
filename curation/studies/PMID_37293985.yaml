@@ -1,0 +1,79 @@
+study_id: PMID:37293985
+title: Extension of mRNA poly(A) tails and 3'UTRs during neuronal differentiation exhibits variable association
+  with post-transcriptional dynamics.
+year: 2023
+publication_status:
+  status: current
+  checked_on: '2026-12-31'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2026-12-31'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: Kiltschewskij et al. measured steady-state mRNA during SH-SY5Y differentiation alongside poly(A)-tail
+  length and translation. The Table S5 pair comes from the mRNA assay.
+experiments:
+- id: expression
+  description: Five days of 10 µM all-trans retinoic acid preceded seven days in serum-free BDNF medium.
+    The combined protocol includes serum withdrawal and cannot identify an effect of either ligand alone.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: bulk_rna_seq
+  replicate_unit: Independent SH-SY5Y culture. The mRNA-seq comparison used biological triplicates in
+    each condition.
+  groups:
+  - id: test
+    label: sequential ATRA and BDNF treatment
+    n_replicates: 3
+  - id: control
+    label: untreated SH-SY5Y cells in standard medium containing 10% fetal bovine serum
+    n_replicates: 3
+  assessments:
+  - item: independent_replication
+    finding: ok
+    note: The paper reports biological triplicates. It describes a single excluded replicate specifically
+      for the ribosome-profiling assay.
+    quotes:
+    - reference: PMID:37293985
+      snippet: All experiments were conducted in biological triplicate.
+  - item: group_balance
+    finding: problem
+    effect: weakens
+    note: Serum withdrawal accompanied the second ligand exposure. The control remained in standard medium
+      containing serum. This design supports the combined differentiation protocol but cannot assign the
+      RNA changes independently to BDNF, retinoic acid or serum withdrawal.
+    quotes:
+    - reference: PMID:37293985
+      snippet: BDNF-supplemented (50ng/mL), serum-free medium
+    - reference: PMID:37293985
+      snippet: Differentiated cells were compared to untreated control samples cultured under standard
+        conditions.
+gene_lists:
+- id: up
+  made_by: authors
+  experiment: expression
+  test_groups:
+  - test
+  reference_groups:
+  - control
+  selection: Table S5, mRNA differential expression analysis, higher expression. Absolute log2FC > 1 and
+    BH FDR < 0.05. Use the mRNA-Seq worksheet. Protein translation and poly(A)-tail measurements have
+    separate worksheets.
+  gene_sets:
+  - LIT:KILTSCHEWSKIJ_SHSY5Y_ATRA_BDNF_DIFFERENTIATION_UP
+- id: dn
+  made_by: authors
+  experiment: expression
+  test_groups:
+  - test
+  reference_groups:
+  - control
+  selection: Table S5, mRNA differential expression analysis, lower expression. Absolute log2FC > 1 and
+    BH FDR < 0.05. Use the mRNA-Seq worksheet. Protein translation and poly(A)-tail measurements have
+    separate worksheets.
+  gene_sets:
+  - LIT:KILTSCHEWSKIJ_SHSY5Y_ATRA_BDNF_DIFFERENTIATION_DN

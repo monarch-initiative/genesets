@@ -1,0 +1,85 @@
+study_id: PMID:17234781
+title: >-
+  2-methoxyestradiol inhibits the anaphase-promoting complex and protein translation in human breast cancer cells.
+year: 2007
+publication_status:
+  status: current
+  checked_on: "2026-12-31"
+provenance:
+  assessor: ai_agent
+  assessed_on: "2026-12-31"
+  checklist_version: "0.1"
+  sources_read: [abstract, deposited_data]
+  review_status: draft
+summary: >-
+  What 2-methoxyestradiol does to MDA-MB-435 cells, which the paper calls breast cancer cells. They are not: Cellosaurus
+  records MDA-MB-435 as a derivative of the M14 melanoma line. The comparison of treated with untreated cells still
+  holds, and so does the block in cell division. What falls is the link to breast cancer. Only the abstract and the
+  GEO record were read.
+experiments:
+  - id: methoxyestradiol
+    description: MDA-MB-435 cells with 2 uM 2-methoxyestradiol or vehicle.
+    taxon:
+      id: NCBITaxon:9606
+      label: Homo sapiens
+    contexts:
+      - term:
+          id: CHEBI:28955
+          label: 2-methoxy-17beta-estradiol
+        context_type: chemical_perturbagen
+    cell_lines:
+      - name: MDA-MB-435
+        accession: CVCL:0417
+        problem: Derived from the M14 melanoma line, not from breast.
+    assay: expression_microarray
+    data_accessions: ['GEO:GSE5665']
+    replicate_unit: treated culture
+    groups:
+      - id: treated
+        label: 2-methoxyestradiol
+        n_samples: 5
+      - id: vehicle
+        label: Vehicle
+        n_samples: 5
+    assessments:
+      - item: comparison_group
+        finding: ok
+      - item: material_identity
+        finding: problem
+        effect: weakens
+        note: The line is melanoma. The mechanism may hold, but not as a finding about breast cancer.
+        quotes:
+          - reference: PMID:17234781
+            snippet: MDA-MB-435 breast cancer cells were treated with 2ME2
+gene_lists:
+  - id: sam_genes
+    gene_sets:
+      - "MSIGDB:BHATI_G2M_ARREST_BY_2METHOXYESTRADIOL_DN"
+      - "MSIGDB:BHATI_G2M_ARREST_BY_2METHOXYESTRADIOL_UP"
+    made_by: authors
+    experiment: methoxyestradiol
+    test_groups: [treated]
+    reference_groups: [vehicle]
+    selection: SAM test of treated against vehicle cells.
+claims:
+  - id: mitotic_checkpoint
+    statement: The drug stops the cell cycle through the mitotic spindle checkpoint.
+    quote:
+      reference: PMID:17234781
+      snippet: >-
+        Gene Ontology categories enriched include genes that regulate the mitotic spindle assembly checkpoint, apoptosis,
+        and the cytosolic ribosome
+    terms:
+      - id: GO:0007094
+        label: mitotic spindle assembly checkpoint signaling
+    rests_on: [methoxyestradiol, sam_genes]
+    strength: functional
+    other_support: independent_assay
+    assessments:
+      - item: claim_strength
+        finding: ok
+        note: Followed by protein measurements and a resistant line.
+        quotes:
+          - reference: PMID:17234781
+            snippet: >-
+              APC inhibition was confirmed by measuring protein levels of its targets securin and cyclin B1

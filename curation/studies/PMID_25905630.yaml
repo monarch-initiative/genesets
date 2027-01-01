@@ -1,0 +1,142 @@
+study_id: PMID:25905630
+title: >-
+  ZNF804A Transcriptional Networks in Differentiating Neurons Derived from Induced Pluripotent Stem Cells of Human
+  Origin.
+year: 2015
+publication_status:
+  status: current
+  checked_on: "2026-12-31"
+provenance:
+  assessor: ai_agent
+  assessed_on: "2026-12-31"
+  checklist_version: "0.1"
+  sources_read: [full_text, deposited_data]
+  review_status: draft
+summary: >-
+  RNA-Seq of neurons grown from stem cells with ZNF804A knocked down. The three libraries per group are two preparations
+  of one knockdown and a third made with a different shRNA, all from one healthy man's cells. The spread between the
+  first two understates real variation, so the corrected p-values are optimistic. The pathway analysis used all 1,815
+  genes with a plain p < 0.05, not the 370 that pass correction. The authors tested the interferon result directly.
+experiments:
+  - id: znf804a_knockdown
+    description: >-
+      Neural progenitors made from induced pluripotent stem cells of one man, given ZNF804A or scrambled shRNA, then
+      differentiated for 14 days.
+    taxon:
+      id: NCBITaxon:9606
+      label: Homo sapiens
+    contexts:
+      - term:
+          id: CL:0011020
+          label: neural progenitor cell
+        context_type: cell_type
+    assay: bulk_rna_seq
+    data_accessions: ['GEO:GSE54112']
+    replicate_unit: separate knockdown
+    groups:
+      - id: knockdown
+        label: ZNF804A shRNA
+        n_samples: 3
+        n_replicates: 2
+        note: KD 1 and 2 come from one knockdown and KD 3 from another.
+      - id: scrambled
+        label: Scrambled shRNA
+        n_samples: 3
+        n_replicates: 2
+        note: As for knockdown.
+    assessments:
+      - item: comparison_group
+        finding: ok
+      - item: independent_replication
+        finding: problem
+        effect: weakens
+        note: >-
+          Two knockdowns, one of them sequenced twice, in cells of one person. The second used different shRNAs, which
+          does guard against off-target effects.
+        quotes:
+          - reference: PMID:25905630
+            snippet: >-
+              Two separate NPC preps from the same KD experiment were induced to differentiate into neurons (scrambled
+              1, 2; KD 1, 2)
+          - reference: PMID:25905630
+            snippet: ZNF804A knockdown (KD) was carried out on a line from a healthy male control
+gene_lists:
+  - id: nominal_genes
+    made_by: authors
+    experiment: znf804a_knockdown
+    test_groups: [knockdown]
+    reference_groups: [scrambled]
+    selection: >-
+      DESeq, plain p < 0.05, both directions. 370 of these pass a false discovery rate of 0.05.
+    n_genes: 1815
+    assessments:
+      - item: error_rate_control
+        finding: problem
+        effect: unknown
+        note: About 80% of the genes given to the pathway analysis miss correction.
+        quotes:
+          - reference: PMID:25905630
+            snippet: >-
+              1815 genes were found to be differentially expressed at a nominally significant level (p<0.05)
+  - id: atlas_up
+    gene_sets:
+      - "LIT:ATLAS_54112_NEURAL_PROGENITOR_ZNF804A_KD_UP"
+    made_by: curator
+    experiment: znf804a_knockdown
+    test_groups: [knockdown]
+    reference_groups: [scrambled]
+    direction: UP
+    selection: >-
+      Expression Atlas DESeq2 analysis, adjusted p < 0.05 and an absolute log2 fold change of at least 1.
+    n_genes: 115
+    assessments:
+      - item: error_rate_control
+        finding: ok
+      - &id001
+        item: design_respected
+        finding: problem
+        effect: unknown
+        note: All three libraries count as independent, although two repeat one knockdown.
+  - id: atlas_dn
+    gene_sets:
+      - "LIT:ATLAS_54112_NEURAL_PROGENITOR_ZNF804A_KD_DN"
+    made_by: curator
+    experiment: znf804a_knockdown
+    test_groups: [knockdown]
+    reference_groups: [scrambled]
+    direction: DN
+    selection: As for atlas_up.
+    n_genes: 70
+    assessments:
+      - item: error_rate_control
+        finding: ok
+      - *id001
+enrichment_analyses:
+  - id: ipa
+    gene_lists: [nominal_genes]
+    tool: Ingenuity Pathway Analysis
+    assessments:
+      - item: direction_separated
+        finding: ok
+        note: Higher and lower genes were read separately.
+      - item: background
+        finding: not_reported
+      - item: multiple_testing
+        finding: not_reported
+        note: Tables 2 and 3 give p-values without saying whether they are corrected.
+claims:
+  - id: interferon
+    statement: ZNF804A affects interferon signaling.
+    quote:
+      reference: PMID:25905630
+      snippet: The IPA findings suggest that interferon signaling will be affected by ZNF804A
+    terms:
+      - id: GO:0060337
+        label: type I interferon-mediated signaling pathway
+    rests_on: [ipa]
+    strength: hypothesis
+    other_support: independent_assay
+    assessments:
+      - item: claim_strength
+        finding: ok
+        note: Offered as a suggestion, then tested by treating the cells with interferon alpha 2.

@@ -1,0 +1,176 @@
+gene_set_id: LIT:ATLAS_57116_HELA_DRB_RELEASE_8MIN_DN
+gene_set_name: ATLAS_57116_HELA_DRB_RELEASE_8MIN_DN
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 3110
+series: SERIES:ATLAS_57116_HELA_DRB_RELEASE_8MIN
+series_role: Lower nascent RNA for DNA-binding transcription factors and regulators of small GTPases
+description: Fuchs et al. profiled newly synthesized RNA in HeLa cervical carcinoma cells. Test group
+  g2 was harvested eight minutes after washout of a three-hour DRB transcription block. Reference group
+  g3 was cultured without DRB. Both groups received an eight-minute 4-thiouridine pulse and the labelled
+  RNA was enriched. GEO records four biological repeats per group. Atlas assigns 101 sequencing runs to
+  g2 and 89 to g3. The contrast g3_g2 lists the reference first. Expression Atlas used featureCounts and
+  DESeq2. Rows required a released adjusted P < 0.05 and log2 fold change ≥ +1 (UP) or ≤ −1 (DN). Rows
+  missing either statistic were excluded. Each Ensembl gene ID was mapped to a unique approved HGNC symbol,
+  using an exact approved gene-name fallback only for unmapped IDs. Ambiguous mappings were discarded,
+  duplicate symbols collapsed and a symbol passing both signs removed from both arms. These 3110 genes
+  had lower labelled RNA after DRB washout. The signed values compare gene-level nascent RNA abundance.
+  During the short recovery window, the transcription wave may reach different portions of short and long
+  genes. Neither the sign nor the size of a gene-level change gives a per-gene elongation speed or a change
+  in protein activity. Data from Fuchs et al. and EMBL-EBI Expression Atlas (CC BY 4.0). Signed table
+  https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-57116/E-GEOD-57116-analytics.tsv#g3_g2.
+contexts:
+- term:
+    id: EFO:0001185
+    label: HeLa
+  context_type: cell_line
+associations:
+- term:
+    id: GO:0003700
+    label: DNA-binding transcription factor activity
+  aspect: molecular_function
+  category: supporting_process
+  confidence: medium
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: 287 of 3110 DN genes carry this annotation, compared with 99 of 3148 in UP. Examples include
+    ALX1, BCL6, CEBPA, CREB1, E2F2. The lower transcripts include homeobox, zinc finger and basic leucine
+    zipper factors, along with E2F2. The contrast gives neither their DNA occupancy nor the direction
+    of transcription of their targets. Ensembl gene-body spans have a median of 26.6 kb for 286 mapped
+    carriers and 18.3 kb for 2819 other mapped DN genes. The longer median span of the factor genes makes
+    delayed transcription across their gene bodies a plausible contributor to lower counts.
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-57116/E-GEOD-57116-analytics.tsv
+    reference_title: Expression Atlas gene-level signed statistics, E-GEOD-57116 g3_g2
+    supports: SUPPORT
+    evidence_source: COMPUTATIONAL
+    explanation: The table directly records the signed nascent-RNA changes for ALX1 (ENSG00000180318,
+      log2 fold change -2.7, adjusted P 0.00027), BCL6 (ENSG00000113916, log2 fold change -1.9, adjusted
+      P 7.83e-07), CEBPA (ENSG00000245848, log2 fold change -1.6, adjusted P 0.0236).
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human UniProt gene annotations, 2026-08-05 archive
+    supports: SUPPORT
+    evidence_source: COMPUTATIONAL
+    explanation: Annotations for these member genes support the functional assignment. Counts include
+      descendant terms propagated with the 2026-07-26 GO release.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-57116/E-GEOD-57116-configuration.xml
+    reference_title: Expression Atlas sample groups and contrast assignments
+    supports: NEUTRAL
+    evidence_source: COMPUTATIONAL
+    explanation: The configuration identifies g2 as the test and g3 as the reference.
+  - reference: url:https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE57116
+    reference_title: GSE57116 sample records
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    explanation: GEO lists the untreated samples NT-1 through NT-4 and the washout samples 8min-1 through
+      8min-4. Each group therefore has four sample records.
+  - reference: PMID:24887486
+    reference_title: '4sUDRB-seq: measuring genomewide transcriptional elongation rates and initiation
+      frequencies within cells.'
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    explanation: This passage documents four biological repeats for the eight-minute washout arm. The
+      untreated count comes from the GEO sample records. Their elongation-rate analysis uses positional
+      reads across time points. It supplies design context for this gene-level comparison.
+    snippet: four biological repeats for the 8 min samples
+  - reference: url:https://jun2026.archive.ensembl.org/biomart/martservice?query=%3CQuery+virtualSchemaName%3D%22default%22+formatter%3D%22TSV%22+header%3D%220%22+uniqueRows%3D%221%22+datasetConfigVersion%3D%220.6%22%3E%3CDataset+name%3D%22hsapiens_gene_ensembl%22+interface%3D%22default%22%3E%3CAttribute+name%3D%22ensembl_gene_id%22%2F%3E%3CAttribute+name%3D%22chromosome_name%22%2F%3E%3CAttribute+name%3D%22start_position%22%2F%3E%3CAttribute+name%3D%22end_position%22%2F%3E%3C%2FDataset%3E%3C%2FQuery%3E
+    reference_title: Ensembl Genes 116 human gene coordinates
+    supports: SUPPORT
+    evidence_source: COMPUTATIONAL
+    explanation: These coordinates support the gene-length comparison only. Span is end minus start plus
+      one on a primary chromosome. Each included symbol had one passing Ensembl ID with one unambiguous
+      span.
+  insight: confirmatory
+- term:
+    id: GO:0006357
+    label: regulation of transcription by RNA polymerase II
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: 407 of 3110 DN genes carry this annotation, compared with 241 of 3148 in UP. Examples
+    include ARID1A, ARID4A, ASXL2, BCL6. In addition to sequence-specific factors, this set contains chromatin-associated
+    transcriptional regulators. Lower labelled RNA for these genes does not identify a coordinated change
+    in regulator activity.
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-57116/E-GEOD-57116-analytics.tsv
+    reference_title: Expression Atlas gene-level signed statistics, E-GEOD-57116 g3_g2
+    supports: SUPPORT
+    evidence_source: COMPUTATIONAL
+    explanation: The table directly records the signed nascent-RNA changes for ARID1A (ENSG00000117713,
+      log2 fold change -1, adjusted P 0.00332), ARID4A (ENSG00000032219, log2 fold change -1.2, adjusted
+      P 0.00366), ASXL2 (ENSG00000143970, log2 fold change -1, adjusted P 0.0104).
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human UniProt gene annotations, 2026-08-05 archive
+    supports: SUPPORT
+    evidence_source: COMPUTATIONAL
+    explanation: Annotations for these member genes support the functional assignment. Counts include
+      descendant terms propagated with the 2026-07-26 GO release.
+  insight: confirmatory
+- term:
+    id: GO:0051056
+    label: regulation of small GTPase mediated signal transduction
+  aspect: biological_process
+  category: nonspecific
+  confidence: low
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: 46 of 3110 DN genes carry this annotation, compared with 34 of 3148 in UP. Examples include
+    ARHGAP10, ARHGAP12, ARHGEF2, ARHGEF17. The list includes GTPase-activating proteins and guanine nucleotide
+    exchange factors. Their distinct biochemical roles preclude assigning a common direction to GTPase
+    signalling from these transcripts. Ensembl gene-body spans have a median of 134.9 kb for 46 mapped
+    carriers and 19.4 kb for 3059 other mapped DN genes. The modest difference in carrier fractions between
+    arms and the long span of these regulator genes make this a poor indicator of altered signalling in
+    the washout experiment.
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-57116/E-GEOD-57116-analytics.tsv
+    reference_title: Expression Atlas gene-level signed statistics, E-GEOD-57116 g3_g2
+    supports: SUPPORT
+    evidence_source: COMPUTATIONAL
+    explanation: The table directly records the signed nascent-RNA changes for ARHGAP10 (ENSG00000071205,
+      log2 fold change -1.5, adjusted P 0.000139), ARHGAP12 (ENSG00000165322, log2 fold change -1.1, adjusted
+      P 0.0179), ARHGEF2 (ENSG00000116584, log2 fold change -1.1, adjusted P 0.0003).
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human UniProt gene annotations, 2026-08-05 archive
+    supports: SUPPORT
+    evidence_source: COMPUTATIONAL
+    explanation: Annotations for these member genes support the functional assignment. Counts include
+      descendant terms propagated with the 2026-07-26 GO release.
+  - reference: url:https://jun2026.archive.ensembl.org/biomart/martservice?query=%3CQuery+virtualSchemaName%3D%22default%22+formatter%3D%22TSV%22+header%3D%220%22+uniqueRows%3D%221%22+datasetConfigVersion%3D%220.6%22%3E%3CDataset+name%3D%22hsapiens_gene_ensembl%22+interface%3D%22default%22%3E%3CAttribute+name%3D%22ensembl_gene_id%22%2F%3E%3CAttribute+name%3D%22chromosome_name%22%2F%3E%3CAttribute+name%3D%22start_position%22%2F%3E%3CAttribute+name%3D%22end_position%22%2F%3E%3C%2FDataset%3E%3C%2FQuery%3E
+    reference_title: Ensembl Genes 116 human gene coordinates
+    supports: SUPPORT
+    evidence_source: COMPUTATIONAL
+    explanation: These coordinates support the gene-length comparison only. Span is end minus start plus
+      one on a primary chromosome. Each included symbol had one passing Ensembl ID with one unambiguous
+      span.
+  artifact_cause: gene_length_bias
+- term:
+    id: GO:0009410
+    label: response to xenobiotic stimulus
+  aspect: biological_process
+  category: nonspecific
+  confidence: low
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: 36 of 3110 DN genes carry this annotation, compared with 32 of 3148 in UP. Examples include
+    ABCC5, BCL2, CYP2A6. Similar fractions of both arms carry this broad annotation. It gives no direction-specific
+    evidence of a DRB response and cannot identify direct drug targets.
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-GEOD-57116/E-GEOD-57116-analytics.tsv
+    reference_title: Expression Atlas gene-level signed statistics, E-GEOD-57116 g3_g2
+    supports: SUPPORT
+    evidence_source: COMPUTATIONAL
+    explanation: The table directly records the signed nascent-RNA changes for ABCC5 (ENSG00000114770,
+      log2 fold change -1, adjusted P 0.00585), BCL2 (ENSG00000171791, log2 fold change -1.4, adjusted
+      P 0.00435), CYP2A6 (ENSG00000255974, log2 fold change -2.6, adjusted P 0.0382).
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human UniProt gene annotations, 2026-08-05 archive
+    supports: SUPPORT
+    evidence_source: COMPUTATIONAL
+    explanation: Annotations for these member genes support the functional assignment. Counts include
+      descendant terms propagated with the 2026-07-26 GO release.
+  artifact_cause: overly_general_term

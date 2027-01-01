@@ -1,0 +1,113 @@
+gene_set_id: LIT:EMMER_HUH7_TARGETED_TRANSFERRIN_UPTAKE_HIGH
+gene_set_name: EMMER_HUH7_TARGETED_TRANSFERRIN_UPTAKE_HIGH
+collection: LIT:GENETIC
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: NA
+n_genes: 19
+series: SERIES:EMMER_HUH7_TARGETED_TRANSFERRIN_UPTAKE
+series_role: higher transferrin uptake following genetic perturbation
+description: Emmer et al. tested targeted knockouts in HuH7 cells cultured under lipoprotein-rich conditions.
+  They measured cellular fluorescence after a 30-minute transferrin pulse in serum-free medium. S6 Table compares
+  the transferrin-high gate with the transferrin-low gate. The Tf_uptake_gene worksheet defines this arm by pos|fdr
+  below 0.05 and a positive pos|lfc (19 genes). The exocyst and post-Golgi entries capture the more specific trafficking
+  results. Vesicle tethering complex has the same four carriers as exocyst. Golgi vesicle transport, vesicle-mediated
+  transport and membrane organization add broader annotations with overlapping carriers.
+contexts:
+- term:
+    id: EFO:0005384
+    label: HuH-7
+  context_type: cell_line
+  role_note: Human hepatoma cell line used for the secondary knockout screen.
+associations:
+- term:
+    id: GO:0033572
+    label: transferrin transport
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_gap
+  insight: confirmatory
+  curator_note: None of these high-uptake hits carries the propagated transferrin transport annotation. The fluorescence
+    assay measured the cargo directly and Figure 7 followed transferrin uptake in an independent EXOC8 knockout
+    and rescue. This direct phenotyping supports medium confidence in a transport phenotype despite the annotation
+    gap. The interpretation rests on the named hits and assay design. This term did not pass the Bonferroni cutoff.
+  evidence:
+  - reference: PMID:33513160
+    reference_title: Genome-scale CRISPR screening for modifiers of cellular LDL uptake.
+    evidence_source: IN_VITRO
+    supports: SUPPORT
+    explanation: S6 Table, worksheet Tf_uptake_gene, reports EXOC8 (row 1748, MAGeCK log2 fold change 1.905).
+      Guides targeting this gene were more abundant in the transferrin-high gate.
+  - reference: PMID:33513160
+    reference_title: Genome-scale CRISPR screening for modifiers of cellular LDL uptake.
+    evidence_source: IN_VITRO
+    supports: SUPPORT
+    explanation: Figure 7E reports this increase in both the EXOC4 and EXOC8 knockout clones and shows rescue
+      with the corresponding cDNA. Of those two genes, only EXOC8 met the S6 Table HIGH cutoff.
+    snippet: a ~2–3 fold increase in transferrin uptake
+- term:
+    id: GO:0000145
+    label: exocyst
+  aspect: cellular_component
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: enrichment_recovered
+  recovery_status: annotation_supported
+  insight: mechanistic
+  curator_note: Three of the six tested exocyst subunits meet the transferrin HIGH threshold (EXOC1, EXOC7 and
+    EXOC8). RAB10 is the fourth member carrying the propagated exocyst annotation. Opposite effects on LDL and
+    transferrin uptake support a cargo-selective trafficking phenotype. The sort leaves the responsible trafficking
+    step unresolved.
+  evidence:
+  - reference: PMID:33513160
+    reference_title: Genome-scale CRISPR screening for modifiers of cellular LDL uptake.
+    evidence_source: IN_VITRO
+    supports: SUPPORT
+    explanation: S6 Table, worksheet Tf_uptake_gene, reports EXOC1 (row 1733, MAGeCK log2 fold change 0.9897),
+      EXOC7 (row 1750, MAGeCK log2 fold change 1.571), EXOC8 (row 1748, MAGeCK log2 fold change 1.905). Guides
+      targeting these genes were more abundant in the transferrin-high gate.
+  - reference: PMID:33513160
+    reference_title: Genome-scale CRISPR screening for modifiers of cellular LDL uptake.
+    evidence_source: IN_VITRO
+    supports: SUPPORT
+    explanation: Figure 7A compares the two cargoes for six exocyst subunits. All six point toward increased transferrin
+      uptake in S6 Table, and three pass the directional FDR threshold.
+    snippet: an opposite effect on the uptake of transferrin
+  enrichment_stats:
+    method: fisher
+    p_adjust_method: bonferroni
+    p_value: 1.547151e-09
+    p_adjust: 6.493085e-05
+    overlap: 4
+- term:
+    id: GO:0006892
+    label: post-Golgi vesicle-mediated transport
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: enrichment_recovered
+  recovery_status: annotation_supported
+  curator_note: Five of 19 HIGH hits carry this annotation (AP2M1, EXOC1, EXOC8, RAB10 and RABIF). Their signed
+    effects make post-Golgi traffic one possible contributor to cellular transferrin fluorescence. The positive
+    AP2M1 result is unexpected given its role in clathrin-dependent endocytosis. The endpoint sort and the exocyst
+    clone experiments leave the intracellular trafficking step unresolved.
+  evidence:
+  - reference: PMID:33513160
+    reference_title: Genome-scale CRISPR screening for modifiers of cellular LDL uptake.
+    evidence_source: IN_VITRO
+    supports: SUPPORT
+    explanation: S6 Table, worksheet Tf_uptake_gene, reports AP2M1 (row 1751, MAGeCK log2 fold change 2.575),
+      EXOC1 (row 1733, MAGeCK log2 fold change 0.9897), EXOC8 (row 1748, MAGeCK log2 fold change 1.905). Guides
+      targeting these genes were more abundant in the transferrin-high gate.
+  enrichment_stats:
+    method: fisher
+    p_adjust_method: bonferroni
+    p_value: 4.829818e-08
+    p_adjust: 0.002026978
+    overlap: 5

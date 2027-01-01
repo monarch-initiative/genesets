@@ -1,0 +1,147 @@
+gene_set_id: LIT:ATLAS_5322_TREG_33C_VS_37C_DN
+gene_set_name: ATLAS_5322_TREG_33C_VS_37C_DN
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+series: SERIES:ATLAS_5322_TREG_33C_VS_37C
+series_role: lower at 33 °C than at 37 °C, including regulators of lymphocyte activation and cytokine responses
+n_genes: 61
+study_records: [PMID:28931834]
+description: In human peripheral blood regulatory T cells, 61 genes had lower RNA abundance after expansion
+  at 33 °C (test g2) versus 37 °C (reference g3). Each of the same three blood donors (22, 33 and 55) contributed
+  regulatory T cells at both temperatures. The sequenced cultures were harvested at day 14. The separate effector
+  T cell arm is excluded. Membership comes from E-MTAB-5322-analytics.tsv, contrast g3_g2. Natalia Filipowicz
+  and Arkadiusz Piotrowski deposited the study. EMBL-EBI Expression Atlas reanalyzed the RNA-seq data (CC
+  BY 4.0). Atlas used DESeq2 1.10.1 at the gene level. Rows with adjusted P < 0.05 and log2 fold change ≤
+  −1 were mapped to unique approved HGNC symbols using Ensembl gene IDs and an exact approved symbol in the
+  gene-name field for unmapped IDs. Unresolved or ambiguous rows were discarded. Each symbol is counted once,
+  and symbols passing both signs were excluded.
+contexts:
+- term:
+    id: CL:0000815
+    label: regulatory T cell
+  context_type: cell_type
+  role_note: Both temperature groups contain human peripheral blood regulatory T cells from the same three
+    individuals.
+associations:
+- term:
+    id: GO:0051249
+    label: regulation of lymphocyte activation
+  aspect: biological_process
+  category: core_process
+  confidence: medium
+  specificity: lineage_shared
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: Five regulators of lymphocyte activation have lower RNA at 33 °C, including the costimulatory
+    receptor TNFRSF4 and the inhibitory receptors PDCD1 and LAG3. Their shared transcript direction distinguishes
+    the cooler cultures. Because the receptors have different effects, these changes alone do not establish
+    the direction of T-cell activation or suppressive function. Pinned human GOA annotates 5 of 61 released
+    members (55 mapped to human GOA) to this term or a descendant (CD69, LAG3, NFKBIZ, PDCD1, TNFRSF4).
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-5322/E-MTAB-5322-analytics.tsv
+    reference_title: E-MTAB-5322 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: The released g3_g2 rows include TNFRSF4 (ENSG00000186827, log2 fold change -1.4, adjusted
+      P 0.00057436), NFKBIZ (ENSG00000144802, log2 fold change -1.4, adjusted P 2.3336e-07), PDCD1 (ENSG00000188389,
+      log2 fold change -1.3, adjusted P 0.0048629), CD69 (ENSG00000110848, log2 fold change -1.2, adjusted
+      P 0.0094976), LAG3 (ENSG00000089692, log2 fold change -1.1, adjusted P 0.0015593). These measurements
+      establish the RNA differences for the annotated carriers.
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: Carrier membership for GO:0051249 uses human GOA propagated through the 2026-07-26 GO hierarchy.
+      The annotation supports the listed carrier assignments.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-5322/E-MTAB-5322-configuration.xml
+    reference_title: E-MTAB-5322 assay groups
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: For contrast g3_g2, the numerator is g2 (test, 3 assay identifiers) and the denominator is
+      g3 (reference, 3). The Atlas comparison is 'regulatory T cell; mild hypothermia (33 degree celsius)'
+      vs 'regulatory T cell; standard (37 degree celsius)'. The study design and sample metadata document
+      the comparison (https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-5322/E-MTAB-5322.idf.txt).
+  - reference: PMID:28931834
+    reference_title: Mild hypothermia provides Treg stability.
+    evidence_source: IN_VITRO
+    supports: NEUTRAL
+    snippet: RNA-seq was performed for 14-day cultures of Tregs37 and Tregs33.
+    explanation: Marek-Trzonkowska et al. identify the day of RNA collection. The signed Atlas table gives
+      the gene-level temperature contrast.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-5322/E-MTAB-5322.condensed-sdrf.tsv
+    reference_title: E-MTAB-5322 sample attributes
+    evidence_source: IN_VITRO
+    supports: NEUTRAL
+    explanation: Individuals 22, 33 and 55 supplied the three regulatory T cell samples at 33 °C (ERR1750864–ERR1750866)
+      and the three corresponding samples at 37 °C (ERR1750870–ERR1750872), respectively.
+  - reference: PMID:28931834
+    reference_title: Mild hypothermia provides Treg stability.
+    evidence_source: IN_VITRO
+    supports: NEUTRAL
+    snippet: stronger immunosuppressive potential
+    explanation: The authors report stronger suppressive function for cells expanded at 33 °C. This separate
+      phenotype provides context for the lower activation-regulator transcripts. It does not assign a mechanism
+      to these five genes.
+- term:
+    id: GO:0071345
+    label: cellular response to cytokine stimulus
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: The lower arm includes two cytokine receptor subunits, IL3RA and IFNLR1, and the feedback
+    regulator SOCS3. This pattern supports a difference in transcripts associated with cytokine responses.
+    The comparison does not test sensitivity to a particular cytokine. Pinned human GOA annotates 5 of 61
+    released members (55 mapped to human GOA) to this term or a descendant (IFNLR1, IL3RA, NFKBIZ, SOCS3,
+    TNFRSF4).
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-5322/E-MTAB-5322-analytics.tsv
+    reference_title: E-MTAB-5322 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: The released g3_g2 rows include IL3RA (ENSG00000185291, log2 fold change -1.6, adjusted P
+      0.00033768), TNFRSF4 (ENSG00000186827, log2 fold change -1.4, adjusted P 0.00057436), NFKBIZ (ENSG00000144802,
+      log2 fold change -1.4, adjusted P 2.3336e-07), SOCS3 (ENSG00000184557, log2 fold change -1.2, adjusted
+      P 0.016791), IFNLR1 (ENSG00000185436, log2 fold change -1.1, adjusted P 0.030631). These measurements
+      establish the RNA differences for the annotated carriers.
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: Carrier membership for GO:0071345 uses human GOA propagated through the 2026-07-26 GO hierarchy.
+      The annotation supports the listed carrier assignments.
+published_analyses:
+- reference: PMID:28931834
+  reference_title: Mild hypothermia provides Treg stability.
+  analysis_role: original
+  tool: Ingenuity Pathway Analysis, Fall Release 2016
+  annotation_source: IPA Diseases and Functions
+  method: Fisher exact test for overlap and IPA activation z-score for the predicted direction.
+  membership_size: 238
+  membership_note: The authors analyzed 238 differentially expressed genes from their RNA-seq analysis of
+    the same temperature contrast, combining 43 higher and 195 lower genes. Atlas reprocessed the reads, and
+    the present arm also requires an absolute log2 fold change of at least 1.
+  correction: Table 2 gives p-scores and activation z-scores. The paper does not specify adjustment of the
+    function-level p-scores for multiple testing.
+  significance_threshold: 0.05
+  n_significant: 155
+  significant_unit: IPA functions and diseases predicted to decrease (p-score < 0.05 and activation z-score
+    ≤ −2)
+  reported_terms:
+  - reported_label: activation of leukocytes
+    p_value: 9.87e-13
+    significant: true
+    authors_stance: reported
+    note: Table 2, activation z-score −4.027. This is an IPA prediction for the combined list.
+  - reported_label: recruitment of leukocytes
+    p_value: 2.3e-11
+    significant: true
+    authors_stance: reported
+    note: Table 2, activation z-score −3.87.

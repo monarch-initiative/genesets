@@ -1,0 +1,92 @@
+study_id: PMID:40961184
+title: Mapping the genetic landscape of iron metabolism uncovers the SETD2 methyltransferase as a modulator of
+  iron flux
+year: 2025
+publication_status:
+  status: current
+  checked_on: '2027-01-01'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2027-01-01'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: Martinelli et al. used an endogenous IRP2-Clover reporter to find regulators of iron availability. Data
+  S1 includes the early A549 sort, and Figure S2F reports pathway results for A549 TKOv3 candidates.
+experiments:
+- id: screen
+  description: At day eight, the authors sorted A549 TKOv3 knockout cells for high IRP2-Clover fluorescence and
+    compared guide abundance with the nonselected library.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  cell_lines:
+  - name: A549
+  assay: crispr_or_rnai_screen
+  replicate_unit: independent pooled cell culture screen
+  groups:
+  - id: selected
+    label: day-eight IRP2-Clover-high A549 cells
+  - id: comparison
+    label: phenotypically unselected library cells
+- id: a549_tkov3
+  description: The A549 TKOv3 whole-genome IRP2-Clover screen included early and late sorts. Figure S2F identifies
+    the screen that supplied its candidates.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  cell_lines:
+  - name: A549
+  assay: crispr_or_rnai_screen
+  replicate_unit: independent pooled cell culture screen
+  groups:
+  - id: selected
+    label: IRP2-Clover-high A549 cells
+  - id: comparison
+    label: phenotypically unselected library cells
+gene_lists:
+- id: screen_hits
+  gene_sets:
+  - LIT:MARTINELLI_A549_EARLY_IRP2_CLOVER_HIGH
+  made_by: curator
+  experiment: screen
+  test_groups:
+  - selected
+  reference_groups:
+  - comparison
+  direction: NA
+  selection: 'Data S1, A549_IRP2-Cl_TKOv3_Early. Curator cutoff: positive MAGeCK FDR < 0.05 and positive LFC in
+    the early high-reporter selection.'
+- id: published_input
+  made_by: authors
+  experiment: a549_tkov3
+  selection: Top candidate genes from the A549 IRP2-Clover TKOv3 screen, as specified in the Figure S2F legend.
+    The panel does not give a time-point-specific input list or its gene count.
+enrichment_analyses:
+- id: published_pathways
+  gene_lists:
+  - published_input
+  tool: g:Profiler
+  method: Figure S2F reports adjusted pathway P values for A549 TKOv3 candidates. Reported results include endosome
+    membrane, synaptic vesicle cycle and iron uptake and transport.
+  annotation_source: Gene Ontology and Reactome
+  assessments:
+  - item: input_list
+    finding: not_reported
+    note: The Figure S2F legend identifies the A549 TKOv3 screen. It does not specify the time point, candidate
+      threshold or exact input membership.
+  - item: multiple_testing
+    finding: ok
+    note: The Figure S2F x-axis explicitly shows adjusted P values. The correction procedure is unspecified.
+  - item: settings_reported
+    finding: not_reported
+    note: The legend names g:Profiler. It does not specify the full run settings or the multiple-testing procedure.
+  - item: direction_separated
+    finding: not_applicable
+    note: The A549 TKOv3 screen selected the high-reporter pole against nonselected cells. Figure S2F does not
+      pool two opposite reporter-sorted populations.
+  - item: background
+    finding: not_reported
+    note: Neither the Figure S2F legend nor the g:Profiler Methods sentence identifies a background gene list.
