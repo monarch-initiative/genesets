@@ -60,6 +60,26 @@ experiments:
     label: rosiglitazone throughout differentiation
   - id: reference
     label: rosiglitazone during the first seven days only
+- id: tak_plus_extended_rosi
+  description: The day-21 RNA profile measures differentiated human A41hWAT-SVF adipocytes. The 0.5 µM
+    priming treatment was washed out before differentiation. 48-hour TAK-981 priming followed by rosiglitazone
+    throughout differentiation versus DMSO vehicle priming followed by rosiglitazone during the first
+    seven days only.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: bulk_rna_seq
+  replicate_unit: A41hWAT-SVF cell culture
+  groups:
+  - id: tak_plus_extended_rosi_test
+    label: 48-hour TAK-981 priming followed by rosiglitazone throughout differentiation
+  - id: tak_plus_extended_rosi_ref
+    label: DMSO vehicle priming followed by rosiglitazone during the first seven days only
+  assessments:
+  - item: comparison_group
+    finding: ok
+    note: Both the priming drug and the duration of rosiglitazone differ between the groups. This estimate
+      describes the combined regimen.
 - id: expression
   description: Cells received TAK-981 or DMSO for 48 h before washout and adipogenic induction. Both groups
     received the standard differentiation regimen. RNA-seq was performed on the resulting adipocytes on
@@ -157,6 +177,32 @@ gene_lists:
     rows without a unique approved HGNC symbol were excluded.
   gene_sets:
   - LIT:NOTHNAGEL_A41HWAT_SVF_TAK981_PRIMING_UP
+- id: tak_plus_extended_rosi_up
+  experiment: tak_plus_extended_rosi
+  made_by: curator
+  test_groups:
+  - tak_plus_extended_rosi_test
+  reference_groups:
+  - tak_plus_extended_rosi_ref
+  direction: UP
+  n_genes: 1804
+  selection: Supplementary Table 2, worksheet “deseq_TAKrosi_DMSO_deseq2_resul”. Select DESeq2 rows at
+    adjusted P < 0.05 and absolute log2 fold change > 1. This list contains the higher rows after mapping.
+  gene_sets:
+  - LIT:NOTHNAGEL_ADIPOCYTE_TAK981_AND_EXTENDED_ROSIGLITAZONE_UP
+- id: tak_plus_extended_rosi_dn
+  experiment: tak_plus_extended_rosi
+  made_by: curator
+  test_groups:
+  - tak_plus_extended_rosi_test
+  reference_groups:
+  - tak_plus_extended_rosi_ref
+  direction: DN
+  n_genes: 798
+  selection: Supplementary Table 2, worksheet “deseq_TAKrosi_DMSO_deseq2_resul”. Select DESeq2 rows at
+    adjusted P < 0.05 and absolute log2 fold change > 1. This list contains the lower rows after mapping.
+  gene_sets:
+  - LIT:NOTHNAGEL_ADIPOCYTE_TAK981_AND_EXTENDED_ROSIGLITAZONE_DN
 - id: down
   made_by: authors
   experiment: expression
@@ -267,6 +313,32 @@ enrichment_analyses:
     quotes:
     - reference: PMID:41854078
       snippet: the term with the lowest Benjamini–Hochberg-adjusted P-value
+- id: tak_plus_extended_rosi_up_go
+  gene_lists:
+  - tak_plus_extended_rosi_up
+  tool: clusterProfiler
+  method: Supplementary Table 3, worksheet “TAKrosi_vs_DMSO_up_GO_BP_simpli”. Direction-specific GO biological-process
+    enrichment.
+  assessments:
+  - item: direction_separated
+    finding: ok
+    note: The named panel or worksheet reports this arm separately.
+  - item: multiple_testing
+    finding: ok
+    note: The enrichment workbook supplies adjusted P values for the reported terms.
+- id: tak_plus_extended_rosi_dn_go
+  gene_lists:
+  - tak_plus_extended_rosi_dn
+  tool: clusterProfiler
+  method: Supplementary Table 3, worksheet “TAKrosi_vs_DMSO_down_GO_BP_simp”. Direction-specific GO biological-process
+    enrichment.
+  assessments:
+  - item: direction_separated
+    finding: ok
+    note: The named panel or worksheet reports this arm separately.
+  - item: multiple_testing
+    finding: ok
+    note: The enrichment workbook supplies adjusted P values for the reported terms.
 - id: go_down
   gene_lists:
   - down
