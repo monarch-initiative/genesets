@@ -1,6 +1,6 @@
 # Curate the seven-day fatty-acid response of human HepG2/C3A spheroids
 
-Human HepG2/C3A spheroids. Oleate (65 µM) plus palmitate (45 µM) for seven days versus day-matched control spheroids. The supplement labels the source “log-ratios C6 vs C7”. Use day-7 PolySTest FDR < 0.05 and fold difference ≥ 1.2. Reverse the control-minus-fatty-acid log ratio and check direction against the three labeled LFQ columns per arm.
+Human HepG2/C3A spheroids. Oleate (65 µM) plus palmitate (45 µM) for seven days versus day-matched control spheroids. The supplement labels the source “log-ratios C6 vs C7”. Day-seven protein groups met a PolySTest FDR < 0.05 and a fold difference of at least 1.2. The deposited log ratio is control minus fatty-acid treatment. Reversing its sign gave the treatment direction, which agreed with the three labeled LFQ columns per arm.
 
 Qualifying source entries: 8 higher and 4 lower. After gene mapping and deduplication: **8 UP and 4 DN**. 0 higher and 0 lower entries lacked unique mappings. Only 12 protein groups meet the day-7 criteria. The combined treatment does not identify separate fatty-acid effects. The upper and lower gene lists are small. The source confirms 12 day-7 proteins. Reactome analysis of the broader 321-protein input is not an enrichment test of either signed list. Neither small arm has an annotated response-to-fatty-acid carrier in the frozen human GOA data.
 
