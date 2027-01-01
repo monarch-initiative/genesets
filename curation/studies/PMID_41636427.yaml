@@ -17,6 +17,23 @@ summary: Mehrotra et al. profiled paired primary ocular cell strains after dexam
   two-day trabecular meshwork and Schlemm’s canal endothelial comparisons have separate signed worksheets
   and separate enrichment analyses.
 experiments:
+- id: sce_6h
+  description: Primary human Schlemm’s canal endothelial cells. 100 nM dexamethasone for six hours versus
+    six-hour ethanol vehicle. The comparison used four primary donor-derived strains paired across conditions.
+    Table S55 confirms each signed entry in S54. The Figure S12B caption reverses the two totals, while
+    the plotted gene labels agree with the signed worksheets.
+  assay: bulk_rna_seq
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  replicate_unit: Donor-derived SCE strain
+  groups:
+  - id: sce_6h_test
+    label: 100 nM dexamethasone for six hours
+    n_samples: 4
+  - id: sce_6h_control
+    label: six-hour ethanol vehicle
+    n_samples: 4
 - id: tm_6h
   description: Primary human trabecular meshwork cells. Four donor-derived trabecular meshwork strains
     were studied at six hours, with a treated culture and a vehicle culture from each donor.
@@ -71,6 +88,18 @@ experiments:
     - reference: PMID:41636427
       snippet: Nine TM and four SCE paired samples from 2-day GC exposure passed quality control
 gene_lists:
+- id: sce_6h_both
+  experiment: sce_6h
+  made_by: authors
+  test_groups:
+  - sce_6h_test
+  reference_groups:
+  - sce_6h_control
+  selection: Supplementary Table 54, “SuppTable54_SC6Hrs_SigConfDEGs”. Use the released DESeq2-adjusted
+    P < 0.05 subset, retaining the sign in S54 and the full S55.
+  gene_sets:
+  - LIT:MEHROTRA_SCHLEMM_ENDOTHELIAL_DEX_6H_UP
+  - LIT:MEHROTRA_SCHLEMM_ENDOTHELIAL_DEX_6H_DN
 - id: tm_6h_signed
   experiment: tm_6h
   made_by: authors
@@ -129,6 +158,22 @@ gene_lists:
   selection: All significant trabecular meshwork DEGs at two days, pooled across the two directions before
     HGNC mapping.
 enrichment_analyses:
+- id: sce_6h_pooled_go
+  gene_lists:
+  - sce_6h_both
+  tool: g:Profiler
+  background: Genes expressed in SCE cells
+  method: Figure S15 and Tables S56–S58 report GO results for the full six-hour SCE DEG list.
+  cutoff: Adjusted P < 0.05
+  assessments:
+  - item: direction_separated
+    finding: problem
+    note: The GO analysis pooled the higher and lower SCE transcripts. Its terms cannot establish a result
+      specific to either arm.
+    effect: weakens
+  - item: multiple_testing
+    finding: ok
+    note: The supplementary captions give an adjusted P threshold specifically for the GO analyses.
 - id: tm_6h_pooled_go
   gene_lists:
   - tm_6h_signed
