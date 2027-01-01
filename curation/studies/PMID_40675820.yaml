@@ -1,0 +1,83 @@
+study_id: PMID:40675820
+title: A genome-wide, CRISPR-based screen reveals new requirements for translation initiation and ubiquitination
+  in driving adipogenic fate change
+year: 2025
+publication_status:
+  status: current
+  checked_on: '2027-01-01'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2027-01-01'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: Mouse 3T3-L1 preadipocytes after adipogenic induction. Targeted pooled knockout follow-up contrasting
+  day-four lipid-low and lipid-high cells.
+experiments:
+- id: screen
+  description: Mouse 3T3-L1 preadipocytes after adipogenic induction. Targeted pooled knockout follow-up contrasting
+    day-four lipid-low and lipid-high cells.
+  taxon:
+    id: NCBITaxon:10090
+    label: Mus musculus
+  cell_lines:
+  - name: 3T3-L1
+  assay: crispr_or_rnai_screen
+  replicate_unit: independent pooled cell culture screen
+  groups:
+  - id: selected
+    label: day-four cells with low BODIPY lipid staining
+  - id: comparison
+    label: day-four cells with high BODIPY lipid staining
+gene_lists:
+- id: screen_hits
+  gene_sets:
+  - LIT:TURN_3T3L1_DAY4_LIPID_POSITIVE_SCORE
+  - LIT:TURN_3T3L1_DAY4_LIPID_NEGATIVE_SCORE
+  made_by: curator
+  experiment: screen
+  test_groups:
+  - selected
+  reference_groups:
+  - comparison
+  direction: NA
+  selection: Supplemental Table S2, Lipid Uptake 4Lvs4H (pZ) and 4Lvs4H_q-val. Curator cutoff of q < 0.05 in this
+    day-four contrast, split by signed LIPID score. Keep distinct from day-zero differentiation and clonal expansion.
+  assessments:
+  - item: selection_neutrality
+    finding: problem
+    effect: weakens
+    note: The secondary screen tested a library selected from primary-screen candidates. A genome-wide enrichment
+      background does not reproduce this selection. The Table S2 day-four contrast isolates the LIPID component
+      of the secondary screen.
+- id: published_input
+  made_by: authors
+  experiment: screen
+  selection: LIPID hits from the secondary screen. The publication describes enrichment for LIPID hits collectively.
+enrichment_analyses:
+- id: published_pathways
+  gene_lists:
+  - published_input
+  tool: KEGG pathway analysis
+  method: LIPID hits from the secondary screen
+  annotation_source: KEGG
+  assessments:
+  - item: input_list
+    finding: ok
+    note: LIPID hits from the secondary screen. The publication describes enrichment for LIPID hits collectively.
+  - item: multiple_testing
+    finding: not_reported
+    note: The enrichment methods inspected do not specify a pathway-level correction for this run. A threshold
+      on screen hits does not establish correction for pathway tests.
+  - item: settings_reported
+    finding: not_reported
+    note: The paper identifies the approach. I could not establish a complete set of run parameters from the described
+      enrichment method.
+  - item: direction_separated
+    finding: not_reported
+    note: The publication describes enrichment for LIPID hits collectively.
+  - item: background
+    finding: ok
+    note: The authors specify all genes recovered in the second screen as the KEGG analysis background.
