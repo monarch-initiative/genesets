@@ -49,3 +49,48 @@ gene_lists:
     protein calls from the unfractionated and phosphopeptide-enriched analyses. Their selection required iTRAQ
     ratios of at least 1.5 or at most 0.67 and a two-tailed t-test P < 0.05. Membership follows the Protein Ratio
     and up/down worksheet assignments. Individual site ratios were excluded.
+  note: Tables S5 and S6 combine protein identifications across the two fractions. Q14103 (protein ratio 1.656)
+    and H0YA96 (0.599) both map to HNRNPD, which was excluded from both curated gene lists.
+enrichment_analyses:
+- id: unfractionated_go
+  gene_lists:
+  - signed_proteins
+  tool: DAVID
+  annotation_source: Gene Ontology
+  method: DAVID GO analyses of higher and lower proteins from the unfractionated proteome in Figure 5A and 5B.
+  cutoff: Displayed GO terms had P < 0.01.
+  assessments:
+  - item: direction_separated
+    finding: ok
+    note: Higher and lower input proteins were analyzed separately within each fraction. Neither DAVID run used
+      the full combined protein worksheet.
+  - item: background
+    finding: not_reported
+    note: A DAVID-specific background is not stated. The entire-data-set background is described in the methods
+      sentence on STRING and Cytoscape.
+  - item: multiple_testing
+    finding: not_reported
+    note: The figure captions state P < 0.01 without identifying a correction for GO terms. The target-decoy FDR
+      concerns protein identification.
+- id: enriched_fraction_go
+  gene_lists:
+  - signed_proteins
+  tool: DAVID
+  annotation_source: Gene Ontology
+  method: DAVID GO analyses of higher and lower proteins identified after phosphopeptide enrichment. The supplement
+    PDF captions label these plots Figures S4 and S5. The article text cites S3 and S4 for the same enriched-fraction
+    results.
+  cutoff: Displayed GO terms had P < 0.01.
+  assessments:
+  - item: direction_separated
+    finding: ok
+    note: Higher and lower input proteins were analyzed separately within each fraction. Neither DAVID run used
+      the full combined protein worksheet.
+  - item: background
+    finding: not_reported
+    note: A DAVID-specific background is not stated. The entire-data-set background is described in the methods
+      sentence on STRING and Cytoscape.
+  - item: multiple_testing
+    finding: not_reported
+    note: The figure captions state P < 0.01 without identifying a correction for GO terms. The target-decoy FDR
+      concerns protein identification.
