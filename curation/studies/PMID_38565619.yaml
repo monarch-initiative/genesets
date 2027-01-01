@@ -32,6 +32,31 @@ experiments:
     - id: dbcamp_4d_control
       label: untreated cultures collected on day four
       n_samples: 1
+  - id: dbcamp_mpa_4d
+    description: Primary human endometrial stromal cells. 0.5 mM dibutyryl-cAMP and 1 µM medroxyprogesterone
+      acetate, day four versus untreated cells, day four. One donor contributed one library per condition.
+      This combination cannot resolve the individual effects of the cAMP analogue and MPA.
+    taxon:
+      id: NCBITaxon:9606
+      label: Homo sapiens
+    assay: bulk_rna_seq
+    replicate_unit: Donor-derived culture
+    groups:
+    - id: dbcamp_mpa_4d_test
+      label: 0.5 mM dibutyryl-cAMP and 1 µM medroxyprogesterone acetate, day four
+      n_samples: 1
+    - id: dbcamp_mpa_4d_control
+      label: untreated cells, day four
+      n_samples: 1
+    assessments:
+    - item: independent_replication
+      finding: problem
+      effect: weakens
+      note: There was one RNA-seq library per group from a single donor. The published fold changes are
+        descriptive.
+      quotes:
+      - reference: PMID:38565619
+        snippet: ESCs from one patient, who underwent surgery for myoma uteri, were subcultured into 6 groups
   - id: decidualization
     description: >-
       Endometrial stromal cells of one patient, split into two controls and four treatments for 4 or 14 days.
@@ -79,6 +104,38 @@ gene_lists:
       P values were reported. Keep the positive rows.
     gene_sets:
     - LIT:DOI_TANAKA_ENDOMETRIAL_STROMAL_DIBUTYRYL_CAMP_4D_UP
+  - id: dbcamp_mpa_4d_up
+    experiment: dbcamp_mpa_4d
+    made_by: authors
+    test_groups:
+    - dbcamp_mpa_4d_test
+    reference_groups:
+    - dbcamp_mpa_4d_control
+    direction: UP
+    n_genes: 1085
+    selection: Supplementary Table S2, “STable2_all DEGs”, cAMP+MPA columns B and G. Use the two author-classified
+      columns, higher and lower, for cAMP+MPA. The worksheet reports directions only. Confirm each raw sign
+      against the deposited GSE235151 time-matched TPM ratio with a pseudocount of one. Resolve historical
+      names through GENCODE v19 and unique HGNC mappings. Exclude cross-direction symbol collisions. Retain
+      the higher direction.
+    gene_sets:
+    - LIT:DOI_TANAKA_ENDOMETRIAL_STROMAL_DBCAMP_MPA_4D_UP
+  - id: dbcamp_mpa_4d_dn
+    experiment: dbcamp_mpa_4d
+    made_by: authors
+    test_groups:
+    - dbcamp_mpa_4d_test
+    reference_groups:
+    - dbcamp_mpa_4d_control
+    direction: DN
+    n_genes: 1962
+    selection: Supplementary Table S2, “STable2_all DEGs”, cAMP+MPA columns B and G. Use the two author-classified
+      columns, higher and lower, for cAMP+MPA. The worksheet reports directions only. Confirm each raw sign
+      against the deposited GSE235151 time-matched TPM ratio with a pseudocount of one. Resolve historical
+      names through GENCODE v19 and unique HGNC mappings. Exclude cross-direction symbol collisions. Retain
+      the lower direction.
+    gene_sets:
+    - LIT:DOI_TANAKA_ENDOMETRIAL_STROMAL_DBCAMP_MPA_4D_DN
   - id: dbcamp_4d_dn
     experiment: dbcamp_4d
     made_by: authors
@@ -125,6 +182,34 @@ enrichment_analyses:
     - item: multiple_testing
       finding: not_reported
       note: The cAMP block reports log10 P values without identifying a multiplicity correction.
+  - id: dbcamp_mpa_4d_up_go
+    gene_lists:
+    - dbcamp_mpa_4d_up
+    tool: DAVID 6.8 and REVIGO
+    method: Supplementary Table S3, cAMP+MPA block. The authors analyzed the higher list. The tabulated
+      log10 P values were converted back to P values.
+    assessments:
+    - item: direction_separated
+      finding: ok
+      note: The signed worksheet explicitly identifies the higher genes. The genes behind the recorded terms
+        were checked against the corresponding expression list.
+    - item: multiple_testing
+      finding: not_reported
+      note: The signed supplement reports log10 P values without specifying a multiple-testing correction.
+  - id: dbcamp_mpa_4d_dn_go
+    gene_lists:
+    - dbcamp_mpa_4d_dn
+    tool: DAVID 6.8 and REVIGO
+    method: Supplementary Table S4, cAMP+MPA block. The authors analyzed the lower list. The tabulated log10
+      P values were converted back to P values.
+    assessments:
+    - item: direction_separated
+      finding: ok
+      note: The signed worksheet explicitly identifies the lower genes. The genes behind the recorded terms
+        were checked against the corresponding expression list.
+    - item: multiple_testing
+      finding: not_reported
+      note: The signed supplement reports log10 P values without specifying a multiple-testing correction.
   - id: dbcamp_4d_go_dn
     gene_lists:
     - dbcamp_4d_dn
