@@ -1,0 +1,56 @@
+study_id: PMID:37895214
+title: A CRISPR Screen Identifies the E3 Ubiquitin Ligase Rfwd2 as a Negative Regulator of Glucose Uptake in Brown
+  Adipocytes
+year: 2023
+publication_status:
+  status: current
+  checked_on: '2027-01-01'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2027-01-01'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: Immortalized mouse brown adipocytes. Pooled knockout in precursor cells followed by differentiation and
+  sorting for insulin-stimulated fluorescent glucose analogue uptake.
+experiments:
+- id: screen
+  description: Immortalized mouse brown adipocytes. Pooled knockout in precursor cells followed by differentiation
+    and sorting for insulin-stimulated fluorescent glucose analogue uptake.
+  taxon:
+    id: NCBITaxon:10090
+    label: Mus musculus
+  cell_lines:
+  - name: immortalized mouse brown adipocytes
+  assay: crispr_or_rnai_screen
+  replicate_unit: independent pooled cell culture screen
+  groups:
+  - id: selected
+    label: top 5% of 2-NBDG fluorescence after insulin stimulation
+  - id: comparison
+    label: bottom 5% of 2-NBDG fluorescence after insulin stimulation
+gene_lists:
+- id: screen_hits
+  gene_sets:
+  - LIT:LYNES_BROWN_ADIPOCYTE_2NBDG_HIGH
+  - LIT:LYNES_BROWN_ADIPOCYTE_2NBDG_LOW
+  made_by: curator
+  experiment: screen
+  test_groups:
+  - selected
+  reference_groups:
+  - comparison
+  direction: NA
+  selection: 'Supplementary Table S1, Table1.grna_stats.csv, TvsB fields. Curator rule comparing top and bottom
+    5% uptake: require at least two distinct guides per gene with guide-level FDR < 0.05 and the same sign, with
+    zero significant opposite guides. This is a guide-level filter. The FDR applies to individual guides. No gene-level
+    error rate is assigned to this curated rule.'
+  assessments:
+  - item: selection_neutrality
+    finding: problem
+    effect: weakens
+    note: Uptake was tested in cells remaining after differentiation. Perturbations that impaired survival or
+      differentiation before sorting could be underrepresented in both tails. Figure 1C pathway analysis describes
+      this earlier selection.
