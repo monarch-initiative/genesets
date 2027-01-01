@@ -1,0 +1,111 @@
+gene_set_id: LIT:REPLOGLE_RPE1_CRISPRI_EIF3A_DN
+gene_set_name: REPLOGLE_RPE1_CRISPRI_EIF3A_DN
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 52
+description: 52 genes met the lower-expression cutoff in the Replogle et al. data after EIF3A CRISPRi in human
+  hTERT RPE1 retinal pigment epithelial cells, compared with non-targeting cells within each gem group. Day-7
+  RPE1 normalized pseudobulk file rpe1_normalized_bulk_01.h5ad, X row 2544_EIF3A_P1P2_ENSG00000107581 (62 filtered
+  cells). Map var/gene_id to unique approved protein-coding HGNC genes and average finite scores per symbol.
+  Of 8,518 scored genes, include mean control-normalized Z ≥ 1 (UP) or ≤ −1 (DN). Selection uses effect size
+  alone. HGNC snapshot 2026-12-26. Data file SHA-256 a3c5bfd0f15d63938bc80c9b8874b9cd761e3a23caf5ffe7966bae4e887ec89d.
+series: SERIES:REPLOGLE_RPE1_CRISPRI_EIF3A
+series_role: Lower RNA abundance after EIF3A CRISPRi
+contexts:
+- context_type: cell_type
+  term:
+    id: CL:0002586
+    label: retinal pigment epithelial cell
+  role_note: The authors profiled the human hTERT RPE1 retinal pigment epithelial cell line.
+- context_type: genetic_perturbation
+  term:
+    id: PR:Q14152
+    label: eukaryotic translation initiation factor 3 subunit A (human)
+  role_note: The targeted EIF3A transcript scored Z = -1.945. It is in the DN arm.
+associations:
+- term:
+    id: GO:0006119
+    label: oxidative phosphorylation
+  aspect: biological_process
+  category: supporting_process
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: All 8 of the 52 lower genes annotated to oxidative phosphorylation are mitochondrially encoded,
+    including MT-ND5, MT-CO2, MT-ATP6 and MT-CYB. A shared change in mitochondrial RNA abundance could account
+    for this pattern. Respiratory activity was outside the scope of the RNA assay.
+  evidence:
+  - reference: url:https://ndownloader.figshare.com/files/35775512
+    reference_title: Replogle et al., processed RPE1 normalized pseudobulk matrix, 2544_EIF3A_P1P2_ENSG00000107581
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: 'Control-normalized Z for all annotated members: MT-ATP6 -1.987, MT-CO3 -1.804, MT-CO2 -1.706,
+      MT-ND5 -1.600, MT-CO1 -1.535, MT-ND2 -1.508, MT-CYB -1.308, MT-ND4 -1.303.'
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human UniProt Gene Ontology annotations, August 2026
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: With is_a and part_of propagation, 8/52 DN genes and 1/138 UP genes have this annotation.
+      Denominators include all selected genes.
+  - reference: PMID:35688146
+    reference_title: Mapping information-rich genotype-phenotype landscapes with genome-scale Perturb-seq.
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    snippet: For the RPE1 day 7 essential-scale experiment, we targeted (i) 20Q1 Cancer Dependency Map common
+      essential genes
+    explanation: The paper identifies the screen or comparison. The deposited data and GAF supply the member
+      evidence.
+- term:
+    id: GO:0000226
+    label: microtubule cytoskeleton organization
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: 10 of 52 genes carry this annotation. TUBA1B, TUBB, TUBB4B and STMN1 contribute to a distinct
+    microtubule-related subset. The scores describe RNA abundance in the guide-bearing cells.
+  evidence:
+  - reference: url:https://ndownloader.figshare.com/files/35775512
+    reference_title: Replogle et al., processed RPE1 normalized pseudobulk matrix, 2544_EIF3A_P1P2_ENSG00000107581
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: 'Control-normalized Z for all annotated members: ACTB -1.883, TUBA1B -1.827, TUBB -1.424,
+      STMN1 -1.362, CFL1 -1.271, PCLAF -1.222, TUBB4B -1.215, RAN -1.188, TUBA1C -1.049, MAP1B -1.046.'
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human UniProt Gene Ontology annotations, August 2026
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: With is_a and part_of propagation, 10/52 DN genes and 1/138 UP genes have this annotation.
+      Denominators include all selected genes.
+- term:
+    id: GO:0006413
+    label: translational initiation
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: EIF3A itself is the sole annotated gene among the 52 lower transcripts. Its lower score confirms
+    repression of the perturbation target. The DN arm gives no independent transcript evidence for a broader
+    decrease in initiation.
+  evidence:
+  - reference: url:https://ndownloader.figshare.com/files/35775512
+    reference_title: Replogle et al., processed RPE1 normalized pseudobulk matrix, 2544_EIF3A_P1P2_ENSG00000107581
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: 'Control-normalized Z for annotated members: EIF3A -1.945.'
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human UniProt Gene Ontology annotations, August 2026
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: With is_a and part_of propagation, 1/52 DN genes and 6/138 UP genes have this annotation.
+      Denominators include all selected genes.

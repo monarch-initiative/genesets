@@ -1,0 +1,120 @@
+gene_set_id: LIT:ATLAS_454_HACAT_THYMIDINE_RELEASE_33H_DN
+gene_set_name: ATLAS_454_HACAT_THYMIDINE_RELEASE_33H_DN
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 11
+series: SERIES:ATLAS_454_HACAT_THYMIDINE_RELEASE_33H
+series_role: lower transcript abundance at 33 hours relative to release
+description: Peña-Diaz and colleagues synchronized human HaCaT keratinocytes by double thymidine block at the
+  G1/S boundary. Expression Atlas E-MTAB-454 contrast g17_g15 compares 33 hours after release (test g15) with
+  the time of release (reference g17). Each of three independent time courses contributed one HG-U133A array
+  at each time point. Both groups underwent the block. The contrast measures changes during progression after
+  release. This arm contains 11 genes with adjusted P < 0.05 and log2 fold change ≤ −1. Membership comes from
+  the released A-AFFY-33 probe table, using limma 3.28.21 and Benjamini-Hochberg adjustment. Cutoffs were applied
+  before collapsing probes. Ensembl IDs were mapped to unique approved HGNC symbols, with exact approved gene
+  names used for unmapped IDs. Ambiguous mappings and symbols passing in both directions were excluded. Data
+  from Peña-Diaz et al., distributed by EMBL-EBI Expression Atlas under CC BY 4.0. https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-454/E-MTAB-454_A-AFFY-33-analytics.tsv
+contexts:
+- term:
+    id: CL:0000312
+    label: keratinocyte
+  context_type: cell_type
+  role_note: HaCaT human keratinocyte line.
+- term:
+    id: CHEBI:17748
+    label: thymidine
+  context_type: chemical_perturbagen
+  role_note: Thymidine was used for synchronization in both groups. Medium replacement released the block.
+associations:
+- term:
+    id: GO:0000082
+    label: G1/S transition of mitotic cell cycle
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: 2 of the 11 genes carry this propagated GO annotation. The reference cells were sampled at
+    release from the block at the onset of DNA synthesis. CCNE1 and CCNE2, the two E-cyclin carriers, both
+    have lower RNA abundance at 33 hours. This narrow signal is consistent with the sampling design. It cannot
+    establish when individual cells entered S phase.
+  evidence:
+  - reference: PMID:23325852
+    reference_title: Transcription profiling during the cell cycle shows that a subset of Polycomb-targeted
+      genes is upregulated during DNA replication.
+    evidence_source: IN_VITRO
+    supports: SUPPORT
+    explanation: The authors document the sampling interval and duration of the synchronized time course.
+    snippet: cells were collected at 3-h intervals for up to 33 h, covering approximately two cell cycles.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-454/E-MTAB-454-configuration.xml
+    reference_title: E-MTAB-454 assay groups
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: The HG-U133A contrast uses g15 at 33 hours as test and g17 at release as reference.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-454/E-MTAB-454_A-AFFY-33-analytics.tsv
+    reference_title: E-MTAB-454 HG-U133A differential expression
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: Released rows include CCNE1 (probe 213523_at, log2 fold change -1, adjusted P 6.473e-05) and
+      CCNE2 (probe 205034_at, log2 fold change -1.2, adjusted P 0.001679).
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: Human GOA annotations propagated through the 2026-07-26 GO hierarchy connect CCNE1, CCNE2
+      to this term.
+- term:
+    id: GO:0008083
+    label: growth factor activity
+  aspect: molecular_function
+  category: marker_driven_plausible
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: 2 of the 11 genes carry this propagated GO annotation. AREG and INHBA encode extracellular
+    signaling factors and both transcripts declined. These two genes provide limited evidence for a change
+    in growth-factor expression. The experiment did not measure secretion or downstream signaling.
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-454/E-MTAB-454_A-AFFY-33-analytics.tsv
+    reference_title: E-MTAB-454 HG-U133A differential expression
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: Released rows include AREG (probe 205239_at, log2 fold change -1.2, adjusted P 0.00134) and
+      INHBA (probe 210511_s_at, log2 fold change -1.4, adjusted P 0.0005596).
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: Human GOA annotations propagated through the 2026-07-26 GO hierarchy connect AREG, INHBA to
+      this term.
+- term:
+    id: GO:0033993
+    label: response to lipid
+  aspect: biological_process
+  category: nonspecific
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: enrichment_recovered
+  recovery_status: annotation_supported
+  artifact_cause: overly_general_term
+  curator_note: 7 of the 11 genes carry this propagated GO annotation. AREG, FOSB and SERPINE1 are among the
+    lower transcripts with lipid-response annotations. This broad response groups genes that also act in other
+    contexts. The configured contrast varied time after thymidine release and included no lipid challenge.
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-454/E-MTAB-454_A-AFFY-33-analytics.tsv
+    reference_title: E-MTAB-454 HG-U133A differential expression
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: Released rows include AREG (probe 205239_at, log2 fold change -1.2, adjusted P 0.00134) and
+      FOSB (probe 202768_at, log2 fold change -1.1, adjusted P 4.088e-05).
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: Human GOA annotations propagated through the 2026-07-26 GO hierarchy connect AREG, FOSB, SERPINE1
+      to this term.

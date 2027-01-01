@@ -87,7 +87,8 @@ Also check:
     file's presence. Check that the cache files are for the cited papers, but do
     not read the cache diff line by line; it is fetched text, not curation.
 13. **Published analyses coded** (🟡). Each `published_analyses` entry the diff
-    adds has a `correction_status` and `flaws` (`type: none_identified` if
+    adds has a `correction_status` and `flaws`, unless a record in the set's
+    `study_records` assesses that run (`type: none_identified` if
     checked and clean), and each flaw's `note`, or the entry's `summary` or
     `method`, or the set's `description`, says what supports it. A blank
     `correction` is not evidence of `uncorrected`, and a missing correction
@@ -96,6 +97,14 @@ Also check:
     submission is unknown). `no_length_or_bias_correction` needs evidence of the
     bias; RNA-seq input alone is not enough. Do not ask for the fields on older
     entries the diff leaves alone.
+
+14. **Study flaws in the study record** (🟡). A problem with the paper or with how
+    the set was cut (one donor, raw p-values, pooled directions) belongs in
+    `curation/studies/`, linked by `study_records`. Flag a diff that writes the
+    same problem on two or more sets instead. In a record, check that each
+    `problem` rests on the paper or its tables, that the level is right (a list
+    MSigDB cut is not the authors' fault), and that a reporting gap is
+    `not_reported`, not a `problem`.
 
 ## Scope of the review
 

@@ -73,7 +73,7 @@ curate-validate-references-offline *files:
       exit 1
     fi
 
-# Offline gates (schema, species, MSigDB set id, membership, ranking, published analyses, noise labels, warnings) on the interpretation YAMLs changed since base; what CI runs.
+# Offline gates (schema, species, MSigDB set id, membership, ranking, published analyses, study records, noise labels, warnings) on the interpretation YAMLs changed since base; what CI runs.
 curate-validate-changed base="origin/main":
     #!/usr/bin/env bash
     set -euo pipefail
@@ -102,6 +102,10 @@ curate-validate-changed base="origin/main":
 # Validate the study records in curation/studies (draft). --offline skips snippets, citations, and term labels other than species.
 curate-validate-studies *args:
     {{gc}} validate-studies {{args}}
+
+# Papers whose coded flaws repeat across gene sets, and which have a study record. E.g. `just curate-study-flaws --min-sets 2`.
+curate-study-flaws *args:
+    @{{gc}} study-flaws {{args}}
 
 # Print the warn-only curation checks (enrichment-only seeds, lone series, note symbols) across the corpus.
 curate-warnings:

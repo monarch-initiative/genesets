@@ -110,13 +110,67 @@ def study_errors(study: dict, path: Path, known_sets: Collection[str]) -> list[s
     return errors
 
 
-def known_gene_sets(curation_dir: Path) -> set[str]:
+def curated_sets(curation_dir: Path) -> dict[str, Path]:
+    """The file of every gene set curated here, by gene set id."""
+    return {
+        gene_set: path
+        for path in sorted(Path(curation_dir).glob("**/genesets/*.yaml"))
+        for gene_set in SET_ID_LINE.findall(path.read_text())
+    }
+
+
+def known_gene_sets(curation_dir: Path, curated: Collection[str]) -> set[str]:
     """Ids a gene list may name: every indexed MSigDB set, and every set curated here."""
     index = msigdb_index.read_index(Path(curation_dir) / "conf" / "msigdb_set_names.tsv.gz")
-    known = {msigdb_index.PREFIX + name for name in index}
-    for path in Path(curation_dir).glob("**/genesets/*.yaml"):
-        known.update(SET_ID_LINE.findall(path.read_text()))
-    return known
+    return {msigdb_index.PREFIX + name for name in index} | set(curated)
+
+
+def listed_sets(study: dict) -> set[str]:
+    """Every gene set a record says was made from the paper."""
+    return {gene_set for part in study.get("gene_lists") or [] for gene_set in part.get("gene_sets") or []}
+
+
+def backlink_errors(study: dict, curated: dict[str, Path]) -> list[str]:
+    """Curated sets the record names that don't name it in their `study_records`."""
+    return [
+        f"{gene_set}: add {study['study_id']} to study_records in {curated[gene_set]}"
+        for gene_set in sorted(listed_sets(study) & curated.keys())
+        if study["study_id"] not in (yaml.safe_load(curated[gene_set].read_text()).get("study_records") or [])
+    ]
+
+
+def study_record_errors(gene_set_id: str, study_records: list[str], studies_dir: Path) -> list[str]:
+    """`study_records` entries of a gene set that have no record, or whose record doesn't name the set."""
+    errors = []
+    for study_id in study_records:
+        path = Path(studies_dir) / f"{file_stem(study_id)}.yaml"
+        if not path.exists():
+            errors.append(f"study_records: {study_id} has no record at {path}")
+        elif gene_set_id not in listed_sets(yaml.safe_load(path.read_text())):
+            errors.append(f"study_records: {path} does not list {gene_set_id} in gene_lists[].gene_sets")
+    return errors
+
+
+def coded_flaws(curation_dir: Path) -> dict[str, dict[str, set[str]]]:
+    """Flaws coded on the gene sets' own published analyses: paper -> gene set -> flaw types.
+
+    Only the paper's own runs count (`analysis_role: original`): a reanalysis
+    by others says nothing about the study. `uncorrected` stands for
+    `correction_status: uncorrected`.
+    """
+    papers: dict[str, dict[str, set[str]]] = {}
+    for path in sorted(Path(curation_dir).glob("**/genesets/*.yaml")):
+        text = path.read_text()
+        if "flaws:" not in text and "correction_status: uncorrected" not in text:
+            continue
+        gene_set = yaml.safe_load(text)
+        for analysis in gene_set.get("published_analyses") or []:
+            types = {flaw["type"] for flaw in analysis.get("flaws") or []} - {"none_identified"}
+            if analysis.get("correction_status") == "uncorrected":
+                types.add("uncorrected")
+            if types and analysis["analysis_role"] == "original":
+                papers.setdefault(analysis["reference"], {}).setdefault(gene_set["gene_set_id"], set()).update(types)
+    return papers
 
 
 def validate_studies(paths: list[Path], curation_dir: Path, *, offline: bool = False) -> int:
@@ -124,7 +178,8 @@ def validate_studies(paths: list[Path], curation_dir: Path, *, offline: bool = F
 
     ``offline`` skips reference snippets, citations, and every ontology term but the species.
     """
-    known = known_gene_sets(curation_dir)
+    curated = curated_sets(curation_dir)
+    known = known_gene_sets(curation_dir, curated)
     problems = validate.term_problems(paths, curation_dir / "conf" / "oak_config.yaml", offline=offline)
     citation_problems = {} if offline else citations.check_files(paths)
     failed = 0
@@ -146,7 +201,8 @@ def validate_studies(paths: list[Path], curation_dir: Path, *, offline: bool = F
         errors, warnings = (
             terms + cited for terms, cited in zip(problems[Path(path)], citation_problems.get(Path(path), ([], [])))
         )
-        errors += study_errors(yaml.safe_load(path.read_text()), path, known)
+        study = yaml.safe_load(path.read_text())
+        errors += study_errors(study, path, known) + backlink_errors(study, curated)
         for warning in warnings:
             print(f"  WARNING: {warning}")
         for error in errors:

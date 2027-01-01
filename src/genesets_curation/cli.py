@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections import Counter
 from pathlib import Path
 
 import typer
@@ -60,7 +61,7 @@ def validate(
     skip_references: bool = typer.Option(False, "--skip-references", help="Skip the snippet check. PMIDs and titles are still checked."),
     offline: bool = typer.Option(
         False, "--offline",
-        help="Only the gates that need no download: schema, species, MSigDB set id, membership, ranking, published analyses, noise labels, warnings.",
+        help="Only the gates that need no download: schema, species, MSigDB set id, membership, ranking, published analyses, study records, noise labels, warnings.",
     ),
     msigdb_index: Path = typer.Option(Path("curation/conf/msigdb_set_names.tsv.gz"), "--msigdb-index"),
 ) -> None:
@@ -91,6 +92,29 @@ def validate_studies_cmd(
     failed = studies.validate_studies(files, curation_dir, offline=offline)
     typer.echo(f"{len(files) - failed} of {len(files)} study record(s) valid")
     raise typer.Exit(1 if failed else 0)
+
+
+@app.command("study-flaws")
+def study_flaws_cmd(
+    papers: list[str] = typer.Argument(None, help="Only these papers, e.g. PMID:42149028 (default: all)."),
+    min_sets: int = typer.Option(1, "--min-sets", help="Only papers with flaws coded on at least this many sets. Ignored when papers are named."),
+    curation_dir: Path = typer.Option(Path("curation"), "--curation-dir"),
+) -> None:
+    """List the flaws coded on gene sets by the paper they come from, and its study record if it has one."""
+    from genesets_curation import studies
+
+    found = studies.coded_flaws(curation_dir)
+    # A paper asked for by name is always listed, so that empty output never hides its record.
+    for paper in papers or []:
+        found.setdefault(paper, {})
+    typer.echo("paper\tn_sets\tflaws\tstudy_record")
+    for paper, sets in sorted(found.items(), key=lambda item: (-len(item[1]), item[0])):
+        if paper not in papers if papers else len(sets) < min_sets:
+            continue
+        counts = Counter(flaw for flaws in sets.values() for flaw in flaws)
+        flaws = ", ".join(f"{flaw} ({n})" for flaw, n in sorted(counts.items(), key=lambda c: (-c[1], c[0])))
+        record = curation_dir / "studies" / f"{studies.file_stem(paper)}.yaml"
+        typer.echo(f"{paper}\t{len(sets)}\t{flaws or '-'}\t{record if record.exists() else '-'}")
 
 
 @app.command("msigdb-index")

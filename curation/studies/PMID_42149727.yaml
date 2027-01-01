@@ -1,0 +1,94 @@
+study_id: PMID:42149727
+title: Cas9(+) conditionally immortalized neutrophil progenitors as a tool for genome-wide CRISPR screening
+  for neutrophil differentiation and function.
+year: 2026
+publication_status:
+  status: current
+  checked_on: '2027-01-01'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2027-01-01'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: A pooled mouse knockout screen measured guide representation after four days of neutrophil differentiation
+  under estrogen withdrawal with G-CSF.
+experiments:
+- id: screen
+  description: A pooled mouse knockout screen measured guide representation after four days of neutrophil differentiation
+    under estrogen withdrawal with G-CSF.
+  taxon:
+    id: NCBITaxon:10090
+    label: Mus musculus
+  assay: crispr_or_rnai_screen
+  replicate_unit: pooled cell culture
+  groups:
+  - id: selected
+    label: differentiating cells after estrogen withdrawal
+  - id: baseline
+    label: undifferentiated progenitors maintained with estrogen for four days
+  cell_lines:
+  - name: Cas9-positive ER-Hoxb8 neutrophil progenitors
+gene_lists:
+- id: depleted
+  gene_sets:
+  - LIT:JONG_ERHOXB8_NEUTROPHIL_DIFFERENTIATION_DEPLETED
+  made_by: curator
+  experiment: screen
+  test_groups:
+  - selected
+  reference_groups:
+  - baseline
+  direction: NA
+  selection: Figure 4 and Supplementary file 2, neg selected gene_summary. Members have directional MAGeCK
+    FDR < 0.05 and a log fold change of the corresponding sign. These curator thresholds identify relative
+    representation during differentiation, an endpoint also influenced by survival. This arm contains targets
+    with guides depleted in the selected population.
+- id: enriched
+  gene_sets:
+  - LIT:JONG_ERHOXB8_NEUTROPHIL_DIFFERENTIATION_ENRICHED
+  made_by: curator
+  experiment: screen
+  test_groups:
+  - selected
+  reference_groups:
+  - baseline
+  direction: NA
+  selection: Figure 4 and Supplementary file 2, neg selected gene_summary. Members have directional MAGeCK
+    FDR < 0.05 and a log fold change of the corresponding sign. These curator thresholds identify relative
+    representation during differentiation, an endpoint also influenced by survival. This arm contains targets
+    with guides enriched in the selected population.
+- id: author_top200_depleted
+  made_by: authors
+  experiment: screen
+  selection: The 200 most depleted genes by the authors’ MAGeCK ranking.
+- id: author_top200_enriched
+  made_by: authors
+  experiment: screen
+  selection: The 200 most enriched genes by the authors’ MAGeCK ranking.
+enrichment_analyses:
+- id: go_cc
+  gene_lists:
+  - author_top200_depleted
+  - author_top200_enriched
+  tool: MAGeCKFlute 1.12.0
+  method: hypergeometric over-representation
+  annotation_source: MSigDB C5_CC
+  assessments:
+  - item: direction_separated
+    finding: ok
+    note: The Methods define top-200 lists at each end of the ranking. Figure 4C reports components for the
+      negatively selected genes.
+  - item: settings_reported
+    finding: ok
+    note: The Methods identify the software version, top-200 cutoff, hypergeometric test and C5_CC collection.
+  - item: background
+    finding: not_reported
+    note: The Methods name Brie nontargeting controls for MAGeCK screen scoring, but do not identify a reference
+      gene universe for the subsequent hypergeometric test.
+  - item: multiple_testing
+    finding: not_reported
+    note: The MAGeCKFlute Methods describe the hypergeometric test without a multiple-testing procedure for
+      the component analysis. Gene-level selection FDR is separate.

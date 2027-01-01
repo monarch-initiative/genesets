@@ -4,9 +4,37 @@ One file per paper: the experiment, how each gene list was cut from it, the
 enrichment analyses run on the lists, and what the authors concluded, with an
 assessment of rigor at each level. The schema is `../schema/study.yaml`.
 
-**Status: draft.** The schema has been tried on three papers, and nothing reads
-these files yet. The records are not scored, and they never set `category`,
+**Status: draft.** The records are not scored, and they never set `category`,
 `recovery_status` or `insight` in a gene set.
+
+## When to write one
+
+Write or update the record when you find a `problem` with a set's paper, or with
+how the set was cut from the paper's data. Don't restate the problem on each set.
+
+| The problem | Goes in |
+|---|---|
+| The experiment: replicates, donors, controls, cell line, handling | the record, `experiments` |
+| How a list was cut, by the authors, MSigDB, Expression Atlas or us | the record, `gene_lists` (`made_by` says who) |
+| A whole enrichment run: background, correction, pooled directions | the record, `enrichment_analyses` |
+| What the authors conclude | the record, `claims` |
+| One set's terms only, e.g. they rest on one gene cluster | the set, `published_analyses[].flaws` |
+| Why one enriched term is noise | the set, `artifact_cause` |
+
+A gap in reporting alone (background or settings not stated) doesn't need a
+record. Code it on the set, unless the paper has a record already.
+
+**Steps**
+
+1. `just curate-study-flaws PMID:<id>` shows what is already coded on the paper's sets, and
+   the record if there is one.
+2. Copy the closest record below. Read the full text and the deposited tables, and
+   answer only the items you checked.
+3. List every curated set made from the paper in `gene_lists[].gene_sets`, and add
+   `study_records: [PMID:<id>]` to each of those sets. Validation checks both directions.
+4. In a set's `description`, keep at most one sentence on what the problem means for
+   reading that set. The details stay in the record.
+5. `just curate-validate-studies curation/studies/PMID_<id>.yaml`, and commit the reference cache file.
 
 ## Why a record per paper
 
@@ -18,9 +46,8 @@ these files yet. The records are not scored, and they never set `category`,
   what a random sample of the literature needs, and only a random sample can
   say how common a problem is. The gene sets here were chosen, not sampled.
 
-A record names the gene sets made from the paper (`gene_lists[].gene_sets`). The
-gene set files don't point back, so their schema, and the copy of it in
-genesets-rs, are unchanged.
+A record names the gene sets made from the paper (`gene_lists[].gene_sets`), and
+each of those curated here names the record (`study_records`).
 
 ## Four levels
 
@@ -55,13 +82,18 @@ come from a computation, `script` names the code that prints them.
 version of the checklist. A `draft` record has not been reviewed: don't count it
 or cite it.
 
-## The three examples
+## Examples
 
 | Record | Shows |
 |---|---|
 | `PMID_15516835` | A sound paired design. The fault is in the lists MSigDB derived from it, which mostly capture differences between donors, including sex. |
 | `PMID_30348074` | Uncorrected p-values, with full tables deposited. The headline survives correction and other claims don't. |
 | `PMID_42192833` | A filter that selects common variants, so the enriched terms aren't about the disease. The authors state the main limitation. |
+| `PMID_31249312` | A cell atlas. One person supplies most nuclei in eight clusters, which the supplement shows and the marker tests ignore. |
+| `PMID_31292543` | Markers listed at raw p-values. Harmless for large clusters, not for small ones. |
+| `PMID_42865039` | Gene lists with almost nothing past correction. The authors say so. |
+| `PMID_42420667` | The authors' own second analysis removes the enrichment that the abstract reports. |
+| `PMID_24143183` | Three replicate arrays of a single clone, and pathway p-values that hold up when corrected. |
 
 ```bash
 just curate-validate-studies              # schema, cross-references, term labels, PMID and title, quotes
@@ -72,13 +104,16 @@ uv run python scripts/recheck_studies.py  # reprint every figure the rechecks qu
 CI runs the offline checks on every record, the term labels and PMIDs on changed
 records, and the quotes against the committed reference cache.
 
-## Relation to `published_analyses` and PR #1769
+## Relation to `published_analyses`
 
 `published_analyses` stays in the gene set files: it holds what a run returned
-for that set, term by term. What is true of the whole run belongs here.
+for that set, term by term. What is true of the whole run belongs here, so leave
+`correction_status` and `flaws` out of the set's entry when the record assesses
+the run. When the sets already carry them, move both fields into the new record,
+after checking each against the paper. A flaw that shows only in one set's terms
+stays on that set.
 
-PR #1769 adds `correction_status` and a list of `flaws` to each published
-analysis. Every flaw `type` has an item here, which also records that an item was
+Every flaw `type` has an item here, which also records that an item was
 checked and found sound:
 
 | Value there | Item | Finding |

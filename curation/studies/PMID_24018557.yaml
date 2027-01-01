@@ -1,0 +1,109 @@
+study_id: PMID:24018557
+title: FGF18 as a prognostic and therapeutic biomarker in ovarian cancer.
+year: 2013
+publication_status:
+  status: current
+  checked_on: "2026-12-31"
+provenance:
+  assessor: ai_agent
+  assessed_on: "2026-12-31"
+  checklist_version: "0.1"
+  sources_read: [full_text]
+  review_status: draft
+summary: >-
+  FGF18 as a marker and driver in ovarian cancer. The arrays compare cells made to express FGF18 with cells expressing
+  a fluorescent protein, in three pairs. By the notes on the two sets, the paper gives two different cutoffs for these
+  genes, one in the results and one in the supplement, so it is unclear what went into the pathway analysis. No statistic
+  is given for the pathways. The main claim, activation of NF-kB, is tested directly.
+experiments:
+  - id: fgf18_expression
+    description: A224 ovarian cancer cells expressing FGF18 or red fluorescent protein.
+    taxon:
+      id: NCBITaxon:9606
+      label: Homo sapiens
+    contexts:
+      - term:
+          id: MONDO:0005140
+          label: ovarian carcinoma
+        context_type: disease
+    assay: expression_microarray
+    data_accessions: ['GEO:GSE48567']
+    replicate_unit: culture pair
+    design: Three pairs.
+    groups:
+      - id: fgf18
+        label: FGF18
+        n_samples: 3
+        n_replicates: 3
+      - id: rfp
+        label: Red fluorescent protein
+        n_samples: 3
+        n_replicates: 3
+    assessments:
+      - item: comparison_group
+        finding: ok
+      - item: independent_replication
+        finding: ok
+gene_lists:
+  - id: authors_genes
+    made_by: authors
+    experiment: fgf18_expression
+    test_groups: [fgf18]
+    reference_groups: [rfp]
+    selection: >-
+      Paired test on filtered probes. p < 0.001 in the results, p < 0.0001 with a twofold change in the supplement.
+    assessments:
+      - item: error_rate_control
+        finding: not_reported
+        note: Two cutoffs are given for one list, as the set records note.
+  - id: atlas_up
+    gene_sets:
+      - "LIT:ATLAS_48567_A224_FGF18_OVEREXPRESSION_UP"
+    made_by: curator
+    experiment: fgf18_expression
+    test_groups: [fgf18]
+    reference_groups: [rfp]
+    direction: UP
+    selection: >-
+      Expression Atlas limma analysis, adjusted p < 0.05 and an absolute log2 fold change of at least 1.
+    n_genes: 107
+    assessments:
+      - item: error_rate_control
+        finding: ok
+  - id: atlas_dn
+    gene_sets:
+      - "LIT:ATLAS_48567_A224_FGF18_OVEREXPRESSION_DN"
+    made_by: curator
+    experiment: fgf18_expression
+    test_groups: [fgf18]
+    reference_groups: [rfp]
+    direction: DN
+    selection: As for atlas_up.
+    n_genes: 124
+    assessments:
+      - item: error_rate_control
+        finding: ok
+enrichment_analyses:
+  - id: pathway_studio
+    gene_lists: [authors_genes]
+    tool: PathwayStudio 6.0
+    method: Comparison with pathway networks
+    assessments:
+      - item: input_list
+        finding: not_reported
+        note: It is unclear which cutoff made the input.
+      - item: multiple_testing
+        finding: not_reported
+      - item: settings_reported
+        finding: not_reported
+        note: No test statistic and no cutoff for pathways.
+claims:
+  - id: nfkb
+    statement: FGF18 drives migration and invasion through NF-kB.
+    quote:
+      reference: PMID:24018557
+      snippet: >-
+        FGF18 controlled migration, invasion, and tumorigenicity of ovarian cancer cells through NF-κB activation
+    rests_on: [fgf18_expression, pathway_studio]
+    strength: causal
+    other_support: independent_assay

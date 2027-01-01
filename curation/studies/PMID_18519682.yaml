@@ -1,0 +1,78 @@
+study_id: PMID:18519682
+title: Long-term in vitro expansion alters the biology of adult mesenchymal stem cells.
+year: 2008
+publication_status:
+  status: current
+  checked_on: "2026-12-31"
+provenance:
+  assessor: ai_agent
+  assessed_on: "2026-12-31"
+  checklist_version: "0.1"
+  sources_read: [full_text]
+  review_status: draft
+summary: >-
+  How long culture changes stromal stem cells of humans and rhesus macaques. The two sets compare macaque cells from
+  fat and from marrow. RNA was taken at passages 20 and 30. By then, the paper itself shows, the macaque cells had
+  abnormal chromosome numbers. The lists describe long-cultured, abnormal cells more than the two tissues. Genes were
+  called at an uncorrected p < 0.05 with a fold change, on human arrays.
+experiments:
+  - id: stromal_cells
+    description: >-
+      Stromal stem cells from fat and marrow of humans and rhesus macaques, grown to passage 30.
+    taxon:
+      id: NCBITaxon:9544
+      label: Macaca mulatta
+    contexts:
+      - term:
+          id: CL:0000134
+          label: mesenchymal stem cell
+        context_type: cell_type
+    assay: expression_microarray
+    platform: Affymetrix human U133 arrays
+    replicate_unit: not stated
+    groups:
+      - id: macaque_fat
+        label: Macaque, from fat
+      - id: macaque_marrow
+        label: Macaque, from marrow
+    assessments:
+      - item: group_balance
+        finding: ok
+        note: Both tissues were sampled at the same passages.
+        quotes:
+          - reference: PMID:18519682
+            snippet: RNA was isolated from the four cell types at passage 20 and 30
+      - item: independent_replication
+        finding: not_reported
+        note: The methods give no number of donors or arrays.
+      - item: sample_handling
+        finding: problem
+        effect: unknown
+        acknowledged_by_authors: true
+        note: >-
+          The macaque cells were polyploid by passage 20 and aneuploid by passage 30, so chromosome gains and losses
+          can drive the differences.
+        quotes:
+          - reference: PMID:18519682
+            snippet: >-
+              developed a distinct polyploid population of cells at P20, which progressed to aneuploidy by P30
+gene_lists:
+  - id: fat_against_marrow
+    gene_sets:
+      - "MSIGDB:IZADPANAH_STEM_CELL_ADIPOSE_VS_BONE_DN"
+      - "MSIGDB:IZADPANAH_STEM_CELL_ADIPOSE_VS_BONE_UP"
+    made_by: authors
+    experiment: stromal_cells
+    test_groups: [macaque_fat]
+    reference_groups: [macaque_marrow]
+    selection: >-
+      t-test at p < 0.05 and a fold change above 2.3 (1.2 on the log2 scale), macaque fat against macaque marrow.
+    note: Human probes were used on macaque RNA, so genes whose probes match poorly are missed.
+    assessments:
+      - item: error_rate_control
+        finding: problem
+        effect: unknown
+        note: No correction over the thousands of genes tested.
+        quotes:
+          - reference: PMID:18519682
+            snippet: to identify genes expressed in a statistically significant manner (P < 0.05)

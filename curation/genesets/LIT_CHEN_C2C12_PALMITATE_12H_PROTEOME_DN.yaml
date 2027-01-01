@@ -1,0 +1,80 @@
+gene_set_id: LIT:CHEN_C2C12_PALMITATE_12H_PROTEOME_DN
+gene_set_name: CHEN_C2C12_PALMITATE_12H_PROTEOME_DN
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:10090
+  label: Mus musculus
+direction: DN
+n_genes: 16
+description: 'Mouse C2C12 myoblasts. Palmitate for 12 h versus ethanol vehicle. Supplementary Table S1, Sheet1
+  supplies the proteins with lower whole-cell SILAC protein abundance in the test group. The whole-cell SILAC
+  ratios were measured in at least two of the three labeling experiments. Mean(PA/ctrl) above 2 defined the higher
+  arm and below 0.5 defined the lower arm. Each retained protein group mapped to one mouse gene. 22 qualifying
+  entries yielded 16 distinct mapped genes. Source: https://pmc-oa-opendata.s3.amazonaws.com/PMC4761885.1/srep21454-s2.xls'
+series: SERIES:CHEN_C2C12_PALMITATE_12H_PROTEOME
+series_role: Lower abundance after palmitate, including cell-cycle proteins.
+contexts:
+- context_type: cell_type
+  term:
+    id: CL:0000515
+    label: skeletal muscle myoblast
+associations:
+- term:
+    id: GO:0007049
+    label: cell cycle
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: 3 of 16 members carry mouse GO annotations to this term or its descendants, including Ccnd1, Spc25
+    and Tk1. The cyclin encoded by Ccnd1, a kinetochore component and a thymidine salvage enzyme were lower in
+    the palmitate-treated myoblasts. Their abundance alone cannot establish cell-cycle arrest.
+  insight: confirmatory
+  evidence:
+  - reference: PMID:26899878
+    reference_title: Comparative Proteomic Study of Fatty Acid-treated Myoblasts Reveals Role of Cox-2 in Palmitate-induced
+      Insulin Resistance.
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    explanation: The palmitate/control ratios in Table S1 place Ccnd1, Spc25 and Tk1 in this arm. The study did
+      not measure cell-cycle progression in this contrast.
+- term:
+    id: GO:0006629
+    label: lipid metabolic process
+  aspect: biological_process
+  category: supporting_process
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: Two of 16 lower proteins have mouse mutant-phenotype (IMP) annotations relevant to this term.
+    Cnpy4 is annotated directly to lipid metabolic process and Rnf213 to lipid ubiquitination. Their lower abundances
+    support a limited lipid-related component.
+  insight: confirmatory
+  evidence:
+  - reference: PMID:26899878
+    reference_title: Comparative Proteomic Study of Fatty Acid-treated Myoblasts Reveals Role of Cox-2 in Palmitate-induced
+      Insulin Resistance.
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    explanation: Table 1 puts both mouse lipid-associated proteins in the palmitate-lower group and gives a palmitate/control
+      ratio of 0.32 for Rnf213. The lipid-process assignment comes from MGI.
+    snippet: Ring finger protein 213 | Rnf213 | 0.32 ± 0.07
+published_analyses:
+- reference: PMID:26899878
+  reference_title: Comparative Proteomic Study of Fatty Acid-treated Myoblasts Reveals Role of Cox-2 in Palmitate-induced
+    Insulin Resistance.
+  analysis_role: original
+  tool: STRING
+  method: Protein interaction network of differentially abundant proteins in Figure 1D.
+  annotation_source: STRING
+  correction_status: not_stated
+  membership_note: The network combines proteins changing with palmitate alone or with palmitate plus oleate.
+    Table S1 supplies the palmitate-only comparison used here.
+  summary: The reported groups include ER protein handling and fatty acid metabolism.
+  flaws:
+  - type: none_identified
+    note: Figure 1D groups altered proteins by reported physical and functional interactions in STRING. The paper
+      did not report a term-level significance test for that network.

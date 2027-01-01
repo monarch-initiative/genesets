@@ -1,0 +1,87 @@
+study_id: PMID:39713930
+title: Impairment of lipid homeostasis causes lysosomal accumulation of endogenous protein aggregates through ESCRT
+  disruption.
+year: 2024
+publication_status:
+  status: current
+  checked_on: '2026-12-31'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2026-12-31'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: The two curated arms use the same K562 ProteoStat sort. The published hit totals differ from those obtainable
+  from the deposited gene-level data.
+experiments:
+- id: proteostat_sort
+  description: Pooled CRISPR interference against expressed and unexpressed target genes in K562 cells under basal
+    conditions.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  cell_lines:
+  - name: K562
+  assay: crispr_or_rnai_screen
+  replicate_unit: independent pooled screen
+  design: Top and bottom quartiles of ProteoStat signal gated with adjustment for cell size in each of two screens.
+  groups:
+  - id: high
+    label: High ProteoStat quartile
+    n_replicates: 2
+  - id: low
+    label: Low ProteoStat quartile
+    n_replicates: 2
+gene_lists:
+- id: signed_hits
+  gene_sets:
+  - LIT:YONG_K562_CRISPRI_PROTEOSTAT_HIGH
+  - LIT:YONG_K562_CRISPRI_PROTEOSTAT_LOW
+  made_by: curator
+  experiment: proteostat_sort
+  test_groups:
+  - high
+  reference_groups:
+  - low
+  direction: NA
+  selection: Figure 1 source data 1, fdr < 0.05, split by positive or negative lfc and map to approved HGNC symbols.
+  n_universe: 19684
+  universe: Distinct id rows in the combined gene-level results file.
+  recheck:
+    outcome: weakened
+    method: Count signed and zero-lfc rows in Figure 1 source data 1 at the stated fdr cutoff, before symbol normalization.
+    result: The text gives 239 increased and 607 decreased. Of 19,684 deposited rows, 777 meet fdr < 0.05. There are
+      236 positive, 539 negative and two with zero lfc. One positive identifier (SPHAR) lacks an approved HGNC mapping.
+      The reason for the difference from the published totals is undetermined. The direction of named hits and the
+      deposited measurements remain usable.
+    checked_on: '2026-12-31'
+- id: screen_ranking
+  made_by: authors
+  experiment: proteostat_sort
+  test_groups:
+  - high
+  reference_groups:
+  - low
+  direction: NA
+  selection: Rank the screen-wide results by the signed sum of standardized absolute log fold change and negative
+    log FDR. Preserve both tails of the screen.
+  universe: Gene-level results of the pooled K562 ProteoStat screen.
+enrichment_analyses:
+- id: figure_1c
+  gene_lists:
+  - screen_ranking
+  tool: GSEAPY
+  method: Preranked GSEA. The sign of the normalized enrichment score identifies the end of the screen ranking associated
+    with a term.
+  annotation_source: Gene Ontology biological process and cellular component
+  assessments:
+  - item: input_list
+    finding: ok
+    note: The methods describe the full signed MAGeCK ranking as input. Figure 1C displays a subset of terms from
+      that run.
+  - item: multiple_testing
+    finding: ok
+    note: Figure 1C encodes log10(1/FDR) by point color for each displayed GO term. The methods do not specify a term
+      inclusion cutoff. Figure 1D shows the separate gene-level results.

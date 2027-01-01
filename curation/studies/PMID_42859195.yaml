@@ -1,0 +1,82 @@
+study_id: PMID:42859195
+title: Priming of human iPSCs with doxorubicin causes genome-wide transcriptional reprogramming and functional
+  impairments in iPSC-derived cardiomyocytes.
+year: 2026
+publication_status:
+  status: current
+  checked_on: '2027-01-01'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2027-01-01'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+experiments:
+- id: late_dox
+  description: Human iPSC-derived cardiomyocytes. 144 nM doxorubicin for two hours on differentiation
+    day 7 versus mock treatment on day 7. Both groups received mock treatment as iPSCs. RNA was assessed
+    after 48 hours of recovery at the cardiomyocyte stage.
+  assay: bulk_rna_seq
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  replicate_unit: Differentiated iPS (IMR90)-4 culture
+  groups:
+  - id: treated
+    label: 144 nM doxorubicin for two hours on differentiation day 7
+  - id: reference
+    label: mock treatment on day 7
+gene_lists:
+- id: late_dox_up
+  experiment: late_dox
+  made_by: authors
+  test_groups:
+  - treated
+  reference_groups:
+  - reference
+  selection: Supplementary Data, worksheet “iCM_Mt_Dox vs iCM_Mt_Mt”. Use signed limma logFC and BH-adjusted
+    P < 0.05. The previously curated iPSC-stage pulse uses a separate worksheet. This record describes
+    the higher rows.
+  gene_sets:
+  - LIT:WESTERHOFF_ICM_LATE_DOXORUBICIN_PULSE_UP
+- id: late_dox_dn
+  experiment: late_dox
+  made_by: authors
+  test_groups:
+  - treated
+  reference_groups:
+  - reference
+  selection: Supplementary Data, worksheet “iCM_Mt_Dox vs iCM_Mt_Mt”. Use signed limma logFC and BH-adjusted
+    P < 0.05. The previously curated iPSC-stage pulse uses a separate worksheet. This record describes
+    the lower rows.
+  gene_sets:
+  - LIT:WESTERHOFF_ICM_LATE_DOXORUBICIN_PULSE_DN
+enrichment_analyses:
+- id: late_dox_go_up
+  gene_lists:
+  - late_dox_up
+  method: GO biological process analysis in Figure 7C and Supplementary Figure 9C. Authors describe the
+    higher genes following late doxorubicin exposure.
+  assessments:
+  - item: direction_separated
+    finding: ok
+    note: The cited panel reports this direction separately.
+  - item: multiple_testing
+    finding: not_reported
+    note: The methods give BH correction for DEGs and identify the GO software. They do not specify the
+      correction used for the GO calls.
+- id: late_dox_go_dn
+  gene_lists:
+  - late_dox_dn
+  method: GO biological process analysis in Figure 7D and Supplementary Figure 9C. Authors describe the
+    lower genes following late doxorubicin exposure.
+  assessments:
+  - item: direction_separated
+    finding: ok
+    note: The cited panel reports this direction separately.
+  - item: multiple_testing
+    finding: not_reported
+    note: The methods give BH correction for DEGs and identify the GO software. They do not specify the
+      correction used for the GO calls.

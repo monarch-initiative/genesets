@@ -1,0 +1,166 @@
+study_id: PMID:42420667
+title: >-
+  Transcriptional perturbation of LINE-1 elements reveals their cis-regulatory potential.
+year: 2026
+publication_status:
+  status: current
+  checked_on: "2026-12-31"
+provenance:
+  assessor: ai_agent
+  assessed_on: "2026-12-31"
+  checklist_version: "0.1"
+  sources_read: [full_text, supplement]
+  review_status: double_assessed
+summary: >-
+  Activation of young LINE-1 elements in mouse embryonic stem cells, and the genes that change with it. The abstract reports
+  that the higher genes are enriched for neuronal terms. The authors' own length-corrected analysis removes that
+  enrichment, which the results section says and the abstract does not. The authors argue that the correction penalizes long
+  neuronal genes too heavily. The effect of the elements on nearby genes doesn't depend on the enrichment.
+experiments:
+  - id: line1_activation
+    description: >-
+      Embryonic stem cell clones with doxycycline-inducible dCas9-VPR aimed at L1MdTf elements, sequenced with and without
+      doxycycline.
+    taxon:
+      id: NCBITaxon:10090
+      label: Mus musculus
+    contexts:
+      - term:
+          id: CL:0002322
+          label: embryonic stem cell
+        context_type: cell_type
+    assay: bulk_rna_seq
+    platform: Illumina NovaSeq 6000, stranded total RNA, paired-end 100 bp
+    data_accessions: [GEO:GSE212329]
+    replicate_unit: replicate culture of a clone
+    design: >-
+      Each clone with doxycycline against the same clone without it, in two activator clones and control clone VPR-B7.
+    groups:
+      - id: activated
+        label: Activator clones VPR-B4 and VPR-D4 with doxycycline
+        n_samples: 4
+        n_replicates: 4
+        note: Two replicates of each of two clones.
+      - id: uninduced
+        label: The same clones without doxycycline
+        n_samples: 4
+        n_replicates: 4
+    assessments:
+      - item: comparison_group
+        finding: ok
+        note: Genes that responded to doxycycline in the control clone were removed.
+      - item: independent_replication
+        finding: ok
+        note: Two replicates per clone is few, but a gene had to change in both clones.
+        quotes:
+          - reference: PMID:42420667
+            snippet: For all cell lines, two biological replicates were sequenced, before and after DOX induction
+gene_lists:
+  - id: activation_up
+    gene_sets: ["LIT:PEREZRICO_2026_L1MDTF_ACTIVATION_MESC_UP"]
+    made_by: authors
+    experiment: line1_activation
+    test_groups: [activated]
+    reference_groups: [uninduced]
+    direction: UP
+    selection: >-
+      DESeq2 Wald statistics recalibrated with fdrtool, Benjamini-Hochberg adjusted p < 0.01
+      in both activator clones. Genes called differential in VPR-B7 were excluded.
+    n_genes: 923
+    note: >-
+      The paper reports 923. The linked set reconstructs the increase from Dataset EV6d,
+      requiring a positive change in both clones and excluding repeat families. Its 922 rows
+      yield 921 distinct symbols.
+    assessments:
+      - item: error_rate_control
+        finding: ok
+  - id: activation_dn
+    gene_sets: ["LIT:PEREZRICO_2026_L1MDTF_ACTIVATION_MESC_DN"]
+    made_by: authors
+    experiment: line1_activation
+    test_groups: [activated]
+    reference_groups: [uninduced]
+    direction: DN
+    selection: As for activation_up.
+    n_genes: 101
+    assessments:
+      - item: error_rate_control
+        finding: ok
+enrichment_analyses:
+  - id: david
+    gene_lists: [activation_up, activation_dn]
+    tool: DAVID 6.8
+    method: Modified Fisher's exact test on GO biological process, KEGG and UniProt tissue terms
+    annotation_source: DAVID 6.8, GOTERM_BP_DIRECT
+    background: Whole mouse genome
+    n_background: 18082
+    assessments:
+      - item: direction_separated
+        finding: ok
+      - item: background
+        finding: problem
+        effect: unknown
+        note: The test should use genes measurable in these cells.
+        quotes:
+          - reference: PMID:42420667
+            snippet: using the whole mouse genome as background
+      - item: multiple_testing
+        finding: ok
+        note: Dataset EV8 gives Benjamini-adjusted p-values.
+      - item: gene_level_bias
+        finding: problem
+        effect: overturns
+        acknowledged_by_authors: true
+        note: >-
+          Long genes are likelier to hold a LINE-1 element, and this test ignores length. See the claim
+          neuronal_networks.
+        quotes:
+          - reference: PMID:42420667
+            snippet: length-adjusted GO analyses eliminated the initially observed GO enrichments
+      - item: annotation_currency
+        finding: problem
+        effect: unknown
+        note: DAVID 6.8 dates from 2016 and was replaced in the December 2021 update, more than four years before publication.
+      - item: annotation_propagation
+        finding: problem
+        effect: unknown
+        note: Dataset EV8 uses GOTERM_BP_DIRECT, which leaves out annotations to more specific terms.
+  - id: length_corrected
+    gene_lists: [activation_up]
+    tool: GOseq and GOglm
+    method: GO over-representation that allows for gene length, default settings
+    assessments:
+      - item: gene_level_bias
+        finding: ok
+        quotes:
+          - reference: PMID:42420667
+            snippet: To correct for gene length bias in GO enrichment analysis
+      - item: background
+        finding: not_reported
+      - item: multiple_testing
+        finding: not_reported
+claims:
+  - id: neuronal_networks
+    statement: >-
+      Genes raised by LINE-1 activation are enriched for neuronal functions, so LINE-1 elements may control neuronal
+      gene networks.
+    quote:
+      reference: PMID:42420667
+      snippet: >-
+        upregulated genes are enriched for neuronal function-related terms, suggesting that some L1 elements may have evolved to
+        control neuronal gene networks
+    rests_on: [david, length_corrected]
+    strength: hypothesis
+    other_support: same_data
+    recheck:
+      outcome: weakened
+      method: The authors' own length-corrected analyses, as reported in the results.
+      result: >-
+        No enriched term is left after correction for gene length. The authors reply that neuronal genes carry more full-length
+        elements than genes of other terms, which supports a link to the elements but not a neuronal program.
+      checked_on: "2026-12-31"
+    assessments:
+      - item: term_selection
+        finding: problem
+        effect: weakens
+        note: The abstract gives the uncorrected enrichment without saying that the corrected one is empty.
