@@ -1,0 +1,59 @@
+study_id: PMID:42645159
+title: Proteomic Dynamics Reveal Cell-Cycle and Rho GTPase Remodeling Associated with Transient Senescence Traits
+  in Human Chondrocytes During Sustained IL-1β Signaling.
+year: 2026
+publication_status:
+  status: current
+  checked_on: '2027-01-01'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2027-01-01'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: The 96 h comparison measures how sustained IL-1β exposure changes the whole-cell proteome of primary
+  human articular chondrocytes.
+experiments:
+- id: chondrocytes_96h
+  description: Passage-3 chondrocytes from two non-diseased donors, harvested at the same time after 96 h in culture.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  contexts:
+  - context_type: cell_type
+    term:
+      id: CL:0000138
+      label: chondrocyte
+  assay: proteomics
+  replicate_unit: Donor
+  design: The same donors contributed cells to both groups. Three cultures per donor were established, treated
+    and harvested independently in each group. The limma model included donor as a blocking factor.
+  groups:
+  - id: treated
+    label: 10 ng/mL IL-1β for 96 h
+    n_samples: 6
+    n_replicates: 2
+  - id: untreated
+    label: Untreated contact-inhibited control at 96 h
+    n_samples: 6
+    n_replicates: 2
+  assessments:
+  - item: independent_replication
+    finding: ok
+    note: Two donors contributed to the proteomics comparison, which limits generalization across individuals.
+      Complementary assays used cells from one of those donors.
+gene_lists:
+- id: differential_proteins
+  made_by: authors
+  experiment: chondrocytes_96h
+  gene_sets:
+  - LIT:VALERIO_ARTICULAR_CHONDROCYTE_IL1B_96H_PROTEOME_UP
+  - LIT:VALERIO_ARTICULAR_CHONDROCYTE_IL1B_96H_PROTEOME_DN
+  test_groups:
+  - treated
+  reference_groups:
+  - untreated
+  selection: Supplementary Spreadsheet S1, limma output, T96h. BH-adjusted P < 0.05 and absolute log2 fold change
+    > 0.5. Positive logFC_T96h defines UP and negative logFC_T96h defines DN.
