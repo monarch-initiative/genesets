@@ -13,7 +13,8 @@ description: 20 genes met the lower-expression cutoff in the Xu et al. data afte
   with at least 50 cells. Map approved HGNC symbols and unambiguous historical names, then collapse duplicates
   per arm. HGNC snapshot 2026-12-26. Data file SHA-256 23a0a3f50cec9f37046626d974d090ce0efcf74f58354adf13ae4731de04a9bc.
 series: SERIES:XU_HEK293_CRISPRI_CYC1
-series_role: Lower RNA abundance after CYC1 CRISPRi
+series_role: Lower RNA abundance after CYC1 CRISPRi, including the targeted transcript and a vesicle-transport
+  subset
 contexts:
 - context_type: cell_line
   term:
@@ -35,9 +36,9 @@ associations:
   specificity: broadly_expressed
   seed_source: curator_added
   recovery_status: annotation_supported
-  curator_note: One of the 20 genes carries this annotation. The targeted CYC1 transcript alone accounts for
-    this annotation. This is evidence for repression of the target transcript. Respiratory activity was outside
-    the scope of this comparison.
+  curator_note: CYC1 is the sole annotated gene among the 20 lower transcripts. Its lower RNA abundance confirms
+    the knockdown. This target-driven association supplies no independent evidence for a downstream decrease
+    in oxidative phosphorylation.
   evidence:
   - reference: url:https://pmc-oa-opendata.s3.amazonaws.com/PMC10961254.1/41587_2023_1948_MOESM3_ESM.xlsx
     reference_title: Xu et al., Supplementary Table 10, supplementary_table10, perturbation CYC1
@@ -82,4 +83,29 @@ associations:
     evidence_source: COMPUTATIONAL
     supports: SUPPORT
     explanation: With is_a and part_of propagation, 4/20 DN genes and 2/37 UP genes have this annotation. Denominators
+      include all selected genes.
+- term:
+    id: GO:0016192
+    label: vesicle-mediated transport
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: Six of 20 lower transcripts carry this annotation. EXOC3, SEC22C and AP1B1 link the subset
+    to vesicle tethering, membrane fusion and cargo sorting. The measured changes are in RNA abundance.
+  evidence:
+  - reference: url:https://pmc-oa-opendata.s3.amazonaws.com/PMC10961254.1/41587_2023_1948_MOESM3_ESM.xlsx
+    reference_title: Xu et al., Supplementary Table 10, supplementary_table10, perturbation CYC1
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: 'Perturbed to control RNA abundance ratios: EXOC3 0.4316, PLEKHJ1 0.4884, MYO18A 0.522, SEC22C
+      0.5397, AP1B1 0.5924, NBR1 0.6386.'
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human UniProt Gene Ontology annotations, August 2026
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: With is_a and part_of propagation, 6/20 DN genes and 3/37 UP genes have this annotation. Denominators
       include all selected genes.

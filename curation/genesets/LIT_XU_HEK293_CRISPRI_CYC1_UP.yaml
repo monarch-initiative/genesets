@@ -12,6 +12,8 @@ description: 37 genes met the higher-expression cutoff in the Xu et al. data aft
   ≥ 5. Select DEGs_FC ≥ 1.5 (UP) or ≤ 2/3 (DN) and verify DEGs_direction. The authors included perturbations
   with at least 50 cells. Map approved HGNC symbols and unambiguous historical names, then collapse duplicates
   per arm. HGNC snapshot 2026-12-26. Data file SHA-256 23a0a3f50cec9f37046626d974d090ce0efcf74f58354adf13ae4731de04a9bc.
+  Of the 37 higher transcripts, HGNC classifies seven as non-coding RNA and one as a pseudogene. All 37 contribute
+  to the denominators for the protein-based GO annotations.
 series: SERIES:XU_HEK293_CRISPRI_CYC1
 series_role: Higher RNA abundance after CYC1 CRISPRi
 contexts:
@@ -36,21 +38,25 @@ associations:
   seed_source: curator_added
   recovery_status: annotation_supported
   insight: confirmatory
-  curator_note: 4 of 37 genes carry this annotation. ATF4, STC2, ADCY5 and ABRAXAS1 account for a small, functionally
-    diverse stress-associated subset. These RNA measurements leave the initiating stress unresolved.
+  curator_note: ATF4, STC2, ADCY5 and ABRAXAS1 account for the four annotated stress-response genes among 37
+    higher transcripts. Higher ATF4 alongside SLC7A11, SLC7A1 and MTHFD1L is consistent with an integrated
+    stress response. Only ATF4 carries the narrower signaling annotation in this arm. Steady-state RNA cannot
+    establish pathway activation or direct transcriptional targets.
   evidence:
   - reference: url:https://pmc-oa-opendata.s3.amazonaws.com/PMC10961254.1/41587_2023_1948_MOESM3_ESM.xlsx
     reference_title: Xu et al., Supplementary Table 10, supplementary_table10, perturbation CYC1
     evidence_source: COMPUTATIONAL
     supports: SUPPORT
     explanation: 'Perturbed to control RNA abundance ratio for all annotated members: ADCY5 4.154, STC2 2.489,
-      ABRAXAS1 2.297, ATF4 1.525.'
+      ABRAXAS1 2.297, ATF4 1.525. Related higher transcripts from the same rows include SLC7A11 (2.212), SLC7A1
+      (1.733) and MTHFD1L (1.627).'
   - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
     reference_title: Human UniProt Gene Ontology annotations, August 2026
     evidence_source: COMPUTATIONAL
     supports: SUPPORT
     explanation: With is_a and part_of propagation, 4/37 UP genes and 1/20 DN genes have this annotation. Denominators
-      include all selected genes.
+      include all selected genes. The narrower integrated stress response signaling term (GO:0140467) annotates
+      ATF4 alone in UP and zero members in DN.
   - reference: PMID:37749268
     reference_title: Dissecting key regulators of transcriptome kinetics through scalable single-cell RNA profiling
       of pooled CRISPR screens.
@@ -82,4 +88,52 @@ associations:
     evidence_source: COMPUTATIONAL
     supports: SUPPORT
     explanation: With is_a and part_of propagation, 3/37 UP genes and 1/20 DN genes have this annotation. Denominators
+      include all selected genes. BCAT1 has a G1/S transition of mitotic cell cycle annotation (GO:0000082,
+      TAS). SGO1 is an UP member whose positive annotations have no is_a or part_of path to GO:0000278 in this
+      release.
+- term:
+    id: GO:0003333
+    label: amino acid transmembrane transport
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: SLC7A11 and SLC7A1 are the two higher transcripts annotated to amino acid transmembrane transport.
+    The transcript ratios support a small transporter subset. The screen did not measure substrate flux.
+  evidence:
+  - reference: url:https://pmc-oa-opendata.s3.amazonaws.com/PMC10961254.1/41587_2023_1948_MOESM3_ESM.xlsx
+    reference_title: Xu et al., Supplementary Table 10, supplementary_table10, perturbation CYC1
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: 'Perturbed to control RNA abundance ratios: SLC7A11 2.212, SLC7A1 1.733.'
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human UniProt Gene Ontology annotations, August 2026
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: With is_a and part_of propagation, 2/37 UP genes and 0/20 DN genes have this annotation. Denominators
+      include all selected genes.
+- term:
+    id: GO:0006730
+    label: one-carbon metabolic process
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: MTHFD1L accounts for the one-carbon metabolic annotation. This single higher transcript provides
+    limited evidence about one-carbon metabolism in the perturbed cells.
+  evidence:
+  - reference: url:https://pmc-oa-opendata.s3.amazonaws.com/PMC10961254.1/41587_2023_1948_MOESM3_ESM.xlsx
+    reference_title: Xu et al., Supplementary Table 10, supplementary_table10, perturbation CYC1
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: 'Perturbed to control RNA abundance ratio: MTHFD1L 1.627.'
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human UniProt Gene Ontology annotations, August 2026
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: With is_a and part_of propagation, 1/37 UP genes and 0/20 DN genes have this annotation. Denominators
       include all selected genes.
