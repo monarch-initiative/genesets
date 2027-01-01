@@ -1,0 +1,83 @@
+study_id: PMID:39198401
+title: TOPORS E3 ligase mediates resistance to hypomethylating agent cytotoxicity in acute myeloid leukemia
+  cells.
+year: 2024
+publication_status:
+  status: current
+  checked_on: '2027-01-01'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2027-01-01'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: Truong and colleagues used genome-wide knockout screening to measure selection during low-dose azacitidine
+  treatment of human myelodysplastic syndrome cells.
+experiments:
+- id: screen
+  description: Truong and colleagues used genome-wide knockout screening to measure selection during low-dose
+    azacitidine treatment of human myelodysplastic syndrome cells.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: crispr_or_rnai_screen
+  replicate_unit: pooled cell culture
+  groups:
+  - id: selected
+    label: Azacitidine (0.3 μM), day 19
+  - id: baseline
+    label: DMSO, day 19, with day-zero counts for each replicate
+  cell_lines:
+  - name: MDS-L
+gene_lists:
+- id: resistant
+  gene_sets:
+  - LIT:TRUONG_MDSL_AZACITIDINE_SELECTION_RESISTANT
+  made_by: authors
+  experiment: screen
+  test_groups:
+  - selected
+  reference_groups:
+  - baseline
+  direction: NA
+  selection: Supplementary Dataset 2, “Supplementary Data 2”, group column. The MAGeCKFlute nine-square classification
+    assigns topcenter to targets specifically enriched during azacitidine treatment and bottomcenter to targets
+    specifically depleted. This arm contains targets with greater representation after drug selection.
+- id: sensitive
+  gene_sets:
+  - LIT:TRUONG_MDSL_AZACITIDINE_SELECTION_SENSITIVE
+  made_by: authors
+  experiment: screen
+  test_groups:
+  - selected
+  reference_groups:
+  - baseline
+  direction: NA
+  selection: Supplementary Dataset 2, “Supplementary Data 2”, group column. The MAGeCKFlute nine-square classification
+    assigns topcenter to targets specifically enriched during azacitidine treatment and bottomcenter to targets
+    specifically depleted. This arm contains targets with lower representation after drug selection. All four
+    guides labeled MUM1 in Supplementary Dataset 1 match the PWWP3A genomic sequence. None matches IRF4. The
+    historical symbol is recorded as PWWP3A.
+enrichment_analyses:
+- id: figure1c_cluego
+  gene_lists:
+  - sensitive
+  method: Figure 1C, ClueGO pathway network for the specifically depleted targets in the nine-square analysis
+  tool: ClueGO 2.5.9
+  annotation_source: GO, KEGG and WikiPathways
+  assessments:
+  - item: direction_separated
+    finding: ok
+    note: Figure 1C describes dropout hits only.
+  - item: multiple_testing
+    finding: not_reported
+    note: No correction procedure is specified for this ClueGO network.
+  - item: background
+    finding: not_reported
+    note: The paper does not identify the gene universe supplied to ClueGO.
+  - item: settings_reported
+    finding: not_reported
+    note: The Methods identify the software version and databases. Term grouping settings and selection thresholds
+      for this network are unspecified.
