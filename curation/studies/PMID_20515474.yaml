@@ -1,0 +1,122 @@
+study_id: PMID:20515474
+title: Transcriptomic analysis of dystrophin RNAi knockdown reveals a central role for dystrophin in muscle
+  differentiation and contractile apparatus organization.
+year: 2010
+publication_status:
+  status: current
+  checked_on: '2027-01-01'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2027-01-01'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+experiments:
+- id: myotube_d2
+  taxon:
+    id: NCBITaxon:10090
+    label: Mus musculus
+  assay: expression_microarray
+  description: Limb-muscle primary cultures from mice were sampled as myotubes 48 hours after induction
+    of differentiation. D2 targets dystrophin. A firefly luciferase siRNA (GL2) monitors nonspecific treatment
+    responses.
+  replicate_unit: Biological replicate of primary muscle culture
+  groups:
+  - id: d2
+    label: Dystrophin siRNA
+    n_samples: 7
+  - id: gl2
+    label: GL2 control siRNA
+    n_samples: 7
+  - id: untreated
+    label: Untreated myotubes
+    n_samples: 4
+  assessments:
+  - item: independent_replication
+    finding: ok
+    note: The biological replicates came from four preparation occasions.
+    quotes:
+    - reference: PMID:20515474
+      snippet: 'the experiment involved biological replicates
+
+        prepared on four occasions'
+gene_lists:
+- id: additional_file_2
+  experiment: myotube_d2
+  made_by: authors
+  test_groups:
+  - d2
+  reference_groups:
+  - untreated
+  n_genes: 330
+  selection: Additional file 2, Sheet1. The D2 versus untreated sign defines direction. The authors filtered
+    common GL2 responses and retained opposite-direction responses. Preserve all released rows and their
+    printed signed fold changes.
+- id: myotube_d2_up
+  experiment: myotube_d2
+  made_by: curator
+  test_groups:
+  - d2
+  reference_groups:
+  - untreated
+  direction: UP
+  n_genes: 112
+  selection: Additional file 2, Sheet1, Fold Change column. Retain the higher mouse gene symbols in the
+    authors’ final GL2-filtered list.
+  gene_sets:
+  - LIT:MOUSE_PRIMARY_MYOTUBE_DMD_SIRNA_UP
+- id: myotube_d2_dn
+  experiment: myotube_d2
+  made_by: curator
+  test_groups:
+  - d2
+  reference_groups:
+  - untreated
+  direction: DN
+  n_genes: 218
+  selection: Additional file 2, Sheet1, Fold Change column. Retain the lower mouse gene symbols in the
+    authors’ final GL2-filtered list.
+  gene_sets:
+  - LIT:MOUSE_PRIMARY_MYOTUBE_DMD_SIRNA_DN
+enrichment_analyses:
+- id: table2_david
+  gene_lists:
+  - additional_file_2
+  tool: DAVID
+  method: Table 2 reports enriched GO terms among the combined Additional file 2 genes, using fold enrichment
+    above two and BH-adjusted P below 0.1.
+  assessments:
+  - item: direction_separated
+    finding: problem
+    effect: weakens
+    note: Pooling prevents assignment of the published enrichment to either signed arm.
+    quotes:
+    - reference: PMID:20515474
+      snippet: 'Ontology (GO) analysis on the genes listed in Additional
+
+        file 2'
+  - item: multiple_testing
+    finding: ok
+    note: Table 2 identifies the multiple-testing correction for GO enrichment.
+    quotes:
+    - reference: PMID:20515474
+      snippet: Only terms with Benjamini-Hochberg adjusted p values < 0.1 and Fold Enrichment (FE) greater
+        than 2 are displayed.
+- id: ipa
+  gene_lists:
+  - additional_file_2
+  tool: Ingenuity Pathway Analysis
+  method: Tables 3 and 4 report muscle-related functions and canonical pathways from the combined filtered
+    gene list.
+  assessments:
+  - item: direction_separated
+    finding: problem
+    effect: weakens
+    note: The network analysis also uses the combined list.
+    quotes:
+    - reference: PMID:20515474
+      snippet: 'Among the genes in Additional file 2,
+
+        IPA identified 229 network-eligible genes'
