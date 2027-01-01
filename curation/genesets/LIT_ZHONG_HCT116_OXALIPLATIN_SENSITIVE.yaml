@@ -1,0 +1,78 @@
+gene_set_id: LIT:ZHONG_HCT116_OXALIPLATIN_SENSITIVE
+gene_set_name: ZHONG_HCT116_OXALIPLATIN_SENSITIVE
+collection: LIT:GENETIC
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: NA
+n_genes: 41
+description: Zhong and colleagues screened genome-wide knockouts in human HCT116 colorectal carcinoma cells
+  for changes in fitness under oxaliplatin relative to DMSO. The membership comes from Supplementary Data 1,
+  HCT116 oxaliplatin columns of “chemoresistance genes” and “chemosensitizer genes”. The authors selected resistance
+  hits when both the signed drug RRA score and the drug score minus the DMSO score exceeded 3. Both values
+  had to be below −3 for sensitizers. The two lists were reconstructed from the “RRA Score” worksheet. This
+  arm contains targets with knockout depletion under oxaliplatin.
+associations:
+- term:
+    id: GO:0097327
+    label: response to antineoplastic agent
+  aspect: biological_process
+  category: core_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_gap
+  curator_note: Under oxaliplatin, knockout of each listed gene reduced relative fitness by both screen criteria.
+    This gives direct pooled evidence for response to an antineoplastic agent. None of the 41 members carries
+    the term in the human GOA snapshot. The evidence for this arm comes from guide depletion, with no individual
+    validation assumed.
+  insight: confirmatory
+  evidence:
+  - reference: PMID:38951519
+    reference_title: CRISPR screens reveal convergent targeting strategies against evolutionarily distinct
+      chemoresistance in cancer.
+    evidence_source: IN_VITRO
+    supports: SUPPORT
+    snippet: chemosensitizer genes from these genome-wide chemoresistance screens whose knockout accelerate
+      cytotoxic cell death for given chemotherapy drugs
+    explanation: The authors define the negative selection as sensitization. The two HCT116 score columns in
+      Supplementary Data 1 establish the sign and drug contrast for every member.
+- term:
+    id: GO:0022613
+    label: ribonucleoprotein complex biogenesis
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: LSM3, RPUSD1 and TSR3 carry ribonucleoprotein complex biogenesis annotations. Their presence
+    suggests an RNA maturation contribution among the sensitizers. The pooled fitness assay does not distinguish
+    dependence on these functions during drug treatment from general fitness effects.
+  evidence:
+  - reference: PMID:38951519
+    reference_title: CRISPR screens reveal convergent targeting strategies against evolutionarily distinct
+      chemoresistance in cancer.
+    evidence_source: IN_VITRO
+    supports: NEUTRAL
+    snippet: Functional enrichment analysis for these sensitizer genes indicated potential pathways
+    explanation: The authors summarize their sensitizer enrichment by drug in Supplementary Figure 3d. The
+      three HCT116 carriers come from the deposited arm and human GOA. Individual HCT116 mechanisms would require
+      gene-specific follow-up.
+study_records:
+- PMID:38951519
+series: SERIES:ZHONG_HCT116_OXALIPLATIN
+series_role: knockout depletion under oxaliplatin
+published_analyses:
+- reference: PMID:38951519
+  reference_title: CRISPR screens reveal convergent targeting strategies against evolutionarily distinct chemoresistance
+    in cancer.
+  analysis_role: original
+  annotation_source: GO biological process and KEGG
+  tool: clusterProfiler 3.18.1
+  method: clusterProfiler 3.18.1 enricher on gene lists with GO biological process and KEGG collections
+  membership_note: Oxaliplatin sensitizers grouped by drug in Supplementary Figure 3d. Supplementary Data 1
+    includes DLD1 and HCT116 for oxaliplatin. The HCT116 arm curated here is one cell-line contribution.
+  correction_status: corrected
+  correction: Benjamini–Hochberg adjustment in the figure legend.
+  significance_threshold: 0.05

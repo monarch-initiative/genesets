@@ -1,0 +1,79 @@
+gene_set_id: LIT:ZHONG_HCT116_OXALIPLATIN_RESISTANT
+gene_set_name: ZHONG_HCT116_OXALIPLATIN_RESISTANT
+collection: LIT:GENETIC
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: NA
+n_genes: 31
+description: Zhong and colleagues screened genome-wide knockouts in human HCT116 colorectal carcinoma cells
+  for changes in fitness under oxaliplatin relative to DMSO. The membership comes from Supplementary Data 1,
+  HCT116 oxaliplatin columns of “chemoresistance genes” and “chemosensitizer genes”. The authors selected resistance
+  hits when both the signed drug RRA score and the drug score minus the DMSO score exceeded 3. Both values
+  had to be below −3 for sensitizers. The two lists were reconstructed from the “RRA Score” worksheet. This
+  arm contains targets with knockout enrichment under oxaliplatin.
+associations:
+- term:
+    id: GO:0097327
+    label: response to antineoplastic agent
+  aspect: biological_process
+  category: core_process
+  confidence: high
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_gap
+  curator_note: Oxaliplatin selected knockouts that improved relative fitness. Independent guides against SLC43A2,
+    TP53 and CDKN1A confirmed resistance in the same cell line. This direct evidence supports high confidence
+    in the drug response even though none of the 31 genes carries this GO annotation in the human GOA snapshot.
+  insight: confirmatory
+  evidence:
+  - reference: PMID:38951519
+    reference_title: CRISPR screens reveal convergent targeting strategies against evolutionarily distinct
+      chemoresistance in cancer.
+    evidence_source: IN_VITRO
+    supports: SUPPORT
+    snippet: knockout of SLC43A2, TP53, or CDKN1A significantly conferred oxaliplatin resistance to HCT116
+      cells
+    explanation: Figure 3a tests three hits individually against controls in the same colorectal cell line
+      and confirms the direction of the pooled selection.
+- term:
+    id: GO:0000077
+    label: DNA damage checkpoint signaling
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: CDKN1A, TP53 and FZR1 carry DNA damage checkpoint signaling annotations. The first two were
+    confirmed resistance hits, and resistant derivatives escaped drug-induced cell cycle arrest. The follow-up
+    supports the checkpoint interpretation for a subset of the resistance arm.
+  insight: confirmatory
+  evidence:
+  - reference: PMID:38951519
+    reference_title: CRISPR screens reveal convergent targeting strategies against evolutionarily distinct
+      chemoresistance in cancer.
+    evidence_source: IN_VITRO
+    supports: SUPPORT
+    snippet: compromised expression of p53 or p21 across multiple resistant lines compared to sensitive controls
+    explanation: Figures 4c and 4d relate the cell cycle response to p53 and p21 in resistant HCT116 derivatives.
+      These measurements support a checkpoint contribution beyond the pooled survival readout.
+study_records:
+- PMID:38951519
+series: SERIES:ZHONG_HCT116_OXALIPLATIN
+series_role: knockout enrichment under oxaliplatin
+published_analyses:
+- reference: PMID:38951519
+  reference_title: CRISPR screens reveal convergent targeting strategies against evolutionarily distinct chemoresistance
+    in cancer.
+  analysis_role: original
+  annotation_source: GO biological process and KEGG
+  tool: clusterProfiler 3.18.1
+  method: clusterProfiler 3.18.1 enricher on gene lists with GO biological process and KEGG collections
+  membership_note: Oxaliplatin resistance hits grouped by drug in Figure 2a. Supplementary Data 1 includes
+    DLD1 and HCT116 for oxaliplatin. The HCT116 arm curated here is one cell-line contribution.
+  correction_status: corrected
+  correction: Benjamini–Hochberg adjustment in the figure legend.
+  significance_threshold: 0.05
+  reported_terms:
+  - reported_label: Cell cycle
