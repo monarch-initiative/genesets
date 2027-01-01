@@ -7,10 +7,11 @@ taxon:
 direction: NA
 n_genes: 5
 description: A pooled pairwise tyrosine kinase knockout screen measured growth interactions in human MDA-MB-231
-  triple-negative breast cancer cells between day 0 and day 20. The membership comes from Figure 1 and Supplementary
-  file 2, Sheet1. Bold entries in column A flag the candidate pairs. This set contains the partners in the
-  flagged FYN pairs. The set contains the five distinct partners. The authors flagged 30 candidate interacting
-  pairs across the library.
+  triple-negative breast cancer cells between day 0 and day 20. Figure 1D and Supplementary file 2 (Sheet1)
+  report 30 pairs with gene-level GI score < −2, RIGER P < 0.01 for GI, and normalized growth Z < −5. Five
+  qualifying pairs contain FYN. Their partners are ABL2, EGFR, FLT3, IGF1R and TEK. The authors followed up
+  ABL2, EGFR and IGF1R. The FYN interactions with FLT3 and TEK are screen hits reported in Supplementary file
+  2.
 associations:
 - term:
     id: GO:0004713
@@ -43,30 +44,29 @@ associations:
     id: GO:0007169
     label: cell surface receptor protein tyrosine kinase signaling pathway
   aspect: biological_process
-  category: supporting_process
-  confidence: medium
+  category: nonspecific
+  confidence: high
   specificity: broadly_expressed
   seed_source: curator_added
   recovery_status: annotation_supported
-  curator_note: All five partners carry cell surface receptor tyrosine kinase signaling annotations. EGFR,
-    FLT3, IGF1R and TEK are annotated receptor tyrosine kinases. The four receptors form a subgroup of the
-    FYN partners. Independent pharmacological follow-up supports the relevance of the EGFR and IGF1R interactions.
-    Validation of those two does not establish a common signaling mechanism for all four.
-  insight: confirmatory
+  curator_note: ABL2, EGFR, FLT3, IGF1R and TEK all carry this pathway annotation. Four encode receptor tyrosine
+    kinases, and ABL2 is a nonreceptor kinase. The genome-wide P value reflects the kinase-only library. It
+    cannot distinguish FYN partners from the other kinases the screen tested.
   evidence:
   - reference: PMID:40243589
     reference_title: Combinatorial CRISPR screen reveals FYN and KDM4 as targets for synergistic drug combination
       for treating triple negative breast cancer.
     evidence_source: IN_VITRO
     supports: SUPPORT
-    snippet: NVP-ADW742 (IGF-1R inhibitor), gefitinib (EGFR inhibitor)
-    explanation: The paper identifies these receptor-directed agents in its combination experiments. FLT3 and
-      TEK belong to the source-table partner panel.
+    snippet: pairwise knockouts of the 76 tyrosine kinase genes
+    explanation: The authors restricted both positions in every pair to tyrosine kinases. That design accounts
+      for why a genome-wide comparison returns receptor tyrosine kinase signaling.
   enrichment_stats:
     method: fisher
     p_adjust_method: bonferroni
     p_value: 2.801019e-09
     p_adjust: 5.877659e-05
     overlap: 5
+  artifact_cause: screen_or_assay_artifact
 study_records:
 - PMID:40243589
