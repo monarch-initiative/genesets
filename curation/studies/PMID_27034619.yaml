@@ -45,8 +45,11 @@ gene_lists:
   - test
   reference_groups:
   - reference
-  selection: Additional file 1, Table S1, Sheet1. Use Tubulin Adjust at ≥2 or ≤0.5 (TMT 128 osteoclast/127 precursor);
-    map the worksheet Entrez ID and UniProt accession to a single official MGI symbol.
+  selection: Additional file 1, Table S1, selects proteins with Tubulin Adjust ≥2 or ≤0.5. The ratio compares
+    treated TMT channel 128 with untreated channel 127 after adjustment by beta tubulin. Entrez IDs and UniProt
+    accessions were reconciled to mouse gene symbols.
+  note: All protein ratios share a single beta-tubulin normalization factor. The table provides the adjusted ratios,
+    and the paper reports no sensitivity analysis using other normalization factors.
 enrichment_analyses:
 - id: cluego_reactome
   gene_lists:
@@ -67,3 +70,17 @@ enrichment_analyses:
     finding: ok
     note: The Methods specify two-sided hypergeometric tests with Benjamini–Hochberg correction for the ClueGO
       analysis.
+- id: funrich
+  gene_lists:
+  - signed_proteins
+  tool: FunRich 2.1.2
+  method: Functional classification of differential proteins
+  annotation_source: UniProt
+  annotation_date: '2015-07-21'
+- id: webgestalt
+  gene_lists:
+  - signed_proteins
+  tool: WebGestalt
+  method: Pathway enrichment of differential proteins, visualized with the WikiPathways plugin for Cytoscape.
+  annotation_source: WikiPathways
+  cutoff: Reported significance level 0.0001
