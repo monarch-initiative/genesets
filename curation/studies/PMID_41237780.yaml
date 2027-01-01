@@ -16,7 +16,7 @@ summary: The global expression comparisons use complementary cells from the scre
   relative to that mixture of perturbations.
   Table S5 reports log(pval)-hypergeom for the initial test and Significance_score for the
   background-corrected log p-value. Its pval-empirical column counts background draws with a smaller
-  p-value. For the NKX2-5 and TBX5 pairs, curation selected among reported rows by fold change and CPM alone,
+  p-value. For the NKX2-5, TBX5 and GATA4 pairs, curation selected among reported rows by fold change and CPM alone,
   without an additional p-value or FDR cutoff. The paper specifies FDR < 0.1 for its Manhattan plots.
 experiments:
 - id: wtc11_cm_pilot
@@ -45,6 +45,19 @@ experiments:
     quotes:
     - reference: PMID:41237780
       snippet: Complementary cells are used for the background.
+- id: wtc11_tf_pilot
+  description: Single-cell RNA profiles from WTC11 iPSC-derived differentiating cardiomyocyte cultures.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: single_cell_rna_seq
+  platform: Perturb-seq
+  replicate_unit: Guide-bearing cells pooled by targeted region in Table S5.
+  groups:
+  - id: gata4
+    label: GATA4 CRISPRi, GATA4
+  - id: complement_gata4
+    label: All complementary cells for GATA4 in this screen
 gene_lists:
 - id: nkx2_5_up
   made_by: curator
@@ -98,3 +111,29 @@ gene_lists:
   n_genes: 46
   selection: WTC11-lenti-CMPilot, annotation TBX5_PROM1, region chr12:114405644-114406644. max(cpm_perturb,cpm_bg)
     ≥ 5 and fc ≤ 2/3, mapped to unique approved HGNC symbols.
+- id: gata4_up
+  made_by: curator
+  experiment: wtc11_tf_pilot
+  test_groups:
+  - gata4
+  reference_groups:
+  - complement_gata4
+  direction: UP
+  gene_sets:
+  - LIT:SIVAKUMAR_WTC11_CM_CRISPRI_GATA4_UP
+  n_genes: 252
+  selection: WTC11-lenti-TFPerturbPilot, annotation GATA4, region chr8:11707313-11708313. max(cpm_perturb,cpm_bg)
+    ≥ 5 and fc ≥ 1.5, mapped to unique approved HGNC symbols. No additional p-value or FDR threshold.
+- id: gata4_dn
+  made_by: curator
+  experiment: wtc11_tf_pilot
+  test_groups:
+  - gata4
+  reference_groups:
+  - complement_gata4
+  direction: DN
+  gene_sets:
+  - LIT:SIVAKUMAR_WTC11_CM_CRISPRI_GATA4_DN
+  n_genes: 101
+  selection: WTC11-lenti-TFPerturbPilot, annotation GATA4, region chr8:11707313-11708313. max(cpm_perturb,cpm_bg)
+    ≥ 5 and fc ≤ 2/3, mapped to unique approved HGNC symbols. No additional p-value or FDR threshold.
