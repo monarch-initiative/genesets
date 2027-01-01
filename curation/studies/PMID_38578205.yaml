@@ -13,7 +13,8 @@ provenance:
   - supplement
   review_status: draft
 summary: Nie et al. screened a pooled DNA damage response knockout library for differential fitness during
-  PARG inhibition.
+  PARG inhibition. The authors selected the targets for their roles in DNA damage response. This design limits
+  what enrichment against all annotated human genes can establish about the sensitive hits.
 experiments:
 - id: screen
   description: Nie et al. screened a pooled DNA damage response knockout library for differential fitness
@@ -27,9 +28,11 @@ experiments:
   - id: selected
     label: knockout pool under PARG inhibitor
   - id: baseline
-    label: pooled library control in the Figure 1a inhibitor fitness comparison
+    label: HEK293A library reference pool in the Figure 1A DrugZ comparison (sample identifiers unspecified)
   cell_lines:
   - name: human HEK293A cells
+  design: The focused screen collected the starting pool and day-21 samples. Figure 1 source data 1 reports
+    gene-level DrugZ scores without sample identifiers for the reference arm.
 gene_lists:
 - id: sensitive
   gene_sets:
@@ -43,3 +46,13 @@ gene_lists:
     sensitive arm. No gene passed the reciprocal fdr_supp threshold with positive normZ.
   reference_groups:
   - baseline
+  universe: The authors describe approximately 360 DNA damage response genes in the focused library. Figure
+    1 source data 1, Sheet1 contains 460 distinct scored gene labels. Those 460 rows were eligible for the
+    sensitivity cutoff.
+  assessments:
+  - item: selection_neutrality
+    finding: problem
+    effect: weakens
+    note: Preselection for DNA damage response favors replication and repair genes. A genome-wide GO background
+      cannot establish whether these functions are preferentially represented among sensitive hits relative
+      to the screened library.
