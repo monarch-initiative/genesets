@@ -14,7 +14,8 @@ provenance:
   - supplement
   review_status: draft
 summary: Nothnagel et al. assayed the persistent expression response after transient inhibition of SUMOylation
-  in human preadipocytes. The RNA measurement follows drug washout and differentiation.
+  in human preadipocytes. The RNA measurement follows drug washout and differentiation. The RNA contrast
+  uses one immortalized preadipocyte line and does not estimate variation between donors.
 experiments:
 - id: expression
   description: Cells received TAK-981 or DMSO for 48 h before washout and adipogenic induction. Both groups
@@ -38,8 +39,8 @@ gene_lists:
   - treated
   reference_groups:
   - control
-  selection: Supplementary Table 2, UP rows. Use the signed deseq_TAK_DMSO_deseq2_results worksheet. Use
-    adjusted P < 0.05 and absolute log2 fold change > 1 in the TAK-only versus DMSO worksheet. Ensembl
+  selection: Supplementary Table 2, UP rows. The signed deseq_TAK_DMSO_deseq2_results worksheet was filtered
+    at adjusted P < 0.05 and absolute log2 fold change > 1. Ensembl
     rows without a unique approved HGNC symbol were excluded.
   gene_sets:
   - LIT:NOTHNAGEL_A41HWAT_SVF_TAK981_PRIMING_UP
@@ -50,8 +51,8 @@ gene_lists:
   - treated
   reference_groups:
   - control
-  selection: Supplementary Table 2, DN rows. Use the signed deseq_TAK_DMSO_deseq2_results worksheet. Use
-    adjusted P < 0.05 and absolute log2 fold change > 1 in the TAK-only versus DMSO worksheet. Ensembl
+  selection: Supplementary Table 2, DN rows. The signed deseq_TAK_DMSO_deseq2_results worksheet was filtered
+    at adjusted P < 0.05 and absolute log2 fold change > 1. Ensembl
     rows without a unique approved HGNC symbol were excluded.
   gene_sets:
   - LIT:NOTHNAGEL_A41HWAT_SVF_TAK981_PRIMING_DN
@@ -62,7 +63,12 @@ enrichment_analyses:
   tool: clusterProfiler 4.12.6
   method: A separate GO BP over-representation analysis for this sign is reported in Supplementary Table
     3. Semantically similar terms were reduced using their adjusted P-values.
+  n_background: 18888
   assessments:
+  - item: background
+    finding: not_reported
+    note: All BgRatio denominators in the worksheet are 18,888. The paper and worksheet do not
+      identify which genes formed this universe or whether it was restricted to tested transcripts.
   - item: multiple_testing
     finding: ok
     note: The enrichment worksheet reports p.adjust, and the methods identify the adjustment used to choose
@@ -76,7 +82,12 @@ enrichment_analyses:
   tool: clusterProfiler 4.12.6
   method: A separate GO BP over-representation analysis for this sign is reported in Supplementary Table
     3. Semantically similar terms were reduced using their adjusted P-values.
+  n_background: 18888
   assessments:
+  - item: background
+    finding: not_reported
+    note: All BgRatio denominators in the worksheet are 18,888. The paper and worksheet do not
+      identify which genes formed this universe or whether it was restricted to tested transcripts.
   - item: multiple_testing
     finding: ok
     note: The enrichment worksheet reports p.adjust, and the methods identify the adjustment used to choose
