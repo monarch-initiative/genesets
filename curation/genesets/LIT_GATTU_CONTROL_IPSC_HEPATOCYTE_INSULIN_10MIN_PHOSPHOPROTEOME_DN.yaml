@@ -1,0 +1,103 @@
+gene_set_id: LIT:GATTU_CONTROL_IPSC_HEPATOCYTE_INSULIN_10MIN_PHOSPHOPROTEOME_DN
+gene_set_name: GATTU_CONTROL_IPSC_HEPATOCYTE_INSULIN_10MIN_PHOSPHOPROTEOME_DN
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 77
+description: 'Hepatocytes differentiated from human control-donor induced pluripotent stem cells. 100 nM insulin
+  for 10 minutes versus basal conditions in the same donor group. Supplemental Table 1, worksheet “Table 1” lists
+  114 phosphosites with lower abundance after insulin stimulation. The authors’ Increase and Decrease labels agreed
+  with the signed Ins/Basal fold changes and the direction averaged across male and female means. Only uniquely
+  assigned genes with sites changing in one direction were retained. The DN arm contains 77 genes. Twenty genes
+  with sites changing in opposite directions were excluded from both arms. The measurements concern phosphorylation
+  in control-donor cells. Source: https://pmc-oa-opendata.s3.amazonaws.com/PMC11996863.1/jci-135-183513-s176.xlsx'
+contexts:
+- context_type: cell_type
+  term:
+    id: CL:0000182
+    label: hepatocyte
+associations:
+- term:
+    id: GO:0032869
+    label: cellular response to insulin stimulus
+  aspect: biological_process
+  category: core_process
+  confidence: high
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: 5 of 77 members carry human GO annotations to this term or its descendants, including BAIAP2,
+    CAV2 and PARP1. Insulin reduced phosphorylation at sites on these response-associated proteins. PARP1 Thr88
+    was among the decreases.
+  insight: confirmatory
+  evidence:
+  - reference: PMID:40231468
+    reference_title: Cell-intrinsic insulin signaling defects in human iPS cell-derived hepatocytes in type 2
+      diabetes.
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    explanation: The paper explicitly reports insulin-induced losses of site phosphorylation in control cells.
+      Table 1 independently supplies the signed members.
+    snippet: decreased phosphorylation in response to insulin, as exemplified by acetyl-CoA carboxylase
+- term:
+    id: GO:0016192
+    label: vesicle-mediated transport
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: 6 of 77 members carry human GO annotations to this term or its descendants, including EPN1, RABEP1
+    and VAPA. Endocytic adaptors and trafficking proteins carry decreased sites. Vesicle flux was not measured
+    in this comparison.
+  insight: confirmatory
+  evidence:
+  - reference: PMID:40231468
+    reference_title: Cell-intrinsic insulin signaling defects in human iPS cell-derived hepatocytes in type 2
+      diabetes.
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    explanation: The authors identify decreased sites on epsin and rabaptin in their discussion of trafficking
+      proteins. The curated arm retains both genes.
+    snippet: vesicle transport (EPN1S419,S489), membrane trafficking (RABEP1S410, TBC1D4S588)
+- term:
+    id: GO:0000398
+    label: mRNA splicing, via spliceosome
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: 3 of 77 members carry human GO annotations to this term or its descendants, including PRPF38B,
+    RBM5 and SF3B2. Splicing factors carry decreased phosphorylation sites. Transcript isoform changes were not
+    assayed by this phosphoproteomic comparison.
+  insight: confirmatory
+  evidence:
+  - reference: PMID:40231468
+    reference_title: Cell-intrinsic insulin signaling defects in human iPS cell-derived hepatocytes in type 2
+      diabetes.
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    explanation: The authors identify SF3B2 among the splicing factors in their analysis of decreased sites.
+    snippet: proteins linked to mRNA splicing and miRNA metabolism (SF3B2Y379
+published_analyses:
+- reference: PMID:40231468
+  reference_title: Cell-intrinsic insulin signaling defects in human iPS cell-derived hepatocytes in type 2 diabetes.
+  analysis_role: original
+  tool: clusterProfiler
+  method: Overrepresentation analysis of proteins with regulated phosphosites.
+  annotation_source: Reactome
+  correction_status: not_stated
+  membership_note: The authors analyzed 98 proteins with sites showing decreased phosphorylation in insulin-stimulated
+    control iHeps. The curated list additionally excludes ambiguous assignments and proteins with sites in both
+    directions.
+  summary: The paper reports Rho GTPase functions, vesicle transport and RNA processing among proteins bearing
+    decreased sites.
+  flaws:
+  - type: none_identified
+    note: The paper reports pathway groups for the direction-specific phosphoprotein input. It describes a general
+      multiple-testing policy without specifying the correction for this Reactome result.
