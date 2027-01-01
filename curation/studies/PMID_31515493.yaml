@@ -1,0 +1,118 @@
+study_id: PMID:31515493
+title: >-
+  Nuclear decoupling is part of a rapid protein-level cellular response to high-intensity mechanical loading.
+year: 2019
+publication_status:
+  status: current
+  checked_on: "2026-12-31"
+provenance:
+  assessor: ai_agent
+  assessed_on: "2026-12-31"
+  checklist_version: "0.1"
+  sources_read: [full_text]
+  review_status: draft
+summary: >-
+  How stromal cells answer an hour of hard stretching. The change in transcripts is small, and the paper says so.
+  Its GO analysis of those transcripts states no background and no correction, unlike its protein analyses, which
+  are corrected. The paper builds on the proteins.
+experiments:
+  - id: cyclic_strain
+    description: Bone marrow stromal cells right after one hour of cyclic strain, or unstrained.
+    taxon:
+      id: NCBITaxon:9606
+      label: Homo sapiens
+    contexts:
+      - term:
+          id: CL:0002540
+          label: mesenchymal stem cell of the bone marrow
+        context_type: cell_type
+    assay: bulk_rna_seq
+    data_accessions: ['https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MTAB-7925']
+    replicate_unit: donor
+    design: Paired by donor.
+    groups:
+      - id: strained
+        label: Strained
+        n_samples: 6
+        n_replicates: 6
+      - id: unstrained
+        label: Unstrained
+        n_samples: 6
+        n_replicates: 6
+    assessments:
+      - item: comparison_group
+        finding: ok
+      - item: independent_replication
+        finding: ok
+        note: Six donors, by the deposit.
+gene_lists:
+  - id: authors_genes
+    made_by: authors
+    experiment: cyclic_strain
+    test_groups: [strained]
+    reference_groups: [unstrained]
+    selection: Transcripts changed right after strain.
+  - id: atlas_up
+    gene_sets:
+      - "LIT:ATLAS_7925_BONE_MARROW_STROMAL_CYCLIC_STRAIN_1H_UP"
+    made_by: curator
+    experiment: cyclic_strain
+    test_groups: [strained]
+    reference_groups: [unstrained]
+    direction: UP
+    selection: >-
+      Expression Atlas DESeq2 analysis, adjusted p < 0.05 and an absolute log2 fold change of at least 1.
+    n_genes: 151
+    assessments:
+      - item: error_rate_control
+        finding: ok
+  - id: atlas_dn
+    gene_sets:
+      - "LIT:ATLAS_7925_BONE_MARROW_STROMAL_CYCLIC_STRAIN_1H_DN"
+    made_by: curator
+    experiment: cyclic_strain
+    test_groups: [strained]
+    reference_groups: [unstrained]
+    direction: DN
+    selection: As for atlas_up.
+    n_genes: 138
+    assessments:
+      - item: error_rate_control
+        finding: ok
+enrichment_analyses:
+  - id: gorilla
+    gene_lists: [authors_genes]
+    tool: GOrilla and REVIGO
+    method: GO enrichment
+    assessments:
+      - item: direction_separated
+        finding: ok
+        note: Terms are shown by direction.
+      - item: background
+        finding: not_reported
+      - item: multiple_testing
+        finding: not_reported
+      - item: redundancy
+        finding: ok
+        quotes:
+          - reference: PMID:31515493
+            snippet: Resulting GO term lists were cleaned of redundant terms using REVIGO
+claims:
+  - id: less_transcription
+    statement: Stretching lowers transcription and metabolism.
+    quote:
+      reference: PMID:31515493
+      snippet: >-
+        gene ontology (GO) term analysis 32 , 33 of the affected genes suggested a general suppression of transcription
+        and metabolism
+    rests_on: [gorilla]
+    strength: functional
+    other_support: independent_assay
+    assessments:
+      - item: claim_strength
+        finding: ok
+        note: >-
+          Worded as a suggestion. The transcript changes behind it are few, as the authors point out.
+        quotes:
+          - reference: PMID:31515493
+            snippet: we found few changes to the transcriptome

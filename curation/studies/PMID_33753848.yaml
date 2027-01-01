@@ -1,0 +1,67 @@
+study_id: PMID:33753848
+title: A hierarchical regulatory network analysis of the vitamin D induced transcriptome reveals novel
+  regulators and complete VDR dependency in monocytes.
+year: 2021
+publication_status:
+  status: current
+  checked_on: '2027-01-01'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2027-01-01'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: The matched poles come from the control-clone drug comparison in S2. The Reactome analysis in
+  S4 uses transcription-factor-associated vitamin D target subsets, which have a different membership.
+experiments:
+- id: expression
+  description: Human THP-1 monocytic cells, non-targeting control clone. 100 nM calcitriol for 24 hours
+    versus 0.1% ethanol for 24 hours. Four independent RNA-seq replicates were analyzed per condition
+    within NTC2/L52.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: bulk_rna_seq
+  replicate_unit: Independent THP-1 NTC2 culture experiment.
+  groups:
+  - id: treated
+    label: 100 nM calcitriol for 24 hours
+    n_samples: 4
+  - id: control
+    label: 0.1% ethanol for 24 hours
+    n_samples: 4
+  assessments:
+  - item: independent_replication
+    finding: ok
+    note: Four independent RNA-seq replicates were analyzed per condition within NTC2/L52.
+    quotes:
+    - reference: PMID:33753848
+      snippet: Four independent replicate experiments (biological repeats) were performed for RNA sequencing
+        (RNA-seq).
+gene_lists:
+- id: up
+  experiment: expression
+  made_by: curator
+  test_groups:
+  - treated
+  reference_groups:
+  - control
+  direction: UP
+  selection: Supplementary Table S2, worksheet “V24_NTC vs E24_NTC”. Select DESeq2 padj < 0.05 and separate
+    the rows on log2FoldChange for ligand versus ethanol. Keep the higher arm.
+  gene_sets:
+  - LIT:THP1_NTC_CALCITRIOL_24H_UP
+- id: dn
+  experiment: expression
+  made_by: curator
+  test_groups:
+  - treated
+  reference_groups:
+  - control
+  direction: DN
+  selection: Supplementary Table S2, worksheet “V24_NTC vs E24_NTC”. Select DESeq2 padj < 0.05 and separate
+    the rows on log2FoldChange for ligand versus ethanol. Keep the lower arm.
+  gene_sets:
+  - LIT:THP1_NTC_CALCITRIOL_24H_DN

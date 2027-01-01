@@ -1,0 +1,159 @@
+study_id: PMID:32416070
+title: Imbalanced Host Response to SARS-CoV-2 Drives Development of COVID-19.
+year: 2020
+publication_status:
+  status: current
+  checked_on: "2026-12-31"
+provenance:
+  assessor: ai_agent
+  assessed_on: "2026-12-31"
+  checklist_version: "0.1"
+  sources_read: [full_text, deposited_data]
+  review_status: draft
+summary: >-
+  RNA-Seq of the response to SARS-CoV-2 in cell lines, primary cells, ferrets and human lung. The human lung comparison
+  is far thinner than the text says. The paper gives two patients per group. GEO says that both COVID-19 samples come
+  from one man and are technical replicates. They were taken after death and compared with surgical biopsies. The
+  two sets from lung tissue describe that one case. The interferon-beta sets come from triplicate cultures and don't
+  share the problem.
+experiments:
+  - id: human_lung
+    description: >-
+      Lung tissue from a COVID-19 patient after death, and lung biopsies from two uninfected people.
+    taxon:
+      id: NCBITaxon:9606
+      label: Homo sapiens
+    contexts:
+      - term:
+          id: MONDO:0100096
+          label: COVID-19
+        context_type: disease
+      - term:
+          id: UBERON:0002048
+          label: lung
+        context_type: anatomical_structure
+    assay: bulk_rna_seq
+    data_accessions: ['GEO:GSE147507']
+    replicate_unit: person
+    groups:
+      - id: covid_lung
+        label: COVID-19 lung
+        n_samples: 2
+        n_replicates: 1
+        note: 'GEO: samples from a single deceased man, processed as technical replicates.'
+      - id: healthy_lung
+        label: Uninfected lung biopsies
+        n_samples: 2
+        n_replicates: 2
+    assessments:
+      - item: independent_replication
+        finding: problem
+        effect: overturns
+        note: >-
+          One patient. The paper counts two, in the text and in the legend of Figure 4. No list from this contrast
+          can be said to hold for COVID-19 in general.
+        quotes:
+          - reference: PMID:32416070
+            snippet: all derived from males older than 60 years (n = 2 for each group)
+          - reference: PMID:32416070
+            snippet: >-
+              Volcano plot depicting DEGs in post-mortem lung samples of two COVID-19 patients compared with healthy
+              lung biopsies
+      - item: group_balance
+        finding: problem
+        effect: unknown
+        note: Infection, death and the way the tissue was collected all differ together.
+      - item: sample_handling
+        finding: problem
+        effect: unknown
+        note: Tissue taken after death and supplied fixed is compared with surgical biopsies.
+        quotes:
+          - reference: PMID:32416070
+            snippet: >-
+              two COVID19 human subjects were deceased upon tissue acquisition and were provided from Weill Cornell
+              Medicine as fixed samples
+  - id: interferon
+    description: Primary bronchial epithelial cells (NHBE) given interferon-beta or mock treatment.
+    taxon:
+      id: NCBITaxon:9606
+      label: Homo sapiens
+    contexts:
+      - term:
+          id: CL:0002328
+          label: bronchial epithelial cell
+        context_type: cell_type
+    assay: bulk_rna_seq
+    data_accessions: ['GEO:GSE147507']
+    replicate_unit: culture
+    groups:
+      - id: ifnb
+        label: Interferon-beta
+      - id: mock
+        label: Mock treatment
+    assessments:
+      - item: comparison_group
+        finding: ok
+      - item: independent_replication
+        finding: ok
+        note: GEO describes independent biological triplicates.
+gene_lists:
+  - id: covid_lung_genes
+    gene_sets:
+      - "MSIGDB:BLANCO_MELO_COVID19_SARS_COV_2_POS_PATIENT_LUNG_TISSUE_DN"
+      - "MSIGDB:BLANCO_MELO_COVID19_SARS_COV_2_POS_PATIENT_LUNG_TISSUE_UP"
+    made_by: authors
+    experiment: human_lung
+    test_groups: [covid_lung]
+    reference_groups: [healthy_lung]
+    selection: Differential expression at adjusted p < 0.05.
+    assessments:
+      - item: design_respected
+        finding: problem
+        effect: overturns
+        note: >-
+          Two libraries from one man are treated as two patients, so the p-values measure how well his sample repeats.
+  - id: interferon_genes
+    gene_sets:
+      - "MSIGDB:BLANCO_MELO_BETA_INTERFERON_TREATED_BRONCHIAL_EPITHELIAL_CELLS_DN"
+      - "MSIGDB:BLANCO_MELO_BETA_INTERFERON_TREATED_BRONCHIAL_EPITHELIAL_CELLS_UP"
+    made_by: authors
+    experiment: interferon
+    test_groups: [ifnb]
+    reference_groups: [mock]
+    selection: Differential expression in Table S2, by adjusted p-value.
+    assessments:
+      - item: error_rate_control
+        finding: ok
+enrichment_analyses:
+  - id: string_go
+    gene_lists: [covid_lung_genes]
+    tool: STRING
+    method: Enrichment of GO biological process
+    assessments:
+      - item: multiple_testing
+        finding: ok
+        note: False discovery rates are plotted.
+      - item: background
+        finding: not_reported
+claims:
+  - id: lung_innate_response
+    statement: COVID-19 lung shows raised innate and humoral immune responses.
+    quote:
+      reference: PMID:32416070
+      snippet: >-
+        demonstrated ∼2,000 differentially expressed genes with enrichment for the innate and humoral responses
+    rests_on: [human_lung, covid_lung_genes, string_go]
+    strength: descriptive
+    other_support: independent_assay
+    assessments:
+      - item: claim_strength
+        finding: problem
+        effect: weakens
+        acknowledged_by_authors: true
+        note: >-
+          It describes one patient. The authors mention the limited number of patients, but give it as two. Cytokines
+          measured in serum from 24 patients support the wider point.
+        quotes:
+          - reference: PMID:32416070
+            snippet: >-
+              Despite the limited number of patients analyzed, these data corroborate our findings in NHBE and ferrets

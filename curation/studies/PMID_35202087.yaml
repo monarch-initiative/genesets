@@ -1,0 +1,65 @@
+study_id: PMID:35202087
+title: 'FibroDB: Expression Analysis of Protein-Coding and Long Non-Coding RNA Genes in Fibrosis.'
+year: 2022
+publication_status:
+  status: current
+  checked_on: '2027-01-01'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2027-01-01'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: Ilieva et al. reanalyzed GSE97829. Figure 3 uses the genes shared with CTEPH fibroblasts for
+  the GO analysis. That intersection differs from the complete MRC5 response in S3.
+experiments:
+- id: expression
+  description: Human MRC5 lung fibroblasts. 10 ng/mL TGF-β for 24 hours versus untreated MRC5 cultures.
+    The GEO series describes three independent experiments, whereas the FibroDB Fig. 3A legend labels
+    the three repeats technical. The study does not establish the number of independent biological replicates.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: bulk_rna_seq
+  replicate_unit: MRC5 culture samples. The independence of the three repeats is unclear.
+  groups:
+  - id: treated
+    label: 10 ng/mL TGF-β for 24 hours
+    n_samples: 3
+  - id: control
+    label: untreated MRC5 cultures
+    n_samples: 3
+  assessments:
+  - item: independent_replication
+    finding: not_reported
+    note: The GEO series describes three independent experiments, whereas the FibroDB Fig. 3A legend labels
+      the three repeats technical. The study does not establish the number of independent biological replicates.
+gene_lists:
+- id: up
+  experiment: expression
+  made_by: curator
+  test_groups:
+  - treated
+  reference_groups:
+  - control
+  direction: UP
+  selection: FibroDB Supplementary Table S3, worksheet “Supplementary_Table_S3”. Use the signed edgeR
+    logFC in S3 at FDR < 0.05 and absolute logFC ≥ 1. Carry forward uniquely mapped protein-coding and
+    noncoding genes. Keep the higher arm.
+  gene_sets:
+  - LIT:FIBRODB_MRC5_TGFB_UP
+- id: dn
+  experiment: expression
+  made_by: curator
+  test_groups:
+  - treated
+  reference_groups:
+  - control
+  direction: DN
+  selection: FibroDB Supplementary Table S3, worksheet “Supplementary_Table_S3”. Use the signed edgeR
+    logFC in S3 at FDR < 0.05 and absolute logFC ≥ 1. Carry forward uniquely mapped protein-coding and
+    noncoding genes. Keep the lower arm.
+  gene_sets:
+  - LIT:FIBRODB_MRC5_TGFB_DN

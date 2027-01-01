@@ -1,0 +1,124 @@
+gene_set_id: LIT:PITTARI_THESC_DECIDUALIZATION_6H_DN
+gene_set_name: PITTARI_THESC_DECIDUALIZATION_6H_DN
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 578
+series: SERIES:PITTARI_THESC_DECIDUALIZATION_6H
+series_role: Lower RNA after six hours of decidualization treatment relative to baseline
+description: Human immortalized T-HESC endometrial stromal cells. RNA lower with six hours of 0.5 mM 8-bromo-cAMP
+  plus 1 µM MPA versus basal cultures collected before stimulation. The authors sampled T-HESC cultures
+  in duplicate at baseline and after induction. Treatment and elapsed time differ together. The paper
+  calls the second reagent MPA (medroxyprogesterone). Supplementary Table S1 (Table1.XLSX), worksheet
+  “6 vs 0”. Use DESeq2 padj < 0.01 and absolute log2FoldChange > 0.5, with positive values higher at six
+  hours. Of 580 signed rows, 578 mapped to distinct approved HGNC symbols. https://pmc-oa-opendata.s3.amazonaws.com/PMC9608648.1/Table1.XLSX
+contexts:
+- term:
+    id: CL:0002255
+    label: stromal cell of endometrium
+  context_type: cell_type
+  role_note: Human T-HESC endometrial stromal cell line.
+- term:
+    id: CHEBI:64211
+    label: 8-Br-cAMP
+  context_type: chemical_perturbagen
+  role_note: 8-bromo-cAMP was administered with MPA to induce decidualization.
+- term:
+    id: CHEBI:6715
+    label: medroxyprogesterone
+  context_type: chemical_perturbagen
+  role_note: The methods identify the co-treatment as MPA (medroxyprogesterone) at 1 µM. The formulation
+    is unspecified.
+study_records:
+- PMID:36313580
+associations:
+- term:
+    id: GO:0046697
+    label: decidualization
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  recovery_status: annotation_supported
+  seed_source: curator_added
+  specificity: lineage_shared
+  curator_note: Decidualization is the intended treatment outcome. STC2 and VDR are the only two annotated
+    members, and both decreases lie near the 0.5 absolute log2 threshold. These small changes give limited
+    support for this term.
+  evidence:
+  - reference: url:https://pmc-oa-opendata.s3.amazonaws.com/PMC9608648.1/Table1.XLSX
+    reference_title: Pittari et al., Supplementary Table S1 (Table1.XLSX), worksheet “6 vs 0”
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    explanation: The lower arm contains VDR (-0.52), STC2 (-0.51). Values are the published six-hour-over-baseline
+      log2 fold change.
+  - reference: PMID:36313580
+    snippet: Cell samples were collected in duplicate before the stimulus (0 h) and at time 6, 18 h
+    reference_title: CREB3L1 and CREB3L2 control Golgi remodelling during decidualization of endometrial
+      stromal cells.
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    explanation: The paper identifies the contrast. The directional gene evidence comes from the cited
+      supplement.
+  insight: confirmatory
+- term:
+    id: GO:0071320
+    label: cellular response to cAMP
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  recovery_status: annotation_supported
+  seed_source: curator_added
+  specificity: broadly_expressed
+  curator_note: A kinase-anchoring protein and exchange factors contribute a small lower cAMP-response
+    component. Human GOA annotates 3 of 578 members to this term or a descendant (AKAP6, RAPGEF1, RAPGEF3).
+  evidence:
+  - reference: url:https://pmc-oa-opendata.s3.amazonaws.com/PMC9608648.1/Table1.XLSX
+    reference_title: Pittari et al., Supplementary Table S1 (Table1.XLSX), worksheet “6 vs 0”
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    explanation: The lower arm contains AKAP6 (-1.78), RAPGEF3 (-1.00), RAPGEF1 (-0.66). Values are the
+      published six-hour-over-baseline log2 fold change.
+  insight: confirmatory
+- term:
+    id: GO:0005925
+    label: focal adhesion
+  aspect: cellular_component
+  category: supporting_process
+  confidence: medium
+  recovery_status: annotation_supported
+  seed_source: curator_added
+  specificity: broadly_expressed
+  curator_note: Lower transcripts include integrin, scaffold and cytoskeletal proteins localized to focal
+    adhesions. The transcript data do not quantify adhesion assembly. Human GOA annotates 46 of 578 members
+    to this term or a descendant (ADGRE5, AJUBA, APBB1IP, ARHGAP22, ARHGEF2, BCAR1, BCAR3, CDC42EP1, CORO2B,
+    CSPG4, EHD3, ENAH, EPHA2, EZR, FBLIM1, FLNC, FLT1, FZD2, GJA1, HMGA1, ICAM1, ITGA2, ITGA3, ITGB8,
+    LIMD1, LMO7, MMP14, NEDD9, NHERF2, PAK1, PALLD, PDGFRB, PLAU, PLAUR, PPFIBP1, PRAG1, PXN, RND3, RRAS2,
+    SCARF2, SPRY4, TNS1, TNS3, VASP, VIM, ZYX).
+  evidence:
+  - reference: url:https://pmc-oa-opendata.s3.amazonaws.com/PMC9608648.1/Table1.XLSX
+    reference_title: Pittari et al., Supplementary Table S1 (Table1.XLSX), worksheet “6 vs 0”
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    explanation: The lower arm contains ITGB8 (-2.64), NEDD9 (-1.69), PLAU (-1.61). Values are the published
+      six-hour-over-baseline log2 fold change.
+  insight: confirmatory
+published_analyses:
+- reference: PMID:36313580
+  reference_title: CREB3L1 and CREB3L2 control Golgi remodelling during decidualization of endometrial
+    stromal cells.
+  analysis_role: original
+  tool: enrichR 3.0
+  annotation_source: Gene Ontology 2021 release
+  method: Figure 2C and Table5.XLSX, worksheet “CC 6 vs 0”. Cellular-component over-representation for
+    lower six-hour transcripts.
+  correction_status: corrected
+  membership_note: The authors used the signed source list before HGNC reconciliation.
+  data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC9608648.1/Table5.XLSX
+  reported_terms:
+  - reported_id: GO:0005925
+    reported_label: focal adhesion
+    p_value: 4.3965956275790856e-14
+    p_adjust: 8.271312869987664e-12
+    authors_stance: reported

@@ -1,0 +1,77 @@
+study_id: PMID:33535372
+title: 'The Effect of Interleukin-4 and Dexamethasone on RNA-Seq-Based Transcriptomic Profiling of Human
+  Podocytes: A Potential Role in Minimal Change Nephrotic Syndrome.'
+year: 2021
+publication_status:
+  status: current
+  checked_on: '2026-12-31'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2026-12-31'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: The authors split the 380 IL-4-responsive podocyte transcripts by direction for GO analysis.
+  Supplemental Figure S2 shows 32 selected transcripts from the same comparison.
+experiments:
+- id: expression
+  description: Cultured human podocytes received IL-4 or vehicle for six hours.
+  assay: bulk_rna_seq
+  replicate_unit: culture
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  groups:
+  - id: treated
+    label: 10 ng/mL IL-4 for 6 h
+  - id: control
+    label: vehicle
+gene_lists:
+- id: supplement
+  gene_sets:
+  - LIT:LEE_PODOCYTE_IL4_6H_TOP_UP
+  - LIT:LEE_PODOCYTE_IL4_6H_TOP_DN
+  made_by: authors
+  experiment: expression
+  test_groups:
+  - treated
+  reference_groups:
+  - control
+  selection: Every labeled gene in Supplemental Figure S2A or S2B.
+- id: full_up
+  made_by: authors
+  experiment: expression
+  test_groups:
+  - treated
+  reference_groups:
+  - control
+  direction: UP
+  selection: Genes with higher abundance at adjusted P < 0.1. The two directions together contain 380
+    genes.
+- id: full_dn
+  made_by: authors
+  experiment: expression
+  test_groups:
+  - treated
+  reference_groups:
+  - control
+  direction: DN
+  selection: Genes with lower abundance at adjusted P < 0.1. The two directions together contain 380 genes.
+enrichment_analyses:
+- id: fig3_directional_go
+  gene_lists:
+  - full_up
+  - full_dn
+  method: Separate hypergeometric GO tests in Figure 3A (higher) and 3B (lower). The Figure S2 bars are
+    a subset of the original directional lists.
+  cutoff: P = 0.05 as reported for enrichment.
+  assessments:
+  - item: direction_separated
+    finding: ok
+    note: The text identifies positive and negative groups and their respective panels.
+  - item: multiple_testing
+    finding: not_reported
+    note: The GO methods give a p-value threshold without identifying an adjustment procedure. The adjusted
+      DEG threshold applies to a different test.

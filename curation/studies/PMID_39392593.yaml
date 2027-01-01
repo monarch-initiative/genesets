@@ -1,0 +1,87 @@
+study_id: PMID:39392593
+title: Proteomic Analysis Reveals Major Proteins and Pathways That Mediate the Effect of 17-β-Estradiol in Cell
+  Division and Apoptosis in Breast Cancer MCF7 Cells.
+year: 2024
+publication_status:
+  status: current
+  checked_on: '2027-01-01'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2027-01-01'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: Zhou et al. used SILAC to compare three subcellular fractions of estradiol-treated and vehicle-treated
+  MCF7 cells.
+experiments:
+- id: silac
+  description: Hormone-deprived MCF7 cells received 100 nM estradiol or ethanol for 18 hours. Differential centrifugation
+    separated nuclear, cytosolic and membrane/organelle preparations.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: proteomics
+  replicate_unit: MCF7 cell culture
+  groups:
+  - id: estradiol
+    label: Estradiol, light SILAC
+  - id: vehicle
+    label: Ethanol, heavy SILAC
+  assessments:
+  - item: sample_handling
+    finding: problem
+    effect: weakens
+    acknowledged_by_authors: true
+    note: The fractionation prioritized proteome coverage. A nuclear-preparation ratio can reflect whole-cell
+      abundance, redistribution between compartments, or material carried over from another fraction. It cannot
+      establish a change in nuclear localization.
+    quotes:
+    - reference: PMID:39392593
+      snippet: increasing the coverage of the proteomes rather than accurately characterizing the subproteomes
+gene_lists:
+- id: nuclear_signed
+  experiment: silac
+  made_by: authors
+  selection: Supporting Table S5 lists proteins with Perseus Significance B P < 0.05 and E2/vehicle ratios above
+    1.5 or below 0.65. Splitting the table by direction gives 41 higher and 33 lower proteins.
+  gene_sets:
+  - LIT:ZHOU_MCF7_ESTRADIOL_18H_NUCLEAR_PROTEOME_UP
+  - LIT:ZHOU_MCF7_ESTRADIOL_18H_NUCLEAR_PROTEOME_DN
+  test_groups:
+  - estradiol
+  reference_groups:
+  - vehicle
+- id: pooled_signed
+  experiment: silac
+  made_by: authors
+  selection: The authors pooled regulated proteins within each direction across all three fractions and removed
+    proteins with conflicting directions between fractions.
+- id: fraction_rankings
+  experiment: silac
+  made_by: authors
+  selection: Each fraction contributed its own ranked list of proteins quantified with at least two unique peptides.
+    The nuclear ranking included 936 proteins.
+enrichment_analyses:
+- id: david
+  gene_lists:
+  - pooled_signed
+  tool: DAVID
+  method: Functional annotation clustering on pooled regulated proteins by direction.
+  annotation_source: GO biological process and molecular function, plus UniProt sequence features
+  cutoff: P < 0.05 for functional categories
+- id: funrich
+  gene_lists:
+  - pooled_signed
+  tool: FunRich
+  method: Enrichment of biological pathways and cellular compartments by direction.
+  annotation_source: FunRich biological pathways and cellular compartments
+  cutoff: P < 0.05
+- id: gsea
+  gene_lists:
+  - fraction_rankings
+  tool: GSEA Preranked
+  method: Separate analyses of the full ranked profile from each fraction.
+  annotation_source: Hallmark and Pathway Interaction Database
+  cutoff: FDR < 0.25

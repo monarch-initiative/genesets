@@ -1,0 +1,98 @@
+gene_set_id: LIT:ATLAS_1131_MEC2_MIR125B_TRANSFECTION_DN
+gene_set_name: ATLAS_1131_MEC2_MIR125B_TRANSFECTION_DN
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+series: SERIES:ATLAS_1131_MEC2_MIR125B_TRANSFECTION
+series_role: lower after miR-125b transfection than in the reference cultures, including lipid-metabolism
+  transcripts
+n_genes: 14
+description: In the human MEC2 B-cell leukemia line, 14 genes had lower RNA abundance in the miR-125b-transfected
+  cultures (test g2) than in the MEC2 reference cultures (g1, labeled “none” for genetic modification). The
+  deposit records three biological replicates per condition. The Affymetrix array measures downstream mRNA
+  abundance. It does not quantify mature miR-125b or distinguish direct microRNA targets from secondary responses.
+  Membership comes from E-MTAB-1131_A-AFFY-44-analytics.tsv, contrast g1_g2. Stefano Volinia, Cecilia Fernandez
+  and colleagues deposited the study. EMBL-EBI Expression Atlas reanalyzed the microarray data (CC BY 4.0).
+  Atlas used limma 3.28.21 at the probe level. Rows with adjusted P < 0.05 and log2 fold change ≤ −1 were
+  mapped to unique approved HGNC symbols using Ensembl gene IDs and an exact approved symbol in the gene-name
+  field for unmapped IDs. Unresolved or ambiguous rows were discarded. Each symbol is counted once, and symbols
+  passing both signs were excluded.
+contexts:
+- term:
+    id: EFO:0006285
+    label: MEC2
+  context_type: cell_type
+  role_note: MEC2 is the human B-cell leukemia line used for all six arrays.
+associations:
+- term:
+    id: GO:0006629
+    label: lipid metabolic process
+  aspect: biological_process
+  category: core_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: The lower arm includes genes involved in phosphatidylcholine handling, lysosomal lipid hydrolysis
+    and acetate utilization. Their lower RNA levels support altered expression of lipid-metabolism genes.
+    The small list cannot establish a net change in lipid synthesis or breakdown. Pinned human GOA annotates
+    4 of 14 released members (14 mapped to human GOA) to this term or a descendant (ACSS1, IMPA2, LIPA, PCTP).
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-1131/E-MTAB-1131_A-AFFY-44-analytics.tsv
+    reference_title: E-MTAB-1131 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: The released g1_g2 rows include PCTP (probe 218676_s_at, log2 fold change -1.4, adjusted
+      P 0.00016315), LIPA (probe 201847_at, log2 fold change -1.2, adjusted P 0.00019052), IMPA2 (probe 203126_at,
+      log2 fold change -1.1, adjusted P 0.00011754), ACSS1 (probe 224882_at, log2 fold change -1, adjusted
+      P 0.00017814). These measurements establish the RNA differences for the annotated carriers.
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: Carrier membership for GO:0006629 uses human GOA propagated through the 2026-07-26 GO hierarchy.
+      The annotation supports the listed carrier assignments.
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-1131/E-MTAB-1131-configuration.xml
+    reference_title: E-MTAB-1131 assay groups
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    explanation: For contrast g1_g2, the numerator is g2 (test, 3 assay identifiers) and the denominator is
+      g1 (reference, 3). The Atlas comparison is 'transfected with mir-125b' vs 'none'. The study design and
+      sample metadata document the comparison (https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-1131/E-MTAB-1131.idf.txt).
+  - reference: PMID:22723551
+    reference_title: The down-regulation of miR-125b in chronic lymphocytic leukemias leads to metabolic adaptation
+      of cells to a transformed state.
+    evidence_source: IN_VITRO
+    supports: SUPPORT
+    snippet: Overexpressing miR-125b in MEC2 cells decreased the levels of PCTP, LIPA, ACCS1, GSS, HK2 and
+      SCD1
+    explanation: Figure 2B reports lower PCTP, LIPA and ACSS1 protein after miR-125b transfection, consistent
+      with the three lower mRNA probes in Atlas. These assays do not establish direct targeting or lipid flux.
+- term:
+    id: GO:0008525
+    label: phosphatidylcholine intramembrane carrier activity
+  aspect: molecular_function
+  category: marker_driven_plausible
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: PCTP is the sole carrier. Lower expression of this phosphatidylcholine transfer protein accounts
+    for the annotation. The array cannot establish a change in phospholipid transfer activity. Pinned human
+    GOA annotates 1 of 14 released members (14 mapped to human GOA) to this term or a descendant (PCTP).
+  evidence:
+  - reference: url:https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-1131/E-MTAB-1131_A-AFFY-44-analytics.tsv
+    reference_title: E-MTAB-1131 signed differential expression
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: The released g1_g2 rows include PCTP (probe 218676_s_at, log2 fold change -1.4, adjusted
+      P 0.00016315). These measurements establish the RNA differences for the annotated carriers.
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human GOA, 2026-08-05
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: Carrier membership for GO:0008525 uses human GOA propagated through the 2026-07-26 GO hierarchy.
+      The annotation supports the listed carrier assignments.

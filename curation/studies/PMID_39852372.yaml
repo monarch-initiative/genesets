@@ -1,0 +1,76 @@
+study_id: PMID:39852372
+title: The Protective Effect of Docosahexaenoic Acid on Mitochondria in SH-SY5Y Model of Rotenone-Induced Toxicity.
+year: 2025
+publication_status:
+  status: current
+  checked_on: '2027-01-01'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2027-01-01'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: Eggers et al. used SILAC mass spectrometry to quantify proteins in mitochondria-enriched fractions from
+  differentiated SH-SY5Y cells. Figure 4 compares subsets of increased proteins across two treatments.
+experiments:
+- id: fraction_proteomics
+  description: Differentiated cultures received rotenone or vehicle for 24 hours. A third condition included DHA
+    pretreatment. Ten dishes were pooled per mitochondrial preparation.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  contexts:
+  - context_type: cell_line
+    term:
+      id: EFO:0002717
+      label: SH-SY5Y
+  assay: proteomics
+  groups:
+  - id: rot
+    label: Rotenone
+  - id: ctrl
+    label: DMSO vehicle
+  - id: dha_rot
+    label: DHA pretreatment followed by rotenone
+  replicate_unit: Mitochondria-enriched preparation from ten pooled culture dishes
+gene_lists:
+- id: signed_rot
+  made_by: curator
+  experiment: fraction_proteomics
+  gene_sets:
+  - LIT:EGGERS_SHSY5Y_ROTENONE_MITOCHONDRIAL_FRACTION_PROTEOME_UP
+  - LIT:EGGERS_SHSY5Y_ROTENONE_MITOCHONDRIAL_FRACTION_PROTEOME_DN
+  test_groups:
+  - rot
+  reference_groups:
+  - ctrl
+  selection: Table S3, rotenone versus control. BH-adjusted q < 0.05 and the treatment/control abundance ratio
+    defined the two directions. Protein groups were mapped to unique genes.
+- id: overlap_subsets
+  made_by: authors
+  experiment: fraction_proteomics
+  selection: Figure 4A and Table S4 partition the increased proteins into 56 unique to the rotenone comparison,
+    41 shared by both comparisons and 28 unique to DHA plus rotenone.
+enrichment_analyses:
+- id: david_cc
+  gene_lists:
+  - overlap_subsets
+  tool: DAVID 6.8
+  method: GO cellular component overrepresentation analysis for each overlap subset using the first accession
+    of each protein group.
+  background: Whole human genome
+  assessments:
+  - item: background
+    finding: problem
+    effect: weakens
+    note: The reference includes proteins that could not be detected in the mitochondria-enriched preparation.
+      This can inflate apparent compartment enrichment relative to an assay-matched background.
+    quotes:
+    - reference: PMID:39852372
+      snippet: As a background, the whole Homo Sapiens genome was chosen.
+  - item: multiple_testing
+    finding: not_reported
+    note: Table S4 includes unadjusted and adjusted values. Methods mention fold enrichment and P-values without
+      specifying which column determined the reported GO terms.

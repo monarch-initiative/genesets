@@ -6,6 +6,7 @@ taxon:
   label: Homo sapiens
 direction: DN
 n_genes: 275
+study_records: [PMID:42865039]
 description: >-
   Genes whose knockout was depleted from surviving human podocytes after
   hydrogen peroxide, from a genome-wide CRISPR-Cas9 knockout screen in Zhen
@@ -20,16 +21,11 @@ description: >-
   at most -1), with symbols moved to current HGNC; LOC643669 and the
   CYP3A7-CYP3AP1 readthrough have no current symbol, leaving 275, including
   17 microRNA genes. The text calls these "280" genes.
-  DESIGN AND POWER: the paper states that no gene passed FDR 0.05 in either
-  screen. Table S2 disagrees for one gene: H2AB3 (listed as H2AFB3) has
-  MAGeCK FDR 0.005, but it is represented by a single sgRNA in the library
-  and ranks only 39th by score; every other gene has FDR above 0.13. A nominal p of 0.05
-  across 19,050 genes yields about 950 genes per direction by chance before
-  the fold-change cut, so the list is not distinguishable from chance by
-  count. Genes podocytes do not express (olfactory receptors, late cornified
+  DESIGN AND POWER: Only H2AB3 (listed as H2AFB3) passes FDR 0.05 in Table S2,
+  with support from one guide (see the study record).
+  Genes podocytes do not express (olfactory receptors, late cornified
   envelope genes, a bitter taste receptor) make up 8 of 275 members, 2.9
-  percent, the same as their share of all protein-coding genes, which is
-  what a list drawn at random would show.
+  percent, the same as their share of all protein-coding genes.
   INTERPRETATION: the published GO themes (cellular response to heat,
   carbohydrate derivative catabolic process, chromatin) each rest on a few
   genes and do not survive correction in a current GOA re-test against the
@@ -63,9 +59,8 @@ associations:
   curator_note: >-
     The authors' lead H2O2 result. Three carriers in current human GOA:
     HIKESHI, HSP90AB1 and PRKACA (about 5-fold over genome, p about 0.02
-    before correction). Three genes from a list that is chance-sized at
-    nominal p 0.05 cannot carry a term, and the authors' link to heat is a
-    post hoc reading of oxidative stress, not a prediction.
+    before correction). The heat term does not survive correction.
+    The authors link it to oxidative stress after seeing the result.
   evidence:
   - reference: PMID:42865039
     reference_title: Genome-wide CRISPR screens identify shared and context-specific regulators of podocyte resistance to oxidative injury
@@ -81,7 +76,7 @@ associations:
     explanation: >-
       The paper's statement. Table S2 has one exception, H2AB3 at FDR
       0.005 from a single sgRNA (see the description); every other member
-      rests on nominal p, so term enrichment on the list inherits the noise.
+      rests on nominal p.
 - term:
     id: GO:1901136
     label: carbohydrate derivative catabolic process
@@ -139,17 +134,15 @@ associations:
   curator_note: >-
     Not reported. The biology the screen was built to find. Seven members
     carry the term in current GOA (BTK, CA3, FXN, MEAK7, PPIF, PSIP1 and
-    PSMD4), against 4.5 expected (1.6-fold, p about 0.16). The lack of
-    signal is what a chance-level hit list predicts, so the screen's
-    expected biology is recorded as false for this list: a tool that
-    reports it is wrong for this set.
+    PSMD4), against 4.5 expected (1.6-fold, p about 0.16). These counts do not
+    establish enrichment for the process the screen targeted.
   evidence:
   - reference: PMID:42865039
     reference_title: Genome-wide CRISPR screens identify shared and context-specific regulators of podocyte resistance to oxidative injury
     supports: NEUTRAL
     evidence_source: IN_VITRO
     snippet: Candidate genes were defined using a nominal P value <0.05 and an absolute log2 fold change (log2FC) ≥1
-    explanation: The hit definition that gives a list near the size expected by chance.
+    explanation: The authors used a nominal threshold and a fold-change cutoff.
 published_analyses:
 - reference: PMID:42865039
   reference_title: Genome-wide CRISPR screens identify shared and context-specific regulators of podocyte resistance to oxidative injury

@@ -1,0 +1,57 @@
+study_id: PMID:33465779
+title: High-content imaging-based pooled CRISPR screens in mammalian cells
+year: 2021
+publication_status:
+  status: current
+  checked_on: '2026-12-31'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2026-12-31'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: Yan et al. used microscopy and pooled CRISPR interference to identify perturbations that change nuclear
+  size in human retinal pigment epithelial cells.
+experiments:
+- id: nuclear_size
+  description: Two imaging screens compared cells with enlarged nuclei with unanalyzed cells.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  cell_lines:
+  - name: hTERT-RPE1
+  assay: crispr_or_rnai_screen
+  replicate_unit: independent biological screen
+  design: The library targeted 544 genes selected for increased translation efficiency in G2. Nuclear area
+    was measured by imaging, and selected cells were recovered by photoactivation and sorting.
+  groups:
+  - id: large
+    label: cells selected by enlarged nuclear area
+  - id: unscreened
+    label: unanalyzed control cells
+  assessments:
+  - item: independent_replication
+    finding: ok
+    note: Figure 4 shows two biological replicates. Four imaging runs within each replicate were combined before
+      calling gene hits.
+gene_lists:
+- id: replicate_intersection
+  gene_sets:
+  - LIT:YAN_RPE1_CRISPRI_ENLARGED_NUCLEI_HITS
+  made_by: authors
+  experiment: nuclear_size
+  test_groups:
+  - large
+  reference_groups:
+  - unscreened
+  direction: NA
+  selection: The authors used an empirical FDR of 0.1% in each screen. Table S4 lists guides for the 15 distinct
+    genes shared by both replicate hit lists and selected for verification (Figure 4e).
+  assessments:
+  - item: selection_neutrality
+    finding: problem
+    effect: weakens
+    note: Genes entered the library because their translation increased in G2. This biases coverage toward
+      cell-cycle biology and limits interpretation against a genome-wide background.

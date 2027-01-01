@@ -1,0 +1,94 @@
+study_id: PMID:39358505
+title: CRISPR–Cas9 screens reveal regulators of ageing in neural stem cells
+year: 2024
+publication_status:
+  status: current
+  checked_on: '2027-01-01'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2027-01-01'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: Primary neural stem cells from old mice. Pooled knockout screen for reactivation of quiescent neural
+  stem cells, followed by individual validation.
+experiments:
+- id: screen
+  description: The authors selected ten targets from their first two pooled screens and retested each knockout
+    individually for Ki67 positivity after activation of old neural stem cells.
+  taxon:
+    id: NCBITaxon:10090
+    label: Mus musculus
+  assay: crispr_or_rnai_screen
+  replicate_unit: cultures of primary neural stem cells from old mice
+  groups:
+  - id: test
+    label: old neural stem cells carrying each shortlisted knockout after activation
+  - id: reference
+    label: old neural stem cells with control guides in the individual Ki67 retests
+  contexts:
+  - term:
+      id: CL:0000047
+      label: neural stem cell
+    context_type: cell_type
+- id: pooled_screens
+  description: The primary pooled screens compared knockouts affecting neural stem cell activation in cultures
+    from young and old mice.
+  taxon:
+    id: NCBITaxon:10090
+    label: Mus musculus
+  assay: crispr_or_rnai_screen
+  replicate_unit: primary neural stem cell cultures from young or old mice
+  contexts:
+  - term:
+      id: CL:0000047
+      label: neural stem cell
+    context_type: cell_type
+  groups:
+  - id: young
+    label: primary neural stem cells from young mice in the pooled activation screens
+  - id: old
+    label: primary neural stem cells from old mice in the pooled activation screens
+gene_lists:
+- id: retest
+  gene_sets:
+  - LIT:RUETZ_OLD_MOUSE_NSC_ACTIVATION_TOP10_RETEST
+  made_by: authors
+  experiment: screen
+  test_groups:
+  - test
+  reference_groups:
+  - reference
+  direction: NA
+  selection: Supplementary Table 1 (Top 10) lists the ten knockouts from screens 1 and 2 that the authors individually
+    retested in old mouse neural stem cells in Figure 1j.
+- id: published_input
+  experiment: pooled_screens
+  made_by: authors
+  selection: The age-stratified primary-screen hit lists used for Enrichr in Figure 1k–m include knockouts affecting
+    young, old or both ages.
+enrichment_analyses:
+- id: published
+  gene_lists:
+  - published_input
+  tool: Enrichr
+  method: Figure 1k–m GO analysis of age-specific activation hits
+  assessments:
+  - item: input_list
+    finding: ok
+    note: broader lists of knockouts affecting young, old or both ages
+  - item: direction_separated
+    finding: ok
+    note: The figure separates age and activation phenotypes.
+  - item: background
+    finding: not_reported
+    note: The Methods name the 2018 GO libraries. The background supplied to Enrichr was not specified.
+  - item: multiple_testing
+    finding: not_reported
+    note: The authors sorted the terms by Fisher exact P value. A threshold for corrected significance was not
+      established.
+  - item: settings_reported
+    finding: not_reported
+    note: The checked passage identifies the analysis; a full reproducible configuration was not established.

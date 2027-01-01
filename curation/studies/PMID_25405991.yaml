@@ -1,0 +1,108 @@
+study_id: PMID:25405991
+title: >-
+  Long-term reduction of T-cell intracellular antigens reveals a transcriptome associated with extracellular matrix
+  and cell adhesion components.
+year: 2014
+publication_status:
+  status: current
+  checked_on: "2026-12-31"
+provenance:
+  assessor: ai_agent
+  assessed_on: "2026-12-31"
+  checklist_version: "0.1"
+  sources_read: [full_text, deposited_data]
+  review_status: draft
+summary: >-
+  HeLa cells with TIA1 and TIAR silenced for good, by stable shRNA. The arrays compare one silenced line with a control
+  line, three samples each. A line that has lived without two RNA-binding proteins has had time to adapt, and the
+  paper sets out to study that long-term state. The lists can't say which changes are direct. The GO analysis uses
+  p < 0.05 with no word on correction.
+experiments:
+  - id: stable_silencing
+    description: HeLa lines with stable shRNA against TIA1 and TIAR, or a control vector.
+    taxon:
+      id: NCBITaxon:9606
+      label: Homo sapiens
+    assay: expression_microarray
+    platform: Affymetrix HG-U133 Plus 2.0
+    data_accessions: ['GEO:GSE47664']
+    replicate_unit: stable line
+    groups:
+      - id: silenced
+        label: TIA1 and TIAR shRNA
+        n_samples: 3
+        n_replicates: 1
+        note: Three samples of one line.
+      - id: control
+        label: Control vector
+        n_samples: 3
+        n_replicates: 1
+        note: Three samples of one line.
+    assessments:
+      - item: comparison_group
+        finding: ok
+      - item: independent_replication
+        finding: problem
+        effect: unknown
+        note: >-
+          One line per condition, so differences between two selected lines count as effects of the silencing.
+        quotes:
+          - reference: PMID:25405991
+            snippet: were constructed by stable transfection of corresponding short hairpin RNAs (shRNAs)
+gene_lists:
+  - id: authors_genes
+    made_by: authors
+    experiment: stable_silencing
+    test_groups: [silenced]
+    reference_groups: [control]
+    selection: Absolute fold change of at least 1.5 and false discovery rate below 0.05.
+    assessments:
+      - item: error_rate_control
+        finding: ok
+        quotes:
+          - reference: PMID:25405991
+            snippet: P values were corrected using the method of Benjamini and Hochberg
+  - id: atlas_up
+    gene_sets:
+      - "LIT:ATLAS_47664_HELA_STABLE_TIA1_TIAL1_SHRNA_UP"
+    made_by: curator
+    experiment: stable_silencing
+    test_groups: [silenced]
+    reference_groups: [control]
+    direction: UP
+    selection: >-
+      Expression Atlas limma analysis, adjusted p < 0.05 and an absolute log2 fold change of at least 1.
+    n_genes: 144
+    assessments:
+      - item: error_rate_control
+        finding: ok
+  - id: atlas_dn
+    gene_sets:
+      - "LIT:ATLAS_47664_HELA_STABLE_TIA1_TIAL1_SHRNA_DN"
+    made_by: curator
+    experiment: stable_silencing
+    test_groups: [silenced]
+    reference_groups: [control]
+    direction: DN
+    selection: As for atlas_up.
+    n_genes: 96
+    assessments:
+      - item: error_rate_control
+        finding: ok
+enrichment_analyses:
+  - id: genecodis
+    gene_lists: [authors_genes]
+    tool: GeneCodis3
+    method: GO and KEGG enrichment
+    cutoff: P < 0.05
+    assessments:
+      - item: direction_separated
+        finding: ok
+        quotes:
+          - reference: PMID:25405991
+            snippet: functional enrichment for significantly over- and under-expressed genes (P<0.05)
+      - item: background
+        finding: not_reported
+      - item: multiple_testing
+        finding: not_reported
+        note: '"P<0.05", with no word on correction.'

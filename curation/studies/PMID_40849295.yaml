@@ -1,0 +1,94 @@
+study_id: PMID:40849295
+title: DCTPP1 regulates oxidative stress homeostasis via AUF1 in human villous trophoblasts.
+year: 2025
+publication_status:
+  status: current
+  checked_on: '2026-12-31'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2026-12-31'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: Lu et al. compared two separate siRNA perturbations with their controls in HTR8/SVneo cells.
+  The pooled enrichment results describe functions represented among changing transcripts. Each supplemental
+  table supplies the direction of its individual genes.
+experiments:
+- id: dctpp1_sirna
+  description: DCTPP1 siRNA versus control HTR8/SVneo trophoblasts.
+  taxon: &id001
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: bulk_rna_seq
+  replicate_unit: cell culture sample
+  groups:
+  - id: knockdown
+    label: DCTPP1 siRNA
+    n_samples: 3
+  - id: control
+    label: Control cells
+    n_samples: 3
+- id: auf1_sirna
+  description: AUF1 siRNA versus control HTR8/SVneo trophoblasts.
+  taxon: *id001
+  assay: bulk_rna_seq
+  replicate_unit: cell culture sample
+  groups:
+  - id: knockdown
+    label: AUF1 siRNA
+    n_samples: 3
+  - id: control
+    label: Control cells
+    n_samples: 3
+gene_lists:
+- id: dctpp1_degs
+  made_by: authors
+  experiment: dctpp1_sirna
+  test_groups:
+  - knockdown
+  reference_groups:
+  - control
+  selection: All signed rows of Table S1. The gene-level thresholds are DESeq2 Q ≤ 0.05 and absolute log2
+    fold change > 0.8.
+  n_genes: 889
+  gene_sets:
+  - LIT:LU_HTR8_SVNEO_DCTPP1_SIRNA_UP
+  - LIT:LU_HTR8_SVNEO_DCTPP1_SIRNA_DN
+- id: auf1_degs
+  made_by: authors
+  experiment: auf1_sirna
+  test_groups:
+  - knockdown
+  reference_groups:
+  - control
+  selection: All signed rows of Table S2. The gene-level thresholds are DESeq2 Q ≤ 0.05 and absolute log2
+    fold change > 0.8.
+  n_genes: 1187
+  gene_sets:
+  - LIT:LU_HTR8_SVNEO_AUF1_SIRNA_UP
+  - LIT:LU_HTR8_SVNEO_AUF1_SIRNA_DN
+enrichment_analyses:
+- id: go_kegg_by_knockdown
+  gene_lists:
+  - dctpp1_degs
+  - auf1_degs
+  method: Separate hypergeometric (Phyper) analyses within each knockdown, using both expression directions.
+    Figures 3C–D and 6C–D report the DCTPP1 and AUF1 results, respectively.
+  annotation_source: Gene Ontology and KEGG
+  cutoff: Enrichment Q ≤ 0.05. The multiple-testing procedure is unspecified.
+  assessments:
+  - item: multiple_testing
+    finding: ok
+    note: The enrichment methods explicitly state a Q cutoff for terms and pathways, separately from the
+      gene-level tests.
+    quotes:
+    - reference: PMID:40849295
+      snippet: In the enrichment analysis, strict thresholds (Q-value ≤ 0.05) were applied to correct
+        the significance levels of terms and pathways
+  - item: direction_separated
+    finding: problem
+    note: Each knockdown was analyzed separately, but its higher and lower transcripts were combined.
+      A pathway hit does not identify the sign of its member genes.
+    effect: weakens

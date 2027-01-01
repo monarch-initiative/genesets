@@ -1,0 +1,103 @@
+study_id: PMID:23175708
+title: >-
+  Mesenchymal stem cells regulate blood-brain barrier integrity through TIMP3 release after traumatic brain injury.
+year: 2012
+publication_status:
+  status: current
+  checked_on: "2026-12-31"
+provenance:
+  assessor: ai_agent
+  assessed_on: "2026-12-31"
+  checklist_version: "0.1"
+  sources_read: [full_text]
+  review_status: draft
+summary: >-
+  How stromal stem cells protect the blood-brain barrier after brain injury. Lung endothelial cells were measured
+  after a day in contact with stem cells or alone. All groups went through the same separation step, a careful control.
+  The DAVID analysis names neither background nor correction, and the paper leans on one gene, TIMP3, which it confirms
+  and tests in animals.
+experiments:
+  - id: contact_coculture
+    description: >-
+      Pulmonary endothelial cells after 24 hours in contact with mesenchymal stem cells, or alone, then separated
+      on beads.
+    taxon:
+      id: NCBITaxon:9606
+      label: Homo sapiens
+    contexts:
+      - term:
+          id: CL:1001567
+          label: lung endothelial cell
+        context_type: cell_type
+    assay: expression_microarray
+    data_accessions: ['GEO:GSE40613']
+    replicate_unit: culture
+    groups:
+      - id: cocultured
+        label: Endothelium from co-culture
+        n_samples: 4
+        n_replicates: 4
+      - id: alone
+        label: Endothelium alone
+        n_samples: 4
+        n_replicates: 4
+    assessments:
+      - item: comparison_group
+        finding: ok
+        quotes:
+          - reference: PMID:23175708
+            snippet: All groups were subjected to the separation process
+      - item: independent_replication
+        finding: ok
+        note: Four samples per group, by the deposit.
+gene_lists:
+  - id: authors_genes
+    made_by: authors
+    experiment: contact_coculture
+    test_groups: [cocultured]
+    reference_groups: [alone]
+    selection: False discovery rate below 1%, then clustered by pattern.
+    assessments:
+      - item: error_rate_control
+        finding: ok
+        quotes:
+          - reference: PMID:23175708
+            snippet: appropriate p-values (FDR < 1%)
+  - id: atlas_up
+    gene_sets:
+      - "LIT:ATLAS_40613_PULMONARY_ENDOTHELIUM_MSC_COCULTURE_UP"
+    made_by: curator
+    experiment: contact_coculture
+    test_groups: [cocultured]
+    reference_groups: [alone]
+    direction: UP
+    selection: >-
+      Expression Atlas limma analysis, adjusted p < 0.05 and an absolute log2 fold change of at least 1.
+    n_genes: 118
+    assessments:
+      - item: error_rate_control
+        finding: ok
+  - id: atlas_dn
+    gene_sets:
+      - "LIT:ATLAS_40613_PULMONARY_ENDOTHELIUM_MSC_COCULTURE_DN"
+    made_by: curator
+    experiment: contact_coculture
+    test_groups: [cocultured]
+    reference_groups: [alone]
+    direction: DN
+    selection: As for atlas_up.
+    n_genes: 19
+    assessments:
+      - item: error_rate_control
+        finding: ok
+enrichment_analyses:
+  - id: david
+    gene_lists: [authors_genes]
+    tool: DAVID
+    method: Annotation enrichment of each cluster
+    assessments:
+      - item: background
+        finding: not_reported
+      - item: multiple_testing
+        finding: not_reported
+        note: The 1% rate applies to choosing genes, not to the terms.
