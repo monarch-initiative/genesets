@@ -49,5 +49,24 @@ gene_lists:
     effect: weakens
     note: The study reports a corrected omnibus ANOVA across the dose series. Membership here instead reproduces
       the effect-size criterion used for the 500 µM STRING analysis. A fold-change cutoff does not control false
-      discoveries for this specific two-group comparison.
+      discoveries for this specific two-group comparison. Downshifted imputation can enlarge a fold change when
+      measurements are missing chiefly in one group. The workbook does not flag imputed values, so the affected
+      proteins cannot be identified from its intensity columns.
   note: The selection and symbol-mapping choices above were made during curation.
+enrichment_analyses:
+- id: ma500_string
+  gene_lists:
+  - signed_proteins
+  tool: STRING
+  method: The authors analyzed proteins with at least a 1.5-fold difference in either direction after 500 µM myristic
+    acid. They displayed networks at a minimum interaction score of 0.7 and omitted disconnected nodes.
+  annotation_source: Gene Ontology biological process
+  assessments:
+  - item: direction_separated
+    finding: ok
+    note: Figure S2 shows higher-abundance proteins and Figure S3 shows lower-abundance proteins.
+  - item: multiple_testing
+    finding: ok
+    note: Both figure legends give FDR values for selected GO terms, including cellular respiration in Figure
+      S2 (4.59 × 10⁻⁶) and mRNA metabolic process in Figure S3 (2.34 × 10⁻⁸). The figures give neither the adjustment
+      procedure nor a term-selection cutoff.
