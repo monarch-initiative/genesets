@@ -17,6 +17,20 @@ summary: Nothnagel et al. assayed the persistent expression response after trans
   in human preadipocytes. The RNA measurement follows drug washout and differentiation. The RNA contrast
   uses one immortalized preadipocyte line and does not estimate variation between donors.
 experiments:
+- id: rosi
+  description: Human A41hWAT-SVF-derived adipocytes. rosiglitazone throughout differentiation versus rosiglitazone
+    during the first seven days only. Both groups received the same initial induction. RNA was collected
+    at day 21, without TAK-981 priming in either arm.
+  assay: bulk_rna_seq
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  replicate_unit: Independent culture of the human A41hWAT-SVF line
+  groups:
+  - id: treated
+    label: rosiglitazone throughout differentiation
+  - id: reference
+    label: rosiglitazone during the first seven days only
 - id: expression
   description: Cells received TAK-981 or DMSO for 48 h before washout and adipogenic induction. Both groups
     received the standard differentiation regimen. RNA-seq was performed on the resulting adipocytes on
@@ -32,6 +46,28 @@ experiments:
   - id: control
     label: DMSO priming
 gene_lists:
+- id: rosi_up
+  experiment: rosi
+  made_by: authors
+  test_groups:
+  - treated
+  reference_groups:
+  - reference
+  selection: Supplementary Table 2, worksheet “deseq_rosi_DMSO_deseq2_resu”. Supplementary Table 2. Absolute
+    log2 fold change > 1 and adjusted P < 0.05. This record describes the higher rows.
+  gene_sets:
+  - LIT:NOTHNAGEL_A41HWAT_SVF_EXTENDED_ROSIGLITAZONE_UP
+- id: rosi_dn
+  experiment: rosi
+  made_by: authors
+  test_groups:
+  - treated
+  reference_groups:
+  - reference
+  selection: Supplementary Table 2, worksheet “deseq_rosi_DMSO_deseq2_resu”. Supplementary Table 2. Absolute
+    log2 fold change > 1 and adjusted P < 0.05. This record describes the lower rows.
+  gene_sets:
+  - LIT:NOTHNAGEL_A41HWAT_SVF_EXTENDED_ROSIGLITAZONE_DN
 - id: up
   made_by: authors
   experiment: expression
@@ -57,6 +93,32 @@ gene_lists:
   gene_sets:
   - LIT:NOTHNAGEL_A41HWAT_SVF_TAK981_PRIMING_DN
 enrichment_analyses:
+- id: rosi_go_up
+  gene_lists:
+  - rosi_up
+  method: Supplementary Table 3, worksheet Rosi_vs_DMSO_up_GO_BP_simpl. GO over-representation analysis
+    for the higher transcripts.
+  assessments:
+  - item: direction_separated
+    finding: ok
+    note: The cited worksheet reports this direction separately.
+  - item: multiple_testing
+    finding: ok
+    note: The worksheet reports p.adjust. The methods describe selecting representative terms with the
+      lowest BH-adjusted P.
+- id: rosi_go_dn
+  gene_lists:
+  - rosi_dn
+  method: Supplementary Table 3, worksheet Rosi_vs_DMSO_down_GO_BP_sim. GO over-representation analysis
+    for the lower transcripts.
+  assessments:
+  - item: direction_separated
+    finding: ok
+    note: The cited worksheet reports this direction separately.
+  - item: multiple_testing
+    finding: ok
+    note: The worksheet reports p.adjust. The methods describe selecting representative terms with the
+      lowest BH-adjusted P.
 - id: go_up
   gene_lists:
   - up

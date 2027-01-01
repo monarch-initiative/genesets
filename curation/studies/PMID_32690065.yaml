@@ -29,6 +29,21 @@ experiments:
   - id: reference
     label: vehicle for 24 h
   platform: Illumina HumanHT-12 v4 expression array
+- id: il17a
+  description: Primary human tracheal and bronchial smooth muscle cells. 3 ng/mL IL-17A for 24 h versus
+    vehicle for 24 h. The heading abbreviates IL-17A as IL-17. The test uses IL-17A alone across donors.
+    The adjacent combination-treatment block is a different comparison.
+  assay: expression_microarray
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  replicate_unit: Lung donor
+  groups:
+  - id: treated
+    label: 3 ng/mL IL-17A for 24 h
+  - id: reference
+    label: vehicle for 24 h
+  platform: Illumina HumanHT-12 v4 expression array
 gene_lists:
 - id: il13_list
   experiment: il13
@@ -43,10 +58,40 @@ gene_lists:
   gene_sets:
   - LIT:THOMPSON_AIRWAY_SMOOTH_MUSCLE_IL13_24H_UP
   - LIT:THOMPSON_AIRWAY_SMOOTH_MUSCLE_IL13_24H_DN
+- id: il17a_list
+  experiment: il17a
+  made_by: authors
+  test_groups:
+  - treated
+  reference_groups:
+  - reference
+  selection: Additional file 4, worksheet IL13, columns E–H, “IL-17 compared to vehicle”. Additional file
+    4, IL17A single-cytokine block. Use the released FDR < 1% rows and signed t statistic. The signed
+    signed t statistic separates higher and lower transcripts.
+  gene_sets:
+  - LIT:THOMPSON_AIRWAY_SMOOTH_MUSCLE_IL17A_24H_UP
+  - LIT:THOMPSON_AIRWAY_SMOOTH_MUSCLE_IL17A_24H_DN
 enrichment_analyses:
 - id: il13_pooled
   gene_lists:
   - il13_list
+  method: Figure 2a and Additional file 6 test overlap of the complete cytokine DEG list with asthma GWAS
+    genes.
+  background: Genes expressed on the array
+  n_background: 18279
+  assessments:
+  - item: direction_separated
+    finding: problem
+    note: Higher and lower transcripts enter one overlap test. The reported asthma GWAS overlap cannot
+      be assigned to either expression direction.
+    effect: weakens
+  - item: multiple_testing
+    finding: not_reported
+    note: The 1% FDR selects expression changes. Figure 2a does not identify a correction for the GWAS
+      overlap test.
+- id: il17a_pooled
+  gene_lists:
+  - il17a_list
   method: Figure 2a and Additional file 6 test overlap of the complete cytokine DEG list with asthma GWAS
     genes.
   background: Genes expressed on the array
