@@ -37,7 +37,9 @@ associations:
   recovery_status: annotation_supported
   insight: confirmatory
   curator_note: 41 of 110 genes carry this annotation. RPS19, RPS14, RPL15 and RPL28 exemplify the broad increase
-    in relative RNA encoding cytosolic ribosome components.
+    in relative RNA encoding cytosolic ribosome components. After library-size normalization, these scores
+    can also reflect changes in the share of reads contributed by other transcripts, including mitochondrial
+    RNA.
   evidence:
   - reference: url:https://ndownloader.figshare.com/files/35775512
     reference_title: Replogle et al., processed RPE1 normalized pseudobulk matrix, 1350_CCT6A_P1P2_ENSG00000146731
@@ -59,10 +61,10 @@ associations:
     reference_title: Mapping information-rich genotype-phenotype landscapes with genome-scale Perturb-seq.
     evidence_source: COMPUTATIONAL
     supports: NEUTRAL
-    snippet: For the RPE1 day 7 essential-scale experiment, we targeted (i) 20Q1 Cancer Dependency Map common
-      essential genes
-    explanation: The paper identifies the screen or comparison. The deposited data and GAF supply the member
-      evidence.
+    snippet: we compute the mean and standard deviation of expression within control cells and use these to
+      z-normalize expression.
+    explanation: The authors describe control-based normalization within each gem group. The deposited matrix
+      and GO annotations supply the member-level evidence.
 - term:
     id: GO:0030029
     label: actin filament-based process
@@ -73,8 +75,8 @@ associations:
   seed_source: curator_added
   recovery_status: annotation_supported
   insight: confirmatory
-  curator_note: 10 of 110 genes carry this annotation. MYL9, TPM2 and CALD1 are prominent higher actin-associated
-    transcripts. They occur alongside higher ACTA2 and TAGLN in the source list.
+  curator_note: 10 of 110 genes carry this annotation. MYL9, TPM2, CALD1, DSTN and GSN are among the higher
+    actin-associated transcripts.
   evidence:
   - reference: url:https://ndownloader.figshare.com/files/35775512
     reference_title: Replogle et al., processed RPE1 normalized pseudobulk matrix, 1350_CCT6A_P1P2_ENSG00000146731
@@ -113,4 +115,29 @@ associations:
     evidence_source: COMPUTATIONAL
     supports: SUPPORT
     explanation: With is_a and part_of propagation, 13/110 UP genes and 0/30 DN genes have this annotation.
+      Denominators include all selected genes.
+- term:
+    id: GO:0072331
+    label: signal transduction by p53 class mediator
+  aspect: biological_process
+  category: supporting_process
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: 5 of 110 genes carry this annotation. CDKN1A, RPS27L, MDM2, RPL26 and PLK2 had higher RNA scores.
+    This subset supports a p53-associated transcriptional response. The matrix does not measure p53 activity.
+  evidence:
+  - reference: url:https://ndownloader.figshare.com/files/35775512
+    reference_title: Replogle et al., processed RPE1 normalized pseudobulk matrix, 1350_CCT6A_P1P2_ENSG00000146731
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: 'Control-normalized Z for annotated members: CDKN1A +1.956, RPS27L +1.832, MDM2 +1.426, RPL26
+      +1.249, PLK2 +1.000.'
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human UniProt Gene Ontology annotations, August 2026
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: With is_a and part_of propagation, 5/110 UP genes and 0/30 DN genes have this annotation.
       Denominators include all selected genes.

@@ -36,7 +36,8 @@ associations:
   seed_source: curator_added
   recovery_status: annotation_supported
   curator_note: One of the 30 genes carries this annotation. CCT6A is the only lower carrier for its chaperonin
-    complex. The transcript decrease documents repression of the guide target.
+    complex. The transcript decrease documents repression of the guide target. The score is relative to the
+    normalized RNA pool and does not quantify chaperonin protein abundance.
   evidence:
   - reference: url:https://ndownloader.figshare.com/files/35775512
     reference_title: Replogle et al., processed RPE1 normalized pseudobulk matrix, 1350_CCT6A_P1P2_ENSG00000146731
@@ -53,10 +54,10 @@ associations:
     reference_title: Mapping information-rich genotype-phenotype landscapes with genome-scale Perturb-seq.
     evidence_source: COMPUTATIONAL
     supports: NEUTRAL
-    snippet: For the RPE1 day 7 essential-scale experiment, we targeted (i) 20Q1 Cancer Dependency Map common
-      essential genes
-    explanation: The paper identifies the screen or comparison. The deposited data and GAF supply the member
-      evidence.
+    snippet: we compute the mean and standard deviation of expression within control cells and use these to
+      z-normalize expression.
+    explanation: The authors describe control-based normalization within each gem group. The deposited matrix
+      and GO annotations supply the member-level evidence.
 - term:
     id: GO:0006325
     label: chromatin organization
@@ -106,4 +107,53 @@ associations:
     evidence_source: COMPUTATIONAL
     supports: SUPPORT
     explanation: With is_a and part_of propagation, 5/30 DN genes and 2/110 UP genes have this annotation.
+      Denominators include all selected genes.
+- term:
+    id: GO:0000398
+    label: mRNA splicing, via spliceosome
+  aspect: biological_process
+  category: supporting_process
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: 4 of 30 genes carry this annotation. SNRPB, SNRPD1, HNRNPA2B1 and HNRNPA3 had lower RNA scores.
+    These transcripts encode splicing-associated proteins. The matrix does not distinguish splice isoforms.
+  evidence:
+  - reference: url:https://ndownloader.figshare.com/files/35775512
+    reference_title: Replogle et al., processed RPE1 normalized pseudobulk matrix, 1350_CCT6A_P1P2_ENSG00000146731
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: 'Control-normalized Z for annotated members: HNRNPA2B1 -1.386, HNRNPA3 -1.157, SNRPB -1.045,
+      SNRPD1 -1.012.'
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human UniProt Gene Ontology annotations, August 2026
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: With is_a and part_of propagation, 4/30 DN genes and 0/110 UP genes have this annotation.
+      Denominators include all selected genes.
+- term:
+    id: GO:0006457
+    label: protein folding
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: 3 of 30 genes carry this annotation. CCT6A is the guide target. The other two carriers, HSPD1
+    and HSPE1, encode mitochondrial chaperones. Their relative RNA scores describe a small folding-associated
+    subset.
+  evidence:
+  - reference: url:https://ndownloader.figshare.com/files/35775512
+    reference_title: Replogle et al., processed RPE1 normalized pseudobulk matrix, 1350_CCT6A_P1P2_ENSG00000146731
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: 'Control-normalized Z for annotated members: CCT6A -1.727, HSPE1 -1.138, HSPD1 -1.088.'
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human UniProt Gene Ontology annotations, August 2026
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: With is_a and part_of propagation, 3/30 DN genes and 1/110 UP genes have this annotation.
       Denominators include all selected genes.
