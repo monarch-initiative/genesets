@@ -22,12 +22,32 @@ experiments:
     id: NCBITaxon:9606
     label: Homo sapiens
   assay: proteomics
-  replicate_unit: Cultured cells from the selected and control populations
+  replicate_unit: A cell-line protein preparation. The proteomic comparison used one preparation per arm and labeled
+    three peptide aliquots from each.
   groups:
   - id: test
     label: 4-hydroxytamoxifen-selected MCF-7-TamR population
+    n_replicates: 1
+    n_samples: 3
+    note: Three measured peptide aliquots from one preparation, labeled with TMT channels 129, 130 and 131.
   - id: reference
     label: Parental MCF-7 control cells
+    n_replicates: 1
+    n_samples: 3
+    note: Three measured peptide aliquots from one preparation, labeled with TMT channels 126, 127 and 128.
+  design: The resistant and parental populations were grown side by side for at least six months. The parental
+    population received 0.1% ethanol vehicle.
+  assessments:
+  - item: independent_replication
+    finding: problem
+    effect: weakens
+    note: The authors report that “the P-values were calculated from the three isobaric labels as analytical replicates
+      for each cell line sample.” The P values measure variation across labeled aliquots of one preparation per
+      population. They do not estimate variability across independently selected populations.
+  - item: comparison_group
+    finding: ok
+    note: The parental MCF-7 line was maintained alongside the selected line under the same culture conditions
+      with ethanol vehicle in place of 4-hydroxytamoxifen.
 gene_lists:
 - id: signed_proteins
   experiment: comparison
@@ -46,8 +66,9 @@ gene_lists:
   - item: error_rate_control
     finding: problem
     effect: weakens
-    note: The authors applied a nominal P < 0.05 and a control-derived fold-change filter. Neither supplies protein-level
-      false-discovery control for this selected list.
+    note: Selection used nominal P < 0.05 calculated across technical aliquots and a fold-change filter based
+      on control ratios. The study reports no correction for multiple comparisons among differential-abundance
+      tests.
 enrichment_analyses:
 - id: panther_pathways
   gene_lists:
