@@ -1,0 +1,82 @@
+study_id: PMID:36313580
+title: CREB3L1 and CREB3L2 control Golgi remodelling during decidualization of endometrial stromal cells.
+year: 2022
+publication_status:
+  status: current
+  checked_on: '2027-01-01'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2027-01-01'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+experiments:
+- id: thesc_6h
+  description: Human immortalized T-HESC endometrial stromal cells. six hours of 0.5 mM 8-bromo-cAMP plus
+    1 µM MPA versus basal cultures collected before stimulation. The authors sampled T-HESC cultures in
+    duplicate at baseline and after induction. Treatment and elapsed time differ together. The paper calls
+    the second reagent MPA (medroxyprogesterone).
+  assay: bulk_rna_seq
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  replicate_unit: T-HESC culture sample
+  groups:
+  - id: thesc_6h_test
+    label: six hours of 0.5 mM 8-bromo-cAMP plus 1 µM MPA
+    n_samples: 2
+  - id: thesc_6h_control
+    label: basal cultures collected before stimulation
+    n_samples: 2
+gene_lists:
+- id: thesc_6h_up
+  experiment: thesc_6h
+  made_by: authors
+  test_groups:
+  - thesc_6h_test
+  reference_groups:
+  - thesc_6h_control
+  selection: Supplementary Table S1 (Table1.XLSX), worksheet “6 vs 0”. Use DESeq2 padj < 0.01 and absolute
+    log2FoldChange > 0.5, with positive values higher at six hours. Keep the positive rows.
+  gene_sets:
+  - LIT:PITTARI_THESC_DECIDUALIZATION_6H_UP
+- id: thesc_6h_dn
+  experiment: thesc_6h
+  made_by: authors
+  test_groups:
+  - thesc_6h_test
+  reference_groups:
+  - thesc_6h_control
+  selection: Supplementary Table S1 (Table1.XLSX), worksheet “6 vs 0”. Use DESeq2 padj < 0.01 and absolute
+    log2FoldChange > 0.5, with positive values higher at six hours. Keep the negative rows.
+  gene_sets:
+  - LIT:PITTARI_THESC_DECIDUALIZATION_6H_DN
+enrichment_analyses:
+- id: thesc_6h_go_up
+  gene_lists:
+  - thesc_6h_up
+  tool: enrichR 3.0
+  method: Figure 2C and Table6.XLSX, worksheet “MF 6 vs 0”. Molecular-function over-representation for
+    higher six-hour transcripts.
+  assessments:
+  - item: direction_separated
+    finding: ok
+    note: The genes printed beside these terms match this polarity in the signed six-hour worksheet.
+  - item: multiple_testing
+    finding: ok
+    note: The workbook gives raw and adjusted P values for each reported GO term.
+- id: thesc_6h_go_dn
+  gene_lists:
+  - thesc_6h_dn
+  tool: enrichR 3.0
+  method: Figure 2C and Table5.XLSX, worksheet “CC 6 vs 0”. Cellular-component over-representation for
+    lower six-hour transcripts.
+  assessments:
+  - item: direction_separated
+    finding: ok
+    note: The genes printed beside these terms match this polarity in the signed six-hour worksheet.
+  - item: multiple_testing
+    finding: ok
+    note: The workbook gives raw and adjusted P values for each reported GO term.
