@@ -76,6 +76,12 @@ experiments:
       no on-target fold change or CPM from which to judge knockdown efficacy.
   - id: complement_gata4
     label: All complementary cells for GATA4 in this screen
+  - id: mef2c
+    label: MEF2C promoter CRISPRi, chr5:88883224-88884224
+    n_samples: 2332
+    note: Table S5 pools cells with guides to the region. The MEF2C expression ratio is 0.2035.
+  - id: complement_mef2c
+    label: All complementary cells for MEF2C in this screen
 gene_lists:
 - id: nkx2_5_up
   made_by: curator
@@ -207,3 +213,31 @@ gene_lists:
   n_genes: 33
   selection: WTC11-lenti-CMPilot, annotation TBX20_PROM1, region chr7:35253600-35254600. max(cpm_perturb,cpm_bg)
     ≥ 5 and fc ≤ 2/3, mapped to unique approved HGNC symbols. No additional p-value or FDR threshold.
+- id: mef2c_up
+  made_by: curator
+  experiment: wtc11_tf_pilot
+  test_groups:
+  - mef2c
+  reference_groups:
+  - complement_mef2c
+  direction: UP
+  gene_sets:
+  - LIT:SIVAKUMAR_WTC11_CM_CRISPRI_MEF2C_UP
+  n_genes: 389
+  selection: Table S5, WTC11-lenti-TFPerturbPilot, annotation MEF2C, chr5:88883224-88884224. fc ≥ 1.5
+    and max(cpm_perturb, cpm_bg) ≥ 5. No additional p-value or FDR cutoff. Map to unique approved HGNC
+    symbols.
+- id: mef2c_dn
+  made_by: curator
+  experiment: wtc11_tf_pilot
+  test_groups:
+  - mef2c
+  reference_groups:
+  - complement_mef2c
+  direction: DN
+  gene_sets:
+  - LIT:SIVAKUMAR_WTC11_CM_CRISPRI_MEF2C_DN
+  n_genes: 176
+  selection: Table S5, WTC11-lenti-TFPerturbPilot, annotation MEF2C, chr5:88883224-88884224. fc ≤ 2/3
+    and max(cpm_perturb, cpm_bg) ≥ 5. No additional p-value or FDR cutoff. Map to unique approved HGNC
+    symbols.
