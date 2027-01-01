@@ -17,6 +17,22 @@ summary: The study tests drug- and time-specific expression changes in iPSC-deri
   2g analyzes the complete DEG list for each contrast. Table S10 provides the signs for 0.5 µM CX-5461
   at 24 h.
 experiments:
+- id: dox24
+  description: Human iPSC-derived cardiomyocytes. 0.5 µM doxorubicin for 24 h versus vehicle for 24 h.
+    This six-donor experiment also tests other doses and exposure times. Only the 24-hour 0.5 µM doxorubicin
+    contrast enters the pair.
+  assay: bulk_rna_seq
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  replicate_unit: Donor
+  groups:
+  - id: treated
+    label: 0.5 µM doxorubicin for 24 h
+    n_samples: 6
+  - id: reference
+    label: vehicle for 24 h
+    n_samples: 6
 - id: expression
   description: Human iPSC-derived cardiomyocytes from six donors, treated with 0.5 µM CX-5461 or vehicle
     for 24 h.
@@ -33,6 +49,19 @@ experiments:
     label: vehicle
     n_samples: 6
 gene_lists:
+- id: dox24_list
+  experiment: dox24
+  made_by: authors
+  test_groups:
+  - treated
+  reference_groups:
+  - reference
+  selection: Supplementary Table S13, “0.5 µM DOX vs VEH at 24 hours (logFC > 0 = up in drug)”. Table
+    S13. Signed logFC with BH-adjusted P < 0.05. The signed log2 fold change separates higher and lower
+    transcripts.
+  gene_sets:
+  - LIT:PAUL_IPSC_CARDIOMYOCYTE_DOXORUBICIN_24H_UP
+  - LIT:PAUL_IPSC_CARDIOMYOCYTE_DOXORUBICIN_24H_DN
 - id: supplement
   gene_sets:
   - LIT:PAUL_IPSC_CARDIOMYOCYTE_CX5461_24H_UP
@@ -46,6 +75,27 @@ gene_lists:
   selection: Table S10 rows with adjusted P < 0.05, separated by the sign of logFC.
   n_genes: 278
 enrichment_analyses:
+- id: dox24_pooled
+  gene_lists:
+  - dox24_list
+  tool: clusterProfiler 4.10.1
+  method: Figure 2g analyzes the pooled 9,828 DEGs after 24 h of 0.5 µM doxorubicin. The authors report
+    no significant processes at the later time points at this dose.
+  background: All expressed genes in the dataset
+  n_background: 14279
+  cutoff: GO FDR-adjusted P < 0.05
+  assessments:
+  - item: direction_separated
+    finding: problem
+    note: Higher and lower genes were tested together. A null result for the pooled contrast does not
+      establish a null result for either arm.
+    effect: weakens
+  - item: multiple_testing
+    finding: ok
+    note: The enrichment methods specify an FDR-adjusted threshold.
+    quotes:
+    - reference: PMID:41543508
+      snippet: GO terms with FDR-adjusted P < 0.05 are considered significant.
 - id: figure_2g
   gene_lists:
   - supplement
