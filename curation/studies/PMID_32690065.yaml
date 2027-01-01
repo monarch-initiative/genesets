@@ -14,6 +14,21 @@ provenance:
   - supplement
   review_status: draft
 experiments:
+- id: il13_il17a_joint
+  description: Primary human airway smooth muscle cells. 10 ng/mL IL-13 plus 3 ng/mL IL-17A for 24 hours
+    versus vehicle for 24 hours. The combined-treatment contrast includes lung donors across asthma status.
+    Comparing the mixture with vehicle cannot isolate either cytokine’s contribution or test an interaction.
+  assay: expression_microarray
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  replicate_unit: Lung donor
+  groups:
+  - id: il13_il17a_joint_test
+    label: 10 ng/mL IL-13 plus 3 ng/mL IL-17A for 24 hours
+  - id: il13_il17a_joint_control
+    label: vehicle for 24 hours
+  platform: Illumina HumanHT-12 v4 expression array
 - id: il13
   description: Primary human tracheal and bronchial smooth muscle cells. 10 ng/mL IL-13 for 24 h versus
     vehicle for 24 h. The single-cytokine comparison pools donors across asthma status. The adjacent columns
@@ -30,6 +45,18 @@ experiments:
     label: vehicle for 24 h
   platform: Illumina HumanHT-12 v4 expression array
 gene_lists:
+- id: il13_il17a_joint_both
+  experiment: il13_il17a_joint
+  made_by: authors
+  test_groups:
+  - il13_il17a_joint_test
+  reference_groups:
+  - il13_il17a_joint_control
+  selection: Additional file 4, worksheet “IL13”, columns I–L. Use the released combined-treatment rows
+    at FDR < 1% and separate by the sign of the t statistic.
+  gene_sets:
+  - LIT:THOMPSON_AIRWAY_SMOOTH_MUSCLE_IL13_IL17A_24H_UP
+  - LIT:THOMPSON_AIRWAY_SMOOTH_MUSCLE_IL13_IL17A_24H_DN
 - id: il13_list
   experiment: il13
   made_by: authors
@@ -44,6 +71,23 @@ gene_lists:
   - LIT:THOMPSON_AIRWAY_SMOOTH_MUSCLE_IL13_24H_UP
   - LIT:THOMPSON_AIRWAY_SMOOTH_MUSCLE_IL13_24H_DN
 enrichment_analyses:
+- id: il13_il17a_joint_gwas
+  gene_lists:
+  - il13_il17a_joint_both
+  method: Figure 2a and Additional file 6 compare the combined-cytokine DEGs with genes near asthma GWAS
+    variants.
+  background: Genes expressed on the array
+  n_background: 18279
+  assessments:
+  - item: direction_separated
+    finding: problem
+    note: The overlap test used both directions together, so its result cannot be attributed to either
+      expression arm.
+    effect: weakens
+  - item: multiple_testing
+    finding: not_reported
+    note: The 1% FDR defines the differential-expression list. Figure 2a does not specify a multiple-testing
+      adjustment for GWAS overlap.
 - id: il13_pooled
   gene_lists:
   - il13_list
