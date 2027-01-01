@@ -16,7 +16,7 @@ summary: The global expression comparisons use complementary cells from the scre
   relative to that mixture of perturbations.
   Table S5 reports log(pval)-hypergeom for the initial test and Significance_score for the
   background-corrected log p-value. Its pval-empirical column counts background draws with a smaller
-  p-value. For the NKX2-5, TBX5 and GATA4 pairs, curation selected among reported rows by fold change and CPM alone,
+  p-value. For these curated global expression pairs, curation selected among reported rows by fold change and CPM alone,
   without an additional p-value or FDR cutoff. The paper specifies FDR < 0.1 for its Manhattan plots.
 experiments:
 - id: wtc11_cm_pilot
@@ -54,6 +54,13 @@ experiments:
   platform: Perturb-seq
   replicate_unit: Guide-bearing cells pooled by targeted region in Table S5.
   groups:
+  - id: hand1
+    label: HAND1 promoter CRISPRi, chr5:154478264-154479264
+    n_samples: 2666
+    note: The cell count pools guides to the region. Table S5 reports a HAND1 expression ratio
+      of 0.230 relative to the complementary cells in this screen.
+  - id: complement_hand1
+    label: All complementary cells for HAND1 in this screen
   - id: gata4
     label: GATA4 promoter CRISPRi, chr8:11707313-11708313
     n_samples: 2212
@@ -116,6 +123,32 @@ gene_lists:
   n_genes: 46
   selection: WTC11-lenti-CMPilot, annotation TBX5_PROM1, region chr12:114405644-114406644. max(cpm_perturb,cpm_bg)
     ≥ 5 and fc ≤ 2/3, mapped to unique approved HGNC symbols.
+- id: hand1_up
+  made_by: curator
+  experiment: wtc11_tf_pilot
+  test_groups:
+  - hand1
+  reference_groups:
+  - complement_hand1
+  direction: UP
+  gene_sets:
+  - LIT:SIVAKUMAR_WTC11_CM_CRISPRI_HAND1_UP
+  n_genes: 126
+  selection: WTC11-lenti-TFPerturbPilot, annotation HAND1, region chr5:154478264-154479264. max(cpm_perturb,cpm_bg)
+    ≥ 5 and fc ≥ 1.5, mapped to unique approved HGNC symbols. No additional p-value or FDR threshold.
+- id: hand1_dn
+  made_by: curator
+  experiment: wtc11_tf_pilot
+  test_groups:
+  - hand1
+  reference_groups:
+  - complement_hand1
+  direction: DN
+  gene_sets:
+  - LIT:SIVAKUMAR_WTC11_CM_CRISPRI_HAND1_DN
+  n_genes: 205
+  selection: WTC11-lenti-TFPerturbPilot, annotation HAND1, region chr5:154478264-154479264. max(cpm_perturb,cpm_bg)
+    ≥ 5 and fc ≤ 2/3, mapped to unique approved HGNC symbols. No additional p-value or FDR threshold.
 - id: gata4_up
   made_by: curator
   experiment: wtc11_tf_pilot
