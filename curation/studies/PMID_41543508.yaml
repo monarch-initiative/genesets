@@ -33,6 +33,22 @@ experiments:
   - id: dox3h_control
     label: time-matched vehicle
     n_samples: 6
+- id: cx100nm_48h
+  description: Human iPSC-derived cardiomyocytes. 100 nM CX-5461, 48 hours versus DMSO vehicle, 48 hours.
+    Six iPSC donors contributed cardiomyocyte samples. The DMSO vehicle was volume-matched to the highest
+    drug concentration.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: bulk_rna_seq
+  replicate_unit: iPSC donor
+  groups:
+  - id: cx100nm_48h_test
+    label: 100 nM CX-5461, 48 hours
+    n_samples: 6
+  - id: cx100nm_48h_control
+    label: DMSO vehicle, 48 hours
+    n_samples: 6
 - id: dox24
   description: Human iPSC-derived cardiomyocytes. 0.5 µM doxorubicin for 24 h versus vehicle for 24 h.
     This six-donor experiment also tests other doses and exposure times. Only the 24-hour 0.5 µM doxorubicin
@@ -115,6 +131,37 @@ gene_lists:
   gene_sets:
   - LIT:PAUL_IPSC_CARDIOMYOCYTE_DOXORUBICIN_3H_UP
   - LIT:PAUL_IPSC_CARDIOMYOCYTE_DOXORUBICIN_3H_DN
+- id: cx100nm_48h_up
+  experiment: cx100nm_48h
+  made_by: curator
+  test_groups:
+  - cx100nm_48h_test
+  reference_groups:
+  - cx100nm_48h_control
+  direction: UP
+  n_genes: 24
+  selection: Supplementary Table S5. Use BH-adjusted P < 0.05 and the signed logFC. Resolve Entrez IDs
+    before gene symbols. Retain the higher direction.
+  gene_sets:
+  - LIT:PAUL_IPSC_CARDIOMYOCYTE_CX5461_100NM_48H_UP
+- id: cx100nm_48h_dn
+  experiment: cx100nm_48h
+  made_by: curator
+  test_groups:
+  - cx100nm_48h_test
+  reference_groups:
+  - cx100nm_48h_control
+  direction: DN
+  n_genes: 293
+  selection: Supplementary Table S5. Use BH-adjusted P < 0.05 and the signed logFC. Resolve Entrez IDs
+    before gene symbols. Retain the lower direction.
+  gene_sets:
+  - LIT:PAUL_IPSC_CARDIOMYOCYTE_CX5461_100NM_48H_DN
+- id: cx100nm_48h_pooled
+  experiment: cx100nm_48h
+  made_by: authors
+  n_genes: 318
+  selection: All significantly changed source genes from both directions before HGNC mapping.
 - id: dox24_list
   experiment: dox24
   made_by: authors
@@ -199,6 +246,27 @@ enrichment_analyses:
   - item: multiple_testing
     finding: ok
     note: The enrichment methods specify an FDR-adjusted threshold.
+    quotes:
+    - reference: PMID:41543508
+      snippet: GO terms with FDR-adjusted P < 0.05 are considered significant.
+- id: cx100nm_48h_pooled_go
+  gene_lists:
+  - cx100nm_48h_pooled
+  tool: clusterProfiler 4.10.1
+  background: Expressed genes in the cardiomyocyte dataset
+  n_background: 14279
+  cutoff: GO FDR-adjusted P < 0.05
+  method: Figure 2g analyzes the combined differential list for this dose and time. The authors highlight
+    chromosome segregation and DNA replication across the low-dose comparisons.
+  assessments:
+  - item: direction_separated
+    finding: problem
+    effect: weakens
+    note: The authors tested both directions together. The pooled result cannot be assigned to either
+      arm separately.
+  - item: multiple_testing
+    finding: ok
+    note: The GO analysis uses an FDR threshold.
     quotes:
     - reference: PMID:41543508
       snippet: GO terms with FDR-adjusted P < 0.05 are considered significant.

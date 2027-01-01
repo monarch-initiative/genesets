@@ -1,0 +1,71 @@
+study_id: PMID:34031411
+title: In vivo genome-wide CRISPR screen reveals breast cancer vulnerabilities and synergistic mTOR/Hippo targeted
+  combination therapy.
+year: 2021
+publication_status:
+  status: current
+  checked_on: '2027-01-01'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2027-01-01'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: Dai and colleagues screened human triple-negative breast cancer cells for knockouts selected during
+  xenograft growth.
+experiments:
+- id: screen
+  description: Dai and colleagues screened human triple-negative breast cancer cells for knockouts selected
+    during xenograft growth.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: crispr_or_rnai_screen
+  replicate_unit: pooled cell culture
+  groups:
+  - id: selected
+    label: Human SUM159 tumor cells recovered after growth in mouse xenografts
+  - id: baseline
+    label: Input library-transduced human SUM159 cells before transplantation
+  cell_lines:
+  - name: SUM159PT
+gene_lists:
+- id: enriched
+  gene_sets:
+  - LIT:DAI_SUM159_XENOGRAFT_FITNESS_ENRICHED
+  made_by: authors
+  experiment: screen
+  test_groups:
+  - selected
+  reference_groups:
+  - baseline
+  direction: NA
+  selection: Supplementary Table 1 of the Supplementary Information, “Positive Hit Rank”. The membership comprises
+    all 46 positively selected gene rows. The authors used FDR < 0.25 and at least two enriched guides. KIRREL
+    is recorded under its current symbol KIRREL1.
+enrichment_analyses:
+- id: figure4a
+  gene_lists:
+  - enriched
+  tool: Enrichr
+  method: KEGG enrichment of positively selected xenograft hits, Figure 4a
+  annotation_source: KEGG
+  assessments:
+  - item: direction_separated
+    finding: ok
+    note: Figure 4a analyses all 46 positive selection hits separately from the negative selection list in
+      Figure 2a.
+  - item: multiple_testing
+    finding: ok
+    note: Figure 4a source data give adjusted P = 0.0305 for Hippo and 0.0314 for mTOR. The displayed log values
+      match these adjusted results.
+  - item: settings_reported
+    finding: not_reported
+    note: The screen paper identifies KEGG, Enrichr and a P < 0.05 display cutoff. It does not specify a KEGG
+      release or the Enrichr version.
+  - item: background
+    finding: not_reported
+    note: The source worksheet supplies term overlaps, but the paper does not state the input background used
+      for Enrichr.
