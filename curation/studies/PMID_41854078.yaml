@@ -1,0 +1,97 @@
+study_id: PMID:41854078
+title: Transient SUMOylation inhibition in human pre-adipocytes stably imprints a transcriptional beiging
+  fate.
+year: 2026
+publication_status:
+  status: current
+  checked_on: '2026-12-31'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2026-12-31'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: Nothnagel et al. assayed the persistent expression response after transient inhibition of SUMOylation
+  in human preadipocytes. The RNA measurement follows drug washout and differentiation. The RNA contrast
+  uses one immortalized preadipocyte line and does not estimate variation between donors.
+experiments:
+- id: expression
+  description: Cells received TAK-981 or DMSO for 48 h before washout and adipogenic induction. Both groups
+    received the standard differentiation regimen. RNA-seq was performed on the resulting adipocytes on
+    day 21.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: bulk_rna_seq
+  replicate_unit: Biological replicate of an hTERT A41hWAT-SVF culture assayed after differentiation.
+  groups:
+  - id: treated
+    label: 0.5 µM TAK-981 priming
+  - id: control
+    label: DMSO priming
+gene_lists:
+- id: up
+  made_by: authors
+  experiment: expression
+  test_groups:
+  - treated
+  reference_groups:
+  - control
+  selection: Supplementary Table 2, UP rows. The signed deseq_TAK_DMSO_deseq2_results worksheet was filtered
+    at adjusted P < 0.05 and absolute log2 fold change > 1. Ensembl
+    rows without a unique approved HGNC symbol were excluded.
+  gene_sets:
+  - LIT:NOTHNAGEL_A41HWAT_SVF_TAK981_PRIMING_UP
+- id: down
+  made_by: authors
+  experiment: expression
+  test_groups:
+  - treated
+  reference_groups:
+  - control
+  selection: Supplementary Table 2, DN rows. The signed deseq_TAK_DMSO_deseq2_results worksheet was filtered
+    at adjusted P < 0.05 and absolute log2 fold change > 1. Ensembl
+    rows without a unique approved HGNC symbol were excluded.
+  gene_sets:
+  - LIT:NOTHNAGEL_A41HWAT_SVF_TAK981_PRIMING_DN
+enrichment_analyses:
+- id: go_up
+  gene_lists:
+  - up
+  tool: clusterProfiler 4.12.6
+  method: A separate GO BP over-representation analysis for this sign is reported in Supplementary Table
+    3. Semantically similar terms were reduced using their adjusted P-values.
+  n_background: 18888
+  assessments:
+  - item: background
+    finding: not_reported
+    note: All BgRatio denominators in the worksheet are 18,888. The paper and worksheet do not
+      identify which genes formed this universe or whether it was restricted to tested transcripts.
+  - item: multiple_testing
+    finding: ok
+    note: The enrichment worksheet reports p.adjust, and the methods identify the adjustment used to choose
+      representative terms.
+    quotes:
+    - reference: PMID:41854078
+      snippet: the term with the lowest Benjamini–Hochberg-adjusted P-value
+- id: go_down
+  gene_lists:
+  - down
+  tool: clusterProfiler 4.12.6
+  method: A separate GO BP over-representation analysis for this sign is reported in Supplementary Table
+    3. Semantically similar terms were reduced using their adjusted P-values.
+  n_background: 18888
+  assessments:
+  - item: background
+    finding: not_reported
+    note: All BgRatio denominators in the worksheet are 18,888. The paper and worksheet do not
+      identify which genes formed this universe or whether it was restricted to tested transcripts.
+  - item: multiple_testing
+    finding: ok
+    note: The enrichment worksheet reports p.adjust, and the methods identify the adjustment used to choose
+      representative terms.
+    quotes:
+    - reference: PMID:41854078
+      snippet: the term with the lowest Benjamini–Hochberg-adjusted P-value
