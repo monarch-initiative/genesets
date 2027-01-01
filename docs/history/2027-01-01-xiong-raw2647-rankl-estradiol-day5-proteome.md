@@ -7,3 +7,5 @@ Qualifying source entries: 124 higher and 231 lower. After gene mapping and dedu
 [Supplementary Material 1, Sheet1](https://pmc-oa-opendata.s3.amazonaws.com/PMC4450280.1/596789.f1.xlsx) · SHA-256 `600037ccc8c145ba9950a4e13705f340a09f695aa0a05269a8115aea598d9d77`.
 
 Curated with OpenAI Codex (`gpt-6.2-astra`, reasoning effort `xhigh`).
+
+Review revision. Checked the two proton-pump subunit ratios against Sheet1 and the osteoclast differentiation annotations against the mouse GAF. Removed the response-to-estradiol terms, narrowed the core interpretations to the annotated proteins and documented uncertainty at the fixed ratio cutoffs in the study record.
