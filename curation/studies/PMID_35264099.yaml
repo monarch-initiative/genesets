@@ -59,19 +59,44 @@ enrichment_analyses:
   gene_lists:
   - up
   tool: clusterProfiler
-  method: Sign-specific GO enrichment, CvsB_Up. The table reports adjusted P-value as reported in the
-    signed worksheet.
+  method: GO over-representation analysis of the higher genes. Additional file 4, worksheet CvsB_Up. https://pmc-oa-opendata.s3.amazonaws.com/PMC8905835.1/12863_2022_1027_MOESM4_ESM.xlsx
   assessments:
   - item: direction_separated
     finding: ok
     note: Separate published workbooks or sheets report the higher and lower gene lists.
+  - item: background
+    finding: not_reported
+    note: Additional file 4 gives BgRatio denominators by ontology (BP 13,931, MF 14,044). The paper and
+      workbook do not specify how the genes eligible for testing were chosen.
+  - item: multiple_testing
+    finding: ok
+    note: The GO enrichment worksheet reports raw and adjusted P values. The GO methods specify a corrected
+      cutoff but do not name the adjustment procedure for this enrichment.
+    quotes:
+    - reference: PMID:35264099
+      snippet: GO terms with corrected P value < 0.05 were considered significantly enriched by differential
+        expressed genes.
+  cutoff: Corrected GO enrichment P < 0.05.
 - id: go_dn
   gene_lists:
   - dn
   tool: clusterProfiler
-  method: Sign-specific GO enrichment, CvsB_Down. The table reports adjusted P-value as reported in the
-    signed worksheet.
+  method: GO over-representation analysis of the lower genes. Additional file 4, worksheet CvsB_Down.
+    https://pmc-oa-opendata.s3.amazonaws.com/PMC8905835.1/12863_2022_1027_MOESM4_ESM.xlsx
   assessments:
   - item: direction_separated
     finding: ok
     note: Separate published workbooks or sheets report the higher and lower gene lists.
+  - item: background
+    finding: not_reported
+    note: Additional file 4 gives BgRatio denominators by ontology (BP 13,931, CC 14,714, MF 14,044).
+      The paper and workbook do not specify how the genes eligible for testing were chosen.
+  - item: multiple_testing
+    finding: ok
+    note: The GO enrichment worksheet reports raw and adjusted P values. The GO methods specify a corrected
+      cutoff but do not name the adjustment procedure for this enrichment.
+    quotes:
+    - reference: PMID:35264099
+      snippet: GO terms with corrected P value < 0.05 were considered significantly enriched by differential
+        expressed genes.
+  cutoff: Corrected GO enrichment P < 0.05.
