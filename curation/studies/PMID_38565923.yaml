@@ -1,0 +1,50 @@
+study_id: PMID:38565923
+title: A spatiotemporal proteomic map of human adipogenesis.
+year: 2024
+publication_status:
+  status: current
+  checked_on: '2027-01-01'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2027-01-01'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: Klingelhuber et al. profiled human adipose progenitor cells on day six of adipogenesis after early C19orf12
+  knockdown.
+experiments:
+- id: day6
+  description: Day-six protein abundances after siRNA treatment before adipogenic induction.
+  assay: proteomics
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  replicate_unit: Three knockdown and four control sample intensities in the proteome worksheet.
+  groups:
+  - id: kd
+    label: C19orf12 siRNA
+  - id: sc
+    label: Control siRNA
+gene_lists:
+- id: signed_proteins
+  experiment: day6
+  made_by: authors
+  gene_sets:
+  - LIT:KLINGELHUBER_HAPC_C19ORF12_KNOCKDOWN_DAY6_PROTEOME_UP
+  - LIT:KLINGELHUBER_HAPC_C19ORF12_KNOCKDOWN_DAY6_PROTEOME_DN
+  test_groups:
+  - kd
+  reference_groups:
+  - sc
+  selection: Protein groups marked with a plus in worksheet S10I KD proteome were split by the difference in mean
+    log2 intensity between knockdown and control. The 2514 flagged rows had reported q values from 0 to 0.0498536.
+    The lowest unflagged numeric q value was 0.0500453.
+  assessments:
+  - item: error_rate_control
+    finding: problem
+    effect: weakens
+    note: 'The paper’s general two-condition methods specify a permutation-based FDR below 0.01. The S10I flags
+      match a q-value threshold of 0.05: 1215 of the 2514 flagged rows have q below 0.01. These curated lists
+      reproduce the deposited flag, so the stricter general cutoff cannot be claimed for this contrast.'
