@@ -12,7 +12,8 @@ provenance:
   - full_text
   - supplement
   review_status: draft
-summary: Zhang et al. measured phosphopeptide abundance in Washed human platelets.
+summary: Zhang et al. measured phosphopeptide abundance in washed human platelets after Fruitflow or control pretreatment
+  followed by collagen stimulation.
 experiments:
 - id: comparison
   description: Washed human platelets. Fruitflow pretreatment versus vehicle before collagen activation in both
@@ -27,6 +28,12 @@ experiments:
     label: Fruitflow before collagen
   - id: reference
     label: Control before collagen
+  assessments:
+  - item: independent_replication
+    finding: not_reported
+    note: Figure 3A and the Supplement 4 intensity columns show four samples per condition. The paper and Supplement
+      1 do not identify the number of independent donors or explain whether each numbered pair came from the same
+      donor.
 gene_lists:
 - id: signed_proteins
   experiment: comparison
@@ -38,14 +45,43 @@ gene_lists:
   - test
   reference_groups:
   - reference
-  selection: Supplement 3, Table 2. Washed platelets received 100 μg/mL Fruitflow for 10 minutes before collagen
-    stimulation for 10 minutes. Supplement 3, Table 2 reports FF/CONTROL phosphopeptide ratios and nominal t-test
-    P values. All 103 listed rows have P < 0.05 and a ratio above two or below 0.5. The curator split the rows
-    by ratio and omitted two genes with opposing sites.
+  selection: The curator split all 103 phosphopeptide rows in Supplement 3, Table 2 by the FF/CONTROL ratio. All
+    66 higher rows had ratios above 2 and all 37 lower rows had ratios below 0.5, with nominal P < 0.05. All rows
+    mapped. RGS18 had opposite changes at Ser28 and Ser49, as did TLN1 at Ser2051 and Ser425. Excluding these
+    two genes from both arms left 57 higher and 28 lower gene symbols.
   assessments:
   - item: error_rate_control
     finding: problem
     effect: weakens
-    note: The supplement supplies a t-test P value for each phosphopeptide. A nominal P cutoff across sites does
-      not control the list-wide false discovery rate. The identification FDR pertains to peptide identification.
-  note: The selection and symbol-mapping choices above were made during curation.
+    note: The methods specify a two-tailed paired Student’s t-test. The supplement gives a nominal P value for
+      each phosphopeptide. The reported identification FDR applies to the mass-spectrometry search. No site-wise
+      multiple-testing adjustment is reported for differential phosphopeptide abundance.
+    quotes:
+    - reference: PMID:34646142
+      snippet: two-tail paired Student’s t-test
+  note: The Results attribute MAPKAPK2, MAPK14, MAPKAP1 and MAP4K2 to Supplement 3, Table 2. None appears among
+    its 103 deposited rows under a matching gene symbol or protein accession. The source discrepancy leaves these
+    four proteins outside the curated sets. The separate p38 immunoblot is not a Table 2 measurement.
+- id: author_phosphopeptides
+  experiment: comparison
+  made_by: authors
+  selection: Supplement 3, Table 2 lists 66 higher and 37 lower phosphopeptides in the comparison plotted in Figure
+    3. Figure 3D reports processes for the two directions. The paper does not give the precise gene identifiers
+    submitted to DAVID.
+enrichment_analyses:
+- id: fig3d_david
+  gene_lists:
+  - author_phosphopeptides
+  tool: DAVID
+  method: Figure 3D presents Gene Ontology biological process categories for higher and lower phosphopeptides
+    separately.
+  annotation_source: Gene Ontology biological process
+  assessments:
+  - item: background
+    finding: not_reported
+    note: The paper does not state which proteins formed the DAVID background or whether it was restricted to
+      phosphoproteins measured in this experiment.
+  - item: multiple_testing
+    finding: not_reported
+    note: Figure 3D labels the axis −log10(P-value). The methods and figure do not specify a GO term multiple-testing
+      correction. The mass-spectrometry identification FDR applies to a different analysis.

@@ -9,10 +9,10 @@ n_genes: 57
 description: 'Washed human platelets. Fruitflow pretreatment versus vehicle before collagen activation in both
   groups. Washed platelets received 100 μg/mL Fruitflow for 10 minutes before collagen stimulation for 10 minutes.
   Supplement 3, Table 2 reports FF/CONTROL phosphopeptide ratios and nominal t-test P values. All 103 listed rows
-  have P < 0.05 and a ratio above two or below 0.5. The curator split the rows by ratio and omitted two genes
-  with opposing sites. Ratios above two give the higher-phosphorylation arm. Of 66 qualifying source rows, 57
-  distinct genes were retained in this arm after mapping. Both groups received collagen. Each direction describes
-  a phosphosite measurement. Source: https://pmc-oa-opendata.s3.amazonaws.com/PMC8502824.1/Table2.xlsx'
+  have P < 0.05 and a ratio above two or below 0.5. The curator split the rows by ratio and omitted RGS18 and
+  TLN1 because each had sites changing in both directions. Ratios above two give the higher-phosphorylation arm.
+  Of 66 qualifying source rows, 57 distinct genes were retained in this arm after mapping. Both groups received
+  collagen. Each direction describes a phosphosite measurement. Source: https://pmc-oa-opendata.s3.amazonaws.com/PMC8502824.1/Table2.xlsx'
 study_records:
 - PMID:34646142
 series: SERIES:ZHANG_HUMAN_PLATELET_FRUITFLOW_COLLAGEN_PHOSPHOPROTEOME
@@ -47,14 +47,13 @@ associations:
     id: GO:0030168
     label: platelet activation
   aspect: biological_process
-  category: supporting_process
-  confidence: medium
+  category: marker_driven_plausible
+  confidence: low
   specificity: broadly_expressed
   seed_source: curator_added
   recovery_status: annotation_supported
-  curator_note: 2 of 57 members carry human GO annotations to this term or its descendants, including F2RL3 and
-    FLNA. Both conditions received collagen. Higher phosphorylation on these proteins describes a treatment-associated
-    change within activated platelets.
+  curator_note: F2RL3 and FLNA are the only two annotated carriers among the 57 genes. Both groups received collagen.
+    Higher phosphorylation on these two proteins does not establish an increase in platelet activation.
   insight: confirmatory
   evidence:
   - reference: PMID:34646142
@@ -64,6 +63,28 @@ associations:
     evidence_source: IN_VITRO
     explanation: The paper documents the experimental comparison. The signed membership comes from Supplement
       3, Table 2. The GO interpretation is based on the listed proteins.
+- term:
+    id: GO:0007266
+    label: Rho protein signal transduction
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: Three of 57 genes are annotated to this term or its descendants. ARHGAP1, ROCK1 and ROCK2 carried
+    phosphopeptides at higher abundance after Fruitflow pretreatment. Site increases do not establish net Rho
+    activity.
+  insight: confirmatory
+  evidence:
+  - reference: PMID:34646142
+    reference_title: Water-Soluble Tomato Extract Fruitflow Alters the Phosphoproteomic Profile of Collagen-Stimulated
+      Platelets.
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    explanation: The paper and Figure 3D identify Rho signaling among the processes in the higher arm. The three
+      annotated carriers come from the Supplement 3 membership.
+    snippet: Rho protein signal transduction, and actin polymerization
 published_analyses:
 - reference: PMID:34646142
   reference_title: Water-Soluble Tomato Extract Fruitflow Alters the Phosphoproteomic Profile of Collagen-Stimulated
@@ -77,3 +98,4 @@ published_analyses:
     mapping and the exclusion of genes with opposing site directions.
   summary: The reported higher-arm processes include cell-cell adhesion, Rho signaling and actin polymerization.
     The reported lower-arm processes include regulation of GTPase activity and platelet aggregation.
+  tool: DAVID
