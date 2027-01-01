@@ -15,6 +15,20 @@ provenance:
 summary: Hermes 3C melanocytes were profiled after MITF-M siRNA. Table S2 gives distinct higher and lower
   expression lists.
 experiments:
+- id: hermes4c
+  description: Human Hermes 4C melanocytes. MITF-M siRNA in Hermes 4C versus 4C control. The 4C_contr
+    and 4C_siMITF expression columns confirm the sign in every row. These are parental Hermes 4C cells
+    carrying MC1R variants.
+  assay: bulk_rna_seq
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  replicate_unit: Hermes 4C culture
+  groups:
+  - id: treated
+    label: MITF-M siRNA in Hermes 4C
+  - id: reference
+    label: 4C control
 - id: expression
   description: MITF-M siRNA versus 3C control cells in human Hermes 3C melanocytes.
   taxon:
@@ -28,6 +42,26 @@ experiments:
   - id: control
     label: 3C control cells
 gene_lists:
+- id: hermes4c_list
+  experiment: hermes4c
+  made_by: authors
+  test_groups:
+  - treated
+  reference_groups:
+  - reference
+  selection: Supplementary Table 2, worksheets “Up in 4c” and “Down in 4c”. Supplementary Table 2. Keep
+    the two signed 4C lists. Confirm signs against control and knockdown expression. The listed P values
+    are nominal. The signed log2 fold change separates higher and lower transcripts.
+  gene_sets:
+  - LIT:LAVELLE_HERMES_4C_MITFM_SIRNA_UP
+  - LIT:LAVELLE_HERMES_4C_MITFM_SIRNA_DN
+  assessments:
+  - item: error_rate_control
+    finding: problem
+    note: The authors selected nominal P < 0.05 and absolute log2 fold change > 1. Table S2 gives nominal
+      p_value without an adjusted column. This selection leaves the transcriptome-wide false discovery
+      rate uncontrolled.
+    effect: weakens
 - id: supplement
   gene_sets:
   - LIT:LAVELLE_HERMES_3C_MITFM_SIRNA_UP
@@ -49,6 +83,34 @@ gene_lists:
     note: Table S2 supplies nominal p_value and the paper selects DEGs at p < 0.05 and absolute log2 fold
       change > 1. False discovery across the tested transcripts is uncontrolled by that rule.
 enrichment_analyses:
+- id: hermes4c_go_up
+  gene_lists:
+  - hermes4c_list
+  method: Figure 2A and Figure S2D, higher transcripts after MITF knockdown in Hermes 4C.
+  assessments:
+  - item: direction_separated
+    finding: ok
+    note: The cited panel reports this direction separately.
+  - item: multiple_testing
+    finding: ok
+    note: The ontology methods state a q-value threshold for pathways and ontologies.
+    quotes:
+    - reference: PMID:32605315
+      snippet: all ontologies and pathways are q < 0.05
+- id: hermes4c_go_dn
+  gene_lists:
+  - hermes4c_list
+  method: Figure 2A and Figure S2E, lower transcripts after MITF knockdown in Hermes 4C.
+  assessments:
+  - item: direction_separated
+    finding: ok
+    note: The cited panel reports this direction separately.
+  - item: multiple_testing
+    finding: ok
+    note: The ontology methods state a q-value threshold for pathways and ontologies.
+    quotes:
+    - reference: PMID:32605315
+      snippet: all ontologies and pathways are q < 0.05
 - id: hermes_3c_directional_go
   gene_lists:
   - supplement
