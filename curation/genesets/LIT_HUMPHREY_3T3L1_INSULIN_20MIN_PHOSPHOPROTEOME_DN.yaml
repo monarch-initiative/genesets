@@ -6,14 +6,11 @@ taxon:
   label: Mus musculus
 direction: DN
 n_genes: 140
-description: 'Differentiated mouse 3T3-L1 adipocytes. 100 nM insulin for 20 minutes versus serum-starved vehicle
-  control. The curator selected class I sites with matching Positive or Negative insulin-response calls in the
-  LY and MK screens and a concordant median insulin/starved log2 change. Only the insulin-alone and starved vehicle
-  measurements enter the contrast. Only unambiguous protein-coding MGI assignments from current symbols or synonyms
-  were retained. Negative insulin/starved changes define DN. Cttn Ser407 has a median log2 change of −1.47. Of
-  457 qualifying source rows, 140 distinct genes were retained in this arm after mapping. The curator excluded
-  82 genes with sites in both directions. Protein abundance and site-specific kinase activity were not measured
-  by these ratios. Source: https://pmc-oa-opendata.s3.amazonaws.com/PMC3690479.1/mmc2.xlsx'
+description: 'Differentiated mouse 3T3-L1 adipocytes received 100 nM insulin or vehicle for 20 minutes after serum
+  starvation. Membership comes from Table S1, Inhibitor screen regulated worksheet. Class I sites had to agree
+  in the LY and MK insulin-versus-starved direction columns and in the sign of the median insulin/starved log2
+  ratio. Negative log2 ratios contributed 457 qualifying site rows and 140 retained genes. The study record documents
+  site-to-gene mapping and the exclusion of genes with opposing sites. Source: https://pmc-oa-opendata.s3.amazonaws.com/PMC3690479.1/mmc2.xlsx'
 series: SERIES:HUMPHREY_3T3L1_INSULIN_20MIN_PHOSPHOPROTEOME
 series_role: Phosphorylation losses on cytoskeletal and insulin-responsive trafficking proteins.
 contexts:
@@ -26,23 +23,22 @@ associations:
     id: GO:0032869
     label: cellular response to insulin stimulus
   aspect: biological_process
-  category: supporting_process
-  confidence: medium
+  category: marker_driven_plausible
+  confidence: low
   specificity: broadly_expressed
   seed_source: curator_added
   recovery_status: annotation_supported
-  curator_note: 2 of 140 members carry mouse GO annotations to this term or its descendants, including Slc2a4
-    and Trarg1. The glucose transporter and its trafficking regulator carry sites with lower phosphorylation after
-    insulin.
+  curator_note: Slc2a4 and Trarg1 are the two annotated carriers among 140 lower-arm genes. Sites on the glucose
+    transporter and its trafficking regulator decreased after insulin treatment. The ratios do not measure glucose
+    uptake.
   insight: confirmatory
   evidence:
   - reference: PMID:23684622
     reference_title: Dynamic adipocyte phosphoproteome reveals that Akt directly regulates mTORC2.
-    supports: SUPPORT
+    supports: NEUTRAL
     evidence_source: IN_VITRO
-    explanation: The paper reports insulin-induced site decreases in the full screen. Table S1 supplies the individual
-      directions for this subset.
-    snippet: 3,152 positively regulated and 1,574 negatively insulin-regulated phosphorylation sites
+    explanation: The paper establishes the insulin treatment. Table S1 supplies the site directions, and the mouse
+      GO annotations identify the carriers in this curated subset.
 - term:
     id: GO:0030036
     label: actin cytoskeleton organization
@@ -52,8 +48,9 @@ associations:
   specificity: broadly_expressed
   seed_source: curator_added
   recovery_status: annotation_supported
-  curator_note: 17 of 140 members carry mouse GO annotations to this term or its descendants, including Arhgef7,
-    Cgnl1 and Cttn. Cortactin and additional actin regulators lost site phosphorylation after insulin.
+  curator_note: Seventeen of 140 lower-arm members carry annotations to actin cytoskeleton organization or its
+    descendants, including Arhgef7, Cgnl1 and Cttn. The median insulin/starved log2 ratio for Cttn Ser407 was
+    −1.47.
   insight: confirmatory
   evidence:
   - reference: PMID:23684622
@@ -62,3 +59,5 @@ associations:
     evidence_source: IN_VITRO
     explanation: The paper documents the experimental comparison. The signed membership comes from Table S1, Inhibitor
       screen regulated worksheet. The GO interpretation is based on the listed proteins.
+study_records:
+- PMID:23684622
