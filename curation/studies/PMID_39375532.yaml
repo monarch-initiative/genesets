@@ -1,0 +1,59 @@
+study_id: PMID:39375532
+title: Unveiling the role of transgelin as a prognostic and therapeutic target in kidney fibrosis via a proteomic
+  approach.
+year: 2024
+publication_status:
+  status: current
+  checked_on: '2027-01-01'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2027-01-01'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: The authors examined the renal tubular epithelial proteome after exposure to recombinant TGF-β.
+experiments:
+- id: culture_comparison
+  description: Primary human renal tubular epithelial cells. Recombinant TGF-β (2 ng/mL, 48 h) versus untreated
+    cells.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: proteomics
+  replicate_unit: Biological cell culture replicate
+  groups:
+  - id: test
+    label: TGF-β-treated cells
+  - id: reference
+    label: Untreated cells
+gene_lists:
+- id: signed_proteins
+  experiment: culture_comparison
+  made_by: authors
+  gene_sets:
+  - LIT:KWON_RENAL_TUBULAR_TGFB_48H_PROTEOME_UP
+  - LIT:KWON_RENAL_TUBULAR_TGFB_48H_PROTEOME_DN
+  test_groups:
+  - test
+  reference_groups:
+  - reference
+  selection: Supplementary Table 5 includes 1,093 positive and 1,007 negative log2 fold changes. The text gives
+    1,073 higher and 998 lower. We retained author-listed rows with blank q values and omitted 81 higher and 43
+    lower entries without a unique HGNC mapping. Deduplication yielded 996 higher and 955 lower genes.
+enrichment_analyses:
+- id: pooled_proteome
+  gene_lists:
+  - signed_proteins
+  tool: Enrichr and GOplot
+  method: GO overrepresentation and directional z-scores, Figure 2c.
+  assessments:
+  - item: direction_separated
+    finding: problem
+    effect: weakens
+    note: The Enrichr input combines proteins that increased and decreased. GOplot describes the balance of their
+      signs within each term. Table 6 does not report separate UP and DN enrichment tests.
+  - item: multiple_testing
+    finding: ok
+    note: Table 6 reports adjusted P values for the Enrichr tests alongside the raw values.
