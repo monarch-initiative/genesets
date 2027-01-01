@@ -1,0 +1,63 @@
+study_id: PMID:27378374
+title: Distinct and shared functions of ALS-associated proteins TDP-43, FUS and TAF15 revealed by multisystem
+  analyses.
+year: 2016
+publication_status:
+  status: current
+  checked_on: '2027-01-01'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2027-01-01'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: The Methods print a less-than inequality for the absolute fold-change cutoff. All signed rows
+  of the FUS sheet have adjusted P below 0.05 and absolute log2 fold change at least log2(1.5). The released
+  worksheet defines membership. Figure 6 also considers genes unique to joint FUS/TAF15 depletion, whose
+  enrichment has a different input.
+experiments:
+- id: expression
+  description: Human CVB iPSC-derived motor-neuron cultures. FUS shRNA versus matched control shRNA. The
+    cultures were harvested on differentiation day 34. A minor oligodendrocyte population contributed
+    to the bulk RNA.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: bulk_rna_seq
+  replicate_unit: Culture differentiated from the CVB line. Separate cultures are not independent donors.
+  groups:
+  - id: treated
+    label: FUS shRNA
+  - id: control
+    label: matched control shRNA
+  assessments:
+  - item: comparison_group
+    finding: ok
+    note: The comparison used a control sequence delivered in the same construct background.
+gene_lists:
+- id: up
+  experiment: expression
+  made_by: curator
+  test_groups:
+  - treated
+  reference_groups:
+  - control
+  direction: UP
+  selection: Kapeli et al., Supplementary Data 6, worksheet “FUS”. Separate the released rows by the sign
+    of log2 fold change relative to the matched control. Keep the higher arm.
+  gene_sets:
+  - LIT:KAPELI_IPSC_MOTOR_NEURON_FUS_KNOCKDOWN_UP
+- id: dn
+  experiment: expression
+  made_by: curator
+  test_groups:
+  - treated
+  reference_groups:
+  - control
+  direction: DN
+  selection: Kapeli et al., Supplementary Data 6, worksheet “FUS”. Separate the released rows by the sign
+    of log2 fold change relative to the matched control. Keep the lower arm.
+  gene_sets:
+  - LIT:KAPELI_IPSC_MOTOR_NEURON_FUS_KNOCKDOWN_DN
