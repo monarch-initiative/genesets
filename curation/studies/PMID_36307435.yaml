@@ -1,0 +1,77 @@
+study_id: PMID:36307435
+title: The N6-methyladenosine methyltransferase METTL16 enables erythropoiesis through safeguarding genome integrity
+year: 2022
+publication_status:
+  status: current
+  checked_on: '2027-01-01'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2027-01-01'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: Human K562 erythroleukemia cells. Pooled knockout and sorting for cell-surface transferrin receptor.
+experiments:
+- id: screen
+  description: Human K562 erythroleukemia cells. Pooled knockout and sorting for cell-surface transferrin receptor.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  cell_lines:
+  - name: K562
+  assay: crispr_or_rnai_screen
+  replicate_unit: independent pooled cell culture screen
+  groups:
+  - id: selected
+    label: high surface CD71 staining
+  - id: comparison
+    label: low surface CD71 staining
+gene_lists:
+- id: screen_hits
+  gene_sets:
+  - LIT:YOSHINAGA_K562_SURFACE_TFR1_HIGH
+  - LIT:YOSHINAGA_K562_SURFACE_TFR1_LOW
+  made_by: curator
+  experiment: screen
+  test_groups:
+  - selected
+  reference_groups:
+  - comparison
+  direction: NA
+  selection: 'Supplementary Data 1, ACOC_Combo_Low_vs_High. Use the deposited 1% FDR flag and split by combined
+    casTLE effect. Figure 1 individual knockouts anchor the signs: positive includes HNRNPL (higher surface TfR1),
+    negative includes METTL16 and FASN (lower surface TfR1).'
+- id: published_input
+  made_by: authors
+  experiment: screen
+  selection: Figure 1c on all 894 surface-TfR1 hits. The input combines positive and negative regulators of surface
+    transferrin receptor.
+enrichment_analyses:
+- id: published_pathways
+  gene_lists:
+  - published_input
+  tool: Immuno-Navigator
+  method: Figure 1c on all 894 surface-TfR1 hits
+  annotation_source: Gene Ontology
+  assessments:
+  - item: input_list
+    finding: ok
+    note: Figure 1c on all 894 surface-TfR1 hits. The input combines positive and negative regulators of surface
+      transferrin receptor.
+  - item: multiple_testing
+    finding: not_reported
+    note: The enrichment methods inspected do not specify a pathway-level correction for this run. A threshold
+      on screen hits does not establish correction for pathway tests.
+  - item: settings_reported
+    finding: not_reported
+    note: The paper identifies the approach. I could not establish a complete set of run parameters from the described
+      enrichment method.
+  - item: direction_separated
+    finding: problem
+    note: The input combines positive and negative regulators of surface transferrin receptor.
+    effect: weakens
+  - item: background
+    finding: not_reported
+    note: The enrichment description inspected does not identify a specific tested universe for this run.
