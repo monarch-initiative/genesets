@@ -1,0 +1,87 @@
+study_id: PMID:30312303
+title: Differential profile of protein expression on human keratocytes treated with autologous serum and plasma
+  rich in growth factors (PRGF).
+year: 2018
+publication_status:
+  status: current
+  checked_on: '2027-01-01'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2027-01-01'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: Anitua et al. measured protein abundance in harvested cultures of human corneal keratocytes exposed to
+  PRGF or autologous serum after TGF-β1 pretreatment.
+experiments:
+- id: comparison
+  description: Human corneal keratocytes pretreated with TGF-β1. 20% plasma rich in growth factors versus 20%
+    autologous serum for 30 min, with continued TGF-β1 in both groups.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: proteomics
+  replicate_unit: Keratocyte culture sample; biological independence of the culture replicates was not specified.
+  groups:
+  - id: test
+    label: PRGF plus TGF-β1
+  - id: reference
+    label: Autologous serum plus TGF-β1
+  assessments:
+  - item: sample_handling
+    finding: problem
+    effect: weakens
+    note: Both conditions expose cultures to blood-derived proteins. The harvested proteome includes complement
+      proteins and immunoglobulins. Their abundance cannot distinguish keratocyte synthesis from treatment-derived
+      protein.
+  - item: independent_replication
+    finding: not_reported
+    note: The Methods do not identify independent cell preparations for each assay replicate. The single donor
+      supplying both blood products provides no estimate of variation between blood donors.
+  design: One healthy blood donor supplied both treatments. The paper reports quadruplicate assays for each treatment.
+    Table C lists three normalized abundance columns per arm.
+gene_lists:
+- id: signed_proteins
+  experiment: comparison
+  made_by: authors
+  gene_sets:
+  - LIT:ANITUA_KERATOCYTE_PRGF_VS_SERUM_PROTEOME_UP
+  - LIT:ANITUA_KERATOCYTE_PRGF_VS_SERUM_PROTEOME_DN
+  test_groups:
+  - test
+  reference_groups:
+  - reference
+  selection: Table C of S1 File reports T1/T2 as plasma rich in growth factors (PRGF) divided by autologous serum
+    (AS). Selection required at least two non-conflicting quantifying peptides, a protein-level ANOVA P < 0.05
+    and a ratio above 1.5 or below 2/3. No row had P exactly 0.05. Profilin-1 (2.40) and actin-related protein
+    3 (0.28) agree with the directions reported in the paper.
+  assessments:
+  - item: error_rate_control
+    finding: not_reported
+    note: Table C reports protein-level ANOVA P values. The FDR below 1% in Methods applies to database search
+      identifications. A multiple-testing adjustment for the differential protein-abundance calls is not reported.
+enrichment_analyses:
+- id: ipa
+  gene_lists:
+  - signed_proteins
+  tool: Ingenuity Pathway Analysis
+  method: Canonical pathway comparison of the treatment contrasts in Figure 3 and Table J of S3 File.
+claims:
+- id: synthesis_pathways
+  rests_on:
+  - ipa
+  strength: descriptive
+  other_support: none
+  statement: The authors associate protein-synthesis pathways more strongly with PRGF.
+  quote:
+    reference: PMID:30312303
+    snippet: are more significantly related to PRGF-mediated response
+  assessments:
+  - item: direction_of_effect
+    finding: problem
+    effect: weakens
+    note: Results associate EIF2, eIF4 and mTOR signaling more strongly with PRGF. The Discussion also lists protein
+      synthesis among the functions of proteins lower with PRGF. Table J gives contrast-level pathway statistics,
+      so neither arm alone can be assigned a direction for protein synthesis from this analysis.
