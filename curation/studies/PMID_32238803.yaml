@@ -1,0 +1,76 @@
+study_id: PMID:32238803
+title: Molecular basis of ALK1-mediated signalling by BMP9/BMP10 and their prodomain-bound forms.
+year: 2020
+publication_status:
+  status: current
+  checked_on: '2027-01-01'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2027-01-01'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: Salmon et al. compared prodomain-bound BMP ligands in pulmonary artery endothelial cells. Supplementary
+  Data 1 reports pro-BMP9 relative to PBS. The pro-BMP10 comparison is in a separate workbook.
+experiments:
+- id: bmp9_90min
+  description: Four primary human pulmonary artery endothelial cell lines were exposed to pro-BMP9 at
+    0.3 ng/mL growth-factor domain or PBS for 90 minutes before microarray profiling.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: expression_microarray
+  replicate_unit: Primary pulmonary artery endothelial cell line. Four lines contributed to the experiment.
+  groups:
+  - id: bmp9
+    label: Prodomain-bound BMP9
+  - id: pbs
+    label: PBS-treated control
+  assessments:
+  - item: independent_replication
+    finding: ok
+    note: The microarray compares four primary pulmonary artery endothelial lines at a single 90-minute
+      endpoint. The design samples variation across lines at this early time point.
+    quotes:
+    - reference: PMID:32238803
+      snippet: for 1.5 h before RNA was extracted for microarray analysis. Four different primary PAEC
+        lines were used.
+gene_lists:
+- id: bmp9_up
+  made_by: authors
+  experiment: bmp9_90min
+  test_groups:
+  - bmp9
+  reference_groups:
+  - pbs
+  selection: Supplementary Data 1, Supplemental dataset S1. The 39 rows with adjusted P < 0.05 and positive
+    logFC relative to PBS yielded 38 approved HGNC symbols. Two positive transcript clusters map to ZNF654.
+  gene_sets:
+  - LIT:SALMON_PAEC_PRO_BMP9_90MIN_UP
+  assessments:
+  - item: error_rate_control
+    finding: ok
+    note: The signed microarray table reports an adjusted P value for each selected transcript cluster.
+    quotes:
+    - reference: PMID:32238803
+      snippet: The results were corrected for multiple testing using false discovery rate (FDR).
+- id: bmp9_dn
+  made_by: authors
+  experiment: bmp9_90min
+  test_groups:
+  - bmp9
+  reference_groups:
+  - pbs
+  selection: Supplementary Data 1, Supplemental dataset S1. The 9 rows with adjusted P < 0.05 and negative
+    logFC relative to PBS yielded 9 approved HGNC symbols.
+  gene_sets:
+  - LIT:SALMON_PAEC_PRO_BMP9_90MIN_DN
+  assessments:
+  - item: error_rate_control
+    finding: ok
+    note: The signed microarray table reports an adjusted P value for each selected transcript cluster.
+    quotes:
+    - reference: PMID:32238803
+      snippet: The results were corrected for multiple testing using false discovery rate (FDR).

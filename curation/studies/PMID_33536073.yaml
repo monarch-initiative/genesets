@@ -1,0 +1,56 @@
+study_id: PMID:33536073
+title: Dynamic proteomic profiling of human periodontal ligament stem cells during osteogenic differentiation.
+year: 2021
+publication_status:
+  status: current
+  checked_on: '2026-12-31'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2026-12-31'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: Li et al. measured whole-cell TMT protein abundance over a time course of osteogenic induction in human
+  periodontal ligament stem cells. The paper used GO::TermFinder on five expression clusters across the time course.
+  The curated day-14 versus day-0 arms come directly from the pairwise protein table.
+experiments:
+- id: comparison
+  description: Human periodontal ligament stem cells. Day 14 in osteogenic induction medium versus the day-0 starting
+    culture.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: proteomics
+  replicate_unit: Cell culture sample
+  groups:
+  - id: test
+    label: Day 14 of osteogenic induction
+  - id: reference
+    label: Day 0 before induction
+  assessments:
+  - item: comparison_group
+    finding: problem
+    effect: weakens
+    note: The day-0 reference precedes the intervention. An uninduced day-14 group is absent from this comparison,
+      so the contrast also captures time in culture.
+gene_lists:
+- id: signed_proteins
+  experiment: comparison
+  made_by: authors
+  gene_sets:
+  - LIT:LI_PERIODONTAL_OSTEOGENIC_DAY14_PROTEOME_UP
+  - LIT:LI_PERIODONTAL_OSTEOGENIC_DAY14_PROTEOME_DN
+  test_groups:
+  - test
+  reference_groups:
+  - reference
+  selection: Additional file 10, Table S1, D14_vs_D0 worksheet. Higher proteins have D14/D0 >1.2 and lower proteins
+    have D14/D0 <0.83, with worksheet P <0.05 in each direction.
+  assessments:
+  - item: error_rate_control
+    finding: not_reported
+    note: The paper describes one-way ANOVA followed by Tukey HSD for comparisons between time points. The D14_vs_D0
+      worksheet labels its column p value and the paper does not specify a correction across the many proteins
+      tested.

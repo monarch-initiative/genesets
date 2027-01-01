@@ -1,0 +1,89 @@
+gene_set_id: LIT:EVANGELISTA_CYP2J2_SIRNA_TOP25_UP
+gene_set_name: EVANGELISTA_CYP2J2_SIRNA_TOP25_UP
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+series: SERIES:EVANGELISTA_CYP2J2_SIRNA_TOP25
+series_role: Higher expression after 72 h of CYP2J2 siRNA
+n_genes: 25
+description: 25 distinct approved human genes with higher RNA abundance after 72 h of CYP2J2 siRNA versus
+  scrambled siRNA in human adult-derived ventricular myocytes. Membership comes from Table S1, the 25
+  higher and 25 lower transcripts shown in the Figure 4 heatmap. The “log2[FoldChange]” column contains
+  25 positive rows. Table S1 contains a selected top-25 panel per sign. The paper used DESeq2 with BH
+  FDR < 0.01 for gene-level significance. https://pmc-oa-opendata.s3.amazonaws.com/PMC7093536.1/41598_2020_62174_MOESM1_ESM.pdf
+contexts:
+- term:
+    id: CL:2000046
+    label: ventricular cardiac muscle cell
+  context_type: cell_type
+  role_note: Human adult-derived ventricular myocytes.
+- term:
+    id: PR:000006124
+    label: cytochrome P450 2J2
+  context_type: genetic_perturbation
+  role_note: CYP2J2 was the siRNA target.
+study_records:
+- PMID:32210298
+associations:
+- term:
+    id: GO:0005249
+    label: voltage-gated potassium channel activity
+  aspect: molecular_function
+  category: marker_driven_plausible
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: KCNA2 encodes a voltage-gated potassium channel. Its increase provides one member-level
+    link to the broader ion-channel finding. RNA abundance does not establish a change in ventricular
+    current. Human GOA assigns 1 of 25 members to the term or a descendant (KCNA2).
+  evidence:
+  - reference: url:https://pmc-oa-opendata.s3.amazonaws.com/PMC7093536.1/41598_2020_62174_MOESM1_ESM.pdf
+    reference_title: Evangelista et al., Table S1
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    explanation: The signed Table S1 rows give log2 fold changes of KCNA2 (+1.94) relative to scrambled
+      siRNA.
+  - reference: PMID:32210298
+    reference_title: CYP2J2 Modulates Diverse Transcriptional Programs in Adult Human Cardiomyocytes.
+    snippet: The top 25 up- and down-regulated genes have been labeled
+    evidence_source: IN_VITRO
+    supports: NEUTRAL
+    explanation: The paper identifies the released expression panel. The supplement provides the individual
+      signed measurements.
+- term:
+    id: GO:0006564
+    label: L-serine biosynthetic process
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: PSAT1 marks a serine-biosynthesis enzyme among the higher RNAs. Flux through this pathway
+    was not assayed. Human GOA assigns 1 of 25 members to the term or a descendant (PSAT1).
+  evidence:
+  - reference: url:https://pmc-oa-opendata.s3.amazonaws.com/PMC7093536.1/41598_2020_62174_MOESM1_ESM.pdf
+    reference_title: Evangelista et al., Table S1
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    explanation: The signed Table S1 rows give log2 fold changes of PSAT1 (+1.83) relative to scrambled
+      siRNA.
+published_analyses:
+- reference: PMID:32210298
+  reference_title: CYP2J2 Modulates Diverse Transcriptional Programs in Adult Human Cardiomyocytes.
+  analysis_role: original
+  method: GSEA
+  summary: Table S2 reports cation channel complex among gene sets enriched toward higher expression in
+    the full transcriptome ranking.
+  reported_terms:
+  - reported_label: cation channel complex
+    authors_stance: reported
+  tool: GSEA
+  correction_status: corrected
+  membership_note: All identified unique transcripts ranked by DESeq2 test statistic. Table S1 contains
+    a selected panel of 25 transcripts per sign.
+  correction: GSEA false discovery rate
+  significance_threshold: 0.05

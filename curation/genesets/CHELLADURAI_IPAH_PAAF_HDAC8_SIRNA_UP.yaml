@@ -1,0 +1,113 @@
+gene_set_id: LIT:CHELLADURAI_IPAH_PAAF_HDAC8_SIRNA_UP
+gene_set_name: CHELLADURAI_IPAH_PAAF_HDAC8_SIRNA_UP
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+series: SERIES:CHELLADURAI_IPAH_PAAF_HDAC8_SIRNA
+series_role: Higher expression after HDAC8 siRNA
+n_genes: 12
+description: 12 distinct human genes with higher RNA abundance after HDAC8 siRNA versus scrambled siRNA
+  in pulmonary artery adventitial fibroblasts from patients with idiopathic pulmonary arterial hypertension.
+  The published Supplementary Table 3 worksheet “IPAH+siHDAC8_DEGs” contains 127 rows. Filtering that
+  sheet by absolute logFC ≥ 1 and adj.P.Val < 0.05 gives 14 rows in this direction before symbol mapping.
+  The separate Figure 4F worksheet contains a selected heatmap. https://pmc-oa-opendata.s3.amazonaws.com/PMC7393135.1/41598_2020_69737_MOESM4_ESM.xlsx
+contexts:
+- term:
+    id: CL:4052030
+    label: adventitial fibroblast
+  context_type: cell_type
+  role_note: Human pulmonary artery adventitial fibroblasts from IPAH donors.
+- term:
+    id: PR:000008487
+    label: histone deacetylase 8
+  context_type: genetic_perturbation
+  role_note: HDAC8 was targeted by siRNA.
+associations:
+- term:
+    id: GO:0006357
+    label: regulation of transcription by RNA polymerase II
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: Four of twelve higher transcripts encode regulators of RNA polymerase II transcription.
+    Their abundance gives no direct measurement of transcription-factor occupancy. Human GOA assigns 4
+    of 12 members to this term or a descendant (ANKRD1, DICER1, KLF2, LCOR).
+  evidence:
+  - reference: url:https://pmc-oa-opendata.s3.amazonaws.com/PMC7393135.1/41598_2020_69737_MOESM4_ESM.xlsx
+    reference_title: Chelladurai et al., Supplementary Table 3
+    evidence_source: IN_VITRO
+    supports: SUPPORT
+    explanation: The signed IPAH+siHDAC8_DEGs rows give KLF2 (+1.74), ANKRD1 (+1.55), LCOR (+1.34). Values
+      are log2 fold changes relative to control.
+  - reference: PMID:32733053
+    reference_title: Isoform-specific characterization of class I histone deacetylases and their therapeutic
+      modulation in pulmonary hypertension.
+    snippet: The values used for generating heatmaps in Figs. 4F and 5F are provided in Supplementary
+      Table 3.
+    evidence_source: IN_VITRO
+    supports: NEUTRAL
+    explanation: The paper identifies the experiment or source list. Arm-specific measurements come from
+      the cited supplement.
+  insight: confirmatory
+- term:
+    id: GO:0035196
+    label: miRNA processing
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: DICER1 is the only higher carrier of miRNA processing. Its RNA abundance does not establish
+    a change in mature miRNA production. Human GOA assigns 1 of 12 members to this term or a descendant
+    (DICER1).
+  evidence:
+  - reference: url:https://pmc-oa-opendata.s3.amazonaws.com/PMC7393135.1/41598_2020_69737_MOESM4_ESM.xlsx
+    reference_title: Chelladurai et al., Supplementary Table 3
+    evidence_source: IN_VITRO
+    supports: SUPPORT
+    explanation: The signed IPAH+siHDAC8_DEGs rows give DICER1 (+1.06). Values are log2 fold changes relative
+      to control.
+- term:
+    id: GO:0071499
+    label: cellular response to laminar fluid shear stress
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: KLF2 is the sole annotated higher gene (1 of 12). Its transcript rose after knockdown.
+    The authors identify it as flow-responsive. Their siRNA experiment did not test the response to laminar
+    flow.
+  evidence:
+  - reference: url:https://pmc-oa-opendata.s3.amazonaws.com/PMC7393135.1/41598_2020_69737_MOESM4_ESM.xlsx
+    reference_title: Chelladurai et al., Supplementary Table 3
+    evidence_source: IN_VITRO
+    supports: SUPPORT
+    explanation: KLF2 increases by +1.74 log2 relative to scrambled siRNA in the released HDAC8 sheet.
+  - reference: PMID:32733053
+    reference_title: Isoform-specific characterization of class I histone deacetylases and their therapeutic
+      modulation in pulmonary hypertension.
+    snippet: Reduced transcript levels of KLF2 in IPAH-PAAFs was augmented by HDAC8 siRNA
+    evidence_source: IN_VITRO
+    supports: SUPPORT
+    explanation: The paper confirms the increase in this flow-responsive marker after knockdown.
+study_records:
+- PMID:32733053
+published_analyses:
+- reference: PMID:32733053
+  reference_title: Isoform-specific characterization of class I histone deacetylases and their therapeutic
+    modulation in pulmonary hypertension.
+  analysis_role: original
+  method: Enrichr
+  summary: Reported once for both arms. The pooled HDAC8 Enrichr analysis in Supplementary Table 4 uses
+    a tighter gene-level FDR (< 0.01) than the present signed lists.
+  reported_terms:
+  - reported_label: cellular response to laminar fluid shear stress
+    authors_stance: reported
