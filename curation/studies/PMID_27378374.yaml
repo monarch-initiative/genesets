@@ -16,10 +16,31 @@ provenance:
 summary: The Methods print a less-than inequality for the absolute fold-change cutoff. All signed rows
   of the FUS sheet have adjusted P below 0.05 and absolute log2 fold change at least log2(1.5). The released
   worksheet defines membership. Figure 6 also considers genes unique to joint FUS/TAF15 depletion, whose
-  enrichment has a different input. Supplementary Data 6 reports the joint FUS and TAF15 depletion on
-  its own worksheet. Figure 6f distinguishes a subset of genes downregulated only under double knockdown.
-  The entire lower arm includes genes shared with the single-target conditions.
+  enrichment has a different input. The TDP-43 worksheet reports single-target depletion. RNA was harvested
+  on differentiation day 34. Each gene on the released sheet meets the absolute fold-change lower bound
+  of 1.5, whereas the Methods print the opposite inequality.
 experiments:
+- id: double_fus_taf15
+  description: Human CVB iPSC-derived motor-neuron cultures. joint FUS and TAF15 shRNA depletion versus
+    matched control construct. The culture includes a minority of non-neuronal cells. The joint knockdown
+    cannot assign effects to either target separately. Supplementary Data 6 reports the joint FUS and
+    TAF15 depletion on its own worksheet. Figure 6f distinguishes a subset of genes downregulated only
+    under double knockdown. The entire lower arm includes genes shared with the single-target conditions.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: bulk_rna_seq
+  replicate_unit: Culture from the CVB iPSC line
+  groups:
+  - id: treated
+    label: joint FUS and TAF15 shRNA depletion
+  - id: control
+    label: matched control construct
+  assessments:
+  - item: comparison_group
+    finding: ok
+    note: The combined knockdown and control use the same CVB culture background. Single knockdowns have
+      separate experimental groups.
 - id: expression
   description: Human CVB iPSC-derived motor-neuron cultures. FUS shRNA versus matched control shRNA. The
     cultures were harvested on differentiation day 34. A minor oligodendrocyte population contributed
@@ -45,10 +66,9 @@ experiments:
     quotes:
     - reference: PMID:27378374
       snippet: Human MNs used in the shRNA knockdown experiments were differentiated from iPSCs (CVB)
-- id: double_fus_taf15
-  description: Human CVB iPSC-derived motor-neuron cultures. joint FUS and TAF15 shRNA depletion versus
-    matched control construct. The culture includes a minority of non-neuronal cells. The joint knockdown
-    cannot assign effects to either target separately.
+- id: tdp43
+  description: Human CVB iPSC-derived motor-neuron cultures. TDP-43-targeting shRNA versus matched control
+    construct. The differentiated culture includes a minority of non-neuronal cells.
   taxon:
     id: NCBITaxon:9606
     label: Homo sapiens
@@ -56,15 +76,42 @@ experiments:
   replicate_unit: Culture from the CVB iPSC line
   groups:
   - id: treated
-    label: joint FUS and TAF15 shRNA depletion
+    label: TDP-43-targeting shRNA
   - id: control
     label: matched control construct
   assessments:
   - item: comparison_group
     finding: ok
-    note: The combined knockdown and control use the same CVB culture background. Single knockdowns have
-      separate experimental groups.
+    note: The TDP-43 single knockdown was compared to a control in the CVB culture background.
 gene_lists:
+- id: double_fus_taf15_up
+  experiment: double_fus_taf15
+  made_by: curator
+  test_groups:
+  - treated
+  reference_groups:
+  - control
+  direction: UP
+  n_genes: 63
+  selection: Supplementary Data 6, worksheet “FUS TAF15”. Use the signed log2 fold changes on the indicated
+    single- or double-knockdown worksheet. All released rows have adjusted P below 0.05 and absolute fold
+    change at least 1.5. Keep the higher arm.
+  gene_sets:
+  - LIT:KAPELI_IPSC_MOTOR_NEURON_FUS_TAF15_DOUBLE_KNOCKDOWN_UP
+- id: double_fus_taf15_dn
+  experiment: double_fus_taf15
+  made_by: curator
+  test_groups:
+  - treated
+  reference_groups:
+  - control
+  direction: DN
+  n_genes: 483
+  selection: Supplementary Data 6, worksheet “FUS TAF15”. Use the signed log2 fold changes on the indicated
+    single- or double-knockdown worksheet. All released rows have adjusted P below 0.05 and absolute fold
+    change at least 1.5. Keep the lower arm.
+  gene_sets:
+  - LIT:KAPELI_IPSC_MOTOR_NEURON_FUS_TAF15_DOUBLE_KNOCKDOWN_DN
 - id: up
   experiment: expression
   made_by: curator
@@ -113,31 +160,29 @@ gene_lists:
   - item: error_rate_control
     finding: ok
     note: Every row has adjusted P < 0.05. The discrepancy concerns the fold-change inequality alone.
-- id: double_fus_taf15_up
-  experiment: double_fus_taf15
+- id: tdp43_up
+  experiment: tdp43
   made_by: curator
   test_groups:
   - treated
   reference_groups:
   - control
   direction: UP
-  n_genes: 63
-  selection: Supplementary Data 6, worksheet “FUS TAF15”. Use the signed log2 fold changes on the indicated
+  selection: Supplementary Data 6, worksheet “TDP-43”. Use the signed log2 fold changes on the indicated
     single- or double-knockdown worksheet. All released rows have adjusted P below 0.05 and absolute fold
     change at least 1.5. Keep the higher arm.
   gene_sets:
-  - LIT:KAPELI_IPSC_MOTOR_NEURON_FUS_TAF15_DOUBLE_KNOCKDOWN_UP
-- id: double_fus_taf15_dn
-  experiment: double_fus_taf15
+  - LIT:KAPELI_IPSC_MOTOR_NEURON_TARDBP_KNOCKDOWN_UP
+- id: tdp43_dn
+  experiment: tdp43
   made_by: curator
   test_groups:
   - treated
   reference_groups:
   - control
   direction: DN
-  n_genes: 483
-  selection: Supplementary Data 6, worksheet “FUS TAF15”. Use the signed log2 fold changes on the indicated
+  selection: Supplementary Data 6, worksheet “TDP-43”. Use the signed log2 fold changes on the indicated
     single- or double-knockdown worksheet. All released rows have adjusted P below 0.05 and absolute fold
     change at least 1.5. Keep the lower arm.
   gene_sets:
-  - LIT:KAPELI_IPSC_MOTOR_NEURON_FUS_TAF15_DOUBLE_KNOCKDOWN_DN
+  - LIT:KAPELI_IPSC_MOTOR_NEURON_TARDBP_KNOCKDOWN_DN

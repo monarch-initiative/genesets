@@ -1,0 +1,180 @@
+study_id: PMID:43021976
+title: Glucocorticoid receptor regulates osteoblast differentiation in association with Map7d2 and Erk2
+  signaling.
+year: 2026
+publication_status:
+  status: current
+  checked_on: '2027-01-01'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2027-01-01'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+experiments:
+- id: bmsc_gr
+  description: Primary murine bone marrow stromal cells received Nr3c1 or non-targeting siRNA on day 0,
+    followed by osteogenic induction from day 2 until the day-8 endpoint.
+  taxon:
+    id: NCBITaxon:10090
+    label: Mus musculus
+  assay: bulk_rna_seq
+  replicate_unit: Biological replicate of a primary BMSC culture
+  groups:
+  - id: sigr
+    label: Nr3c1 siRNA and osteogenic induction
+    n_samples: 3
+  - id: sint
+    label: Non-targeting siRNA and osteogenic induction
+    n_samples: 3
+  assessments:
+  - item: independent_replication
+    finding: ok
+    note: Three independent biological replicates per group are specified for the BMSC experiment.
+    quotes:
+    - reference: PMID:43021976
+      snippet: The BMSC dataset comprised three independent biological replicates per group
+- id: osteo_gr
+  description: Primary murine long-bone osteoblasts received Nr3c1 or non-targeting siRNA on day 0, followed
+    by osteogenic induction from day 2 until the day-8 endpoint.
+  taxon:
+    id: NCBITaxon:10090
+    label: Mus musculus
+  assay: bulk_rna_seq
+  replicate_unit: Biological replicate of a primary osteoblast culture
+  groups:
+  - id: sigr
+    label: Nr3c1 siRNA and osteogenic induction
+    n_samples: 4
+  - id: sint
+    label: Non-targeting siRNA and osteogenic induction
+    n_samples: 4
+  assessments:
+  - item: independent_replication
+    finding: ok
+    note: Four independent biological replicates per group are specified for the osteoblast experiment.
+    quotes:
+    - reference: PMID:43021976
+      snippet: the primary osteoblast dataset comprised four independent biological replicates per group
+gene_lists:
+- id: bmsc_s1
+  experiment: bmsc_gr
+  made_by: authors
+  test_groups:
+  - sigr
+  reference_groups:
+  - sint
+  n_genes: 3530
+  selection: Supplementary Table 1, final P846_DEGs_RemoveDuplicates worksheet. Figure 2C reports 2,110
+    higher and 1,420 lower genes. The final sheet preserves the published list, including values at the
+    rounded cutoff.
+- id: bmsc_gr_up
+  experiment: bmsc_gr
+  made_by: curator
+  test_groups:
+  - sigr
+  reference_groups:
+  - sint
+  direction: UP
+  n_genes: 2110
+  selection: Supplementary Table 1, worksheet “P846_DEGs_RemoveDuplicates”. Split the final mouse symbols
+    on signed log2FoldChange and keep the higher arm.
+  gene_sets:
+  - LIT:MOUSE_BMSC_GR_SIRNA_OSTEOGENIC_UP
+- id: bmsc_gr_dn
+  experiment: bmsc_gr
+  made_by: curator
+  test_groups:
+  - sigr
+  reference_groups:
+  - sint
+  direction: DN
+  n_genes: 1420
+  selection: Supplementary Table 1, worksheet “P846_DEGs_RemoveDuplicates”. Split the final mouse symbols
+    on signed log2FoldChange and keep the lower arm.
+  gene_sets:
+  - LIT:MOUSE_BMSC_GR_SIRNA_OSTEOGENIC_DN
+- id: osteo_s2
+  experiment: osteo_gr
+  made_by: authors
+  test_groups:
+  - sigr
+  reference_groups:
+  - sint
+  n_genes: 4657
+  selection: Supplementary Table 2, final P846_DEGs_RemoveDuplicates worksheet. Figure 4C reports 2,004
+    higher and 2,653 lower genes. The final sheet preserves the published list, including values at the
+    rounded cutoff.
+- id: osteo_gr_up
+  experiment: osteo_gr
+  made_by: curator
+  test_groups:
+  - sigr
+  reference_groups:
+  - sint
+  direction: UP
+  n_genes: 2004
+  selection: Supplementary Table 2, worksheet “P846_DEGs_RemoveDuplicates”. Split the final mouse symbols
+    on signed log2FoldChange and keep the higher arm.
+  gene_sets:
+  - LIT:MOUSE_OSTEOBLAST_GR_SIRNA_OSTEOGENIC_UP
+- id: osteo_gr_dn
+  experiment: osteo_gr
+  made_by: curator
+  test_groups:
+  - sigr
+  reference_groups:
+  - sint
+  direction: DN
+  n_genes: 2653
+  selection: Supplementary Table 2, worksheet “P846_DEGs_RemoveDuplicates”. Split the final mouse symbols
+    on signed log2FoldChange and keep the lower arm.
+  gene_sets:
+  - LIT:MOUSE_OSTEOBLAST_GR_SIRNA_OSTEOGENIC_DN
+enrichment_analyses:
+- id: fig2d
+  gene_lists:
+  - bmsc_s1
+  tool: Enrichr
+  method: Figure 2D tests the combined differential-expression list. The Results report extracellular
+    matrix organization and other extracellular-structure processes.
+  background: Whole mouse genome
+  assessments:
+  - item: direction_separated
+    finding: problem
+    effect: weakens
+    note: The combined input prevents assigning a reported enriched process to either RNA direction.
+    quotes:
+    - reference: PMID:43021976
+      snippet: with all DEGs meeting these criteria as input and the whole mouse genome as the background
+        gene set
+  - item: multiple_testing
+    finding: ok
+    note: The figure legend specifies adjusted P values for the enrichment test.
+    quotes:
+    - reference: PMID:43021976
+      snippet: Adjusted p-values correspond to the multiple-testing-adjusted p-values reported by Enrichr
+- id: fig4d
+  gene_lists:
+  - osteo_s2
+  tool: Enrichr
+  method: Figure 4D tests the combined differential-expression list. The Results report MAPK, PI3K/PKB
+    and cell migration terms.
+  background: Whole mouse genome
+  assessments:
+  - item: direction_separated
+    finding: problem
+    effect: weakens
+    note: The combined input prevents assigning a reported enriched process to either RNA direction.
+    quotes:
+    - reference: PMID:43021976
+      snippet: with all DEGs meeting these criteria as input and the whole mouse genome as the background
+        gene set
+  - item: multiple_testing
+    finding: ok
+    note: The figure legend specifies adjusted P values for the enrichment test.
+    quotes:
+    - reference: PMID:43021976
+      snippet: Adjusted p-values correspond to the multiple-testing-adjusted p-values reported by Enrichr
