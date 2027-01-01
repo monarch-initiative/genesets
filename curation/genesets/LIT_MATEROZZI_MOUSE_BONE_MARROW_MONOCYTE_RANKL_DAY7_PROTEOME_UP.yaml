@@ -7,14 +7,14 @@ taxon:
 direction: UP
 n_genes: 48
 description: 'Mouse bone marrow monocyte cultures. RANKL differentiation for seven days versus unstimulated precursors.
-  The authors selected 100 proteins deregulated at both the day-3 preosteoclast and day-7 osteoclast stages. For
-  each row the curator subtracted mean log2 LFQ in six RANKL-unexposed precursor samples from mean log2 LFQ in
-  six day-7 samples. Each stage included three female and three male samples. The curator resolved current MGI
-  symbols and unambiguous MGI synonyms. Atp5i and Mp68 lacked unique assignments. Positive differences define
-  the higher-abundance arm. Of 50 qualifying source rows, 48 distinct genes were retained in this arm after mapping.
-  The stage-selected signature excludes proteins changing only at day 7. Source: https://pmc-oa-opendata.s3.amazonaws.com/PMC10973525.1/41598_2024_57898_MOESM1_ESM.xlsx'
+  The OCgenic signature worksheet of Supplementary Dataset 1 lists 100 proteins that changed at both the day-3
+  preosteoclast and day-7 osteoclast stages. For each row the curator subtracted mean log2 LFQ in six RANKL-unexposed
+  precursor samples from mean log2 LFQ in six day-7 samples. Each stage included three female and three male samples.
+  The curator resolved current MGI symbols and unambiguous MGI synonyms. Atp5i and Mp68 lacked unique assignments.
+  Positive differences define the higher-abundance arm. Of 50 qualifying source rows, 48 distinct genes were retained
+  in this arm after mapping. The stage-selected signature excludes proteins changing only at day 7. Source: https://pmc-oa-opendata.s3.amazonaws.com/PMC10973525.1/41598_2024_57898_MOESM1_ESM.xlsx'
 series: SERIES:MATEROZZI_MOUSE_BONE_MARROW_MONOCYTE_RANKL_DAY7_PROTEOME
-series_role: Osteoclast differentiation and bone-resorption proteins gain abundance.
+series_role: Mitochondrial respiratory proteins and osteoclast resorption enzymes increase.
 contexts:
 - context_type: cell_type
   term:
@@ -25,23 +25,22 @@ associations:
     id: GO:0030316
     label: osteoclast differentiation
   aspect: biological_process
-  category: core_process
-  confidence: medium
+  category: marker_driven_plausible
+  confidence: low
   specificity: broadly_expressed
   seed_source: curator_added
   recovery_status: annotation_supported
-  curator_note: Csf1r is the sole annotated member among the 48 genes in this arm. The day-7 cultures contained
-    multinucleated osteoclasts. Csf1r carries the differentiation annotation, and Acp5 and Ctsk mark the resorptive
-    phenotype.
+  curator_note: Csf1r is the only one of the 48 higher-abundance genes annotated to osteoclast differentiation.
+    The day-7 cultures contained multinucleated cells.
   insight: confirmatory
   evidence:
   - reference: PMID:38538704
     reference_title: A novel proteomic signature of osteoclast differentiation unveils the deubiquitinase UCHL1
       as a necessary osteoclastogenic driver.
-    supports: SUPPORT
+    supports: NEUTRAL
     evidence_source: IN_VITRO
-    explanation: The paper defines this signature by its osteoclast differentiation trajectory.
-    snippet: top100 proteins that were deregulated in both preOC and OC samples, compared to BMM
+    explanation: The study establishes the differentiation stage. The GO assignment comes from the member annotation.
+    snippet: rich in large multinucleated cells
 - term:
     id: GO:0045453
     label: bone resorption
@@ -64,3 +63,87 @@ associations:
     explanation: The paper identifies Acp5 and Ctsk as osteoclast-associated factors. Their increased abundances
       are recorded in the OCgenic worksheet.
     snippet: OC-associated factors such as Acp5 and Ctsk
+- term:
+    id: GO:0005739
+    label: mitochondrion
+  aspect: cellular_component
+  category: core_component
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: 17 of 48 members are annotated to this term or its descendants, including Ak2, Cisd1, Dnaja3,
+    Hint2, Sod2. Mitochondrial proteins account for more than a third of the upper arm. The paper also reported
+    increased mitochondrial protein abundance across the broader day-7 proteome.
+  insight: confirmatory
+  evidence:
+  - reference: PMID:38538704
+    reference_title: A novel proteomic signature of osteoclast differentiation unveils the deubiquitinase UCHL1
+      as a necessary osteoclastogenic driver.
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    explanation: The OCgenic signature worksheet establishes the abundance change for the listed proteins. Their
+      mouse GO annotations support the functional grouping.
+- term:
+    id: GO:0006119
+    label: oxidative phosphorylation
+  aspect: biological_process
+  category: core_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: 4 of 48 members are annotated to this term or its descendants, including Atp5f1d, Ndufa10, Ndufa7,
+    Uqcrfs1. Subunits of respiratory complexes I and III and ATP synthase rose together. Protein abundance alone
+    does not measure respiratory flux.
+  insight: confirmatory
+  evidence:
+  - reference: PMID:38538704
+    reference_title: A novel proteomic signature of osteoclast differentiation unveils the deubiquitinase UCHL1
+      as a necessary osteoclastogenic driver.
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    explanation: The OCgenic signature worksheet establishes the abundance change for the listed proteins. Their
+      mouse GO annotations support the functional grouping.
+- term:
+    id: GO:0033176
+    label: proton-transporting V-type ATPase complex
+  aspect: cellular_component
+  category: marker_driven_plausible
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: 2 of 48 members are annotated to this term or its descendants, including Atp6v0c, Atp6v0d2. These
+    membrane-sector subunits increased alongside the resorption enzymes. The proteomics assay does not measure
+    acid secretion.
+  insight: confirmatory
+  evidence:
+  - reference: PMID:38538704
+    reference_title: A novel proteomic signature of osteoclast differentiation unveils the deubiquitinase UCHL1
+      as a necessary osteoclastogenic driver.
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    explanation: The OCgenic signature worksheet establishes the abundance change for the listed proteins. Their
+      mouse GO annotations support the functional grouping.
+- term:
+    id: GO:0006325
+    label: chromatin organization
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: 5 of 48 members are annotated to this term or its descendants, including H1f1, H1f2, H1f3, H1f4,
+    H1f5. Five linker histone variants account for this group. Their abundance does not establish a change in
+    chromatin accessibility.
+  insight: confirmatory
+  evidence:
+  - reference: PMID:38538704
+    reference_title: A novel proteomic signature of osteoclast differentiation unveils the deubiquitinase UCHL1
+      as a necessary osteoclastogenic driver.
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    explanation: The OCgenic signature worksheet establishes the abundance change for the listed proteins. Their
+      mouse GO annotations support the functional grouping.

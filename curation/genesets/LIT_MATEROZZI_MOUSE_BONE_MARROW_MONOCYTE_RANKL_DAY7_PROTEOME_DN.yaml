@@ -7,12 +7,12 @@ taxon:
 direction: DN
 n_genes: 50
 description: 'Mouse bone marrow monocyte cultures. RANKL differentiation for seven days versus unstimulated precursors.
-  The authors selected 100 proteins deregulated at both the day-3 preosteoclast and day-7 osteoclast stages. For
-  each row the curator subtracted mean log2 LFQ in six RANKL-unexposed precursor samples from mean log2 LFQ in
-  six day-7 samples. Each stage included three female and three male samples. The curator resolved current MGI
-  symbols and unambiguous MGI synonyms. Atp5i and Mp68 lacked unique assignments. Negative differences define
-  the lower-abundance arm. Of 50 qualifying source rows, 50 distinct genes were retained in this arm after mapping.
-  The stage-selected signature excludes proteins changing only at day 7. Source: https://pmc-oa-opendata.s3.amazonaws.com/PMC10973525.1/41598_2024_57898_MOESM1_ESM.xlsx'
+  The OCgenic signature worksheet of Supplementary Dataset 1 lists 100 proteins that changed at both the day-3
+  preosteoclast and day-7 osteoclast stages. For each row the curator subtracted mean log2 LFQ in six RANKL-unexposed
+  precursor samples from mean log2 LFQ in six day-7 samples. Each stage included three female and three male samples.
+  The curator resolved current MGI symbols and unambiguous MGI synonyms. Atp5i and Mp68 lacked unique assignments.
+  Negative differences define the lower-abundance arm. Of 50 qualifying source rows, 50 distinct genes were retained
+  in this arm after mapping. The stage-selected signature excludes proteins changing only at day 7. Source: https://pmc-oa-opendata.s3.amazonaws.com/PMC10973525.1/41598_2024_57898_MOESM1_ESM.xlsx'
 series: SERIES:MATEROZZI_MOUSE_BONE_MARROW_MONOCYTE_RANKL_DAY7_PROTEOME
 series_role: Macrophage-associated receptors and C1q chains decline in the differentiating cultures.
 contexts:
@@ -25,22 +25,21 @@ associations:
     id: GO:0030316
     label: osteoclast differentiation
   aspect: biological_process
-  category: supporting_process
-  confidence: medium
+  category: marker_driven_plausible
+  confidence: low
   specificity: broadly_expressed
   seed_source: curator_added
   recovery_status: annotation_supported
-  curator_note: Adam8 is the sole annotated member among the 50 genes in this arm. Adam8 declined during the transition
-    from monocytes to osteoclasts. The decrease describes this protein during differentiation.
+  curator_note: Adam8 is the only one of the 50 lower-abundance genes annotated to osteoclast differentiation.
+    Its abundance fell by day 7.
   insight: confirmatory
   evidence:
   - reference: PMID:38538704
     reference_title: A novel proteomic signature of osteoclast differentiation unveils the deubiquitinase UCHL1
       as a necessary osteoclastogenic driver.
-    supports: SUPPORT
+    supports: NEUTRAL
     evidence_source: IN_VITRO
-    explanation: The signature includes proteins decreasing across the preosteoclast and osteoclast stages.
-    snippet: top100 proteins that were deregulated in both preOC and OC samples, compared to BMM
+    explanation: The study establishes the differentiation stage. The GO assignment comes from the member annotation.
 - term:
     id: GO:0006958
     label: complement activation, classical pathway
@@ -82,3 +81,24 @@ associations:
     evidence_source: IN_VITRO
     explanation: The paper documents the experimental comparison. The signed membership comes from Supplementary
       Dataset 1, OCgenic signature worksheet. The GO interpretation is based on the listed proteins.
+- term:
+    id: GO:0045087
+    label: innate immune response
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: 3 of 50 members are annotated to this term or its descendants, including Mpeg1, Mrc1, Zyx. The
+    proteins declined during precursor differentiation. The experiment measured their abundance, with no assay
+    of immune activity.
+  insight: confirmatory
+  evidence:
+  - reference: PMID:38538704
+    reference_title: A novel proteomic signature of osteoclast differentiation unveils the deubiquitinase UCHL1
+      as a necessary osteoclastogenic driver.
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    explanation: The OCgenic signature worksheet establishes the abundance change for the listed proteins. Their
+      mouse GO annotations support the functional grouping.
