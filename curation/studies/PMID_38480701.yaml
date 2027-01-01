@@ -1,0 +1,78 @@
+study_id: PMID:38480701
+title: PRMT5 is an actionable therapeutic target in CDK4/6 inhibitor-resistant ER+/RB-deficient breast cancer.
+year: 2024
+publication_status:
+  status: current
+  checked_on: '2027-01-01'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2027-01-01'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: Lin and colleagues compared pooled knockout dependencies in human RB1-null T47D breast cancer cells
+  and parental T47D cells.
+experiments:
+- id: screen
+  description: Lin and colleagues compared pooled knockout dependencies in human RB1-null T47D breast cancer
+    cells and parental T47D cells.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: crispr_or_rnai_screen
+  replicate_unit: pooled cell culture
+  groups:
+  - id: selected
+    label: RB1-knockout T47D
+  - id: baseline
+    label: wild-type T47D
+  cell_lines:
+  - name: T47D
+gene_lists:
+- id: dependencies
+  gene_sets:
+  - LIT:LIN_T47D_RB1_KNOCKOUT_DEPENDENCIES
+  made_by: curator
+  experiment: screen
+  test_groups:
+  - selected
+  reference_groups:
+  - baseline
+  direction: NA
+  selection: Figure 1B–D and Supplementary Data 1, “Suppl Table 1”. The foreground is the 50 smallest values
+    of relative essentiality, defined as the knockout beta score minus the wild-type beta score. More negative
+    scores indicate greater relative depletion in the RB1-null line.
+- id: figure1c_foreground
+  experiment: screen
+  made_by: authors
+  test_groups:
+  - selected
+  reference_groups:
+  - baseline
+  selection: The authors describe their Figure 1C input as the top 50 essential genes with stronger depletion
+    in RB1-null cells. The score-ranked reconstruction has the same list size and includes PRMT5 and CARM1.
+    A separately labeled 50-member Figure 1C input is not provided.
+enrichment_analyses:
+- id: figure1c_go_mf
+  gene_lists:
+  - figure1c_foreground
+  method: Figure 1C plots GO molecular function terms by −log10 FDR. The second bar in the published panel
+    image is labeled “DNA-directed RNA polymerase activity”. The legend identifies the authors’ top-50 input.
+    It does not enumerate the bar labels or list all 50 genes.
+  tool: DAVID
+  annotation_source: GO molecular function
+  assessments:
+  - item: direction_separated
+    finding: ok
+    note: The authors describe the foreground as dependencies more depleted in the RB1-null cells.
+  - item: multiple_testing
+    finding: ok
+    note: The axis reports FDR. The panel does not identify the correction procedure.
+  - item: background
+    finding: not_reported
+    note: The Methods and Figure 1C do not identify a reference gene list.
+  - item: settings_reported
+    finding: not_reported
+    note: The Methods identify DAVID. A version, term-size filters and a display cutoff are unspecified.

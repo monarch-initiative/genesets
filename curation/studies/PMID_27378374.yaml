@@ -16,7 +16,11 @@ provenance:
 summary: The Methods print a less-than inequality for the absolute fold-change cutoff. All signed rows
   of the FUS sheet have adjusted P below 0.05 and absolute log2 fold change at least log2(1.5). The released
   worksheet defines membership. Figure 6 also considers genes unique to joint FUS/TAF15 depletion, whose
-  enrichment has a different input.
+  enrichment has a different input. The TDP-43 worksheet reports single-target depletion. RNA was harvested
+  on differentiation day 34. Each gene on the released sheet meets the absolute fold-change lower bound
+  of 1.5, whereas the Methods print the opposite inequality. The TAF15 worksheet reports the single knockdown.
+  The signed rows all satisfy an absolute fold-change threshold of at least 1.5 despite the opposite inequality
+  in the Methods. The publication reports separate results for the joint FUS/TAF15 knockdown.
 experiments:
 - id: expression
   description: Human CVB iPSC-derived motor-neuron cultures. FUS shRNA versus matched control shRNA. The
@@ -43,6 +47,43 @@ experiments:
     quotes:
     - reference: PMID:27378374
       snippet: Human MNs used in the shRNA knockdown experiments were differentiated from iPSCs (CVB)
+- id: tdp43
+  description: Human CVB iPSC-derived motor-neuron cultures. TDP-43-targeting shRNA versus matched control
+    construct. The differentiated culture includes a minority of non-neuronal cells.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: bulk_rna_seq
+  replicate_unit: Culture from the CVB iPSC line
+  groups:
+  - id: treated
+    label: TDP-43-targeting shRNA
+  - id: control
+    label: matched control construct
+  assessments:
+  - item: comparison_group
+    finding: ok
+    note: The TDP-43 single knockdown was compared to a control in the CVB culture background.
+- id: taf15
+  description: Human CVB iPSC-derived motor-neuron cultures. TAF15 shRNA versus matched control shRNA.
+    The sheet concerns steady-state RNA from motor-neuron-enriched cultures with a minor oligodendrocyte
+    population.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: bulk_rna_seq
+  replicate_unit: Culture differentiated from the CVB line. Technical measurements from a culture do not
+    represent separate donors.
+  groups:
+  - id: treated
+    label: TAF15 shRNA
+  - id: control
+    label: matched control shRNA
+  assessments:
+  - item: comparison_group
+    finding: ok
+    note: The compared cultures came from the same cellular model and received the targeting or control
+      treatment.
 gene_lists:
 - id: up
   experiment: expression
@@ -92,3 +133,55 @@ gene_lists:
   - item: error_rate_control
     finding: ok
     note: Every row has adjusted P < 0.05. The discrepancy concerns the fold-change inequality alone.
+- id: tdp43_up
+  experiment: tdp43
+  made_by: curator
+  test_groups:
+  - treated
+  reference_groups:
+  - control
+  direction: UP
+  selection: Supplementary Data 6, worksheet “TDP-43”. Use the signed log2 fold changes on the indicated
+    single- or double-knockdown worksheet. All released rows have adjusted P below 0.05 and absolute fold
+    change at least 1.5. Keep the higher arm.
+  gene_sets:
+  - LIT:KAPELI_IPSC_MOTOR_NEURON_TARDBP_KNOCKDOWN_UP
+- id: tdp43_dn
+  experiment: tdp43
+  made_by: curator
+  test_groups:
+  - treated
+  reference_groups:
+  - control
+  direction: DN
+  selection: Supplementary Data 6, worksheet “TDP-43”. Use the signed log2 fold changes on the indicated
+    single- or double-knockdown worksheet. All released rows have adjusted P below 0.05 and absolute fold
+    change at least 1.5. Keep the lower arm.
+  gene_sets:
+  - LIT:KAPELI_IPSC_MOTOR_NEURON_TARDBP_KNOCKDOWN_DN
+- id: taf15_up
+  experiment: taf15
+  made_by: curator
+  test_groups:
+  - treated
+  reference_groups:
+  - control
+  direction: UP
+  selection: Kapeli et al., Supplementary Data 6, worksheet “TAF15”. Use signed log2 fold changes for
+    the released rows. Each has adjusted P below 0.05 and absolute fold change at least 1.5. Keep the
+    higher arm.
+  gene_sets:
+  - LIT:KAPELI_IPSC_MOTOR_NEURON_TAF15_KNOCKDOWN_UP
+- id: taf15_dn
+  experiment: taf15
+  made_by: curator
+  test_groups:
+  - treated
+  reference_groups:
+  - control
+  direction: DN
+  selection: Kapeli et al., Supplementary Data 6, worksheet “TAF15”. Use signed log2 fold changes for
+    the released rows. Each has adjusted P below 0.05 and absolute fold change at least 1.5. Keep the
+    lower arm.
+  gene_sets:
+  - LIT:KAPELI_IPSC_MOTOR_NEURON_TAF15_KNOCKDOWN_DN

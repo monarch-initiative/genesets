@@ -1,0 +1,75 @@
+study_id: PMID:36650183
+title: CRISPR screens reveal genetic determinants of PARP inhibitor sensitivity and resistance in prostate
+  cancer.
+year: 2023
+publication_status:
+  status: current
+  checked_on: '2027-01-01'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2027-01-01'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: A pooled CRISPR knockout screen measured olaparib sensitivity in human LNCaP prostate cancer cells
+  relative to DMSO.
+experiments:
+- id: screen
+  description: A pooled CRISPR knockout screen measured olaparib sensitivity in human LNCaP prostate cancer
+    cells relative to DMSO.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: crispr_or_rnai_screen
+  replicate_unit: pooled cell culture
+  groups:
+  - id: selected
+    label: olaparib-treated LNCaP
+  - id: baseline
+    label: DMSO-treated LNCaP
+  cell_lines:
+  - name: LNCaP
+gene_lists:
+- id: sensitive
+  gene_sets:
+  - LIT:TSUJINO_LNCAP_OLAPARIB_TOP_TEN_SENSITIVE
+  made_by: curator
+  experiment: screen
+  test_groups:
+  - selected
+  reference_groups:
+  - baseline
+  direction: NA
+  selection: Figure 1b and Supplementary Data 2, All negative selection. The first ten negative ranks in the
+    LNCaP columns have negative differential beta scores. The authors list 216 negative LNCaP hits at P < 0.01.
+    Ten is a curator-selected shortlist size.
+- id: source_sensitive
+  experiment: screen
+  made_by: authors
+  selection: The authors’ negatively selected LNCaP genes from Supplementary Data 2, P < 0.01, analyzed in
+    Figure 1d.
+enrichment_analyses:
+- id: enrichment_sensitive
+  gene_lists:
+  - source_sensitive
+  tool: DAVID
+  method: DAVID Gene Ontology analysis
+  annotation_source: Gene Ontology
+  assessments:
+  - item: direction_separated
+    finding: ok
+    note: Figure 1d reports negative and positive selections separately for each cell line. Supplementary Figure
+      3 further excludes common hits and has 167 LNCaP negative genes, a different input.
+  - item: settings_reported
+    finding: not_reported
+    note: The Methods identify DAVID, and Figure 1d distinguishes cell line and sign. The GO test settings
+      and DAVID version are unspecified in those passages.
+  - item: background
+    finding: not_reported
+    note: Figure 1d and the accompanying enrichment description do not identify the reference gene universe.
+  - item: multiple_testing
+    finding: not_reported
+    note: The Methods and Figure 1d legend do not state a correction for the GO terms. The P cutoff used for
+      gene selection applies to a different test.
