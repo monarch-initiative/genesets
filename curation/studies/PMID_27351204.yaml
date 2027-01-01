@@ -1,0 +1,84 @@
+study_id: PMID:27351204
+title: Functional CRISPR screening identifies the ufmylation pathway as a regulator of SQSTM1/p62.
+year: 2016
+publication_status:
+  status: current
+  checked_on: '2027-01-01'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2027-01-01'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: Human H4 neuroglioma cells. Genome-wide pooled knockout followed by sorting for high or low GFP-SQSTM1.
+experiments:
+- id: screen
+  description: Genome-wide pooled knockout followed by sorting for high or low GFP-SQSTM1.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: crispr_or_rnai_screen
+  replicate_unit: pooled cell culture
+  groups:
+  - id: test
+    label: high GFP-SQSTM1 reporter cells
+  - id: reference
+    label: low GFP-SQSTM1 reporter cells
+  cell_lines:
+  - name: Human H4 neuroglioma cells
+  contexts:
+  - term:
+      id: EFO:0002184
+      label: H4
+    context_type: cell_line
+gene_lists:
+- id: high
+  gene_sets:
+  - LIT:DEJESUS_H4_GFP_SQSTM1_TOP100_HIGH
+  made_by: curator
+  experiment: screen
+  test_groups:
+  - test
+  reference_groups:
+  - reference
+  direction: NA
+  selection: Figure 2 source data 1, sheet "GFP high versus GFP low", ranks knockout targets by Log2 FC (MAX).
+    The 100 highest values define this arm, with distinct values at ranks 100 and 101.
+- id: low
+  gene_sets:
+  - LIT:DEJESUS_H4_GFP_SQSTM1_TOP100_LOW
+  made_by: curator
+  experiment: screen
+  test_groups:
+  - reference
+  reference_groups:
+  - test
+  direction: NA
+  selection: Figure 2 source data 1, sheet "GFP low versus GFP high", ranks knockout targets by Log2 FC (MAX).
+    The 100 highest values define this arm, with distinct values at ranks 100 and 101.
+enrichment_analyses:
+- id: published
+  gene_lists:
+  - high
+  - low
+  tool: Hypergeometric test
+  method: Figure 2C–D GO Biological Process analysis
+  assessments:
+  - item: input_list
+    finding: ok
+    note: the top 100 reporter hits separately for each direction
+  - item: direction_separated
+    finding: ok
+    note: Separate high and low rankings were analyzed.
+  - item: background
+    finding: not_reported
+    note: A numerical tested-gene background was not identified in the description of Figure 2.
+  - item: multiple_testing
+    finding: ok
+    note: The screen analysis specifies Benjamini–Hochberg correction.
+  - item: settings_reported
+    finding: not_reported
+    note: The Methods specify a hypergeometric test with Benjamini–Hochberg correction. The GO release and software
+      version used for Figure 2C–D were not identified.
