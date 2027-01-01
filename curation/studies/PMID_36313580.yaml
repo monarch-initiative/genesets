@@ -39,6 +39,34 @@ experiments:
     quotes:
     - reference: PMID:36313580
       snippet: Cell samples were collected in duplicate before the stimulus (0 h) and at time 6, 18 h
+- id: thesc_18h
+  description: T-HESC endometrial stromal cells at 18 hours of stimulation compared with the baseline
+    culture. Elapsed time and the two co-administered compounds differ together.
+  assay: bulk_rna_seq
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  replicate_unit: T-HESC culture sample
+  groups:
+  - id: thesc_18h_test
+    label: 18 hours of 0.5 mM 8-bromo-cAMP plus 1 µM MPA
+    n_samples: 2
+  - id: thesc_18h_control
+    label: basal cultures collected before stimulation
+    n_samples: 2
+  assessments:
+  - item: comparison_group
+    finding: problem
+    effect: weakens
+    note: Both groups have two samples. With a pretreatment baseline and no 18-hour vehicle group, the
+      effect of elapsed time cannot be separated from exposure to the co-treatment.
+    quotes:
+    - reference: PMID:36313580
+      snippet: Cell samples were collected in duplicate before the stimulus (0 h) and at time 6, 18 h
+  - item: independent_replication
+    finding: not_reported
+    note: The paper calls the samples duplicates. It does not establish independent donor replication
+      for this cell line.
 gene_lists:
 - id: thesc_6h_up
   experiment: thesc_6h
@@ -64,6 +92,28 @@ gene_lists:
     pair was derived here from the authors’ DESeq2 results using their published cutoffs.
   gene_sets:
   - LIT:PITTARI_THESC_DECIDUALIZATION_6H_DN
+- id: thesc_18h_up
+  experiment: thesc_18h
+  made_by: curator
+  test_groups:
+  - thesc_18h_test
+  reference_groups:
+  - thesc_18h_control
+  selection: From Table1.XLSX, “18 vs 0”, keep padj < 0.01 and absolute log2FoldChange > 0.5. Positive
+    values enter this curator-derived arm.
+  gene_sets:
+  - LIT:PITTARI_THESC_DECIDUALIZATION_18H_UP
+- id: thesc_18h_dn
+  experiment: thesc_18h
+  made_by: curator
+  test_groups:
+  - thesc_18h_test
+  reference_groups:
+  - thesc_18h_control
+  selection: From Table1.XLSX, “18 vs 0”, keep padj < 0.01 and absolute log2FoldChange > 0.5. Negative
+    values enter this curator-derived arm.
+  gene_sets:
+  - LIT:PITTARI_THESC_DECIDUALIZATION_18H_DN
 enrichment_analyses:
 - id: thesc_6h_go_up
   gene_lists:
@@ -94,3 +144,31 @@ enrichment_analyses:
   - item: multiple_testing
     finding: ok
     note: The workbook gives raw and adjusted P values for each reported GO term.
+- id: thesc_18h_cc_up
+  gene_lists:
+  - thesc_18h_up
+  tool: enrichR 3.0
+  method: Table4.XLSX, worksheet “CC 18 vs 0”. GO cellular-component over-representation on the higher
+    source list.
+  assessments:
+  - item: direction_separated
+    finding: ok
+    note: All 18 genes reported for COPII-coated ER to Golgi transport vesicle in this worksheet have
+      the corresponding sign and pass the selection cutoffs in Table1.XLSX.
+  - item: multiple_testing
+    finding: ok
+    note: The worksheet reports both raw and adjusted P values for the GO terms.
+- id: thesc_18h_cc_dn
+  gene_lists:
+  - thesc_18h_dn
+  tool: enrichR 3.0
+  method: Table5.XLSX, worksheet “CC 18 vs 0”. GO cellular-component over-representation on the lower
+    source list.
+  assessments:
+  - item: direction_separated
+    finding: ok
+    note: All 93 genes reported for focal adhesion in this worksheet have the corresponding sign and pass
+      the selection cutoffs in Table1.XLSX.
+  - item: multiple_testing
+    finding: ok
+    note: The worksheet reports both raw and adjusted P values for the GO terms.
