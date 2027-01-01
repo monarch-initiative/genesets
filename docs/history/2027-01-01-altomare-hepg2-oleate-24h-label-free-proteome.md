@@ -1,8 +1,8 @@
 # Curate the 24-hour oleate label-free proteome of HepG2 cells
 
-Human HepG2 hepatocellular carcinoma cells. Oleic acid for 24 h versus control. The supplement labels the source “*log2ratio”. The label-free worksheet supplied the proteins with absolute log2 ratio > log2(1.5) and −log10(P) > −log10(0.05). Positive ratios indicated higher abundance in the oleate-treated cells.
+HepG2 cells treated with oleic acid for 24 h were compared with control HepG2 cells. The curator selected protein groups from the supplementary LabelFree worksheet using an absolute log2 ratio greater than log2(1.5) and a nominal, uncorrected per-protein P < 0.05. Positive steatotic/control log2 ratios define UP and negative ratios define DN. All 43 signs agree with the control and steatotic LFQ intensities. The selection excludes SILAC and TMT.
 
-Qualifying source entries: 28 higher and 15 lower. After gene mapping and deduplication: **20 UP and 11 DN**. 8 higher and 4 lower entries lacked unique mappings. The nominal per-protein P cutoff is distinct from identification FDR. Technical injections are not independent cell cultures. Figure 3A reports 36 higher and 17 lower proteins. The explicit P and fold thresholds applied to the deposited LabelFree worksheet yield 28 and 15 groups before mapping. All 43 signs agree with the control and steatotic LFQ columns. SILAC and TMT results are excluded. Neither arm has an annotated response-to-oleic-acid carrier in the frozen human GOA data.
+These cutoffs yielded 28 higher and 15 lower groups. Eight higher and four lower groups lacked a unique gene assignment, leaving 20 UP and 11 DN genes. The Results report 36 higher and 17 lower proteins at a fold change greater than 1.5, without specifying a P cutoff for those counts. The Figure 3A caption labels points at log2 ratios ≥ 0.5 or ≤ −0.5. Neither arm has a member annotated to response to oleic acid in the frozen human GOA data.
 
 [Supplementary workbook, LabelFree](https://pmc-oa-opendata.s3.amazonaws.com/PMC9408868.1/ijms-23-09025-s001.zip) · SHA-256 `0608217c18b94432e3a3d2d0c165529246197afb5857558c8d45dcbfaef1a1a7`.
 
