@@ -17,6 +17,20 @@ summary: Nothnagel et al. assayed the persistent expression response after trans
   in human preadipocytes. The RNA measurement follows drug washout and differentiation. The RNA contrast
   uses one immortalized preadipocyte line and does not estimate variation between donors.
 experiments:
+- id: tak_extended_rosi
+  description: Human A41hWAT-SVF-derived adipocytes. 0.5 µM TAK-981 priming for 48 hours versus DMSO priming.
+    Both groups received rosiglitazone throughout differentiation. Day-21 RNA measures a response that
+    persisted after washout in this immortalized cell line.
+  assay: bulk_rna_seq
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  replicate_unit: A41hWAT-SVF culture
+  groups:
+  - id: tak_extended_rosi_test
+    label: 0.5 µM TAK-981 priming for 48 hours
+  - id: tak_extended_rosi_control
+    label: DMSO priming
 - id: rosi
   description: Human A41hWAT-SVF-derived adipocytes. rosiglitazone throughout differentiation versus rosiglitazone
     during the first seven days only. Both groups received the same initial induction. RNA was collected
@@ -46,6 +60,28 @@ experiments:
   - id: control
     label: DMSO priming
 gene_lists:
+- id: tak_extended_rosi_up
+  experiment: tak_extended_rosi
+  made_by: authors
+  test_groups:
+  - tak_extended_rosi_test
+  reference_groups:
+  - tak_extended_rosi_control
+  selection: Supplementary Table 2, worksheet “deseq_TAKrosi_rosi_deseq2_r”. Use absolute log2 fold change
+    > 1 and adjusted P < 0.05. Keep the positive rows.
+  gene_sets:
+  - LIT:NOTHNAGEL_ADIPOCYTE_TAK981_WITH_EXTENDED_ROSIGLITAZONE_UP
+- id: tak_extended_rosi_dn
+  experiment: tak_extended_rosi
+  made_by: authors
+  test_groups:
+  - tak_extended_rosi_test
+  reference_groups:
+  - tak_extended_rosi_control
+  selection: Supplementary Table 2, worksheet “deseq_TAKrosi_rosi_deseq2_r”. Use absolute log2 fold change
+    > 1 and adjusted P < 0.05. Keep the negative rows.
+  gene_sets:
+  - LIT:NOTHNAGEL_ADIPOCYTE_TAK981_WITH_EXTENDED_ROSIGLITAZONE_DN
 - id: rosi_up
   experiment: rosi
   made_by: authors
@@ -93,6 +129,32 @@ gene_lists:
   gene_sets:
   - LIT:NOTHNAGEL_A41HWAT_SVF_TAK981_PRIMING_DN
 enrichment_analyses:
+- id: tak_extended_rosi_go_up
+  gene_lists:
+  - tak_extended_rosi_up
+  tool: clusterProfiler 4.12.6
+  method: Supplementary Table 3, TAKrosi_vs_rosi_up_GO_BP_si. GO biological-process over-representation
+    in the higher arm.
+  assessments:
+  - item: direction_separated
+    finding: ok
+    note: The supplement identifies this direction and lists participating genes on the matching arm.
+  - item: multiple_testing
+    finding: ok
+    note: Supplementary Table 3 reports raw and multiplicity-adjusted P values in separate columns.
+- id: tak_extended_rosi_go_dn
+  gene_lists:
+  - tak_extended_rosi_dn
+  tool: clusterProfiler 4.12.6
+  method: Supplementary Table 3, TAKrosi_vs_rosi_down_GO_BP_. GO biological-process over-representation
+    in the lower arm.
+  assessments:
+  - item: direction_separated
+    finding: ok
+    note: The supplement identifies this direction and lists participating genes on the matching arm.
+  - item: multiple_testing
+    finding: ok
+    note: Supplementary Table 3 reports raw and multiplicity-adjusted P values in separate columns.
 - id: rosi_go_up
   gene_lists:
   - rosi_up

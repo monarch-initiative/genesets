@@ -1,0 +1,109 @@
+gene_set_id: LIT:PITTARI_THESC_DECIDUALIZATION_6H_UP
+gene_set_name: PITTARI_THESC_DECIDUALIZATION_6H_UP
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 395
+series: SERIES:PITTARI_THESC_DECIDUALIZATION_6H
+series_role: Higher RNA after six hours of decidualization treatment relative to baseline
+description: Human immortalized T-HESC endometrial stromal cells. RNA higher with six hours of 0.5 mM
+  8-bromo-cAMP plus 1 µM MPA versus basal cultures collected before stimulation. The authors sampled T-HESC
+  cultures in duplicate at baseline and after induction. Treatment and elapsed time differ together. The
+  paper calls the second reagent MPA (medroxyprogesterone). Supplementary Table S1 (Table1.XLSX), worksheet
+  “6 vs 0”. Use DESeq2 padj < 0.01 and absolute log2FoldChange > 0.5, with positive values higher at six
+  hours. Of 404 signed rows, 395 mapped to distinct approved HGNC symbols. The higher arm has no annotated
+  decidualization carrier in the pinned human GOA. https://pmc-oa-opendata.s3.amazonaws.com/PMC9608648.1/Table1.XLSX
+contexts:
+- term:
+    id: CL:0002255
+    label: stromal cell of endometrium
+  context_type: cell_type
+  role_note: Human T-HESC endometrial stromal cell line.
+- term:
+    id: CHEBI:64211
+    label: 8-Br-cAMP
+  context_type: chemical_perturbagen
+  role_note: 8-bromo-cAMP was administered with MPA to induce decidualization.
+- term:
+    id: CHEBI:6715
+    label: medroxyprogesterone
+  context_type: chemical_perturbagen
+  role_note: The methods identify the co-treatment as MPA (medroxyprogesterone) at 1 µM. The formulation
+    is unspecified.
+study_records:
+- PMID:36313580
+associations:
+- term:
+    id: GO:0071320
+    label: cellular response to cAMP
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  recovery_status: annotation_supported
+  seed_source: curator_added
+  specificity: broadly_expressed
+  curator_note: The higher arm includes the cAMP-responsive phosphodiesterase PDE4D. It also contains
+    increased PDE3A RNA, annotated to cAMP phosphodiesterase activity. The analog and progestin were given
+    together. Human GOA annotates 5 of 395 members to this term or a descendant (CRTC3, INHBB, PDE4D,
+    PENK, SLC26A6).
+  evidence:
+  - reference: url:https://pmc-oa-opendata.s3.amazonaws.com/PMC9608648.1/Table1.XLSX
+    reference_title: Pittari et al., Supplementary Table S1 (Table1.XLSX), worksheet “6 vs 0”
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    explanation: The higher arm contains INHBB (+2.51), PDE4D (+2.38), PENK (+1.00). Values are the published
+      six-hour-over-baseline log2 fold change.
+  - reference: PMID:36313580
+    snippet: Cell samples were collected in duplicate before the stimulus (0 h) and at time 6, 18 h
+    reference_title: CREB3L1 and CREB3L2 control Golgi remodelling during decidualization of endometrial
+      stromal cells.
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    explanation: The paper identifies the contrast. The directional gene evidence comes from the cited
+      supplement.
+  insight: confirmatory
+- term:
+    id: GO:0004115
+    label: 3',5'-cyclic-AMP phosphodiesterase activity
+  aspect: molecular_function
+  category: supporting_process
+  confidence: medium
+  recovery_status: annotation_supported
+  seed_source: curator_added
+  specificity: broadly_expressed
+  curator_note: Four phosphodiesterase transcripts increase at this early time point, consistent with
+    a change in the machinery that hydrolyzes cAMP. Catalytic activity was not measured. Human GOA annotates
+    4 of 395 members to this term or a descendant (PDE3A, PDE4D, PDE7B, PDE8A).
+  evidence:
+  - reference: url:https://pmc-oa-opendata.s3.amazonaws.com/PMC9608648.1/Table1.XLSX
+    reference_title: Pittari et al., Supplementary Table S1 (Table1.XLSX), worksheet “6 vs 0”
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    explanation: The higher arm contains PDE3A (+6.07), PDE7B (+3.31), PDE4D (+2.38). Values are the published
+      six-hour-over-baseline log2 fold change.
+  insight: confirmatory
+published_analyses:
+- reference: PMID:36313580
+  reference_title: CREB3L1 and CREB3L2 control Golgi remodelling during decidualization of endometrial
+    stromal cells.
+  analysis_role: original
+  tool: enrichR 3.0
+  annotation_source: Gene Ontology 2021 release
+  method: Figure 2C and Table6.XLSX, worksheet “MF 6 vs 0”. Molecular-function over-representation for
+    higher six-hour transcripts.
+  correction_status: corrected
+  membership_note: The authors used the signed source list before HGNC reconciliation.
+  data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC9608648.1/Table6.XLSX
+  reported_terms:
+  - reported_id: GO:0035259
+    reported_label: glucocorticoid receptor binding
+    p_value: 3.867209325768724e-07
+    p_adjust: 0.0001662900010080551
+    authors_stance: reported
+  - reported_id: GO:0004115
+    reported_label: 3',5'-cyclic-AMP phosphodiesterase activity
+    p_value: 7.140507592919941e-05
+    p_adjust: 0.015352091324777873
+    authors_stance: reported
