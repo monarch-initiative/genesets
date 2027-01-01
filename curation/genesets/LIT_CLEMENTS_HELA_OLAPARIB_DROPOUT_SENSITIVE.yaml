@@ -1,0 +1,84 @@
+gene_set_id: LIT:CLEMENTS_HELA_OLAPARIB_DROPOUT_SENSITIVE
+gene_set_name: CLEMENTS_HELA_OLAPARIB_DROPOUT_SENSITIVE
+collection: LIT:GENETIC
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: NA
+n_genes: 5
+description: A genome-wide CRISPR knockout screen compared human BRCA2-proficient HeLa cells grown under olaparib
+  with vehicle controls. The membership comes from Figure 1b and Supplementary Data 1, Gene rank. The five
+  genes have negative-selection FDR < 0.10 and negative log2 fold change. This curator-defined subset uses
+  the negative-selection fields of the wild-type knockout screen.
+associations:
+- term:
+    id: GO:0006281
+    label: DNA repair
+  aspect: biological_process
+  category: core_process
+  confidence: high
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: Four of the five sensitizers carry DNA repair annotations. RNASEH2B and XRCC1 broaden the signal
+    beyond RAD51C and XRCC3. The term also passes the adjusted enrichment threshold.
+  insight: confirmatory
+  evidence:
+  - reference: PMID:33257658
+    reference_title: Identification of regulators of poly-ADP-ribose polymerase inhibitor response through
+      complementary CRISPR knockout and activation screens.
+    evidence_source: IN_VITRO
+    supports: SUPPORT
+    snippet: top hits were enriched for biological processes including HR, DNA replication, and DNA repair
+    explanation: The authors report DNA repair in their larger parental HeLa sensitizer list. Supplementary
+      Data 1 independently places the four repair genes among the five selected here.
+  enrichment_stats:
+    method: fisher
+    p_adjust_method: bonferroni
+    p_value: 1.267278e-06
+    p_adjust: 0.02659255
+    overlap: 4
+- term:
+    id: GO:0033065
+    label: Rad51C-XRCC3 complex
+  aspect: cellular_component
+  category: marker_driven_plausible
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: RAD51C and XRCC3 account for both annotated subunits of this complex. Their joint dropout identifies
+    a homologous-recombination module within the broader repair phenotype. The screen did not measure complex
+    formation.
+  evidence:
+  - reference: PMID:33257658
+    reference_title: Identification of regulators of poly-ADP-ribose polymerase inhibitor response through
+      complementary CRISPR knockout and activation screens.
+    evidence_source: IN_VITRO
+    supports: SUPPORT
+    snippet: its paralogs RAD51B, RAD51C, RAD51D and XRCC3
+    explanation: The paper identifies both component genes among its parental HeLa sensitizers. Their colocalization
+      in this complex is a GO annotation of the members.
+  enrichment_stats:
+    method: fisher
+    p_adjust_method: bonferroni
+    p_value: 5.307766e-08
+    p_adjust: 0.001113782
+    overlap: 2
+study_records:
+- PMID:33257658
+published_analyses:
+- reference: PMID:33257658
+  reference_title: Identification of regulators of poly-ADP-ribose polymerase inhibitor response through complementary
+    CRISPR knockout and activation screens.
+  analysis_role: original
+  tool: DAVID
+  method: DAVID enrichment with plotted LogP ≤ −2
+  annotation_source: GO biological process and KEGG
+  membership_note: Supplementary Figure 1a–b describes a larger source list than the curated 5-gene arm. Parental
+    HeLa negative selection, log(MAGeCK negative-selection score) < −2.5.
+  correction_status: not_stated
+  reported_terms:
+  - reported_label: Double-strand break repair via homologous recombination
+  - reported_label: DNA repair
+  - reported_label: DNA replication
