@@ -39,6 +39,35 @@ experiments:
     quotes:
     - reference: PMID:36313580
       snippet: Cell samples were collected in duplicate before the stimulus (0 h) and at time 6, 18 h
+- id: thesc_144h
+  description: T-HESC endometrial stromal cultures at the final harvest (144 h) after addition of 8-bromo-cAMP
+    and MPA, compared with cultures at pretreatment baseline.
+  assay: bulk_rna_seq
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  replicate_unit: T-HESC culture sample
+  groups:
+  - id: treated
+    label: 0.5 mM 8-bromo-cAMP and 1 µM MPA for 144 hours
+    n_samples: 2
+  - id: baseline
+    label: Pretreatment baseline (0 h)
+    n_samples: 2
+  assessments:
+  - item: comparison_group
+    finding: problem
+    effect: weakens
+    note: Elapsed time and both reagents differ together. The design lacks a 144-hour vehicle group that
+      would distinguish spontaneous changes in culture from treatment effects.
+    quotes:
+    - reference: PMID:36313580
+      snippet: Cell samples were collected in duplicate before the stimulus (0 h) and at time 6, 18 h,
+        d1, d1.5, d2, d3, d6
+  - item: independent_replication
+    finding: not_reported
+    note: The authors describe duplicate samples from an immortalized cell line. The number of independent
+      differentiation runs is unspecified.
 gene_lists:
 - id: thesc_6h_up
   experiment: thesc_6h
@@ -64,6 +93,30 @@ gene_lists:
     pair was derived here from the authors’ DESeq2 results using their published cutoffs.
   gene_sets:
   - LIT:PITTARI_THESC_DECIDUALIZATION_6H_DN
+- id: thesc_144h_up
+  experiment: thesc_144h
+  made_by: curator
+  test_groups:
+  - treated
+  reference_groups:
+  - baseline
+  direction: UP
+  selection: Supplementary Table S1, “144 vs 0”, padj < 0.01 and absolute log2FoldChange > 0.5. Keep the
+    higher transcripts.
+  gene_sets:
+  - LIT:PITTARI_THESC_DECIDUALIZATION_144H_UP
+- id: thesc_144h_dn
+  experiment: thesc_144h
+  made_by: curator
+  test_groups:
+  - treated
+  reference_groups:
+  - baseline
+  direction: DN
+  selection: Supplementary Table S1, “144 vs 0”, padj < 0.01 and absolute log2FoldChange > 0.5. Keep the
+    lower transcripts.
+  gene_sets:
+  - LIT:PITTARI_THESC_DECIDUALIZATION_144H_DN
 enrichment_analyses:
 - id: thesc_6h_go_up
   gene_lists:
@@ -94,3 +147,31 @@ enrichment_analyses:
   - item: multiple_testing
     finding: ok
     note: The workbook gives raw and adjusted P values for each reported GO term.
+- id: thesc_144h_up_bp
+  gene_lists:
+  - thesc_144h_up
+  tool: enrichR 3.0
+  method: Table2.XLSX, worksheet “BP 144 vs 0”, GO biological-process over-representation on the higher
+    input list.
+  assessments:
+  - item: direction_separated
+    finding: ok
+    note: All 34 genes reported for sphingolipid metabolic process have the indicated sign and pass the
+      RNA cutoffs in Table1.XLSX.
+  - item: multiple_testing
+    finding: ok
+    note: Both P.value and Adjusted.P.value are present for the reported GO terms.
+- id: thesc_144h_dn_bp
+  gene_lists:
+  - thesc_144h_dn
+  tool: enrichR 3.0
+  method: Table3.XLSX, worksheet “BP 144 vs 0”, GO biological-process over-representation on the lower
+    input list.
+  assessments:
+  - item: direction_separated
+    finding: ok
+    note: All 87 genes reported for mitotic spindle organization have the indicated sign and pass the
+      RNA cutoffs in Table1.XLSX.
+  - item: multiple_testing
+    finding: ok
+    note: Both P.value and Adjusted.P.value are present for the reported GO terms.
