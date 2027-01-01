@@ -1,0 +1,117 @@
+study_id: PMID:30532030
+title: Genome-wide CRISPR screens reveal synthetic lethality of RNASEH2 deficiency and ATR inhibition.
+year: 2019
+publication_status:
+  status: current
+  checked_on: '2027-01-01'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2027-01-01'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: A genome-wide knockout screen measured relative growth under the ATR inhibitor AZD6738 in human HCT116
+  colorectal cancer cells.
+experiments:
+- id: screen
+  description: A genome-wide knockout screen measured relative growth under the ATR inhibitor AZD6738 in human
+    HCT116 colorectal cancer cells.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: crispr_or_rnai_screen
+  replicate_unit: pooled cell culture
+  groups:
+  - id: selected
+    label: AZD6738-treated HCT116
+  - id: baseline
+    label: DMSO-treated HCT116
+  cell_lines:
+  - name: HCT116
+gene_lists:
+- id: sensitive
+  gene_sets:
+  - LIT:WANG_HCT116_AZD6738_TOP_TEN_SENSITIVE
+  made_by: curator
+  experiment: screen
+  test_groups:
+  - selected
+  reference_groups:
+  - baseline
+  direction: NA
+  selection: Figure 1B and Supplementary Table 1, HCT116. The curator retained the first ten drugZ ranks on
+    each side, requiring directional FDR < 0.05 and matching normZ sign. Negative normZ denotes sensitization
+    and positive normZ denotes suppression of drug sensitivity. This arm contains targets with depletion under
+    drug selection.
+- id: source_sensitive
+  experiment: screen
+  made_by: authors
+  selection: HCT116 drugZ sensitizers from the authors’ high-confidence screen hits (Figure 1B, directional
+    FDR < 0.05).
+- id: resistant
+  gene_sets:
+  - LIT:WANG_HCT116_AZD6738_TOP_TEN_RESISTANT
+  made_by: curator
+  experiment: screen
+  test_groups:
+  - selected
+  reference_groups:
+  - baseline
+  direction: NA
+  selection: Figure 1B and Supplementary Table 1, HCT116. The curator retained the first ten drugZ ranks on
+    each side, requiring directional FDR < 0.05 and matching normZ sign. Negative normZ denotes sensitization
+    and positive normZ denotes suppression of drug sensitivity. This arm contains targets with enrichment under
+    drug selection.
+- id: source_resistant
+  experiment: screen
+  made_by: authors
+  selection: HCT116 drugZ suppressors from the authors’ high-confidence screen hits (Figure 1B, directional
+    FDR < 0.05).
+enrichment_analyses:
+- id: enrichment_sensitive
+  gene_lists:
+  - source_sensitive
+  tool: DAVID
+  method: DAVID GO_BP_ALL, ten leading terms
+  annotation_source: GO biological process
+  assessments:
+  - item: direction_separated
+    finding: ok
+    note: Figure 1C describes sensitizers. Supplementary Figure 2A and the accompanying Results report resistance
+      separately.
+  - item: settings_reported
+    finding: ok
+    note: The Methods name DAVID and GO_BP_ALL for co-essential genes. Figure 1C reports ten terms at P < 0.01
+      by cell line.
+  - item: background
+    finding: not_reported
+    note: Figure 1C and the accompanying enrichment description do not identify the reference gene universe.
+  - item: multiple_testing
+    finding: not_reported
+    note: The gene-level drugZ FDR is distinct from correction across terms. The cited pathway results do not
+      specify a term-level adjustment.
+- id: enrichment_resistant
+  gene_lists:
+  - source_resistant
+  tool: not stated in the resistance Results
+  method: Top ten GO biological processes at P < 0.01 by cell line
+  annotation_source: GO biological process
+  assessments:
+  - item: direction_separated
+    finding: ok
+    note: Figure 1C describes sensitizers. Supplementary Figure 2A and the accompanying Results report resistance
+      separately.
+  - item: settings_reported
+    finding: not_reported
+    note: The Supplementary Figure 2A legend specifies the top ten biological processes at P < 0.01 by cell
+      line. The DAVID description in Methods specifically refers to co-essential genes.
+  - item: background
+    finding: not_reported
+    note: Supplementary Figure 2A and the accompanying enrichment description do not identify the reference
+      gene universe.
+  - item: multiple_testing
+    finding: not_reported
+    note: The gene-level drugZ FDR is distinct from correction across terms. The cited pathway results do not
+      specify a term-level adjustment.
