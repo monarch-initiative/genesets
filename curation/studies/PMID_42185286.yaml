@@ -1,0 +1,61 @@
+study_id: PMID:42185286
+title: An HDAC4-specific PROTAC degrader achieves radiation sensitization by enhancing ferroptosis in lung
+  cancer.
+year: 2026
+publication_status:
+  status: current
+  checked_on: '2027-01-01'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2027-01-01'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: Cheng and colleagues screened human lung adenocarcinoma organoids for knockout targets that modify
+  radiation sensitivity.
+experiments:
+- id: screen
+  description: Cheng and colleagues screened human lung adenocarcinoma organoids for knockout targets that
+    modify radiation sensitivity.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: crispr_or_rnai_screen
+  replicate_unit: pooled cell culture
+  groups:
+  - id: selected
+    label: Irradiated patient-derived tumor organoids
+  - id: baseline
+    label: Matched unirradiated organoids
+  cell_lines:
+  - name: LCO-1
+  - name: LCO-4
+gene_lists:
+- id: depleted
+  gene_sets:
+  - LIT:CHENG_NSCLC_ORGANOIDS_IR_SHARED_DEPLETED
+  made_by: authors
+  experiment: screen
+  test_groups:
+  - selected
+  reference_groups:
+  - baseline
+  direction: NA
+  selection: Supplementary Data 2, “LCO-1” and “LCO-4”, and Figure 1e. The 20 gene targets with the lowest
+    negative-selection log fold change in each organoid share three genes. Control guides are excluded before
+    ranking. This reproduces the three targets named in Figure 1e.
+  universe: 903 post-translational modification-related targets in the screening library.
+  n_universe: 903
+  assessments:
+  - item: selection_neutrality
+    finding: problem
+    note: The library preferentially samples protein modification regulators. Two chromatin-related genes among
+      the three shared hits do not constitute an unbiased genome-wide functional enrichment.
+    effect: weakens
+  - item: error_rate_control
+    finding: problem
+    note: The top-20 fold-change intersection has no reported joint error rate. HDAC4 alone reaches negative-selection
+      FDR < 0.05 in both worksheets. The paper reports one screen per organoid.
+    effect: weakens

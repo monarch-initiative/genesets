@@ -18,6 +18,22 @@ summary: The study tests drug- and time-specific expression changes in iPSC-deri
   comparisons at 24 and 48 hours, respectively. The high-dose, 48-hour doxorubicin contrast has 10,128
   significant source rows. Figure 2g considers higher and lower DEGs together.
 experiments:
+- id: dox100nm_24h
+  description: Human iPSC-derived cardiomyocytes. 100 nM doxorubicin, 24 hours versus DMSO vehicle, 24
+    hours. Six iPSC donors contributed cardiomyocyte samples. The DMSO vehicle was volume-matched to the
+    highest drug concentration.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: bulk_rna_seq
+  replicate_unit: iPSC donor
+  groups:
+  - id: dox100nm_24h_test
+    label: 100 nM doxorubicin, 24 hours
+    n_samples: 6
+  - id: dox100nm_24h_control
+    label: DMSO vehicle, 24 hours
+    n_samples: 6
 - id: dox3h
   description: Human iPSC-derived cardiomyocytes. 0.5 µM doxorubicin for three hours versus time-matched
     vehicle. Cultures were derived from six donors.
@@ -119,6 +135,37 @@ experiments:
     finding: ok
     note: The 48-hour vehicle comparison controls for culture duration.
 gene_lists:
+- id: dox100nm_24h_up
+  experiment: dox100nm_24h
+  made_by: curator
+  test_groups:
+  - dox100nm_24h_test
+  reference_groups:
+  - dox100nm_24h_control
+  direction: UP
+  n_genes: 2501
+  selection: Supplementary Table S7. Use BH-adjusted P < 0.05 and the signed logFC. Resolve Entrez IDs
+    before gene symbols. Retain the higher direction.
+  gene_sets:
+  - LIT:PAUL_IPSC_CARDIOMYOCYTE_DOXORUBICIN_100NM_24H_UP
+- id: dox100nm_24h_dn
+  experiment: dox100nm_24h
+  made_by: curator
+  test_groups:
+  - dox100nm_24h_test
+  reference_groups:
+  - dox100nm_24h_control
+  direction: DN
+  n_genes: 2514
+  selection: Supplementary Table S7. Use BH-adjusted P < 0.05 and the signed logFC. Resolve Entrez IDs
+    before gene symbols. Retain the lower direction.
+  gene_sets:
+  - LIT:PAUL_IPSC_CARDIOMYOCYTE_DOXORUBICIN_100NM_24H_DN
+- id: dox100nm_24h_pooled
+  experiment: dox100nm_24h
+  made_by: authors
+  n_genes: 5064
+  selection: All significantly changed source genes from both directions before HGNC mapping.
 - id: dox3h_both
   experiment: dox3h
   made_by: authors
@@ -225,6 +272,27 @@ gene_lists:
   - LIT:PAUL_IPSC_CARDIOMYOCYTE_CX5461_48H_UP
   - LIT:PAUL_IPSC_CARDIOMYOCYTE_CX5461_48H_DN
 enrichment_analyses:
+- id: dox100nm_24h_pooled_go
+  gene_lists:
+  - dox100nm_24h_pooled
+  tool: clusterProfiler 4.10.1
+  background: Expressed genes in the cardiomyocyte dataset
+  n_background: 14279
+  cutoff: GO FDR-adjusted P < 0.05
+  method: Figure 2g analyzes the combined differential list for this dose and time. The authors highlight
+    chromosome segregation and DNA replication across the low-dose comparisons.
+  assessments:
+  - item: direction_separated
+    finding: problem
+    effect: weakens
+    note: The authors tested both directions together. The pooled result cannot be assigned to either
+      arm separately.
+  - item: multiple_testing
+    finding: ok
+    note: The GO analysis uses an FDR threshold.
+    quotes:
+    - reference: PMID:41543508
+      snippet: GO terms with FDR-adjusted P < 0.05 are considered significant.
 - id: dox3h_pooled_go
   gene_lists:
   - dox3h_both

@@ -17,6 +17,22 @@ summary: Mehrotra et al. profiled paired primary ocular cell strains after dexam
   two-day trabecular meshwork and Schlemm’s canal endothelial comparisons have separate signed worksheets
   and separate enrichment analyses.
 experiments:
+- id: sce_1h
+  description: One-hour dexamethasone response in primary human Schlemm’s canal endothelial cells. Each
+    donor cell strain supplied treated and vehicle cultures. The differential-expression model accounts
+    for donor pairing and one surrogate variable.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: bulk_rna_seq
+  replicate_unit: Donor-derived Schlemm’s canal endothelial strain
+  groups:
+  - id: sce_1h_dex
+    label: 100 nM dexamethasone for one hour
+    n_samples: 3
+  - id: sce_1h_vehicle
+    label: Ethanol vehicle for one hour
+    n_samples: 3
 - id: sce_6h
   description: Primary human Schlemm’s canal endothelial cells. 100 nM dexamethasone for six hours versus
     six-hour ethanol vehicle. The comparison used four primary donor-derived strains paired across conditions.
@@ -34,6 +50,22 @@ experiments:
   - id: sce_6h_control
     label: six-hour ethanol vehicle
     n_samples: 4
+- id: tm_1h
+  description: Primary human trabecular meshwork cells. 100 nM dexamethasone, one hour versus ethanol
+    vehicle, one hour. Three donor-derived cell strains were paired across dexamethasone and ethanol.
+    The supplement describes adjustment for two surrogate variables.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: bulk_rna_seq
+  replicate_unit: Donor-derived trabecular meshwork strain
+  groups:
+  - id: tm_1h_test
+    label: 100 nM dexamethasone, one hour
+    n_samples: 3
+  - id: tm_1h_control
+    label: ethanol vehicle, one hour
+    n_samples: 3
 - id: tm_6h
   description: Primary human trabecular meshwork cells. Four donor-derived trabecular meshwork strains
     were studied at six hours, with a treated culture and a vehicle culture from each donor.
@@ -88,6 +120,38 @@ experiments:
     - reference: PMID:41636427
       snippet: Nine TM and four SCE paired samples from 2-day GC exposure passed quality control
 gene_lists:
+- id: sce_1h_up
+  experiment: sce_1h
+  made_by: authors
+  test_groups:
+  - sce_1h_dex
+  reference_groups:
+  - sce_1h_vehicle
+  direction: UP
+  n_genes: 34
+  selection: Supplementary Table 65 contains the high-confidence DEGs. Take the higher direction of log2FoldChange.
+    The full Table 66 confirms each sign.
+  gene_sets:
+  - LIT:MEHROTRA_SCHLEMM_ENDOTHELIAL_DEX_1H_UP
+- id: sce_1h_dn
+  experiment: sce_1h
+  made_by: authors
+  test_groups:
+  - sce_1h_dex
+  reference_groups:
+  - sce_1h_vehicle
+  direction: DN
+  n_genes: 21
+  selection: Supplementary Table 65 contains the high-confidence DEGs. Take the lower direction of log2FoldChange.
+    The full Table 66 confirms each sign.
+  gene_sets:
+  - LIT:MEHROTRA_SCHLEMM_ENDOTHELIAL_DEX_1H_DN
+- id: sce_1h_pooled
+  experiment: sce_1h
+  made_by: authors
+  n_genes: 55
+  selection: All 55 one-hour SCE DEGs across both directions. Supplementary Results identifies this input
+    for the enrichment in Tables 75–81.
 - id: sce_6h_both
   experiment: sce_6h
   made_by: authors
@@ -100,6 +164,39 @@ gene_lists:
   gene_sets:
   - LIT:MEHROTRA_SCHLEMM_ENDOTHELIAL_DEX_6H_UP
   - LIT:MEHROTRA_SCHLEMM_ENDOTHELIAL_DEX_6H_DN
+- id: tm_1h_up
+  experiment: tm_1h
+  made_by: authors
+  test_groups:
+  - tm_1h_test
+  reference_groups:
+  - tm_1h_control
+  direction: UP
+  n_genes: 23
+  selection: Supplementary Table 63, “SuppTable63_TM1Hr_HighConf_DEGs”. Use the high-confidence DEG worksheet
+    and its signed DESeq2 log2 fold changes; three paired donor strains per cell type. Retain the higher
+    direction.
+  gene_sets:
+  - LIT:MEHROTRA_TRABECULAR_MESHWORK_DEX_1H_UP
+- id: tm_1h_dn
+  experiment: tm_1h
+  made_by: authors
+  test_groups:
+  - tm_1h_test
+  reference_groups:
+  - tm_1h_control
+  direction: DN
+  n_genes: 10
+  selection: Supplementary Table 63, “SuppTable63_TM1Hr_HighConf_DEGs”. Use the high-confidence DEG worksheet
+    and its signed DESeq2 log2 fold changes; three paired donor strains per cell type. Retain the lower
+    direction.
+  gene_sets:
+  - LIT:MEHROTRA_TRABECULAR_MESHWORK_DEX_1H_DN
+- id: tm_1h_pooled
+  experiment: tm_1h
+  made_by: authors
+  n_genes: 33
+  selection: All significantly changed source genes from both directions before HGNC mapping.
 - id: tm_6h_signed
   experiment: tm_6h
   made_by: authors
@@ -158,6 +255,21 @@ gene_lists:
   selection: All significant trabecular meshwork DEGs at two days, pooled across the two directions before
     HGNC mapping.
 enrichment_analyses:
+- id: sce_1h_pooled_go
+  gene_lists:
+  - sce_1h_pooled
+  method: Supplementary Results and Tables 75–81 describe the one-hour SCE enrichment. The authors highlight
+    NGF-stimulated transcription and response to metal ions in Reactome. Those results characterize the
+    pooled 55-gene input.
+  assessments:
+  - item: direction_separated
+    finding: problem
+    effect: weakens
+    note: The authors tested all 55 higher and lower genes together. The analysis cannot assign the reported
+      terms to one pole.
+  - item: multiple_testing
+    finding: ok
+    note: Supplementary Results explicitly labels both highlighted Reactome P values as adjusted.
 - id: sce_6h_pooled_go
   gene_lists:
   - sce_6h_both
@@ -174,6 +286,20 @@ enrichment_analyses:
   - item: multiple_testing
     finding: ok
     note: The supplementary captions give an adjusted P threshold specifically for the GO analyses.
+- id: tm_1h_pooled_go
+  gene_lists:
+  - tm_1h_pooled
+  method: Supplementary Results and Tables 68–72 describe enrichment of the 33 one-hour trabecular meshwork
+    DEGs. The authors report IL-17 and TNF signaling among the KEGG results.
+  assessments:
+  - item: direction_separated
+    finding: problem
+    effect: weakens
+    note: The authors tested both directions together. The pooled result cannot be assigned to either
+      arm separately.
+  - item: multiple_testing
+    finding: ok
+    note: Supplementary Results gives adjusted P values for KEGG and the nonredundant GO results.
 - id: tm_6h_pooled_go
   gene_lists:
   - tm_6h_signed
