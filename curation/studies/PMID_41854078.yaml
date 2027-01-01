@@ -17,6 +17,21 @@ summary: Nothnagel et al. assayed the persistent expression response after trans
   in human preadipocytes. The RNA measurement follows drug washout and differentiation. The RNA contrast
   uses one immortalized preadipocyte line and does not estimate variation between donors.
 experiments:
+- id: rosi_after_tak
+  description: The day-21 RNA profile measures differentiated human A41hWAT-SVF adipocytes. The 0.5 µM
+    priming treatment was washed out before differentiation. 48-hour TAK-981 priming followed by rosiglitazone
+    throughout differentiation versus identical TAK-981 priming followed by rosiglitazone during the first
+    seven days only.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: bulk_rna_seq
+  replicate_unit: A41hWAT-SVF cell culture
+  groups:
+  - id: rosi_after_tak_test
+    label: 48-hour TAK-981 priming followed by rosiglitazone throughout differentiation
+  - id: rosi_after_tak_ref
+    label: identical TAK-981 priming followed by rosiglitazone during the first seven days only
 - id: tak_extended_rosi
   description: Human A41hWAT-SVF-derived adipocytes. 0.5 µM TAK-981 priming for 48 hours versus DMSO priming.
     Both groups received rosiglitazone throughout differentiation. Day-21 RNA measures a response that
@@ -60,6 +75,32 @@ experiments:
   - id: control
     label: DMSO priming
 gene_lists:
+- id: rosi_after_tak_up
+  experiment: rosi_after_tak
+  made_by: curator
+  test_groups:
+  - rosi_after_tak_test
+  reference_groups:
+  - rosi_after_tak_ref
+  direction: UP
+  n_genes: 576
+  selection: Supplementary Table 2, worksheet “deseq_TAKrosi_TAK_deseq2_result”. Select DESeq2 rows at
+    adjusted P < 0.05 and absolute log2 fold change > 1. This list contains the higher rows after mapping.
+  gene_sets:
+  - LIT:NOTHNAGEL_ADIPOCYTE_EXTENDED_ROSIGLITAZONE_AFTER_TAK981_UP
+- id: rosi_after_tak_dn
+  experiment: rosi_after_tak
+  made_by: curator
+  test_groups:
+  - rosi_after_tak_test
+  reference_groups:
+  - rosi_after_tak_ref
+  direction: DN
+  n_genes: 387
+  selection: Supplementary Table 2, worksheet “deseq_TAKrosi_TAK_deseq2_result”. Select DESeq2 rows at
+    adjusted P < 0.05 and absolute log2 fold change > 1. This list contains the lower rows after mapping.
+  gene_sets:
+  - LIT:NOTHNAGEL_ADIPOCYTE_EXTENDED_ROSIGLITAZONE_AFTER_TAK981_DN
 - id: tak_extended_rosi_up
   experiment: tak_extended_rosi
   made_by: authors
@@ -129,6 +170,32 @@ gene_lists:
   gene_sets:
   - LIT:NOTHNAGEL_A41HWAT_SVF_TAK981_PRIMING_DN
 enrichment_analyses:
+- id: rosi_after_tak_up_go
+  gene_lists:
+  - rosi_after_tak_up
+  tool: clusterProfiler
+  method: Supplementary Table 3, worksheet “TAKrosi_vs_TAK_up_GO_BP_simplif”. Direction-specific GO biological-process
+    enrichment.
+  assessments:
+  - item: direction_separated
+    finding: ok
+    note: The named panel or worksheet reports this arm separately.
+  - item: multiple_testing
+    finding: ok
+    note: The enrichment workbook supplies adjusted P values for the reported terms.
+- id: rosi_after_tak_dn_go
+  gene_lists:
+  - rosi_after_tak_dn
+  tool: clusterProfiler
+  method: Supplementary Table 3, worksheet “TAKrosi_vs_TAK_down_GO_BP_simpl”. Direction-specific GO biological-process
+    enrichment.
+  assessments:
+  - item: direction_separated
+    finding: ok
+    note: The named panel or worksheet reports this arm separately.
+  - item: multiple_testing
+    finding: ok
+    note: The enrichment workbook supplies adjusted P values for the reported terms.
 - id: tak_extended_rosi_go_up
   gene_lists:
   - tak_extended_rosi_up
