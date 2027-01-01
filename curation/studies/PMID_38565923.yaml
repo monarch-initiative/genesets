@@ -21,12 +21,20 @@ experiments:
   taxon:
     id: NCBITaxon:9606
     label: Homo sapiens
-  replicate_unit: Three knockdown and four control sample intensities in the proteome worksheet.
+  replicate_unit: Sample intensity column in the day-six hAPC proteomics worksheet.
   groups:
   - id: kd
     label: C19orf12 siRNA
+    n_samples: 3
   - id: sc
     label: Control siRNA
+    n_samples: 4
+  assessments:
+  - item: independent_replication
+    finding: not_reported
+    note: Extended Data Figure 10i gives n = 4. The deposited proteome worksheet contains three knockdown sample
+      columns and four controls. These small groups limit the precision of variance estimates, and the source
+      does not document independent culture origins for every column.
 gene_lists:
 - id: signed_proteins
   experiment: day6
@@ -43,8 +51,10 @@ gene_lists:
     The lowest unflagged numeric q value was 0.0500453.
   assessments:
   - item: error_rate_control
-    finding: problem
-    effect: weakens
-    note: 'The paper’s general two-condition methods specify a permutation-based FDR below 0.01. The S10I flags
-      match a q-value threshold of 0.05: 1215 of the 2514 flagged rows have q below 0.01. These curated lists
-      reproduce the deposited flag, so the stricter general cutoff cannot be claimed for this contrast.'
+    finding: ok
+    note: Extended Data Figure 10i specifies FDR < 0.05 and S0 = 0.1 for this knockdown comparison. All 2,514
+      flagged protein groups have q < 0.05 in its source worksheet. The general two-condition methods describe
+      a stricter cutoff for other analyses.
+  note: S10I reports FASN (P49327) without a significance flag, with q = 0.955276 and a knockdown-minus-control
+    difference of +0.00168562. It belongs to neither arm. The P53396 protein group for ACLY is flagged lower (q
+    = 0.0148123).
