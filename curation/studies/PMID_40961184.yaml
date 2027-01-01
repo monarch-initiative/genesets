@@ -1,0 +1,90 @@
+study_id: PMID:40961184
+title: Mapping the genetic landscape of iron metabolism uncovers the SETD2 methyltransferase as a modulator of
+  iron flux
+year: 2025
+publication_status:
+  status: current
+  checked_on: '2027-01-01'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2027-01-01'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: Human A549 lung adenocarcinoma cells. Pooled knockout with selection for high iron regulatory protein
+  2 reporter fluorescence at the first sort (day 8).
+experiments:
+- id: screen
+  description: Human A549 lung adenocarcinoma cells. Pooled knockout with selection for high iron regulatory protein
+    2 reporter fluorescence at the first sort (day 8).
+  taxon: &id001
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  cell_lines:
+  - name: A549
+  assay: crispr_or_rnai_screen
+  replicate_unit: independent pooled cell culture screen
+  groups:
+  - id: selected
+    label: day-eight IRP2-Clover-high A549 cells
+  - id: comparison
+    label: phenotypically unselected library cells
+- id: reporter_series
+  description: Reporter screens at early and late time points in A549 and HeLa cells.
+  taxon: *id001
+  cell_lines:
+  - name: A549
+  - name: HeLa
+  assay: crispr_or_rnai_screen
+  replicate_unit: independent pooled cell culture screen
+  groups:
+  - id: irphigh
+    label: IRP2 reporter-high cells
+  - id: unselected
+    label: phenotypically nonselected library cells
+gene_lists:
+- id: screen_hits
+  gene_sets:
+  - LIT:MARTINELLI_A549_EARLY_IRP2_CLOVER_HIGH
+  made_by: curator
+  experiment: screen
+  test_groups:
+  - selected
+  reference_groups:
+  - comparison
+  direction: NA
+  selection: 'Data S1, A549_IRP2-Cl_TKOv3_Early. Curator cutoff: positive MAGeCK FDR < 0.05 and positive LFC in
+    the early high-reporter selection.'
+- id: published_input
+  made_by: authors
+  experiment: reporter_series
+  selection: Figure S2F across IRP2 reporter screens. Figure S2F covers a broader input than the early A549 high-reporter
+    arm.
+enrichment_analyses:
+- id: published_pathways
+  gene_lists:
+  - published_input
+  tool: g:Profiler
+  method: Figure S2F across IRP2 reporter screens
+  annotation_source: Gene Ontology and Reactome
+  assessments:
+  - item: input_list
+    finding: ok
+    note: Figure S2F across IRP2 reporter screens. Figure S2F covers a broader input than the early A549 high-reporter
+      arm.
+  - item: multiple_testing
+    finding: not_reported
+    note: The enrichment methods inspected do not specify a pathway-level correction for this run. A threshold
+      on screen hits does not establish correction for pathway tests.
+  - item: settings_reported
+    finding: not_reported
+    note: The paper identifies the approach. I could not establish a complete set of run parameters from the described
+      enrichment method.
+  - item: direction_separated
+    finding: not_reported
+    note: Figure S2F covers a broader input than the early A549 high-reporter arm.
+  - item: background
+    finding: not_reported
+    note: The enrichment description inspected does not identify a specific tested universe for this run.
