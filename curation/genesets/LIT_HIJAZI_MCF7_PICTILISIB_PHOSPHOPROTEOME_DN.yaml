@@ -1,0 +1,98 @@
+gene_set_id: LIT:HIJAZI_MCF7_PICTILISIB_PHOSPHOPROTEOME_DN
+gene_set_name: HIJAZI_MCF7_PICTILISIB_PHOSPHOPROTEOME_DN
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 298
+description: 'Genes encoding proteins with lower phosphopeptide signal in MCF-7 breast cancer cells after 500 nM pictilisib
+  (GDC-0941) for 1 h versus DMSO. Dataset 1 reports three biological replicates with two technical runs per condition.
+  Join matched rows from ids, pvalues and Log2FoldChange. Require a reported P < 0.05, absolute log2 change > 1, and
+  explicit serine, threonine or tyrosine site assignments throughout the site label. Require the listed UniProt accessions
+  to resolve to one approved HGNC gene. Drop genes with qualifying sites in opposite directions. The workbook labels
+  the statistic pvalue and does not document an adjusted value for this column. Site intensity can reflect protein
+  abundance as well as phosphorylation. Dataset 1, MCF7 PI3Ki_vs_MCF7 Control. For METTL3 serine 30, the reported
+  log2 change is −12.30. All six inhibitor-run normalized intensities lie between 0.00142 and 0.004. The workbook
+  does not identify individual imputed values. This very low signal limits interpretation of the magnitude. Supplement:
+  https://pmc-oa-opendata.s3.amazonaws.com/PMC9184568.1/mmc2.zip'
+series: SERIES:HIJAZI_MCF7_PICTILISIB_PHOSPHOPROTEOME
+series_role: Lower phosphopeptide signal after 500 nM pictilisib (GDC-0941) for 1 h versus DMSO in MCF7.
+contexts:
+- context_type: cell_line
+  term:
+    id: EFO:0001203
+    label: MCF-7
+  role_note: The investigators measured the response in MCF-7 breast cancer cells.
+- context_type: chemical_perturbagen
+  term:
+    id: CHEBI:65326
+    label: pictrelisib
+  role_note: The test culture received 500 nM pictilisib (GDC-0941) for 1 h.
+associations:
+- term:
+    id: GO:0031929
+    label: TOR signaling
+  aspect: biological_process
+  category: core_process
+  confidence: high
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: Four of the 298 lower-arm members carry human GOA annotations to TOR signaling or its descendants.
+    These include the TOR-complex protein PRR5 (serine 309, −1.37 log2) and the effectors EIF4EBP1 (serine 44, −1.14),
+    EIF4EBP2 (threonine 70, −2.72) and RPS6KB1 (serine 427, −6.97). The matched inhibitor contrast thus captures a
+    pathway readout across the complex and its translation-related effectors. Site intensity alone does not establish
+    the functional consequence of each change.
+  evidence:
+  - reference: PMID:35513296
+    reference_title: eEF2K Activity Determines Synergy to Cotreatment of Cancer Cells With PI3K and MEK Inhibitors.
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    snippet: p-4EBP1 for PI3K-mTOR pathway decreased as expected in all cell models
+    explanation: The authors report decreased phosphorylation of pathway markers including 4E-BP1. The MCF-7 pictilisib
+      column of Dataset 1 supplies the site-specific measurements.
+- term:
+    id: GO:0006417
+    label: regulation of translation
+  aspect: biological_process
+  category: supporting_process
+  confidence: high
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: '17 of 298 members carry human GOA annotations to regulation of translation or its descendants. Two
+    translation-initiation repressors lose phosphopeptide signal: EIF4EBP1 at serine 44 (−1.14 log2) and EIF4EBP2
+    at threonine 70 (−2.72). EIF4B also decreases at serine 425 (−1.55). This subset captures translation control
+    within the broader signaling response. These measurements do not quantify translation rate.'
+  evidence:
+  - reference: PMID:35513296
+    reference_title: eEF2K Activity Determines Synergy to Cotreatment of Cancer Cells With PI3K and MEK Inhibitors.
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    snippet: p-4EBP1 for PI3K-mTOR pathway decreased as expected in all cell models
+    explanation: The article independently reports lower pathway-marker phosphorylation, including 4E-BP1. Dataset
+      1 identifies the sites retained here.
+- term:
+    id: GO:0030036
+    label: actin cytoskeleton organization
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: A separate group of actin-associated regulators carries lower sites. These are distinct genes from
+    those retained in the higher arm. 20 of 298 members have human GOA annotations to this term or its descendants.
+    Examples with signed log2 changes include ARHGEF12 (threonine 1286, -10.09), MYO18A (serine 98, -9.93), SPIRE1
+    (serine 387, -9.46), PTPN1 (serine 378, -9.14).
+  evidence:
+  - reference: PMID:35513296
+    reference_title: eEF2K Activity Determines Synergy to Cotreatment of Cancer Cells With PI3K and MEK Inhibitors.
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    explanation: The study documents the treated and control cultures. Dataset 1 supplies the signed phosphopeptide
+      changes, and human GOA links the members to this process.

@@ -11,7 +11,7 @@ provenance:
   assessed_on: "2026-12-31"
   checklist_version: "0.1"
   sources_read: [full_text]
-  review_status: draft
+  review_status: double_assessed
 summary: >-
   Arrays of a bronchial epithelial culture model exposed to cigarette smoke particulate for up to 40 days. Every culture comes
   from one donor, a healthy non-smoker aged 53, so the results describe that donor's cells. The authors say so. The pathway
@@ -30,12 +30,13 @@ experiments:
           label: bronchial epithelial cell
         context_type: cell_type
     assay: expression_microarray
+    platform: Affymetrix GeneChip HG-U133 Plus 2.0
     data_accessions: ["https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MTAB-8155"]
     replicate_unit: donor
     design: Exposed and unexposed cultures compared at each day.
     groups:
       - id: smoke_day20
-        label: Smoke particulate, day 20
+        label: Cigarette smoke particulate at 20 µg/mL, day 20
         n_samples: 3
         n_replicates: 1
         note: Three culture inserts from one donor.
@@ -62,7 +63,7 @@ gene_lists:
     experiment: smoke_time_course
     test_groups: [smoke_day20]
     reference_groups: [unexposed_day20]
-    selection: Moderated t-test, FDR-corrected p < 0.05, both directions.
+    selection: Moderated t-test, Benjamini-Hochberg adjusted p < 0.05, both directions.
     assessments:
       - item: error_rate_control
         finding: ok

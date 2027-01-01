@@ -1,0 +1,67 @@
+gene_set_id: LIT:HIJAZI_NTERA2_TRAMETINIB_PHOSPHOPROTEOME_DN
+gene_set_name: HIJAZI_NTERA2_TRAMETINIB_PHOSPHOPROTEOME_DN
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 110
+description: 'Genes encoding proteins with lower phosphopeptide signal in NTERA2 testicular carcinoma cells after
+  500 nM trametinib for 1 h versus DMSO. Dataset 1 reports three biological replicates with two technical runs per
+  condition. Join matched rows from ids, pvalues and Log2FoldChange. Require a reported P < 0.05, absolute log2 change
+  > 1, and explicit serine, threonine or tyrosine site assignments throughout the site label. Require the listed UniProt
+  accessions to resolve to one approved HGNC gene. Drop genes with qualifying sites in opposite directions. The workbook
+  labels the statistic pvalue and does not document an adjusted value for this column. Site intensity can reflect
+  protein abundance as well as phosphorylation. Dataset 1, NTERA2 MEKi_vs_NTERA2 Control. Supplement: https://pmc-oa-opendata.s3.amazonaws.com/PMC9184568.1/mmc2.zip'
+series: SERIES:HIJAZI_NTERA2_TRAMETINIB_PHOSPHOPROTEOME
+series_role: Lower phosphopeptide signal after 500 nM trametinib for 1 h versus DMSO in NTERA2.
+contexts:
+- context_type: chemical_perturbagen
+  term:
+    id: CHEBI:75998
+    label: trametinib
+  role_note: The test culture received 500 nM trametinib for 1 h.
+associations:
+- term:
+    id: GO:0070371
+    label: ERK1 and ERK2 cascade
+  aspect: biological_process
+  category: core_process
+  confidence: high
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: MAPK1 and MAPK3 are the two members among the 110 lower-arm proteins with human GOA annotations to
+    this cascade or its descendants. Dataset 1 reports lower activation-loop site signals on MAPK1 at threonine 185
+    and tyrosine 187 (each −15.91 log2) and MAPK3 at tyrosine 204 (−5.18 log2). For MAPK1 threonine 185, the six ppIndex
+    values span 139.7 to 240.5 in DMSO and 0.000954 to 0.00564 after trametinib. The near-zero treated values limit
+    interpretation of the fold-change magnitude.
+  evidence:
+  - reference: PMID:35513296
+    reference_title: eEF2K Activity Determines Synergy to Cotreatment of Cancer Cells With PI3K and MEK Inhibitors.
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    snippet: decreased as expected in all cell models
+    explanation: The authors report a decrease in phosphorylated ERK1/2 at one hour. The NTERA2 trametinib-versus-DMSO
+      column of Dataset 1 independently identifies the lower ERK site signals in this arm.
+- term:
+    id: GO:0030036
+    label: actin cytoskeleton organization
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: Lower signals extend to actin-associated proteins beyond the MAPK pathway. 9 of 110 members have human
+    GOA annotations to this term or its descendants. Examples with signed log2 changes include KRT8 (serine 15, -3.93),
+    MYO5A (threonine 1650, -2.71), EHBP1 (serine 656, -2.33), CNN3 (serine 293, tyrosine 272, -2.21).
+  evidence:
+  - reference: PMID:35513296
+    reference_title: eEF2K Activity Determines Synergy to Cotreatment of Cancer Cells With PI3K and MEK Inhibitors.
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    explanation: The paper establishes the inhibitor comparison. The signed site measurements come from the NTERA2
+      trametinib column in Dataset 1, and the functional annotations come from human GOA.

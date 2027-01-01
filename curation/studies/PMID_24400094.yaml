@@ -1,0 +1,84 @@
+study_id: PMID:24400094
+title: Phosphoproteomic analysis of platelets activated by pro-thrombotic oxidized phospholipids and thrombin.
+year: 2014
+publication_status:
+  status: current
+  checked_on: '2026-12-31'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2026-12-31'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: The thrombin phosphoproteome comes from one biological experiment. Duplicate mass-spectrometry runs assess
+  analytical repeatability. There is no independent biological replication of the site-level changes.
+experiments:
+- id: thrombin
+  description: Gel-filtered human platelets exposed to thrombin or buffer for three minutes.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: proteomics
+  replicate_unit: Biological experiment
+  groups:
+  - id: stim
+    label: 0.05 U/mL thrombin
+    n_replicates: 1
+  - id: rest
+    label: Resting platelets in buffer
+    n_replicates: 1
+  assessments:
+  - item: independent_replication
+    finding: problem
+    effect: weakens
+    note: The main Methods state that the thrombin comparison used the same protocol. Materials and Methods S1,
+      p. 5, explicitly identifies one biological experiment for each comparator and two analytical runs. Between-experiment
+      variability cannot be estimated.
+    quotes:
+    - reference: PMID:24400094
+      snippet: Phosphoproteome changes induced by the agonist from a single biological experiment were assessed
+  design: Materials and Methods S1 (pone.0084488.s003.pdf), p. 5, identifies a single thrombin versus resting experiment
+    measured twice by LC–MS/MS. The authors averaged the peak areas and applied a between-run coefficient-of-variation
+    cutoff. Both runs measure the same biological contrast.
+gene_lists:
+- id: changing_sites
+  gene_sets:
+  - LIT:ZIMMAN_PLATELET_THROMBIN_PHOSPHOPROTEOME_UP
+  - LIT:ZIMMAN_PLATELET_THROMBIN_PHOSPHOPROTEOME_DN
+  made_by: curator
+  experiment: thrombin
+  test_groups:
+  - stim
+  reference_groups:
+  - rest
+  selection: File S2 Table S1 rows starred under Changed by Thrombin. Split Ratio (Thr/Rest) at one, retaining directionally
+    bounded values. Map unambiguous human gene symbols and remove genes carrying qualifying sites of both signs.
+- id: pooled_thrombin
+  made_by: authors
+  experiment: thrombin
+  test_groups:
+  - stim
+  reference_groups:
+  - rest
+  selection: All proteins with at least one thrombin-responsive phosphorylation site, pooling increased and decreased
+    signals as in File S2, Tables S1 and S3. The paper reports 334 responsive sites on 181 proteins.
+enrichment_analyses:
+- id: thrombin_kegg
+  gene_lists:
+  - pooled_thrombin
+  tool: DAVID
+  annotation_source: KEGG
+  method: Pathway overrepresentation in the pooled phosphoprotein list.
+  background: All phosphorylated proteins detected in the thrombin phosphoproteomics experiment, as specified in
+    the File S2 Table S3 caption.
+  assessments:
+  - item: background
+    finding: ok
+    note: The measured background distinguishes proteins with a changing site from phosphoproteins detectable in
+      the same experiment.
+  - item: multiple_testing
+    finding: not_reported
+    note: The thrombin block of File S2 Table S3 reports a p-Value column. Neither its caption nor the enrichment
+      methods specify a multiple-testing adjustment for those values.

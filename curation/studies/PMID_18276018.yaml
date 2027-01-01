@@ -1,0 +1,115 @@
+study_id: PMID:18276018
+title: Transcriptional diversity during monocyte to macrophage differentiation.
+year: 2008
+publication_status:
+  status: current
+  checked_on: "2026-12-31"
+provenance:
+  assessor: ai_agent
+  assessed_on: "2026-12-31"
+  checklist_version: "0.1"
+  sources_read: [full_text]
+  review_status: draft
+summary: >-
+  Arrays of blood monocytes as they turn into macrophages over seven days. Genes were called at an uncorrected p <
+  0.05 with a twofold change, and then tested for enriched processes with a Bonferroni correction. The enrichment
+  is sound for the lists it was given, but the lists include chance hits. The background is not stated.
+experiments:
+  - id: differentiation
+    description: >-
+      Monocytes of healthy donors at isolation, 16 hours after adherence, and as 7-day macrophages.
+    taxon:
+      id: NCBITaxon:9606
+      label: Homo sapiens
+    contexts:
+      - term:
+          id: CL:0000576
+          label: monocyte
+        context_type: cell_type
+      - term:
+          id: CL:0000235
+          label: macrophage
+        context_type: cell_type
+    assay: expression_microarray
+    platform: Affymetrix HG-U133A
+    data_accessions: ['GEO:GSE8286']
+    replicate_unit: donor
+    groups:
+      - id: macrophage
+        label: 168 hours
+        n_samples: 3
+        note: Array count from the Expression Atlas design.
+      - id: monocyte
+        label: 0 hours
+        n_samples: 3
+        note: Array count from the Expression Atlas design.
+    assessments:
+      - item: comparison_group
+        finding: ok
+        note: >-
+          Fresh monocytes are the reference, so time in culture is part of the contrast, as it is of the process.
+      - item: independent_replication
+        finding: ok
+        quotes:
+          - reference: PMID:18276018
+            snippet: >-
+              7-day differentiated macrophages from six different normal donors were used to isolate the total RNA
+gene_lists:
+  - id: authors_genes
+    made_by: authors
+    experiment: differentiation
+    test_groups: [macrophage]
+    reference_groups: [monocyte]
+    selection: t-test at an uncorrected p < 0.05 and a fold change above 2.
+    assessments:
+      - item: error_rate_control
+        finding: problem
+        effect: unknown
+        note: No correction over about 23,000 probe sets.
+        quotes:
+          - reference: PMID:18276018
+            snippet: nominal p value < 0.05 from the t test and a fold change > 2
+  - id: atlas_up
+    gene_sets:
+      - "LIT:ATLAS_8286_MONOCYTE_TO_MACROPHAGE_DAY7_UP"
+    made_by: curator
+    experiment: differentiation
+    test_groups: [macrophage]
+    reference_groups: [monocyte]
+    direction: UP
+    selection: >-
+      Expression Atlas limma analysis, adjusted p < 0.05 and an absolute log2 fold change of at least 1.
+    n_genes: 1244
+    assessments:
+      - item: error_rate_control
+        finding: ok
+  - id: atlas_dn
+    gene_sets:
+      - "LIT:ATLAS_8286_MONOCYTE_TO_MACROPHAGE_DAY7_DN"
+    made_by: curator
+    experiment: differentiation
+    test_groups: [macrophage]
+    reference_groups: [monocyte]
+    direction: DN
+    selection: As for atlas_up.
+    n_genes: 625
+    assessments:
+      - item: error_rate_control
+        finding: ok
+enrichment_analyses:
+  - id: panther
+    gene_lists: [authors_genes]
+    tool: PANTHER
+    method: Enrichment of GO terms
+    cutoff: Bonferroni-corrected p-value
+    assessments:
+      - item: direction_separated
+        finding: ok
+        note: Categories are given by pattern of change.
+      - item: background
+        finding: not_reported
+      - item: multiple_testing
+        finding: ok
+        quotes:
+          - reference: PMID:18276018
+            snippet: determined by the Bonferroni corrected p value

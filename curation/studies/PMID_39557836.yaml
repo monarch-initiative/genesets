@@ -1,0 +1,75 @@
+study_id: PMID:39557836
+title: CRISPR screens and lectin microarrays identify high mannose N-glycan regulators.
+year: 2024
+publication_status:
+  status: current
+  checked_on: '2026-12-31'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2026-12-31'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: Tsui et al. screened for knockouts that changed surface high-mannose lectin binding in XBP1s-induced
+  A549 cells. This record covers the genome-wide HHL sort in Figure 2.
+experiments:
+- id: induced_hhl_sort
+  description: Genome-wide pooled knockout screen in human A549 cells expressing doxycycline-inducible XBP1s.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  cell_lines:
+  - name: A549
+  assay: crispr_or_rnai_screen
+  replicate_unit: replicate pooled screen
+  design: In each of two replicate screens, sort the highest and lowest quartiles of surface HHL fluorescence
+    after XBP1s induction.
+  groups:
+  - id: high
+    label: Highest HHL-binding quartile
+    n_replicates: 2
+  - id: low
+    label: Lowest HHL-binding quartile
+    n_replicates: 2
+gene_lists:
+- id: hhl_high
+  gene_sets:
+  - LIT:TSUI_A549_XBP1S_HIGH_MANNOSE_HHL_HIGH
+  made_by: curator
+  experiment: induced_hhl_sort
+  test_groups:
+  - high
+  reference_groups:
+  - low
+  direction: NA
+  selection: 'Supplementary Dataset 2, worksheet SourceData_Fig2-2_GenomeWide_Re: 10%FDR flag = 1 and positive
+    combined casTLE effect, followed by HGNC normalization.'
+  n_genes: 82
+  universe: Target genes in the genome-wide screen.
+- id: hhl_low
+  gene_sets:
+  - LIT:TSUI_A549_XBP1S_HIGH_MANNOSE_HHL_LOW
+  made_by: curator
+  experiment: induced_hhl_sort
+  test_groups:
+  - high
+  reference_groups:
+  - low
+  direction: NA
+  selection: 'Supplementary Dataset 2, worksheet SourceData_Fig2-2_GenomeWide_Re: 10%FDR flag = 1 and negative
+    combined casTLE effect, followed by HGNC normalization.'
+  n_genes: 23
+  universe: Target genes in the genome-wide screen.
+  assessments:
+  - item: selection_neutrality
+    finding: problem
+    effect: weakens
+    acknowledged_by_authors: true
+    note: A knockout that interferes with doxycycline-driven XBP1s expression can enter the low-HHL gate. This
+      weakens attribution of transcription-regulator hits to direct control of high-mannose glycans. Their measured
+      low-binding phenotype remains supported.
+    quotes:
+    - reference: PMID:39557836
+      snippet: likely to be involved in dox-induced overexpression of XBP1s

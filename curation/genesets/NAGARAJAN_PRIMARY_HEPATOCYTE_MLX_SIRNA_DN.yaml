@@ -1,0 +1,94 @@
+gene_set_id: LIT:NAGARAJAN_PRIMARY_HEPATOCYTE_MLX_SIRNA_DN
+gene_set_name: NAGARAJAN_PRIMARY_HEPATOCYTE_MLX_SIRNA_DN
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+series: SERIES:NAGARAJAN_PRIMARY_HEPATOCYTE_MLX_SIRNA
+series_role: Lower expression after MLX siRNA
+n_genes: 200
+description: 200 distinct approved human genes with lower RNA abundance after MLX siRNA relative to non-targeting
+  siRNA in primary human hepatocytes. S1 Table 2 supplies the signed “log2_fc” column at p_adj ≤ 0.05.
+  The 218 signed rows count each mapped symbol once. https://pmc-oa-opendata.s3.amazonaws.com/PMC10687193.1/mmc1.xlsx
+contexts:
+- term:
+    id: CL:0000182
+    label: hepatocyte
+  context_type: cell_type
+  role_note: Primary human hepatocytes.
+- term:
+    id: PR:000010458
+    label: Max-like protein X
+  context_type: genetic_perturbation
+  role_note: MLX was targeted by siRNA.
+associations:
+- term:
+    id: GO:0006633
+    label: fatty acid biosynthetic process
+  aspect: biological_process
+  category: core_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: FASN and ELOVL6 place fatty acid synthesis and elongation among the reduced transcripts.
+    A separate tracer assay in the same hepatocyte perturbation found lower incorporation into newly synthesized
+    lipid. That measurement supports the process interpretation beyond these four transcripts. Human GOA
+    assigns 4 of 200 members to this term or a descendant (ACSL4, ALOX15B, ELOVL6, FASN).
+  evidence:
+  - reference: url:https://pmc-oa-opendata.s3.amazonaws.com/PMC10687193.1/mmc1.xlsx
+    reference_title: Nagarajan et al., S1 Table 2
+    evidence_source: IN_VITRO
+    supports: SUPPORT
+    explanation: The signed Table2_Differential_expression rows give FASN (-0.36), ELOVL6 (-0.30). Values
+      are log2 fold changes relative to control.
+  - reference: PMID:37088121
+    reference_title: 'MLX plays a key role in lipid and glucose metabolism in humans: Evidence from in
+      vitro and in vivo studies.'
+    snippet: MLX knockdown was associated with reduced DNL
+    evidence_source: IN_VITRO
+    supports: SUPPORT
+    explanation: The article reports an independent decrease in de novo lipogenesis in the knockdown hepatocytes.
+      The signed expression values for individual genes come from S1 Table 2.
+  insight: confirmatory
+- term:
+    id: GO:0006096
+    label: glycolytic process
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: ALDOB, GCK and PKLR are lower (3 of 200 annotated members). Glycolytic activity increased
+    in the knockdown cells without added free fatty acids. These transcripts identify glycolytic enzymes
+    with lower RNA abundance despite higher measured activity.
+  evidence:
+  - reference: url:https://pmc-oa-opendata.s3.amazonaws.com/PMC10687193.1/mmc1.xlsx
+    reference_title: Nagarajan et al., S1 Table 2
+    evidence_source: IN_VITRO
+    supports: SUPPORT
+    explanation: The signed Table2_Differential_expression rows give GCK (-1.01), PKLR (-0.75), ALDOB
+      (-0.35). Values are log2 fold changes relative to control.
+  - reference: PMID:37088121
+    reference_title: 'MLX plays a key role in lipid and glucose metabolism in humans: Evidence from in
+      vitro and in vivo studies.'
+    snippet: we observed an increase in glycolysis with siMLX in the absence of FFAs
+    evidence_source: IN_VITRO
+    supports: REFUTE
+    explanation: Higher glycolytic activity contradicts an inference of lower pathway flux from the three
+      lower transcripts.
+study_records:
+- PMID:37088121
+published_analyses:
+- reference: PMID:37088121
+  reference_title: 'MLX plays a key role in lipid and glucose metabolism in humans: Evidence from in vitro
+    and in vivo studies.'
+  analysis_role: original
+  method: KEGG over-representation analysis
+  summary: Recorded once for both arms. Glycolysis / Gluconeogenesis was highlighted in the pooled KEGG
+    analysis and has no arm-specific sign.
+  reported_terms:
+  - reported_label: Glycolysis / Gluconeogenesis
+    authors_stance: highlighted
