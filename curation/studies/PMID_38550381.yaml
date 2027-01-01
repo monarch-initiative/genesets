@@ -40,11 +40,20 @@ gene_lists:
   - test
   reference_groups:
   - control
-  selection: Supplementary Table S5 (Table1.XLSX), shDrp1_vs_control_noMTC.txt, higher expression. Use
-    the authors’ released Regulation assignments. The sheet reports a P-value column, and the Figure 2
-    legend describes BH correction; adjusted gene-level values are unavailable in the worksheet.
+  selection: Table S5 (shDrp1_vs_control_noMTC.txt), Regulation = up. Figure 2 reports a Benjamini–Hochberg
+    FDR cutoff of 0.05.
   gene_sets:
   - LIT:GHANI_SHSY5Y_DRP1_KNOCKDOWN_UP
+  assessments:
+  - item: error_rate_control
+    finding: not_reported
+    note: The noMTC sheet name suggests no multiple-testing correction in the export. It has a single
+      p column and no adjusted values. Every released row has p < 0.05 and absolute signed fold change
+      ≥ 2. The table alone cannot establish which p-values were used to select rows or reproduce the stated
+      FDR threshold.
+    quotes:
+    - reference: PMID:38550381
+      snippet: Only significant DEGs are presented (Bejamini-Hochberg FDR corrected p-value <0.05).
 - id: dn
   made_by: authors
   experiment: expression
@@ -52,11 +61,20 @@ gene_lists:
   - test
   reference_groups:
   - control
-  selection: Supplementary Table S5 (Table1.XLSX), shDrp1_vs_control_noMTC.txt, lower expression. Use
-    the authors’ released Regulation assignments. The sheet reports a P-value column, and the Figure 2
-    legend describes BH correction; adjusted gene-level values are unavailable in the worksheet.
+  selection: Table S5 (shDrp1_vs_control_noMTC.txt), Regulation = down. Figure 2 reports a Benjamini–Hochberg
+    FDR cutoff of 0.05.
   gene_sets:
   - LIT:GHANI_SHSY5Y_DRP1_KNOCKDOWN_DN
+  assessments:
+  - item: error_rate_control
+    finding: not_reported
+    note: The noMTC sheet name suggests no multiple-testing correction in the export. It has a single
+      p column and no adjusted values. Every released row has p < 0.05 and absolute signed fold change
+      ≥ 2. The table alone cannot establish which p-values were used to select rows or reproduce the stated
+      FDR threshold.
+    quotes:
+    - reference: PMID:38550381
+      snippet: Only significant DEGs are presented (Bejamini-Hochberg FDR corrected p-value <0.05).
 enrichment_analyses:
 - id: go_up
   gene_lists:
@@ -68,6 +86,11 @@ enrichment_analyses:
   - item: direction_separated
     finding: ok
     note: Separate published workbooks or sheets report the higher and lower gene lists.
+  - item: background
+    finding: not_reported
+    note: The ClueGO results identify the GO annotation source and give per-term associated genes. The
+      methods and results tables do not identify the eligible background genes or say whether they were
+      restricted to transcripts measured in these cultures.
 - id: go_dn
   gene_lists:
   - dn
@@ -78,3 +101,8 @@ enrichment_analyses:
   - item: direction_separated
     finding: ok
     note: Separate published workbooks or sheets report the higher and lower gene lists.
+  - item: background
+    finding: not_reported
+    note: The ClueGO results identify the GO annotation source and give per-term associated genes. The
+      methods and results tables do not identify the eligible background genes or say whether they were
+      restricted to transcripts measured in these cultures.
