@@ -6,14 +6,15 @@ taxon:
   label: Mus musculus
 direction: UP
 n_genes: 276
-description: 'Mouse effector CD8-positive cytotoxic T lymphocytes. IL-2 (20 ng/mL, 15 min) versus IL-2-deprived
-  control after 24 h of cytokine withdrawal. Table S2, S2 worksheet identifies proteins with sites showing higher
-  phosphosite abundance in the test group. The selection uses the authors’ regulated-site list and Average IL2/con.
-  Deduplicate gene symbols within each direction and omit proteins with sites in both directions. 367 qualifying
-  entries yielded 276 distinct mapped genes. Source: https://pmc-oa-opendata.s3.amazonaws.com/PMC5040828.1/mmc3.xlsx'
+description: 'Mouse effector CD8-positive cytotoxic T lymphocytes. Both groups underwent 24 h of IL-2 withdrawal
+  with 20 ng/mL IL-12 to maintain viability. The test cells then received IL-2 (20 ng/mL) for 15 min and the controls
+  remained IL-2-deprived. Table S2, S2 worksheet identifies proteins with sites showing higher phosphosite abundance
+  in the test group. The selection uses the authors’ regulated-site list and Average IL2/con. Gene symbols are
+  counted once per direction. Proteins with regulated sites in both directions were excluded. 367 qualifying entries
+  yielded 276 distinct mapped genes. Source: https://pmc-oa-opendata.s3.amazonaws.com/PMC5040828.1/mmc3.xlsx'
 series: SERIES:ROSS_CD8_CTL_IL2_15MIN_PHOSPHOPROTEOME
-series_role: Higher phosphosite abundance for IL-2 (20 ng/mL, 15 min) versus IL-2-deprived control after 24 h
-  of cytokine withdrawal.
+series_role: Higher phosphosite abundance after 15 min of IL-2 rechallenge versus the IL-2-deprived control. Both
+  groups were maintained with IL-12 during withdrawal.
 associations:
 - term:
     id: GO:0070669
@@ -55,21 +56,26 @@ associations:
       and -Independent Networks in CD8(+) T Cells.
     supports: NEUTRAL
     evidence_source: IN_VITRO
-    explanation: The paper documents the experimental comparison. The signed membership comes from Table S2, S2
-      worksheet. The GO interpretation is based on the listed proteins.
+    explanation: The discussion links IL-2 signaling to biosynthetic capacity. Table S2 reports sites with both
+      higher and lower phosphorylation on different translation regulators. These measurements do not establish
+      the net rate of protein synthesis.
+    snippet: how IL-2 controls the biosynthetic capacity of the cell
 published_analyses:
 - reference: PMID:27566939
   reference_title: Phosphoproteomic Analyses of Interleukin 2 Signaling Reveal Integrated JAK Kinase-Dependent
     and -Independent Networks in CD8(+) T Cells.
   analysis_role: original
   tool: DAVID
-  method: Functional annotation clustering of phosphoproteins.
+  method: Experimental Procedures, “Phosphoproteome Analysis,” describes Perseus annotation of phosphosites followed
+    by functional annotation with the DAVID clustering tool.
   annotation_source: DAVID functional annotation resources
   correction_status: not_stated
-  membership_note: The study characterizes several cytokine and inhibitor phosphoproteomes. The gene-level arms
-    here retain only unidirectional genes from the IL-2 rechallenge.
-  summary: The paper describes regulated transcriptional factors, signaling proteins and proteins involved in
-    biosynthetic functions. The authors validated increased phosphorylation of both STAT5 paralogs after IL-2.
+  membership_note: The methods describe this workflow for the study phosphoproteomics data. No separate DAVID
+    result is documented for either gene-level arm constructed here from Table S2.
+  summary: Figure 1G and Table S3 group IL-2-regulated phosphoproteins by function, including proteins involved
+    in transcription and GTPase regulation. The authors do not identify those groups as separately significant
+    DAVID clusters.
+  data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5040828/
 contexts:
 - context_type: cell_type
   term:
