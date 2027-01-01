@@ -63,6 +63,25 @@ experiments:
   - id: control
     label: vehicle
     n_samples: 6
+- id: cx48
+  description: Human iPSC-derived cardiomyocytes from six donors, 0.5 µM CX-5461 versus time-matched vehicle
+    at 48 hours.
+  assay: bulk_rna_seq
+  replicate_unit: donor
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  groups:
+  - id: treated
+    label: 0.5 µM CX-5461 for 48 hours
+    n_samples: 6
+  - id: control
+    label: Vehicle for 48 hours
+    n_samples: 6
+  assessments:
+  - item: comparison_group
+    finding: ok
+    note: The 48-hour vehicle comparison controls for culture duration.
 gene_lists:
 - id: dox3h_both
   experiment: dox3h
@@ -101,6 +120,19 @@ gene_lists:
   - control
   selection: Table S10 rows with adjusted P < 0.05, separated by the sign of logFC.
   n_genes: 278
+- id: cx48_s11
+  experiment: cx48
+  made_by: authors
+  test_groups:
+  - treated
+  reference_groups:
+  - control
+  n_genes: 370
+  selection: Table S11 collects all rows tested. At BH-adjusted P < 0.05, 33 are positive and 337 negative.
+    The curator used their signs to define the two mapped arms.
+  gene_sets:
+  - LIT:PAUL_IPSC_CARDIOMYOCYTE_CX5461_48H_UP
+  - LIT:PAUL_IPSC_CARDIOMYOCYTE_CX5461_48H_DN
 enrichment_analyses:
 - id: dox3h_pooled_go
   gene_lists:
@@ -167,4 +199,25 @@ enrichment_analyses:
     finding: problem
     note: The 24-hour CX contrast contributes one DEG list to Figure 2g. The result cannot distinguish
       higher and lower genes.
+    effect: weakens
+- id: cx48_fig2g
+  gene_lists:
+  - cx48_s11
+  tool: clusterProfiler 4.10.1
+  method: GO biological process overrepresentation by treatment and time point. The Results describe this
+    comparison as a Fisher exact test.
+  background: All expressed genes in this dataset
+  n_background: 14279
+  cutoff: FDR-adjusted P < 0.05
+  assessments:
+  - item: multiple_testing
+    finding: ok
+    note: Methods specify FDR for GO enrichment.
+    quotes:
+    - reference: PMID:41543508
+      snippet: GO terms with FDR-adjusted P < 0.05 are considered significant.
+  - item: direction_separated
+    finding: problem
+    note: The GO analysis used the 48-hour differential list with both directions pooled. Figure 2g does
+      not attribute these terms to either arm.
     effect: weakens
