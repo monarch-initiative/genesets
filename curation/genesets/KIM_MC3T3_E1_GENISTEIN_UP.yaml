@@ -11,8 +11,8 @@ n_genes: 48
 description: Kim et al., Supplementary Table 5 (Supplementary_Table5), reports 52 higher rows after 10
   µM genistein versus untreated control in mouse MC3T3-E1 osteoblast-like cells, mapping to 48 distinct
   MGI symbols. RNA sequencing of three MC3T3-E1 cultures per condition during osteoblast differentiation.
-  The published list uses q < 0.05 and a greater than 1.5-fold difference. Rows without a unique official
-  mouse symbol were excluded, including unnamed loci and compound gene labels. https://pmc-oa-opendata.s3.amazonaws.com/PMC5818530.1/41598_2018_21601_MOESM2_ESM.xlsx
+  The published list uses q < 0.05 and a greater than 1.5-fold difference. We retained official MGI gene
+  symbols and synonyms mapping to a single MGI gene, including predicted genes with official symbols. https://pmc-oa-opendata.s3.amazonaws.com/PMC5818530.1/41598_2018_21601_MOESM2_ESM.xlsx
 contexts:
 - term:
     id: CL:0000062
@@ -36,8 +36,8 @@ associations:
   seed_source: curator_added
   recovery_status: annotation_gap
   specificity: broadly_expressed
-  curator_note: The RNA measurements document a response to the named exposure. Drc8 is published as Efcab2.
-    Neither transcript has the compound-specific annotation in this MGI release. MGI 2026-05-21 annotates
+  curator_note: The RNA measurements document a response to the named exposure. Ereg and Drc8 (published as
+    Efcab2) both increased. Neither transcript has the compound-specific annotation in this MGI release. MGI 2026-05-21 annotates
     0 of 48 members to this term or a descendant.
   evidence:
   - reference: url:https://pmc-oa-opendata.s3.amazonaws.com/PMC5818530.1/41598_2018_21601_MOESM2_ESM.xlsx
@@ -63,9 +63,10 @@ associations:
   seed_source: curator_added
   recovery_status: annotation_supported
   specificity: broadly_expressed
-  curator_note: Four higher transcripts encode chemokines. Their abundance supports a change in ligand
-    expression. Chemotaxis and secreted protein levels were not measured by RNA-seq. MGI 2026-05-21 annotates
-    4 of 48 members to this term or a descendant (Ccl2, Ccl7, Cxcl10, Cxcl12).
+  curator_note: MGI 2026-05-21 annotates 4 of 48 higher transcripts to chemokine activity or a
+    descendant (Ccl2, Ccl7, Cxcl10, Cxcl12). Two other chemokines, Ccl5 and Cxcl9, decreased in the
+    paired lower list. The authors pooled both directions for enrichment (see the study record). The
+    signed RNA measurements support changes in ligand expression.
   evidence:
   - reference: url:https://pmc-oa-opendata.s3.amazonaws.com/PMC5818530.1/41598_2018_21601_MOESM2_ESM.xlsx
     reference_title: Kim et al., Supplementary Table 5
@@ -74,3 +75,30 @@ associations:
     explanation: Published signed log2FC values include Ccl2 (+0.62), Ccl7 (+0.99), Cxcl10 (+0.77), Cxcl12
       (+0.71) relative to untreated control.
   insight: confirmatory
+- term:
+    id: GO:0001649
+    label: osteoblast differentiation
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  specificity: broadly_expressed
+  curator_note: Ccn2 (published as Ctgf) is the only higher member annotated to osteoblast
+    differentiation or a descendant in MGI 2026-05-21 (1 of 48). The study also tested two higher
+    transcripts, Ereg and Drc8 (published as Efcab2). Depleting either reduced alkaline phosphatase
+    activity in differentiating cells. Neither carries this MGI annotation.
+  evidence:
+  - reference: url:https://pmc-oa-opendata.s3.amazonaws.com/PMC5818530.1/41598_2018_21601_MOESM2_ESM.xlsx
+    reference_title: Kim et al., Supplementary Table 5
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    explanation: Ctgf (+0.64), Ereg (+1.05) and Efcab2 (+1.05) were higher after genistein.
+  - reference: PMID:29459627
+    reference_title: Understanding the functional role of genistein in the bone differentiation in mouse
+      osteoblastic cell line MC3T3-E1 by RNA-seq analysis.
+    evidence_source: IN_VITRO
+    supports: SUPPORT
+    snippet: significantly suppressed by siRNA-mediated depletion of Ereg and Efcab2
+    explanation: The authors measured alkaline phosphatase activity after osteogenic induction in
+      a separate knockdown assay.
