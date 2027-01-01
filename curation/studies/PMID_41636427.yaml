@@ -7,15 +7,15 @@ publication_status:
   checked_on: '2026-12-31'
 provenance:
   assessor: ai_agent
-  assessed_on: '2026-12-31'
+  assessed_on: '2027-01-01'
   checklist_version: '0.1'
   sources_read:
   - full_text
   - supplement
   review_status: draft
-summary: Mehrotra et al. studied the time course of dexamethasone exposure in primary ocular cell strains.
-  This pair uses the two-day Schlemm’s canal endothelial-cell experiment. The published enrichment pools
-  signs at a fixed cell type and time.
+summary: Mehrotra et al. profiled paired primary ocular cell strains after dexamethasone exposure. The
+  two-day trabecular meshwork and Schlemm’s canal endothelial comparisons have separate signed worksheets
+  and separate enrichment analyses.
 experiments:
 - id: expression
   description: Primary human Schlemm’s canal endothelial cells, 100 nM dexamethasone versus ethanol vehicle.
@@ -23,7 +23,8 @@ experiments:
     id: NCBITaxon:9606
     label: Homo sapiens
   assay: bulk_rna_seq
-  replicate_unit: Donor-derived cell strain, paired across treatments. Four of five SCE strains passed quality control.
+  replicate_unit: Donor-derived cell strain, paired across treatments. Four of five SCE strains passed
+    quality control.
   groups:
   - id: treated
     label: 100 nM dexamethasone
@@ -31,6 +32,29 @@ experiments:
   - id: control
     label: ethanol vehicle
     n_samples: 4
+- id: tm_2d
+  description: Primary human trabecular meshwork cells were treated for two days with 100 nM dexamethasone
+    or ethanol vehicle.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: bulk_rna_seq
+  replicate_unit: Donor-derived trabecular meshwork cell strain, paired across conditions. Nine of ten
+    strains passed quality control.
+  groups:
+  - id: tm_dex
+    label: 100 nM dexamethasone
+    n_samples: 9
+  - id: tm_vehicle
+    label: ethanol vehicle
+    n_samples: 9
+  assessments:
+  - item: independent_replication
+    finding: ok
+    note: Nine donor strains contributed a treated culture and its vehicle control.
+    quotes:
+    - reference: PMID:41636427
+      snippet: Nine TM and four SCE paired samples from 2-day GC exposure passed quality control
 gene_lists:
 - id: signed_expression
   made_by: authors
@@ -49,6 +73,33 @@ gene_lists:
   experiment: expression
   selection: All significant two-day SCE DEGs of both signs before HGNC normalization. The analysis used
     the genes expressed in SCE cells as background.
+- id: tm_signed
+  made_by: authors
+  experiment: tm_2d
+  test_groups:
+  - tm_dex
+  reference_groups:
+  - tm_vehicle
+  selection: Supplementary Table S3 supplies the 857 significantly changed rows after two days. Positive
+    log2FoldChange_TM_2Days denotes higher RNA after dexamethasone. Both Table S3 and the full Table S4
+    give 404 positive and 453 negative rows, the reverse of the counts in the Results text. Both tables
+    agree on all 857 individual signs. The released signs define the UP and DN memberships.
+  gene_sets:
+  - LIT:MEHROTRA_TRABECULAR_MESHWORK_DEX_2D_UP
+  - LIT:MEHROTRA_TRABECULAR_MESHWORK_DEX_2D_DN
+  assessments:
+  - item: design_respected
+    finding: ok
+    note: DESeq2 used the donor-paired contrast. MYOC is positive in the signed tables and is described
+      as increased in the paper.
+    quotes:
+    - reference: PMID:41636427
+      snippet: upregulation of MYOC in TM cells
+- id: tm_pooled
+  made_by: authors
+  experiment: tm_2d
+  selection: All significant trabecular meshwork DEGs at two days, pooled across the two directions before
+    HGNC mapping.
 enrichment_analyses:
 - id: published_analysis
   gene_lists:
@@ -64,3 +115,23 @@ enrichment_analyses:
     effect: weakens
     note: The input spans higher and lower transcripts. The published terms cannot be attributed to either
       pole separately.
+- id: tm_pooled_go
+  gene_lists:
+  - tm_pooled
+  tool: g:Profiler
+  background: Genes expressed in trabecular meshwork cells.
+  method: Supplementary Table S10 reports the pooled GO analysis. Extracellular matrix organization had
+    adjusted P = 1.48e-11 and extracellular matrix structural constituent had adjusted P = 3.55e-10. These
+    values describe the combined input.
+  assessments:
+  - item: direction_separated
+    finding: problem
+    effect: weakens
+    note: The enrichment tested higher and lower transcripts together, so its significance values cannot
+      be attributed to either direction.
+  - item: background
+    finding: ok
+    note: The authors specified a cell-type-specific background.
+    quotes:
+    - reference: PMID:41636427
+      snippet: a custom background gene list that included all genes expressed in TM and SCE cells, respectively
