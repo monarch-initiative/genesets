@@ -24,7 +24,8 @@ contexts:
   term:
     id: PR:P62191
     label: 26S proteasome regulatory subunit 4 (human)
-  role_note: The targeted PSMC1 transcript scored Z = -1.198. It is in the DN arm.
+  role_note: The targeted PSMC1 transcript scored Z = −1.198 in 82 filtered cells, just beyond the DN cutoff
+    of −1. This standardized RNA score does not quantify percent knockdown or proteasome activity.
 associations:
 - term:
     id: GO:0022626
@@ -70,7 +71,8 @@ associations:
   recovery_status: annotation_supported
   insight: confirmatory
   curator_note: 9 of 151 genes carry this annotation. HNRNPA1, HNRNPC, HNRNPA2B1 and SNRPE contribute a smaller
-    RNA-processing subset.
+    RNA-processing subset. Scores for all nine lie close to the DN cutoff (Z from −1.323 to −1.003), so a modest
+    change in threshold could remove several members.
   evidence:
   - reference: url:https://ndownloader.figshare.com/files/35775512
     reference_title: Replogle et al., processed RPE1 normalized pseudobulk matrix, 6857_PSMC1_P1P2_ENSG00000100764
@@ -84,3 +86,25 @@ associations:
     supports: SUPPORT
     explanation: With is_a and part_of propagation, 9/151 DN genes and 7/467 UP genes have this annotation.
       Denominators include all selected genes.
+- term:
+    id: GO:0000502
+    label: proteasome complex
+  aspect: cellular_component
+  category: marker_driven_plausible
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: PSMC1 itself is the only one of 151 lower transcripts annotated to the proteasome complex.
+    This is the on-target RNA readout.
+  evidence:
+  - reference: url:https://ndownloader.figshare.com/files/35775512
+    reference_title: Replogle et al., processed RPE1 normalized pseudobulk matrix, 6857_PSMC1_P1P2_ENSG00000100764
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: 'Control-normalized Z for every annotated member: PSMC1 -1.198.'
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human UniProt Gene Ontology annotations, August 2026
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: With is_a and part_of propagation, 1/151 DN genes and 21/467 UP genes have this annotation.

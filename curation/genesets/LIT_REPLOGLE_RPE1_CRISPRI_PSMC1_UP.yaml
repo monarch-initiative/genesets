@@ -13,7 +13,7 @@ description: 467 genes met the higher-expression cutoff in the Replogle et al. d
   per symbol. Of 8,518 scored genes, include mean control-normalized Z ≥ 1 (UP) or ≤ −1 (DN). Selection uses
   effect size alone. HGNC snapshot 2026-12-26. Data file SHA-256 a3c5bfd0f15d63938bc80c9b8874b9cd761e3a23caf5ffe7966bae4e887ec89d.
 series: SERIES:REPLOGLE_RPE1_CRISPRI_PSMC1
-series_role: Higher RNA abundance after PSMC1 CRISPRi
+series_role: Higher transcripts encoding proteasome components and chaperones after PSMC1 CRISPRi
 contexts:
 - context_type: cell_type
   term:
@@ -24,7 +24,8 @@ contexts:
   term:
     id: PR:P62191
     label: 26S proteasome regulatory subunit 4 (human)
-  role_note: The targeted PSMC1 transcript scored Z = -1.198. It is in the DN arm.
+  role_note: The targeted PSMC1 transcript scored Z = −1.198 in 82 filtered cells, just beyond the DN cutoff
+    of −1. This standardized RNA score does not quantify percent knockdown or proteasome activity.
 associations:
 - term:
     id: GO:0006511
@@ -84,3 +85,31 @@ associations:
     supports: SUPPORT
     explanation: With is_a and part_of propagation, 29/467 UP genes and 3/151 DN genes have this annotation.
       Denominators include all selected genes.
+- term:
+    id: GO:0000502
+    label: proteasome complex
+  aspect: cellular_component
+  category: core_component
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: 21 of 467 higher transcripts carry the proteasome complex annotation. PSMA4, PSMA5, PSMB3 and
+    PSMB7 encode core particle subunits, and PSMC4, PSMC5, PSMD1 and PSMD14 encode regulatory particle subunits.
+    The coordinated RNA increases are consistent with a compensatory transcriptional response. Proteasome assembly
+    and activity were not measured in this comparison.
+  evidence:
+  - reference: url:https://ndownloader.figshare.com/files/35775512
+    reference_title: Replogle et al., processed RPE1 normalized pseudobulk matrix, 6857_PSMC1_P1P2_ENSG00000100764
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: 'Control-normalized Z for every annotated member: ZFAND2A +4.945, HSPB1 +2.790, PSMC4 +2.624,
+      PSMB7 +2.030, PSMD8 +1.857, PSMD6 +1.823, ADRM1 +1.768, PSMB3 +1.721, PSMC5 +1.569, PSMA5 +1.469, PSMD12
+      +1.421, PSMD4 +1.321, DNAJB2 +1.271, PSMD3 +1.226, PSMB4 +1.156, PSMA4 +1.131, PSMD13 +1.092, PSMD1 +1.078,
+      PSMB6 +1.022, PSMC6 +1.011, PSMD14 +1.011.'
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human UniProt Gene Ontology annotations, August 2026
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: With is_a and part_of propagation, 21/467 UP genes and 1/151 DN genes have this annotation.
