@@ -1,0 +1,92 @@
+study_id: PMID:39003349
+title: CRISPR screens in 3D tumourspheres identified miR-4787-3p as a transcriptional start site miRNA essential
+  for breast tumour-initiating cell growth.
+year: 2024
+publication_status:
+  status: current
+  checked_on: '2027-01-01'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2027-01-01'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: Stiff and colleagues measured the relative fitness of pooled protein-coding gene knockouts in human
+  MCF-7 breast cancer cells grown as 3D tumourspheres or in 2D monolayers.
+experiments:
+- id: screen
+  description: Stiff and colleagues measured the relative fitness of pooled protein-coding gene knockouts in
+    human MCF-7 breast cancer cells grown as 3D tumourspheres or in 2D monolayers.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: crispr_or_rnai_screen
+  replicate_unit: pooled cell culture
+  groups:
+  - id: selected
+    label: 3D tumoursphere culture
+  - id: baseline
+    label: 2D monolayer culture
+  cell_lines:
+  - name: MCF-7
+gene_lists:
+- id: enriched
+  gene_sets:
+  - LIT:STIFF_MCF7_3D_VERSUS_2D_TOP_TEN_ENRICHED
+  made_by: curator
+  experiment: screen
+  test_groups:
+  - selected
+  reference_groups:
+  - baseline
+  direction: NA
+  selection: Figure 1a and Supplementary Data 1, “MCF7_PCGs”. The curator required 3D-versus-T0 FDR < 0.05,
+    concordant 3D beta and 3D-minus-2D beta signs, and an absolute beta difference > 0.4. The ten largest differences
+    in each direction form the shortlists. This arm contains targets with greater relative representation in
+    tumourspheres.
+- id: depleted
+  gene_sets:
+  - LIT:STIFF_MCF7_3D_VERSUS_2D_TOP_TEN_DEPLETED
+  made_by: curator
+  experiment: screen
+  test_groups:
+  - selected
+  reference_groups:
+  - baseline
+  direction: NA
+  selection: Figure 1a and Supplementary Data 1, “MCF7_PCGs”. The curator required 3D-versus-T0 FDR < 0.05,
+    concordant 3D beta and 3D-minus-2D beta signs, and an absolute beta difference > 0.4. The ten largest differences
+    in each direction form the shortlists. This arm contains targets with lower relative representation in
+    tumourspheres.
+- id: source_negative
+  experiment: screen
+  made_by: authors
+  test_groups:
+  - selected
+  reference_groups:
+  - baseline
+  selection: The paper reports 235 negative MCF-7 coding hits and 17 positive hits. Applying the stated FDR
+    and signed beta criteria to the MCF7_PCGs worksheet yields 238 negative and 17 positive rows. Figure S1
+    concerns the broader negative set. The two curated ten-gene lists use the deposited values.
+enrichment_analyses:
+- id: figure_s1
+  gene_lists:
+  - source_negative
+  method: Enrichr gene-list analyses shown in Supplementary Figure S1a–d
+  tool: Enrichr
+  annotation_source: ChEA, BioPlanet, Reactome and MSigDB
+  assessments:
+  - item: direction_separated
+    finding: ok
+    note: Figure S1 reports negative selection in MCF-7 across four collections.
+  - item: multiple_testing
+    finding: ok
+    note: The four panels plot −log10(FDR). The caption does not name the adjustment procedure.
+  - item: background
+    finding: not_reported
+    note: The paper does not specify a custom reference population for these Enrichr results.
+  - item: settings_reported
+    finding: not_reported
+    note: The panels name the four collections. Library versions and term-selection settings are unspecified.
