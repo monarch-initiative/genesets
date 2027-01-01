@@ -7,7 +7,7 @@ taxon:
 direction: UP
 n_genes: 657
 series: SERIES:DOI_TANAKA_ENDOMETRIAL_STROMAL_ESTRADIOL_MPA_14D
-series_role: Higher RNA after 14 days of estradiol and MPA
+series_role: Higher RNA after combined estradiol and MPA, including decidual markers
 description: Primary human endometrial stromal cells. RNA higher with 10 nM estradiol and 1 µM medroxyprogesterone
   acetate, day 14 versus untreated cells, day 14. Supplementary Table S2, “STable2_all DEGs”, E2+MPA columns
   D and I. A single donor contributed one RNA-seq library per condition. The combined treatment cannot
@@ -34,15 +34,16 @@ associations:
     id: GO:0032355
     label: response to estradiol
   aspect: biological_process
-  category: supporting_process
-  confidence: medium
+  category: marker_driven_plausible
+  confidence: low
   recovery_status: annotation_supported
   seed_source: curator_added
   insight: confirmatory
   specificity: broadly_expressed
-  curator_note: Several estradiol-responsive transcripts rise in the combined treatment. The comparison
-    cannot assign their increase specifically to estradiol. Human GOA assigns 7 of 657 members to this
-    term or a descendant (ALDH1A2, CAT, GRIA1, IGFBP2, RAMP3, RGS9, TXNIP).
+  curator_note: Estradiol was one of the two exposures. Pinned GOA links 7 of 657 higher members to estradiol
+    response or a descendant (ALDH1A2, CAT, GRIA1, IGFBP2, RAMP3, RGS9, TXNIP). These annotations support
+    a possible estradiol-responsive subset. The comparison with untreated cells cannot assign these changes
+    to estradiol specifically.
   evidence:
   - reference: url:https://pmc-oa-opendata.s3.amazonaws.com/PMC10987566.1/41598_2024_58065_MOESM3_ESM.xlsx
     reference_title: Doi-Tanaka et al., Supplementary Table S2, “STable2_all DEGs”, E2+MPA columns D and
@@ -51,27 +52,20 @@ associations:
     evidence_source: IN_VITRO
     explanation: The higher list includes ALDH1A2 (+1.88), RAMP3 (+1.68), IGFBP2 (+1.85). Values are log2
       ratios computed from GEO TPM after adding one to each abundance.
-  - reference: PMID:38565619
-    reference_title: Differential gene expression in decidualized human endometrial stromal cells induced
-      by different stimuli.
-    supports: NEUTRAL
-    snippet: ESCs from one patient, who underwent surgery for myoma uteri, were subcultured into 6 groups
-    evidence_source: IN_VITRO
-    explanation: The paper documents the sampling design. The supplement supplies the directional gene
-      evidence.
 - term:
     id: GO:0046697
     label: decidualization
   aspect: biological_process
-  category: marker_driven_plausible
-  confidence: low
-  recovery_status: annotation_supported
+  category: core_process
+  confidence: medium
+  recovery_status: annotation_gap
   seed_source: curator_added
   insight: confirmatory
   specificity: lineage_shared
-  curator_note: The higher levels of PRL and IGFBP1 are consistent with the decidualized state. NDP is
-    the only higher gene with the decidualization annotation. One unreplicated RNA profile limits confidence.
-    Human GOA assigns 1 of 657 members to this term or a descendant (NDP).
+  curator_note: PRL and IGFBP1 rise in the combined day-14 treatment. The authors confirmed induction
+    of these markers by RT-PCR. Their joint rise supports decidualization as the process modeled by this
+    contrast. Neither marker carries GO:0046697 or a descendant in pinned human GOA. NDP is the sole annotated
+    member among the 657 higher genes.
   evidence:
   - reference: url:https://pmc-oa-opendata.s3.amazonaws.com/PMC10987566.1/41598_2024_58065_MOESM3_ESM.xlsx
     reference_title: Doi-Tanaka et al., Supplementary Table S2, “STable2_all DEGs”, E2+MPA columns D and
@@ -80,6 +74,15 @@ associations:
     evidence_source: IN_VITRO
     explanation: The higher list includes PRL (+1.71), IGFBP1 (+1.75), NDP (+4.31). Values are log2 ratios
       computed from GEO TPM after adding one to each abundance.
+  - reference: PMID:38565619
+    reference_title: Differential gene expression in decidualized human endometrial stromal cells induced
+      by different stimuli.
+    supports: SUPPORT
+    snippet: dESCs samples used for RT-PCR showed the inductions of decidualization markers, IGFBP-1 and
+      PRL
+    evidence_source: IN_VITRO
+    explanation: The paper identifies the induced decidual markers. The signed expression values for this
+      comparison come from the supplement.
 - term:
     id: GO:0032570
     label: response to progesterone
