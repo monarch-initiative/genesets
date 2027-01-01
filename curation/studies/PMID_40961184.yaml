@@ -13,13 +13,13 @@ provenance:
   - full_text
   - supplement
   review_status: draft
-summary: Human A549 lung adenocarcinoma cells. Pooled knockout with selection for high iron regulatory protein
-  2 reporter fluorescence at the first sort (day 8).
+summary: Martinelli et al. used an endogenous IRP2-Clover reporter to find regulators of iron availability. Data
+  S1 includes the early A549 sort, and Figure S2F reports pathway results for A549 TKOv3 candidates.
 experiments:
 - id: screen
-  description: Human A549 lung adenocarcinoma cells. Pooled knockout with selection for high iron regulatory protein
-    2 reporter fluorescence at the first sort (day 8).
-  taxon: &id001
+  description: At day eight, the authors sorted A549 TKOv3 knockout cells for high IRP2-Clover fluorescence and
+    compared guide abundance with the nonselected library.
+  taxon:
     id: NCBITaxon:9606
     label: Homo sapiens
   cell_lines:
@@ -31,19 +31,21 @@ experiments:
     label: day-eight IRP2-Clover-high A549 cells
   - id: comparison
     label: phenotypically unselected library cells
-- id: reporter_series
-  description: Reporter screens at early and late time points in A549 and HeLa cells.
-  taxon: *id001
+- id: a549_tkov3
+  description: The A549 TKOv3 whole-genome IRP2-Clover screen included early and late sorts. Figure S2F identifies
+    the screen that supplied its candidates.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
   cell_lines:
   - name: A549
-  - name: HeLa
   assay: crispr_or_rnai_screen
   replicate_unit: independent pooled cell culture screen
   groups:
-  - id: irphigh
-    label: IRP2 reporter-high cells
-  - id: unselected
-    label: phenotypically nonselected library cells
+  - id: selected
+    label: IRP2-Clover-high A549 cells
+  - id: comparison
+    label: phenotypically unselected library cells
 gene_lists:
 - id: screen_hits
   gene_sets:
@@ -59,32 +61,32 @@ gene_lists:
     the early high-reporter selection.'
 - id: published_input
   made_by: authors
-  experiment: reporter_series
-  selection: Figure S2F across IRP2 reporter screens. Figure S2F covers a broader input than the early A549 high-reporter
-    arm.
+  experiment: a549_tkov3
+  selection: Top candidate genes from the A549 IRP2-Clover TKOv3 screen, as specified in the Figure S2F legend.
+    The panel does not give a time-point-specific input list or its gene count.
 enrichment_analyses:
 - id: published_pathways
   gene_lists:
   - published_input
   tool: g:Profiler
-  method: Figure S2F across IRP2 reporter screens
+  method: Figure S2F reports adjusted pathway P values for A549 TKOv3 candidates. Reported results include endosome
+    membrane, synaptic vesicle cycle and iron uptake and transport.
   annotation_source: Gene Ontology and Reactome
   assessments:
   - item: input_list
-    finding: ok
-    note: Figure S2F across IRP2 reporter screens. Figure S2F covers a broader input than the early A549 high-reporter
-      arm.
-  - item: multiple_testing
     finding: not_reported
-    note: The enrichment methods inspected do not specify a pathway-level correction for this run. A threshold
-      on screen hits does not establish correction for pathway tests.
+    note: The Figure S2F legend identifies the A549 TKOv3 screen. It does not specify the time point, candidate
+      threshold or exact input membership.
+  - item: multiple_testing
+    finding: ok
+    note: The Figure S2F x-axis explicitly shows adjusted P values. The correction procedure is unspecified.
   - item: settings_reported
     finding: not_reported
-    note: The paper identifies the approach. I could not establish a complete set of run parameters from the described
-      enrichment method.
+    note: The legend names g:Profiler. It does not specify the full run settings or the multiple-testing procedure.
   - item: direction_separated
-    finding: not_reported
-    note: Figure S2F covers a broader input than the early A549 high-reporter arm.
+    finding: not_applicable
+    note: The A549 TKOv3 screen selected the high-reporter pole against nonselected cells. Figure S2F does not
+      pool two opposite reporter-sorted populations.
   - item: background
     finding: not_reported
-    note: The enrichment description inspected does not identify a specific tested universe for this run.
+    note: Neither the Figure S2F legend nor the g:Profiler Methods sentence identifies a background gene list.
