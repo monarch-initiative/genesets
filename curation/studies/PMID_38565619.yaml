@@ -16,6 +16,31 @@ summary: >-
   one library per treatment, and genes were called by a twofold change alone. The lists show what happened once in
   one person's cells. Selected genes were confirmed by PCR in three independent experiments.
 experiments:
+  - id: e2_mpa_14d
+    description: Primary human endometrial stromal cells. 10 nM estradiol and 1 µM medroxyprogesterone acetate,
+      day 14 versus untreated cells, day 14. A single donor contributed one RNA-seq library per condition.
+      The combined treatment cannot distinguish the contributions of estradiol and MPA.
+    taxon:
+      id: NCBITaxon:9606
+      label: Homo sapiens
+    assay: bulk_rna_seq
+    replicate_unit: Donor-derived culture
+    groups:
+    - id: e2_mpa_14d_test
+      label: 10 nM estradiol and 1 µM medroxyprogesterone acetate, day 14
+      n_samples: 1
+    - id: e2_mpa_14d_control
+      label: untreated cells, day 14
+      n_samples: 1
+    assessments:
+    - item: independent_replication
+      finding: problem
+      effect: weakens
+      note: There was one RNA-seq library per group from a single donor. The published fold changes are
+        descriptive.
+      quotes:
+      - reference: PMID:38565619
+        snippet: ESCs from one patient, who underwent surgery for myoma uteri, were subcultured into 6 groups
   - id: dbcamp_4d
     description: Primary human endometrial stromal cells. 0.5 mM dibutyryl cAMP for four days versus untreated
       cultures collected on day four. One donor contributed one RNA-seq library per condition. The released
@@ -92,6 +117,38 @@ experiments:
             snippet: >-
               ESCs from one patient, who underwent surgery for myoma uteri, were subcultured into 6 groups
 gene_lists:
+  - id: e2_mpa_14d_up
+    experiment: e2_mpa_14d
+    made_by: authors
+    test_groups:
+    - e2_mpa_14d_test
+    reference_groups:
+    - e2_mpa_14d_control
+    direction: UP
+    n_genes: 657
+    selection: Supplementary Table S2, “STable2_all DEGs”, E2+MPA columns D and I. Use the two author-classified
+      columns, higher and lower, for E2+MPA. The worksheet reports directions only. Confirm each raw sign
+      against the deposited GSE235151 time-matched TPM ratio with a pseudocount of one. Resolve historical
+      names through GENCODE v19 and unique HGNC mappings. Exclude cross-direction symbol collisions. Retain
+      the higher direction.
+    gene_sets:
+    - LIT:DOI_TANAKA_ENDOMETRIAL_STROMAL_ESTRADIOL_MPA_14D_UP
+  - id: e2_mpa_14d_dn
+    experiment: e2_mpa_14d
+    made_by: authors
+    test_groups:
+    - e2_mpa_14d_test
+    reference_groups:
+    - e2_mpa_14d_control
+    direction: DN
+    n_genes: 739
+    selection: Supplementary Table S2, “STable2_all DEGs”, E2+MPA columns D and I. Use the two author-classified
+      columns, higher and lower, for E2+MPA. The worksheet reports directions only. Confirm each raw sign
+      against the deposited GSE235151 time-matched TPM ratio with a pseudocount of one. Resolve historical
+      names through GENCODE v19 and unique HGNC mappings. Exclude cross-direction symbol collisions. Retain
+      the lower direction.
+    gene_sets:
+    - LIT:DOI_TANAKA_ENDOMETRIAL_STROMAL_ESTRADIOL_MPA_14D_DN
   - id: dbcamp_4d_up
     experiment: dbcamp_4d
     made_by: authors
@@ -169,6 +226,34 @@ gene_lists:
               When the TPM value increased or decreased more than 2.0-fold or 0.5-fold compared to the corresponding
               control samples
 enrichment_analyses:
+  - id: e2_mpa_14d_up_go
+    gene_lists:
+    - e2_mpa_14d_up
+    tool: DAVID 6.8 and REVIGO
+    method: Supplementary Table S3, E2+MPA block. The authors analyzed the higher list. The tabulated log10
+      P values were converted back to P values.
+    assessments:
+    - item: direction_separated
+      finding: ok
+      note: The signed worksheet explicitly identifies the higher genes. The genes behind the recorded terms
+        were checked against the corresponding expression list.
+    - item: multiple_testing
+      finding: not_reported
+      note: The signed supplement reports log10 P values without specifying a multiple-testing correction.
+  - id: e2_mpa_14d_dn_go
+    gene_lists:
+    - e2_mpa_14d_dn
+    tool: DAVID 6.8 and REVIGO
+    method: Supplementary Table S4, E2+MPA block. The authors analyzed the lower list. The tabulated log10
+      P values were converted back to P values.
+    assessments:
+    - item: direction_separated
+      finding: ok
+      note: The signed worksheet explicitly identifies the lower genes. The genes behind the recorded terms
+        were checked against the corresponding expression list.
+    - item: multiple_testing
+      finding: not_reported
+      note: The signed supplement reports log10 P values without specifying a multiple-testing correction.
   - id: dbcamp_4d_go_up
     gene_lists:
     - dbcamp_4d_up
