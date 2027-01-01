@@ -1,0 +1,83 @@
+gene_set_id: LIT:NIE_HEK293A_PARGI_DDR_LIBRARY_SENSITIVE
+gene_set_name: NIE_HEK293A_PARGI_DDR_LIBRARY_SENSITIVE
+collection: LIT:GENETIC
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: NA
+n_genes: 6
+description: Nie et al. screened a pooled DNA damage response knockout library for differential fitness during
+  PARG inhibition. The screen used human HEK293A cells. Membership comes from Figure 1 source data 1, Sheet1.
+  The six genes with negative normZ and fdr_synth < 0.05 form the sensitive arm. No gene passed the reciprocal
+  fdr_supp threshold with positive normZ. The inhibitor is the selection condition. These data measure loss
+  of fitness after knockout rather than transcriptional induction by the compound.
+associations:
+- term:
+    id: GO:0006260
+    label: DNA replication
+  aspect: biological_process
+  category: core_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: EXO1, POLB, POLE3, POLE4 and RTEL1 carry DNA replication annotations. This concentration in
+    the sensitive arm connects replicating DNA to fitness during inhibition. The dropout assay did not measure
+    replication kinetics for the six individual targets.
+  insight: confirmatory
+  evidence:
+  - reference: PMID:38578205
+    reference_title: DePARylation is critical for S phase progression and cell survival.
+    evidence_source: IN_VITRO
+    supports: NEUTRAL
+    snippet: Ranking of co-essential genes with PARGi treatment
+    explanation: Figure 1a establishes the drug-sensitivity readout. The replication assignment comes from
+      the five annotated genes in its source data.
+  enrichment_stats:
+    method: fisher
+    p_adjust_method: bonferroni
+    p_value: 8.606897e-10
+    p_adjust: 1.806071e-05
+    overlap: 5
+- term:
+    id: GO:0006284
+    label: base-excision repair
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: POLB and PARG are annotated to base-excision repair. The authors specifically discuss sensitivity
+    after POLB loss and test it again in the broader screen. This supports a repair-dependent subset of the
+    focused-library hits.
+  insight: confirmatory
+  evidence:
+  - reference: PMID:38578205
+    reference_title: DePARylation is critical for S phase progression and cell survival.
+    evidence_source: IN_VITRO
+    supports: SUPPORT
+    snippet: also showed synthetic lethality with PARGi
+    explanation: The Figure 1A discussion identifies POLB as a base-excision repair hit in the focused screen.
+- term:
+    id: GO:0051725
+    label: protein de-ADP-ribosylation
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_gap
+  curator_note: PARG is the inhibitor target and ranks first in the sensitivity list. Its presence supports
+    a link to removal of poly(ADP-ribose). The screen measures survival under inhibition and has no direct
+    assay of enzyme activity for the other five hits.
+  evidence:
+  - reference: PMID:38578205
+    reference_title: DePARylation is critical for S phase progression and cell survival.
+    evidence_source: IN_VITRO
+    supports: NEUTRAL
+    snippet: PARG specifically hydrolyzes the glycosidic bonds
+    explanation: The paper describes the hydrolase activity of the inhibitor target. Figure 1 links its depletion
+      to drug sensitivity.
+study_records:
+- PMID:38578205
