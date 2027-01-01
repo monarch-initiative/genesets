@@ -60,6 +60,13 @@ experiments:
   platform: Perturb-seq
   replicate_unit: Guide-bearing cells pooled by targeted region in Table S5.
   groups:
+  - id: isl1
+    label: ISL1 promoter CRISPRi, chr5:51385204-51386204
+    n_samples: 2788
+    note: Table S5 pools cells carrying guides to the region. The worksheet has no ISL1 output-gene row
+      for this group, so it supplies no direct measure of target knockdown.
+  - id: complement_isl1
+    label: All complementary cells for ISL1 in this screen
   - id: hand1
     label: HAND1 promoter CRISPRi, chr5:154478264-154479264
     n_samples: 2666
@@ -82,7 +89,81 @@ experiments:
     note: Table S5 pools cells with guides to the region. The MEF2C expression ratio is 0.2035.
   - id: complement_mef2c
     label: All complementary cells for MEF2C in this screen
+- id: h9_pb9_cm_pilot_tbx3
+  description: TBX3 promoter CRISPRi in H9 embryonic stem cells, with single-cell RNA readout in pooled
+    differentiating cardiac cultures.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: single_cell_rna_seq
+  platform: Perturb-seq
+  replicate_unit: Table S5 reports group-level expression for pools of guide-bearing cells. The table does not give independent differentiation-level counts for this comparison.
+  design: Supplementary Table S5 reports global expression for cells with guides to the indicated region
+    and complementary cells in the H9-PB9-CMPilot screen. Shifts in cell composition may contribute to these
+    measurements.
+  groups:
+  - id: tbx3
+    label: TBX3_PROM1 at chr12:114683664-114684664
+    n_samples: 1307
+  - id: complement
+    label: All complementary cells in this screen
 gene_lists:
+- id: h9_pb9_tbx3_up
+  made_by: curator
+  experiment: h9_pb9_cm_pilot_tbx3
+  test_groups:
+  - tbx3
+  reference_groups:
+  - complement
+  direction: UP
+  gene_sets:
+  - LIT:SIVAKUMAR_H9_CM_CRISPRI_TBX3_UP
+  n_genes: 69
+  selection: Supplementary Table S5, H9-PB9-CMPilot, TBX3_PROM1 at chr12:114683664-114684664. Require fc
+    ≥ 1.5 and max(cpm_perturb, cpm_bg) ≥ 5 with concordant CPM direction. Collapse uniquely mapped HGNC
+    symbols within the arm.
+- id: h9_pb9_tbx3_dn
+  made_by: curator
+  experiment: h9_pb9_cm_pilot_tbx3
+  test_groups:
+  - tbx3
+  reference_groups:
+  - complement
+  direction: DN
+  gene_sets:
+  - LIT:SIVAKUMAR_H9_CM_CRISPRI_TBX3_DN
+  n_genes: 33
+  selection: Supplementary Table S5, H9-PB9-CMPilot, TBX3_PROM1 at chr12:114683664-114684664. Require fc
+    ≤ 2/3 and max(cpm_perturb, cpm_bg) ≥ 5 with concordant CPM direction. Collapse uniquely mapped HGNC
+    symbols within the arm.
+- id: isl1_up
+  made_by: curator
+  experiment: wtc11_tf_pilot
+  test_groups:
+  - isl1
+  reference_groups:
+  - complement_isl1
+  direction: UP
+  gene_sets:
+  - LIT:SIVAKUMAR_WTC11_CM_CRISPRI_ISL1_UP
+  n_genes: 196
+  selection: Supplementary Table S5, WTC11-lenti-TFPerturbPilot, annotation ISL1, chr5:51385204-51386204.
+    Require fc ≥ 1.5 and max(cpm_perturb, cpm_bg) ≥ 5 with concordant CPM direction. Apply no additional
+    significance cutoff. Collapse uniquely mapped HGNC symbols per direction.
+- id: isl1_dn
+  made_by: curator
+  experiment: wtc11_tf_pilot
+  test_groups:
+  - isl1
+  reference_groups:
+  - complement_isl1
+  direction: DN
+  gene_sets:
+  - LIT:SIVAKUMAR_WTC11_CM_CRISPRI_ISL1_DN
+  n_genes: 32
+  selection: Supplementary Table S5, WTC11-lenti-TFPerturbPilot, annotation ISL1, chr5:51385204-51386204.
+    Require fc ≤ 2/3 and max(cpm_perturb, cpm_bg) ≥ 5 with concordant CPM direction. Apply no additional
+    significance cutoff. Collapse uniquely mapped HGNC symbols per direction.
 - id: nkx2_5_up
   made_by: curator
   experiment: wtc11_cm_pilot
