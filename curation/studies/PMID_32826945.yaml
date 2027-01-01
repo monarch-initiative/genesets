@@ -1,0 +1,96 @@
+study_id: PMID:32826945
+title: Proteosomal degradation of NSD2 by BRCA1 promotes leukemia cell differentiation.
+year: 2020
+publication_status:
+  status: current
+  checked_on: '2027-01-01'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2027-01-01'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: Human K562 erythroleukemia cells. Pooled knockout screen followed by selection for CD235A-positive
+  hemin-treated cells versus the vehicle control.
+experiments:
+- id: screen
+  description: Pooled knockout screen followed by selection for CD235A-positive hemin-treated cells versus the
+    vehicle control.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: crispr_or_rnai_screen
+  replicate_unit: pooled cell culture
+  groups:
+  - id: test
+    label: CD235A-positive K562 cells after hemin treatment
+  - id: reference
+    label: vehicle-treated K562 cells
+  cell_lines:
+  - name: Human K562 erythroleukemia cells
+  contexts:
+  - term:
+      id: EFO:0002067
+      label: K562
+    context_type: cell_line
+- id: individual_retest
+  description: Figure 1c measured globin transcripts by real-time PCR after individual candidate depletion during
+    hemin treatment.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: crispr_or_rnai_screen
+  replicate_unit: K562 cultures in the individual sgRNA retests
+  groups:
+  - id: gene_guides
+    label: hemin-treated K562 cultures with a guide against an individual candidate
+  - id: control
+    label: hemin-treated K562 cultures carrying the CRISPR V2 vector control
+  cell_lines:
+  - name: Human K562 erythroleukemia cells
+  contexts:
+  - term:
+      id: EFO:0002067
+      label: K562
+    context_type: cell_line
+gene_lists:
+- id: retest
+  gene_sets:
+  - LIT:PARK_K562_HEMIN_CD235A_SCREEN_RETEST
+  made_by: authors
+  experiment: individual_retest
+  test_groups:
+  - gene_guides
+  reference_groups:
+  - control
+  direction: NA
+  selection: Figure 1c and the sg-labelled columns in Supplementary Data 1 (Figure 1) identify NSD2, PAX1, SIRT3
+    and SOX4 as the four candidates retested for globin expression during hemin treatment.
+- id: published_input
+  experiment: screen
+  made_by: authors
+  selection: the broader pool of genes passing the paper’s fold-change screen filter
+enrichment_analyses:
+- id: published
+  gene_lists:
+  - published_input
+  tool: DAVID
+  method: Supplementary Figure 1A ontology analysis
+  assessments:
+  - item: input_list
+    finding: ok
+    note: the broader pool of genes passing the paper’s fold-change screen filter
+  - item: direction_separated
+    finding: not_reported
+    note: The text describes a fold-change-selected input. Direction-specific pathway outputs were not identified.
+  - item: background
+    finding: not_reported
+    note: The paper identifies the tool but does not give the enrichment universe for this figure.
+  - item: multiple_testing
+    finding: not_reported
+    note: The fold-change rule applies to screen membership. A pathway-level correction was not identified.
+  - item: settings_reported
+    finding: not_reported
+    note: The checked passage identifies the analysis; a full reproducible configuration was not established.
