@@ -145,7 +145,54 @@ experiments:
     n_samples: 1307
   - id: complement
     label: All complementary cells in this screen
+- id: h9_pb9_cm_pilot_nkx2-6
+  description: NKX2-6 promoter CRISPRi in H9 embryonic stem cells, with single-cell RNA readout in pooled
+    differentiating cardiac cultures.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: single_cell_rna_seq
+  platform: Perturb-seq
+  replicate_unit: Table S5 reports group-level expression for pools of guide-bearing cells. The table does
+    not give independent differentiation-level counts for this comparison.
+  design: Supplementary Table S5 reports global expression for cells with guides to the indicated region
+    and complementary cells in the H9-PB9-CMPilot screen. Shifts in cell composition may contribute to these
+    measurements.
+  groups:
+  - id: nkx2-6
+    label: NKX2-6_PROM1 at chr8:23706098-23707098
+    n_samples: 847
+  - id: complement
+    label: All complementary cells in this screen
 gene_lists:
+- id: h9_pb9_nkx2-6_up
+  made_by: curator
+  experiment: h9_pb9_cm_pilot_nkx2-6
+  test_groups:
+  - nkx2-6
+  reference_groups:
+  - complement
+  direction: UP
+  gene_sets:
+  - LIT:SIVAKUMAR_H9_CM_CRISPRI_NKX2-6_UP
+  n_genes: 181
+  selection: Supplementary Table S5, H9-PB9-CMPilot, NKX2-6_PROM1 at chr8:23706098-23707098. Require fc
+    ≥ 1.5 and max(cpm_perturb, cpm_bg) ≥ 5 with concordant CPM direction. Collapse uniquely mapped HGNC
+    symbols within the arm.
+- id: h9_pb9_nkx2-6_dn
+  made_by: curator
+  experiment: h9_pb9_cm_pilot_nkx2-6
+  test_groups:
+  - nkx2-6
+  reference_groups:
+  - complement
+  direction: DN
+  gene_sets:
+  - LIT:SIVAKUMAR_H9_CM_CRISPRI_NKX2-6_DN
+  n_genes: 15
+  selection: Supplementary Table S5, H9-PB9-CMPilot, NKX2-6_PROM1 at chr8:23706098-23707098. Require fc
+    ≤ 2/3 and max(cpm_perturb, cpm_bg) ≥ 5 with concordant CPM direction. Collapse uniquely mapped HGNC
+    symbols within the arm.
 - id: h9_pb9_tbx3_up
   made_by: curator
   experiment: h9_pb9_cm_pilot_tbx3
