@@ -9,7 +9,8 @@ n_genes: 15
 description: Yan et al. used pooled CRISPR interference in human hTERT-RPE1 cells to identify knockdowns that
   enlarge nuclei. In each biological replicate, cells with large nuclei by histone fluorescence imaging were
   compared with unanalyzed controls. Table S4 lists 57 guides for the 15 gene targets detected in both replicate
-  screens (Figure 4e). Membership includes the full retested intersection, including the one unconfirmed retest.
+  screens (Figure 4e). Individual knockdown reproduced the phenotype for 14 targets. TACC3 remains in the replicate
+  intersection despite its unconfirmed retest.
 contexts:
 - term:
     id: CL:0002586
@@ -47,10 +48,10 @@ associations:
   specificity: broadly_expressed
   seed_source: curator_added
   recovery_status: annotation_supported
-  insight: mechanistic
-  curator_note: Nine members carry this annotation, including KIF11, SPDL1, NUP62 and SKA1. Disrupting segregation
-    offers an explanation for some enlarged nuclei. The library was selected for cell-cycle-related targets,
-    which limits how broadly this result generalizes.
+  insight: confirmatory
+  curator_note: The Results name six spindle or segregation genes among the 15 hits. Human GOA assigns chromosome
+    segregation or a descendant to nine members, including SKA1, TACC3 and TOP2A in addition to those six.
+    Imaging measured nuclear area.
   evidence:
   - reference: PMID:33465779
     reference_title: High-content imaging-based pooled CRISPR screens in mammalian cells
@@ -58,6 +59,7 @@ associations:
     supports: SUPPORT
     explanation: The Results discuss spindle and chromosome segregation roles among the retested targets. Table
       S4 includes the named genes.
+    snippet: spindle function and chromosome segregation
 - term:
     id: GO:0032133
     label: chromosome passenger complex
@@ -67,17 +69,33 @@ associations:
   specificity: broadly_expressed
   seed_source: curator_added
   recovery_status: annotation_supported
-  insight: mechanistic
-  curator_note: AURKB, INCENP and CDCA8 are three subunits of the same complex. All three scored in both screens
-    and showed enlarged nuclei on individual follow-up. The authors propose that errors in the distribution
-    of nuclear material during division could explain this subset.
+  insight: confirmatory
+  curator_note: AURKB, INCENP and CDCA8 encode subunits of the chromosome passenger complex. Each scored in
+    both screens and reproduced the enlarged-nucleus phenotype on individual knockdown.
   evidence:
   - reference: PMID:33465779
     reference_title: High-content imaging-based pooled CRISPR screens in mammalian cells
     evidence_source: IN_VITRO
     supports: SUPPORT
-    explanation: The Results identify three subunits among the individually verified hits. The paper discusses
-      a potential mechanism, while the readout in these experiments is nuclear size.
+    explanation: The Results identify the three subunits. Figure 5a reports the individual nuclear-area measurements.
     snippet: three core chromosomal passenger complex components INCENP, AURKB, and CDCA8
+- term:
+    id: GO:0006281
+    label: DNA repair
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: DNA2, RAD51 and TICRR carry DNA repair annotations in human GOA. This term describes a subset
+    of the 15 genes. Nuclear area was the endpoint, and the screen did not measure repair activity.
+  evidence:
+  - reference: PMID:33465779
+    reference_title: High-content imaging-based pooled CRISPR screens in mammalian cells
+    evidence_source: IN_VITRO
+    supports: SUPPORT
+    explanation: The Results group TICRR, TOP2A and RAD51 under DNA damage and repair. RAD51 and TICRR also
+      occur among the three GOA carriers in Table S4 membership.
 study_records:
 - PMID:33465779
