@@ -15,7 +15,8 @@ provenance:
   review_status: draft
 summary: The supplement provides the extreme tails of the RNA-seq comparison. Figure 6 and Figure S4 also
   use larger transcript lists or genes shared with DAZAP1 depletion. Those analyses do not report enrichment
-  for the two TARDBP top-100 lists alone.
+  for the two TARDBP top-100 lists alone. Table S2 ranks the extremes of the DAZAP1 single-knockdown contrast.
+  The GO analysis covers larger lists and the overlap with TDP-43 depletion.
 experiments:
 - id: expression
   description: Human SH-SY5Y neuroblastoma cells. TARDBP-targeting siRNA versus luciferase siRNA. The
@@ -25,7 +26,8 @@ experiments:
     id: NCBITaxon:9606
     label: Homo sapiens
   assay: bulk_rna_seq
-  replicate_unit: SH-SY5Y cell culture. Independent culture replicates for the RNA-seq comparison are not specified.
+  replicate_unit: SH-SY5Y cell culture. Independent culture replicates for the RNA-seq comparison are
+    not specified.
   groups:
   - id: treated
     label: TARDBP-targeting siRNA
@@ -36,6 +38,25 @@ experiments:
     finding: ok
     note: TARDBP-targeting and luciferase-targeting siRNA treatments were compared in the same human cell
       line.
+- id: dazap1_top
+  description: Human SH-SY5Y neuroblastoma cells. DAZAP1-targeting siRNA versus luciferase siRNA. The
+    authors report the extremes of the gene-level expression distribution.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: bulk_rna_seq
+  replicate_unit: SH-SY5Y cell culture. The RNA-seq comparison does not specify independently replicated
+    cultures.
+  groups:
+  - id: treated
+    label: DAZAP1-targeting siRNA
+  - id: control
+    label: luciferase siRNA
+  assessments:
+  - item: comparison_group
+    finding: ok
+    note: The compared cultures came from the same cellular model and received the targeting or control
+      treatment.
 gene_lists:
 - id: up
   experiment: expression
@@ -65,3 +86,31 @@ gene_lists:
     lower arm.
   gene_sets:
   - LIT:APPOCHER_SHSY5Y_TARDBP_SIRNA_TOP_DN
+- id: dazap1_top_up
+  experiment: dazap1_top
+  made_by: authors
+  test_groups:
+  - treated
+  reference_groups:
+  - control
+  direction: UP
+  selection: Appocher et al., Supplementary Table 2, “Top enriched differentially expressed genes identified
+    by DAZAP1 silencing in SH-SY-5Y human neuronal cells”. Read the 250 ranks from each of the two columns
+    headed Upregulated genes and Downregulated genes. Each ratio uses the luciferase control as 1. Keep
+    the higher arm.
+  gene_sets:
+  - LIT:APPOCHER_SHSY5Y_DAZAP1_SIRNA_TOP_UP
+- id: dazap1_top_dn
+  experiment: dazap1_top
+  made_by: authors
+  test_groups:
+  - treated
+  reference_groups:
+  - control
+  direction: DN
+  selection: Appocher et al., Supplementary Table 2, “Top enriched differentially expressed genes identified
+    by DAZAP1 silencing in SH-SY-5Y human neuronal cells”. Read the 250 ranks from each of the two columns
+    headed Upregulated genes and Downregulated genes. Each ratio uses the luciferase control as 1. Keep
+    the lower arm.
+  gene_sets:
+  - LIT:APPOCHER_SHSY5Y_DAZAP1_SIRNA_TOP_DN
