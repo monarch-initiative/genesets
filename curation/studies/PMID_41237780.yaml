@@ -51,6 +51,25 @@ experiments:
     quotes:
     - reference: PMID:41237780
       snippet: Complementary cells are used for the background.
+- id: h9_pb9_cm_pilot_foxh1
+  description: FOXH1 promoter CRISPRi in H9 embryonic stem cells, with single-cell RNA readout in pooled
+    differentiating cardiac cultures.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: single_cell_rna_seq
+  platform: Perturb-seq
+  replicate_unit: Table S5 reports group-level expression for pools of guide-bearing cells. The table does
+    not give independent differentiation-level counts for this comparison.
+  design: Supplementary Table S5 reports global expression for cells with guides to the indicated region
+    and complementary cells in the H9-PB9-CMPilot screen. Shifts in cell composition may contribute to these
+    measurements.
+  groups:
+  - id: foxh1
+    label: FOXH1_PROM1 at chr8:144475835-144476835
+    n_samples: 1999
+  - id: complement_foxh1_h9
+    label: All complementary cells in this screen
 - id: wtc11_tf_pilot
   description: Single-cell RNA profiles from WTC11 iPSC-derived differentiating cardiomyocyte cultures.
   taxon:
@@ -170,6 +189,34 @@ gene_lists:
   n_genes: 46
   selection: WTC11-lenti-CMPilot, annotation TBX5_PROM1, region chr12:114405644-114406644. max(cpm_perturb,cpm_bg)
     ≥ 5 and fc ≤ 2/3, mapped to unique approved HGNC symbols.
+- id: h9_pb9_foxh1_up
+  made_by: curator
+  experiment: h9_pb9_cm_pilot_foxh1
+  test_groups:
+  - foxh1
+  reference_groups:
+  - complement_foxh1_h9
+  direction: UP
+  gene_sets:
+  - LIT:SIVAKUMAR_H9_CM_CRISPRI_FOXH1_UP
+  n_genes: 669
+  selection: Supplementary Table S5, H9-PB9-CMPilot, FOXH1_PROM1 at chr8:144475835-144476835. Require fc
+    ≥ 1.5 and max(cpm_perturb, cpm_bg) ≥ 5 with concordant CPM direction. Collapse uniquely mapped HGNC
+    symbols within the arm.
+- id: h9_pb9_foxh1_dn
+  made_by: curator
+  experiment: h9_pb9_cm_pilot_foxh1
+  test_groups:
+  - foxh1
+  reference_groups:
+  - complement_foxh1_h9
+  direction: DN
+  gene_sets:
+  - LIT:SIVAKUMAR_H9_CM_CRISPRI_FOXH1_DN
+  n_genes: 364
+  selection: Supplementary Table S5, H9-PB9-CMPilot, FOXH1_PROM1 at chr8:144475835-144476835. Require fc
+    ≤ 2/3 and max(cpm_perturb, cpm_bg) ≥ 5 with concordant CPM direction. Collapse uniquely mapped HGNC
+    symbols within the arm.
 - id: hand1_up
   made_by: curator
   experiment: wtc11_tf_pilot
