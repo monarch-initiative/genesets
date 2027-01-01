@@ -1,0 +1,94 @@
+study_id: PMID:31792210
+title: Genome-wide CRISPR screen identifies ELP5 as a determinant of gemcitabine sensitivity in gallbladder
+  cancer.
+year: 2019
+publication_status:
+  status: current
+  checked_on: '2027-01-01'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2027-01-01'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: Xu and colleagues screened pooled knockouts in human NOZ gallbladder carcinoma cells for guides enriched
+  in survivors of gemcitabine treatment relative to the input library.
+experiments:
+- id: screen
+  description: Xu and colleagues screened pooled knockouts in human NOZ gallbladder carcinoma cells for guides
+    enriched in survivors of gemcitabine treatment relative to the input library.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: crispr_or_rnai_screen
+  replicate_unit: pooled cell culture
+  groups:
+  - id: selected
+    label: gemcitabine-surviving NOZ cells
+  - id: baseline
+    label: input NOZ cell pool before selection
+  cell_lines:
+  - name: NOZ
+gene_lists:
+- id: resistant
+  gene_sets:
+  - LIT:XU_NOZ_GEMCITABINE_SCREEN_RESISTANT
+  made_by: authors
+  experiment: screen
+  test_groups:
+  - selected
+  reference_groups:
+  - baseline
+  direction: NA
+  selection: Figure 1e–g and Supplementary Data 1, “210 gene hits”. The set contains all 210 listed genes.
+    The authors required at least twofold enrichment over input, nominal P < 0.05 and at least three good guides.
+    These hits measure survival under drug selection.
+  assessments:
+  - item: error_rate_control
+    finding: problem
+    effect: weakens
+    note: The Methods define hits by nominal P < 0.05, fold change ≥ 2 and at least three good guides. The
+      table includes positive-selection FDR, but the selection rule specifies nominal P.
+enrichment_analyses:
+- id: source_go
+  gene_lists:
+  - resistant
+  method: Supplementary Data 1, “GO analysis”, enrichment of the 210 screen hits
+  annotation_source: GO biological process
+  assessments:
+  - item: direction_separated
+    finding: ok
+    note: The foreground consists solely of positively selected genes in the gemcitabine survivor pool.
+  - item: background
+    finding: not_reported
+    note: The table and its accompanying screen description do not specify a reference universe.
+  - item: settings_reported
+    finding: not_reported
+    note: The table identifies the annotation collection and reports enrichment scores. It does not identify
+      the software version, term size filters or display cutoff.
+  - item: multiple_testing
+    finding: ok
+    note: The table reports log P = −7.1 and log q = −3.3 for the wobble uridine term. The adjustment procedure
+      is unspecified.
+- id: source_kegg
+  gene_lists:
+  - resistant
+  method: Supplementary Data 1, “KEGG analysis”, enrichment of the 210 screen hits
+  annotation_source: KEGG pathways
+  assessments:
+  - item: direction_separated
+    finding: ok
+    note: The foreground consists solely of positively selected genes in the gemcitabine survivor pool.
+  - item: background
+    finding: not_reported
+    note: The table and its accompanying screen description do not specify a reference universe.
+  - item: settings_reported
+    finding: not_reported
+    note: The table identifies the annotation collection and reports enrichment scores. It does not identify
+      the software version, term size filters or display cutoff.
+  - item: multiple_testing
+    finding: ok
+    note: The table reports log P = −3.5 and log q = −0.53 for p53 signaling. Listing a pathway here does not
+      imply q < 0.05. The adjustment procedure is unspecified.

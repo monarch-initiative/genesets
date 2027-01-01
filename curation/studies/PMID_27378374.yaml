@@ -13,10 +13,57 @@ provenance:
   - full_text
   - supplement
   review_status: draft
-summary: The TAF15 worksheet reports the single knockdown. The signed rows all satisfy an absolute fold-change
-  threshold of at least 1.5 despite the opposite inequality in the Methods. The publication reports separate
-  results for the joint FUS/TAF15 knockdown.
+summary: The Methods print a less-than inequality for the absolute fold-change cutoff. All signed rows
+  of the FUS sheet have adjusted P below 0.05 and absolute log2 fold change at least log2(1.5). The released
+  worksheet defines membership. Figure 6 also considers genes unique to joint FUS/TAF15 depletion, whose
+  enrichment has a different input. The TDP-43 worksheet reports single-target depletion. RNA was harvested
+  on differentiation day 34. Each gene on the released sheet meets the absolute fold-change lower bound
+  of 1.5, whereas the Methods print the opposite inequality. The TAF15 worksheet reports the single knockdown.
+  The signed rows all satisfy an absolute fold-change threshold of at least 1.5 despite the opposite inequality
+  in the Methods. The publication reports separate results for the joint FUS/TAF15 knockdown.
 experiments:
+- id: expression
+  description: Human CVB iPSC-derived motor-neuron cultures. FUS shRNA versus matched control shRNA. The
+    cultures were harvested on differentiation day 34. A minor oligodendrocyte population contributed
+    to the bulk RNA.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: bulk_rna_seq
+  replicate_unit: Culture differentiated from the CVB line. Separate cultures are not independent donors.
+  groups:
+  - id: treated
+    label: FUS shRNA
+  - id: control
+    label: matched control shRNA
+  assessments:
+  - item: comparison_group
+    finding: ok
+    note: The comparison used a control sequence delivered in the same construct background.
+  - item: independent_replication
+    finding: not_reported
+    note: The motor-neuron experiment used one CVB iPSC line. Independent donors are absent and the text
+      does not specify how many independent differentiations contributed to each RNA-seq arm.
+    quotes:
+    - reference: PMID:27378374
+      snippet: Human MNs used in the shRNA knockdown experiments were differentiated from iPSCs (CVB)
+- id: tdp43
+  description: Human CVB iPSC-derived motor-neuron cultures. TDP-43-targeting shRNA versus matched control
+    construct. The differentiated culture includes a minority of non-neuronal cells.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: bulk_rna_seq
+  replicate_unit: Culture from the CVB iPSC line
+  groups:
+  - id: treated
+    label: TDP-43-targeting shRNA
+  - id: control
+    label: matched control construct
+  assessments:
+  - item: comparison_group
+    finding: ok
+    note: The TDP-43 single knockdown was compared to a control in the CVB culture background.
 - id: taf15
   description: Human CVB iPSC-derived motor-neuron cultures. TAF15 shRNA versus matched control shRNA.
     The sheet concerns steady-state RNA from motor-neuron-enriched cultures with a minor oligodendrocyte
@@ -38,6 +85,80 @@ experiments:
     note: The compared cultures came from the same cellular model and received the targeting or control
       treatment.
 gene_lists:
+- id: up
+  experiment: expression
+  made_by: curator
+  test_groups:
+  - treated
+  reference_groups:
+  - control
+  direction: UP
+  selection: Kapeli et al., Supplementary Data 6, worksheet “FUS”. Separate the released rows by the sign
+    of log2 fold change relative to the matched control. Keep the higher arm. All worksheet rows have
+    adjusted P < 0.05 and absolute log2 fold change ≥ log2(1.5).
+  gene_sets:
+  - LIT:KAPELI_IPSC_MOTOR_NEURON_FUS_KNOCKDOWN_UP
+- id: dn
+  experiment: expression
+  made_by: curator
+  test_groups:
+  - treated
+  reference_groups:
+  - control
+  direction: DN
+  selection: Kapeli et al., Supplementary Data 6, worksheet “FUS”. Separate the released rows by the sign
+    of log2 fold change relative to the matched control. Keep the lower arm. All worksheet rows have adjusted
+    P < 0.05 and absolute log2 fold change ≥ log2(1.5).
+  gene_sets:
+  - LIT:KAPELI_IPSC_MOTOR_NEURON_FUS_KNOCKDOWN_DN
+- id: fus_worksheet
+  experiment: expression
+  made_by: authors
+  test_groups:
+  - treated
+  reference_groups:
+  - control
+  n_genes: 484
+  selection: Genes released in the FUS worksheet of Supplementary Data 6 before splitting or identifier
+    mapping.
+  recheck:
+    outcome: does_not_hold
+    method: Tested the absolute fold-change inequality printed in the Methods against every numeric row
+      of the FUS worksheet.
+    result: Zero of 484 rows meet the printed less-than threshold. All 484 meet the opposite fold-change
+      criterion and adjusted P < 0.05. The 57 positive and 427 negative rows remain reproducible directly
+      from the released file.
+    checked_on: '2027-01-01'
+  assessments:
+  - item: error_rate_control
+    finding: ok
+    note: Every row has adjusted P < 0.05. The discrepancy concerns the fold-change inequality alone.
+- id: tdp43_up
+  experiment: tdp43
+  made_by: curator
+  test_groups:
+  - treated
+  reference_groups:
+  - control
+  direction: UP
+  selection: Supplementary Data 6, worksheet “TDP-43”. Use the signed log2 fold changes on the indicated
+    single- or double-knockdown worksheet. All released rows have adjusted P below 0.05 and absolute fold
+    change at least 1.5. Keep the higher arm.
+  gene_sets:
+  - LIT:KAPELI_IPSC_MOTOR_NEURON_TARDBP_KNOCKDOWN_UP
+- id: tdp43_dn
+  experiment: tdp43
+  made_by: curator
+  test_groups:
+  - treated
+  reference_groups:
+  - control
+  direction: DN
+  selection: Supplementary Data 6, worksheet “TDP-43”. Use the signed log2 fold changes on the indicated
+    single- or double-knockdown worksheet. All released rows have adjusted P below 0.05 and absolute fold
+    change at least 1.5. Keep the lower arm.
+  gene_sets:
+  - LIT:KAPELI_IPSC_MOTOR_NEURON_TARDBP_KNOCKDOWN_DN
 - id: taf15_up
   experiment: taf15
   made_by: curator
