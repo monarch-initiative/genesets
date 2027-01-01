@@ -1,0 +1,85 @@
+study_id: PMID:33054117
+title: Characterization and evolutionary origin of novel C(2)H(2) zinc finger protein (ZNF648) required for both
+  erythroid and megakaryocyte differentiation in humans.
+year: 2021
+publication_status:
+  status: current
+  checked_on: '2027-01-01'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2027-01-01'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: Ferguson et al. compared protein abundance in day-8 erythroid cultures after ZNF648 knockdown. They tested
+  the higher and lower lists separately in Reactome.
+experiments:
+- id: erythroid
+  description: Adult peripheral-blood CD34-positive cells differentiating in erythroid medium.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: proteomics
+  replicate_unit: Independent knockdown experiment
+  design: Whole-cell TMT proteomics on day 8. Figure 4B reports two independent knockdown experiments.
+  groups:
+  - id: kd
+    label: ZNF648 shRNA
+  - id: scr
+    label: Scrambled shRNA
+gene_lists:
+- id: higher
+  made_by: authors
+  experiment: erythroid
+  test_groups:
+  - kd
+  reference_groups:
+  - scr
+  gene_sets:
+  - LIT:FERGUSON_ERYTHROID_ZNF648_KD_PROTEOME_UP
+  selection: Supplementary Table 2B lists 175 proteins at least twofold higher by TMT.
+  universe: Proteins quantified in the TMT experiment.
+  n_universe: 7868
+- id: lower
+  made_by: authors
+  experiment: erythroid
+  test_groups:
+  - kd
+  reference_groups:
+  - scr
+  gene_sets:
+  - LIT:FERGUSON_ERYTHROID_ZNF648_KD_PROTEOME_DN
+  selection: Supplementary Table 2A lists 123 proteins at least twofold lower by TMT.
+  universe: Proteins quantified in the TMT experiment.
+  n_universe: 7868
+enrichment_analyses:
+- id: reactome_higher
+  gene_lists:
+  - higher
+  tool: Reactome
+  method: Over-representation on higher proteins, Figure 5. 119 of 175 source names mapped to Reactome.
+  annotation_source: Reactome pathways
+  assessments:
+  - item: background
+    finding: not_reported
+    note: The paper reports 7,868 quantified proteins. The Methods, figure legends and supplement do not identify
+      the universe used for Reactome testing.
+  - item: multiple_testing
+    finding: ok
+    note: The Figure 5 legend explicitly identifies the displayed pathway probabilities as FDR-corrected.
+- id: reactome_lower
+  gene_lists:
+  - lower
+  tool: Reactome
+  method: Over-representation on lower proteins, Figure 4C. 86 of 123 source names mapped to Reactome.
+  annotation_source: Reactome pathways
+  assessments:
+  - item: background
+    finding: not_reported
+    note: The paper reports 7,868 quantified proteins. The Methods, figure legends and supplement do not identify
+      the universe used for Reactome testing.
+  - item: multiple_testing
+    finding: ok
+    note: The Figure 4C legend explicitly identifies the displayed pathway probabilities as FDR-corrected.
