@@ -14,8 +14,7 @@ provenance:
   - supplement
   review_status: draft
 summary: Nishtala et al. measured keratocytes, fibroblasts and myofibroblasts in four donor-specific iTRAQ experiments.
-  The published pathway analysis combined altered proteins across comparisons. The loss of serum and the change
-  of cell state occur together in this contrast.
+  The published pathway analysis combined altered proteins across comparisons.
 experiments:
 - id: comparison
   description: Primary human corneal fibroblasts from four donors. Serum-free redifferentiation to keratocytes
@@ -30,6 +29,15 @@ experiments:
     label: Serum-free keratocytes after 96 hours
   - id: reference
     label: Corneal fibroblasts maintained with serum
+  assessments:
+  - item: comparison_group
+    finding: problem
+    effect: weakens
+    note: Only the keratocyte group underwent serum withdrawal. The donor-matched comparison measures the combined
+      response and cannot distinguish the effect of serum withdrawal from the effect of redifferentiation.
+    quotes:
+    - reference: PMID:35269714
+      snippet: differentiated in vitro into keratocytes under serum-free conditions for 96 h
 gene_lists:
 - id: signed_proteins
   experiment: comparison
@@ -53,3 +61,21 @@ gene_lists:
       the median across donors with multiplicity control. The paper used peptide-based iTRAQ ratio P values in
       its own differential selection.
   note: The selection and symbol-mapping choices above were made during curation.
+claims:
+- id: ctsb_fibroblast_direction
+  statement: The Results describe CTSB as more abundant in fibroblasts than in keratocytes.
+  quote:
+    reference: PMID:35269714
+    snippet: cathepsin B (CTSB) and serpin family H member 1 (SERPINH1) were identified at higher levels in fibroblasts
+      and myofibroblasts
+  rests_on:
+  - comparison
+  strength: descriptive
+  other_support: same_data
+  assessments:
+  - item: claim_strength
+    finding: problem
+    effect: overturns
+    note: In Supplementary Table S1, Sheet1, row 74 (P07858), the four fibroblast/keratocyte CTSB ratios are 0.8705,
+      0.7146, 0.4220 and 0.8172. Each donor has higher CTSB abundance in keratocytes. The discrepancy concerns
+      the reported direction for this protein in this comparison.
