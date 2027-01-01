@@ -7,9 +7,10 @@ taxon:
 direction: UP
 n_genes: 101
 description: 'Mouse C2C12 myoblasts. Palmitate for 12 h versus ethanol vehicle. Supplementary Table S1, Sheet1
-  supplies the proteins with higher whole-cell SILAC protein abundance in the test group. Use Mean(PA/ctrl) >
-  2 or < 0.5 with at least two measured PA/control SILAC replicates. Require a unique mouse gene assignment. 121
-  qualifying entries yielded 101 distinct mapped genes. Source: https://pmc-oa-opendata.s3.amazonaws.com/PMC4761885.1/srep21454-s2.xls'
+  supplies the proteins with higher whole-cell SILAC protein abundance in the test group. The whole-cell SILAC
+  ratios were measured in at least two of the three labeling experiments. Mean(PA/ctrl) above 2 defined the higher
+  arm and below 0.5 defined the lower arm. Each retained protein group mapped to one mouse gene. 121 qualifying
+  entries yielded 101 distinct mapped genes. Source: https://pmc-oa-opendata.s3.amazonaws.com/PMC4761885.1/srep21454-s2.xls'
 series: SERIES:CHEN_C2C12_PALMITATE_12H_PROTEOME
 series_role: Higher whole-cell abundance after palmitate, including lipid synthesis and ER proteostasis proteins.
 contexts:
@@ -35,10 +36,11 @@ associations:
   - reference: PMID:26899878
     reference_title: Comparative Proteomic Study of Fatty Acid-treated Myoblasts Reveals Role of Cox-2 in Palmitate-induced
       Insulin Resistance.
-    supports: NEUTRAL
+    supports: SUPPORT
     evidence_source: IN_VITRO
-    explanation: The paper documents the experimental comparison. The signed membership comes from Supplementary
-      Table S1, Sheet1. The GO interpretation is based on the listed proteins.
+    explanation: Table 1 gives a palmitate/control abundance ratio above two for the fatty acid desaturase Fads1.
+      Other members of this arm include ceramide synthases.
+    snippet: Fatty acid desaturase 1 | Fads1 | 2.10 ± 1.44
 - term:
     id: GO:0034976
     label: response to endoplasmic reticulum stress
@@ -58,8 +60,9 @@ associations:
       Insulin Resistance.
     supports: NEUTRAL
     evidence_source: IN_VITRO
-    explanation: The paper documents the experimental comparison. The signed membership comes from Supplementary
-      Table S1, Sheet1. The GO interpretation is based on the listed proteins.
+    explanation: The paper identifies an ER protein-handling group in its combined network. Support for this GO
+      assignment in the palmitate-only upper arm comes from the listed proteins and their mouse annotations.
+    snippet: involved in protein folding and transport in the ER
 - term:
     id: GO:0034389
     label: lipid droplet organization
@@ -77,10 +80,11 @@ associations:
   - reference: PMID:26899878
     reference_title: Comparative Proteomic Study of Fatty Acid-treated Myoblasts Reveals Role of Cox-2 in Palmitate-induced
       Insulin Resistance.
-    supports: NEUTRAL
+    supports: SUPPORT
     evidence_source: IN_VITRO
-    explanation: The paper documents the experimental comparison. The signed membership comes from Supplementary
-      Table S1, Sheet1. The GO interpretation is based on the listed proteins.
+    explanation: Plin2 is a lipid-droplet coat protein and a member of the upper arm. The paper reports its increase
+      in the palmitate treatment as well as in the combination treatment.
+    snippet: the expression of Plin2 was enhanced in both fatty acid treatment regimens
 - term:
     id: GO:0070542
     label: response to fatty acid
@@ -98,10 +102,33 @@ associations:
   - reference: PMID:26899878
     reference_title: Comparative Proteomic Study of Fatty Acid-treated Myoblasts Reveals Role of Cox-2 in Palmitate-induced
       Insulin Resistance.
-    supports: NEUTRAL
+    supports: SUPPORT
     evidence_source: IN_VITRO
-    explanation: The paper documents the experimental comparison. The signed membership comes from Supplementary
-      Table S1, Sheet1. The GO interpretation is based on the listed proteins.
+    explanation: Table 1 reports increased Hmox1 in palmitate-treated myoblasts. Its response-to-fatty-acid annotation
+      supplies the connection to the term.
+    snippet: Heme oxygenase 1 | Hmox1 | 8.00 ± 1.30
+- term:
+    id: GO:0001516
+    label: prostaglandin biosynthetic process
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: Two of 101 higher proteins, Ptgs2 and Sigmar1, carry mouse annotations to prostaglandin biosynthesis
+    or its descendants. Ptgs2 encodes the biosynthetic enzyme Cox-2. Table 1 reports a 13.5-fold increase after
+    palmitate. Prostaglandin production was not measured by this SILAC comparison.
+  insight: mechanistic
+  evidence:
+  - reference: PMID:26899878
+    reference_title: Comparative Proteomic Study of Fatty Acid-treated Myoblasts Reveals Role of Cox-2 in Palmitate-induced
+      Insulin Resistance.
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    explanation: The paper reports induction of the prostaglandin-synthesizing enzyme Cox-2 by palmitate. The
+      association concerns enzyme abundance.
+    snippet: PA-induced Cox-2 expression was dose- and time-dependent
 published_analyses:
 - reference: PMID:26899878
   reference_title: Comparative Proteomic Study of Fatty Acid-treated Myoblasts Reveals Role of Cox-2 in Palmitate-induced
@@ -111,6 +138,10 @@ published_analyses:
   method: Protein interaction network of differentially abundant proteins in Figure 1D.
   annotation_source: STRING
   correction_status: not_stated
-  membership_note: The authors combined proteins changing with palmitate or with palmitate plus oleate. Only whole-cell
-    palmitate versus vehicle contributed to the curated pair.
+  membership_note: The network combines proteins changing with palmitate alone or with palmitate plus oleate.
+    Table S1 supplies the palmitate-only comparison used here.
   summary: The reported groups include ER protein handling and fatty acid metabolism.
+  flaws:
+  - type: none_identified
+    note: Figure 1D groups altered proteins by reported physical and functional interactions in STRING. The paper
+      did not report a term-level significance test for that network.
