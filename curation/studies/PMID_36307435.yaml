@@ -12,10 +12,12 @@ provenance:
   - full_text
   - supplement
   review_status: draft
-summary: Human K562 erythroleukemia cells. Pooled knockout and sorting for cell-surface transferrin receptor.
+summary: Yoshinaga et al. screened for regulators of surface transferrin receptor (TfR1/CD71) in K562 cells and
+  retested selected RNA-binding proteins individually.
 experiments:
 - id: screen
-  description: Human K562 erythroleukemia cells. Pooled knockout and sorting for cell-surface transferrin receptor.
+  description: The authors sorted genome-wide Cas9 knockout K562 pools by high or low anti-CD71 staining. They
+    analyzed guide enrichment with casTLE and identified 894 targets at 1% Benjamini–Hochberg FDR.
   taxon:
     id: NCBITaxon:9606
     label: Homo sapiens
@@ -24,54 +26,63 @@ experiments:
   assay: crispr_or_rnai_screen
   replicate_unit: independent pooled cell culture screen
   groups:
-  - id: selected
+  - id: high
     label: high surface CD71 staining
-  - id: comparison
+  - id: low
     label: low surface CD71 staining
 gene_lists:
-- id: screen_hits
+- id: high_surface
   gene_sets:
   - LIT:YOSHINAGA_K562_SURFACE_TFR1_HIGH
+  made_by: curator
+  experiment: screen
+  test_groups:
+  - high
+  reference_groups:
+  - low
+  direction: NA
+  selection: Supplementary Data 1, ACOC_Combo_Low_vs_High. Targets passing the deposited 1% FDR flag with a positive
+    combined casTLE effect define the high-surface phenotype after knockout.
+- id: low_surface
+  gene_sets:
   - LIT:YOSHINAGA_K562_SURFACE_TFR1_LOW
   made_by: curator
   experiment: screen
   test_groups:
-  - selected
+  - low
   reference_groups:
-  - comparison
+  - high
   direction: NA
-  selection: 'Supplementary Data 1, ACOC_Combo_Low_vs_High. Use the deposited 1% FDR flag and split by combined
-    casTLE effect. Figure 1 individual knockouts anchor the signs: positive includes HNRNPL (higher surface TfR1),
-    negative includes METTL16 and FASN (lower surface TfR1).'
+  selection: Supplementary Data 1, ACOC_Combo_Low_vs_High. Targets passing the deposited 1% FDR flag with a negative
+    combined casTLE effect define the low-surface phenotype after knockout.
 - id: published_input
   made_by: authors
   experiment: screen
-  selection: Figure 1c on all 894 surface-TfR1 hits. The input combines positive and negative regulators of surface
-    transferrin receptor.
+  selection: All 894 gene hits passing the screen-level 1% FDR threshold.
 enrichment_analyses:
 - id: published_pathways
   gene_lists:
   - published_input
   tool: Immuno-Navigator
-  method: Figure 1c on all 894 surface-TfR1 hits
+  method: Figure 1c reports enriched RNA binding and modification functions. The Methods name Immuno-Navigator
+    for GO analysis and REVIGO for visualization.
   annotation_source: Gene Ontology
   assessments:
   - item: input_list
     finding: ok
-    note: Figure 1c on all 894 surface-TfR1 hits. The input combines positive and negative regulators of surface
-      transferrin receptor.
+    note: Figure 1c uses the 894 hits reported in the Results.
   - item: multiple_testing
     finding: not_reported
-    note: The enrichment methods inspected do not specify a pathway-level correction for this run. A threshold
-      on screen hits does not establish correction for pathway tests.
+    note: The 1% Benjamini–Hochberg FDR applies to screen hits. The GO analysis Methods give no pathway-level
+      correction.
   - item: settings_reported
     finding: not_reported
-    note: The paper identifies the approach. I could not establish a complete set of run parameters from the described
-      enrichment method.
+    note: The Methods name the analysis and visualization tools and give no run-specific parameter values.
   - item: direction_separated
     finding: problem
-    note: The input combines positive and negative regulators of surface transferrin receptor.
+    note: Figure 1c pools targets with increased and decreased surface TfR1. Its pathway results cannot be assigned
+      to either pole separately.
     effect: weakens
   - item: background
     finding: not_reported
-    note: The enrichment description inspected does not identify a specific tested universe for this run.
+    note: The GO analysis Methods do not identify the background gene list.

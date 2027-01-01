@@ -45,14 +45,14 @@ associations:
     id: GO:0042254
     label: ribosome biogenesis
   aspect: biological_process
-  category: supporting_process
-  confidence: medium
+  category: nonspecific
+  confidence: low
   specificity: broadly_expressed
   seed_source: curator_added
   recovery_status: annotation_supported
-  curator_note: 120 of 596 members carry this annotation. Numerous genes required for ribosome production score
-    in this pole. A reduction in biosynthetic capacity is a plausible indirect contributor to surface protein
-    abundance. The sort cannot distinguish that effect from receptor-specific regulation.
+  curator_note: Of 596 LOW targets, 120 are annotated to ribosome biogenesis. Reduced protein production or fitness
+    could lower receptor staining after disruption of these genes. The anti-CD71 sort did not distinguish that
+    indirect effect from specific TfR1 regulation.
   evidence:
   - reference: PMID:36307435
     reference_title: The N6-methyladenosine methyltransferase METTL16 enables erythropoiesis through safeguarding
@@ -62,25 +62,24 @@ associations:
     explanation: Supplementary Data 1, ACOC_Combo_Low_vs_High records BRIX1 at row 741 (combined casTLE effect
       -3.5), DDX18 at row 124 (combined casTLE effect -2.6), DIS3 at row 130 (combined casTLE effect -2.4). The
       worksheet establishes hit membership and direction. GO annotations identify the shared function.
-  insight: mechanistic
   enrichment_stats:
     method: fisher
     p_adjust_method: bonferroni
     p_value: 3.414218e-106
     p_adjust: 1.432879e-101
     overlap: 120
+  artifact_cause: screen_or_assay_artifact
 - term:
     id: GO:0006397
     label: mRNA processing
   aspect: biological_process
-  category: supporting_process
-  confidence: medium
+  category: marker_driven_plausible
+  confidence: low
   specificity: broadly_expressed
   seed_source: curator_added
   recovery_status: annotation_supported
-  curator_note: 39 of 596 members carry this annotation. The low-surface arm contains RNA processing factors.
-    Figure 1 separately verifies loss of surface receptor after METTL16 disruption. Other genes in this functional
-    group need their own retests.
+  curator_note: Thirty-nine LOW members carry this annotation. Figure 1 validates reduced surface TfR1 after METTL16
+    loss. It does not establish an RNA-processing mechanism for the other members.
   evidence:
   - reference: PMID:36307435
     reference_title: The N6-methyladenosine methyltransferase METTL16 enables erythropoiesis through safeguarding
@@ -97,24 +96,62 @@ associations:
     supports: SUPPORT
     snippet: great reduction of surface TfR1 expression
     explanation: Figure 1e–f reports individual retests of METTL16 and FASN.
-  insight: mechanistic
   enrichment_stats:
     method: fisher
     p_adjust_method: bonferroni
     p_value: 1.723977e-11
     p_adjust: 7.235188e-07
     overlap: 39
+- term:
+    id: GO:0006418
+    label: tRNA aminoacylation for protein translation
+  aspect: biological_process
+  category: nonspecific
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: Twenty-one LOW members are annotated to tRNA charging. Several cytosolic and mitochondrial synthetases
+    score together. General limits on translation or fitness could lower surface protein abundance in this assay.
+  evidence:
+  - reference: PMID:36307435
+    reference_title: The N6-methyladenosine methyltransferase METTL16 enables erythropoiesis through safeguarding
+      genome integrity
+    evidence_source: IN_VITRO
+    supports: SUPPORT
+    explanation: Supplementary Data 1, ACOC_Combo_Low_vs_High. Combined casTLE effects for selected targets include
+      AARS1 (AARS in the source) at row 755 (-2.6), DARS2 at row 768 (-4), HARS2 at row 589 (-3.6). GO annotations
+      establish the shared function.
+  artifact_cause: screen_or_assay_artifact
+  enrichment_stats:
+    method: fisher
+    p_adjust_method: bonferroni
+    p_value: 9.467612e-21
+    p_adjust: 3.973367e-16
+    overlap: 21
+- term:
+    id: GO:0006119
+    label: oxidative phosphorylation
+  aspect: biological_process
+  category: nonspecific
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: Eleven LOW members carry this annotation, spanning respiratory-chain and ATP-synthase components.
+    A broad effect of respiratory impairment on cell fitness could contribute to the staining phenotype. The sort
+    provides no direct respiratory readout.
+  evidence:
+  - reference: PMID:36307435
+    reference_title: The N6-methyladenosine methyltransferase METTL16 enables erythropoiesis through safeguarding
+      genome integrity
+    evidence_source: IN_VITRO
+    supports: SUPPORT
+    explanation: Supplementary Data 1, ACOC_Combo_Low_vs_High. Combined casTLE effects for selected targets include
+      ATP5F1A (ATP5A1 in the source) at row 356 (-3.8), COX4I1 at row 661 (-1.9), NDUFS7 at row 583 (-1.9). GO
+      annotations establish the shared function.
+  artifact_cause: screen_or_assay_artifact
 study_records:
 - PMID:36307435
 series: SERIES:YOSHINAGA_K562_SURFACE_TFR1
 series_role: decreased surface transferrin receptor after knockout
-published_analyses:
-- reference: PMID:36307435
-  reference_title: The N6-methyladenosine methyltransferase METTL16 enables erythropoiesis through safeguarding
-    genome integrity
-  analysis_role: original
-  tool: Immuno-Navigator
-  method: Figure 1c on all 894 surface-TfR1 hits
-  annotation_source: Gene Ontology
-  membership_note: The input combines positive and negative regulators of surface transferrin receptor.
-  summary: The authors report enrichment for RNA binding and modification among the combined hits.
