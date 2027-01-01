@@ -99,6 +99,34 @@ experiments:
     quotes:
     - reference: PMID:36313580
       snippet: Cell samples were collected in duplicate before the stimulus (0 h) and at time 6, 18 h
+- id: thesc_36h
+  description: Human T-HESC endometrial stromal cells. The authors sampled each time point in duplicate.
+    0.5 mM 8-bromo-cAMP and 1 µM medroxyprogesterone at 36 hours versus pretreatment baseline at 0 hours.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: bulk_rna_seq
+  replicate_unit: T-HESC culture sample
+  groups:
+  - id: thesc_36h_test
+    label: 0.5 mM 8-bromo-cAMP and 1 µM medroxyprogesterone at 36 hours
+    n_samples: 2
+  - id: thesc_36h_ref
+    label: pretreatment baseline at 0 hours
+    n_samples: 2
+  assessments:
+  - item: comparison_group
+    finding: problem
+    effect: weakens
+    note: The reference was sampled at zero hours. Treatment and elapsed culture time vary together without
+      a time-matched vehicle control.
+    quotes:
+    - reference: PMID:36313580
+      snippet: Cell samples were collected in duplicate before the stimulus (0 h)
+  - item: independent_replication
+    finding: not_reported
+    note: The authors describe duplicate cultures without specifying independent differentiation runs
+      for this contrast.
 - id: thesc_18h
   description: T-HESC endometrial stromal cells at 18 hours of stimulation compared with the baseline
     culture. Elapsed time and the two co-administered compounds differ together.
@@ -221,6 +249,32 @@ gene_lists:
     pair was derived here from the authors’ DESeq2 results using their published cutoffs.
   gene_sets:
   - LIT:PITTARI_THESC_DECIDUALIZATION_6H_UP
+- id: thesc_36h_up
+  experiment: thesc_36h
+  made_by: curator
+  test_groups:
+  - thesc_36h_test
+  reference_groups:
+  - thesc_36h_ref
+  direction: UP
+  n_genes: 1698
+  selection: Supplementary Table S1, worksheet “36 vs 0”. Select DESeq2 rows at adjusted P < 0.01 and
+    absolute log2 fold change > 0.5. This list contains the higher rows after mapping.
+  gene_sets:
+  - LIT:PITTARI_THESC_DECIDUALIZATION_36H_UP
+- id: thesc_36h_dn
+  experiment: thesc_36h
+  made_by: curator
+  test_groups:
+  - thesc_36h_test
+  reference_groups:
+  - thesc_36h_ref
+  direction: DN
+  n_genes: 1976
+  selection: Supplementary Table S1, worksheet “36 vs 0”. Select DESeq2 rows at adjusted P < 0.01 and
+    absolute log2 fold change > 0.5. This list contains the lower rows after mapping.
+  gene_sets:
+  - LIT:PITTARI_THESC_DECIDUALIZATION_36H_DN
 - id: thesc_6h_dn
   experiment: thesc_6h
   made_by: curator
@@ -349,6 +403,32 @@ enrichment_analyses:
   - item: multiple_testing
     finding: ok
     note: The workbook gives raw and adjusted P values for each reported GO term.
+- id: thesc_36h_up_go
+  gene_lists:
+  - thesc_36h_up
+  tool: enrichR 3.0
+  method: Supplementary Table S2, worksheet “BP 36 vs 0”. Biological processes reported for the higher
+    transcripts.
+  assessments:
+  - item: direction_separated
+    finding: ok
+    note: The named panel or worksheet reports this arm separately.
+  - item: multiple_testing
+    finding: ok
+    note: The enrichment workbook supplies adjusted P values for the reported terms.
+- id: thesc_36h_dn_go
+  gene_lists:
+  - thesc_36h_dn
+  tool: enrichR 3.0
+  method: Supplementary Table S3, worksheet “BP 36 vs 0”. Biological processes reported for the lower
+    transcripts.
+  assessments:
+  - item: direction_separated
+    finding: ok
+    note: The named panel or worksheet reports this arm separately.
+  - item: multiple_testing
+    finding: ok
+    note: The enrichment workbook supplies adjusted P values for the reported terms.
 - id: thesc_6h_go_dn
   gene_lists:
   - thesc_6h_dn
