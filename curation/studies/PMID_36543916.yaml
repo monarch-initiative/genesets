@@ -1,0 +1,80 @@
+study_id: PMID:36543916
+title: A genome-wide CRISPR screen identifies CALCOCO2 as a regulator of beta cell function influencing type
+  2 diabetes risk
+year: 2022
+publication_status:
+  status: current
+  checked_on: '2027-01-01'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2027-01-01'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: Human EndoC-βH1 pancreatic beta cells. Genome-wide knockout with intracellular insulin staining and
+  sorting.
+experiments:
+- id: screen
+  description: Genome-wide knockout with intracellular insulin staining and sorting.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: crispr_or_rnai_screen
+  replicate_unit: pooled cell culture
+  groups:
+  - id: test
+    label: high intracellular insulin staining
+  - id: reference
+    label: low intracellular insulin staining
+  cell_lines:
+  - name: Human EndoC-βH1 pancreatic beta cells
+  contexts:
+  - term:
+      id: CL:0000169
+      label: type B pancreatic cell
+    context_type: cell_type
+gene_lists:
+- id: increase
+  gene_sets:
+  - LIT:ROTTNER_ENDOCBH1_INSULIN_CONTENT_INCREASE
+  made_by: authors
+  experiment: screen
+  test_groups:
+  - test
+  reference_groups:
+  - reference
+  direction: NA
+  selection: Supplementary Table 1 (Table S1-Screen hits) designates 62 knockouts as Increase in the Effect
+    on insulin content column.
+- id: published_input
+  experiment: screen
+  made_by: authors
+  selection: Supplementary Table 1 (Table S1-Screen hits) has 580 hit rows, comprising 62 Increase and 518 Decrease
+    rows.
+enrichment_analyses:
+- id: published
+  gene_lists:
+  - published_input
+  tool: DAVID 6.8
+  method: Figure 3a KEGG pathways and GO biological processes
+  assessments:
+  - item: input_list
+    finding: ok
+    note: Supplementary Table 1 (Table S1-Screen hits) has 580 hit rows, comprising 62 Increase and 518 Decrease
+      rows.
+  - item: direction_separated
+    finding: problem
+    note: All 580 hits were pooled, so the combined result cannot identify an increase-specific pathway.
+    effect: weakens
+  - item: background
+    finding: ok
+    note: Homo sapiens was used as list and background input. The paper does not specify a background restricted
+      to genes tested in beta cells.
+  - item: multiple_testing
+    finding: not_reported
+    note: Selected pathways are ranked by P value. A correction for pathway calls was not identified.
+  - item: settings_reported
+    finding: not_reported
+    note: The checked passage identifies the analysis; a full reproducible configuration was not established.

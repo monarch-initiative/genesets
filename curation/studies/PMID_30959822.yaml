@@ -1,0 +1,122 @@
+study_id: PMID:30959822
+title: 'Transcriptomic Response to 1,25-Dihydroxyvitamin D in Human Fibroblasts with or without a Functional
+  Vitamin D Receptor (VDR): Novel Target Genes and Insights into VDR Basal Transcriptional Activity.'
+year: 2019
+publication_status:
+  status: current
+  checked_on: '2027-01-01'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2027-01-01'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: The within-donor treatment comparison in the control fibroblasts is reported separately from
+  the VDR-mutant cultures and between-donor comparisons.
+experiments:
+- id: control_fibroblasts
+  description: Primary human forearm skin fibroblasts from the control donor with functional VDR were
+    exposed to 10 nM calcitriol or ethanol vehicle for 24 hours.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: expression_microarray
+  platform: Affymetrix GeneChip Human Gene 2.0 ST
+  replicate_unit: Forearm skin donor. Four culture samples per condition were selected for microarrays.
+  groups:
+  - id: co_cal
+    label: Control donor, 10 nM calcitriol
+    n_samples: 4
+    n_replicates: 1
+  - id: co_veh
+    label: Control donor, ethanol vehicle
+    n_samples: 4
+    n_replicates: 1
+  assessments:
+  - item: independent_replication
+    finding: problem
+    effect: weakens
+    note: Both control arms came from one donor. Repeated cultures support the contrast within that
+      donor. Variation among donors cannot be estimated.
+    quotes:
+    - reference: PMID:30959822
+      snippet: from an age/sex-matched control were obtained from 4 mm punch biopsies of the forearm
+        skin
+gene_lists:
+- id: up
+  made_by: authors
+  experiment: control_fibroblasts
+  test_groups:
+  - co_cal
+  reference_groups:
+  - co_veh
+  selection: Costa et al., Supplementary Table 1, worksheet “CoCalvsCoVeh”. The signed fold-change column
+    gives 453 higher rows in the released BH-selected list (P < 0.05), yielding 440 unique approved
+    HGNC symbols. Negative fold changes use the signed reciprocal ratio convention. The values are on
+    a linear scale.
+  gene_sets:
+  - LIT:COSTA_SKIN_FIBROBLAST_CALCITRIOL_24H_UP
+  assessments:
+  - item: error_rate_control
+    finding: ok
+    note: The authors used a BH-adjusted threshold to select transcripts.
+    quotes:
+    - reference: PMID:30959822
+      snippet: A Benjamini-Hochberg-corrected p-value cut-off of 0.05 was used for selecting significant
+        differentially expressed genes.
+- id: dn
+  made_by: authors
+  experiment: control_fibroblasts
+  test_groups:
+  - co_cal
+  reference_groups:
+  - co_veh
+  selection: Costa et al., Supplementary Table 1, worksheet “CoCalvsCoVeh”. The signed fold-change column
+    gives 725 lower rows in the released BH-selected list (P < 0.05), yielding 707 unique approved HGNC
+    symbols. Negative fold changes use the signed reciprocal ratio convention. The values are on a linear
+    scale.
+  gene_sets:
+  - LIT:COSTA_SKIN_FIBROBLAST_CALCITRIOL_24H_DN
+  assessments:
+  - item: error_rate_control
+    finding: ok
+    note: The authors used a BH-adjusted threshold to select transcripts.
+    quotes:
+    - reference: PMID:30959822
+      snippet: A Benjamini-Hochberg-corrected p-value cut-off of 0.05 was used for selecting significant
+        differentially expressed genes.
+enrichment_analyses:
+- id: david_up
+  gene_lists:
+  - up
+  tool: DAVID v6.7
+  method: Table 4, 1,25D-activated VDR targets, higher expression in control fibroblasts. DAVID v6.7.
+  assessments:
+  - item: direction_separated
+    finding: ok
+    note: Table 4 labels the higher arm separately.
+  - item: multiple_testing
+    finding: not_reported
+    note: Table 4 labels the enrichment statistic DAVID p-Value. The paper specifies BH correction for
+      selecting transcripts but gives no adjustment method for the enrichment values.
+  - item: background
+    finding: not_reported
+    note: The functional annotation methods identify DAVID but do not specify the tested universe.
+- id: david_dn
+  gene_lists:
+  - dn
+  tool: DAVID v6.7
+  method: Table 4, 1,25D-activated VDR targets, lower expression in control fibroblasts. DAVID v6.7.
+  assessments:
+  - item: direction_separated
+    finding: ok
+    note: Table 4 labels the lower arm separately.
+  - item: multiple_testing
+    finding: not_reported
+    note: Table 4 labels the enrichment statistic DAVID p-Value. The paper specifies BH correction for
+      selecting transcripts but gives no adjustment method for the enrichment values.
+  - item: background
+    finding: not_reported
+    note: The functional annotation methods identify DAVID but do not specify the tested universe.
