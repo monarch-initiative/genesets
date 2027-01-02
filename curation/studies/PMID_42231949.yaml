@@ -1,0 +1,71 @@
+study_id: PMID:42231949
+title: Regulation of cAMP levels in osteocytes by mechano-sensitive focal adhesion kinase and phosphodiesterase
+  8A.
+year: 2026
+publication_status:
+  status: current
+  checked_on: '2027-01-02'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2027-01-02'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+experiments:
+- id: papaioannou_ocy454_pth
+  description: Mouse wild-type Ocy454 osteocyte-like cells. 100 nM parathyroid hormone versus DMSO.
+  taxon:
+    id: NCBITaxon:10090
+    label: Mus musculus
+  assay: bulk_rna_seq
+  replicate_unit: The independent biological unit is unreported for this RNA-seq comparison.
+  groups:
+  - id: papaioannou_ocy454_pth_test
+    label: 100 nM parathyroid hormone (1–34 peptide)
+    n_samples: 3
+    note: Supplemental Table 7 lists WTPTH1, WTPTH2 and WTPTH3. GSE326861 lists the corresponding RNA
+      samples as GSM9641571, GSM9641572, GSM9641573.
+  - id: papaioannou_ocy454_pth_ref
+    label: DMSO vehicle
+    n_samples: 3
+    note: Supplemental Table 7 lists WTDMSO1, WTDMSO2 and WTDMSO3. GSE326861 lists the corresponding RNA
+      samples as GSM9641565, GSM9641566, GSM9641567.
+  data_accessions:
+  - GEO:GSE326861
+  assessments:
+  - item: independent_replication
+    finding: not_reported
+    note: Supplemental Table 7 and GSE326861 identify three measured RNA samples per arm. Neither specifies
+      how many independently established Ocy454 cultures supplied those samples.
+gene_lists:
+- id: papaioannou_ocy454_pth_up
+  experiment: papaioannou_ocy454_pth
+  made_by: curator
+  test_groups:
+  - papaioannou_ocy454_pth_test
+  reference_groups:
+  - papaioannou_ocy454_pth_ref
+  direction: UP
+  n_genes: 415
+  selection: The curator selected named genes from Supplemental Table 7 with DESeq2 adjusted P < 0.05
+    and PTH-versus-DMSO log2 fold change ≥ 1.
+  gene_sets:
+  - LIT:PAPAIOANNOU_OCY454_PTH_UP
+- id: papaioannou_ocy454_pth_dn
+  experiment: papaioannou_ocy454_pth
+  made_by: curator
+  test_groups:
+  - papaioannou_ocy454_pth_test
+  reference_groups:
+  - papaioannou_ocy454_pth_ref
+  direction: DN
+  n_genes: 257
+  selection: The curator selected named genes from Supplemental Table 7 with DESeq2 adjusted P < 0.05
+    and PTH-versus-DMSO log2 fold change ≤ −1.
+  gene_sets:
+  - LIT:PAPAIOANNOU_OCY454_PTH_DN
+summary: The authors provide the pooled 672-gene PTH list in Supplemental Table 4. Figure 7G–I reports
+  enrichment of intersecting gene lists. The signed arms here come from a single treatment versus its
+  vehicle.
