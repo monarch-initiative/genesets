@@ -202,7 +202,54 @@ experiments:
     n_samples: 1556
   - id: complement
     label: All complementary cells in this screen
+- id: h9_pb9_cm_pilot_ppp1r14b
+  description: PPP1R14B promoter CRISPRi in H9 embryonic stem cells, with single-cell RNA readout in pooled
+    differentiating cardiac cultures.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: single_cell_rna_seq
+  platform: Perturb-seq
+  replicate_unit: Table S5 reports group-level expression for pools of guide-bearing cells. The table does
+    not give independent differentiation-level counts for this comparison.
+  design: Supplementary Table S5 reports global expression for cells with guides to the indicated region
+    and complementary cells in the H9-PB9-CMPilot screen. Shifts in cell composition may contribute to these
+    measurements.
+  groups:
+  - id: ppp1r14b
+    label: PPP1R14B_PROM1 at chr11:64246441-64247441
+    n_samples: 1283
+  - id: complement
+    label: All complementary cells in this screen
 gene_lists:
+- id: h9_pb9_ppp1r14b_up
+  made_by: curator
+  experiment: h9_pb9_cm_pilot_ppp1r14b
+  test_groups:
+  - ppp1r14b
+  reference_groups:
+  - complement
+  direction: UP
+  gene_sets:
+  - LIT:SIVAKUMAR_H9_CM_CRISPRI_PPP1R14B_UP
+  n_genes: 90
+  selection: Supplementary Table S5, H9-PB9-CMPilot, PPP1R14B_PROM1 at chr11:64246441-64247441. Require
+    fc ≥ 1.5 and max(cpm_perturb, cpm_bg) ≥ 5 with concordant CPM direction. Collapse uniquely mapped HGNC
+    symbols within the arm.
+- id: h9_pb9_ppp1r14b_dn
+  made_by: curator
+  experiment: h9_pb9_cm_pilot_ppp1r14b
+  test_groups:
+  - ppp1r14b
+  reference_groups:
+  - complement
+  direction: DN
+  gene_sets:
+  - LIT:SIVAKUMAR_H9_CM_CRISPRI_PPP1R14B_DN
+  n_genes: 31
+  selection: Supplementary Table S5, H9-PB9-CMPilot, PPP1R14B_PROM1 at chr11:64246441-64247441. Require
+    fc ≤ 2/3 and max(cpm_perturb, cpm_bg) ≥ 5 with concordant CPM direction. Collapse uniquely mapped HGNC
+    symbols within the arm.
 - id: h9_pb9_sox17_up
   made_by: curator
   experiment: h9_pb9_cm_pilot_sox17
