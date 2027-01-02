@@ -13,6 +13,8 @@ description: 'Human MCF-7 breast carcinoma cells. 1 mM dimethyloxalylglycine in 
   than under low oxygen. Of 36 qualifying source rows, 36 distinct genes were retained in this arm after mapping.
   Both arms are active treatments. Their difference measures neither treatment’s response relative to untreated
   normoxia. Source: https://pmc-oa-opendata.s3.amazonaws.com/PMC7317498.1/CBIC-21-1647-s001.pdf'
+series: SERIES:BUSH_MCF7_DMOG_VS_HYPOXIA_PROTEOME
+series_role: Higher abundance with DMOG than with hypoxia, including three large-subunit ribosomal proteins.
 contexts:
 - context_type: cell_line
   term:
@@ -28,19 +30,20 @@ associations:
   specificity: broadly_expressed
   seed_source: curator_added
   recovery_status: annotation_supported
-  curator_note: 3 of 36 members carry human GO annotations to this term or its descendants, including RPL19, RPL29
-    and RPL37A. These large-subunit proteins had higher abundance with DMOG. The authors describe less suppression
-    of translation with DMOG than under hypoxia. Protein abundance alone does not measure the translation rate.
+  curator_note: RPL19, RPL29 and RPL37A are the three cytosolic ribosome carriers among 36 members. All three
+    large-subunit proteins were more abundant with DMOG. The exact set yielded no significant terms. The published
+    ribosome enrichment used the broader 196-protein selection. Protein abundance alone does not measure translation
+    rate.
   insight: confirmatory
   evidence:
   - reference: PMID:31919953
     reference_title: 'Quantitative MS-Based Proteomics: Comparing the MCF-7 Cellular Response to Hypoxia and a
       2-Oxoglutarate Analogue.'
-    supports: SUPPORT
+    supports: NEUTRAL
     evidence_source: IN_VITRO
-    explanation: The paper reports this relative difference for DMOG versus low oxygen. The three ribosomal proteins
-      in Table S10 identify the component in the higher-DMOG arm.
-    snippet: possibly less effective in suppressing translational processes
+    explanation: The authors report enrichment for the 196-protein analysis. The three Table S10 proteins support
+      the component assignment for this smaller arm.
+    snippet: over‐represented GO and KEGG terms for the ribosome and translational processes (Table 7)
 - term:
     id: GO:0000398
     label: mRNA splicing, via spliceosome
@@ -54,16 +57,6 @@ associations:
     and PRPF3. Several spliceosome-associated proteins occur on this side of the contrast. Their abundance does
     not establish altered splice-site use.
   insight: confirmatory
-  evidence:
-  - reference: PMID:31919953
-    reference_title: 'Quantitative MS-Based Proteomics: Comparing the MCF-7 Cellular Response to Hypoxia and a
-      2-Oxoglutarate Analogue.'
-    supports: NEUTRAL
-    evidence_source: IN_VITRO
-    explanation: The paper documents the experimental comparison. The signed membership comes from Supplementary
-      Tables S10 and S11. The GO interpretation is based on the listed proteins.
-    snippet: This analysis found 36 proteins to be significantly more abundant in the DMOG‐treated cells and 67
-      proteins to be significantly more abundant in the hypoxia‐treated cells.
 - term:
     id: GO:0006099
     label: tricarboxylic acid cycle
@@ -77,16 +70,6 @@ associations:
     IDH3B. These two mitochondrial enzymes provide limited evidence for a difference in the protein complement
     of the cycle. Flux was not assayed.
   insight: confirmatory
-  evidence:
-  - reference: PMID:31919953
-    reference_title: 'Quantitative MS-Based Proteomics: Comparing the MCF-7 Cellular Response to Hypoxia and a
-      2-Oxoglutarate Analogue.'
-    supports: NEUTRAL
-    evidence_source: IN_VITRO
-    explanation: The paper documents the experimental comparison. The signed membership comes from Supplementary
-      Tables S10 and S11. The GO interpretation is based on the listed proteins.
-    snippet: This analysis found 36 proteins to be significantly more abundant in the DMOG‐treated cells and 67
-      proteins to be significantly more abundant in the hypoxia‐treated cells.
 published_analyses:
 - reference: PMID:31919953
   reference_title: 'Quantitative MS-Based Proteomics: Comparing the MCF-7 Cellular Response to Hypoxia and a 2-Oxoglutarate
@@ -100,21 +83,43 @@ published_analyses:
     DMOG).
   summary: The paper reports no significantly overrepresented GO or KEGG terms using the signed list at the primary
     cutoff.
+  correction: Benjamini–Hochberg FDR
+  correction_status: corrected
+  significance_threshold: 0.02
+  n_significant: 0
+  significant_unit: GO or KEGG terms
+  data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC7317498.1/CBIC-21-1647-s001.pdf
+  flaws:
+  - type: none_identified
+    note: Fisher test (i) used the 36 significant protein groups in Table S10. The supplement specifies FDR control
+      for the enrichment tests.
 - reference: PMID:31919953
   reference_title: 'Quantitative MS-Based Proteomics: Comparing the MCF-7 Cellular Response to Hypoxia and a 2-Oxoglutarate
     Analogue.'
   analysis_role: original
   tool: Perseus
   method: Fisher exact test
-  annotation_source: Gene Ontology
+  annotation_source: GO biological process and KEGG
   membership_size: 196
-  membership_note: Table S5 selected 196 proteins with the broader numerical-column threshold (−log P > 2.5).
-    The authors counted 3,365 quantified proteins in the background. The curated UP arm consists of the 36 proteins
-    in Table S10.
+  membership_note: For method (ii), the protein inclusion threshold was −log10(protein P) > 2.5. Table S5 reports
+    196 proteins higher with DMOG among 3,365 quantified proteins. Table S10 supplies the 36 proteins in this
+    curated arm.
   correction: Benjamini–Hochberg FDR
   correction_status: corrected
   data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC7317498.1/CBIC-21-1647-s001.pdf
-  summary: The broader analysis reported translation and disassembly terms.
+  summary: Table S5 reports GO enrichment for disassembly, elongation and termination among the 196 proteins.
+    Table 7 also reports the KEGG ribosome pathway.
   reported_terms:
   - reported_label: macromolecular complex disassembly
     p_adjust: 0.0012692
+  - reported_label: translational elongation
+    p_adjust: 0.0029809
+  - reported_label: translational termination
+    p_adjust: 0.0051733
+  - reported_label: ribosome
+    note: Table 7 gives 3.4-fold enrichment for this KEGG pathway. Its adjusted P value is unpublished in Tables
+      7 and S5.
+  significance_threshold: 0.02
+  flaws:
+  - type: input_differs_from_published_list
+    note: Method (ii) tested a broader selection of 196 proteins. Its enrichment estimates apply to that selection.

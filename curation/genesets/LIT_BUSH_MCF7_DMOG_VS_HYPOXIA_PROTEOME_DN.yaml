@@ -12,7 +12,10 @@ description: 'Human MCF-7 breast carcinoma cells. 1 mM dimethyloxalylglycine in 
   abundance with DMOG and negative ratios higher abundance with hypoxia. DN proteins were more abundant under
   low oxygen than with DMOG. Of 67 qualifying source rows, 67 distinct genes were retained in this arm after mapping.
   Both arms are active treatments. Their difference measures neither treatment’s response relative to untreated
-  normoxia. Source: https://pmc-oa-opendata.s3.amazonaws.com/PMC7317498.1/CBIC-21-1647-s001.pdf'
+  normoxia. Table S11 also lists the small-subunit protein RPS21 and initiation factors EIF3G and EIF4H as more
+  abundant under hypoxia. Source: https://pmc-oa-opendata.s3.amazonaws.com/PMC7317498.1/CBIC-21-1647-s001.pdf'
+series: SERIES:BUSH_MCF7_DMOG_VS_HYPOXIA_PROTEOME
+series_role: Higher abundance with hypoxia than with DMOG, including glycolytic enzymes and actin-associated proteins.
 contexts:
 - context_type: cell_line
   term:
@@ -38,10 +41,9 @@ associations:
       2-Oxoglutarate Analogue.'
     supports: NEUTRAL
     evidence_source: IN_VITRO
-    explanation: The paper documents the experimental comparison. The signed membership comes from Supplementary
-      Tables S10 and S11. The GO interpretation is based on the listed proteins.
-    snippet: This analysis found 36 proteins to be significantly more abundant in the DMOG‐treated cells and 67
-      proteins to be significantly more abundant in the hypoxia‐treated cells.
+    explanation: The discussion describes a response shared by the treatments. Table S11 identifies three glycolytic
+      enzymes with higher abundance under hypoxia in the direct comparison.
+    snippet: DMOG is effective at mimicking the enhancement of glycolytic processes by hypoxia
 - term:
     id: GO:0001666
     label: response to hypoxia
@@ -54,16 +56,6 @@ associations:
   curator_note: CREB1 is the sole annotated member among the 67 genes in this arm. This protein was more abundant
     in the low-oxygen arm. One annotated carrier supports a limited response term in the direct comparison.
   insight: confirmatory
-  evidence:
-  - reference: PMID:31919953
-    reference_title: 'Quantitative MS-Based Proteomics: Comparing the MCF-7 Cellular Response to Hypoxia and a
-      2-Oxoglutarate Analogue.'
-    supports: NEUTRAL
-    evidence_source: IN_VITRO
-    explanation: The paper documents the experimental comparison. The signed membership comes from Supplementary
-      Tables S10 and S11. The GO interpretation is based on the listed proteins.
-    snippet: This analysis found 36 proteins to be significantly more abundant in the DMOG‐treated cells and 67
-      proteins to be significantly more abundant in the hypoxia‐treated cells.
 - term:
     id: GO:0007015
     label: actin filament organization
@@ -77,16 +69,6 @@ associations:
     CFL1, EVL, TAGLN2 and VASP. The higher abundance under hypoxia of filament-remodelling and actin-associated
     proteins supports a cytoskeletal difference. This experiment did not measure filament architecture.
   insight: confirmatory
-  evidence:
-  - reference: PMID:31919953
-    reference_title: 'Quantitative MS-Based Proteomics: Comparing the MCF-7 Cellular Response to Hypoxia and a
-      2-Oxoglutarate Analogue.'
-    supports: NEUTRAL
-    evidence_source: IN_VITRO
-    explanation: The paper documents the experimental comparison. The signed membership comes from Supplementary
-      Tables S10 and S11. The GO interpretation is based on the listed proteins.
-    snippet: This analysis found 36 proteins to be significantly more abundant in the DMOG‐treated cells and 67
-      proteins to be significantly more abundant in the hypoxia‐treated cells.
 published_analyses:
 - reference: PMID:31919953
   reference_title: 'Quantitative MS-Based Proteomics: Comparing the MCF-7 Cellular Response to Hypoxia and a 2-Oxoglutarate
@@ -100,3 +82,13 @@ published_analyses:
     hypoxia).
   summary: The paper reports no significantly overrepresented GO or KEGG terms using the signed list at the primary
     cutoff.
+  correction: Benjamini–Hochberg FDR
+  correction_status: corrected
+  significance_threshold: 0.02
+  n_significant: 0
+  significant_unit: GO or KEGG terms
+  data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC7317498.1/CBIC-21-1647-s001.pdf
+  flaws:
+  - type: none_identified
+    note: Fisher test (i) used the 67 significant protein groups in Table S11. The supplement specifies FDR control
+      for the enrichment tests.
