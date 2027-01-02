@@ -61,6 +61,9 @@ gene_lists:
     finding: not_applicable
     note: This curator-defined figure subset uses the specified beta effect size. It makes no false-discovery-rate
       claim. The Figure 3 pathway analysis used broader lists.
+  note: Figure 4 labels PSMA5 (high-versus-intermediate beta 0.64887). AKIRIN2 (0.80135) and PSMA4 (0.29535)
+    appear in the workbook but are absent from the figure panels. Of the 18 displayed HIGH-panel targets, VCPIP1
+    (0.35259) and USP17L26 (0.26274) fall below the 0.36 cutoff.
 - id: low
   gene_sets:
   - LIT:SEIBERT_RPMI8226_MYC_GFP_FIG4_LOW
@@ -88,3 +91,33 @@ gene_lists:
     finding: not_applicable
     note: This curator-defined figure subset uses the specified beta effect size. It makes no false-discovery-rate
       claim. The Figure 3 pathway analysis used broader lists.
+- id: published_high
+  made_by: authors
+  experiment: screen
+  test_groups:
+  - high
+  reference_groups:
+  - baseline
+  direction: NA
+  n_genes: 1493
+  selection: The Results report 1,493 genes enriched in the high fraction versus intermediate at beta ≥0.36.
+    Figure 3B analyzes this larger list. Figure 4 displays selected genes grouped by function.
+enrichment_analyses:
+- id: figure3b_high
+  gene_lists:
+  - published_high
+  tool: g:Profiler e106_eg53_p16_65fcd97
+  method: Overrepresentation analysis
+  annotation_source: CORUM, GO biological process and GO cellular component
+  cutoff: Benjamini–Hochberg FDR 0.05
+  assessments:
+  - item: independent_carriers
+    finding: problem
+    effect: weakens
+    acknowledged_by_authors: true
+    note: Shared guide targeting within the homologous USP17L cluster limits attribution to individual paralogs.
+      Treat the cluster as one line of evidence when interpreting deubiquitinase hits.
+    quotes:
+    - reference: PMID:41965876
+      snippet: sgRNAs from pooled libraries such as Brunello may target more than one paralog or the broader
+        USP17L locus
