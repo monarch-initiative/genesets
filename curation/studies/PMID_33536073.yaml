@@ -35,6 +35,21 @@ experiments:
     effect: weakens
     note: The day-0 reference precedes the intervention. An uninduced day-14 group is absent from this comparison,
       so the contrast also captures time in culture.
+- id: day7_vs_day0
+  description: Human periodontal ligament stem cells. Day 7 of osteogenic induction versus the day-0 starting
+    culture.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: proteomics
+  groups:
+  - id: test
+    label: Day 7 osteogenic induction
+  - id: reference
+    label: Day 0 before induction
+  replicate_unit: Periodontal ligament stem cell culture
+  design: The reference is the pre-induction culture. Elapsed time accompanies the medium change, as in the day-14
+    comparison.
 gene_lists:
 - id: signed_proteins
   experiment: comparison
@@ -54,3 +69,15 @@ gene_lists:
     note: The paper describes one-way ANOVA followed by Tukey HSD for comparisons between time points. The D14_vs_D0
       worksheet labels its column p value and the paper does not specify a correction across the many proteins
       tested.
+- id: day7_vs_day0_signed
+  experiment: day7_vs_day0
+  made_by: curator
+  gene_sets:
+  - LIT:LI_PERIODONTAL_OSTEOGENIC_DAY7_PROTEOME_UP
+  - LIT:LI_PERIODONTAL_OSTEOGENIC_DAY7_PROTEOME_DN
+  test_groups:
+  - test
+  reference_groups:
+  - reference
+  selection: Additional file 10, Table S1, D7_vs_D0. The signed lists use the D7/D0 protein abundance ratio (>1.2
+    or <0.83) and the worksheet P < 0.05. The ratio was checked against the D7 and D0 group averages.
