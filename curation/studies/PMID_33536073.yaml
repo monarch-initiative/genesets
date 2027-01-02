@@ -12,9 +12,9 @@ provenance:
   - full_text
   - supplement
   review_status: draft
-summary: Li et al. measured whole-cell TMT protein abundance over a time course of osteogenic induction in human
-  periodontal ligament stem cells. The paper used GO::TermFinder on five expression clusters across the time course.
-  The curated day-14 versus day-0 arms come directly from the pairwise protein table.
+summary: Li et al. followed the whole-cell proteome of human periodontal ligament stem cells during osteogenic
+  induction. Table S1 supplies separate day-seven and day-fourteen comparisons against day zero. The authors used
+  GO::TermFinder on five protein-expression clusters across the time course.
 experiments:
 - id: comparison
   description: Human periodontal ligament stem cells. Day 14 in osteogenic induction medium versus the day-0 starting
@@ -35,6 +35,25 @@ experiments:
     effect: weakens
     note: The day-0 reference precedes the intervention. An uninduced day-14 group is absent from this comparison,
       so the contrast also captures time in culture.
+- id: day7_vs_day0
+  description: Human periodontal ligament stem cells. Day 7 of osteogenic induction versus the day-0 starting
+    culture.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: proteomics
+  groups:
+  - id: test
+    label: Day 7 osteogenic induction
+  - id: reference
+    label: Day 0 before induction
+  replicate_unit: Periodontal ligament stem cell culture
+  assessments:
+  - item: comparison_group
+    finding: problem
+    effect: weakens
+    note: The day-seven induced cultures were compared with the starting culture. A day-seven uninduced comparator
+      would be needed to distinguish induction from time in culture.
 gene_lists:
 - id: signed_proteins
   experiment: comparison
@@ -54,3 +73,23 @@ gene_lists:
     note: The paper describes one-way ANOVA followed by Tukey HSD for comparisons between time points. The D14_vs_D0
       worksheet labels its column p value and the paper does not specify a correction across the many proteins
       tested.
+- id: day7_vs_day0_signed
+  experiment: day7_vs_day0
+  made_by: authors
+  gene_sets:
+  - LIT:LI_PERIODONTAL_OSTEOGENIC_DAY7_PROTEOME_UP
+  - LIT:LI_PERIODONTAL_OSTEOGENIC_DAY7_PROTEOME_DN
+  test_groups:
+  - test
+  reference_groups:
+  - reference
+  selection: Additional file 10, Table S1, D7_vs_D0. The signed lists use the D7/D0 protein abundance ratio (>1.2
+    or <0.83) and the worksheet P < 0.05. The ratio was checked against the D7 and D0 group averages.
+  note: The authors defined differential protein abundance by pairwise fold change and P value. Curation applied
+    their thresholds to D7_vs_D0 and mapped the qualifying rows to distinct human gene symbols.
+  assessments:
+  - item: error_rate_control
+    finding: not_reported
+    note: The paper reports one-way ANOVA followed by Tukey HSD for comparisons across time points. The D7_vs_D0
+      table reports a P value per protein. The paper does not specify an adjustment across proteins for these
+      calls.
