@@ -1,0 +1,98 @@
+gene_set_id: LIT:LI_2026_NOD_SJOGREN_TEAR_PROTEOME_DN
+gene_set_name: LI_2026_NOD_SJOGREN_TEAR_PROTEOME_DN
+collection: LIT:DISEASE_ACTIVITY
+taxon:
+  id: NCBITaxon:10090
+  label: Mus musculus
+direction: DN
+n_genes: 8
+description: >-
+  Tear proteins lower in male NOD mice, a model of Sjögren's disease, than in
+  male BALB/c controls (4 pooled samples a strain, 5 mice a pool),
+  from Li et al. (Invest Ophthalmol Vis Sci 2026, PMID:43258534,
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC13926503/).
+  MEMBERSHIP: Supplementary Table S2 (sheet DEPs_down), adjusted p below 0.05
+  and more than 1.5-fold lower, among 142 quantified proteins.
+  DESIGN AND BACKGROUND: as for the paired up set; the control is another
+  inbred strain.
+  INTERPRETATION: four of the eight come from the lipocalin, exocrine
+  gland-secreted peptide and secretoglobin families that carry pheromones
+  and other small molecules in tears (Mup5, Obp1a, Esp1, Scgb1b19). These
+  families are known to vary between inbred strains, so strain background
+  may explain them as well as disease. The largest drop is Nfkb1 (about 22-fold), an intracellular
+  transcription factor not expected in tear fluid, and the authors' down
+  GO and pathway terms rest on it alone.
+contexts:
+- term:
+    id: UBERON:0022287
+    label: tear film
+  context_type: anatomical_structure
+  role_note: Carbachol-stimulated tears from 14-week-old males, four TMT channels per strain, each pooled from five mice.
+- term:
+    id: MONDO:0010030
+    label: Sjogren syndrome
+  context_type: disease
+  role_note: Male NOD mice as a model of autoimmune dacryoadenitis, against male BALB/c mice as controls.
+associations:
+- term:
+    id: GO:0005549
+    label: odorant binding
+  seed_source: curator_added
+  aspect: molecular_function
+  category: nonspecific
+  confidence: medium
+  specificity: cell_type_specific
+  recovery_status: annotation_supported
+  artifact_cause: screen_or_assay_artifact
+  curator_note: >-
+    Two carriers (Mup5, Obp1a), 5.9-fold over the detected proteins (p about
+    0.04), with Esp1 and Scgb1b19 from related tear-secreted families. These
+    are more likely NOD against BALB/c strain differences than disease, since
+    the design has no same-strain control.
+- term:
+    id: GO:0060556
+    label: regulation of vitamin D biosynthetic process
+  seed_source: curator_added
+  aspect: biological_process
+  category: false_association
+  confidence: high
+  specificity: broadly_expressed
+  recovery_status: false_association
+  artifact_cause: wrong_biology
+  curator_note: >-
+    One of the top down terms in Supplementary Table S3 (adjusted p about
+    0.03), carried by Nfkb1 alone, like every significant down GO term. A
+    single intracellular transcription factor in tears cannot support a
+    process.
+  evidence:
+  - reference: PMID:43258534
+    reference_title: "Tear Proteomics Reveals RAGE and NLRP3 Inflammasome Pathway Activation in Lacrimal Glands of a Sjögren's Disease Mouse Model."
+    supports: REFUTE
+    evidence_source: MODEL_ORGANISM
+    snippet: GO analysis of downregulated proteins in SjD-disease model NOD mouse tears also highlighted pathways related to granule and vesicle lumina
+    explanation: The down terms the authors read as membrane trafficking come from a list of eight proteins where Nfkb1 carries the significant ones.
+published_analyses:
+- reference: PMID:43258534
+  reference_title: "Tear Proteomics Reveals RAGE and NLRP3 Inflammasome Pathway Activation in Lacrimal Glands of a Sjögren's Disease Mouse Model."
+  analysis_role: original
+  tool: Enrichr
+  method: >-
+    Enrichr over-representation with the GO 2025 libraries and WikiPathways
+    Mouse 2024, up and down proteins run separately; Fisher exact test
+    against the whole library, Benjamini-Hochberg adjusted p.
+  annotation_source: GO
+  correction: Benjamini-Hochberg
+  correction_status: corrected
+  flaws:
+  - type: inappropriate_background
+    note: Enrichr's library is the whole genome, but only 142 tear proteins were quantified.
+  - type: terms_driven_by_few_genes
+    note: Every significant down GO term in Supplementary Table S3 rests on Nfkb1 alone.
+  membership_size: 8
+  significance_threshold: 0.05
+  data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13926503/
+  summary: >-
+    Figure 3: down proteins point to granule and vesicle lumina, apoptosis
+    modulation and oxidative stress response, read as changes in membrane
+    trafficking.
+  snippet: GO analysis of downregulated proteins in SjD-disease model NOD mouse tears also highlighted pathways related to granule and vesicle lumina
