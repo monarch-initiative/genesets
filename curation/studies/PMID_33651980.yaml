@@ -1,0 +1,83 @@
+study_id: PMID:33651980
+title: CRISPR screens in physiologic medium reveal conditionally essential genes in human cells.
+year: 2021
+publication_status:
+  status: current
+  checked_on: '2027-01-02'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2027-01-02'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: Rossiter and colleagues compared knockout fitness in human K562 leukemia cells cultured in human plasma-like
+  medium or RPMI, both with dialyzed serum.
+experiments:
+- id: screen
+  description: Rossiter and colleagues compared knockout fitness in human K562 leukemia cells cultured in human
+    plasma-like medium or RPMI, both with dialyzed serum. Table S3 combines secondary screens using a focused
+    library of medium-dependent candidates, related genes and controls.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: crispr_or_rnai_screen
+  replicate_unit: independent pooled screens of K562 cells
+  groups:
+  - id: selected
+    label: Human plasma-like medium with dialyzed serum
+  - id: baseline
+    label: RPMI with dialyzed serum
+  cell_lines:
+  - name: K562
+gene_lists:
+- id: hplm
+  gene_sets:
+  - LIT:ROSSITER_K562_MEDIUM_DEPENDENCY_HPLM
+  made_by: curator
+  experiment: screen
+  test_groups:
+  - selected
+  reference_groups:
+  - baseline
+  direction: NA
+  selection: Table S3, worksheet “Pool-K562”, columns E–H. The curator applied the stated thresholds to the
+    deposited values, retaining rows with absolute differential-dependency Z score at least 1 and Benjamini–Hochberg
+    FDR at most 0.1. Negative scores indicate greater dependency in plasma-like medium and positive scores
+    greater dependency in RPMI. This gives 69 and 77 genes respectively. Figure 2C reports 71 and 78. This
+    arm contains targets with greater dependency in human plasma-like medium.
+  universe: The 652 scored targets in Table S3, Pool-K562.
+  n_universe: 652
+  assessments:
+  - item: error_rate_control
+    finding: ok
+    note: The workbook reports Benjamini–Hochberg FDRs from two-sided Welch tests. Every retained row meets
+      the recorded FDR and effect-size cutoffs.
+  - item: selection_neutrality
+    finding: problem
+    effect: weakens
+    note: The secondary library targeted prior medium-dependent hits, related genes and controls. Functional
+      enrichment against a genome-wide background can reflect that preselection in either arm.
+- id: rpmi
+  gene_sets:
+  - LIT:ROSSITER_K562_MEDIUM_DEPENDENCY_RPMI
+  made_by: curator
+  experiment: screen
+  test_groups:
+  - selected
+  reference_groups:
+  - baseline
+  direction: NA
+  selection: Table S3, worksheet “Pool-K562”, columns E–H. The curator applied the stated thresholds to the
+    deposited values, retaining rows with absolute differential-dependency Z score at least 1 and Benjamini–Hochberg
+    FDR at most 0.1. Negative scores indicate greater dependency in plasma-like medium and positive scores
+    greater dependency in RPMI. This gives 69 and 77 genes respectively. Figure 2C reports 71 and 78. This
+    arm contains targets with greater dependency in RPMI.
+  universe: The 652 scored targets in Table S3, Pool-K562.
+  n_universe: 652
+  assessments:
+  - item: error_rate_control
+    finding: ok
+    note: The workbook reports Benjamini–Hochberg FDRs from two-sided Welch tests. Every retained row meets
+      the recorded FDR and effect-size cutoffs.

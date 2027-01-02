@@ -1,0 +1,93 @@
+gene_set_id: LIT:ROSSITER_K562_MEDIUM_DEPENDENCY_RPMI
+gene_set_name: ROSSITER_K562_MEDIUM_DEPENDENCY_RPMI
+collection: LIT:GENETIC
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: NA
+n_genes: 77
+description: Rossiter and colleagues compared knockout fitness in human K562 leukemia cells cultured in human
+  plasma-like medium or RPMI, both with dialyzed serum. The membership comes from Table S3, worksheet “Pool-K562”,
+  columns E–H. The curator applied the stated thresholds to the deposited values, retaining rows with absolute
+  differential-dependency Z score at least 1 and Benjamini–Hochberg FDR at most 0.1. Negative scores indicate
+  greater dependency in plasma-like medium and positive scores greater dependency in RPMI. This gives 69 and
+  77 genes respectively. Figure 2C reports 71 and 78. This arm contains targets with greater dependency in
+  RPMI.
+associations:
+- term:
+    id: GO:1901475
+    label: pyruvate transmembrane transport
+  aspect: biological_process
+  category: supporting_process
+  confidence: high
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: MPC1 and MPC2 encode the mitochondrial pyruvate carrier. The paper independently tested MPC2
+    loss and rescued the medium-specific growth defect with alanine. This connects pyruvate transport to the
+    fitness readout for this subset.
+  insight: mechanistic
+  evidence:
+  - reference: PMID:33651980
+    reference_title: CRISPR screens in physiologic medium reveal conditionally essential genes in human cells.
+    evidence_source: IN_VITRO
+    supports: SUPPORT
+    snippet: MPC2-knockout K562 clonal cells which, as anticipated, showed a growth defect specific to culture
+      in RPMI+dS
+    explanation: The clonal growth experiment confirms RPMI dependency of a carrier subunit.
+- term:
+    id: GO:0006730
+    label: one-carbon metabolic process
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: SHMT2, MTHFD2 and MTHFD1L appear in the paper as consecutive one-carbon reactions with greater
+    dependency in RPMI. SHMT1, MTHFR and SFXN1 also carry the term. The pooled assay measures fitness rather
+    than one-carbon flux.
+  insight: confirmatory
+  evidence:
+  - reference: PMID:33651980
+    reference_title: CRISPR screens in physiologic medium reveal conditionally essential genes in human cells.
+    evidence_source: IN_VITRO
+    supports: SUPPORT
+    snippet: successive reactions in one-carbon metabolism (SHMT2, MTHFD2, and MTHFD1L) were RPMI-essential
+    explanation: The Results connect these three enzymes to the observed direction.
+  enrichment_stats:
+    method: fisher
+    p_adjust_method: bonferroni
+    p_value: 9.349966e-12
+    p_adjust: 3.923994e-07
+    overlap: 6
+- term:
+    id: GO:0005852
+    label: eukaryotic translation initiation factor 3 complex
+  aspect: cellular_component
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: EIF3A, EIF3B, EIF3E, EIF3F, EIF3G and EIF3J are annotated initiation factor 3 subunits with
+    concordant fitness effects. This implicates the complex in the RPMI arm without demonstrating altered initiation
+    rates.
+  insight: confirmatory
+  evidence:
+  - reference: PMID:33651980
+    reference_title: CRISPR screens in physiologic medium reveal conditionally essential genes in human cells.
+    evidence_source: IN_VITRO
+    supports: SUPPORT
+    snippet: several members of the translation initiation factor 3 complex were instead RPMI-essential
+    explanation: The paper identifies the complex in the same medium-specific direction.
+  enrichment_stats:
+    method: fisher
+    p_adjust_method: bonferroni
+    p_value: 2.477713e-11
+    p_adjust: 1.039847e-06
+    overlap: 6
+study_records:
+- PMID:33651980
+series: SERIES:ROSSITER_K562_MEDIUM_DEPENDENCY
+series_role: greater dependency in RPMI
