@@ -13,8 +13,8 @@ provenance:
   - full_text
   - supplement
   review_status: draft
-summary: The 48-hour whole-cell comparison uses three split cultures of one donor pool. The pooled design does not
-  estimate between-donor variation.
+summary: Béguin et al. compared whole-cell protein abundance at 24 and 48 hours of orbital flow with time-matched
+  static cultures. The SILAC cultures shared one pool of cells from three donors.
 experiments:
 - id: cultures
   description: Human blood outgrowth endothelial cells exposed to flow for 48 h versus time-matched static culture.
@@ -38,8 +38,34 @@ experiments:
   - item: independent_replication
     finding: problem
     effect: weakens
-    note: The three cultures were split from one pool before exposure. The whole-cell SILAC contrast estimates the
-      response of that pool; between-donor or between-pool variation cannot be estimated.
+    note: The three cultures were split from one pool before exposure. The whole-cell SILAC contrast estimates
+      the response of that pool; between-donor or between-pool variation cannot be estimated.
+    quotes:
+    - reference: PMID:32332107
+      snippet: a pool of BOECs from 3 healthy donors was split in 3
+- id: flow_24h
+  description: Human blood outgrowth endothelial cells. 24 h of orbital flow versus synchronized static culture.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: proteomics
+  groups:
+  - id: test
+    label: Orbital flow, 24 hours
+    n_samples: 3
+    n_replicates: 1
+  - id: reference
+    label: Static culture, 24 hours
+    n_samples: 3
+    n_replicates: 1
+  replicate_unit: Pool of donor-derived endothelial cells
+  design: Three cultures were split from one pool of blood outgrowth endothelial cells derived from three donors.
+  assessments:
+  - item: independent_replication
+    finding: problem
+    effect: weakens
+    note: The three cultures were split from one pool before exposure. The whole-cell SILAC contrast estimates
+      the response of that pool; between-donor or between-pool variation cannot be estimated.
     quotes:
     - reference: PMID:32332107
       snippet: a pool of BOECs from 3 healthy donors was split in 3
@@ -54,10 +80,36 @@ gene_lists:
   - test
   reference_groups:
   - control
-  selection: Table S1, ProteinData, 48h Significant flag. The authors required at least three valid ratios in at
-    least one condition, modeled log2 SILAC ratios and used a Benjamini–Hochberg-adjusted P <0.05 and a greater-than-twofold
+  selection: Table S1, ProteinData, 48h Significant flag. The authors required at least three valid ratios in
+    at least one condition, modeled log2 SILAC ratios and used a Benjamini–Hochberg-adjusted P <0.05 and a greater-than-twofold
     abundance difference. The table provides the flag and replicate ratios. All 102 flagged rows had three numeric
     48h A–C ratios with concordant signs and an absolute mean >1. The sign of that mean determines the arm.
+  assessments:
+  - item: design_respected
+    finding: ok
+    note: Within-pool split cultures support the timed flow versus static comparison. This design does not support
+      an inference about variation among donors.
+  - item: error_rate_control
+    finding: ok
+    note: The SILAC methods specify a linear model and Benjamini–Hochberg adjustment in addition to the fold-change
+      threshold. Membership uses the deposited significance flag.
+    quotes:
+    - reference: PMID:32332107
+      snippet: A Benjamini-Hochberg multiple testing correction was applied to the p values.
+- id: flow_24h_signed
+  experiment: flow_24h
+  made_by: authors
+  gene_sets:
+  - LIT:BEGUIN_BOEC_FLOW_24H_PROTEOME_UP
+  - LIT:BEGUIN_BOEC_FLOW_24H_PROTEOME_DN
+  test_groups:
+  - test
+  reference_groups:
+  - reference
+  selection: Supplementary Table S1, ProteinData, 24h Significant flag. The authors used a linear model on log2
+    SILAC ratios, Benjamini–Hochberg-adjusted P < 0.05 and a greater-than-twofold abundance difference. All 43
+    flagged rows had three numeric A–C log2 flow/static ratios with concordant signs. Curation split their means
+    by sign (34 higher, 9 lower) and mapped the groups to 28 and 8 unique genes, respectively.
   assessments:
   - item: design_respected
     finding: ok
