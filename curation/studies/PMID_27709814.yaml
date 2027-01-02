@@ -14,6 +14,8 @@ provenance:
   - supplement
   review_status: draft
 summary: Matondo et al. measured cytoplasmic SILAC protein abundance in Human KG1a acute myeloid leukemia cells.
+  This record also covers 5 µM lactacystin for 6 h versus DMSO, cytoplasmic fraction in Human U937 myeloid leukemia
+  cells.
 experiments:
 - id: comparison
   description: Cytoplasmic fraction of human KG1a acute myeloid leukemia cells harvested after 6 h with 5 µM lactacystin
@@ -29,6 +31,20 @@ experiments:
     label: Lactacystin, 6 h
   - id: reference
     label: DMSO vehicle, 6 h
+- id: u937_cytoplasm
+  description: Human U937 myeloid leukemia cells. 5 µM lactacystin for 6 h versus DMSO, cytoplasmic fraction.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: proteomics
+  groups:
+  - id: test
+    label: U937 lactacystin, 6 hours
+    n_samples: 2
+  - id: reference
+    label: U937 vehicle, 6 hours
+    n_samples: 2
+  replicate_unit: SILAC cell culture
 gene_lists:
 - id: signed_proteins
   experiment: comparison
@@ -49,3 +65,19 @@ gene_lists:
     effect: weakens
     note: The authors split proteins by heavy/light abundance ratios of at least 1.5 or at most 0.7. These effect-size
       thresholds provide no estimate of the false discovery rate among differential proteins.
+- id: u937_cytoplasm_signed
+  experiment: u937_cytoplasm
+  made_by: curator
+  gene_sets:
+  - LIT:MATONDO_U937_LACTACYSTIN_CYTOPLASMIC_PROTEOME_UP
+  - LIT:MATONDO_U937_LACTACYSTIN_CYTOPLASMIC_PROTEOME_DN
+  test_groups:
+  - test
+  reference_groups:
+  - reference
+  selection: Supporting Information Table S3, U937cyto. The authors’ regulated cytoplasmic protein groups were
+    split by normalized log2 SILAC ratio. Heavy cells received lactacystin and light cells received DMSO. All
+    reviewed accessions had to resolve to one HGNC gene and agree with every mappable accession. For groups without
+    a reviewed accession, every accession had to resolve to the same gene.
+  note: The same effect-size selection described for the KG1a fraction was applied by the authors to U937. Only
+    the cytoplasmic U937 worksheet contributes members here.
