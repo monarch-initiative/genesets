@@ -44,11 +44,21 @@ experiments:
   groups:
   - id: test
     label: Day 18 intermediate differentiation
+    n_replicates: 5
   - id: reference
     label: Day 0 osteoblast-like culture
-  replicate_unit: SaOS-2 culture
-  design: Both the day-18 and day-35 contrasts use the day-zero reference and share the time and medium confounding
-    documented for the original comparison.
+    n_replicates: 5
+  replicate_unit: Biological SaOS-2 culture sample
+  assessments:
+  - item: comparison_group
+    finding: problem
+    effect: weakens
+    note: The day-18 intermediate cultures received phosphate and ascorbate with serum reduced to 5%. The reference
+      cells were harvested at day zero. Elapsed time and the three medium changes cannot be separated in this
+      comparison.
+    quotes:
+    - reference: PMID:42965168
+      snippet: while the FBS concentration was reduced to 5%
 gene_lists:
 - id: signed_proteins
   experiment: comparison
@@ -65,7 +75,7 @@ gene_lists:
     minus the mean OB log2 intensity.
 - id: day18_vs_day0_signed
   experiment: day18_vs_day0
-  made_by: curator
+  made_by: authors
   gene_sets:
   - LIT:EGGERS_SAOS2_OSTEOCYTE_LIKE_DAY18_PROTEOME_UP
   - LIT:EGGERS_SAOS2_OSTEOCYTE_LIKE_DAY18_PROTEOME_DN
@@ -76,3 +86,5 @@ gene_lists:
   selection: Supplementary Table S5, IM vs OB. The full IM vs OB worksheet reports proteins passing a pairwise
     Welch test at Benjamini–Hochberg q < 0.01. Positive differences indicate higher mean log2 intensity at day
     18.
+  note: Curation assigned the two arms from the sign of the reported difference, mapped groups to HGNC symbols
+    and excluded genes with significant rows in both directions.
