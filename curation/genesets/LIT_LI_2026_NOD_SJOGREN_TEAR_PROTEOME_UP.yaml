@@ -1,0 +1,123 @@
+gene_set_id: LIT:LI_2026_NOD_SJOGREN_TEAR_PROTEOME_UP
+gene_set_name: LI_2026_NOD_SJOGREN_TEAR_PROTEOME_UP
+collection: LIT:DISEASE_ACTIVITY
+taxon:
+  id: NCBITaxon:10090
+  label: Mus musculus
+direction: UP
+n_genes: 33
+description: >-
+  Tear proteins higher in male NOD mice, a model of Sjögren's disease, than in
+  male BALB/c controls (4 pooled samples a strain, 5 mice a pool),
+  from Li et al. (Invest Ophthalmol Vis Sci 2026, PMID:43258534,
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC13926503/).
+  MEMBERSHIP: Supplementary Table S2 (sheet DEPs_up), TMT quantification,
+  Benjamini-Hochberg adjusted p below 0.05 and more than 1.5-fold, among the
+  142 proteins quantified in every sample.
+  DESIGN AND BACKGROUND: the driving question was whether tear proteins
+  report lacrimal gland inflammation, and the authors followed up S100a9,
+  Gsto1, Lgals3 and Pigr by western blot and in the gland, where they tie
+  them to RAGE and NLRP3. The control is a different inbred strain, so
+  disease and strain background are confounded. NOD mice gave about half the
+  tear volume of BALB/c mice (7 to 10 against 13 to 21 µL) and the same
+  amount of protein was labelled, which may concentrate plasma proteins;
+  albumin, fibrinogen (Fgg), Mug1, Serpina1a and immunoglobulins are all in
+  this list.
+  INTERPRETATION: Enrichr tests against its whole library, but only 142
+  proteins could be detected, and tears are rich in antimicrobial and
+  secreted proteins to begin with. Antimicrobial humoral response is
+  19-fold over the genome but 1.8-fold (p about 0.1) over the detected tear
+  proteins. What holds against the detected proteins is immunoglobulin
+  (Igkc, Igkv12-41 and Pigr, all three detected members up, p about 0.01),
+  which fits lymphocytic infiltration of the gland.
+contexts:
+- term:
+    id: UBERON:0022287
+    label: tear film
+  context_type: anatomical_structure
+  role_note: Carbachol-stimulated tears from 14-week-old males, four TMT channels per strain, each pooled from five mice.
+- term:
+    id: MONDO:0010030
+    label: Sjogren syndrome
+  context_type: disease
+  role_note: Male NOD mice as a model of autoimmune dacryoadenitis, against male BALB/c mice as controls.
+associations:
+- term:
+    id: GO:0019814
+    label: immunoglobulin complex
+  seed_source: curator_added
+  aspect: cellular_component
+  category: core_component
+  confidence: medium
+  specificity: cell_type_specific
+  recovery_status: annotation_supported
+  curator_note: >-
+    Three carriers (Igkc, Igkv12-41, Pigr), all three detected members rising
+    (4.3-fold over the detected proteins, p about 0.01); Igh and Ighv also
+    rise but lack mouse GO annotation. Pigr carries IgA across the gland
+    epithelium, and the authors confirmed it in the gland. Plasma leakage
+    from lower tear volume could add to the IgG signal.
+  evidence:
+  - reference: PMID:43258534
+    reference_title: "Tear Proteomics Reveals RAGE and NLRP3 Inflammasome Pathway Activation in Lacrimal Glands of a Sjögren's Disease Mouse Model."
+    supports: SUPPORT
+    evidence_source: MODEL_ORGANISM
+    snippet: Increased tear proteins were enriched in immune and inflammatory responses
+    explanation: The authors' reading of the up list, which these immunoglobulin proteins support against the right background.
+- term:
+    id: GO:0019730
+    label: antimicrobial humoral response
+  seed_source: curator_added
+  aspect: biological_process
+  category: nonspecific
+  confidence: medium
+  specificity: broadly_expressed
+  recovery_status: annotation_supported
+  artifact_cause: screen_or_assay_artifact
+  curator_note: >-
+    The authors' top BP term. Five carriers (B2m, Lgals3, Ltf, S100a9,
+    Wfdc18), 19-fold over the mouse genome but 1.8-fold (p about 0.1) over
+    the 142 detected proteins, 12 of which carry the term. An antimicrobial
+    profile is what tear fluid is, so the genome background creates the
+    signal.
+- term:
+    id: GO:0006749
+    label: glutathione metabolic process
+  seed_source: curator_added
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  specificity: broadly_expressed
+  recovery_status: annotation_supported
+  curator_note: >-
+    Two carriers (Gsto1, Sod1), 2.9-fold over the detected proteins (p about
+    0.1). Gsto1 rose in the gland too and the authors link it to inflammasome
+    activation, but two proteins are a thin base for a pathway.
+published_analyses:
+- reference: PMID:43258534
+  reference_title: "Tear Proteomics Reveals RAGE and NLRP3 Inflammasome Pathway Activation in Lacrimal Glands of a Sjögren's Disease Mouse Model."
+  analysis_role: original
+  tool: Enrichr
+  method: >-
+    Enrichr over-representation with the GO 2025 libraries and WikiPathways
+    Mouse 2024, up and down proteins run separately; Fisher exact test
+    against the whole library, Benjamini-Hochberg adjusted p.
+  annotation_source: GO
+  correction: Benjamini-Hochberg
+  correction_status: corrected
+  flaws:
+  - type: inappropriate_background
+    note: >-
+      Enrichr's library is the whole genome, but only 142 tear proteins were
+      quantified; antimicrobial humoral response falls from 19-fold to
+      1.8-fold over the detected proteins.
+  - type: terms_driven_by_few_genes
+    note: Secretory granule lumen, the top CC term, rests on seven proteins that include Hsp90aa1, Fgg and B2m; several BP terms rest on two.
+  membership_size: 33
+  significance_threshold: 0.05
+  data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13926503/
+  summary: >-
+    Figure 3: up proteins enriched for mucosal immune response, RAGE receptor
+    binding, secretory granule lumen, glutathione metabolism and oxidative
+    stress, read as immune activation and redox change.
+  snippet: Enrichment significance was calculated in Enrichr using a Fisher's exact test comparing the input DEP list to the corresponding background database gene set
