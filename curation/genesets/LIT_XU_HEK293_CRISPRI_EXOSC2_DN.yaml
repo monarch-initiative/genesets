@@ -1,0 +1,86 @@
+gene_set_id: LIT:XU_HEK293_CRISPRI_EXOSC2_DN
+gene_set_name: XU_HEK293_CRISPRI_EXOSC2_DN
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 29
+description: 29 genes met the lower-expression cutoff in the Xu et al. data after EXOSC2 CRISPRi in human HEK293-idCas9
+  cells, compared with cells with non-targeting guides. Use Supplementary Table 10, worksheet supplementary_table10,
+  perturbation EXOSC2, after seven days of CRISPRi. Retain steady-state DEGs with qval < 0.05 and max.CPM.between.KD.NTC
+  ≥ 5. Select DEGs_FC ≥ 1.5 (UP) or ≤ 2/3 (DN) and verify DEGs_direction. The authors included perturbations
+  with at least 50 cells. Map approved HGNC symbols and unambiguous historical names, then collapse duplicates
+  per arm. HGNC snapshot 2026-12-26. Data file SHA-256 23a0a3f50cec9f37046626d974d090ce0efcf74f58354adf13ae4731de04a9bc.
+  HGNC locus groups in this arm include protein-coding gene (29). GO terms describe annotated members within
+  this list.
+series: SERIES:XU_HEK293_CRISPRI_EXOSC2
+series_role: Lower RNA abundance after EXOSC2 CRISPRi
+contexts:
+- context_type: cell_line
+  term:
+    id: CLO:0001230
+    label: HEK293
+  role_note: The authors used the inducible CRISPRi derivative of HEK293.
+- context_type: genetic_perturbation
+  term:
+    id: PR:Q13868
+    label: exosome complex component RRP4 (human)
+  role_note: Supplementary Table 10 reports EXOSC2 RNA at a ratio of 0.280 relative to non-targeting cells.
+associations:
+- term:
+    id: GO:0000178
+    label: exosome (RNase complex)
+  aspect: cellular_component
+  category: marker_driven_plausible
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: One of the 29 genes carries this annotation. EXOSC2, the guide target, is the sole exosome-complex
+    carrier. Its RNA decrease records expected target repression.
+  evidence:
+  - reference: url:https://pmc-oa-opendata.s3.amazonaws.com/PMC10961254.1/41587_2023_1948_MOESM3_ESM.xlsx
+    reference_title: Xu et al., Supplementary Table 10, supplementary_table10, perturbation EXOSC2
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: 'Perturbed to control RNA abundance ratio for annotated members: EXOSC2 0.2798.'
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human UniProt Gene Ontology annotations, August 2026
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: With is_a and part_of propagation, 1/29 DN genes and 0/154 UP genes have this annotation.
+      Denominators include all selected genes.
+  - reference: PMID:37749268
+    reference_title: Dissecting key regulators of transcriptome kinetics through scalable single-cell RNA profiling
+      of pooled CRISPR screens.
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    snippet: Filtered DEGs between perturbations with cell number ≥50 and NTC.
+    explanation: The paper identifies the screen or comparison. The deposited data and GAF supply the member
+      evidence.
+- term:
+    id: GO:0006974
+    label: DNA damage response
+  aspect: biological_process
+  category: supporting_process
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: 4 of 29 genes carry this annotation. NPAS2, CHEK2, ZBTB7A and CENPX have lower RNA. The higher
+    arm includes a different group of damage-response transcripts.
+  evidence:
+  - reference: url:https://pmc-oa-opendata.s3.amazonaws.com/PMC10961254.1/41587_2023_1948_MOESM3_ESM.xlsx
+    reference_title: Xu et al., Supplementary Table 10, supplementary_table10, perturbation EXOSC2
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: 'Perturbed to control RNA abundance ratio for annotated members: NPAS2 0.2318, CHEK2 0.2783,
+      ZBTB7A 0.4732, CENPX 0.6013.'
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human UniProt Gene Ontology annotations, August 2026
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: With is_a and part_of propagation, 4/29 DN genes and 4/154 UP genes have this annotation.
+      Denominators include all selected genes.

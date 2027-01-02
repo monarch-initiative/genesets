@@ -1,0 +1,61 @@
+study_id: PMID:38565923
+title: A spatiotemporal proteomic map of human adipogenesis.
+year: 2024
+publication_status:
+  status: current
+  checked_on: '2027-01-01'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2027-01-01'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: Klingelhuber et al. profiled human adipose progenitor cells on day six of adipogenesis after early C19orf12
+  knockdown.
+experiments:
+- id: day6
+  description: Day-six protein abundances after siRNA treatment before adipogenic induction.
+  assay: proteomics
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  replicate_unit: Sample intensity column in the day-six hAPC proteomics worksheet.
+  groups:
+  - id: kd
+    label: C19orf12 siRNA
+    n_samples: 3
+  - id: sc
+    label: Control siRNA
+    n_samples: 4
+  assessments:
+  - item: independent_replication
+    finding: not_reported
+    note: Extended Data Figure 10i gives n = 4. The deposited proteome worksheet contains three knockdown sample
+      columns and four controls. These small groups limit the precision of variance estimates for the per-protein-group
+      t-test, and the source does not document independent culture origins for every column.
+gene_lists:
+- id: signed_proteins
+  experiment: day6
+  made_by: authors
+  gene_sets:
+  - LIT:KLINGELHUBER_HAPC_C19ORF12_KNOCKDOWN_DAY6_PROTEOME_UP
+  - LIT:KLINGELHUBER_HAPC_C19ORF12_KNOCKDOWN_DAY6_PROTEOME_DN
+  test_groups:
+  - kd
+  reference_groups:
+  - sc
+  selection: Protein groups marked with a plus in worksheet S10I KD proteome were split by the difference in mean
+    log2 intensity between knockdown and control. The 2514 flagged rows had reported q values from 0 to 0.0498536.
+    The lowest unflagged numeric q value was 0.0500453.
+  assessments:
+  - item: error_rate_control
+    finding: ok
+    note: Extended Data Figure 10i specifies FDR < 0.05 and S0 = 0.1 for this knockdown comparison. All 2,514
+      flagged protein groups have q < 0.05 in its source worksheet. The general two-condition methods describe
+      a stricter cutoff for other analyses.
+  note: S10I reports FASN (P49327) without a significance flag, with q = 0.955276 and a knockdown-minus-control
+    difference of +0.00168562. It belongs to neither arm. The P53396 protein group for ACLY is flagged lower (q
+    = 0.0148123). The C19orf12 protein group is flagged lower, with a knockdown-minus-control log2 intensity difference
+    of −1.67706.
