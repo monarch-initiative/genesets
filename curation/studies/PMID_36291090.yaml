@@ -1,0 +1,52 @@
+study_id: PMID:36291090
+title: Nuclear Proteomics of Induced Leukemia Cell Differentiation.
+year: 2022
+publication_status:
+  status: current
+  checked_on: '2027-01-01'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2027-01-01'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: Novikova et al. profiled serial nuclear extracts during granulocytic differentiation. Supplementary Table
+  S4 reports significant nuclear proteins at each time point. The targeted measurements later in the paper cover
+  selected regulators.
+experiments:
+- id: comparison
+  description: Human HL-60 promyelocytic leukemia cells. Nuclear protein abundance six hours after 10 µM all-trans-retinoic
+    acid versus the zero-hour baseline.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: proteomics
+  replicate_unit: HL-60 culture
+  groups:
+  - id: test
+    label: Six hours after all-trans-retinoic acid
+  - id: reference
+    label: Zero-hour baseline
+  assessments:
+  - item: comparison_group
+    finding: problem
+    effect: weakens
+    note: The worksheet compares the six-hour treated cells with baseline. Although the methods describe ethanol
+      control cultures, this worksheet contains no time-matched solvent-only contrast. Time in culture can contribute
+      to the observed ratios.
+gene_lists:
+- id: signed_proteins
+  experiment: comparison
+  made_by: authors
+  gene_sets:
+  - LIT:NOVIKOVA_HL60_ATRA_6H_NUCLEAR_PROTEOME_UP
+  - LIT:NOVIKOVA_HL60_ATRA_6H_NUCLEAR_PROTEOME_DN
+  test_groups:
+  - test
+  reference_groups:
+  - reference
+  selection: Supplementary Table S4, worksheet “6h vs. 0h”. The authors flagged the six-hour comparison as significant
+    at FDR < 0.005 and S0 = 0.1. The curated arms follow the worksheet’s Up_Down labels and six-hour/baseline
+    Fold Change.

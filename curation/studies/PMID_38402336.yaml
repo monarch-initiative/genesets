@@ -1,0 +1,72 @@
+study_id: PMID:38402336
+title: Impaired bone morphogenetic protein (BMP) signaling pathways disrupt decidualization in endometriosis.
+year: 2024
+publication_status:
+  status: current
+  checked_on: '2027-01-01'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2027-01-01'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+experiments:
+- id: epc_smad1_5
+  description: Primary human endometrial stromal cells from donors without endometriosis. EPC contains
+    estradiol, medroxyprogesterone acetate and cAMP. Methods describe three donors without endometriosis
+    across the experiment. Figure 5A identifies one donor for its volcano plot. The signed worksheet does
+    not document a pooled three-donor contrast.
+  assay: bulk_rna_seq
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  replicate_unit: Donor-derived cell culture. The number of independent donors in the released signed
+    worksheet is unspecified.
+  groups:
+  - id: epc_smad1_5_test
+    label: combined SMAD1 and SMAD5 siRNA followed by four days of EPC
+  - id: epc_smad1_5_ref
+    label: control siRNA followed by the same EPC treatment
+  assessments:
+  - item: independent_replication
+    finding: not_reported
+    note: Figure 5A identifies one donor and Figure 5C identifies three. The DE worksheet supplies neither
+      per-donor counts nor a design matrix.
+    quotes:
+    - reference: PMID:38402336
+      snippet: n = 1 individual without endometriosis
+gene_lists:
+- id: epc_smad1_5_signed
+  experiment: epc_smad1_5
+  made_by: authors
+  test_groups:
+  - epc_smad1_5_test
+  reference_groups:
+  - epc_smad1_5_ref
+  selection: Use the 243 released numeric rows with padj < 0.05. The authors label the contrast siCTL
+    + EPC versus siSMAD1/5 + EPC. Negate log2FoldChange to express knockdown relative to control. SMAD1
+    and SMAD5 have positive control-over-knockdown values, consistent with target depletion. Figure 5A
+    has an additional fold-change cutoff for plotting.
+  gene_sets:
+  - LIT:LIAO_ENDOMETRIAL_STROMAL_SMAD1_SMAD5_SIRNA_UP
+  - LIT:LIAO_ENDOMETRIAL_STROMAL_SMAD1_SMAD5_SIRNA_DN
+- id: figure5b_input
+  experiment: epc_smad1_5
+  made_by: authors
+  selection: The Fig5B_KEGG worksheet reports directional GeneRatio denominators of 268 UP and 396 DOWN.
+    These exceed the 56 UP and 187 DOWN expression rows released in the first worksheet. Membership correspondence
+    is unresolved.
+enrichment_analyses:
+- id: figure5b_kegg
+  gene_lists:
+  - figure5b_input
+  tool: clusterProfiler
+  method: Figure 5B and its worksheet report KEGG for both directions. Cell cycle is reported for UP.
+    TGF-beta signaling pathway and FoxO signaling pathway are reported for DOWN. The worksheet includes
+    adjusted P values. These findings apply to the larger figure inputs.
+  assessments:
+  - item: direction_separated
+    finding: ok
+    note: The Cluster column explicitly labels UP and DOWN.

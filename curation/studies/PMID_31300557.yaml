@@ -1,0 +1,55 @@
+study_id: PMID:31300557
+title: Translational regulation contributes to the secretory response of chondrocytic cells following exposure
+  to interleukin-1β.
+year: 2019
+publication_status:
+  status: current
+  checked_on: '2027-01-01'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2027-01-01'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: The authors compared conditioned medium collected from SW1353 cells cultured with and without IL-1β.
+experiments:
+- id: culture_comparison
+  description: Human SW1353 chondrosarcoma cells. IL-1β (10 ng/mL, 24 h) versus untreated control in serum-free
+    medium.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: proteomics
+  replicate_unit: Biological cell culture replicate
+  groups:
+  - id: test
+    label: IL-1β-treated culture medium
+  - id: reference
+    label: Untreated culture medium
+gene_lists:
+- id: signed_proteins
+  experiment: culture_comparison
+  made_by: authors
+  gene_sets:
+  - LIT:MCDERMOTT_SW1353_IL1B_24H_SECRETOME_UP
+  - LIT:MCDERMOTT_SW1353_IL1B_24H_SECRETOME_DN
+  test_groups:
+  - test
+  reference_groups:
+  - reference
+  selection: Table S2 provides the selected secretome entries. The signed curated sets use q value below 0.05
+    and the Ordering column.
+enrichment_analyses:
+- id: pooled_secretome
+  gene_lists:
+  - signed_proteins
+  tool: STRING
+  method: Protein interaction network, Figure 2B.
+  assessments:
+  - item: direction_separated
+    finding: problem
+    effect: weakens
+    note: Figure 2B combines all 200 proteins for the STRING analysis, including proteins higher and lower in
+      treated medium. A cluster in this network does not establish enrichment in either signed arm.

@@ -1,0 +1,75 @@
+study_id: PMID:42274558
+title: Proteomic Analysis of the Metabolic Response of UVA-Exposed Melanocytes Following Co-Treatment with Cannabigerol
+  and 3-O-Ethylascorbic Acid.
+year: 2026
+publication_status:
+  status: current
+  checked_on: '2027-01-01'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2027-01-01'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: Mucha et al. profiled primary neonatal epidermal melanocytes after UVA exposure, with additional compound
+  treatments in separate groups. The authors describe median normalization, log transformation and imputation
+  in their analysis. The study’s all-condition ranking and 4-HNE adduct measurements address different questions
+  from the UVA-only total-protein comparison.
+experiments:
+- id: comparison
+  description: Primary human epidermal melanocytes. UVA-only cells after irradiation versus control cells, without
+    added study compounds.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: proteomics
+  replicate_unit: Primary melanocyte cultures from one neonatal donor. The paper reports three biological and
+    three analytical replicates for proteomics.
+  groups:
+  - id: test
+    label: UVA irradiation alone
+  - id: reference
+    label: Nonirradiated control
+  assessments:
+  - item: independent_replication
+    finding: problem
+    effect: weakens
+    note: The cultures used passage-three melanocytes from one donor. Supplementary file S3 labels three columns
+      per group (Ctr 1–3 and UVA 1–3). Neither the column headings nor the methods identify how biological and
+      analytical replicates map to those columns. The fold changes describe this donor’s cells; between-donor
+      variation cannot be estimated.
+    quotes:
+    - reference: PMID:42274558
+      snippet: isolated from the foreskin of a newborn
+    - reference: PMID:42274558
+      snippet: Proteomic analyses were performed in 3 independent biological and 3 analytical replicates.
+gene_lists:
+- id: signed_proteins
+  experiment: comparison
+  made_by: curator
+  gene_sets:
+  - LIT:MUCHA_HUMAN_MELANOCYTE_UVA_PROTEOME_UP
+  - LIT:MUCHA_HUMAN_MELANOCYTE_UVA_PROTEOME_DN
+  test_groups:
+  - test
+  reference_groups:
+  - reference
+  selection: Supplementary file S3, Arkusz1. All three intensities in both the Ctr and UVA groups had to be positive,
+    with an absolute difference of at least one between group means of log2, within-sample median-normalized intensities.
+    The screen uses a curator-selected magnitude threshold.
+  assessments:
+  - item: error_rate_control
+    finding: problem
+    effect: weakens
+    note: The paper used an omnibus Kruskal–Wallis analysis across multiple treatment groups. The curated list
+      instead compares the UVA-only and control columns by fold change. The omnibus test supplies no adjusted
+      P value for this two-group contrast. The authors imputed missing intensities before normalization. S3 describes
+      its entries as peak intensities before normalization and leaves 12 entries blank across eight control rows.
+      The curation excluded those rows. S3 does not flag imputed values, so six positive entries alone cannot
+      establish separate protein detections in every replicate.
+    quotes:
+    - reference: PMID:42274558
+      snippet: missing values were replaced by 1/5 of the minimal positive values of their corresponding variables
+  note: The selection and symbol-mapping choices above were made during curation.

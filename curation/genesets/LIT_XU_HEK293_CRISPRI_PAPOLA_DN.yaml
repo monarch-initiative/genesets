@@ -1,0 +1,84 @@
+gene_set_id: LIT:XU_HEK293_CRISPRI_PAPOLA_DN
+gene_set_name: XU_HEK293_CRISPRI_PAPOLA_DN
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 16
+description: 16 genes met the lower-expression cutoff in the Xu et al. data after PAPOLA CRISPRi in human HEK293-idCas9
+  cells, compared with cells with non-targeting guides. Use Supplementary Table 10, worksheet supplementary_table10,
+  perturbation PAPOLA, after seven days of CRISPRi. Retain steady-state DEGs with qval < 0.05 and max.CPM.between.KD.NTC
+  ≥ 5. Select DEGs_FC ≥ 1.5 (UP) or ≤ 2/3 (DN) and verify DEGs_direction. The authors included perturbations
+  with at least 50 cells. Map approved HGNC symbols and unambiguous historical names, then collapse duplicates
+  per arm. HGNC snapshot 2026-12-26. Data file SHA-256 23a0a3f50cec9f37046626d974d090ce0efcf74f58354adf13ae4731de04a9bc.
+series: SERIES:XU_HEK293_CRISPRI_PAPOLA
+series_role: Lower RNA abundance after PAPOLA CRISPRi
+contexts:
+- context_type: cell_line
+  term:
+    id: CLO:0001230
+    label: HEK293
+  role_note: The authors used the inducible CRISPRi derivative of HEK293.
+- context_type: genetic_perturbation
+  term:
+    id: PR:P51003
+    label: poly(A) polymerase alpha (human)
+  role_note: Supplementary Table 10 reports PAPOLA RNA at a ratio of 0.201 relative to non-targeting cells.
+associations:
+- term:
+    id: GO:0031124
+    label: mRNA 3'-end processing
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: PAPOLA is the only one of the 16 lower transcripts annotated to mRNA 3′-end processing. Its
+    RNA abundance was 0.201 times that in non-targeting controls, an on-target readout of CRISPRi. This single
+    observation does not establish a downstream change in mRNA processing.
+  evidence:
+  - reference: url:https://pmc-oa-opendata.s3.amazonaws.com/PMC10961254.1/41587_2023_1948_MOESM3_ESM.xlsx
+    reference_title: Xu et al., Supplementary Table 10, supplementary_table10, perturbation PAPOLA
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: 'Perturbed to control RNA abundance ratio for annotated members: PAPOLA 0.2011.'
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human UniProt Gene Ontology annotations, August 2026
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: With is_a and part_of propagation, 1/16 DN genes and 0/40 UP genes have this annotation. Denominators
+      include all selected genes.
+  - reference: PMID:37749268
+    reference_title: Dissecting key regulators of transcriptome kinetics through scalable single-cell RNA profiling
+      of pooled CRISPR screens.
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    snippet: Filtered DEGs between perturbations with cell number ≥50 and NTC.
+    explanation: The paper identifies the screen or comparison. The deposited data and GAF supply the member
+      evidence.
+- term:
+    id: GO:0006355
+    label: regulation of DNA-templated transcription
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: 3 of 16 genes carry this annotation. ZNF202, THRA and NFRKB carry transcription-regulation
+    annotations. With three carriers and no direct regulatory assay, this supports only a small marker subset.
+  evidence:
+  - reference: url:https://pmc-oa-opendata.s3.amazonaws.com/PMC10961254.1/41587_2023_1948_MOESM3_ESM.xlsx
+    reference_title: Xu et al., Supplementary Table 10, supplementary_table10, perturbation PAPOLA
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: 'Perturbed to control RNA abundance ratio for annotated members: ZNF202 0.08398, THRA 0.4459,
+      NFRKB 0.4929.'
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human UniProt Gene Ontology annotations, August 2026
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: With is_a and part_of propagation, 3/16 DN genes and 2/40 UP genes have this annotation. Denominators
+      include all selected genes.

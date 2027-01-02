@@ -1,0 +1,66 @@
+study_id: PMID:39256768
+title: Hypoxia and Foxn1 alter the proteomic signature of dermal fibroblasts to redirect scarless wound healing
+  to scar-forming skin wound healing in Foxn1(-/-) mice.
+year: 2024
+publication_status:
+  status: current
+  checked_on: '2027-01-01'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2027-01-01'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: The authors measured fibroblast lysates and conditioned medium separately. Table S2 is the fibroblast
+  lysate comparison with the same control keratinocytes in both oxygen conditions. Their functional classification
+  and interaction network used the full list of regulated proteins.
+experiments:
+- id: comparison
+  description: Mouse Foxn1-null dermal fibroblasts in keratinocyte coculture. One percent versus 21 percent oxygen
+    for 24 hours with the same GFP-control keratinocytes on both sides.
+  taxon:
+    id: NCBITaxon:10090
+    label: Mus musculus
+  assay: proteomics
+  replicate_unit: Three coculture experiments with two animals per experiment (six animals total).
+  groups:
+  - id: test
+    label: 1% oxygen with GFP-control keratinocytes
+  - id: reference
+    label: 21% oxygen with GFP-control keratinocytes
+  assessments:
+  - item: comparison_group
+    finding: ok
+    note: Keratinocyte condition, fibroblast genotype, sampling compartment and duration matched between oxygen
+      conditions. Both cell types experienced the oxygen change; the comparison cannot separate a fibroblast-intrinsic
+      effect from signaling by the keratinocytes.
+gene_lists:
+- id: signed_proteins
+  experiment: comparison
+  made_by: authors
+  gene_sets:
+  - LIT:GAWRONSKA_FOXN1_NULL_DERMAL_FIBROBLAST_HYPOXIA_PROTEOME_UP
+  - LIT:GAWRONSKA_FOXN1_NULL_DERMAL_FIBROBLAST_HYPOXIA_PROTEOME_DN
+  test_groups:
+  - test
+  reference_groups:
+  - reference
+  selection: Additional file 1, Table S2. The authors selected fibroblast lysate proteins at q ≤ 0.05 and absolute
+    log2 ratio ≥ 0.58. The sign of AVG Log2 Ratio in Additional file 1, Table S2 assigns higher or lower abundance
+    in hypoxia. Protein groups spanning multiple genes were excluded.
+enrichment_analyses:
+- id: functional_classification
+  gene_lists:
+  - signed_proteins
+  tool: PANTHER
+  method: Functional classification of the 209 regulated fibroblast proteins in the control-keratinocyte comparison,
+    pooling higher and lower abundances (Figure 2B and Supplementary Figure S1B).
+  annotation_source: Gene Ontology and PANTHER classes
+- id: interaction_network
+  gene_lists:
+  - signed_proteins
+  tool: STRING
+  method: Network of the 209 regulated proteins across both directions, including extracellular matrix interactions
+    (Figure 2D).

@@ -1,0 +1,99 @@
+gene_set_id: LIT:DING_CORTICAL_IN_CRISPRI_ARX_DN
+gene_set_name: DING_CORTICAL_IN_CRISPRI_ARX_DN
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 16
+description: 16 genes had lower RNA abundance in the day-7 inhibitory neuron class relative to non-targeting
+  cells in the same day-7 inhibitory neuron class. Six lower transcripts encode synapse-associated proteins.
+  A different group of 27 synapse-associated transcripts is higher in the paired arm. The authors perturbed
+  primary human cortical radial glia.
+  For their day-7 inhibitory neuron progeny, select Target.Gene ARX and Cell.Type IN in Supplementary Table
+  5, worksheet TableS5. DEG-human. Use donor-pseudobulk DESeq2 padj < 0.05 and log2FoldChange ≥ log2(1.5) (UP)
+  or ≤ −log2(1.5) (DN). Map approved HGNC symbols or unambiguous historical symbols, then collapse same-direction
+  duplicates. The day-7 IN metadata give 204 cells bearing effective ARX guides across four donors. Table S5
+  reports ARX log2FoldChange −0.925, adjusted P = 3.36 × 10⁻¹⁰. HGNC snapshot 2026-12-26. Workbook SHA-256
+  5eaa430e104b3ca889a2fb93b0c4a5385eb85fd7124f19bc3af89cb2b81e30a9.
+series: SERIES:DING_CORTICAL_IN_CRISPRI_ARX
+series_role: Lower RNA in day-7 inhibitory neurons after ARX CRISPRi in radial glia
+contexts:
+- context_type: cell_type
+  term:
+    id: CL:0000681
+    label: radial glial cell
+  role_note: Primary human cortical radial glia received the perturbation before differentiation.
+- context_type: cell_type
+  term:
+    id: CL:0000498
+    label: inhibitory interneuron
+  role_note: The authors classified these day-7 progeny as inhibitory neurons (IN). This broad class can include
+    multiple interneuron subtypes.
+- context_type: genetic_perturbation
+  term:
+    id: PR:Q96QS3
+    label: homeobox protein ARX (human)
+  role_note: CRISPRi targeted ARX. Table S5 reports ARX log2FoldChange −0.925, adjusted P = 3.36 × 10⁻¹⁰.
+associations:
+- term:
+    id: GO:0030182
+    label: neuron differentiation
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: lineage_shared
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: 6 of 16 genes carry this annotation. The lower differentiation-related transcripts include
+    the targeted ARX itself and independent members such as SLIT1 and SDK2. The comparison is within the day-7
+    IN class.
+  evidence:
+  - reference: url:https://pmc-oa-opendata.s3.amazonaws.com/PMC12999477.1/41586_2025_9997_MOESM1_ESM.xlsx
+    reference_title: Ding et al., Supplementary Table 5, TableS5. DEG-human, Target.Gene ARX, Cell.Type IN
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: 'DESeq2 log2 fold change for annotated members: SLIT1 -1.119, SPOCK1 -1.048, ARX -0.925, SDK2
+      -0.742, LRRC7 -0.693, FRY -0.650.'
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human UniProt Gene Ontology annotations, August 2026
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: With is_a and part_of propagation, 6/16 DN genes and 11/117 UP genes have this annotation.
+      Denominators include all selected genes.
+  - reference: PMID:41565813
+    reference_title: Dissecting gene regulatory networks governing human cortical cell fate.
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    snippet: pipeline using NT cells as reference and individual as replicates.
+    explanation: The paper identifies the screen or comparison. The deposited data and GAF supply the member
+      evidence.
+- term:
+    id: GO:0045202
+    label: synapse
+  aspect: cellular_component
+  category: core_component
+  confidence: low
+  specificity: lineage_shared
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: 6 of 16 genes carry this annotation. CACNA2D3, IL1RAPL2 and the GABA transporter SLC6A1 contribute
+    to the lower synaptic subset. The experiment measured RNA abundance. It did not measure synapse number
+    or synaptic activity.
+  evidence:
+  - reference: url:https://pmc-oa-opendata.s3.amazonaws.com/PMC12999477.1/41586_2025_9997_MOESM1_ESM.xlsx
+    reference_title: Ding et al., Supplementary Table 5, TableS5. DEG-human, Target.Gene ARX, Cell.Type IN
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: 'DESeq2 log2 fold change for annotated members: CACNA2D3 -2.662, IL1RAPL2 -2.236, SLC6A1 -1.073,
+      SPOCK1 -1.048, SDK2 -0.742, LRRC7 -0.693.'
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human UniProt Gene Ontology annotations, August 2026
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: With is_a and part_of propagation, 6/16 DN genes and 27/117 UP genes have this annotation.
+      Denominators include all selected genes.
+study_records:
+- PMID:41565813
