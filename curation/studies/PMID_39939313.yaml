@@ -13,7 +13,9 @@ provenance:
   - supplement
   review_status: draft
 summary: Turewicz et al. measured the time course of insulin-stimulated phosphorylation in primary skeletal myotubes
-  derived from five human donors. This pair compares one minute of stimulation with the starved baseline.
+  derived from five human donors. This pair compares one minute of stimulation with the starved baseline. This
+  record also covers 100 nM insulin for 15 min versus each donor’s unstimulated baseline in Differentiated human
+  primary skeletal myotubes.
 experiments:
 - id: comparison
   description: Differentiated human primary skeletal myotubes. 100 nM insulin for one minute versus the unstimulated
@@ -32,6 +34,22 @@ experiments:
     label: Starved baseline before insulin
     n_samples: 5
     n_replicates: 5
+- id: insulin_15min
+  description: Differentiated human primary skeletal myotubes. 100 nM insulin for 15 min versus each donor’s unstimulated
+    baseline.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: proteomics
+  groups:
+  - id: test
+    label: Insulin for 15 minutes
+    n_samples: 5
+  - id: reference
+    label: Serum-starved baseline
+    n_samples: 5
+  replicate_unit: Human donor
+  design: Paired comparison with each of five donors’ baseline samples.
 gene_lists:
 - id: signed_proteins
   experiment: comparison
@@ -57,3 +75,17 @@ gene_lists:
     (HGNC:7667), Q6ZRV2 to SACK1H (HGNC:24797), and Q9Y3S2 to NOAZFP (HGNC:15462). The pinned GOA benchmark uses
     the former symbols NCL and ZNF330 for two of those genes, so counts from exact-symbol matching omit those
     matches.
+- id: insulin_15min_signed
+  experiment: insulin_15min
+  made_by: curator
+  gene_sets:
+  - LIT:TUREWICZ_PRIMARY_MYOTUBE_INSULIN_15MIN_PHOSPHOPROTEOME_UP
+  - LIT:TUREWICZ_PRIMARY_MYOTUBE_INSULIN_15MIN_PHOSPHOPROTEOME_DN
+  test_groups:
+  - test
+  reference_groups:
+  - reference
+  selection: Source Data, Figure 1e-g, 15-minute columns. Phosphopeptides with reported p-value_15 < 0.05 and
+    FC_15 above 1.5 or below 2/3 determine the arms. Proteins with qualifying peptides in opposite directions
+    were excluded.
+  note: The 15-minute and one-minute contrasts use the same nominal peptide-level P and fold-change selection.

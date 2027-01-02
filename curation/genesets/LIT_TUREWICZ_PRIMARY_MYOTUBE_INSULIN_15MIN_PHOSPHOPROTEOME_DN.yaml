@@ -1,0 +1,78 @@
+gene_set_id: LIT:TUREWICZ_PRIMARY_MYOTUBE_INSULIN_15MIN_PHOSPHOPROTEOME_DN
+gene_set_name: TUREWICZ_PRIMARY_MYOTUBE_INSULIN_15MIN_PHOSPHOPROTEOME_DN
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 320
+description: 'Differentiated human primary skeletal myotubes. 100 nM insulin for 15 min versus each donor’s unstimulated
+  baseline. Source Data, Figure 1e-g, 15-minute columns. Phosphopeptides with reported p-value_15 < 0.05 and FC_15
+  above 1.5 or below 2/3 determine the arms. Proteins with qualifying peptides in opposite directions were excluded.
+  DN denotes lower phosphopeptide signal in the test condition. Of 604 qualifying source rows, 320 distinct genes
+  were retained in this arm after mapping. The P values are nominal. These measurements track phosphopeptide abundance
+  and cannot by themselves establish site occupancy or kinase activity. Source: https://pmc-oa-opendata.s3.amazonaws.com/PMC11821911.1/41467_2025_56335_MOESM9_ESM.xlsx'
+study_records:
+- PMID:39939313
+series: SERIES:TUREWICZ_PRIMARY_MYOTUBE_INSULIN_15MIN_PHOSPHOPROTEOME
+series_role: lower after perturbation
+associations:
+- term:
+    id: GO:0007015
+    label: actin filament organization
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: 16 of 320 members carry human GO annotations to this term or its descendants, including ARHGAP12,
+    CARMIL1, LMOD3 and FLNA. The ARHGAP12 serine-338 phosphopeptide decreased alongside peptides from other actin-associated
+    proteins. The sign belongs to the phosphopeptide measurement.
+  insight: confirmatory
+  evidence:
+  - reference: PMID:39939313
+    reference_title: Temporal phosphoproteomics reveals circuitry of phased propagation in insulin signaling.
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    explanation: The paper documents the experimental comparison. The signed membership comes from Source Data,
+      Figure 1e-g, 15-minute columns. The GO interpretation is based on the listed proteins.
+    snippet: After differentiation, the myotubes were serum starved for 6 h before being stimulated with 100 nM
+      insulin
+- term:
+    id: GO:0006417
+    label: regulation of translation
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: 10 of 320 members carry human GO annotations to this term or its descendants, including EIF4EBP1,
+    DHX9, FXR1 and EIF2AK4. EIF4EBP1 contributes a peptide localized to serine 2. This particular site cannot
+    be substituted for the canonical mTOR-regulated sites when interpreting cap-dependent translation.
+  insight: confirmatory
+- term:
+    id: GO:0032869
+    label: cellular response to insulin stimulus
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: PIK3R2 is the sole annotated member among the 320 genes in this arm. The lower arm includes the
+    regulatory subunit PIK3R2. Its measured direction does not imply that insulin signaling as a whole decreased.
+published_analyses:
+- reference: PMID:39939313
+  reference_title: Temporal phosphoproteomics reveals circuitry of phased propagation in insulin signaling.
+  analysis_role: original
+  tool: ReactomePA enrichPathway
+  annotation_source: Reactome pathways
+  membership_note: The published intermediate interval pools phosphoproteins from 5 and 15 minutes and combines
+    phosphorylation directions. The curated arms use one time point and separate signs.
+  summary: The authors analyzed early, intermediate and late insulin signaling. The pooled interval analysis does
+    not supply enrichment estimates for the isolated 15-minute arm.
+  method: Fisher exact test
+  correction: Benjamini–Hochberg
+  correction_status: corrected
