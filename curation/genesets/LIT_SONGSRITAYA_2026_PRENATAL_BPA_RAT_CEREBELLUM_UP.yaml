@@ -1,0 +1,121 @@
+gene_set_id: LIT:SONGSRITAYA_2026_PRENATAL_BPA_RAT_CEREBELLUM_UP
+gene_set_name: SONGSRITAYA_2026_PRENATAL_BPA_RAT_CEREBELLUM_UP
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:10116
+  label: Rattus norvegicus
+direction: UP
+series: SERIES:SONGSRITAYA_2026_PRENATAL_BPA_RAT_CEREBELLUM
+series_role: up
+n_genes: 234
+description: >-
+  Genes with transcripts higher in the cerebellum of newborn rats (PND1)
+  after prenatal bisphenol A (5,000 ug/kg maternal body weight daily,
+  gestation) than after vehicle, males and females combined, from
+  Songsritaya et al. (Biol Sex Differ 2026, PMID:43188269,
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC13871721/). The study tests
+  whether prenatal BPA alters cerebellar genes linked to autism.
+  MEMBERSHIP: Additional file 3, "both sexes" sheet, DESeq2 p and q below
+  0.05 and absolute log2 fold change above 1: 310 up transcripts; this file
+  holds the 234 genes whose transcripts all go up, with LOC entries dropped
+  and symbols matched to rat GOA.
+  DESIGN AND BACKGROUND: RNA-seq used one pooled library for each sex and
+  treatment (three pups per pool). The combined comparison therefore has
+  two libraries a group, with sex standing in for replication. The sex
+  specific lists compare one library with one using a Poisson test and give
+  about 8,100 male and 7,700 female transcripts at FDR 0.05; their genes
+  overlap no better than chance in direction (404 up in both against 278
+  up in males and down in females). Enrichment was IPA and SFARI overlap,
+  not GO.
+  INTERPRETATION: the up and down lists carry the same neuronal terms
+  (synapse 1.6-fold here and 1.9-fold in the down list, synapse assembly
+  6.1-fold and 3.6-fold), and neither has a ribosome or mitochondrial
+  signal. One possible explanation, not tested here (no gene length or
+  transcript count data were checked), is that long neuronal genes with
+  many transcripts pass a transcript-level test more easily; that would
+  also fit the autism-gene overlap the authors report, since many autism
+  genes are long neuronal genes. About 19,000 genes were detected, so a
+  genome background is close to fair here.
+contexts:
+- term:
+    id: UBERON:0002037
+    label: cerebellum
+  context_type: anatomical_structure
+  role_note: Postnatal day 1, pooled cerebella (three pups per sex and treatment), bulk RNA-seq.
+associations:
+- term:
+    id: GO:0007416
+    label: synapse assembly
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: nonspecific
+  confidence: medium
+  specificity: lineage_shared
+  recovery_status: annotation_supported
+  artifact_cause: screen_or_assay_artifact
+  curator_note: >-
+    The authors' synaptogenesis signalling pathway. Nine carriers (Adgrl2,
+    Adgrl3, Dock7, Elfn1, Gabra2, Myo6, Plxnb3, Rab29, Sptbn2), 6.1-fold
+    over the genome; the down list is 3.6-fold for the same term, so the
+    term does not say which way BPA acts.
+  evidence:
+  - reference: PMID:43188269
+    reference_title: Prenatal bisphenol A exposure is associated with sex-specific cerebellar transcriptomic alterations and altered motor performance in rat offspring
+    supports: SUPPORT
+    evidence_source: MODEL_ORGANISM
+    snippet: synaptogenesis signaling pathway, reelin signaling in neurons, neuritogenesis
+    explanation: The authors' IPA pathways for the combined list.
+- term:
+    id: GO:0045202
+    label: synapse
+  seed_source: curator_added
+  aspect: cellular_component
+  category: nonspecific
+  confidence: high
+  specificity: lineage_shared
+  recovery_status: annotation_supported
+  artifact_cause: screen_or_assay_artifact
+  curator_note: >-
+    Thirty-six carriers, 1.6-fold over the genome; 1.9-fold in the down
+    list. Added as the direction control.
+- term:
+    id: GO:0005840
+    label: ribosome
+  seed_source: curator_added
+  aspect: cellular_component
+  category: nonspecific
+  confidence: medium
+  specificity: ubiquitous
+  recovery_status: annotation_supported
+  curator_note: >-
+    No carriers in either list (about four expected each). The hits are
+    not a random sample of expressed genes; why is not tested here.
+published_analyses:
+- reference: PMID:43188269
+  reference_title: Prenatal bisphenol A exposure is associated with sex-specific cerebellar transcriptomic alterations and altered motor performance in rat offspring
+  analysis_role: original
+  tool: IPA
+  method: >-
+    IPA functions, disorders and canonical pathways (Fisher exact test) and
+    hypergeometric overlap with SFARI autism genes, on the combined and
+    sex-specific transcript lists.
+  annotation_source: IPA
+  membership_size: 310
+  membership_note: 310 up transcripts; this file holds the 234 genes they map to.
+  correction: none
+  correction_status: uncorrected
+  flaws:
+  - type: direction_pooled
+    note: The combined list pools up and down transcripts.
+  significance_threshold: 0.05
+  data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13871721/
+  summary: >-
+    Table 1 and Additional file 4: autism spectrum disorder or intellectual
+    disability (combined list 67 genes, p about 8e-13), with synaptogenesis
+    signalling, reelin signalling, neuritogenesis and synaptic transmission.
+  snippet: analyzed using the PoissonDis method
+  reported_terms:
+  - reported_label: Synaptogenesis Signaling Pathway
+    significant: true
+    authors_stance: highlighted
+    note: IPA canonical pathway; the synapse assembly association stands in for it.
