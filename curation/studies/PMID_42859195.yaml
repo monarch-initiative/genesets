@@ -14,6 +14,31 @@ provenance:
   - supplement
   review_status: draft
 experiments:
+- id: dual_pulse_cm
+  description: Cardiomyocyte cultures derived from the iPS (IMR90)-4 line. RNA was collected on day nine.
+    Each doxorubicin pulse lasted two hours. 18 nM doxorubicin at the iPSC stage and 144 nM doxorubicin
+    on differentiation day seven versus mock at both stages.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: bulk_rna_seq
+  replicate_unit: Technical RNA-seq replicate
+  groups:
+  - id: dual_pulse_cm_test
+    label: 18 nM doxorubicin at the iPSC stage and 144 nM doxorubicin on differentiation day seven
+    n_samples: 4
+  - id: dual_pulse_cm_ref
+    label: mock at both stages
+    n_samples: 4
+  assessments:
+  - item: independent_replication
+    finding: problem
+    effect: weakens
+    note: The RNA-seq figure describes technical replicates from one iPSC line. They do not estimate variation
+      between donors.
+    quotes:
+    - reference: PMID:42859195
+      snippet: all four technical replicates in all conditions scaled per gene
 - id: early_pulse_cm
   description: Cardiomyocyte cultures derived from the iPS (IMR90)-4 line. RNA was collected on day nine.
     Each doxorubicin pulse lasted two hours. 18 nM doxorubicin at the iPSC stage and mock on differentiation
@@ -54,6 +79,32 @@ experiments:
   - id: reference
     label: mock treatment on day 7
 gene_lists:
+- id: dual_pulse_cm_up
+  experiment: dual_pulse_cm
+  made_by: curator
+  test_groups:
+  - dual_pulse_cm_test
+  reference_groups:
+  - dual_pulse_cm_ref
+  direction: UP
+  n_genes: 291
+  selection: Supplementary Data, worksheet “iCM_Dox_Dox vs iCM_Mt_Mt”. Select limma/voom rows at BH-adjusted
+    P < 0.05 and split by signed logFC. This list contains the higher rows after mapping.
+  gene_sets:
+  - LIT:WESTERHOFF_ICM_DUAL_DOXORUBICIN_PULSE_UP
+- id: dual_pulse_cm_dn
+  experiment: dual_pulse_cm
+  made_by: curator
+  test_groups:
+  - dual_pulse_cm_test
+  reference_groups:
+  - dual_pulse_cm_ref
+  direction: DN
+  n_genes: 277
+  selection: Supplementary Data, worksheet “iCM_Dox_Dox vs iCM_Mt_Mt”. Select limma/voom rows at BH-adjusted
+    P < 0.05 and split by signed logFC. This list contains the lower rows after mapping.
+  gene_sets:
+  - LIT:WESTERHOFF_ICM_DUAL_DOXORUBICIN_PULSE_DN
 - id: early_pulse_cm_up
   experiment: early_pulse_cm
   made_by: curator
