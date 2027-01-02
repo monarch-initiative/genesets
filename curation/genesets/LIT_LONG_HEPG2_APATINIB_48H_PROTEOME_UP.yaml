@@ -7,11 +7,10 @@ taxon:
 direction: UP
 n_genes: 242
 description: 'Human HepG2 liver tumor cells. 2 µM apatinib for 48 h versus DMSO. Supplementary Table S1, apatinib
-  proteome columns. The authors’ protein-level selection requires reported apatinib P < 0.05 and a treated/control
-  abundance ratio >1.2 or <0.83. The source P column gives no across-protein correction. UP denotes higher protein
-  abundance in the test condition. Of 246 qualifying source rows, 242 distinct genes were retained in this arm
-  after mapping. This is the total-proteome measurement. Protein-normalized phosphosite ratios are in a different
-  supplement table. Source: https://pmc-oa-opendata.s3.amazonaws.com/PMC11760458.1/biomedicines-13-00152-s001.zip'
+  proteome columns. The authors’ protein-level selection requires nominal apatinib P < 0.05 and a treated/control
+  abundance ratio >1.2 or <0.83. UP denotes higher protein abundance in the test condition. Of 246 qualifying
+  source rows, 242 distinct genes were retained in this arm after mapping. This is the total-proteome measurement.
+  Protein-normalized phosphosite ratios are in a different supplement table. Source: https://pmc-oa-opendata.s3.amazonaws.com/PMC11760458.1/biomedicines-13-00152-s001.zip'
 study_records:
 - PMID:39857736
 series: SERIES:LONG_HEPG2_APATINIB_48H_PROTEOME
@@ -34,11 +33,12 @@ associations:
   - reference: PMID:39857736
     reference_title: Proteomic Characterization of Liver Cancer Cells Treated with Clinical Targeted Drugs for
       Hepatocellular Carcinoma.
-    supports: NEUTRAL
+    supports: SUPPORT
     evidence_source: IN_VITRO
-    explanation: The paper documents the experimental comparison. The signed membership comes from Supplementary
-      Table S1, apatinib proteome columns. The GO interpretation is based on the listed proteins.
-    snippet: 246 proteins were significantly upregulated, and 219 proteins were significantly downregulated
+    explanation: The authors identify a cholesterol-metabolism cluster in the network of higher apatinib proteins.
+      The broader lipid interpretation also includes the measured fatty-acid binding protein and apolipoproteins.
+    snippet: the upregulated protein interaction network identified four clusters, with high-scoring clusters
+      related to cholesterol metabolism
 - term:
     id: GO:0006979
     label: response to oxidative stress
@@ -52,6 +52,28 @@ associations:
     GCLM, GCLC and FABP1. The mitochondrial dismutase and both glutamate-cysteine ligase subunits were higher
     in the treated lysates. Protein amounts alone do not establish cellular oxidant or glutathione concentrations.
   insight: confirmatory
+- term:
+    id: GO:0044282
+    label: small molecule catabolic process
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: 18 of 242 UP genes carry the term or a descendant, including AKR1B10, ALDH4A1, FAH and UPP1. The
+    higher proteins include enzymes involved in amino acid and nucleoside catabolism. The proteome measures enzyme
+    abundance; substrate turnover requires a separate assay.
+  evidence:
+  - reference: PMID:39857736
+    reference_title: Proteomic Characterization of Liver Cancer Cells Treated with Clinical Targeted Drugs for
+      Hepatocellular Carcinoma.
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    explanation: The authors report this process for the higher proteins in both the apatinib and regorafenib
+      groups. The named carriers were checked specifically in the apatinib column of Supplementary Table S1.
+    snippet: metabolic processes involved in small molecule catabolism
 published_analyses:
 - reference: PMID:39857736
   reference_title: Proteomic Characterization of Liver Cancer Cells Treated with Clinical Targeted Drugs for Hepatocellular

@@ -13,8 +13,9 @@ provenance:
   - full_text
   - supplement
   review_status: draft
-summary: Long et al. measured protein-normalized phosphosite abundance in Human HepG2 cells. This record also
-  covers 2 µM apatinib for 48 h versus DMSO in Human HepG2 liver tumor cells.
+summary: Long et al. measured total protein abundance and protein-normalized phosphosite abundance in HepG2 cells
+  after 48 hours of drug treatment. This record covers the apatinib total proteome and the regorafenib phosphosite
+  comparison with the DMSO vehicle.
 experiments:
 - id: comparison
   description: Human HepG2 cells. 2 µM regorafenib for 48 hours versus DMSO vehicle. The authors searched unenriched
@@ -51,10 +52,21 @@ experiments:
   - id: test
     label: Apatinib, 48 hours
     n_samples: 2
+    note: TMT channels 128N (apatinib1) and 128C (apatinib2).
   - id: reference
     label: DMSO, 48 hours
     n_samples: 3
-  replicate_unit: HepG2 cell culture
+    note: TMT channels 126 (Control 2), 127N (Control 3) and 127C (Control 4).
+  replicate_unit: HepG2 sample labeled in one TMT channel. The paper does not specify whether each sample came
+    from an independently grown culture.
+  assessments:
+  - item: independent_replication
+    finding: not_reported
+    note: The two apatinib and three vehicle channels identify the samples used in this comparison. The paper
+      does not say whether each channel represents an independently grown culture.
+    quotes:
+    - reference: PMID:39857736
+      snippet: '126: Control 2; 127N: Control 3; 127C: Control 4; 128N: apatinib1; 128C: apatinib2'
 gene_lists:
 - id: signed_sites
   experiment: comparison
@@ -87,6 +99,23 @@ gene_lists:
     sites in both directions were excluded, leaving 68 UP and 94 DN genes.
 - id: apatinib_proteome_signed
   experiment: apatinib_proteome
+  made_by: authors
+  test_groups:
+  - test
+  reference_groups:
+  - reference
+  selection: Supplementary Table S1 reports apatinib/vehicle abundance ratios and P values. The published protein-level
+    threshold was nominal P < 0.05 with a ratio > 1.2 or < 0.83. Applying it yields 246 higher and 219 lower protein
+    rows.
+  assessments:
+  - item: error_rate_control
+    finding: problem
+    effect: weakens
+    note: The selection applies a nominal P value and an effect-size cutoff to each protein. This rule does not
+      control the false discovery rate across differential protein calls. The paper applies separate FDR criteria
+      to identification and functional enrichment.
+- id: apatinib_proteome_mapped
+  experiment: apatinib_proteome
   made_by: curator
   gene_sets:
   - LIT:LONG_HEPG2_APATINIB_48H_PROTEOME_UP
@@ -95,14 +124,8 @@ gene_lists:
   - test
   reference_groups:
   - reference
-  selection: Supplementary Table S1, apatinib proteome columns. The authors’ protein-level selection requires
-    reported apatinib P < 0.05 and a treated/control abundance ratio >1.2 or <0.83. The source P column gives
-    no across-protein correction.
-  assessments:
-  - item: error_rate_control
-    finding: not_reported
-    note: The differential protein table reports P values from protein-wise tests. No multiplicity adjustment
-      across tested proteins is specified for this selection.
+  selection: Curation mapped the signed apatinib Table S1 rows to unique human gene symbols. Four higher and two
+    lower protein groups lacked unique mappings, leaving 242 UP and 217 DN genes.
 enrichment_analyses:
 - id: signed_site_enrichment
   gene_lists:
