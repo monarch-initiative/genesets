@@ -1,0 +1,107 @@
+study_id: PMID:39223388
+title: An engineered trafficking biosensor reveals a role for DNAJC13 in DOR downregulation.
+year: 2025
+publication_status:
+  status: current
+  checked_on: '2027-01-02'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2027-01-02'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: Novy and colleagues used pooled CRISPR interference in human HEK293-FLP cells expressing a delta opioid
+  receptor (DOR) trafficking reporter. They measured APEX2/AUR fluorescence after 90 minutes of DADLE exposure.
+  Receptor expression and delivery to a proteolytically active lysosome both influence the signal.
+experiments:
+- id: screen
+  description: Novy and colleagues used pooled CRISPR interference in human HEK293-FLP cells expressing a delta
+    opioid receptor (DOR) trafficking reporter. They measured APEX2/AUR fluorescence after 90 minutes of DADLE
+    exposure. Receptor expression and delivery to a proteolytically active lysosome both influence the signal.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: crispr_or_rnai_screen
+  replicate_unit: pooled cell culture
+  groups:
+  - id: high
+    label: Highest reporter fluorescence quartile after DADLE
+  - id: low
+    label: Lowest reporter fluorescence quartile after DADLE
+  cell_lines:
+  - name: HEK293-FLP
+  assessments:
+  - item: independent_replication
+    finding: problem
+    effect: weakens
+    note: The Methods report one biological replicate of the pooled screen. Individual validations address
+      selected candidates only.
+    quotes:
+    - reference: PMID:39223388
+      snippet: One biological replicate was performed of this screen.
+gene_lists:
+- id: high
+  gene_sets:
+  - LIT:NOVY_HEK293_DOR_APEX2_CRISPRI_HIGH
+  made_by: authors
+  experiment: screen
+  test_groups:
+  - high
+  reference_groups:
+  - low
+  direction: NA
+  selection: Supplementary Table 2, “Unique Gene Hits”, columns A–B. The authors called hits at FDR <0.05 using
+    nontargeting controls. HIGH contains all 309 positive epsilon values and LOW all 183 negative values in
+    the retained columns. Epsilon is signed log2(high/low). The removed entries in columns F–J are outside
+    the published hit list. This arm contains targets with guide enrichment in the high DOR reporter fraction.
+  n_genes: 309
+  assessments:
+  - item: error_rate_control
+    finding: ok
+    note: The authors estimated FDR using nontargeting controls and retained gene hits below 0.05. The membership
+      comes directly from the deduplicated hit table.
+  note: The GRCh37 Ensembl gene named QARS is ENSG00000172053 (HGNC:9751, current QARS1). The library also
+    scores EPRS separately. Promoter and transcript suffixes in Table 2 were mapped to the indicated gene.
+- id: low
+  gene_sets:
+  - LIT:NOVY_HEK293_DOR_APEX2_CRISPRI_LOW
+  made_by: authors
+  experiment: screen
+  test_groups:
+  - low
+  reference_groups:
+  - high
+  direction: NA
+  selection: Supplementary Table 2, “Unique Gene Hits”, columns A–B. The authors called hits at FDR <0.05 using
+    nontargeting controls. HIGH contains all 309 positive epsilon values and LOW all 183 negative values in
+    the retained columns. Epsilon is signed log2(high/low). The removed entries in columns F–J are outside
+    the published hit list. This arm contains targets with guide enrichment in the low DOR reporter fraction.
+  n_genes: 183
+  assessments:
+  - item: error_rate_control
+    finding: ok
+    note: The authors estimated FDR using nontargeting controls and retained gene hits below 0.05. The membership
+      comes directly from the deduplicated hit table.
+enrichment_analyses:
+- id: extended_data_4b
+  gene_lists:
+  - high
+  - low
+  tool: PANTHER
+  method: Fisher exact overrepresentation test
+  annotation_source: GO Slim Cellular Component
+  cutoff: Bonferroni correction for multiple comparisons
+  assessments:
+  - item: direction_separated
+    finding: problem
+    effect: weakens
+    note: Extended Data Figure 4B pools the 492 hits for a broad cellular-component survey. It cannot show
+      which fluorescence fraction contributes a category.
+  - item: multiple_testing
+    finding: ok
+    note: The Methods and figure legend specify Bonferroni correction.
+  - item: background
+    finding: not_reported
+    note: The description identifies the 492 input hits but does not identify the reference gene universe.
