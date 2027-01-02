@@ -34,6 +34,31 @@ experiments:
     effect: weakens
     note: The osteoblast-like reference was sampled at day zero. Time in culture, serum reduction and the differentiation
       supplements vary together, so individual medium components cannot be assigned an effect.
+- id: day18_vs_day0
+  description: Human SaOS-2 osteosarcoma cells. Intermediate osteocyte-like differentiation at day 18 versus day-0
+    osteoblast-like cells.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: proteomics
+  groups:
+  - id: test
+    label: Day 18 intermediate differentiation
+    n_replicates: 5
+  - id: reference
+    label: Day 0 osteoblast-like culture
+    n_replicates: 5
+  replicate_unit: Biological SaOS-2 culture sample
+  assessments:
+  - item: comparison_group
+    finding: problem
+    effect: weakens
+    note: The day-18 intermediate cultures received phosphate and ascorbate with serum reduced to 5%. The reference
+      cells were harvested at day zero. Elapsed time and the three medium changes cannot be separated in this
+      comparison.
+    quotes:
+    - reference: PMID:42965168
+      snippet: while the FBS concentration was reduced to 5%
 gene_lists:
 - id: signed_proteins
   experiment: comparison
@@ -48,3 +73,18 @@ gene_lists:
   selection: Supplementary Table S5, OC vs OB worksheet. Both arms use the full worksheet of significant proteins
     from the pairwise Welch test with Benjamini–Hochberg q < 0.01. The signed difference is the mean OC log2 intensity
     minus the mean OB log2 intensity.
+- id: day18_vs_day0_signed
+  experiment: day18_vs_day0
+  made_by: authors
+  gene_sets:
+  - LIT:EGGERS_SAOS2_OSTEOCYTE_LIKE_DAY18_PROTEOME_UP
+  - LIT:EGGERS_SAOS2_OSTEOCYTE_LIKE_DAY18_PROTEOME_DN
+  test_groups:
+  - test
+  reference_groups:
+  - reference
+  selection: Supplementary Table S5, IM vs OB. The full IM vs OB worksheet reports proteins passing a pairwise
+    Welch test at Benjamini–Hochberg q < 0.01. Positive differences indicate higher mean log2 intensity at day
+    18.
+  note: Curation assigned the two arms from the sign of the reported difference, mapped groups to HGNC symbols
+    and excluded genes with significant rows in both directions.
