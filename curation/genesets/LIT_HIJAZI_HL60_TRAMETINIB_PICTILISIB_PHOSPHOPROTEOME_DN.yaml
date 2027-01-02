@@ -6,45 +6,56 @@ taxon:
   label: Homo sapiens
 direction: DN
 n_genes: 211
-description: 'Human HL-60 promyelocytic leukemia cells. trametinib plus pictilisib (500 nM each) for 1 h versus
-  DMSO. Dataset 1, HL60 MEKi + PI3Ki_vs_HL60 Control. Curator selection used the reported P < 0.05 and absolute
+description: 'HL-60 promyelocytic leukemia cells received trametinib plus pictilisib (500 nM each) or DMSO for
+  1 h. Dataset 1, HL60 MEKi + PI3Ki_vs_HL60 Control. Curator selection used the reported P < 0.05 and absolute
   log2 fold change > 1. Every site label in a qualifying row specified serine, threonine or tyrosine. All listed
   accessions had to map to one HGNC gene. Genes with qualifying rows of both signs were excluded. The retained
   phosphopeptides had lower intensity after treatment. Of 360 qualifying source rows, 211 distinct genes were
   retained in this arm after mapping. The workbook reports P values without identifying them as adjusted. A change
   in phosphopeptide intensity can reflect phosphorylation or total protein abundance. This combination-versus-DMSO
   contrast cannot establish synergy or separate the drugs’ contributions. Source: https://pmc-oa-opendata.s3.amazonaws.com/PMC9184568.1/mmc2.zip'
+series: SERIES:HIJAZI_HL60_TRAMETINIB_PICTILISIB_PHOSPHOPROTEOME
+series_role: Lower phosphopeptide intensity after combined treatment, including ERK activation-loop sites and
+  TOR pathway effectors.
 contexts:
+- context_type: cell_line
+  term:
+    id: EFO:0002793
+    label: HL-60
+  role_note: The investigators measured phosphopeptides in HL-60 promyelocytic leukemia cells.
 - context_type: chemical_perturbagen
   term:
     id: CHEBI:65326
     label: pictrelisib
+  role_note: The treated cultures received 500 nM pictilisib as part of the 1 h combined exposure.
 - context_type: chemical_perturbagen
   term:
     id: CHEBI:75998
     label: trametinib
+  role_note: The treated cultures received 500 nM trametinib as part of the 1 h combined exposure.
 associations:
 - term:
-    id: GO:0000165
-    label: MAPK cascade
+    id: GO:0070371
+    label: ERK1 and ERK2 cascade
   aspect: biological_process
   category: core_process
   confidence: high
   specificity: broadly_expressed
   seed_source: curator_added
   recovery_status: annotation_supported
-  curator_note: 9 of 211 members carry human GO annotations to this term or its descendants, including MAPK1,
-    MAPK3, KSR1 and RAF1. The MAPK1 threonine 185 signal fell by 3.74 log2 units. Lower activation-loop phosphopeptides
-    of the two extracellular signal-regulated kinases are consistent with engagement of the MEK pathway.
+  curator_note: MAPK1, MAPK3 and MYC are the three annotated carriers among 211 DN genes. Dataset 1 reports log2
+    changes of −3.7447 for MAPK1 threonine 185 and −10.20 for MAPK3 tyrosine 204. Lower intensity at these activation-loop
+    sites is consistent with reduced ERK signaling after combined treatment.
   insight: confirmatory
   evidence:
   - reference: PMID:35513296
     reference_title: eEF2K Activity Determines Synergy to Cotreatment of Cancer Cells With PI3K and MEK Inhibitors.
-    supports: NEUTRAL
+    supports: SUPPORT
     evidence_source: IN_VITRO
-    explanation: The paper documents the experimental comparison. The signed membership comes from Dataset 1,
-      HL60 MEKi + PI3Ki_vs_HL60 Control. The GO interpretation is based on the listed proteins.
-    snippet: Phosphoproteomics experiments were performed in three biological replicates and two technical replicates
+    explanation: The paper reports lower p-ERK1/2 in the marker assays. Dataset 1 supplies the two site measurements
+      for the HL-60 combination contrast.
+    snippet: the activity markers p-ERK1/2 for MAPK pathway and p-AKT, p-PRAS40, p-p70S6K, and p-4EBP1 for PI3K-mTOR
+      pathway decreased as expected in all cell models
 - term:
     id: GO:0006417
     label: regulation of translation
@@ -56,35 +67,28 @@ associations:
   recovery_status: annotation_supported
   curator_note: 18 of 211 members carry human GO annotations to this term or its descendants, including EEF2K,
     EIF4EBP1, EIF4EBP2 and RPS6KB1. Changes extend from translation initiation regulators to the EEF2K tyrosine
-    69 peptide, which fell by 3.74 log2 units. This peptide is distinct from the inhibitory EEF2K sites studied
+    69 peptide, which fell by 3.7450 log2 units. This peptide is distinct from the inhibitory EEF2K sites studied
     in follow-up assays.
   insight: confirmatory
-  evidence:
-  - reference: PMID:35513296
-    reference_title: eEF2K Activity Determines Synergy to Cotreatment of Cancer Cells With PI3K and MEK Inhibitors.
-    supports: NEUTRAL
-    evidence_source: IN_VITRO
-    explanation: The paper documents the experimental comparison. The signed membership comes from Dataset 1,
-      HL60 MEKi + PI3Ki_vs_HL60 Control. The GO interpretation is based on the listed proteins.
-    snippet: Phosphoproteomics experiments were performed in three biological replicates and two technical replicates
 - term:
-    id: GO:0043491
-    label: phosphatidylinositol 3-kinase/protein kinase B signal transduction
+    id: GO:0031929
+    label: TOR signaling
   aspect: biological_process
-  category: marker_driven_plausible
-  confidence: low
+  category: core_process
+  confidence: high
   specificity: broadly_expressed
   seed_source: curator_added
   recovery_status: annotation_supported
-  curator_note: PIK3C2A is the sole annotated member among the 211 genes in this arm. PIK3C2A serine 259 fell
-    by 1.03 log2 units. A lower signal on this class II kinase does not establish direct inhibition by pictilisib,
-    which targets class I phosphoinositide 3-kinase.
+  curator_note: Eight of 211 DN genes carry human GO annotations to TOR signaling or its descendants. They include
+    EIF4EBP1, EIF4EBP2, LAMTOR1, LARP1, RPS6 and RPS6KB1. Dataset 1 reports lower signal for EIF4EBP1 threonine
+    46 (−1.54 log2 units) and RPS6KB1 threonine 444 (−3.50). These measurements link the response to TOR pathway
+    effectors.
   insight: confirmatory
   evidence:
   - reference: PMID:35513296
     reference_title: eEF2K Activity Determines Synergy to Cotreatment of Cancer Cells With PI3K and MEK Inhibitors.
-    supports: NEUTRAL
+    supports: SUPPORT
     evidence_source: IN_VITRO
-    explanation: The paper documents the experimental comparison. The signed membership comes from Dataset 1,
-      HL60 MEKi + PI3Ki_vs_HL60 Control. The GO interpretation is based on the listed proteins.
-    snippet: Phosphoproteomics experiments were performed in three biological replicates and two technical replicates
+    explanation: The authors report lower phosphorylation of PI3K–mTOR pathway markers. Dataset 1 establishes
+      which HL-60 phosphopeptides had lower intensity after the combined treatment.
+    snippet: p-AKT, p-PRAS40, p-p70S6K, and p-4EBP1 for PI3K-mTOR pathway decreased as expected in all cell models

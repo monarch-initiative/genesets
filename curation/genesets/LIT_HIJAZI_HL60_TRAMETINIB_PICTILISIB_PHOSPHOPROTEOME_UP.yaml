@@ -6,23 +6,34 @@ taxon:
   label: Homo sapiens
 direction: UP
 n_genes: 156
-description: 'Human HL-60 promyelocytic leukemia cells. trametinib plus pictilisib (500 nM each) for 1 h versus
-  DMSO. Dataset 1, HL60 MEKi + PI3Ki_vs_HL60 Control. Curator selection used the reported P < 0.05 and absolute
+description: 'HL-60 promyelocytic leukemia cells received trametinib plus pictilisib (500 nM each) or DMSO for
+  1 h. Dataset 1, HL60 MEKi + PI3Ki_vs_HL60 Control. Curator selection used the reported P < 0.05 and absolute
   log2 fold change > 1. Every site label in a qualifying row specified serine, threonine or tyrosine. All listed
   accessions had to map to one HGNC gene. Genes with qualifying rows of both signs were excluded. The retained
   phosphopeptides had higher intensity after treatment. Of 228 qualifying source rows, 156 distinct genes were
   retained in this arm after mapping. The workbook reports P values without identifying them as adjusted. A change
   in phosphopeptide intensity can reflect phosphorylation or total protein abundance. This combination-versus-DMSO
-  contrast cannot establish synergy or separate the drugs’ contributions. Source: https://pmc-oa-opendata.s3.amazonaws.com/PMC9184568.1/mmc2.zip'
+  contrast cannot establish synergy or separate the drugs’ contributions. The grouped GSK3B S9/S25 row increased
+  by 1.07 log2 units. This measurement cannot resolve phosphorylation of S9 alone. Source: https://pmc-oa-opendata.s3.amazonaws.com/PMC9184568.1/mmc2.zip'
+series: SERIES:HIJAZI_HL60_TRAMETINIB_PICTILISIB_PHOSPHOPROTEOME
+series_role: Higher phosphopeptide intensity after combined treatment, including proteins involved in splicing
+  and cell-cycle regulation.
 contexts:
+- context_type: cell_line
+  term:
+    id: EFO:0002793
+    label: HL-60
+  role_note: The investigators measured phosphopeptides in HL-60 promyelocytic leukemia cells.
 - context_type: chemical_perturbagen
   term:
     id: CHEBI:65326
     label: pictrelisib
+  role_note: The treated cultures received 500 nM pictilisib as part of the 1 h combined exposure.
 - context_type: chemical_perturbagen
   term:
     id: CHEBI:75998
     label: trametinib
+  role_note: The treated cultures received 500 nM trametinib as part of the 1 h combined exposure.
 associations:
 - term:
     id: GO:0000398
@@ -42,9 +53,9 @@ associations:
     reference_title: eEF2K Activity Determines Synergy to Cotreatment of Cancer Cells With PI3K and MEK Inhibitors.
     supports: NEUTRAL
     evidence_source: IN_VITRO
-    explanation: The paper documents the experimental comparison. The signed membership comes from Dataset 1,
-      HL60 MEKi + PI3Ki_vs_HL60 Control. The GO interpretation is based on the listed proteins.
-    snippet: Phosphoproteomics experiments were performed in three biological replicates and two technical replicates
+    explanation: The paper documents the exposure. The higher BUD13 and DDX5 phosphopeptide signals come from
+      the HL-60 combination column in Dataset 1.
+    snippet: treated for 1 h with MEKi and PI3Ki at 500 nM individually or in combination
 - term:
     id: GO:0051726
     label: regulation of cell cycle
@@ -58,32 +69,3 @@ associations:
     CLSPN and KIF2C. A higher CLSPN serine 723 peptide accompanies increases on proteins involved in the cell
     cycle. This acute time point does not demonstrate an altered cell-cycle distribution.
   insight: confirmatory
-  evidence:
-  - reference: PMID:35513296
-    reference_title: eEF2K Activity Determines Synergy to Cotreatment of Cancer Cells With PI3K and MEK Inhibitors.
-    supports: NEUTRAL
-    evidence_source: IN_VITRO
-    explanation: The paper documents the experimental comparison. The signed membership comes from Dataset 1,
-      HL60 MEKi + PI3Ki_vs_HL60 Control. The GO interpretation is based on the listed proteins.
-    snippet: Phosphoproteomics experiments were performed in three biological replicates and two technical replicates
-- term:
-    id: GO:0043491
-    label: phosphatidylinositol 3-kinase/protein kinase B signal transduction
-  aspect: biological_process
-  category: marker_driven_plausible
-  confidence: low
-  specificity: broadly_expressed
-  seed_source: curator_added
-  recovery_status: annotation_supported
-  curator_note: GSK3B is the sole annotated member among the 156 genes in this arm. The workbook groups serine
-    9 and serine 25 on a single GSK3B row. It supports a higher peptide signal but cannot attribute the change
-    independently to both residues.
-  insight: confirmatory
-  evidence:
-  - reference: PMID:35513296
-    reference_title: eEF2K Activity Determines Synergy to Cotreatment of Cancer Cells With PI3K and MEK Inhibitors.
-    supports: NEUTRAL
-    evidence_source: IN_VITRO
-    explanation: The paper documents the experimental comparison. The signed membership comes from Dataset 1,
-      HL60 MEKi + PI3Ki_vs_HL60 Control. The GO interpretation is based on the listed proteins.
-    snippet: Phosphoproteomics experiments were performed in three biological replicates and two technical replicates
