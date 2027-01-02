@@ -13,8 +13,9 @@ provenance:
   - full_text
   - supplement
   review_status: draft
-summary: The 48-hour whole-cell comparison uses three split cultures of one donor pool. The pooled design does not
-  estimate between-donor variation.
+summary: The 48-hour whole-cell comparison uses three split cultures of one donor pool. The pooled design does
+  not estimate between-donor variation. This record also covers 24 h of orbital flow versus synchronized static
+  culture in Human blood outgrowth endothelial cells.
 experiments:
 - id: cultures
   description: Human blood outgrowth endothelial cells exposed to flow for 48 h versus time-matched static culture.
@@ -43,6 +44,21 @@ experiments:
     quotes:
     - reference: PMID:32332107
       snippet: a pool of BOECs from 3 healthy donors was split in 3
+- id: flow_24h
+  description: Human blood outgrowth endothelial cells. 24 h of orbital flow versus synchronized static culture.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: proteomics
+  groups:
+  - id: test
+    label: Orbital flow, 24 hours
+    n_samples: 3
+  - id: reference
+    label: Static culture, 24 hours
+    n_samples: 3
+  replicate_unit: Pool of donor-derived endothelial cells
+  design: Three cultures were split from one pool of blood outgrowth endothelial cells derived from three donors.
 gene_lists:
 - id: signed_abundance
   made_by: authors
@@ -70,3 +86,15 @@ gene_lists:
     quotes:
     - reference: PMID:32332107
       snippet: A Benjamini-Hochberg multiple testing correction was applied to the p values.
+- id: flow_24h_signed
+  experiment: flow_24h
+  made_by: curator
+  gene_sets:
+  - LIT:BEGUIN_BOEC_FLOW_24H_PROTEOME_UP
+  - LIT:BEGUIN_BOEC_FLOW_24H_PROTEOME_DN
+  test_groups:
+  - test
+  reference_groups:
+  - reference
+  selection: Supplementary Table S1, ProteinData, 24h block. The 24h Significant flag identifies author-selected
+    protein groups. The mean of the available A, B and C log2 flow/static ratios determines direction.
