@@ -1,0 +1,120 @@
+gene_set_id: LIT:BUSH_MCF7_DMOG_VS_HYPOXIA_PROTEOME_UP
+gene_set_name: BUSH_MCF7_DMOG_VS_HYPOXIA_PROTEOME_UP
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 36
+description: 'Human MCF-7 breast carcinoma cells. 1 mM dimethyloxalylglycine in normoxia versus 0.5% oxygen, both
+  for 16 h. Supplementary Tables S10 and S11. The authors selected significant heavy/medium dimethyl-label ratios
+  by a Perseus one-sample test (s0 = 0.01, Benjamini–Hochberg FDR < 0.05). Positive log2 ratios denote higher
+  abundance with DMOG and negative ratios higher abundance with hypoxia. UP proteins were more abundant with DMOG
+  than under low oxygen. Of 36 qualifying source rows, 36 distinct genes were retained in this arm after mapping.
+  Both arms are active treatments. Their difference measures neither treatment’s response relative to untreated
+  normoxia. Source: https://pmc-oa-opendata.s3.amazonaws.com/PMC7317498.1/CBIC-21-1647-s001.pdf'
+contexts:
+- context_type: cell_line
+  term:
+    id: EFO:0001203
+    label: MCF-7
+associations:
+- term:
+    id: GO:0022626
+    label: cytosolic ribosome
+  aspect: cellular_component
+  category: core_component
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: 3 of 36 members carry human GO annotations to this term or its descendants, including RPL19, RPL29
+    and RPL37A. These large-subunit proteins had higher abundance with DMOG. The authors describe less suppression
+    of translation with DMOG than under hypoxia. Protein abundance alone does not measure the translation rate.
+  insight: confirmatory
+  evidence:
+  - reference: PMID:31919953
+    reference_title: 'Quantitative MS-Based Proteomics: Comparing the MCF-7 Cellular Response to Hypoxia and a
+      2-Oxoglutarate Analogue.'
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    explanation: The paper reports this relative difference for DMOG versus low oxygen. The three ribosomal proteins
+      in Table S10 identify the component in the higher-DMOG arm.
+    snippet: possibly less effective in suppressing translational processes
+- term:
+    id: GO:0000398
+    label: mRNA splicing, via spliceosome
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: 4 of 36 members carry human GO annotations to this term or its descendants, including DDX46, DDX5
+    and PRPF3. Several spliceosome-associated proteins occur on this side of the contrast. Their abundance does
+    not establish altered splice-site use.
+  insight: confirmatory
+  evidence:
+  - reference: PMID:31919953
+    reference_title: 'Quantitative MS-Based Proteomics: Comparing the MCF-7 Cellular Response to Hypoxia and a
+      2-Oxoglutarate Analogue.'
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    explanation: The paper documents the experimental comparison. The signed membership comes from Supplementary
+      Tables S10 and S11. The GO interpretation is based on the listed proteins.
+    snippet: This analysis found 36 proteins to be significantly more abundant in the DMOG‐treated cells and 67
+      proteins to be significantly more abundant in the hypoxia‐treated cells.
+- term:
+    id: GO:0006099
+    label: tricarboxylic acid cycle
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: 2 of 36 members carry human GO annotations to this term or its descendants, including DLD and
+    IDH3B. These two mitochondrial enzymes provide limited evidence for a difference in the protein complement
+    of the cycle. Flux was not assayed.
+  insight: confirmatory
+  evidence:
+  - reference: PMID:31919953
+    reference_title: 'Quantitative MS-Based Proteomics: Comparing the MCF-7 Cellular Response to Hypoxia and a
+      2-Oxoglutarate Analogue.'
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    explanation: The paper documents the experimental comparison. The signed membership comes from Supplementary
+      Tables S10 and S11. The GO interpretation is based on the listed proteins.
+    snippet: This analysis found 36 proteins to be significantly more abundant in the DMOG‐treated cells and 67
+      proteins to be significantly more abundant in the hypoxia‐treated cells.
+published_analyses:
+- reference: PMID:31919953
+  reference_title: 'Quantitative MS-Based Proteomics: Comparing the MCF-7 Cellular Response to Hypoxia and a 2-Oxoglutarate
+    Analogue.'
+  analysis_role: original
+  tool: Perseus
+  method: Fisher exact test
+  annotation_source: GO and KEGG
+  membership_size: 36
+  membership_note: The 36 significant protein groups from the direct DMOG versus hypoxia comparison (higher with
+    DMOG).
+  summary: The paper reports no significantly overrepresented GO or KEGG terms using the signed list at the primary
+    cutoff.
+- reference: PMID:31919953
+  reference_title: 'Quantitative MS-Based Proteomics: Comparing the MCF-7 Cellular Response to Hypoxia and a 2-Oxoglutarate
+    Analogue.'
+  analysis_role: original
+  tool: Perseus
+  method: Fisher exact test
+  annotation_source: Gene Ontology
+  membership_size: 196
+  membership_note: Table S5 selected 196 proteins with the broader numerical-column threshold (−log P > 2.5).
+    The authors counted 3,365 quantified proteins in the background. The curated UP arm consists of the 36 proteins
+    in Table S10.
+  correction: Benjamini–Hochberg FDR
+  correction_status: corrected
+  data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC7317498.1/CBIC-21-1647-s001.pdf
+  summary: The broader analysis reported translation and disassembly terms.
+  reported_terms:
+  - reported_label: macromolecular complex disassembly
+    p_adjust: 0.0012692
