@@ -1,0 +1,127 @@
+gene_set_id: LIT:SAHIN_2026_PET_MICROPLASTIC_PIG_OVARY_UP
+gene_set_name: SAHIN_2026_PET_MICROPLASTIC_PIG_OVARY_UP
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9823
+  label: Sus scrofa
+direction: UP
+series: SERIES:SAHIN_2026_PET_MICROPLASTIC_PIG_OVARY
+series_role: up
+n_genes: 140
+description: >-
+  Genes higher in the ovaries of immature gilts fed a high dose of
+  polyethylene terephthalate (PET) microplastics than in controls (five
+  gilts a group sequenced; the methods say PCA outliers were removed before
+  DESeq2 but not how many), from Sahin et al. (Front Mol Biosci 2026, PMID:43236007,
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC13895959/). The low dose gave no
+  differentially expressed genes.
+  MEMBERSHIP: Table 1, mRNA DEGs sheet, DESeq2 adjusted p below 0.05 and
+  absolute log2 fold change above 0.58, positive fold change: 140 genes
+  with symbols (unnamed Ensembl genes dropped).
+  DESIGN AND BACKGROUND: topGO weight01 with Fisher's test; terms were
+  reported at p below 0.05 with no multiple-testing correction.
+  INTERPRETATION: many of the strongest up genes are nervous system
+  markers: astrocyte (GFAP, AQP4), oligodendrocyte and myelin (PLP1, MBP,
+  UGT8, TUBB4A), and neuronal (ATP1A3, GRM3, GABRG1, CNTN1); myelination is
+  8.7-fold over the genome. One possible reading is nervous tissue present
+  unevenly between fragments, but the miRNA results conflict with it: the
+  neural miRNAs (miR-124, miR-9, miR-219, miR-7) are among the largest
+  changes and go down in the high-dose group. Both tables follow the
+  paper's stated directions (41 of 58 miRNAs up, as the text says; TXNIP up
+  and ADRA2A down in both text and table), so this is not a sign mix-up.
+  Uneven nervous tissue should move both the same way, unless the mRNA and
+  small RNA libraries came from different fragments, which the paper does
+  not say. Per-sample counts were not released, so none of this was
+  tested. An interferon group (CXCL10, IFIT1, IFIT3, IFI44L, RSAD2) and the
+  adrenal enzyme CYP21A2 are also up.
+contexts:
+- term:
+    id: UBERON:0000992
+    label: ovary
+  context_type: anatomical_structure
+  role_note: Ovarian fragments from 8-week-old Duroc x Pietrain gilts, bulk poly(A) RNA-seq.
+associations:
+- term:
+    id: GO:0042552
+    label: myelination
+  seed_source: curator_added
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  specificity: cell_type_specific
+  recovery_status: annotation_supported
+  curator_note: >-
+    Five carriers (CNTN1, HYCC1, MBP, PLP1, UGT8), 8.7-fold over the genome
+    (symbols matched to human GOA). The ovary has no myelinating cells, so
+    these genes may come from nervous tissue in some fragments rather than
+    from ovarian cells; untested, and the neural miRNAs moving the other way
+    argue against it. Not among the authors' terms.
+- term:
+    id: GO:0051607
+    label: defense response to virus
+  seed_source: curator_added
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  specificity: broadly_expressed
+  recovery_status: annotation_supported
+  curator_note: >-
+    Six carriers (CXCL10, IFI44L, IFIT1, IFIT3, PLSCR1, RSAD2), 3.9-fold
+    over the genome. The authors' leukocyte activation and response to
+    biotic stimulus terms point to the same interferon genes.
+- term:
+    id: GO:0007189
+    label: adenylate cyclase-activating G protein-coupled receptor signaling pathway
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: nonspecific
+  confidence: medium
+  specificity: broadly_expressed
+  recovery_status: annotation_supported
+  artifact_cause: wrong_biology
+  curator_note: >-
+    The authors' top term (eight genes, uncorrected p about 0.002), on the
+    combined up and down list. Here three carriers (CALCRL, CXCL10, CXCL9),
+    2.5-fold over the genome (p about 0.1); the chemokines are interferon
+    genes, not adenylate cyclase signalling.
+  evidence:
+  - reference: PMID:43236007
+    reference_title: Oral exposure to PET microplastics disrupts global transcriptomic profile of immature porcine ovary
+    supports: SUPPORT
+    evidence_source: MODEL_ORGANISM
+    snippet: Notably, genes involved in adenylate cyclase-activating G protein-coupled receptor signaling
+    explanation: The authors' highlighted GO result.
+published_analyses:
+- reference: PMID:43236007
+  reference_title: Oral exposure to PET microplastics disrupts global transcriptomic profile of immature porcine ovary
+  analysis_role: original
+  tool: topGO
+  method: >-
+    topGO weight01 with Fisher's test on the combined DEG list (plus genes
+    paired with differentially expressed miRNAs and lncRNAs), org.Ss.eg.db;
+    terms kept at p below 0.05.
+  annotation_source: GO
+  membership_size: 216
+  membership_note: The paper reports 216 up genes; Table 1 lists 220, 140 with symbols.
+  correction: none
+  correction_status: uncorrected
+  flaws:
+  - type: direction_pooled
+    note: Run on the combined list of differentially expressed genes.
+  significance_threshold: 0.05
+  data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13895959/
+  summary: >-
+    Table 1 mRNA GO sheet: top terms adenylate cyclase-activating G
+    protein-coupled receptor signaling, chloride transport, regulation of
+    exocytosis, antimicrobial humoral response and cell-cell signaling, all
+    at uncorrected p values.
+  snippet: Significant GO terms (p < 0.05) were reported
+  reported_terms:
+  - reported_label: adenylate cyclase-activating G protein-coupled receptor signaling pathway
+    reported_id: GO:0007189
+    term:
+      id: GO:0007189
+      label: adenylate cyclase-activating G protein-coupled receptor signaling pathway
+    p_value: 0.0017
+    significant: true
+    authors_stance: highlighted

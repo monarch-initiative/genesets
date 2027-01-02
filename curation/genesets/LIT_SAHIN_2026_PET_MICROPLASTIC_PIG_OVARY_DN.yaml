@@ -1,0 +1,89 @@
+gene_set_id: LIT:SAHIN_2026_PET_MICROPLASTIC_PIG_OVARY_DN
+gene_set_name: SAHIN_2026_PET_MICROPLASTIC_PIG_OVARY_DN
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9823
+  label: Sus scrofa
+direction: DN
+series: SERIES:SAHIN_2026_PET_MICROPLASTIC_PIG_OVARY
+series_role: down
+n_genes: 397
+description: >-
+  Genes lower in the ovaries of immature gilts fed a high dose of PET
+  microplastics than in controls (five gilts a group sequenced; PCA outliers
+  were removed before DESeq2, number not stated), from Sahin et al. (Front
+  Mol Biosci 2026, PMID:43236007,
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC13895959/).
+  MEMBERSHIP: Table 1, mRNA DEGs sheet, DESeq2 adjusted p below 0.05 and
+  absolute log2 fold change above 0.58, negative fold change: 397 genes with
+  symbols.
+  DESIGN AND BACKGROUND: as for the up list; GO terms at uncorrected p.
+  INTERPRETATION: the strongest down genes include surface epithelium and
+  mesothelium markers (EHF, TACSTD2, UPK3B) and LGR5, which fits a shift in
+  how much surface tissue each fragment held as much as a PET effect. Sterol
+  synthesis genes (DHCR7, FDPS, INSIG1, MVD) give steroid biosynthetic
+  process 4.2-fold over the genome (p about 0.003, uncorrected); the
+  authors' adenylate cyclase signalling term has five carriers here
+  (ADRA2A, DGKQ, GCGR, LPAR3, MC3R), 1.5-fold (p about 0.25).
+contexts:
+- term:
+    id: UBERON:0000992
+    label: ovary
+  context_type: anatomical_structure
+  role_note: Ovarian fragments from 8-week-old Duroc x Pietrain gilts, bulk poly(A) RNA-seq.
+associations:
+- term:
+    id: GO:0006694
+    label: steroid biosynthetic process
+  seed_source: curator_added
+  aspect: biological_process
+  category: supporting_process
+  confidence: low
+  specificity: broadly_expressed
+  recovery_status: annotation_supported
+  curator_note: >-
+    Six carriers (CACNA1H, DHCR7, FDPS, INSIG1, MVD, SDR42E2), 4.2-fold over
+    the genome (p about 0.003, uncorrected; symbols matched to human GOA).
+    The most coherent signal in the down list, and not one the authors
+    report.
+- term:
+    id: GO:0007189
+    label: adenylate cyclase-activating G protein-coupled receptor signaling pathway
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: nonspecific
+  confidence: medium
+  specificity: broadly_expressed
+  recovery_status: annotation_supported
+  curator_note: >-
+    The authors' top term, carried in this list by ADRA2A, DGKQ, GCGR,
+    LPAR3 and MC3R: 1.5-fold over the genome (p about 0.25). It reached
+    p 0.002 only on the combined list and without correction.
+  evidence:
+  - reference: PMID:43236007
+    reference_title: Oral exposure to PET microplastics disrupts global transcriptomic profile of immature porcine ovary
+    supports: SUPPORT
+    evidence_source: MODEL_ORGANISM
+    snippet: Notably, genes involved in adenylate cyclase-activating G protein-coupled receptor signaling
+    explanation: The authors' highlighted GO result, which names ADRA2A from this list.
+published_analyses:
+- reference: PMID:43236007
+  reference_title: Oral exposure to PET microplastics disrupts global transcriptomic profile of immature porcine ovary
+  analysis_role: original
+  tool: topGO
+  method: >-
+    topGO weight01 with Fisher's test on the combined DEG list, org.Ss.eg.db;
+    terms kept at p below 0.05.
+  annotation_source: GO
+  membership_size: 488
+  membership_note: The paper reports 488 down genes; Table 1 lists 483, 397 with symbols.
+  correction: none
+  correction_status: uncorrected
+  flaws:
+  - type: direction_pooled
+    note: Up and down genes were tested together.
+  significance_threshold: 0.05
+  data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13895959/
+  summary: >-
+    Up and down genes were tested together; see the up set for the terms.
+  snippet: Enrichment was tested using the weight01 algorithm with Fisher
