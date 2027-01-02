@@ -1,0 +1,66 @@
+study_id: PMID:38256121
+title: Temporal Quantitative Proteomic and Phosphoproteomic Profiling of SH-SY5Y and IMR-32 Neuroblastoma Cells
+  during All-Trans-Retinoic Acid-Induced Neuronal Differentiation.
+year: 2024
+publication_status:
+  status: current
+  checked_on: '2027-01-02'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2027-01-02'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: Leung et al. followed total protein and phosphopeptide abundance during retinoic acid induction in two
+  neuroblastoma lines. This record documents the IMR-32 day-three protein comparison.
+experiments:
+- id: comparison
+  description: Human IMR-32 neuroblastoma cells. 8 µM all-trans-retinoic acid at day 3 versus the pre-induction
+    culture at day 0.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: proteomics
+  replicate_unit: IMR-32 cell culture
+  groups:
+  - id: test
+    label: IMR-32, three days after retinoic acid induction
+  - id: reference
+    label: IMR-32, day zero before induction
+  assessments:
+  - item: comparison_group
+    finding: problem
+    effect: weakens
+    note: The three-day ratios use the day-zero pre-induction culture as reference. Without a three-day vehicle
+      arm in that contrast, culture time and retinoic acid exposure contribute together.
+gene_lists:
+- id: signed_proteins
+  experiment: comparison
+  made_by: curator
+  gene_sets:
+  - LIT:LEUNG_IMR32_RETINOIC_ACID_DAY3_PROTEOME_UP
+  - LIT:LEUNG_IMR32_RETINOIC_ACID_DAY3_PROTEOME_DN
+  test_groups:
+  - test
+  reference_groups:
+  - reference
+  selection: Supplementary Table S4, IMR DEPs, 3 Days / 0 Days. The IMR-32 three-day abundance ratio and its matched
+    adjusted P ≤ 0.05 define the two arms. Ratios above one indicate higher abundance after induction.
+enrichment_analyses:
+- id: imr32_day3_david
+  gene_lists:
+  - signed_proteins
+  tool: DAVID 2021
+  annotation_source: Gene Ontology biological process
+  background: Proteins identified in IMR-32 cells, as reported in Table S5
+  n_background: 4196
+  assessments:
+  - item: direction_separated
+    finding: ok
+    note: Table S5 provides separate IMR-32 three-day lists and reports the list and population totals for each.
+  - item: multiple_testing
+    finding: not_reported
+    note: The DAVID results show a PValue column. An adjustment of those term-level P values is not documented
+      in the table.

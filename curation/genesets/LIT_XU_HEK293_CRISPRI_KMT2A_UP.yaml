@@ -1,0 +1,91 @@
+gene_set_id: LIT:XU_HEK293_CRISPRI_KMT2A_UP
+gene_set_name: XU_HEK293_CRISPRI_KMT2A_UP
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: UP
+n_genes: 41
+description: 41 genes met the higher-expression cutoff in the Xu et al. data after KMT2A CRISPRi in human HEK293-idCas9
+  cells, compared with cells with non-targeting guides. Use Supplementary Table 10, worksheet supplementary_table10,
+  perturbation KMT2A, after seven days of CRISPRi. Retain steady-state DEGs with qval < 0.05 and max.CPM.between.KD.NTC
+  ≥ 5. Select DEGs_FC ≥ 1.5 (UP) or ≤ 2/3 (DN) and verify DEGs_direction. The authors included perturbations
+  with at least 50 cells. Map approved HGNC symbols and unambiguous historical names, then collapse duplicates
+  per arm. HGNC snapshot 2026-12-26. Data file SHA-256 23a0a3f50cec9f37046626d974d090ce0efcf74f58354adf13ae4731de04a9bc.
+  HGNC locus groups in this arm include non-coding RNA (1), protein-coding gene (39), pseudogene (1). GO terms
+  describe annotated members within this list.
+series: SERIES:XU_HEK293_CRISPRI_KMT2A
+series_role: Higher RNA abundance after KMT2A CRISPRi
+contexts:
+- context_type: cell_line
+  term:
+    id: CLO:0001230
+    label: HEK293
+  role_note: The authors used the inducible CRISPRi derivative of HEK293.
+- context_type: genetic_perturbation
+  term:
+    id: PR:Q03164
+    label: histone-lysine N-methyltransferase 2A (human)
+  role_note: Supplementary Table 10 reports KMT2A RNA at a ratio of 0.240 relative to non-targeting cells.
+associations:
+- term:
+    id: GO:0055085
+    label: transmembrane transport
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: 5 of 41 genes carry this annotation. SLC2A10, ABCA2 and TRPA1 exemplify higher transport-associated
+    transcripts. The members cover different substrates and membrane compartments.
+  evidence:
+  - reference: url:https://pmc-oa-opendata.s3.amazonaws.com/PMC10961254.1/41587_2023_1948_MOESM3_ESM.xlsx
+    reference_title: Xu et al., Supplementary Table 10, supplementary_table10, perturbation KMT2A
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: 'Perturbed to control RNA abundance ratio for annotated members: SLC2A10 6.983, ABCA2 5.26,
+      TRPA1 4.444, FXYD5 1.759, GRID1 1.598.'
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human UniProt Gene Ontology annotations, August 2026
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: With is_a and part_of propagation, 5/41 UP genes and 1/16 DN genes have this annotation. Denominators
+      include all selected genes.
+  - reference: PMID:37749268
+    reference_title: Dissecting key regulators of transcriptome kinetics through scalable single-cell RNA profiling
+      of pooled CRISPR screens.
+    evidence_source: COMPUTATIONAL
+    supports: NEUTRAL
+    snippet: Filtered DEGs between perturbations with cell number ≥50 and NTC.
+    explanation: The paper identifies the screen or comparison. The deposited data and GAF supply the member
+      evidence.
+- term:
+    id: GO:0006357
+    label: regulation of transcription by RNA polymerase II
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: Five of 41 higher transcripts encode proteins annotated to this process. The human GAF assigns
+    ETV7, ZNF764 and BCL7B to this term directly. AGRN and PTMS are included through the child term for positive
+    regulation of transcription by RNA polymerase II. These annotations do not establish direct regulation
+    by the targeted modifier.
+  evidence:
+  - reference: url:https://pmc-oa-opendata.s3.amazonaws.com/PMC10961254.1/41587_2023_1948_MOESM3_ESM.xlsx
+    reference_title: Xu et al., Supplementary Table 10, supplementary_table10, perturbation KMT2A
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: 'Perturbed to control RNA abundance ratio for annotated members: ETV7 6.663, AGRN 4.55, ZNF764
+      2.301, BCL7B 1.776, PTMS 1.551.'
+  - reference: url:https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz
+    reference_title: Human UniProt Gene Ontology annotations, August 2026
+    evidence_source: COMPUTATIONAL
+    supports: SUPPORT
+    explanation: With is_a and part_of propagation, 5/41 UP genes and 4/16 DN genes have this annotation. Denominators
+      include all selected genes. The child-term annotations for AGRN and PTMS are GO:0045944, with evidence
+      codes ISS and IBA, respectively.
