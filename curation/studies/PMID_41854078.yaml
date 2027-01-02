@@ -1,0 +1,288 @@
+study_id: PMID:41854078
+title: Transient SUMOylation inhibition in human pre-adipocytes stably imprints a transcriptional beiging
+  fate.
+year: 2026
+publication_status:
+  status: current
+  checked_on: '2026-12-31'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2026-12-31'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: Nothnagel et al. assayed the persistent expression response after transient inhibition of SUMOylation
+  in human preadipocytes. The RNA measurement follows drug washout and differentiation. The RNA contrast
+  uses one immortalized preadipocyte line and does not estimate variation between donors.
+experiments:
+- id: rosi_after_tak
+  description: The day-21 RNA profile measures differentiated human A41hWAT-SVF adipocytes. The 0.5 µM
+    priming treatment was washed out before differentiation. 48-hour TAK-981 priming followed by rosiglitazone
+    throughout differentiation versus identical TAK-981 priming followed by rosiglitazone during the first
+    seven days only.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: bulk_rna_seq
+  replicate_unit: A41hWAT-SVF cell culture
+  groups:
+  - id: rosi_after_tak_test
+    label: 48-hour TAK-981 priming followed by rosiglitazone throughout differentiation
+  - id: rosi_after_tak_ref
+    label: identical TAK-981 priming followed by rosiglitazone during the first seven days only
+- id: tak_extended_rosi
+  description: Human A41hWAT-SVF-derived adipocytes. 0.5 µM TAK-981 priming for 48 hours versus DMSO priming.
+    Both groups received rosiglitazone throughout differentiation. Day-21 RNA measures a response that
+    persisted after washout in this immortalized cell line.
+  assay: bulk_rna_seq
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  replicate_unit: A41hWAT-SVF culture
+  groups:
+  - id: tak_extended_rosi_test
+    label: 0.5 µM TAK-981 priming for 48 hours
+  - id: tak_extended_rosi_control
+    label: DMSO priming
+- id: rosi
+  description: Human A41hWAT-SVF-derived adipocytes. rosiglitazone throughout differentiation versus rosiglitazone
+    during the first seven days only. Both groups received the same initial induction. RNA was collected
+    at day 21, without TAK-981 priming in either arm.
+  assay: bulk_rna_seq
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  replicate_unit: Independent culture of the human A41hWAT-SVF line
+  groups:
+  - id: treated
+    label: rosiglitazone throughout differentiation
+  - id: reference
+    label: rosiglitazone during the first seven days only
+- id: expression
+  description: Cells received TAK-981 or DMSO for 48 h before washout and adipogenic induction. Both groups
+    received the standard differentiation regimen. RNA-seq was performed on the resulting adipocytes on
+    day 21.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: bulk_rna_seq
+  replicate_unit: Biological replicate of an hTERT A41hWAT-SVF culture assayed after differentiation.
+  groups:
+  - id: treated
+    label: 0.5 µM TAK-981 priming
+  - id: control
+    label: DMSO priming
+gene_lists:
+- id: rosi_after_tak_up
+  experiment: rosi_after_tak
+  made_by: curator
+  test_groups:
+  - rosi_after_tak_test
+  reference_groups:
+  - rosi_after_tak_ref
+  direction: UP
+  n_genes: 576
+  selection: Supplementary Table 2, worksheet “deseq_TAKrosi_TAK_deseq2_result”. Select DESeq2 rows at
+    adjusted P < 0.05 and absolute log2 fold change > 1. This list contains the higher rows after mapping.
+  gene_sets:
+  - LIT:NOTHNAGEL_ADIPOCYTE_EXTENDED_ROSIGLITAZONE_AFTER_TAK981_UP
+- id: rosi_after_tak_dn
+  experiment: rosi_after_tak
+  made_by: curator
+  test_groups:
+  - rosi_after_tak_test
+  reference_groups:
+  - rosi_after_tak_ref
+  direction: DN
+  n_genes: 387
+  selection: Supplementary Table 2, worksheet “deseq_TAKrosi_TAK_deseq2_result”. Select DESeq2 rows at
+    adjusted P < 0.05 and absolute log2 fold change > 1. This list contains the lower rows after mapping.
+  gene_sets:
+  - LIT:NOTHNAGEL_ADIPOCYTE_EXTENDED_ROSIGLITAZONE_AFTER_TAK981_DN
+- id: tak_extended_rosi_up
+  experiment: tak_extended_rosi
+  made_by: authors
+  test_groups:
+  - tak_extended_rosi_test
+  reference_groups:
+  - tak_extended_rosi_control
+  selection: Supplementary Table 2, worksheet “deseq_TAKrosi_rosi_deseq2_r”. Use absolute log2 fold change
+    > 1 and adjusted P < 0.05. Keep the positive rows.
+  gene_sets:
+  - LIT:NOTHNAGEL_ADIPOCYTE_TAK981_WITH_EXTENDED_ROSIGLITAZONE_UP
+- id: tak_extended_rosi_dn
+  experiment: tak_extended_rosi
+  made_by: authors
+  test_groups:
+  - tak_extended_rosi_test
+  reference_groups:
+  - tak_extended_rosi_control
+  selection: Supplementary Table 2, worksheet “deseq_TAKrosi_rosi_deseq2_r”. Use absolute log2 fold change
+    > 1 and adjusted P < 0.05. Keep the negative rows.
+  gene_sets:
+  - LIT:NOTHNAGEL_ADIPOCYTE_TAK981_WITH_EXTENDED_ROSIGLITAZONE_DN
+- id: rosi_up
+  experiment: rosi
+  made_by: authors
+  test_groups:
+  - treated
+  reference_groups:
+  - reference
+  selection: Supplementary Table 2, worksheet “deseq_rosi_DMSO_deseq2_resu”. Supplementary Table 2. Absolute
+    log2 fold change > 1 and adjusted P < 0.05. This record describes the higher rows.
+  gene_sets:
+  - LIT:NOTHNAGEL_A41HWAT_SVF_EXTENDED_ROSIGLITAZONE_UP
+- id: rosi_dn
+  experiment: rosi
+  made_by: authors
+  test_groups:
+  - treated
+  reference_groups:
+  - reference
+  selection: Supplementary Table 2, worksheet “deseq_rosi_DMSO_deseq2_resu”. Supplementary Table 2. Absolute
+    log2 fold change > 1 and adjusted P < 0.05. This record describes the lower rows.
+  gene_sets:
+  - LIT:NOTHNAGEL_A41HWAT_SVF_EXTENDED_ROSIGLITAZONE_DN
+- id: up
+  made_by: authors
+  experiment: expression
+  test_groups:
+  - treated
+  reference_groups:
+  - control
+  selection: Supplementary Table 2, UP rows. The signed deseq_TAK_DMSO_deseq2_results worksheet was filtered
+    at adjusted P < 0.05 and absolute log2 fold change > 1. Ensembl
+    rows without a unique approved HGNC symbol were excluded.
+  gene_sets:
+  - LIT:NOTHNAGEL_A41HWAT_SVF_TAK981_PRIMING_UP
+- id: down
+  made_by: authors
+  experiment: expression
+  test_groups:
+  - treated
+  reference_groups:
+  - control
+  selection: Supplementary Table 2, DN rows. The signed deseq_TAK_DMSO_deseq2_results worksheet was filtered
+    at adjusted P < 0.05 and absolute log2 fold change > 1. Ensembl
+    rows without a unique approved HGNC symbol were excluded.
+  gene_sets:
+  - LIT:NOTHNAGEL_A41HWAT_SVF_TAK981_PRIMING_DN
+enrichment_analyses:
+- id: rosi_after_tak_up_go
+  gene_lists:
+  - rosi_after_tak_up
+  tool: clusterProfiler
+  method: Supplementary Table 3, worksheet “TAKrosi_vs_TAK_up_GO_BP_simplif”. Direction-specific GO biological-process
+    enrichment.
+  assessments:
+  - item: direction_separated
+    finding: ok
+    note: The named panel or worksheet reports this arm separately.
+  - item: multiple_testing
+    finding: ok
+    note: The enrichment workbook supplies adjusted P values for the reported terms.
+- id: rosi_after_tak_dn_go
+  gene_lists:
+  - rosi_after_tak_dn
+  tool: clusterProfiler
+  method: Supplementary Table 3, worksheet “TAKrosi_vs_TAK_down_GO_BP_simpl”. Direction-specific GO biological-process
+    enrichment.
+  assessments:
+  - item: direction_separated
+    finding: ok
+    note: The named panel or worksheet reports this arm separately.
+  - item: multiple_testing
+    finding: ok
+    note: The enrichment workbook supplies adjusted P values for the reported terms.
+- id: tak_extended_rosi_go_up
+  gene_lists:
+  - tak_extended_rosi_up
+  tool: clusterProfiler 4.12.6
+  method: Supplementary Table 3, TAKrosi_vs_rosi_up_GO_BP_si. GO biological-process over-representation
+    in the higher arm.
+  assessments:
+  - item: direction_separated
+    finding: ok
+    note: The supplement identifies this direction and lists participating genes on the matching arm.
+  - item: multiple_testing
+    finding: ok
+    note: Supplementary Table 3 reports raw and multiplicity-adjusted P values in separate columns.
+- id: tak_extended_rosi_go_dn
+  gene_lists:
+  - tak_extended_rosi_dn
+  tool: clusterProfiler 4.12.6
+  method: Supplementary Table 3, TAKrosi_vs_rosi_down_GO_BP_. GO biological-process over-representation
+    in the lower arm.
+  assessments:
+  - item: direction_separated
+    finding: ok
+    note: The supplement identifies this direction and lists participating genes on the matching arm.
+  - item: multiple_testing
+    finding: ok
+    note: Supplementary Table 3 reports raw and multiplicity-adjusted P values in separate columns.
+- id: rosi_go_up
+  gene_lists:
+  - rosi_up
+  method: Supplementary Table 3, worksheet Rosi_vs_DMSO_up_GO_BP_simpl. GO over-representation analysis
+    for the higher transcripts.
+  assessments:
+  - item: direction_separated
+    finding: ok
+    note: The cited worksheet reports this direction separately.
+  - item: multiple_testing
+    finding: ok
+    note: The worksheet reports p.adjust. The methods describe selecting representative terms with the
+      lowest BH-adjusted P.
+- id: rosi_go_dn
+  gene_lists:
+  - rosi_dn
+  method: Supplementary Table 3, worksheet Rosi_vs_DMSO_down_GO_BP_sim. GO over-representation analysis
+    for the lower transcripts.
+  assessments:
+  - item: direction_separated
+    finding: ok
+    note: The cited worksheet reports this direction separately.
+  - item: multiple_testing
+    finding: ok
+    note: The worksheet reports p.adjust. The methods describe selecting representative terms with the
+      lowest BH-adjusted P.
+- id: go_up
+  gene_lists:
+  - up
+  tool: clusterProfiler 4.12.6
+  method: A separate GO BP over-representation analysis for this sign is reported in Supplementary Table
+    3. Semantically similar terms were reduced using their adjusted P-values.
+  n_background: 18888
+  assessments:
+  - item: background
+    finding: not_reported
+    note: All BgRatio denominators in the worksheet are 18,888. The paper and worksheet do not
+      identify which genes formed this universe or whether it was restricted to tested transcripts.
+  - item: multiple_testing
+    finding: ok
+    note: The enrichment worksheet reports p.adjust, and the methods identify the adjustment used to choose
+      representative terms.
+    quotes:
+    - reference: PMID:41854078
+      snippet: the term with the lowest Benjamini–Hochberg-adjusted P-value
+- id: go_down
+  gene_lists:
+  - down
+  tool: clusterProfiler 4.12.6
+  method: A separate GO BP over-representation analysis for this sign is reported in Supplementary Table
+    3. Semantically similar terms were reduced using their adjusted P-values.
+  n_background: 18888
+  assessments:
+  - item: background
+    finding: not_reported
+    note: All BgRatio denominators in the worksheet are 18,888. The paper and worksheet do not
+      identify which genes formed this universe or whether it was restricted to tested transcripts.
+  - item: multiple_testing
+    finding: ok
+    note: The enrichment worksheet reports p.adjust, and the methods identify the adjustment used to choose
+      representative terms.
+    quotes:
+    - reference: PMID:41854078
+      snippet: the term with the lowest Benjamini–Hochberg-adjusted P-value

@@ -1,0 +1,59 @@
+study_id: PMID:41068143
+title: WEE1 inhibitors synergise with mRNA translation defects via activation of the kinase GCN2.
+year: 2025
+publication_status:
+  status: current
+  checked_on: '2027-01-01'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2027-01-01'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: Wilson and colleagues measured fitness under the WEE1 inhibitor adavosertib in pooled CRISPRi screens
+  of human TP53-null RPE-1 retinal pigment epithelial cells.
+experiments:
+- id: screen
+  description: Wilson and colleagues measured fitness under the WEE1 inhibitor adavosertib in pooled CRISPRi
+    screens of human TP53-null RPE-1 retinal pigment epithelial cells.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: crispr_or_rnai_screen
+  replicate_unit: pooled cell culture
+  groups:
+  - id: selected
+    label: adavosertib at the IC25 and IC95 doses
+  - id: baseline
+    label: DMSO-treated cells
+  cell_lines:
+  - name: RPE-1
+gene_lists:
+- id: sensitive
+  gene_sets:
+  - LIT:WILSON_RPE1_ADAVOSERTIB_CONCORDANT_SENSITIVE
+  made_by: curator
+  experiment: screen
+  test_groups:
+  - selected
+  reference_groups:
+  - baseline
+  direction: NA
+  selection: Figure 1b source data, “figure 1b”. This curator-defined intersection contains all 11 genes with
+    drugZ normZ ≤ −3 at both doses, joined by gene symbol. The targeted DNA damage response and cell-cycle
+    library sets the universe.
+  universe: CRISPRi library targeting DNA damage response and cell-cycle genes, with 2,294 genes specified
+    in the Methods.
+  n_universe: 2294
+  assessments:
+  - item: selection_neutrality
+    finding: problem
+    note: The library enriches for DNA damage and cell-cycle functions by design. Genome-wide functional frequencies
+      cannot serve as a neutral background for this screen.
+    effect: weakens
+  - item: error_rate_control
+    finding: not_reported
+    note: The two-dose intersection uses a curator-defined normZ cutoff. The score columns do not give a joint
+      false discovery rate for that intersection.

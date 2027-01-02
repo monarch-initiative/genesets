@@ -1,0 +1,102 @@
+gene_set_id: LIT:LYNES_BROWN_ADIPOCYTE_2NBDG_HIGH
+gene_set_name: LYNES_BROWN_ADIPOCYTE_2NBDG_HIGH
+collection: LIT:GENETIC
+taxon:
+  id: NCBITaxon:10090
+  label: Mus musculus
+direction: NA
+n_genes: 48
+description: This set contains 48 knockout targets whose guides were enriched in the brightest 5% of differentiated
+  mouse brown adipocytes stained with 2-NBDG after insulin exposure. In Table S1 (Table1.grna_stats.csv, TvsB),
+  at least two distinct guides per target met guide-level FDR < 0.05 in the same direction and none met that
+  threshold in the opposite direction.
+contexts:
+- term:
+    id: CL:0000449
+    label: brown adipocyte
+  context_type: cell_type
+  role_note: Differentiated brown adipocytes were exposed to insulin before staining. This arm contains knockouts
+    whose guides accumulated in the brightest 5% of cells.
+associations:
+- term:
+    id: GO:0044381
+    label: glucose import in response to insulin stimulus
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_gap
+  curator_note: Figure 4D tested Cop1 (Rfwd2) separately and found increased glucose uptake under insulin and
+    at baseline. This supports an uptake phenotype for one HIGH member. The screen lacks a basal sort that would
+    isolate an insulin-dependent response across the arm.
+  evidence:
+  - reference: PMID:37895214
+    reference_title: A CRISPR Screen Identifies the E3 Ubiquitin Ligase Rfwd2 as a Negative Regulator of Glucose
+      Uptake in Brown Adipocytes.
+    evidence_source: IN_VITRO
+    supports: SUPPORT
+    explanation: Figure 4D measures 2-deoxyglucose uptake after individual disruption of Cop1. Table S1 lists
+      the same target under its former symbol Rfwd2 in the high fluorescence fraction.
+    snippet: increased basal and insulin-stimulated glucose uptake in KO cells compared to control cells
+  - reference: PMID:37895214
+    reference_title: A CRISPR Screen Identifies the E3 Ubiquitin Ligase Rfwd2 as a Negative Regulator of Glucose
+      Uptake in Brown Adipocytes.
+    evidence_source: IN_VITRO
+    supports: NEUTRAL
+    snippet: Cells were treated with 100 nM insulin for 15 min, before the addition of 100 uM 2-NBDG.
+    explanation: The sorting Methods establish insulin exposure in both tails. Figure 4D supplies the separate
+      individual uptake measurement for Cop1.
+  insight: confirmatory
+- term:
+    id: GO:0030897
+    label: HOPS complex
+  aspect: cellular_component
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: Vps11, Vps18 and Vps33a are shared by HOPS and CORVET. Vps39 is HOPS-specific among these four
+    HIGH hits. Their co-selection points to HOPS-dependent endolysosomal tethering as a candidate explanation
+    for the higher signal. Transporter delivery was not measured.
+  evidence:
+  - reference: PMID:37895214
+    reference_title: A CRISPR Screen Identifies the E3 Ubiquitin Ligase Rfwd2 as a Negative Regulator of Glucose
+      Uptake in Brown Adipocytes.
+    evidence_source: IN_VITRO
+    supports: SUPPORT
+    explanation: Table S1 TvsB includes Vps11 (row 33), Vps18 (23), Vps33a (154) and Vps39 (37). Their guides
+      favor the high-fluorescence fraction. The mouse GO annotations identify their shared HOPS membership.
+  insight: mechanistic
+  enrichment_stats:
+    method: fisher
+    p_adjust_method: bonferroni
+    p_value: 3.473431e-09
+    p_adjust: 0.0001520321
+    overlap: 4
+- term:
+    id: GO:0006897
+    label: endocytosis
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: Ap2s1 and Fcho2 are the two endocytosis-annotated members among 48 HIGH hits. Guide enrichment
+    establishes the direction of the fluorescence signal. A change in transporter internalization was not tested.
+  evidence:
+  - reference: PMID:37895214
+    reference_title: A CRISPR Screen Identifies the E3 Ubiquitin Ligase Rfwd2 as a Negative Regulator of Glucose
+      Uptake in Brown Adipocytes.
+    evidence_source: IN_VITRO
+    supports: SUPPORT
+    explanation: Supplementary Table S1, Table1.grna_stats.csv, TvsB fields records Ap2s1 at row 65 (guide logFC
+      3.49), Fcho2 at row 1273 (guide logFC 2.78). The worksheet establishes hit membership and direction. GO
+      annotations identify the shared function.
+  insight: confirmatory
+study_records:
+- PMID:37895214
+series: SERIES:LYNES_BROWN_ADIPOCYTE_2NBDG
+series_role: higher 2-NBDG fluorescence after insulin stimulation

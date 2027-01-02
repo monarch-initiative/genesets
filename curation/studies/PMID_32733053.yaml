@@ -1,0 +1,71 @@
+study_id: PMID:32733053
+title: Isoform-specific characterization of class I histone deacetylases and their therapeutic modulation
+  in pulmonary hypertension.
+year: 2020
+publication_status:
+  status: current
+  checked_on: '2026-12-31'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2026-12-31'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: Supplementary Table 4 reports Enrichr GO terms for HDAC8 targets passing a tighter gene-level
+  FDR (< 0.01). The GO worksheet combines directions and gives transformed P values. Its input differs
+  from the Figure 4 heatmap threshold used here.
+experiments:
+- id: expression
+  description: Human pulmonary artery adventitial fibroblasts from IPAH donors treated with HDAC8 siRNA
+    versus scrambled siRNA.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: expression_microarray
+  groups:
+  - id: test
+    label: HDAC8 siRNA
+    n_samples: 3
+  - id: control
+    label: scrambled siRNA
+    n_samples: 3
+  replicate_unit: biological replicate of IPAH adventitial fibroblast culture
+gene_lists:
+- id: signed_list
+  made_by: curator
+  experiment: expression
+  test_groups:
+  - test
+  reference_groups:
+  - control
+  selection: Signed rows on the 127-row IPAH+siHDAC8_DEGs worksheet in Supplementary Table 3, filtered
+    at absolute logFC ≥ 1 and adj.P.Val < 0.05. Membership is bounded by this release. The 48-row Figure
+    4F heatmap is a separate worksheet.
+  gene_sets:
+  - LIT:CHELLADURAI_IPAH_PAAF_HDAC8_SIRNA_UP
+  - LIT:CHELLADURAI_IPAH_PAAF_HDAC8_SIRNA_DN
+- id: published_input
+  made_by: authors
+  experiment: expression
+  selection: HDAC8 differential-expression list restricted to absolute log2 fold change ≥ 1 and gene-level
+    FDR < 0.01.
+enrichment_analyses:
+- id: published_enrichment
+  gene_lists:
+  - published_input
+  tool: Enrichr
+  method: Supplementary Table 4 reports Enrichr GO terms for HDAC8 targets passing a tighter gene-level
+    FDR (< 0.01). The GO worksheet combines directions and gives transformed P values. Its input differs
+    from the Figure 4 heatmap threshold used here.
+  assessments:
+  - item: multiple_testing
+    finding: not_reported
+    note: The GO worksheet gives −log2(P-value) and the methods supply a gene-level FDR. A term-level
+      correction is unspecified.
+  - item: direction_separated
+    finding: problem
+    effect: weakens
+    note: The authors report results spanning genes with both signs. A term-level result in this analysis
+      cannot establish its direction in either curated arm.

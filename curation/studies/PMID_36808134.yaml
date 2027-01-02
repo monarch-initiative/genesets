@@ -1,0 +1,55 @@
+study_id: PMID:36808134
+title: Phosphoproteomics reveals rewiring of the insulin signaling network and multi-nodal defects in insulin
+  resistance.
+year: 2023
+publication_status:
+  status: current
+  checked_on: '2027-01-01'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2027-01-01'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: Fazakerley et al. compared total protein abundance after 24 hours of insulin exposure (10 nM) with matched
+  control adipocytes. The model comparison pooled basal and acutely stimulated samples within each group. It estimates
+  a difference across those states and cannot isolate a basal-specific effect or a change in acute responsiveness.
+  The published pathway analyses included ranked protein changes and STRING networks shared across models; those
+  inputs differ from these two signed lists.
+experiments:
+- id: comparison
+  description: Mouse 3T3-L1 adipocytes. 24 hours of chronic insulin versus control in the authors’ model comparison,
+    pooling basal and acutely stimulated samples.
+  taxon:
+    id: NCBITaxon:10090
+    label: Mus musculus
+  assay: proteomics
+  replicate_unit: Biological replicates of differentiated 3T3-L1 cultures. Chronic insulin had 3 basal and 4 acutely
+    stimulated replicates; control had 5 basal and 5 acutely stimulated replicates.
+  groups:
+  - id: test
+    label: Chronic insulin, pooling basal and acutely stimulated cultures
+  - id: reference
+    label: Control, pooling basal and acutely stimulated cultures
+  assessments:
+  - item: independent_replication
+    finding: ok
+    note: The proteome measurements include multiple biological replicates for each model and acute stimulation
+      state. The quantification sheet has three basal and four acutely stimulated chronic-insulin samples, and
+      five of each state in the control.
+gene_lists:
+- id: signed_proteins
+  experiment: comparison
+  made_by: authors
+  gene_sets:
+  - LIT:FAZAKERLEY_3T3L1_CHRONIC_INSULIN_PROTEOME_UP
+  - LIT:FAZAKERLEY_3T3L1_CHRONIC_INSULIN_PROTEOME_DN
+  test_groups:
+  - test
+  reference_groups:
+  - reference
+  selection: Supplementary Data 1, analysis. The CI/CTRL change column in Supplementary Data 1 (analysis sheet)
+    gives the authors’ higher and lower calls at their nominal 1.5-fold cutoff. Every retained row had a CI/CTRL
+    adjusted P value below 0.05 and a signed CI/CTRL fold change consistent with its label.

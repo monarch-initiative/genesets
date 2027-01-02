@@ -1,0 +1,164 @@
+study_id: PMID:35264099
+title: Transcriptomic profiling of the telomerase transformed Mesenchymal stromal cells derived adipocytes
+  in response to rosiglitazone.
+year: 2022
+publication_status:
+  status: current
+  checked_on: '2026-12-31'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2026-12-31'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: Al-Ali et al. compared RNA in iMSC3-derived adipocytes after distinct induction regimens. The
+  BvsC worksheet contrasts induction-only rosiglitazone with a drug-free regimen.
+experiments:
+- id: maintenance
+  description: Adipocytes derived from human iMSC3 stromal cells. 2 µM rosiglitazone during induction
+    and maintenance (D) versus rosiglitazone only during induction (C). The three D columns precede the
+    three C columns. Their mean difference agrees with D relative to C in every selected row.
+  assay: bulk_rna_seq
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  replicate_unit: Independent differentiation experiment
+  groups:
+  - id: treated
+    label: 2 µM rosiglitazone during induction and maintenance (D)
+    n_samples: 3
+  - id: reference
+    label: rosiglitazone only during induction (C)
+    n_samples: 3
+- id: expression
+  description: Group C received rosiglitazone only during induction. Both arms differentiated. The normalized
+    replicate columns establish the sign as C relative to B.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: bulk_rna_seq
+  replicate_unit: Independent iMSC3 adipocyte differentiation experiment, three per condition.
+  groups:
+  - id: test
+    label: 2 µM rosiglitazone during induction (group C)
+    n_samples: 3
+  - id: control
+    label: drug-free adipogenic differentiation (group B)
+    n_samples: 3
+gene_lists:
+- id: maintenance_up
+  experiment: maintenance
+  made_by: authors
+  test_groups:
+  - treated
+  reference_groups:
+  - reference
+  selection: Additional file 2, worksheet “CvsD”. Additional file 2. Use adjusted P < 0.05 and check the
+    D-minus-C sign against normalized replicate columns. This record describes the higher rows.
+  gene_sets:
+  - LIT:AL_ALI_IMSC3_ADIPOCYTE_ROSIGLITAZONE_MAINTENANCE_UP
+- id: maintenance_dn
+  experiment: maintenance
+  made_by: authors
+  test_groups:
+  - treated
+  reference_groups:
+  - reference
+  selection: Additional file 2, worksheet “CvsD”. Additional file 2. Use adjusted P < 0.05 and check the
+    D-minus-C sign against normalized replicate columns. This record describes the lower rows.
+  gene_sets:
+  - LIT:AL_ALI_IMSC3_ADIPOCYTE_ROSIGLITAZONE_MAINTENANCE_DN
+- id: up
+  made_by: authors
+  experiment: expression
+  test_groups:
+  - test
+  reference_groups:
+  - control
+  selection: Additional file 2, BvsC, higher expression. Read the released signed DESeq2 rows with adjusted
+    P < 0.05. No additional fold-change threshold.
+  gene_sets:
+  - LIT:AL_ALI_IMSC3_ADIPOCYTE_ROSIGLITAZONE_INDUCTION_UP
+- id: dn
+  made_by: authors
+  experiment: expression
+  test_groups:
+  - test
+  reference_groups:
+  - control
+  selection: Additional file 2, BvsC, lower expression. Read the released signed DESeq2 rows with adjusted
+    P < 0.05. No additional fold-change threshold.
+  gene_sets:
+  - LIT:AL_ALI_IMSC3_ADIPOCYTE_ROSIGLITAZONE_INDUCTION_DN
+enrichment_analyses:
+- id: maintenance_go_up
+  gene_lists:
+  - maintenance_up
+  method: Additional file 4, worksheet CvsD_Up. GO over-representation analysis for the higher transcripts.
+  assessments:
+  - item: direction_separated
+    finding: ok
+    note: The cited worksheet reports this direction separately.
+  - item: multiple_testing
+    finding: ok
+    note: The workbook includes raw and adjusted GO P values. The methods specify corrected P < 0.05 without
+      naming the adjustment procedure.
+- id: maintenance_go_dn
+  gene_lists:
+  - maintenance_dn
+  method: Additional file 4, worksheet CvsD_Down. GO over-representation analysis for the lower transcripts.
+  assessments:
+  - item: direction_separated
+    finding: ok
+    note: The cited worksheet reports this direction separately.
+  - item: multiple_testing
+    finding: ok
+    note: The workbook includes raw and adjusted GO P values. The methods specify corrected P < 0.05 without
+      naming the adjustment procedure.
+- id: go_up
+  gene_lists:
+  - up
+  tool: clusterProfiler
+  method: GO over-representation analysis of the higher genes. Additional file 4, worksheet CvsB_Up. https://pmc-oa-opendata.s3.amazonaws.com/PMC8905835.1/12863_2022_1027_MOESM4_ESM.xlsx
+  assessments:
+  - item: direction_separated
+    finding: ok
+    note: Separate published workbooks or sheets report the higher and lower gene lists.
+  - item: background
+    finding: not_reported
+    note: Additional file 4 gives BgRatio denominators by ontology (BP 13,931, MF 14,044). The paper and
+      workbook do not specify how the genes eligible for testing were chosen.
+  - item: multiple_testing
+    finding: ok
+    note: The GO enrichment worksheet reports raw and adjusted P values. The GO methods specify a corrected
+      cutoff but do not name the adjustment procedure for this enrichment.
+    quotes:
+    - reference: PMID:35264099
+      snippet: GO terms with corrected P value < 0.05 were considered significantly enriched by differential
+        expressed genes.
+  cutoff: Corrected GO enrichment P < 0.05.
+- id: go_dn
+  gene_lists:
+  - dn
+  tool: clusterProfiler
+  method: GO over-representation analysis of the lower genes. Additional file 4, worksheet CvsB_Down.
+    https://pmc-oa-opendata.s3.amazonaws.com/PMC8905835.1/12863_2022_1027_MOESM4_ESM.xlsx
+  assessments:
+  - item: direction_separated
+    finding: ok
+    note: Separate published workbooks or sheets report the higher and lower gene lists.
+  - item: background
+    finding: not_reported
+    note: Additional file 4 gives BgRatio denominators by ontology (BP 13,931, CC 14,714, MF 14,044).
+      The paper and workbook do not specify how the genes eligible for testing were chosen.
+  - item: multiple_testing
+    finding: ok
+    note: The GO enrichment worksheet reports raw and adjusted P values. The GO methods specify a corrected
+      cutoff but do not name the adjustment procedure for this enrichment.
+    quotes:
+    - reference: PMID:35264099
+      snippet: GO terms with corrected P value < 0.05 were considered significantly enriched by differential
+        expressed genes.
+  cutoff: Corrected GO enrichment P < 0.05.

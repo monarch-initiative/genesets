@@ -14,9 +14,88 @@ provenance:
   - supplement
   review_status: draft
 summary: The study tests drug- and time-specific expression changes in iPSC-derived cardiomyocytes. Figure
-  2g analyzes the complete DEG list for each contrast. Table S10 provides the signs for 0.5 µM CX-5461
-  at 24 h.
+  2g analyzes the complete DEG list for each contrast. Tables S10 and S11 give the signed 0.5 µM CX-5461
+  comparisons at 24 and 48 hours, respectively. The high-dose, 48-hour doxorubicin contrast has 10,128
+  significant source rows. Figure 2g considers higher and lower DEGs together.
 experiments:
+- id: dox100nm_48h
+  description: Human iPSC-derived cardiomyocytes from six donors. Vehicle volume was matched to the highest
+    drug dose. 100 nM doxorubicin at 48 hours versus DMSO vehicle at 48 hours.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: bulk_rna_seq
+  replicate_unit: iPSC donor
+  groups:
+  - id: dox100nm_48h_test
+    label: 100 nM doxorubicin at 48 hours
+    n_samples: 6
+  - id: dox100nm_48h_ref
+    label: DMSO vehicle at 48 hours
+    n_samples: 6
+- id: dox100nm_24h
+  description: Human iPSC-derived cardiomyocytes. 100 nM doxorubicin, 24 hours versus DMSO vehicle, 24
+    hours. Six iPSC donors contributed cardiomyocyte samples. The DMSO vehicle was volume-matched to the
+    highest drug concentration.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: bulk_rna_seq
+  replicate_unit: iPSC donor
+  groups:
+  - id: dox100nm_24h_test
+    label: 100 nM doxorubicin, 24 hours
+    n_samples: 6
+  - id: dox100nm_24h_control
+    label: DMSO vehicle, 24 hours
+    n_samples: 6
+- id: dox3h
+  description: Human iPSC-derived cardiomyocytes. 0.5 µM doxorubicin for three hours versus time-matched
+    vehicle. Cultures were derived from six donors.
+  assay: bulk_rna_seq
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  replicate_unit: iPSC donor
+  groups:
+  - id: dox3h_test
+    label: 0.5 µM doxorubicin for three hours
+    n_samples: 6
+  - id: dox3h_control
+    label: time-matched vehicle
+    n_samples: 6
+- id: cx100nm_48h
+  description: Human iPSC-derived cardiomyocytes. 100 nM CX-5461, 48 hours versus DMSO vehicle, 48 hours.
+    Six iPSC donors contributed cardiomyocyte samples. The DMSO vehicle was volume-matched to the highest
+    drug concentration.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: bulk_rna_seq
+  replicate_unit: iPSC donor
+  groups:
+  - id: cx100nm_48h_test
+    label: 100 nM CX-5461, 48 hours
+    n_samples: 6
+  - id: cx100nm_48h_control
+    label: DMSO vehicle, 48 hours
+    n_samples: 6
+- id: dox24
+  description: Human iPSC-derived cardiomyocytes. 0.5 µM doxorubicin for 24 h versus vehicle for 24 h.
+    This six-donor experiment also tests other doses and exposure times. Only the 24-hour 0.5 µM doxorubicin
+    contrast enters the pair.
+  assay: bulk_rna_seq
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  replicate_unit: Donor
+  groups:
+  - id: treated
+    label: 0.5 µM doxorubicin for 24 h
+    n_samples: 6
+  - id: reference
+    label: vehicle for 24 h
+    n_samples: 6
 - id: expression
   description: Human iPSC-derived cardiomyocytes from six donors, treated with 0.5 µM CX-5461 or vehicle
     for 24 h.
@@ -32,7 +111,164 @@ experiments:
   - id: control
     label: vehicle
     n_samples: 6
+- id: dox48
+  description: Human iPSC-derived cardiomyocytes. 0.5 µM doxorubicin for 48 hours versus 48-hour vehicle.
+    A separate harvest and time-matched vehicle define the comparison.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: bulk_rna_seq
+  replicate_unit: iPSC donor
+  groups:
+  - id: treated
+    label: 0.5 µM doxorubicin for 48 hours
+    n_samples: 6
+  - id: control
+    label: 48-hour vehicle
+    n_samples: 6
+  assessments:
+  - item: comparison_group
+    finding: ok
+    note: The corresponding vehicle group was harvested at 48 hours.
+- id: cx48
+  description: Human iPSC-derived cardiomyocytes from six donors, 0.5 µM CX-5461 versus time-matched vehicle
+    at 48 hours.
+  assay: bulk_rna_seq
+  replicate_unit: donor
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  groups:
+  - id: treated
+    label: 0.5 µM CX-5461 for 48 hours
+    n_samples: 6
+  - id: control
+    label: Vehicle for 48 hours
+    n_samples: 6
+  assessments:
+  - item: comparison_group
+    finding: ok
+    note: The 48-hour vehicle comparison controls for culture duration.
 gene_lists:
+- id: dox100nm_48h_up
+  experiment: dox100nm_48h
+  made_by: curator
+  test_groups:
+  - dox100nm_48h_test
+  reference_groups:
+  - dox100nm_48h_ref
+  direction: UP
+  n_genes: 1745
+  selection: Supplementary Table S8, worksheet “Table S8”. Select rows at BH-adjusted P < 0.05. The title
+    specifies “logFC > 0 = up in drug”. This list contains the higher rows after mapping.
+  gene_sets:
+  - LIT:PAUL_IPSC_CARDIOMYOCYTE_DOXORUBICIN_100NM_48H_UP
+- id: dox100nm_48h_dn
+  experiment: dox100nm_48h
+  made_by: curator
+  test_groups:
+  - dox100nm_48h_test
+  reference_groups:
+  - dox100nm_48h_ref
+  direction: DN
+  n_genes: 1688
+  selection: Supplementary Table S8, worksheet “Table S8”. Select rows at BH-adjusted P < 0.05. The title
+    specifies “logFC > 0 = up in drug”. This list contains the lower rows after mapping.
+  gene_sets:
+  - LIT:PAUL_IPSC_CARDIOMYOCYTE_DOXORUBICIN_100NM_48H_DN
+- id: dox100nm_48h_pooled
+  experiment: dox100nm_48h
+  made_by: authors
+  n_genes: 3461
+  selection: All significantly changed genes at 100 nM and 48 hours before HGNC mapping, both directions
+    combined.
+- id: dox100nm_24h_up
+  experiment: dox100nm_24h
+  made_by: curator
+  test_groups:
+  - dox100nm_24h_test
+  reference_groups:
+  - dox100nm_24h_control
+  direction: UP
+  n_genes: 2501
+  selection: Supplementary Table S7. Use BH-adjusted P < 0.05 and the signed logFC. Resolve Entrez IDs
+    before gene symbols. Retain the higher direction.
+  gene_sets:
+  - LIT:PAUL_IPSC_CARDIOMYOCYTE_DOXORUBICIN_100NM_24H_UP
+- id: dox100nm_24h_dn
+  experiment: dox100nm_24h
+  made_by: curator
+  test_groups:
+  - dox100nm_24h_test
+  reference_groups:
+  - dox100nm_24h_control
+  direction: DN
+  n_genes: 2514
+  selection: Supplementary Table S7. Use BH-adjusted P < 0.05 and the signed logFC. Resolve Entrez IDs
+    before gene symbols. Retain the lower direction.
+  gene_sets:
+  - LIT:PAUL_IPSC_CARDIOMYOCYTE_DOXORUBICIN_100NM_24H_DN
+- id: dox100nm_24h_pooled
+  experiment: dox100nm_24h
+  made_by: authors
+  n_genes: 5064
+  selection: All significantly changed source genes from both directions before HGNC mapping.
+- id: dox3h_both
+  experiment: dox3h
+  made_by: authors
+  test_groups:
+  - dox3h_test
+  reference_groups:
+  - dox3h_control
+  selection: Supplementary Table S12, “0.5 µM DOX vs VEH at 3 hours (logFC > 0 = up in drug)”. Select
+    BH-adjusted P < 0.05 and separate by the sign of logFC.
+  gene_sets:
+  - LIT:PAUL_IPSC_CARDIOMYOCYTE_DOXORUBICIN_3H_UP
+  - LIT:PAUL_IPSC_CARDIOMYOCYTE_DOXORUBICIN_3H_DN
+- id: cx100nm_48h_up
+  experiment: cx100nm_48h
+  made_by: curator
+  test_groups:
+  - cx100nm_48h_test
+  reference_groups:
+  - cx100nm_48h_control
+  direction: UP
+  n_genes: 24
+  selection: Supplementary Table S5. Use BH-adjusted P < 0.05 and the signed logFC. Resolve Entrez IDs
+    before gene symbols. Retain the higher direction.
+  gene_sets:
+  - LIT:PAUL_IPSC_CARDIOMYOCYTE_CX5461_100NM_48H_UP
+- id: cx100nm_48h_dn
+  experiment: cx100nm_48h
+  made_by: curator
+  test_groups:
+  - cx100nm_48h_test
+  reference_groups:
+  - cx100nm_48h_control
+  direction: DN
+  n_genes: 293
+  selection: Supplementary Table S5. Use BH-adjusted P < 0.05 and the signed logFC. Resolve Entrez IDs
+    before gene symbols. Retain the lower direction.
+  gene_sets:
+  - LIT:PAUL_IPSC_CARDIOMYOCYTE_CX5461_100NM_48H_DN
+- id: cx100nm_48h_pooled
+  experiment: cx100nm_48h
+  made_by: authors
+  n_genes: 318
+  selection: All significantly changed source genes from both directions before HGNC mapping.
+- id: dox24_list
+  experiment: dox24
+  made_by: authors
+  test_groups:
+  - treated
+  reference_groups:
+  - reference
+  selection: Supplementary Table S13, “0.5 µM DOX vs VEH at 24 hours (logFC > 0 = up in drug)”. Table
+    S13. Signed logFC with BH-adjusted P < 0.05. The signed log2 fold change separates higher and lower
+    transcripts.
+  gene_sets:
+  - LIT:PAUL_IPSC_CARDIOMYOCYTE_DOXORUBICIN_24H_UP
+  - LIT:PAUL_IPSC_CARDIOMYOCYTE_DOXORUBICIN_24H_DN
 - id: supplement
   gene_sets:
   - LIT:PAUL_IPSC_CARDIOMYOCYTE_CX5461_24H_UP
@@ -45,7 +281,151 @@ gene_lists:
   - control
   selection: Table S10 rows with adjusted P < 0.05, separated by the sign of logFC.
   n_genes: 278
+- id: dox48_up
+  experiment: dox48
+  made_by: curator
+  test_groups:
+  - treated
+  reference_groups:
+  - control
+  direction: UP
+  selection: Supplementary Table S14, “0.5 µM DOX vs VEH at 48 hours (logFC > 0 = up in drug)”. Select
+    BH-adjusted P < 0.05. Positive logFC denotes higher RNA in drug. Keep the higher arm.
+  gene_sets:
+  - LIT:PAUL_IPSC_CARDIOMYOCYTE_DOXORUBICIN_48H_UP
+- id: dox48_dn
+  experiment: dox48
+  made_by: curator
+  test_groups:
+  - treated
+  reference_groups:
+  - control
+  direction: DN
+  selection: Supplementary Table S14, “0.5 µM DOX vs VEH at 48 hours (logFC > 0 = up in drug)”. Select
+    BH-adjusted P < 0.05. Positive logFC denotes higher RNA in drug. Keep the lower arm.
+  gene_sets:
+  - LIT:PAUL_IPSC_CARDIOMYOCYTE_DOXORUBICIN_48H_DN
+- id: cx48_s11
+  experiment: cx48
+  made_by: authors
+  test_groups:
+  - treated
+  reference_groups:
+  - control
+  n_genes: 370
+  selection: Table S11 collects all rows tested. At BH-adjusted P < 0.05, 33 are positive and 337 negative.
+    The curator used their signs to define the two mapped arms.
+  gene_sets:
+  - LIT:PAUL_IPSC_CARDIOMYOCYTE_CX5461_48H_UP
+  - LIT:PAUL_IPSC_CARDIOMYOCYTE_CX5461_48H_DN
 enrichment_analyses:
+- id: dox100nm_48h_pooled_go
+  gene_lists:
+  - dox100nm_48h_pooled
+  tool: clusterProfiler 4.10.1
+  background: Expressed genes in the cardiomyocyte dataset
+  n_background: 14279
+  cutoff: GO FDR-adjusted P < 0.05
+  method: Figure 2g shows enrichment in the pooled drug-versus-vehicle differential list. The 0.1 µM
+    doxorubicin column at 48 hours marks chromosome segregation and DNA replication as significant.
+  assessments:
+  - item: direction_separated
+    finding: problem
+    effect: weakens
+    note: The pooled inputs prevent assignment of the reported enrichment to either arm.
+  - item: multiple_testing
+    finding: ok
+    note: The methods specify FDR correction for GO terms.
+    quotes:
+    - reference: PMID:41543508
+      snippet: GO terms with FDR-adjusted P < 0.05 are considered significant.
+- id: dox100nm_24h_pooled_go
+  gene_lists:
+  - dox100nm_24h_pooled
+  tool: clusterProfiler 4.10.1
+  background: Expressed genes in the cardiomyocyte dataset
+  n_background: 14279
+  cutoff: GO FDR-adjusted P < 0.05
+  method: Figure 2g analyzes the combined differential list for this dose and time. The authors highlight
+    chromosome segregation and DNA replication across the low-dose comparisons.
+  assessments:
+  - item: direction_separated
+    finding: problem
+    effect: weakens
+    note: The authors tested both directions together. The pooled result cannot be assigned to either
+      arm separately.
+  - item: multiple_testing
+    finding: ok
+    note: The GO analysis uses an FDR threshold.
+    quotes:
+    - reference: PMID:41543508
+      snippet: GO terms with FDR-adjusted P < 0.05 are considered significant.
+- id: dox3h_pooled_go
+  gene_lists:
+  - dox3h_both
+  tool: clusterProfiler 4.10.1
+  method: Figure 2g tests all 533 differentially expressed genes and reports processes related to heart
+    development.
+  background: All expressed genes in the main experiment
+  n_background: 14279
+  cutoff: FDR-adjusted P < 0.05
+  assessments:
+  - item: direction_separated
+    finding: problem
+    note: The input combines higher and lower transcripts. The reported enrichment cannot be assigned
+      to either arm.
+    effect: weakens
+    quotes:
+    - reference: PMID:41543508
+      snippet: Samples treated with 0.5 µM DOX for 3 h are enriched for processes related to heart development
+  - item: multiple_testing
+    finding: ok
+    note: The enrichment methods specify an FDR-adjusted threshold.
+    quotes:
+    - reference: PMID:41543508
+      snippet: GO terms with FDR-adjusted P < 0.05 are considered significant.
+- id: cx100nm_48h_pooled_go
+  gene_lists:
+  - cx100nm_48h_pooled
+  tool: clusterProfiler 4.10.1
+  background: Expressed genes in the cardiomyocyte dataset
+  n_background: 14279
+  cutoff: GO FDR-adjusted P < 0.05
+  method: Figure 2g analyzes the combined differential list for this dose and time. The authors highlight
+    chromosome segregation and DNA replication across the low-dose comparisons.
+  assessments:
+  - item: direction_separated
+    finding: problem
+    effect: weakens
+    note: The authors tested both directions together. The pooled result cannot be assigned to either
+      arm separately.
+  - item: multiple_testing
+    finding: ok
+    note: The GO analysis uses an FDR threshold.
+    quotes:
+    - reference: PMID:41543508
+      snippet: GO terms with FDR-adjusted P < 0.05 are considered significant.
+- id: dox24_pooled
+  gene_lists:
+  - dox24_list
+  tool: clusterProfiler 4.10.1
+  method: Figure 2g analyzes the pooled 9,828 DEGs after 24 h of 0.5 µM doxorubicin. The authors report
+    no significant processes at the later time points at this dose.
+  background: All expressed genes in the dataset
+  n_background: 14279
+  cutoff: GO FDR-adjusted P < 0.05
+  assessments:
+  - item: direction_separated
+    finding: problem
+    note: Higher and lower genes were tested together. A null result for the pooled contrast does not
+      establish a null result for either arm.
+    effect: weakens
+  - item: multiple_testing
+    finding: ok
+    note: The enrichment methods specify an FDR-adjusted threshold.
+    quotes:
+    - reference: PMID:41543508
+      snippet: GO terms with FDR-adjusted P < 0.05 are considered significant.
 - id: figure_2g
   gene_lists:
   - supplement
@@ -66,4 +446,47 @@ enrichment_analyses:
     finding: problem
     note: The 24-hour CX contrast contributes one DEG list to Figure 2g. The result cannot distinguish
       higher and lower genes.
+    effect: weakens
+- id: dox48_pooled
+  gene_lists:
+  - dox48_up
+  - dox48_dn
+  tool: clusterProfiler 4.10.1
+  method: Figure 2g evaluates the pooled 48-hour differential-expression list. The authors report no enriched
+    processes for later time points at 0.5 µM doxorubicin.
+  background: All expressed genes in the dataset
+  n_background: 14279
+  cutoff: GO FDR-adjusted P < 0.05
+  assessments:
+  - item: direction_separated
+    finding: problem
+    note: Higher and lower genes were tested together. A null result for the pooled contrast does not
+      establish a null result for either arm.
+    effect: weakens
+  - item: multiple_testing
+    finding: ok
+    note: The enrichment methods specify an FDR-adjusted threshold.
+    quotes:
+    - reference: PMID:41543508
+      snippet: GO terms with FDR-adjusted P < 0.05 are considered significant.
+- id: cx48_fig2g
+  gene_lists:
+  - cx48_s11
+  tool: clusterProfiler 4.10.1
+  method: GO biological process overrepresentation by treatment and time point. The Results describe this
+    comparison as a Fisher exact test.
+  background: All expressed genes in this dataset
+  n_background: 14279
+  cutoff: FDR-adjusted P < 0.05
+  assessments:
+  - item: multiple_testing
+    finding: ok
+    note: Methods specify FDR for GO enrichment.
+    quotes:
+    - reference: PMID:41543508
+      snippet: GO terms with FDR-adjusted P < 0.05 are considered significant.
+  - item: direction_separated
+    finding: problem
+    note: The GO analysis used the 48-hour differential list with both directions pooled. Figure 2g does
+      not attribute these terms to either arm.
     effect: weakens

@@ -1,0 +1,63 @@
+study_id: PMID:37895214
+title: A CRISPR Screen Identifies the E3 Ubiquitin Ligase Rfwd2 as a Negative Regulator of Glucose Uptake in
+  Brown Adipocytes
+year: 2023
+publication_status:
+  status: current
+  checked_on: '2027-01-01'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2027-01-01'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: Immortalized mouse brown adipocytes. Pooled knockout in precursor cells followed by differentiation
+  and sorting for insulin-stimulated fluorescent glucose analogue uptake.
+experiments:
+- id: screen
+  description: Immortalized mouse brown adipocytes. Pooled knockout in precursor cells followed by differentiation
+    and sorting for insulin-stimulated fluorescent glucose analogue uptake.
+  taxon:
+    id: NCBITaxon:10090
+    label: Mus musculus
+  cell_lines:
+  - name: immortalized mouse brown adipocytes
+  assay: crispr_or_rnai_screen
+  replicate_unit: independent pooled cell culture screen
+  groups:
+  - id: selected
+    label: top 5% of 2-NBDG fluorescence after insulin stimulation
+  - id: comparison
+    label: bottom 5% of 2-NBDG fluorescence after insulin stimulation
+  design: Figure 2B shows that the top and bottom fractions did not form distinct clusters in the guide-profile
+    PCA. This limits how confidently the pooled fractions separate.
+gene_lists:
+- id: screen_hits
+  gene_sets:
+  - LIT:LYNES_BROWN_ADIPOCYTE_2NBDG_HIGH
+  - LIT:LYNES_BROWN_ADIPOCYTE_2NBDG_LOW
+  made_by: curator
+  experiment: screen
+  test_groups:
+  - selected
+  reference_groups:
+  - comparison
+  direction: NA
+  selection: Supplementary Table S1 (Table1.grna_stats.csv) compares the top and bottom 5% by fluorescence.
+    The curated lists require at least two concordant guides per gene at guide-level FDR < 0.05 and no significant
+    guide with the opposite sign. The authors ranked candidates using all three fluorescence fractions and followed
+    up eight candidates at each extreme.
+  assessments:
+  - item: selection_neutrality
+    finding: problem
+    effect: weakens
+    note: Uptake was tested in cells remaining after differentiation. Perturbations that impaired survival or
+      differentiation before sorting could be underrepresented in both tails. Figure 1C pathway analysis describes
+      this earlier selection.
+  - item: error_rate_control
+    finding: problem
+    effect: weakens
+    note: The FDR threshold in the curated TvsB lists applies to individual guides. The two-guide selection
+      rule has no calibrated gene-level error rate.

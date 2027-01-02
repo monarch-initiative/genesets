@@ -1,0 +1,54 @@
+study_id: PMID:34902367
+title: 'Transgelin: a new gene involved in LDL endocytosis identified by a genome-wide CRISPR-Cas9 screen.'
+year: 2022
+publication_status:
+  status: current
+  checked_on: '2026-12-31'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2026-12-31'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: Lucero et al. screened for genes required for LDL uptake in HepG2 cells and tested selected candidates
+  in individual knockout clones.
+experiments:
+- id: screen
+  description: Pooled genome-wide knockout screen for reduced uptake of fluorescent LDL.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  cell_lines:
+  - name: HepG2
+  assay: crispr_or_rnai_screen
+  replicate_unit: pooled screen of a cell culture
+  design: Guide enrichment in the lowest 5% of cells by fluorescent LDL uptake was measured relative to the unsorted
+    population. Supplementary Table 1 ranks targets by the average log fold change of their three most enriched
+    guides.
+  groups:
+  - id: bottom
+    label: lowest LDL uptake
+  - id: unsorted
+    label: unselected cells
+gene_lists:
+- id: selected_hits
+  gene_sets:
+  - LIT:LUCERO_HEPG2_LOW_LDL_UPTAKE_TOP40_LOW
+  made_by: curator
+  experiment: screen
+  test_groups:
+  - bottom
+  reference_groups:
+  - unsorted
+  direction: NA
+  selection: Supplementary Table 1, “Rank” 1 through 40, ordered by the mean log fold change of the three most enriched
+    guides.
+  assessments:
+  - item: error_rate_control
+    finding: problem
+    effect: weakens
+    note: Supplementary Table 1 reports a rank, the four guide log fold changes and the top-three mean. It supplies
+      no gene-level FDR column. The first 40 ranks define a candidate list without adjusted significance control.
+      Individual-clone follow-up covers a subset.

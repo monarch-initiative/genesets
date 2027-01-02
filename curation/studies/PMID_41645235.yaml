@@ -1,0 +1,50 @@
+study_id: PMID:41645235
+title: Quantitative proteomics and phosphoproteomics reveal glucocorticoid stimulation of TLR and Rho GTPase signaling
+  in neutrophil-like cells.
+year: 2026
+publication_status:
+  status: current
+  checked_on: '2026-12-31'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2026-12-31'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: Cho et al. measured label-free protein abundance in Human HL-60-derived neutrophil-like cells.
+experiments:
+- id: comparison
+  description: Human HL-60-derived neutrophil-like cells. 1 µM dexamethasone for 24 h versus time-matched DMSO.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: proteomics
+  replicate_unit: Cell culture
+  groups:
+  - id: test
+    label: Dexamethasone, 24 h
+  - id: reference
+    label: DMSO, 24 h
+gene_lists:
+- id: signed_proteins
+  experiment: comparison
+  made_by: curator
+  gene_sets:
+  - LIT:CHO_NEUTROPHIL_LIKE_DEX_24H_PROTEOME_UP
+  - LIT:CHO_NEUTROPHIL_LIKE_DEX_24H_PROTEOME_DN
+  test_groups:
+  - test
+  reference_groups:
+  - reference
+  selection: 'Additional file 1, Table S4, NLC_DEX and NLC_DMSO. Curator-defined magnitude list: require four
+    finite log2 LFQ values in each arm, absolute difference of means >1, and nonoverlapping replicate ranges.
+    Split by sign of DEX minus DMSO.'
+  assessments:
+  - item: error_rate_control
+    finding: problem
+    effect: weakens
+    note: The curator selected proteins by effect size and nonoverlapping replicate ranges from the processed
+      LFQ table. The study reports an imputation step, so numeric entries do not guarantee independent detection
+      in every replicate. This descriptive rule has no calibrated false discovery rate.
