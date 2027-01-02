@@ -1,0 +1,339 @@
+gene_set_id: LIT:LANE_2013_HELA_S_VS_G1_PROTEOME_DN
+gene_set_name: LANE_2013_HELA_S_VS_G1_PROTEOME_DN
+collection: LIT:DISEASE_ACTIVITY
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 490
+description: >-
+  Literature-defined cell-state set: proteins at least 1.5-fold less
+  abundant in early S phase than in G1 in synchronized HeLa cells, measured
+  by SILAC mass spectrometry (Lane et al., PLoS One 2013, PMID:23520512,
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC3592840/). This is a set where a
+  Gene Ontology result set the direction of the study. The authors expected
+  DNA replication and mitosis proteins to change between phases. Their GO
+  analysis of this list returned RNA processing first, which they call
+  surprising, and they followed it into the splicing branch: they counted
+  how much of the spliceosome fell in S phase, confirmed several hnRNP
+  proteins by immunoblot, including in a second cell line, and showed that
+  the matching mRNAs do not fall. The paper's title names the result.
+  MEMBERSHIP: Table S1
+  (https://pmc-oa-opendata.s3.amazonaws.com/PMC3592840.1/pone.0058456.s005.xls),
+  sheet "2. Decrease in S", 496 proteins with a medium to light (S to G1)
+  ratio of 0.666 or less. UniProt accessions were mapped to HGNC symbols
+  with the HGNC complete set (2026-10-06), falling back to the gene name for
+  two rows. Four histone rows whose accessions belong to several genes were
+  dropped (P62807, P04908, P62805, P68431), as were two rows with no current
+  gene (P01617 and P0CB43), leaving 490 members.
+  DIRECTION: DN means lower in S phase than in G1. Cells were released from
+  a double thymidine block, collected by mitotic shake-off, replated and
+  harvested 3 hours later (G1) and 10 hours later (S).
+  BACKGROUND: only 1,611 proteins were quantified, and they are the abundant
+  ones. Mapped the same way, the four quantified sheets of Table S1 give
+  1,595 genes, and any enrichment against the whole genome mostly describes
+  that detected proteome. The figures here and in the notes below are a
+  curator recount on the 2026-08-05 annotation release, printed by
+  scripts/recheck_lane_2013_background.py; they are not the paper's DAVID
+  figures, which are under published_analyses. Against the genome, mRNA
+  splicing is 7.6-fold enriched in this list and the mitochondrial matrix
+  3.9-fold. Against the quantified proteins, splicing is still 1.9-fold
+  enriched (52 of the 89 quantified splicing genes fell, where 31 percent
+  of all quantified proteins did) and the mitochondrial matrix is not
+  enriched at all. The curated terms below are labelled with both figures.
+  CAUTION: the list is a fold-change cut; the table gives one ratio per
+  protein and no test statistic.
+contexts:
+- term:
+    id: CLO:0003684
+    label: HeLa cell
+  context_type: cell_line
+  role_note: Grown in SILAC media; G1 cells carry the light label and S phase cells the medium label.
+- term:
+    id: GO:0051320
+    label: S phase
+  context_type: experimental_condition
+  role_note: >-
+    The state the members are lower in. Early S phase cells, 10 hours after
+    mitotic shake-off, compared with G1 cells at 3 hours.
+- term:
+    id: CHEBI:17748
+    label: thymidine
+  context_type: chemical_perturbagen
+  role_note: >-
+    Used only to synchronize the culture (double thymidine block before the
+    mitotic shake-off). Both samples come from the same synchronized
+    population.
+associations:
+- term:
+    id: GO:0000398
+    label: mRNA splicing, via spliceosome
+  aspect: biological_process
+  category: core_process
+  confidence: medium
+  specificity: ubiquitous
+  seed_source: enrichment_recovered
+  recovery_status: annotation_supported
+  insight: mechanistic
+  curator_note: >-
+    The paper's GO finding. 52 members carry the term, among them SF3A1,
+    SF3A2, SF3A3, SF3B1, SF3B2, SF3B3, PRPF8, EFTUD2, SNRNP70, SNRPA, SNRPB,
+    SRSF1, HNRNPA1 and RBMX. That is 7.6 times the number expected from the
+    genome and 1.9 times the number expected from the quantified proteins
+    (52 of 89), so the result survives the correct background at a much
+    smaller size. Nothing in a comparison of two cell cycle phases entails
+    it, and the
+    authors call it surprising. Confidence is medium because the list is a
+    fold-change cut with no test statistic and the paper does not test
+    whether splicing itself changes.
+  evidence:
+  - reference: PMID:23520512
+    reference_title: Cell cycle-regulated protein abundance changes in synchronously proliferating HeLa cells include regulation of pre-mRNA splicing proteins.
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    snippet: Surprisingly, proteins involved in RNA processing and ribonucleoprotein complex biogenesis were significantly represented in the set of proteins that decreased from G1 to S phase
+    explanation: The GO result that turned the study toward RNA processing and splicing.
+  - reference: PMID:23520512
+    reference_title: Cell cycle-regulated protein abundance changes in synchronously proliferating HeLa cells include regulation of pre-mRNA splicing proteins.
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    snippet: We probed several of the alternative splicing factors by immunoblotting to determine if the changes observed by mass spectrometry were valid
+    explanation: The follow-up experiment; hnRNPG, hnRNPA1 and hnRNPL fell between G1 and S phase on blots.
+- term:
+    id: GO:0000381
+    label: regulation of alternative mRNA splicing, via spliceosome
+  aspect: biological_process
+  category: core_process
+  confidence: medium
+  specificity: ubiquitous
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: mechanistic
+  curator_note: >-
+    The specific claim of the paper: the splicing proteins that fall are
+    mostly the regulators of exon choice, the hnRNP and SR proteins. 17
+    members carry the term (DDX17, DDX5, HNRNPA1, HNRNPL, HNRNPU, RBM14,
+    RBMX, RNPS1, SMU1, SRSF1, SRSF10, SRSF2, SRSF4, SRSF5, SRSF6, SRSF7,
+    TRA2B), 9.6 times the number expected from the genome and 2.4 times the
+    number expected from the quantified proteins (17 of 23). RBMX (hnRNPG),
+    HNRNPA1 and HNRNPL are the three the authors confirmed by immunoblot.
+  evidence:
+  - reference: PMID:23520512
+    reference_title: Cell cycle-regulated protein abundance changes in synchronously proliferating HeLa cells include regulation of pre-mRNA splicing proteins.
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    snippet: For example, many pre-mRNA alternative splicing proteins are down-regulated in S phase
+    explanation: The abstract's statement of the result.
+  - reference: PMID:23520512
+    reference_title: Cell cycle-regulated protein abundance changes in synchronously proliferating HeLa cells include regulation of pre-mRNA splicing proteins.
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    snippet: The reason for this apparent systemic regulation of pre-mRNA splicing has yet to be elucidated
+    explanation: The authors do not show a change in splicing outcome; the claim is about protein abundance.
+- term:
+    id: GO:0005681
+    label: spliceosomal complex
+  aspect: cellular_component
+  category: core_component
+  confidence: medium
+  specificity: ubiquitous
+  seed_source: enrichment_recovered
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: >-
+    The component behind the core process: 44 members carry the term (among
+    them SF3A1, SF3A2, SF3A3, SF3B1, SF3B2, SF3B3, PRPF8, EFTUD2, SNRNP40,
+    SNRNP70, SNRPA, SNRPB, SNW1 and SLU7), 8.3 times the number expected from the genome
+    and 2.2 times the number expected from the quantified proteins (44 of
+    65). It restates the splicing result as a complex, so it is tagged
+    confirmatory.
+- term:
+    id: GO:0042254
+    label: ribosome biogenesis
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: ubiquitous
+  seed_source: enrichment_recovered
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: >-
+    The second process the authors name beside RNA processing. 49 members
+    carry the term, among them the nucleolar factors FBL, NOP56, NOP58,
+    DKC1, EMG1, BRIX1, UTP15 and UTP18. That is 6.7 times the number
+    expected from the genome and 1.9 times the number expected from the
+    quantified proteins (49 of 83). The paper reports it and does not
+    follow it up.
+  evidence:
+  - reference: PMID:23520512
+    reference_title: Cell cycle-regulated protein abundance changes in synchronously proliferating HeLa cells include regulation of pre-mRNA splicing proteins.
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    snippet: Both sets of MG132-sensitive proteins were also enriched for RNA processing and ribonucleoprotein complex biogenesis proteins
+    explanation: The same two processes recur in the paper's proteasome inhibitor lists.
+- term:
+    id: GO:0002181
+    label: cytoplasmic translation
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  specificity: ubiquitous
+  seed_source: enrichment_recovered
+  recovery_status: annotation_supported
+  curator_note: >-
+    33 members carry the term, 25 of them cytosolic ribosomal proteins
+    (RPL3, RPL4, RPL5, RPL11, RPS2, RPS3, RPS8 and others). This is where
+    the paper's third reported term, translational elongation, most likely
+    now sits: the paper's table counts 28 list genes under elongation, only
+    six members carry that term today, and the ribosomal proteins are the
+    probable difference (an inference, since the table identifies genes by
+    internal numbers). Against the genome the excess
+    is 7.7-fold; against the quantified proteins it is 1.5-fold and does
+    not pass correction, because ribosomal proteins are among the most
+    readily detected. A fall in ribosomal proteins between the two phases
+    is possible, but the paper makes no claim about it, so the term is kept
+    as plausible and low confidence.
+- term:
+    id: GO:0005759
+    label: mitochondrial matrix
+  aspect: cellular_component
+  category: nonspecific
+  confidence: high
+  specificity: ubiquitous
+  seed_source: enrichment_recovered
+  recovery_status: annotation_supported
+  artifact_cause: screen_or_assay_artifact
+  curator_note: >-
+    55 members carry the term (ACO2, HSPD1, LRPPRC, DLST, NDUFS1, NDUFS2,
+    the mitochondrial ribosome proteins MRPL1, MRPL4, MRPS9 and others),
+    3.9 times the number expected from the genome, which a genome-wide test
+    reports with high significance. It is an effect of what mass
+    spectrometry detects: 163 of the quantified proteins are matrix
+    proteins and 55 of them fell, 1.1 times the number expected, no
+    different from the rest of the proteome. True of the membership and
+    uninformative about S phase.
+  evidence:
+  - reference: PMID:23520512
+    reference_title: Cell cycle-regulated protein abundance changes in synchronously proliferating HeLa cells include regulation of pre-mRNA splicing proteins.
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    snippet: The depth of our proteome coverage likely reflects changes in the most abundant and readily detectable proteins
+    explanation: The authors note the limit of coverage that makes the detected proteome the right background.
+- term:
+    id: GO:1901740
+    label: negative regulation of myoblast fusion
+  aspect: biological_process
+  category: false_association
+  confidence: high
+  specificity: ubiquitous
+  seed_source: enrichment_recovered
+  recovery_status: false_association
+  artifact_cause: over_annotation
+  curator_note: >-
+    15 of the 47 protein-coding human genes with this term are members: 14
+    large-subunit ribosomal proteins (RPL4, RPL5, RPL6, RPL7, RPL8, RPL11
+    and others) and UBA52, the ubiquitin fusion that yields another one. All 15 carry the
+    term from one non-traceable author statement about the ribosome. The
+    cells are HeLa, with no myoblasts and no fusion. Any list that contains
+    ribosomal proteins returns this term; recorded so that a tool reporting
+    it is penalised.
+published_analyses:
+- reference: PMID:23520512
+  reference_title: Cell cycle-regulated protein abundance changes in synchronously proliferating HeLa cells include regulation of pre-mRNA splicing proteins.
+  analysis_role: original
+  tool: DAVID
+  method: >-
+    Functional annotation chart on GOTERM_BP_FAT with DAVID's modified
+    Fisher's exact test. The deposited result table shows a population of
+    13,528 genes, DAVID's default human background, and 421 list genes with
+    an annotation. Overlapping terms were collapsed by hand to the highest
+    level for the paper's Table 1. The DAVID version and annotation date
+    are not given.
+  annotation_source: DAVID knowledgebase, GOTERM_BP_FAT
+  membership_size: 421
+  membership_note: >-
+    The 421 of the 496 proteins in Table S1, sheet "2. Decrease in S", that
+    DAVID counted as annotated. This entry has 490 of the 496 after mapping
+    to HGNC symbols.
+  correction: >-
+    Bonferroni, Benjamini and FDR columns are in the deposited table. The
+    paper's text and Table 1 quote the unadjusted p-value.
+  correction_status: uncorrected
+  significance_threshold: 0.05
+  flaws:
+    - type: inappropriate_background
+      note: >-
+        Table S5 gives a population of 13,528 genes for a list drawn from
+        1,611 quantified proteins. In a curator recount on the 2026-08-05
+        annotation release (scripts/recheck_lane_2013_background.py), RNA
+        processing is 5.1-fold enriched in this membership against the
+        genome, where the paper's DAVID run gave 4.9-fold, and 1.6-fold
+        against the quantified proteins, still significant after
+        correction. The mitochondrial matrix falls from 3.9-fold to
+        1.1-fold in the same recount.
+  n_significant: 120
+  significant_unit: GO terms
+  data_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC3592840.1/pone.0058456.s009.xls
+  summary: >-
+    Table S5 lists 120 biological process terms at an unadjusted p below
+    0.05 for this list, 68 of which also have a Benjamini value below 0.05.
+    RNA processing leads, with its splicing children close behind, then
+    ribonucleoprotein complex biogenesis and translational elongation. The
+    headline terms are far past any correction, so calling them on raw
+    p-values does not change them; the background does. With the quantified
+    proteins as the universe the splicing and ribosome biogenesis results
+    remain, at a third or less of the fold enrichment against the genome.
+  snippet: GO term analysis was performed using the DAVID search engine
+  reported_terms:
+  - reported_id: GO:0006396
+    reported_label: RNA processing
+    term:
+      id: GO:0006396
+      label: RNA processing
+    p_value: 3.96e-34
+    p_adjust: 7.24e-31
+    significant: true
+    authors_stance: highlighted
+    note: 83 of 421 list genes, 4.9-fold. First of the three terms in the paper's Table 1 for this list.
+  - reported_id: GO:0000398
+    reported_label: nuclear mRNA splicing, via spliceosome
+    term:
+      id: GO:0000398
+      label: mRNA splicing, via spliceosome
+    p_value: 7.67e-32
+    p_adjust: 7.01e-29
+    significant: true
+    authors_stance: highlighted
+    note: 46 of 421 list genes, 9.7-fold. Collapsed into RNA processing in Table 1 and discussed in the text and Figure 5.
+  - reported_id: GO:0022613
+    reported_label: ribonucleoprotein complex biogenesis
+    term:
+      id: GO:0022613
+      label: ribonucleoprotein complex biogenesis
+    p_value: 1.98e-20
+    p_adjust: 6.03e-18
+    significant: true
+    authors_stance: highlighted
+    note: 38 of 421 list genes, 6.8-fold.
+  - reported_id: GO:0006414
+    reported_label: translational elongation
+    term:
+      id: GO:0006414
+      label: translational elongation
+    p_value: 2.46e-18
+    p_adjust: 6.42e-16
+    significant: true
+    authors_stance: reported
+    note: >-
+      28 of 421 list genes, 8.9-fold. Six members carry the term on current
+      annotation.
+  - reported_id: GO:0006376
+    reported_label: mRNA splice site selection
+    term:
+      id: GO:0006376
+      label: mRNA splice site recognition
+    p_value: 7.52e-08
+    p_adjust: 6.55e-06
+    significant: true
+    authors_stance: reported
+    note: 8 of 421 list genes, 18.4-fold. GO has since renamed the term.
