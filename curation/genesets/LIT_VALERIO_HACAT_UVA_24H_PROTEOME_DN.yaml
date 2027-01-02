@@ -1,0 +1,103 @@
+gene_set_id: LIT:VALERIO_HACAT_UVA_24H_PROTEOME_DN
+gene_set_name: VALERIO_HACAT_UVA_24H_PROTEOME_DN
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:9606
+  label: Homo sapiens
+direction: DN
+n_genes: 134
+description: 'Human HaCaT keratinocytes. 24 h after direct UVA exposure versus mock irradiation. Supplementary
+  Table S1, t-test HaCaT 24h. A plus sign in the worksheet significant column selects the authors’ t-test calls.
+  Each sign agrees with the difference in available mean log2 LFQ intensities (UVA minus control). DN denotes
+  lower protein abundance in the test condition. Of 156 qualifying source rows, 134 distinct genes were retained
+  in this arm after mapping. The comparison uses directly irradiated immortalized keratinocytes. Primary keratinocytes
+  and conditioned-medium transfer were separate experiments. Source: https://pmc-oa-opendata.s3.amazonaws.com/PMC8639817.1/41598_2021_2658_MOESM1_ESM.xlsx'
+study_records:
+- PMID:34857819
+series: SERIES:VALERIO_HACAT_UVA_24H_PROTEOME
+series_role: lower after perturbation
+associations:
+- term:
+    id: GO:0070141
+    label: response to UV-A
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: EGFR is the sole annotated member among the 134 genes in this arm. EGFR had a log2 UVA/control
+    difference of −1.71. The evidence for this specific UVA response annotation rests on the measured receptor.
+  evidence:
+  - reference: PMID:34857819
+    reference_title: A single dose of Ultraviolet-A induces proteome remodeling and senescence in primary human
+      keratinocytes.
+    supports: NEUTRAL
+    evidence_source: IN_VITRO
+    explanation: EGFR is the sole annotated carrier of the specific UVA response term in this arm. The paper establishes
+      the exposure and the signed source gives the receptor abundance.
+- term:
+    id: GO:0006979
+    label: response to oxidative stress
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  curator_note: 6 of 134 members carry human GO annotations to this term or its descendants, including PRDX4,
+    CAT and GSR. Peroxiredoxin, catalase and glutathione reductase were lower after direct irradiation. Protein
+    abundance does not measure reactive oxygen species.
+  insight: confirmatory
+- term:
+    id: GO:0022626
+    label: cytosolic ribosome
+  aspect: cellular_component
+  category: core_component
+  confidence: high
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: 50 of 134 members carry this annotation or a descendant, including RPL11, RPL14, RPL35A, RPS13
+    and RPS25. Both ribosomal subunits are represented among the lower proteins. The abundance measurements identify
+    a loss of ribosomal components in the measured proteome without measuring assembly or translation rates.
+  evidence:
+  - reference: PMID:34857819
+    reference_title: A single dose of Ultraviolet-A induces proteome remodeling and senescence in primary human
+      keratinocytes.
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    explanation: The paper identifies ribosomal subunits in its lower HaCaT cluster. The 50-carrier count here
+      is a separate count using GOA on the curated gene list.
+    snippet: Ribosomal subunits and translation initiation factors and activators comprise 22% of all significantly
+      down-regulated proteins
+- term:
+    id: GO:0007155
+    label: cell adhesion
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  seed_source: curator_added
+  recovery_status: annotation_supported
+  insight: confirmatory
+  curator_note: 10 of 134 members carry this annotation or a descendant, including PKP1, PKP3, JUP, CTNNB1 and
+    CTNND1. The two plakophilins, plakoglobin and catenins contribute a junctional adhesion signal in the lower
+    arm. Junction function was not measured in this proteome.
+published_analyses:
+- reference: PMID:34857819
+  reference_title: A single dose of Ultraviolet-A induces proteome remodeling and senescence in primary human
+    keratinocytes.
+  analysis_role: original
+  tool: ClueGO in Cytoscape
+  annotation_source: Gene Ontology biological process
+  membership_note: The authors constructed a joint network for the higher and lower clusters in HaCaT and primary
+    keratinocytes at 24 hours. The curated arm uses only directly exposed HaCaT cells. Figure 4A reports 83 higher
+    and 198 lower HaCaT proteins. The worksheet flags 97 higher and 156 lower before gene mapping.
+  summary: The authors report translation and related processes as the most significantly enriched terms in the
+    lower HaCaT proteins.
+  method: hypergeometric test
+  correction: Benjamini–Hochberg
+  correction_status: corrected
+  significance_threshold: 0.05

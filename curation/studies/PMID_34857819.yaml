@@ -12,7 +12,9 @@ provenance:
   - full_text
   - supplement
   review_status: draft
-summary: Valerio et al. measured whole-cell protein abundance in Normal human epidermal keratinocytes.
+summary: Valerio et al. studied protein abundance after UVA exposure in immortalized HaCaT cells and normal human
+  epidermal keratinocytes. This record covers directly irradiated HaCaT cells at 24 hours and primary keratinocytes
+  at seven days.
 experiments:
 - id: comparison
   description: Normal human epidermal keratinocytes. Seven days after one 6 J/cm² UVA exposure versus mock irradiation.
@@ -34,6 +36,20 @@ experiments:
     effect: weakens
     note: Figure 2D reports three samples per group. The donor identities and number of independent donors represented
       by the three primary-cell cultures are unspecified.
+- id: hacat_24h
+  description: Human HaCaT keratinocytes. 24 h after direct UVA exposure versus mock irradiation.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: proteomics
+  groups:
+  - id: test
+    label: HaCaT, 24 hours after direct UVA exposure
+    n_samples: 5
+  - id: reference
+    label: HaCaT, mock irradiation at 24 hours
+    n_samples: 5
+  replicate_unit: HaCaT cell culture
 gene_lists:
 - id: signed_proteins
   experiment: comparison
@@ -47,3 +63,39 @@ gene_lists:
   - reference
   selection: Supplementary Table S1, t-test NHEK 7 days worksheet. The authors flagged differential protein groups
     by a two-tailed t-test with 5% permutation FDR and S0 = 0.1. The signed log2 LFQ difference is UVA minus mock.
+- id: hacat_24h_signed
+  experiment: hacat_24h
+  made_by: curator
+  gene_sets:
+  - LIT:VALERIO_HACAT_UVA_24H_PROTEOME_UP
+  - LIT:VALERIO_HACAT_UVA_24H_PROTEOME_DN
+  test_groups:
+  - test
+  reference_groups:
+  - reference
+  selection: Supplementary Table S1, t-test HaCaT 24h. A plus sign in the worksheet significant column selects
+    the authors’ t-test calls. Each sign agrees with the difference in available mean log2 LFQ intensities (UVA
+    minus control).
+  note: The 24-hour HaCaT worksheet flags 253 rows (97 higher and 156 lower by the signed intensity difference).
+    Figure 4A instead reports 281 proteins (83 higher and 198 lower). The source does not reconcile these counts.
+    Membership here follows the deposited flags; the figure describes the published enrichment input.
+enrichment_analyses:
+- id: hacat_24h_enrichment
+  gene_lists:
+  - hacat_24h_signed
+  tool: ClueGO in Cytoscape
+  annotation_source: Gene Ontology biological process
+  method: Hypergeometric test in a joint analysis of the higher and lower protein clusters from directly irradiated
+    HaCaT cells and primary keratinocytes at 24 hours. The curated list contributes the HaCaT arms of the network.
+  cutoff: adjusted P < 0.05
+  assessments:
+  - item: multiple_testing
+    finding: ok
+    note: The analysis methods specify Benjamini–Hochberg adjustment for the ClueGO network.
+  - item: direction_separated
+    finding: ok
+    note: Figure 4B labels the higher and lower clusters for both cell types in the joint enrichment network.
+    quotes:
+    - reference: PMID:34857819
+      snippet: Enrichment network of the up and down-regulated proteins of HaCaT and NHEK cells post-exposure
+        to UVA
