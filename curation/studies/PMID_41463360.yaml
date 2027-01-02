@@ -1,0 +1,97 @@
+study_id: PMID:41463360
+title: Evaluation of Human Dental Pulp Stem Cells Expressing BMP2/7 Heterodimers in a Doxycycline-Inducible
+  Manner.
+year: 2025
+publication_status:
+  status: current
+  checked_on: '2027-01-02'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2027-01-02'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+experiments:
+- id: hrubi_dpsc_bmp27_doxycycline_3w
+  description: Human dental pulp stem cells with inducible BMP2/7. 100 ng/mL doxycycline versus untreated
+    in osteogenic induction medium for three weeks.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: bulk_rna_seq
+  replicate_unit: Dental pulp donor
+  groups:
+  - id: hrubi_dpsc_bmp27_doxycycline_3w_test
+    label: 100 ng/mL doxycycline in osteogenic induction medium for three weeks
+  - id: hrubi_dpsc_bmp27_doxycycline_3w_ref
+    label: osteogenic induction medium alone for three weeks
+  design: Doxycycline is the switch for BMP2/7. This design cannot isolate a direct tetracycline response
+    from induction of the transgene.
+  assessments:
+  - item: independent_replication
+    finding: problem
+    effect: weakens
+    acknowledged_by_authors: true
+    note: The cells came from one donor, so the comparison cannot estimate between-donor variation.
+  - item: group_balance
+    finding: problem
+    effect: weakens
+    note: Adding doxycycline induces the transgene. The two groups jointly contrast inducer exposure and
+      BMP2/7 expression.
+gene_lists:
+- id: hrubi_dpsc_bmp27_doxycycline_3w_up
+  experiment: hrubi_dpsc_bmp27_doxycycline_3w
+  made_by: curator
+  test_groups:
+  - hrubi_dpsc_bmp27_doxycycline_3w_test
+  reference_groups:
+  - hrubi_dpsc_bmp27_doxycycline_3w_ref
+  direction: UP
+  n_genes: 53
+  selection: Use the 280 DEGs released at the authors’ 1.5-fold cutoff. Split by OIM+DOX versus OIM normalized
+    FPKM.
+  gene_sets:
+  - LIT:HRUBI_DPSC_BMP27_DOXYCYCLINE_3W_UP
+  assessments:
+  - item: error_rate_control
+    finding: problem
+    effect: weakens
+    note: The published DEGs worksheet reports normalized FPKM and fold difference, with no per-gene adjusted
+      P value. Membership follows the authors’ fold-change criterion.
+- id: hrubi_dpsc_bmp27_doxycycline_3w_dn
+  experiment: hrubi_dpsc_bmp27_doxycycline_3w
+  made_by: curator
+  test_groups:
+  - hrubi_dpsc_bmp27_doxycycline_3w_test
+  reference_groups:
+  - hrubi_dpsc_bmp27_doxycycline_3w_ref
+  direction: DN
+  n_genes: 227
+  selection: Use the 280 DEGs released at the authors’ 1.5-fold cutoff. Split by OIM+DOX versus OIM normalized
+    FPKM.
+  gene_sets:
+  - LIT:HRUBI_DPSC_BMP27_DOXYCYCLINE_3W_DN
+  assessments:
+  - item: error_rate_control
+    finding: problem
+    effect: weakens
+    note: The published DEGs worksheet reports normalized FPKM and fold difference, with no per-gene adjusted
+      P value. Membership follows the authors’ fold-change criterion.
+enrichment_analyses:
+- id: whole_deg_shinygo
+  gene_lists:
+  - hrubi_dpsc_bmp27_doxycycline_3w_up
+  - hrubi_dpsc_bmp27_doxycycline_3w_dn
+  tool: ShinyGO v0.85
+  method: The paper reports GO molecular functions for the expression analysis, with fold enrichment and
+    negative log10 FDR. The reported proteoglycan-binding and matrix structural terms are not assigned
+    individually to the two directions.
+  assessments:
+  - item: direction_separated
+    finding: not_reported
+    note: The reported molecular function results do not identify separate higher and lower input lists.
+  - item: multiple_testing
+    finding: ok
+    note: The enrichment results use FDR.
