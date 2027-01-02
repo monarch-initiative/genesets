@@ -1,0 +1,86 @@
+study_id: PMID:42098118
+title: Mitochondria serve as a holdout compartment for aggregation-prone proteins hindering efficient degradation.
+year: 2026
+publication_status:
+  status: current
+  checked_on: '2027-01-02'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2027-01-02'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: Gierisch and colleagues used pooled knockout screens in human MelJuSo melanoma cells, sorting cells
+  with the highest or lowest 0.5% YFP-CL1/tBFP-H2A ratio in two experiments. The screen measures steady-state
+  abundance of an aggregation-prone degradation reporter.
+experiments:
+- id: screen
+  description: Gierisch and colleagues used pooled knockout screens in human MelJuSo melanoma cells, sorting
+    cells with the highest or lowest 0.5% YFP-CL1/tBFP-H2A ratio in two experiments. The screen measures steady-state
+    abundance of an aggregation-prone degradation reporter.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: crispr_or_rnai_screen
+  replicate_unit: independent pooled knockout screen
+  groups:
+  - id: high
+    label: Highest 0.5% YFP-CL1/tBFP-H2A
+  - id: low
+    label: Lowest 0.5% YFP-CL1/tBFP-H2A
+  - id: pool
+    label: Corresponding unsorted pool
+  cell_lines:
+  - name: MelJuSo
+gene_lists:
+- id: high
+  gene_sets:
+  - LIT:GIERISCH_MELJUSO_YFP_CL1_REPLICATED_FOLLOWUP_HIGH
+  made_by: curator
+  experiment: screen
+  test_groups:
+  - high
+  reference_groups:
+  - pool
+  direction: NA
+  selection: Source Data 1, “Fig. 2d” and “Fig. 3f”, cross-checked against Supplementary Data 1, the R1 and
+    R2 MAGeCK worksheets for each fraction. The curator selected gene-specific follow-up targets displayed
+    in the corresponding figure panel with positive pos|lfc and at least two positive-selection guides in each
+    primary knockout experiment. This defines replicated screen candidates chosen for follow-up. It does not
+    require a significant individual siRNA phenotype or a gene-level FDR cutoff. This arm contains targets
+    with guide enrichment in the high YFP-CL1 fraction of both screens.
+  n_genes: 4
+  assessments:
+  - item: error_rate_control
+    finding: not_applicable
+    note: Membership is a curator-defined replicated, panel-restricted subset. Its rule uses guide counts and
+      signed effect sizes. It does not claim formal FDR control.
+  - item: selection_neutrality
+    finding: problem
+    effect: weakens
+    note: Figure 2d deliberately follows E2/E3 enzymes. Protein ubiquitination is therefore represented by
+      design in this HIGH subset.
+- id: low
+  gene_sets:
+  - LIT:GIERISCH_MELJUSO_YFP_CL1_REPLICATED_FOLLOWUP_LOW
+  made_by: curator
+  experiment: screen
+  test_groups:
+  - low
+  reference_groups:
+  - pool
+  direction: NA
+  selection: Source Data 1, “Fig. 2d” and “Fig. 3f”, cross-checked against Supplementary Data 1, the R1 and
+    R2 MAGeCK worksheets for each fraction. The curator selected gene-specific follow-up targets displayed
+    in the corresponding figure panel with positive pos|lfc and at least two positive-selection guides in each
+    primary knockout experiment. This defines replicated screen candidates chosen for follow-up. It does not
+    require a significant individual siRNA phenotype or a gene-level FDR cutoff. This arm contains targets
+    with guide enrichment in the low YFP-CL1 fraction of both screens.
+  n_genes: 12
+  assessments:
+  - item: error_rate_control
+    finding: not_applicable
+    note: Membership is a curator-defined replicated, panel-restricted subset. Its rule uses guide counts and
+      signed effect sizes. It does not claim formal FDR control.
