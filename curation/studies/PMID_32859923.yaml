@@ -1,0 +1,72 @@
+study_id: PMID:32859923
+title: Defining the ATPome reveals cross-optimization of metabolic pathways.
+year: 2020
+publication_status:
+  status: current
+  checked_on: '2027-01-02'
+provenance:
+  assessor: ai_agent
+  assessed_on: '2027-01-02'
+  checklist_version: '0.1'
+  sources_read:
+  - full_text
+  - supplement
+  review_status: draft
+summary: Bennett and colleagues activated endogenous genes in human K562 leukemia cells and sorted cells by
+  an ATP-sensitive FRET reporter under basal conditions that allowed both respiration and glycolysis.
+experiments:
+- id: screen
+  description: Bennett and colleagues activated endogenous genes in human K562 leukemia cells and sorted cells
+    by an ATP-sensitive FRET reporter under basal conditions that allowed both respiration and glycolysis.
+    The authors estimated false positives with quasi-genes built from nontargeting guides. Adding the optional
+    guide-concordance filter increased their reported CRISPRa specificity from 99.3% to 99.9%. The curator
+    applied that filter to both lists.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: crispr_or_rnai_screen
+  replicate_unit: pooled cell culture
+  groups:
+  - id: high_atp_fraction
+    label: High ATP sensor fraction under basal conditions
+  - id: low_atp_fraction
+    label: Low ATP sensor fraction under basal conditions
+  cell_lines:
+  - name: K562
+gene_lists:
+- id: high
+  gene_sets:
+  - LIT:BENNETT_K562_BASAL_ATP_CRISPRA_HIGH
+  made_by: curator
+  experiment: screen
+  test_groups:
+  - high_atp_fraction
+  reference_groups:
+  - low_atp_fraction
+  direction: NA
+  selection: Supplementary Data 1, “All Sublibraries”, Basal / CRISPR A / Live Sensor, columns AB–AD. The curator
+    applied both hit criteria described in the paper to the published basal CRISPRa values. HIGH requires Z
+    >3 and LOW requires Z <−3. Both require nominal guide-concordance P <0.05. The authors filtered guides
+    affected in the ATP-insensitive reporter before calculating gene phenotypes. This arm contains targets
+    with higher ATP reporter signal after transcriptional activation.
+  n_universe: 15977
+  universe: The 15,977 genes with numeric basal CRISPRa live-sensor Z scores and guide-concordance P values
+    in Supplementary Data 1.
+- id: low
+  gene_sets:
+  - LIT:BENNETT_K562_BASAL_ATP_CRISPRA_LOW
+  made_by: curator
+  experiment: screen
+  test_groups:
+  - low_atp_fraction
+  reference_groups:
+  - high_atp_fraction
+  direction: NA
+  selection: Supplementary Data 1, “All Sublibraries”, Basal / CRISPR A / Live Sensor, columns AB–AD. The curator
+    applied both hit criteria described in the paper to the published basal CRISPRa values. HIGH requires Z
+    >3 and LOW requires Z <−3. Both require nominal guide-concordance P <0.05. The authors filtered guides
+    affected in the ATP-insensitive reporter before calculating gene phenotypes. This arm contains targets
+    with lower ATP reporter signal after transcriptional activation.
+  n_universe: 15977
+  universe: The 15,977 genes with numeric basal CRISPRa live-sensor Z scores and guide-concordance P values
+    in Supplementary Data 1.
