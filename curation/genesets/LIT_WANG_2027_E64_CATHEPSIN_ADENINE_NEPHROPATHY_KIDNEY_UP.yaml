@@ -1,0 +1,176 @@
+gene_set_id: LIT:WANG_2027_E64_CATHEPSIN_ADENINE_NEPHROPATHY_KIDNEY_UP
+gene_set_name: WANG_2027_E64_CATHEPSIN_ADENINE_NEPHROPATHY_KIDNEY_UP
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:10090
+  label: Mus musculus
+direction: UP
+series: SERIES:WANG_2027_E64_CATHEPSIN_ADENINE_NEPHROPATHY_KIDNEY
+series_role: up
+n_genes: 287
+description: >-
+  Proteins higher in the renal cortex of mice with adenine-induced
+  nephropathy given the pan-cysteine cathepsin inhibitor E-64 (50 mg/kg/day
+  for three weeks) than in adenine-fed mice given vehicle (n = 4 a group),
+  from Wang et al. (Int J Mol Med 2027, PMID:43209146,
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC13899171/).
+  MEMBERSHIP: Supplementary Data 4 (Table SIII), DEPs sheet: DIA proteomics,
+  limma, Benjamini-Hochberg q below 0.05 and at least 1.5-fold up; 297
+  rows, 287 unique gene names.
+  DESIGN AND BACKGROUND: the driving hypothesis was that cysteine cathepsins
+  matter in tubular chronic kidney disease, and E-64 made the injury worse.
+  Only the two adenine groups were profiled, so the healthy E-64 arm has no
+  proteome. KEGG enrichment (clusterProfiler) used the whole mouse KEGG
+  genome as background (11244 genes), not the 8816 proteins detected.
+  INTERPRETATION: the lysosome signal holds against the detected proteome
+  (lysosome 6.3-fold, lysosomal lumen 21-fold), so the genome background
+  inflates the folds but does not create the result. Twelve cathepsins rise
+  even though E-64 blocks their activity. The rise is in hydrolases and
+  lysosomal membrane glycoproteins (Lamp1, Lamp2, Scarb2): none of the 17
+  detected V-ATPase subunits change. General leukocyte and macrophage
+  markers (CD45, CSF1 receptor, F4/80, CD11b) are also unchanged, which
+  argues against macrophage influx as the source, though MHC class II
+  antigen presentation is 12-fold enriched. The table's "Lysosome
+  biogenesis" and "Phagocytosis" rows are the KEGG Lysosome and Phagosome
+  maps under other names.
+contexts:
+- term:
+    id: UBERON:0001225
+    label: cortex of kidney
+  context_type: anatomical_structure
+  role_note: Renal cortex of male C57BL/6 mice fed adenine for three weeks, with or without E-64.
+associations:
+- term:
+    id: GO:0043202
+    label: lysosomal lumen
+  seed_source: curator_added
+  aspect: cellular_component
+  category: core_component
+  confidence: high
+  specificity: broadly_expressed
+  recovery_status: annotation_supported
+  curator_note: >-
+    18 of 25 detected lysosomal lumen proteins are up (Acp2, Gba1, Gusb,
+    Hexa, Hexb, Ids, Idua, Lgmn, Man2b1, Naglu, Neu1, Sgsh and others):
+    21-fold over the detected proteome (p about 8e-22). The authors tested
+    KEGG only; this is the GO term closest to their main result.
+  evidence:
+  - reference: PMID:43209146
+    reference_title: "Pan‑cysteine cathepsin inhibition aggravates adenine‑induced nephropathy and is associated with lysosomal dysfunction and tubular incipient senescence: Evidence from experimental models."
+    supports: SUPPORT
+    evidence_source: MODEL_ORGANISM
+    snippet: upregulated proteins were enriched in lysosome and lysosomal substrate degradation-related pathways
+    explanation: The authors' main proteomic finding, which these lumenal hydrolases carry.
+  - reference: PMID:43209146
+    reference_title: "Pan‑cysteine cathepsin inhibition aggravates adenine‑induced nephropathy and is associated with lysosomal dysfunction and tubular incipient senescence: Evidence from experimental models."
+    supports: SUPPORT
+    evidence_source: MODEL_ORGANISM
+    snippet: E-64 treatment induced more lysosomal accumulation within tubular cells
+    explanation: Electron microscopy shows more and larger lysosomes in tubular cells, matching the protein rise.
+- term:
+    id: GO:0030149
+    label: sphingolipid catabolic process
+  seed_source: curator_added
+  aspect: biological_process
+  category: supporting_process
+  confidence: medium
+  specificity: broadly_expressed
+  recovery_status: annotation_supported
+  curator_note: >-
+    12 carriers, all lysosomal (Arsa, Asah1, Galc, Gba1, Gla, Glb1, Gm2a,
+    Hexa, Hexb, Neu1, Psap and Asah2): 16-fold over the detected proteome
+    (p about 9e-13). The same hydrolases as the lumen term, so it adds
+    little beyond it.
+  evidence:
+  - reference: PMID:43209146
+    reference_title: "Pan‑cysteine cathepsin inhibition aggravates adenine‑induced nephropathy and is associated with lysosomal dysfunction and tubular incipient senescence: Evidence from experimental models."
+    supports: SUPPORT
+    evidence_source: MODEL_ORGANISM
+    snippet: including lysosome biogenesis, degradation of glycan and sphingolipid, phagocytosis and antigen processing
+    explanation: The authors name sphingolipid degradation among the lysosomal pathways raised by E-64.
+- term:
+    id: GO:0019886
+    label: antigen processing and presentation of exogenous peptide antigen via MHC class II
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: marker_driven_plausible
+  confidence: low
+  specificity: lineage_shared
+  recovery_status: annotation_supported
+  curator_note: >-
+    Seven carriers (Ctss, H2-Aa, H2-Ab1, H2-DMa, H2-DMb1, Ifi30, Lgmn),
+    12-fold over the detected proteome (p about 7e-7). Three are lysosomal
+    proteases, and pan-leukocyte markers do not change, so whether this is
+    more antigen-presenting cells or class II induced in tubular cells is
+    not settled by these data.
+- term:
+    id: GO:0006915
+    label: apoptotic process
+  seed_source: enrichment_recovered
+  aspect: biological_process
+  category: nonspecific
+  confidence: medium
+  specificity: broadly_expressed
+  recovery_status: annotation_supported
+  artifact_cause: multifunctional_gene_bias
+  curator_note: >-
+    The authors' KEGG Apoptosis row has 12 genes, and 8 of them are
+    cathepsins. With GO, apoptotic process has 23 scattered carriers,
+    1.9-fold over the detected proteome (p about 0.002). The row restates
+    the cathepsin rise rather than showing more cell death.
+published_analyses:
+- reference: PMID:43209146
+  reference_title: "Pan‑cysteine cathepsin inhibition aggravates adenine‑induced nephropathy and is associated with lysosomal dysfunction and tubular incipient senescence: Evidence from experimental models."
+  analysis_role: original
+  tool: clusterProfiler
+  method: >-
+    KEGG over-representation in clusterProfiler for up and down proteins
+    separately, against the KEGG mouse genome (BgRatio denominators of
+    11244).
+  annotation_source: KEGG
+  membership_size: 297
+  membership_note: 297 up rows in the DEPs sheet, 287 unique gene names; 157 mapped to KEGG.
+  correction: Benjamini-Hochberg
+  correction_status: corrected
+  flaws:
+  - type: inappropriate_background
+    note: >-
+      Tested against the whole KEGG mouse genome (11,244 genes), not the
+      8,816 proteins detected.
+  significance_threshold: 0.05
+  data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13899171/
+  summary: >-
+    KEGG_UP sheet: Lysosome (labelled Lysosome biogenesis, 60 genes), other
+    glycan degradation, glycosaminoglycan degradation, sphingolipid
+    metabolism, Phagosome (labelled Phagocytosis), antigen processing and
+    presentation, and Apoptosis, all with adjusted p below 0.001.
+  snippet: Kyoto Encyclopedia of Genes and Genomes (KEGG) pathway enrichment analysis was carried out employing the clusterProfiler
+  reported_terms:
+  - reported_label: Lysosome biogenesis
+    reported_id: mmu04142
+    p_adjust: 5.95e-57
+    significant: true
+    authors_stance: highlighted
+    note: KEGG mmu04142 is the Lysosome map; the table relabels it. Recovered here as lysosomal lumen.
+  - reported_label: Sphingolipid metabolism
+    reported_id: mmu00600
+    p_adjust: 2.79e-11
+    significant: true
+    authors_stance: highlighted
+  - reported_label: Phagocytosis
+    reported_id: mmu04145
+    p_adjust: 3.77e-07
+    significant: true
+    authors_stance: highlighted
+    note: KEGG mmu04145 is the Phagosome map; its 20 genes here are cathepsins, lysosomal membrane proteins and MHC class II chains. GO phagocytosis has 2 carriers, below expectation.
+  - reported_label: Antigen processing and presentation
+    reported_id: mmu04612
+    p_adjust: 1.19e-05
+    significant: true
+    authors_stance: highlighted
+  - reported_label: Apoptosis
+    reported_id: mmu04210
+    p_adjust: 1.25e-05
+    significant: true
+    authors_stance: reported
+    note: 8 of its 12 genes are cathepsins.
