@@ -13,7 +13,8 @@ provenance:
   - full_text
   - supplement
   review_status: draft
-summary: Long et al. measured protein-normalized phosphosite abundance in Human HepG2 cells.
+summary: Long et al. measured protein-normalized phosphosite abundance in Human HepG2 cells. This record also
+  covers 2 µM apatinib for 48 h versus DMSO in Human HepG2 liver tumor cells.
 experiments:
 - id: comparison
   description: Human HepG2 cells. 2 µM regorafenib for 48 hours versus DMSO vehicle. The authors searched unenriched
@@ -40,6 +41,20 @@ experiments:
     note: The two treated channels and three vehicle channels provide little information about within-group variation
       for the t-test. The channel assignments establish the number of samples analyzed, but biological independence
       is undocumented.
+- id: apatinib_proteome
+  description: Human HepG2 liver tumor cells. 2 µM apatinib for 48 h versus DMSO.
+  taxon:
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  assay: proteomics
+  groups:
+  - id: test
+    label: Apatinib, 48 hours
+    n_samples: 2
+  - id: reference
+    label: DMSO, 48 hours
+    n_samples: 3
+  replicate_unit: HepG2 cell culture
 gene_lists:
 - id: signed_sites
   experiment: comparison
@@ -70,6 +85,24 @@ gene_lists:
   selection: Protein groups from the signed Table S2 rows were mapped to unique gene symbols and deduplicated
     within each direction. Seven higher and four lower rows lacked a unique mapping. Four genes with qualifying
     sites in both directions were excluded, leaving 68 UP and 94 DN genes.
+- id: apatinib_proteome_signed
+  experiment: apatinib_proteome
+  made_by: curator
+  gene_sets:
+  - LIT:LONG_HEPG2_APATINIB_48H_PROTEOME_UP
+  - LIT:LONG_HEPG2_APATINIB_48H_PROTEOME_DN
+  test_groups:
+  - test
+  reference_groups:
+  - reference
+  selection: Supplementary Table S1, apatinib proteome columns. The authors’ protein-level selection requires
+    reported apatinib P < 0.05 and a treated/control abundance ratio >1.2 or <0.83. The source P column gives
+    no across-protein correction.
+  assessments:
+  - item: error_rate_control
+    finding: not_reported
+    note: The differential protein table reports P values from protein-wise tests. No multiplicity adjustment
+      across tested proteins is specified for this selection.
 enrichment_analyses:
 - id: signed_site_enrichment
   gene_lists:
@@ -86,3 +119,17 @@ enrichment_analyses:
   - item: multiple_testing
     finding: ok
     note: The functional analysis methods specify FDR < 0.05.
+- id: apatinib_proteome_enrichment
+  gene_lists:
+  - apatinib_proteome_signed
+  tool: WebGestalt
+  annotation_source: Gene Ontology biological process
+  method: Overrepresentation analysis
+  cutoff: FDR < 0.05
+  assessments:
+  - item: multiple_testing
+    finding: ok
+    note: The functional analysis methods specify FDR < 0.05 for the tested terms.
+  - item: direction_separated
+    finding: ok
+    note: Figure 2d reports the higher and lower apatinib proteomes separately.
