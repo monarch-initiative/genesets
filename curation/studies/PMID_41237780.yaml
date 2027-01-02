@@ -121,6 +121,13 @@ experiments:
       no on-target fold change or CPM from which to judge knockdown efficacy.
   - id: complement_gata4
     label: All complementary cells for GATA4 in this screen
+  - id: znf292
+    label: ZNF292 promoter CRISPRi, chr6:87154621-87155621
+    n_samples: 1889
+    note: Table S5 pools cells carrying guides to this region. The targeted transcript has a fold change of
+      0.1750.
+  - id: complement_znf292
+    label: All complementary cells for ZNF292 in this screen
   - id: mef2c
     label: MEF2C promoter CRISPRi, chr5:88883224-88884224
     n_samples: 2332
@@ -576,6 +583,34 @@ gene_lists:
   n_genes: 33
   selection: WTC11-lenti-CMPilot, annotation TBX20_PROM1, region chr7:35253600-35254600. max(cpm_perturb,cpm_bg)
     ≥ 5 and fc ≤ 2/3, mapped to unique approved HGNC symbols. No additional p-value or FDR threshold.
+- id: wtc11_tf_znf292_up
+  made_by: curator
+  experiment: wtc11_tf_pilot
+  test_groups:
+  - znf292
+  reference_groups:
+  - complement_znf292
+  direction: UP
+  gene_sets:
+  - LIT:SIVAKUMAR_WTC11_CM_CRISPRI_ZNF292_UP
+  n_genes: 30
+  selection: Supplementary Table S5, WTC11-lenti-TFPerturbPilot, ZNF292 at chr6:87154621-87155621. Require
+    fc ≥ 1.5 and max(cpm_perturb, cpm_bg) ≥ 5, with concordant CPM direction. Collapse approved or uniquely
+    mapped historical HGNC names.
+- id: wtc11_tf_znf292_dn
+  made_by: curator
+  experiment: wtc11_tf_pilot
+  test_groups:
+  - znf292
+  reference_groups:
+  - complement_znf292
+  direction: DN
+  gene_sets:
+  - LIT:SIVAKUMAR_WTC11_CM_CRISPRI_ZNF292_DN
+  n_genes: 108
+  selection: Supplementary Table S5, WTC11-lenti-TFPerturbPilot, ZNF292 at chr6:87154621-87155621. Require
+    fc ≤ 2/3 and max(cpm_perturb, cpm_bg) ≥ 5, with concordant CPM direction. Collapse approved or uniquely
+    mapped historical HGNC names.
 - id: mef2c_up
   made_by: curator
   experiment: wtc11_tf_pilot
