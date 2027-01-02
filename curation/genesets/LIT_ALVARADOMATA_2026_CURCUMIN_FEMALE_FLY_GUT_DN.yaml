@@ -1,0 +1,165 @@
+gene_set_id: LIT:ALVARADOMATA_2026_CURCUMIN_FEMALE_FLY_GUT_DN
+gene_set_name: ALVARADOMATA_2026_CURCUMIN_FEMALE_FLY_GUT_DN
+collection: LIT:PERTURBATION
+taxon:
+  id: NCBITaxon:7227
+  label: Drosophila melanogaster
+direction: DN
+n_genes: 918
+description: >-
+  Genes lower in the guts of female w1118 flies fed a curcumin-enriched diet
+  for 10 days than in females on the standard diet (n = 3 a group), from
+  Alvarado-Mata et al. (NPJ Sci Food 2026, PMID:43234893,
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC13899466/).
+  MEMBERSHIP: Supplementary Table S12, DESeq2 Wald p at or below 0.05 with a
+  negative fold change: 923 genes, 918 with current FlyBase symbols. The
+  methods also ask for a twofold change, but the paper's own count of 923
+  down genes matches only the p cut, and only 66 of the 923 pass adjusted
+  p 0.05.
+  DESIGN AND BACKGROUND: the driving hypothesis was that dietary
+  phytochemicals change the gut transcriptome together with the microbiome,
+  differently in each sex. The four diets in each sex are compared with one
+  shared control group. GO used the genes at nominal p and KEGG the top 100
+  of them, with clusterProfiler and org.Dm.eg.db and no background stated,
+  so the package default (the annotated genome) applies.
+  INTERPRETATION: the authors' carbohydrate digestion result is real but
+  small: all three amylases (Amy-p, Amy-d, Amyrel) and five maltases of the
+  Mal-A cluster fall two- to fourfold with curcumin. With the other three
+  diets Amy-p, Amy-d and the maltases change little, though Amyrel also
+  falls with capsaicin and resveratrol. The stronger signals are elsewhere and follow
+  expression level. The list's median baseMean is about 1,400 against about
+  140 for all tested genes; ribosomal proteins (81 genes, 6-fold over the
+  tested genes) and digestive serine proteases (47 genes, 4-fold, 15 of them
+  from the clustered Jonah families) lead it. In all four female contrasts,
+  84 to 89 percent of the 500 most highly expressed genes have negative fold
+  changes against the shared control, so part of this list reflects the
+  control group rather than curcumin; curcumin shows it most strongly (about
+  half of those 500 genes reach nominal p). Why the controls read high for
+  these genes was not tested.
+contexts:
+- term:
+    id: UBERON:0001555
+    label: digestive tract
+  context_type: anatomical_structure
+  role_note: Whole guts dissected from 12-day-old mated female flies after 10 days on each diet.
+associations:
+- term:
+    id: GO:0004556
+    label: alpha-amylase activity
+  seed_source: curator_added
+  aspect: molecular_function
+  category: core_process
+  confidence: medium
+  specificity: cell_type_specific
+  recovery_status: annotation_supported
+  curator_note: >-
+    All three annotated amylases (Amy-d, Amy-p, Amyrel), 14-fold over the
+    tested genes (p about 4e-4, NCBI gene2go). The carriers behind the
+    authors' starch digestion claim; Amy-p and Amy-d are a tandem duplicate
+    pair, so they are close to one observation.
+  evidence:
+  - reference: PMID:43234893
+    reference_title: "Sex-associated gut microbiome and host transcriptome responses to dietary phytochemicals in Drosophila."
+    supports: SUPPORT
+    evidence_source: MODEL_ORGANISM
+    snippet: KEGG analysis indicated downregulation of carbohydrate metabolism pathways, particularly those involved in starch and disaccharide digestion
+    explanation: The authors' main reading of the curcumin female list, which these amylases carry.
+- term:
+    id: GO:0004558
+    label: alpha-1,4-glucosidase activity
+  seed_source: curator_added
+  aspect: molecular_function
+  category: supporting_process
+  confidence: medium
+  specificity: cell_type_specific
+  recovery_status: annotation_supported
+  curator_note: >-
+    Five carriers, all from the Mal-A maltase cluster (Mal-A1, Mal-A2,
+    Mal-A3, Mal-A4, Mal-A6), 6.2-fold over the tested genes (p about 7e-4).
+    Clustered paralogs counted as five hits.
+- term:
+    id: GO:0004252
+    label: serine-type endopeptidase activity
+  seed_source: curator_added
+  aspect: molecular_function
+  category: marker_driven_plausible
+  confidence: low
+  specificity: cell_type_specific
+  recovery_status: annotation_supported
+  curator_note: >-
+    47 carriers, 4.0-fold over the tested genes (p about 3e-17), mostly
+    midgut digestive proteases, 15 of them Jonah genes from a few tandem
+    clusters. Not highlighted by the authors. These are among the most highly
+    expressed gut genes, so the signal is hard to separate from the shift of
+    highly expressed genes against the control.
+- term:
+    id: GO:0005840
+    label: ribosome
+  seed_source: curator_added
+  aspect: cellular_component
+  category: nonspecific
+  confidence: medium
+  specificity: ubiquitous
+  recovery_status: annotation_supported
+  artifact_cause: housekeeping_contamination
+  curator_note: >-
+    81 carriers, mostly cytoplasmic ribosomal proteins such as RpL3, 6.1-fold
+    over the tested genes (p about 3e-44), the strongest term in the list and
+    not mentioned by the authors. It follows the downward shift of highly
+    expressed genes seen in every female diet against the shared control,
+    so it is unlikely to be a specific curcumin effect.
+published_analyses:
+- reference: PMID:43234893
+  reference_title: "Sex-associated gut microbiome and host transcriptome responses to dietary phytochemicals in Drosophila."
+  analysis_role: original
+  tool: clusterProfiler 4.18.4
+  method: >-
+    GO biological process over-representation with org.Dm.eg.db 3.22.0 on
+    genes at nominal p below 0.05, Benjamini-Hochberg FDR below 0.05; no
+    background stated.
+  annotation_source: GO
+  membership_size: 923
+  membership_note: The 923 genes at nominal p with negative fold change; this file holds the 918 with current symbols.
+  correction: Benjamini-Hochberg
+  correction_status: corrected
+  flaws:
+  - type: background_not_reported
+  - type: no_length_or_bias_correction
+    note: >-
+      Table S12 gives the list a median baseMean of about 1,400 against about
+      140 for all 12,744 tested genes, and the test has no expression
+      control.
+  significance_threshold: 0.05
+  data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13899466/
+  summary: >-
+    GO results are shown only as dot plots in Figures S7 to S9; the text
+    discusses KEGG terms.
+  snippet: Genes with p-value < 0.05 were used for Gene Ontology (GO) enrichment analysis
+- reference: PMID:43234893
+  reference_title: "Sex-associated gut microbiome and host transcriptome responses to dietary phytochemicals in Drosophila."
+  analysis_role: original
+  tool: clusterProfiler 4.18.4
+  method: >-
+    KEGG over-representation on the top 100 differentially expressed genes,
+    Benjamini-Hochberg FDR below 0.05; no background stated.
+  annotation_source: KEGG
+  membership_size: 100
+  membership_note: The top 100 of this file's genes; the paper does not say how they were ranked.
+  correction: Benjamini-Hochberg
+  correction_status: corrected
+  flaws:
+  - type: input_differs_from_published_list
+    note: KEGG ran on the top 100 differentially expressed genes, not the 923 down genes presented.
+  - type: background_not_reported
+  - type: locus_or_cluster_not_collapsed
+    note: >-
+      The carbohydrate digestion carriers named in the text include the Amy-p
+      and Amy-d tandem pair and several genes of the Mal-A maltase cluster,
+      each counted as a separate hit.
+  significance_threshold: 0.05
+  data_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13899466/
+  summary: >-
+    Figure 4a: down genes in curcumin-fed females enriched for carbohydrate
+    metabolism pathways, starch and disaccharide digestion in particular,
+    carried by amylases, maltases, trehalase and Hexo1.
+  snippet: We also performed KEGG pathway enrichment analysis for the top 100 differentially expressed genes
